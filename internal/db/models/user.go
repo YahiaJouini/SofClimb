@@ -2,12 +2,11 @@ package models
 
 import (
 	"time"
-
-	"gorm.io/gorm"
 )
 
+//! TODO: outlook login
 type User struct {
-	ID        uint   `gorm:"primaryKey" json:"id"`
+	BaseModel
 	FirstName string `gorm:"type:varchar(100); not null" json:"firstName"`
 	LastName  string `gorm:"type:varchar(100); not null" json:"lastName"`
 	Email     string `gorm:"type:varchar(255); not null; unique" json:"email"`
@@ -23,8 +22,4 @@ type User struct {
 	// nullable because HR accounts may not use codes.
 	VerificationCode   *string    `gorm:"type:varchar(12)" json:"-"`
 	CodeExpirationTime *time.Time `gorm:"type:timestamp" json:"-"`
-
-	CreatedAt time.Time      `json:"createdAt"`
-	UpdatedAt time.Time      `json:"updatedAt"`
-	DeletedAt gorm.DeletedAt `gorm:"index" json:"-"`
 }
