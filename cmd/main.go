@@ -6,7 +6,7 @@ import (
 	"net/http"
 
 	"github.com/YahiaJouini/sofclimb/internal/config"
-	"github.com/gorilla/mux"
+	"github.com/YahiaJouini/sofclimb/routes"
 )
 
 func main() {
@@ -15,9 +15,8 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	router := mux.NewRouter()
+	router := routes.InitializeRoutes()
 
-	log.Fatal(http.ListenAndServe(":"+port, router))
 	fmt.Println("Server running on port", port)
-
+	log.Fatal(http.ListenAndServe(":"+port, router))
 }
