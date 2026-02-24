@@ -1,6 +1,5 @@
 package models
 
-
 type EmployeeProfile struct {
 	BaseModel
 

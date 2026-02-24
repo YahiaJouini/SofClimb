@@ -9,5 +9,5 @@ type ManagerProfile struct {
 	DepartmentID uint       `gorm:"not null;index" json:"department_id"`
 	Department   Department `gorm:"constraint:OnUpdate:CASCADE,OnDelete:RESTRICT;" json:"-"`
 
-	Title    string `gorm:"type:varchar(120)" json:"title,omitempty"`
+	Title string `gorm:"type:varchar(120)" json:"title,omitempty"`
 }

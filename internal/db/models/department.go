@@ -1,5 +1,6 @@
 package models
 
+// projet
 type Department struct {
 	BaseModel
 

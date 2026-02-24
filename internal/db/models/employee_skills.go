@@ -1,3 +1,5 @@
+package models
+
 type EmployeeSkill struct {
 	BaseModel
 
@@ -7,6 +9,6 @@ type EmployeeSkill struct {
 	SkillID uint  `gorm:"not null;index;uniqueIndex:ux_employee_skill" json:"skill_id"`
 	Skill   Skill `gorm:"constraint:OnUpdate:CASCADE,OnDelete:RESTRICT;" json:"-"`
 
-	Level      float64    `gorm:"not null;default:0" json:"level"`        
-	YearsUsing float64    `gorm:"not null;default:0" json:"years_using"` 
+	Level      float64 `gorm:"not null;default:0" json:"level"`
+	YearsUsing float64 `gorm:"not null;default:0" json:"years_using"`
 }
