@@ -1,0 +1,31 @@
+services:
+  backend:
+    container_name: sofclimb_backend
+    build:
+      context: .
+    ports:
+      - "5000:5000"
+  db:
+    container_name: sofclimb_db
+    image: postgres:16
+    environment:
+      - POSTGRES_USER=root
+      - POSTGRES_PASSWORD$=root
+      - POSTGRES_DB=sofclimb
+    ports:
+      - 5432:5432
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  pgAdmin:
+    image: elestio/pgadmin
+    restart: always
+    container_name: sofclimb_sgbd
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres-data:
