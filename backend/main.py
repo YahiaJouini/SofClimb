@@ -18,7 +18,7 @@ def create_user(data:schemas.UserCreate,db:Session = Depends(get_db)):
     return user
 
 @app.get("/users",response_model=list[schemas.UserRead])
-def get_users(db:Session=Depends(get_db())):
+def get_users(db:Session=Depends(get_db)):
     stmt = select(models.User)
     #extract orm objects from the resutls
     users= db.execute(stmt).scalar().all()

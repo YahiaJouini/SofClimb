@@ -1,5 +1,5 @@
-from sqlalchemy import String,Integer,ForeignKey
-from sqlalchemy.orm import Mapped,mapped_column,relationship
+from sqlalchemy import String,Integer
+from sqlalchemy.orm import Mapped,mapped_column
 
 from db.connection import Base
 
