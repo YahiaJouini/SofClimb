@@ -5,12 +5,12 @@ services:
       context: .
     ports:
       - "5000:5000"
-  db:
+  database:
     container_name: sofclimb_db
     image: postgres:16
     environment:
       - POSTGRES_USER=root
-      - POSTGRES_PASSWORD$=root
+      - POSTGRES_PASSWORD=root
       - POSTGRES_DB=sofclimb
     ports:
       - 5432:5432
@@ -25,7 +25,7 @@ services:
       PGADMIN_DEFAULT_EMAIL: admin@admin.com
       PGADMIN_DEFAULT_PASSWORD: admin
     ports:
-      - "8080:8080"
+      - "8080:80"
 
 volumes:
   postgres-data:

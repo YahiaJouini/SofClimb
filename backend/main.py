@@ -8,10 +8,9 @@ from db import models, schemas
 app = FastAPI()
 
 
-@app.post("/users",response_model=schemas.UserRead)
-def create_user(data:schemas.UserCreate,db:Session = Depends(get_db)):
-    user = models.User(data)
-    db.begin()
+@app.post("/users", response_model=schemas.UserRead)
+def create_user(data: schemas.UserCreate, db: Session = Depends(get_db)):
+    user = models.User(**data.model_dump())
     db.add(user)
     db.commit()
     db.refresh(user)
@@ -21,5 +20,5 @@ def create_user(data:schemas.UserCreate,db:Session = Depends(get_db)):
 def get_users(db:Session=Depends(get_db)):
     stmt = select(models.User)
     #extract orm objects from the resutls
-    users= db.execute(stmt).scalar().all()
+    users= db.execute(stmt).scalars().all()
     return users
