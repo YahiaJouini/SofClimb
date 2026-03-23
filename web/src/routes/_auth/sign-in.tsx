@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, Link } from "@tanstack/react-router"
 import { Lock, Mail } from "lucide-react"
 import Header from "@/components/auth/Header"
 import InputField from "@/components/global/InputField"
@@ -75,12 +75,12 @@ function SignIn() {
           <span className="text-muted-foreground">
             Don&apos;t have an account?{" "}
           </span>
-          {/* <Link
-                  to="/sign-up"
+          <Link
+                  to="/"
                   className="text-theme font-medium hover:underline"
                >
                   Create account
-               </Link> */}
+               </Link>
         </div>
       </form>
     </Form>

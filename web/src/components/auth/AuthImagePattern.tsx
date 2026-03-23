@@ -7,7 +7,7 @@ const AuthImagePattern = ({
 }) => {
   return (
     <div className="bg-base-200 hidden items-center justify-center p-12 md:flex">
-      <div className="max-w-md text-center">
+      <div className="2xl:max-w-md max-w-sm text-center">
         <div className="mb-8 grid grid-cols-3 gap-3">
           {[...Array(9)].map((_, i) => (
             <div
