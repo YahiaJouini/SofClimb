@@ -15,7 +15,10 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
-  resolve:{
-    tsconfigPaths:true
-  }
+  resolve: {
+    tsconfigPaths: true,
+    alias: {
+      "@": "/src",
+    },
+  },
 })
