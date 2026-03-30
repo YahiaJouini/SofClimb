@@ -1,10 +1,32 @@
-# Python-generated files
+# Python Byte-compiled / optimized / DLL files
 __pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
+*.py[cod]
+*$py.class
 
-# Virtual environments
-.venv
+# Virtual Environments
+.venv/
+env/
+venv/
+ENV/
+
+# Environment variables (Secrets)
+.env
+.env.local
+
+# Databases
+*.db
+*.sqlite3
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+
+# Testing and Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+log.txt

@@ -2,17 +2,23 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
+# install curl (needed for uv install)
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    ca-certificates \
- && update-ca-certificates \
+    curl ca-certificates \
  && rm -rf /var/lib/apt/lists/*
 
-COPY requirements.txt .
+# install uv
+RUN curl -Ls https://astral.sh/uv/install.sh | sh
+ENV PATH="/root/.local/bin:$PATH"
 
-RUN pip install --no-cache-dir -r requirements.txt
+# copy only dependency files first (for caching)
+COPY pyproject.toml uv.lock ./
+
+# install dependencies
+RUN uv sync --no-dev
 
 COPY . .
 
-EXPOSE 5000
+EXPOSE 8000
 
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "5000"]
+CMD ["uv", "run", "python", "main.py"]
