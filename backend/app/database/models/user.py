@@ -1,7 +1,7 @@
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import Optional
 import uuid
-from .models import Base
+from ..database import Base
 from sqlalchemy import TIMESTAMP, String, Text, UUID, func
 from sqlalchemy.orm import Mapped, mapped_column
 

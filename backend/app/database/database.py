@@ -1,4 +1,5 @@
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
+from sqlalchemy.orm import DeclarativeBase
 from ..core.config import settings
 
 if not settings.SQLALCHEMY_DATABASE_URI:
@@ -18,6 +19,10 @@ SessionLocal = async_sessionmaker(
     autoflush=False,
     expire_on_commit=False,
 )
+
+
+class Base(DeclarativeBase):
+    pass
 
 
 async def get_session():
