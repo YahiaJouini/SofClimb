@@ -6,228 +6,228 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-    --radius: 0.625rem;
+  --radius: 0.625rem;
 
-    /* Orange Group / light */
-    --background: 0 0% 100%;
-    --foreground: 0 0% 0%;
+  /* Orange Group / light */
+  --background: 0 0% 100%;
+  --foreground: 0 0% 0%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 0%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 0%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 0%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 0%;
 
-    /* Orange brand */
-    --primary: 28 100% 50%;
-    /* #ff7900 */
-    --primary-foreground: 0 0% 100%;
+  /* Orange brand */
+  --primary: 28 100% 50%;
+  /* #ff7900 */
+  --primary-foreground: 0 0% 100%;
 
-    /* Neutral support */
-    --secondary: 0 0% 93%;
-    /* #eeeeee */
-    --secondary-foreground: 0 0% 20%;
-    /* #333333 */
+  /* Neutral support */
+  --secondary: 0 0% 93%;
+  /* #eeeeee */
+  --secondary-foreground: 0 0% 20%;
+  /* #333333 */
 
-    --muted: 0 0% 96%;
-    /* very light neutral */
-    --muted-foreground: 0 0% 40%;
-    /* #666666 */
+  --muted: 0 0% 96%;
+  /* very light neutral */
+  --muted-foreground: 0 0% 40%;
+  /* #666666 */
 
-    /* Soft orange accent, not loud */
-    --accent: 28 100% 95%;
-    --accent-foreground: 28 100% 40%;
+  /* Soft orange accent, not loud */
+  --accent: 28 100% 95%;
+  --accent-foreground: 28 100% 40%;
 
-    --destructive: 14 82% 44%;
-    /* close to Orange functional red */
-    --destructive-foreground: 0 0% 100%;
+  --destructive: 14 82% 44%;
+  /* close to Orange functional red */
+  --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 87%;
-    /* #dddddd */
-    --input: 0 0% 87%;
-    --ring: 28 100% 50%;
-    /* #ff7900 */
+  --border: 0 0% 87%;
+  /* #dddddd */
+  --input: 0 0% 87%;
+  --ring: 28 100% 50%;
+  /* #ff7900 */
 
-    --chart-1: 28 100% 50%;
-    /* orange */
-    --chart-2: 198 76% 60%;
-    /* supporting blue */
-    --chart-3: 48 100% 50%;
-    /* yellow */
-    --chart-4: 146 46% 53%;
-    /* green */
-    --chart-5: 270 49% 68%;
-    /* supporting purple */
+  --chart-1: 28 100% 50%;
+  /* orange */
+  --chart-2: 198 76% 60%;
+  /* supporting blue */
+  --chart-3: 48 100% 50%;
+  /* yellow */
+  --chart-4: 146 46% 53%;
+  /* green */
+  --chart-5: 270 49% 68%;
+  /* supporting purple */
 
-    --sidebar: 0 0% 100%;
-    --sidebar-foreground: 0 0% 0%;
-    --sidebar-primary: 28 100% 50%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 28 100% 95%;
-    --sidebar-accent-foreground: 28 100% 40%;
-    --sidebar-border: 0 0% 87%;
-    --sidebar-ring: 28 100% 50%;
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 0 0% 0%;
+  --sidebar-primary: 28 100% 50%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 28 100% 95%;
+  --sidebar-accent-foreground: 28 100% 40%;
+  --sidebar-border: 0 0% 87%;
+  --sidebar-ring: 28 100% 50%;
 
-    /* Custom app vars */
-    --mainBg: 0 0% 100%;
-    --lightBg: 0 0% 96%;
-    --theme: 28 100% 50%;
-    --mainText: 0 0% 0%;
-    --inputBg: 0 0% 87%;
+  /* Custom app vars */
+  --mainBg: 0 0% 100%;
+  --lightBg: 0 0% 96%;
+  --theme: 28 100% 50%;
+  --mainText: 0 0% 0%;
+  --inputBg: 0 0% 87%;
 }
 
 .dark {
-    /* Orange Group / dark */
-    --background: 0 0% 0%;
-    --foreground: 0 0% 100%;
+  /* Orange Group / dark */
+  --background: 0 0% 0%;
+  --foreground: 0 0% 100%;
 
-    --card: 0 0% 10%;
-    --card-foreground: 0 0% 100%;
+  --card: 0 0% 10%;
+  --card-foreground: 0 0% 100%;
 
-    --popover: 0 0% 10%;
-    --popover-foreground: 0 0% 100%;
+  --popover: 0 0% 10%;
+  --popover-foreground: 0 0% 100%;
 
-    /* Slightly more accessible orange for dark mode */
-    --primary: 28 89% 47%;
-    /* approx #f16e00 */
-    --primary-foreground: 0 0% 100%;
+  /* Slightly more accessible orange for dark mode */
+  --primary: 28 89% 47%;
+  /* approx #f16e00 */
+  --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 20%;
-    /* #333333 */
-    --secondary-foreground: 0 0% 100%;
+  --secondary: 0 0% 20%;
+  /* #333333 */
+  --secondary-foreground: 0 0% 100%;
 
-    --muted: 0 0% 16%;
-    --muted-foreground: 0 0% 75%;
+  --muted: 0 0% 16%;
+  --muted-foreground: 0 0% 75%;
 
-    --accent: 28 35% 16%;
-    --accent-foreground: 28 100% 62%;
+  --accent: 28 35% 16%;
+  --accent-foreground: 28 100% 62%;
 
-    --destructive: 14 82% 44%;
-    --destructive-foreground: 0 0% 100%;
+  --destructive: 14 82% 44%;
+  --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 24%;
-    --input: 0 0% 24%;
-    --ring: 28 100% 50%;
+  --border: 0 0% 24%;
+  --input: 0 0% 24%;
+  --ring: 28 100% 50%;
 
-    --chart-1: 28 100% 50%;
-    --chart-2: 198 76% 60%;
-    --chart-3: 48 100% 50%;
-    --chart-4: 146 46% 53%;
-    --chart-5: 270 49% 68%;
+  --chart-1: 28 100% 50%;
+  --chart-2: 198 76% 60%;
+  --chart-3: 48 100% 50%;
+  --chart-4: 146 46% 53%;
+  --chart-5: 270 49% 68%;
 
-    --sidebar: 0 0% 8%;
-    --sidebar-foreground: 0 0% 100%;
-    --sidebar-primary: 28 100% 50%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 28 35% 16%;
-    --sidebar-accent-foreground: 28 100% 62%;
-    --sidebar-border: 0 0% 24%;
-    --sidebar-ring: 28 100% 50%;
+  --sidebar: 0 0% 8%;
+  --sidebar-foreground: 0 0% 100%;
+  --sidebar-primary: 28 100% 50%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 28 35% 16%;
+  --sidebar-accent-foreground: 28 100% 62%;
+  --sidebar-border: 0 0% 24%;
+  --sidebar-ring: 28 100% 50%;
 
-    /* Custom app vars */
-    --mainBg: 0 0% 0%;
-    --lightBg: 0 0% 10%;
-    --theme: 28 100% 50%;
-    --mainText: 0 0% 100%;
-    --inputBg: 0 0% 24%;
+  /* Custom app vars */
+  --mainBg: 0 0% 0%;
+  --lightBg: 0 0% 10%;
+  --theme: 28 100% 50%;
+  --mainText: 0 0% 100%;
+  --inputBg: 0 0% 24%;
 }
 
 @theme inline {
-    --radius-sm: calc(var(--radius) - 4px);
-    --radius-md: calc(var(--radius) - 2px);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) + 4px);
-    --color-background: hsl(var(--background));
-    --color-foreground: hsl(var(--foreground));
-    --color-card: hsl(var(--card));
-    --color-card-foreground: hsl(var(--card-foreground));
-    --color-popover: hsl(var(--popover));
-    --color-popover-foreground: hsl(var(--popover-foreground));
-    --color-primary: hsl(var(--primary));
-    --color-primary-foreground: hsl(var(--primary-foreground));
-    --color-secondary: hsl(var(--secondary));
-    --color-secondary-foreground: hsl(var(--secondary-foreground));
-    --color-muted: hsl(var(--muted));
-    --color-muted-foreground: hsl(var(--muted-foreground));
-    --color-accent: hsl(var(--accent));
-    --color-accent-foreground: hsl(var(--accent-foreground));
-    --color-destructive: hsl(var(--destructive));
-    --color-destructive-foreground: hsl(var(--destructive-foreground));
-    --color-border: hsl(var(--border));
-    --color-input: hsl(var(--input));
-    --color-ring: hsl(var(--ring));
-    --color-chart-1: hsl(var(--chart-1));
-    --color-chart-2: hsl(var(--chart-2));
-    --color-chart-3: hsl(var(--chart-3));
-    --color-chart-4: hsl(var(--chart-4));
-    --color-chart-5: hsl(var(--chart-5));
-    --color-sidebar: hsl(var(--sidebar));
-    --color-sidebar-foreground: hsl(var(--sidebar-foreground));
-    --color-sidebar-primary: hsl(var(--sidebar-primary));
-    --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
-    --color-sidebar-accent: hsl(var(--sidebar-accent));
-    --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
-    --color-sidebar-border: hsl(var(--sidebar-border));
-    --color-sidebar-ring: hsl(var(--sidebar-ring));
-    --color-mainBg: hsl(var(--mainBg));
-    --color-lightBg: hsl(var(--lightBg));
-    --color-theme: hsl(var(--theme));
-    --color-mainText: hsl(var(--mainText));
-    --color-inputBg: hsl(var(--inputBg));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+  --color-mainBg: hsl(var(--mainBg));
+  --color-lightBg: hsl(var(--lightBg));
+  --color-theme: hsl(var(--theme));
+  --color-mainText: hsl(var(--mainText));
+  --color-inputBg: hsl(var(--inputBg));
 
-    /* Enhanced Shadows */
-    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-    --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-    --shadow-lg:
-        0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-    --shadow-xl:
-        0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  /* Enhanced Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl:
+    0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
 }
 
 @layer base {
-    * {
-        @apply border-border outline-ring/50;
-    }
+  * {
+    @apply border-border outline-ring/50;
+  }
 
-    body {
-        @apply bg-background text-foreground;
-    }
+  body {
+    @apply bg-background text-foreground;
+  }
 
-    button {
-        @apply cursor-pointer;
-    }
+  button {
+    @apply cursor-pointer;
+  }
 }
 
 @layer utilities {
-    .text-balance {
-        text-wrap: balance;
-    }
+  .text-balance {
+    text-wrap: balance;
+  }
 
-    .flex-center {
-        @apply flex items-center justify-center;
-    }
+  .flex-center {
+    @apply flex items-center justify-center;
+  }
 
-    .wrapper {
-        @apply mx-auto w-[95%] md:w-[90%] 2xl:w-[80%];
-    }
+  .wrapper {
+    @apply mx-auto w-[95%] md:w-[90%] 2xl:w-[80%];
+  }
 
-    .vertical-align {
-        @apply flex items-center gap-3;
-    }
+  .vertical-align {
+    @apply flex items-center gap-3;
+  }
 }
 
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
 input:-webkit-autofill:active {
-    -webkit-background-clip: var(--color-mainText);
-    -webkit-text-fill-color: var(--color-mainText);
-    transition: background-color 5000s ease-in-out 0s;
+  -webkit-background-clip: var(--color-mainText);
+  -webkit-text-fill-color: var(--color-mainText);
+  transition: background-color 5000s ease-in-out 0s;
 }
 
 [data-sonner-toast][data-type="loading"] {
-    background: hsl(var(--popover)) !important;
-    color: hsl(var(--popover-foreground)) !important;
-    border: 1px solid hsl(var(--border)) !important;
+  background: hsl(var(--popover)) !important;
+  color: hsl(var(--popover-foreground)) !important;
+  border: 1px solid hsl(var(--border)) !important;
 }

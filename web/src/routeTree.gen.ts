@@ -8,67 +8,67 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root'
-import { Route as DashboardRouteImport } from './routes/_dashboard'
-import { Route as AuthRouteImport } from './routes/_auth'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as DashboardEmployeeRouteImport } from './routes/_dashboard/employee'
-import { Route as AuthSignInRouteImport } from './routes/_auth/sign-in'
+import { Route as rootRouteImport } from "./routes/__root"
+import { Route as DashboardRouteImport } from "./routes/_dashboard"
+import { Route as AuthRouteImport } from "./routes/_auth"
+import { Route as IndexRouteImport } from "./routes/index"
+import { Route as DashboardEmployeeRouteImport } from "./routes/_dashboard/employee"
+import { Route as AuthSignInRouteImport } from "./routes/_auth/sign-in"
 
 const DashboardRoute = DashboardRouteImport.update({
-  id: '/_dashboard',
+  id: "/_dashboard",
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
-  id: '/_auth',
+  id: "/_auth",
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+  id: "/",
+  path: "/",
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardEmployeeRoute = DashboardEmployeeRouteImport.update({
-  id: '/employee',
-  path: '/employee',
+  id: "/employee",
+  path: "/employee",
   getParentRoute: () => DashboardRoute,
 } as any)
 const AuthSignInRoute = AuthSignInRouteImport.update({
-  id: '/sign-in',
-  path: '/sign-in',
+  id: "/sign-in",
+  path: "/sign-in",
   getParentRoute: () => AuthRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/sign-in': typeof AuthSignInRoute
-  '/employee': typeof DashboardEmployeeRoute
+  "/": typeof IndexRoute
+  "/sign-in": typeof AuthSignInRoute
+  "/employee": typeof DashboardEmployeeRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/sign-in': typeof AuthSignInRoute
-  '/employee': typeof DashboardEmployeeRoute
+  "/": typeof IndexRoute
+  "/sign-in": typeof AuthSignInRoute
+  "/employee": typeof DashboardEmployeeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/_auth': typeof AuthRouteWithChildren
-  '/_dashboard': typeof DashboardRouteWithChildren
-  '/_auth/sign-in': typeof AuthSignInRoute
-  '/_dashboard/employee': typeof DashboardEmployeeRoute
+  "/": typeof IndexRoute
+  "/_auth": typeof AuthRouteWithChildren
+  "/_dashboard": typeof DashboardRouteWithChildren
+  "/_auth/sign-in": typeof AuthSignInRoute
+  "/_dashboard/employee": typeof DashboardEmployeeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sign-in' | '/employee'
+  fullPaths: "/" | "/sign-in" | "/employee"
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sign-in' | '/employee'
+  to: "/" | "/sign-in" | "/employee"
   id:
-    | '__root__'
-    | '/'
-    | '/_auth'
-    | '/_dashboard'
-    | '/_auth/sign-in'
-    | '/_dashboard/employee'
+    | "__root__"
+    | "/"
+    | "/_auth"
+    | "/_dashboard"
+    | "/_auth/sign-in"
+    | "/_dashboard/employee"
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,40 +77,40 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRouteWithChildren
 }
 
-declare module '@tanstack/react-router' {
+declare module "@tanstack/react-router" {
   interface FileRoutesByPath {
-    '/_dashboard': {
-      id: '/_dashboard'
-      path: ''
-      fullPath: '/'
+    "/_dashboard": {
+      id: "/_dashboard"
+      path: ""
+      fullPath: "/"
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_auth': {
-      id: '/_auth'
-      path: ''
-      fullPath: '/'
+    "/_auth": {
+      id: "/_auth"
+      path: ""
+      fullPath: "/"
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
+    "/": {
+      id: "/"
+      path: "/"
+      fullPath: "/"
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_dashboard/employee': {
-      id: '/_dashboard/employee'
-      path: '/employee'
-      fullPath: '/employee'
+    "/_dashboard/employee": {
+      id: "/_dashboard/employee"
+      path: "/employee"
+      fullPath: "/employee"
       preLoaderRoute: typeof DashboardEmployeeRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/_auth/sign-in': {
-      id: '/_auth/sign-in'
-      path: '/sign-in'
-      fullPath: '/sign-in'
+    "/_auth/sign-in": {
+      id: "/_auth/sign-in"
+      path: "/sign-in"
+      fullPath: "/sign-in"
       preLoaderRoute: typeof AuthSignInRouteImport
       parentRoute: typeof AuthRoute
     }
