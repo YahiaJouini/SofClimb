@@ -1,0 +1,80 @@
+from datetime import datetime
+import uuid
+from typing import TYPE_CHECKING, Optional, List
+from sqlalchemy import CheckConstraint, Text, UUID, Integer, ForeignKey, TIMESTAMP, func, Date
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from ..database import Base
+
+if TYPE_CHECKING:
+    from .user import User
+    from .department import Department
+    from .position import Position
+    from .skill import Skill
+    from .project import ProjectRole
+
+class Collaborator(Base):
+    __tablename__ = "collaborators"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), unique=True, nullable=False)
+    department_id: Mapped[int] = mapped_column(ForeignKey("departments.id"), nullable=False)
+    current_position_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("positions.id"), nullable=False)
+    bio: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    years_of_experience: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+
+    user: Mapped["User"] = relationship(back_populates="collaborator")
+    department: Mapped["Department"] = relationship(back_populates="collaborators")
+    current_position: Mapped["Position"] = relationship(
+        back_populates="current_collaborators",
+        foreign_keys=[current_position_id],
+    )
+
+    skills: Mapped[List["CollaboratorSkill"]] = relationship(back_populates="collaborator")
+    position_history: Mapped[List["CollaboratorPosition"]] = relationship(back_populates="collaborator")
+    project_assignments: Mapped[List["ProjectAssignment"]] = relationship(back_populates="collaborator")
+
+
+class CollaboratorSkill(Base):
+    __tablename__ = "collaborator_skills"
+    __table_args__ = (
+        CheckConstraint(
+            "proficiency_level >= 1 AND proficiency_level <= 5",
+            name="ck_collaborator_skills_proficiency_level_range",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    collaborator_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("collaborators.id"), nullable=False)
+    skill_id: Mapped[int] = mapped_column(ForeignKey("skills.id"), nullable=False)
+    proficiency_level: Mapped[int] = mapped_column(Integer, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(TIMESTAMP(timezone=True), server_default=func.now())
+
+    collaborator: Mapped["Collaborator"] = relationship(back_populates="skills")
+    skill: Mapped["Skill"] = relationship(back_populates="collaborators")
+
+
+class CollaboratorPosition(Base):
+    __tablename__ = "collaborator_positions"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    collaborator_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("collaborators.id"), nullable=False)
+    position_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("positions.id"), nullable=False)
+    start_date: Mapped[datetime] = mapped_column(Date, nullable=False)
+    end_date: Mapped[Optional[datetime]] = mapped_column(Date, nullable=True)
+
+    collaborator: Mapped["Collaborator"] = relationship(back_populates="position_history")
+    position: Mapped["Position"] = relationship(back_populates="position_history_entries")
+
+
+class ProjectAssignment(Base):
+    __tablename__ = "project_assignments"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    collaborator_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("collaborators.id"), nullable=False)
+    project_role_id: Mapped[int] = mapped_column(ForeignKey("project_roles.id"), nullable=False)
+    assigned_at: Mapped[datetime] = mapped_column(TIMESTAMP(timezone=True), server_default=func.now())
+    end_date: Mapped[Optional[datetime]] = mapped_column(Date, nullable=True)
+
+    collaborator: Mapped["Collaborator"] = relationship(back_populates="project_assignments")
+    project_role: Mapped["ProjectRole"] = relationship(back_populates="assignments")

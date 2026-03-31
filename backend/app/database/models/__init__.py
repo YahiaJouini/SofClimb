@@ -1,5 +1,19 @@
-# import every model file here for alembic
-from .user import User  # noqa
-from .profile import Profile  # noqa
-from .skill import Skill, EmployeeSkill  # noqa
-from .position import JobPosition, PositionSkill  # noqa
+from .user import User
+from .department import Department
+from .position import Position
+from .skill import Skill
+from .project import Project, ProjectRole
+from .collaborator import Collaborator, CollaboratorSkill, CollaboratorPosition, ProjectAssignment
+
+__all__ = [
+    "User",
+    "Department",
+    "Position",
+    "Skill",
+    "Project",
+    "ProjectRole",
+    "Collaborator",
+    "CollaboratorSkill",
+    "CollaboratorPosition",
+    "ProjectAssignment"
+]
