@@ -1,39 +1,30 @@
+from datetime import datetime
 import uuid
-from typing import TYPE_CHECKING
-
-from sqlalchemy import UUID, Boolean, ForeignKey, Integer, String, Text
+from typing import TYPE_CHECKING, List
+from sqlalchemy import String, Text, UUID, ForeignKey, TIMESTAMP, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+from typing import Optional
 
 from ..database import Base
 
 if TYPE_CHECKING:
-    from .skill import Skill
+    from .collaborator import Collaborator, CollaboratorPosition
+    from .department import Department
 
-class JobPosition(Base):
-    """The catalog of open internal roles for mobility."""
-
-    __tablename__ = "job_positions"
+class Position(Base):
+    __tablename__ = "positions"
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     title: Mapped[str] = mapped_column(String(255), nullable=False)
-    department: Mapped[str] = mapped_column(String(255), nullable=False)
-    description: Mapped[str] = mapped_column(Text, nullable=False)
+    description: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    department_id: Mapped[int] = mapped_column(ForeignKey("departments.id"), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(TIMESTAMP(timezone=True), server_default=func.now())
 
-    required_skills: Mapped[list["PositionSkill"]] = relationship(
-        back_populates="position"
+    department: Mapped["Department"] = relationship(back_populates="positions")
+    current_collaborators: Mapped[List["Collaborator"]] = relationship(
+        back_populates="current_position",
+        foreign_keys="Collaborator.current_position_id",
     )
-
-
-class PositionSkill(Base):
-    """Junction table mapping what skills a job requires."""
-    __tablename__ = "position_skills"
-
-    position_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("job_positions.id", ondelete="CASCADE"), primary_key=True)
-    skill_id: Mapped[int] = mapped_column(ForeignKey("skills.id", ondelete="CASCADE"), primary_key=True)
-
-    required_proficiency_level: Mapped[int] = mapped_column(Integer, nullable=False)
-    is_mandatory: Mapped[bool] = mapped_column(Boolean, default=True)
-
-    # Relationships
-    position: Mapped["JobPosition"] = relationship(back_populates="required_skills")
-    skill: Mapped["Skill"] = relationship()
+    position_history_entries: Mapped[List["CollaboratorPosition"]] = relationship(
+        back_populates="position",
+    )
