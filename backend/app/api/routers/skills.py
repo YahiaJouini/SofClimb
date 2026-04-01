@@ -16,6 +16,6 @@ async def get_skill_service(db: AsyncSession = Depends(get_session)) -> SkillSer
 async def get_master_skills(service: SkillService = Depends(get_skill_service)):
     skills = await service.get_all_master_skills()
     return [
-        SkillOut(id=skill.id, name=skill.name, category=skill.category.value)
+        SkillOut(id=skill.id, name=skill.name, category=skill.category)
         for skill in skills
     ]
