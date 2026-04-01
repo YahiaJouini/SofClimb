@@ -1,0 +1,71 @@
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+from fastapi import HTTPException
+
+from app.core.security import (
+    TokenType,
+    generate_token,
+    verify_password,
+    hash_password,
+)
+from app.database.models.user import User
+from app.schemas.auth import TokenPair
+
+
+class AuthService:
+    def __init__(self, db: AsyncSession):
+        self.db = db
+
+    async def authenticate(self, email: str, password: str) -> User | None:
+        result = await self.db.execute(select(User).where(User.email == email))
+        user = result.scalar_one_or_none()
+
+        if not user:
+            return None
+
+        if not verify_password(password, user.password):
+            return None
+
+        return user
+
+    async def login(self, email: str, password: str) -> TokenPair | None:
+        user = await self.authenticate(email, password)
+
+        if not user:
+            return None
+
+        return TokenPair(
+            access_token=generate_token(user, TokenType.ACCESS_TOKEN),
+            refresh_token=generate_token(user, TokenType.REFRESH_TOKEN),
+        )
+
+    async def register(
+        self,
+        email: str,
+        password: str,
+        first_name: str,
+        last_name: str,
+    ) -> TokenPair:
+        result = await self.db.execute(select(User).where(User.email == email))
+        existing_user = result.scalar_one_or_none()
+
+        if existing_user:
+            raise HTTPException(status_code=400, detail="Email already registered")
+
+        hashed_password = hash_password(password)
+
+        user = User(
+            email=email,
+            password=hashed_password,
+            first_name=first_name,
+            last_name=last_name,
+        )
+
+        self.db.add(user)
+        await self.db.commit()
+        await self.db.refresh(user)
+
+        return TokenPair(
+            access_token=generate_token(user, TokenType.ACCESS_TOKEN),
+            refresh_token=generate_token(user, TokenType.REFRESH_TOKEN),
+        )

@@ -7,12 +7,17 @@ from ..database import Base
 if TYPE_CHECKING:
     from .collaborator import CollaboratorSkill
 
+
 class Skill(Base):
     __tablename__ = "skills"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     name: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
-    category: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
-    created_at: Mapped[datetime] = mapped_column(TIMESTAMP(timezone=True), server_default=func.now())
+    category: Mapped[str] = mapped_column(String(255), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        TIMESTAMP(timezone=True), server_default=func.now()
+    )
 
-    collaborators: Mapped[list["CollaboratorSkill"]] = relationship(back_populates="skill")
+    collaborators: Mapped[list["CollaboratorSkill"]] = relationship(
+        back_populates="skill"
+    )

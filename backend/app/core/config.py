@@ -32,6 +32,11 @@ class Settings(BaseSettings):
             )
         )
 
+    # security
+    REFRESH_TOKEN_SECRET: str
+    ACCESS_TOKEN_SECRET: str
+    ALGORITHM: str
+
     model_config = SettingsConfigDict(
         env_file=".env", case_sensitive=True, extra="ignore"
     )
