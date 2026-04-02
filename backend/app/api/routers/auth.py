@@ -13,7 +13,18 @@ router = APIRouter()
 async def get_auth_service(db: AsyncSession = Depends(get_session)) -> AuthService:
     return AuthService(db)
 
-cookie_max_age = 30*24*60*60
+def set_refresh_cookie(res:Response,token:str):
+    res.set_cookie(
+        key="refresh_token",
+        value=token,
+        httponly=True,
+        max_age=30*24*60*60,
+        path="/",
+        secure=True,
+        samesite="strict",
+    )
+
+
 
 @router.post("/login", response_model=ResponseSchema[TokenResponse])
 async def login(
@@ -25,15 +36,7 @@ async def login(
     if not result:
         raise HTTPException(status_code=401, detail="Incorrect email or password.")
 
-    response.set_cookie(
-        key="refresh_token",
-        value=result.refresh_token,
-        httponly=True,
-        max_age=cookie_max_age,
-        path="/",
-        secure=True,
-        samesite="strict",
-    )
+    set_refresh_cookie(response,result.refresh_token)
 
     return ResponseSchema(
         data=TokenResponse(access_token=result.access_token, token_type="bearer"),
@@ -51,15 +54,7 @@ async def register(
         payload.email, payload.password, payload.first_name, payload.last_name
     )
 
-    response.set_cookie(
-        key="refresh_token",
-        value=result.refresh_token,
-        httponly=True,
-        max_age=cookie_max_age,
-        path="/",
-        secure=True,
-        samesite="strict",
-    )
+    set_refresh_cookie(response,result.refresh_token)
 
     return ResponseSchema(
         data=TokenResponse(access_token=result.access_token, token_type="bearer"),
@@ -81,15 +76,7 @@ async def refresh(
     if not result:
         raise HTTPException(status_code=401, detail="Invalid refresh token")
 
-    response.set_cookie(
-        key="refresh_token",
-        value=result.refresh_token,
-        httponly=True,
-        max_age=cookie_max_age,
-        path="/",
-        secure=True,
-        samesite="strict",
-    )
+    set_refresh_cookie(response,result.refresh_token)
 
     return ResponseSchema(
         data=TokenResponse(access_token=result.access_token, token_type="bearer"),
