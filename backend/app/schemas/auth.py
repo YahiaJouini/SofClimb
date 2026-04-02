@@ -1,5 +1,7 @@
 from pydantic import BaseModel, EmailStr
 from datetime import datetime
+from uuid import UUID
+from app.database.models.enum import SystemRole
 
 
 class LoginRequest(BaseModel):
@@ -19,12 +21,13 @@ class TokenResponse(BaseModel):
     token_type: str = "bearer"
 
 
-class TokenClaims(BaseModel):
-    user_id: int
+class Claims(BaseModel):
+    user_id: UUID
     email: str
     firstName: str
     lastName: str
-    role: str
+    image_url: str | None
+    role: SystemRole
     exp: datetime
     iat: datetime
 

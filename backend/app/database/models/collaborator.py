@@ -23,16 +23,17 @@ class Collaborator(Base):
     bio: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     years_of_experience: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
 
-    user: Mapped["User"] = relationship(back_populates="collaborator")
-    department: Mapped["Department"] = relationship(back_populates="collaborators")
+    user: Mapped["User"] = relationship(back_populates="collaborator", lazy="raise")
+    department: Mapped["Department"] = relationship(back_populates="collaborators", lazy="raise")
     current_position: Mapped["Position"] = relationship(
         back_populates="current_collaborators",
         foreign_keys=[current_position_id],
+        lazy="raise"
     )
 
-    skills: Mapped[List["CollaboratorSkill"]] = relationship(back_populates="collaborator")
-    position_history: Mapped[List["CollaboratorPosition"]] = relationship(back_populates="collaborator")
-    project_assignments: Mapped[List["ProjectAssignment"]] = relationship(back_populates="collaborator")
+    skills: Mapped[List["CollaboratorSkill"]] = relationship(back_populates="collaborator", lazy="raise")
+    position_history: Mapped[List["CollaboratorPosition"]] = relationship(back_populates="collaborator", lazy="raise")
+    project_assignments: Mapped[List["ProjectAssignment"]] = relationship(back_populates="collaborator", lazy="raise")
 
 
 class CollaboratorSkill(Base):
@@ -50,8 +51,8 @@ class CollaboratorSkill(Base):
     proficiency_level: Mapped[int] = mapped_column(Integer, nullable=False)
     created_at: Mapped[datetime] = mapped_column(TIMESTAMP(timezone=True), server_default=func.now())
 
-    collaborator: Mapped["Collaborator"] = relationship(back_populates="skills")
-    skill: Mapped["Skill"] = relationship(back_populates="collaborators")
+    collaborator: Mapped["Collaborator"] = relationship(back_populates="skills", lazy="raise")
+    skill: Mapped["Skill"] = relationship(back_populates="collaborators", lazy="raise")
 
 
 class CollaboratorPosition(Base):
@@ -63,8 +64,8 @@ class CollaboratorPosition(Base):
     start_date: Mapped[datetime] = mapped_column(Date, nullable=False)
     end_date: Mapped[Optional[datetime]] = mapped_column(Date, nullable=True)
 
-    collaborator: Mapped["Collaborator"] = relationship(back_populates="position_history")
-    position: Mapped["Position"] = relationship(back_populates="position_history_entries")
+    collaborator: Mapped["Collaborator"] = relationship(back_populates="position_history", lazy="raise")
+    position: Mapped["Position"] = relationship(back_populates="position_history_entries", lazy="raise")
 
 
 class ProjectAssignment(Base):
@@ -76,5 +77,5 @@ class ProjectAssignment(Base):
     assigned_at: Mapped[datetime] = mapped_column(TIMESTAMP(timezone=True), server_default=func.now())
     end_date: Mapped[Optional[datetime]] = mapped_column(Date, nullable=True)
 
-    collaborator: Mapped["Collaborator"] = relationship(back_populates="project_assignments")
-    project_role: Mapped["ProjectRole"] = relationship(back_populates="assignments")
+    collaborator: Mapped["Collaborator"] = relationship(back_populates="project_assignments", lazy="raise")
+    project_role: Mapped["ProjectRole"] = relationship(back_populates="assignments", lazy="raise")

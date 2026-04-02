@@ -23,7 +23,7 @@ class Skill(Base):
         back_populates="skills", lazy="raise"
     )
     collaborators: Mapped[list["CollaboratorSkill"]] = relationship(
-        back_populates="skill"
+        back_populates="skill", lazy="raise"
     )
 
 

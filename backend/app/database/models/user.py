@@ -33,5 +33,5 @@ class User(Base):
     )
 
     collaborator: Mapped[Optional["Collaborator"]] = relationship(
-        back_populates="user", uselist=False
+        back_populates="user", uselist=False, lazy="raise"
     )

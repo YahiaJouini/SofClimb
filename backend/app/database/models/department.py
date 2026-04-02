@@ -13,5 +13,5 @@ class Department(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     name: Mapped[str] = mapped_column(String(255), nullable=False)
 
-    collaborators: Mapped[List["Collaborator"]] = relationship(back_populates="department")
-    positions: Mapped[List["Position"]] = relationship(back_populates="department")
+    collaborators: Mapped[List["Collaborator"]] = relationship(back_populates="department", lazy="raise")
+    positions: Mapped[List["Position"]] = relationship(back_populates="department", lazy="raise")
