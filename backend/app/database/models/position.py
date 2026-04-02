@@ -20,11 +20,13 @@ class Position(Base):
     department_id: Mapped[int] = mapped_column(ForeignKey("departments.id"), nullable=False)
     created_at: Mapped[datetime] = mapped_column(TIMESTAMP(timezone=True), server_default=func.now())
 
-    department: Mapped["Department"] = relationship(back_populates="positions")
+    department: Mapped["Department"] = relationship(back_populates="positions", lazy="raise")
     current_collaborators: Mapped[List["Collaborator"]] = relationship(
         back_populates="current_position",
         foreign_keys="Collaborator.current_position_id",
+        lazy="raise"
     )
     position_history_entries: Mapped[List["CollaboratorPosition"]] = relationship(
         back_populates="position",
+        lazy="raise"
     )

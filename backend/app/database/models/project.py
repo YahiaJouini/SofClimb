@@ -19,7 +19,7 @@ class Project(Base):
     end_date: Mapped[Optional[datetime]] = mapped_column(Date, nullable=True)
     created_at: Mapped[datetime] = mapped_column(TIMESTAMP(timezone=True), server_default=func.now())
 
-    roles: Mapped[List["ProjectRole"]] = relationship(back_populates="project")
+    roles: Mapped[List["ProjectRole"]] = relationship(back_populates="project", lazy="raise")
 
 
 class ProjectRole(Base):
@@ -32,5 +32,5 @@ class ProjectRole(Base):
     start_date: Mapped[datetime] = mapped_column(Date, nullable=False)
     end_date: Mapped[Optional[datetime]] = mapped_column(Date, nullable=True)
 
-    project: Mapped["Project"] = relationship(back_populates="roles")
-    assignments: Mapped[List["ProjectAssignment"]] = relationship(back_populates="project_role")
+    project: Mapped["Project"] = relationship(back_populates="roles", lazy="raise")
+    assignments: Mapped[List["ProjectAssignment"]] = relationship(back_populates="project_role", lazy="raise")

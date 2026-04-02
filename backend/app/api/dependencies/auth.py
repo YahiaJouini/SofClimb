@@ -1,6 +1,7 @@
 from fastapi import HTTPException, Request
 
-from app.core.security import Claims, TokenType, verify_token
+from app.core.security import TokenType, verify_token
+from app.schemas.auth import Claims
 from app.database.models.enum import SystemRole
 
 

@@ -3,7 +3,9 @@ from uuid import UUID
 from fastapi import HTTPException
 import jwt
 from passlib.context import CryptContext
-from pydantic import BaseModel, ValidationError
+from pydantic import ValidationError
+
+from app.schemas.auth import Claims
 
 from app.database.models import User
 from app.database.models.enum import SystemRole
@@ -16,15 +18,7 @@ class TokenType(str, Enum):
     ACCESS_TOKEN = "ACCESS_TOKEN"
 
 
-class Claims(BaseModel):
-    user_id: UUID
-    email: str
-    firstName: str
-    lastName: str
-    image_url: str | None
-    role: SystemRole
-    exp: datetime
-    iat: datetime
+
 
 
 # set up hasing config
