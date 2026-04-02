@@ -5,6 +5,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.api.routers.router import v1_router
 from app.schemas.response import ResponseSchema
+from app.api.middleware.security_headers import SecurityHeadersMiddleware
 
 API_VERSION = "v1"
 
@@ -34,4 +35,5 @@ async def generic_exception_handler(request: Request, exc: Exception):
         content=ResponseSchema(success=False, message=f"Internal Server Error: {str(exc)}").model_dump(),
     )
 
+app.add_middleware(SecurityHeadersMiddleware)
 app.include_router(v1_router, prefix=f"/api/{API_VERSION}")
