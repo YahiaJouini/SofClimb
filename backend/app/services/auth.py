@@ -7,6 +7,7 @@ from app.core.security import (
     generate_token,
     verify_password,
     hash_password,
+    verify_token,
 )
 from app.database.models.user import User
 from app.schemas.auth import TokenPair
@@ -30,6 +31,20 @@ class AuthService:
 
     async def login(self, email: str, password: str) -> TokenPair | None:
         user = await self.authenticate(email, password)
+
+        if not user:
+            return None
+
+        return TokenPair(
+            access_token=generate_token(user, TokenType.ACCESS_TOKEN),
+            refresh_token=generate_token(user, TokenType.REFRESH_TOKEN),
+        )
+
+    async def refresh(self, refresh_token: str) -> TokenPair | None:
+        claims = verify_token(refresh_token, TokenType.REFRESH_TOKEN)
+
+        result = await self.db.execute(select(User).where(User.id == claims.user_id))
+        user = result.scalar_one_or_none()
 
         if not user:
             return None

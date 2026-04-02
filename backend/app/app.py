@@ -1,10 +1,37 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+from fastapi.exceptions import RequestValidationError
+from starlette.exceptions import HTTPException as StarletteHTTPException
+
 from app.api.routers.router import v1_router
+from app.schemas.response import ResponseSchema
 
 API_VERSION = "v1"
 
 app = FastAPI(
     version=API_VERSION,
 )
+
+@app.exception_handler(StarletteHTTPException)
+async def http_exception_handler(request: Request, exc: StarletteHTTPException):
+    return JSONResponse(
+        status_code=exc.status_code,
+        content=ResponseSchema(success=False, message=str(exc.detail)).model_dump(),
+    )
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    errors = " ".join([f"{err['loc'][-1]}: {err['msg']}" for err in exc.errors()])
+    return JSONResponse(
+        status_code=422,
+        content=ResponseSchema(success=False, message=f"Validation error: {errors}").model_dump(),
+    )
+
+@app.exception_handler(Exception)
+async def generic_exception_handler(request: Request, exc: Exception):
+    return JSONResponse(
+        status_code=500,
+        content=ResponseSchema(success=False, message=f"Internal Server Error: {str(exc)}").model_dump(),
+    )
 
 app.include_router(v1_router, prefix=f"/api/{API_VERSION}")
