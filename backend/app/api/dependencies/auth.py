@@ -1,15 +1,33 @@
-from fastapi import Depends, HTTPException
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
+from fastapi import HTTPException, Request
 
-from app.database.database import get_session
-from app.database.models.user import User
+from app.core.security import Claims, TokenType, verify_token
+from app.database.models.enum import SystemRole
 
 
-async def get_current_user(db: AsyncSession = Depends(get_session)) -> User:
-    # Dummy auth: return first user in database until auth is implemented.
-    result = await db.execute(select(User).limit(1))
-    user = result.scalar_one_or_none()
-    if user is None:
-        raise HTTPException(status_code=404, detail="No user found for dummy auth")
-    return user
+def require_auth(required_role: SystemRole | None = None):
+    async def dependency(request: Request) -> Claims:
+        auth_header = request.headers.get("Authorization")
+
+        if not auth_header:
+            raise HTTPException(status_code=401, detail="Missing Authorization header")
+
+        parts = auth_header.split()
+
+        if len(parts) != 2 or parts[0].lower() != "bearer":
+            raise HTTPException(
+                status_code=401,
+                detail="Authorization header must be 'Bearer <token>'",
+            )
+
+        token = parts[1]
+
+        claims = verify_token(token, TokenType.ACCESS_TOKEN)
+
+        if required_role and claims.role != required_role:
+            raise HTTPException(status_code=403, detail="Insufficient permissions")
+
+        request.state.user = claims
+
+        return claims
+
+    return dependency
