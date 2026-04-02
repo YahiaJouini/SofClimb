@@ -1,0 +1,25 @@
+from fastapi import HTTPException, status
+
+class UserNotFoundException(HTTPException):
+    def __init__(self, detail="User not found"):
+        super().__init__(status_code=status.HTTP_404_NOT_FOUND, detail=detail)
+
+class InvalidCredentialsException(HTTPException):
+    def __init__(self, detail="Incorrect email or password."):
+        super().__init__(status_code=status.HTTP_401_UNAUTHORIZED, detail=detail)
+
+class EmailAlreadyRegisteredException(HTTPException):
+    def __init__(self, detail="Email already registered"):
+        super().__init__(status_code=status.HTTP_400_BAD_REQUEST, detail=detail)
+        
+class InvalidTokenException(HTTPException):
+    def __init__(self, detail="Invalid token"):
+        super().__init__(status_code=status.HTTP_401_UNAUTHORIZED, detail=detail)
+
+class MissingTokenException(HTTPException):
+    def __init__(self, detail="Missing Authorization header"):
+        super().__init__(status_code=status.HTTP_401_UNAUTHORIZED, detail=detail)
+
+class InsufficientPermissionsException(HTTPException):
+    def __init__(self, detail="Insufficient permissions"):
+        super().__init__(status_code=status.HTTP_403_FORBIDDEN, detail=detail)

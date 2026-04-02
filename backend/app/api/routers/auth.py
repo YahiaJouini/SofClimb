@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, Response, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.exceptions import InvalidCredentialsException, MissingTokenException, InvalidTokenException
 from app.database.database import get_session
 from app.schemas.auth import LoginRequest, TokenResponse, RegisterRequest
 from app.schemas.response import ResponseSchema
@@ -34,7 +35,7 @@ async def login(
 ):
     result = await service.login(payload.email, payload.password)
     if not result:
-        raise HTTPException(status_code=401, detail="Incorrect email or password.")
+        raise InvalidCredentialsException()
 
     set_refresh_cookie(response,result.refresh_token)
 
@@ -70,11 +71,11 @@ async def refresh(
 ):
     refresh_token = request.cookies.get("refresh_token")
     if not refresh_token:
-        raise HTTPException(status_code=401, detail="Refresh token missing")
+        raise MissingTokenException(detail="Refresh token missing")
 
     result = await service.refresh(refresh_token)
     if not result:
-        raise HTTPException(status_code=401, detail="Invalid refresh token")
+        raise InvalidTokenException(detail="Invalid refresh token")
 
     set_refresh_cookie(response,result.refresh_token)
 

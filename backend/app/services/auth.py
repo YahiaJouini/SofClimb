@@ -1,6 +1,7 @@
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from fastapi import HTTPException
+
+from app.core.exceptions import EmailAlreadyRegisteredException
 
 from app.core.security import (
     TokenType,
@@ -65,7 +66,7 @@ class AuthService:
         existing_user = result.scalar_one_or_none()
 
         if existing_user:
-            raise HTTPException(status_code=400, detail="Email already registered")
+            raise EmailAlreadyRegisteredException()
 
         hashed_password = hash_password(password)
 

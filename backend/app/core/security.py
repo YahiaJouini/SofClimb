@@ -1,11 +1,11 @@
 from datetime import datetime, timedelta
 from uuid import UUID
-from fastapi import HTTPException
 import jwt
 from passlib.context import CryptContext
 from pydantic import ValidationError
 
 from app.schemas.auth import Claims
+from app.core.exceptions import InvalidTokenException
 
 from app.database.models import User
 from app.database.models.enum import SystemRole
@@ -16,9 +16,6 @@ from enum import Enum
 class TokenType(str, Enum):
     REFRESH_TOKEN = "REFRESH_TOKEN"
     ACCESS_TOKEN = "ACCESS_TOKEN"
-
-
-
 
 
 # set up hasing config
@@ -36,7 +33,6 @@ def verify_password(plain: str, hashed: str) -> bool:
 def generate_token(user: User, token_type: TokenType) -> str:
     now = datetime.utcnow()
 
-    # choose secret + expiry
     if token_type == TokenType.REFRESH_TOKEN:
         expire = timedelta(days=30)
         secret = settings.REFRESH_TOKEN_SECRET
@@ -44,7 +40,6 @@ def generate_token(user: User, token_type: TokenType) -> str:
         expire = timedelta(minutes=15)
         secret = settings.ACCESS_TOKEN_SECRET
 
-    # create claims via Pydantic
     claims = Claims(
         user_id=user.id,
         email=user.email,
@@ -52,10 +47,8 @@ def generate_token(user: User, token_type: TokenType) -> str:
         exp=now + expire,
     )
 
-    # convert to dict automatically
     payload = claims.model_dump()
 
-    # encode
     token = jwt.encode(payload, secret, algorithm=settings.ALGORITHM)
     return token
 
@@ -71,10 +64,10 @@ def verify_token(token: str, token_type: TokenType) -> Claims:
         return Claims(**payload)
 
     except jwt.ExpiredSignatureError:
-        raise HTTPException(status_code=401, detail="Token expired")
+        raise InvalidTokenException(detail="Token expired")
 
     except jwt.InvalidTokenError:
-        raise HTTPException(status_code=401, detail="Invalid token")
+        raise InvalidTokenException()
 
     except ValidationError:
-        raise HTTPException(status_code=401, detail="Invalid token payload")
+        raise InvalidTokenException(detail="Invalid token payload")
