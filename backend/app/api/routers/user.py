@@ -24,5 +24,5 @@ async def me(
 
     return ResponseSchema(
         data=UserResponse.model_validate(user), 
-        message="Profile retrieved successfully"
+        message="User retrieved successfully"
     )

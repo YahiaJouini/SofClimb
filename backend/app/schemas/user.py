@@ -10,5 +10,5 @@ class UserResponse(BaseModel):
     email: str
     first_name: str
     last_name: str
-    
+    image_url: str | None
     system_role: SystemRole

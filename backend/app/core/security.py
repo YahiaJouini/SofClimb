@@ -48,10 +48,6 @@ def generate_token(user: User, token_type: TokenType) -> str:
     claims = Claims(
         user_id=user.id,
         email=user.email,
-        firstName=user.first_name,
-        lastName=user.last_name,
-        image_url=user.image_url,
-        role=user.system_role,
         iat=now,
         exp=now + expire,
     )
