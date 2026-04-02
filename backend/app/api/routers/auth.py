@@ -14,9 +14,11 @@ router = APIRouter()
 async def get_auth_service(db: AsyncSession = Depends(get_session)) -> AuthService:
     return AuthService(db)
 
+REFRESH_TOKEN_KEY="refresh_token"
+
 def set_refresh_cookie(res:Response,token:str):
     res.set_cookie(
-        key="refresh_token",
+        key=REFRESH_TOKEN_KEY,
         value=token,
         httponly=True,
         max_age=30*24*60*60,
@@ -69,7 +71,7 @@ async def refresh(
     response: Response,
     service: AuthService = Depends(get_auth_service),
 ):
-    refresh_token = request.cookies.get("refresh_token")
+    refresh_token = request.cookies.get(REFRESH_TOKEN_KEY)
     if not refresh_token:
         raise MissingTokenException(detail="Refresh token missing")
 
