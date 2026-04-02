@@ -21,7 +21,7 @@ class Claims(BaseModel):
     email: str
     firstName: str
     lastName: str
-    picture: str | None
+    image_url: str | None
     role: SystemRole
     exp: datetime
     iat: datetime
@@ -56,7 +56,7 @@ def generate_token(user: User, token_type: TokenType) -> str:
         email=user.email,
         firstName=user.first_name,
         lastName=user.last_name,
-        picture=user.profile_picture,
+        image_url=user.image_url,
         role=user.system_role,
         iat=now,
         exp=now + expire,

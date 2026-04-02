@@ -12,8 +12,8 @@ class EmployeeSkillUpdate(BaseModel):
 
 class SkillOut(BaseModel):
     id: int
+    category_id: int
     name: str
-    category: str
 
     model_config = ConfigDict(from_attributes=True)
 
