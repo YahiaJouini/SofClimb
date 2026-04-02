@@ -8,7 +8,6 @@ from ..database import Base
 
 if TYPE_CHECKING:
     from .user import User
-    from .department import Department
     from .position import Position
     from .skill import Skill
     from .project import ProjectRole
@@ -18,13 +17,11 @@ class Collaborator(Base):
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), unique=True, nullable=False)
-    department_id: Mapped[int] = mapped_column(ForeignKey("departments.id"), nullable=False)
     current_position_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("positions.id"), nullable=False)
     bio: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     years_of_experience: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
 
     user: Mapped["User"] = relationship(back_populates="collaborator", lazy="raise")
-    department: Mapped["Department"] = relationship(back_populates="collaborators", lazy="raise")
     current_position: Mapped["Position"] = relationship(
         back_populates="current_collaborators",
         foreign_keys=[current_position_id],

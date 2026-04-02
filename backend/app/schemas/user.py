@@ -12,3 +12,8 @@ class UserResponse(BaseModel):
     last_name: str
     image_url: str | None
     system_role: SystemRole
+
+class UserUpdate(BaseModel):
+    first_name: str | None = None
+    last_name: str | None = None
+    image_url: str | None = None
