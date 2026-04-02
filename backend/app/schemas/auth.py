@@ -24,10 +24,6 @@ class TokenResponse(BaseModel):
 class Claims(BaseModel):
     user_id: UUID
     email: str
-    firstName: str
-    lastName: str
-    image_url: str | None
-    role: SystemRole
     exp: datetime
     iat: datetime
 
