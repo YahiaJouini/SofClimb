@@ -34,14 +34,17 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
     )
 
 
-@app.exception_handler(Exception)
-async def generic_exception_handler(request: Request, exc: Exception):
-    return JSONResponse(
-        status_code=500,
-        content=ResponseSchema(
-            success=False, message=f"Internal Server Error: {str(exc)}"
-        ).model_dump(),
-    )
+@app.middleware("http")
+async def catch_exceptions_middleware(request: Request, call_next):
+    try:
+        return await call_next(request)
+    except Exception as exc:
+        return JSONResponse(
+            status_code=500,
+            content=ResponseSchema(
+                success=False, message=f"Internal Server Error: {str(exc)}"
+            ).model_dump(),
+        )
 
 
 app.add_middleware(
