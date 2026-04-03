@@ -5,6 +5,7 @@ from app.core.exceptions import InvalidCredentialsException, MissingTokenExcepti
 from app.database.database import get_session
 from app.schemas.auth import LoginRequest, TokenResponse, RegisterRequest
 from app.schemas.response import ResponseSchema
+from app.schemas.user import UserResponse
 from app.services.auth import AuthService
 
 
@@ -39,10 +40,11 @@ async def login(
     if not result:
         raise InvalidCredentialsException()
 
-    set_refresh_cookie(response,result.refresh_token)
+    token_pair, user = result
+    set_refresh_cookie(response, token_pair.refresh_token)
 
     return ResponseSchema(
-        data=TokenResponse(access_token=result.access_token, user=result.user),
+        data=TokenResponse(access_token=token_pair.access_token, user=UserResponse.model_validate(user)),
         message="Login successful"
     )
 
@@ -57,10 +59,11 @@ async def register(
         payload.email, payload.password, payload.first_name, payload.last_name
     )
 
-    set_refresh_cookie(response,result.refresh_token)
+    token_pair, user = result
+    set_refresh_cookie(response, token_pair.refresh_token)
 
     return ResponseSchema(
-        data=TokenResponse(access_token=result.access_token, user=result.user),
+        data=TokenResponse(access_token=token_pair.access_token, user=UserResponse.model_validate(user)),
         message="Registration successful"
     )
 
@@ -79,9 +82,10 @@ async def refresh(
     if not result:
         raise InvalidTokenException(detail="Invalid refresh token")
 
-    set_refresh_cookie(response,result.refresh_token)
+    token_pair, user = result
+    set_refresh_cookie(response, token_pair.refresh_token)
 
     return ResponseSchema(
-        data=TokenResponse(access_token=result.access_token, user=result.user),
+        data=TokenResponse(access_token=token_pair.access_token, user=UserResponse.model_validate(user)),
         message="Token refreshed successfully"
     )

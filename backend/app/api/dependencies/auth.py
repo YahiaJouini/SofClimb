@@ -1,6 +1,10 @@
 from fastapi import Request
 
-from app.core.exceptions import MissingTokenException, InvalidTokenException, InsufficientPermissionsException
+from app.core.exceptions import (
+    MissingTokenException,
+    InvalidTokenException,
+    InsufficientPermissionsException,
+)
 from app.core.security import TokenType, verify_token
 from app.schemas.auth import Claims
 from app.database.models.enum import SystemRole
@@ -24,7 +28,7 @@ def require_auth(required_role: SystemRole | None = None):
 
         claims = verify_token(token, TokenType.ACCESS_TOKEN)
 
-        if required_role and claims.role != required_role:
+        if required_role and claims.system_role != required_role:
             raise InsufficientPermissionsException()
 
         request.state.user = claims
