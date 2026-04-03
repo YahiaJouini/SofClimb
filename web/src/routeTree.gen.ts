@@ -8,67 +8,77 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from "./routes/__root"
-import { Route as DashboardRouteImport } from "./routes/_dashboard"
-import { Route as AuthRouteImport } from "./routes/_auth"
-import { Route as IndexRouteImport } from "./routes/index"
-import { Route as DashboardEmployeeRouteImport } from "./routes/_dashboard/employee"
-import { Route as AuthSignInRouteImport } from "./routes/_auth/sign-in"
+import { Route as rootRouteImport } from './routes/__root'
+import { Route as DashboardRouteImport } from './routes/_dashboard'
+import { Route as AuthRouteImport } from './routes/_auth'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as DashboardCollaboratorRouteImport } from './routes/_dashboard/collaborator'
+import { Route as AuthSignUpRouteImport } from './routes/_auth/sign-up'
+import { Route as AuthSignInRouteImport } from './routes/_auth/sign-in'
 
 const DashboardRoute = DashboardRouteImport.update({
-  id: "/_dashboard",
+  id: '/_dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
-  id: "/_auth",
+  id: '/_auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
-  id: "/",
-  path: "/",
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardEmployeeRoute = DashboardEmployeeRouteImport.update({
-  id: "/employee",
-  path: "/employee",
+const DashboardCollaboratorRoute = DashboardCollaboratorRouteImport.update({
+  id: '/collaborator',
+  path: '/collaborator',
   getParentRoute: () => DashboardRoute,
 } as any)
+const AuthSignUpRoute = AuthSignUpRouteImport.update({
+  id: '/sign-up',
+  path: '/sign-up',
+  getParentRoute: () => AuthRoute,
+} as any)
 const AuthSignInRoute = AuthSignInRouteImport.update({
-  id: "/sign-in",
-  path: "/sign-in",
+  id: '/sign-in',
+  path: '/sign-in',
   getParentRoute: () => AuthRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  "/": typeof IndexRoute
-  "/sign-in": typeof AuthSignInRoute
-  "/employee": typeof DashboardEmployeeRoute
+  '/': typeof IndexRoute
+  '/sign-in': typeof AuthSignInRoute
+  '/sign-up': typeof AuthSignUpRoute
+  '/collaborator': typeof DashboardCollaboratorRoute
 }
 export interface FileRoutesByTo {
-  "/": typeof IndexRoute
-  "/sign-in": typeof AuthSignInRoute
-  "/employee": typeof DashboardEmployeeRoute
+  '/': typeof IndexRoute
+  '/sign-in': typeof AuthSignInRoute
+  '/sign-up': typeof AuthSignUpRoute
+  '/collaborator': typeof DashboardCollaboratorRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  "/": typeof IndexRoute
-  "/_auth": typeof AuthRouteWithChildren
-  "/_dashboard": typeof DashboardRouteWithChildren
-  "/_auth/sign-in": typeof AuthSignInRoute
-  "/_dashboard/employee": typeof DashboardEmployeeRoute
+  '/': typeof IndexRoute
+  '/_auth': typeof AuthRouteWithChildren
+  '/_dashboard': typeof DashboardRouteWithChildren
+  '/_auth/sign-in': typeof AuthSignInRoute
+  '/_auth/sign-up': typeof AuthSignUpRoute
+  '/_dashboard/collaborator': typeof DashboardCollaboratorRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: "/" | "/sign-in" | "/employee"
+  fullPaths: '/' | '/sign-in' | '/sign-up' | '/collaborator'
   fileRoutesByTo: FileRoutesByTo
-  to: "/" | "/sign-in" | "/employee"
+  to: '/' | '/sign-in' | '/sign-up' | '/collaborator'
   id:
-    | "__root__"
-    | "/"
-    | "/_auth"
-    | "/_dashboard"
-    | "/_auth/sign-in"
-    | "/_dashboard/employee"
+    | '__root__'
+    | '/'
+    | '/_auth'
+    | '/_dashboard'
+    | '/_auth/sign-in'
+    | '/_auth/sign-up'
+    | '/_dashboard/collaborator'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,40 +87,47 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRouteWithChildren
 }
 
-declare module "@tanstack/react-router" {
+declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    "/_dashboard": {
-      id: "/_dashboard"
-      path: ""
-      fullPath: "/"
+    '/_dashboard': {
+      id: '/_dashboard'
+      path: ''
+      fullPath: '/'
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
-    "/_auth": {
-      id: "/_auth"
-      path: ""
-      fullPath: "/"
+    '/_auth': {
+      id: '/_auth'
+      path: ''
+      fullPath: '/'
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    "/": {
-      id: "/"
-      path: "/"
-      fullPath: "/"
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    "/_dashboard/employee": {
-      id: "/_dashboard/employee"
-      path: "/employee"
-      fullPath: "/employee"
-      preLoaderRoute: typeof DashboardEmployeeRouteImport
+    '/_dashboard/collaborator': {
+      id: '/_dashboard/collaborator'
+      path: '/collaborator'
+      fullPath: '/collaborator'
+      preLoaderRoute: typeof DashboardCollaboratorRouteImport
       parentRoute: typeof DashboardRoute
     }
-    "/_auth/sign-in": {
-      id: "/_auth/sign-in"
-      path: "/sign-in"
-      fullPath: "/sign-in"
+    '/_auth/sign-up': {
+      id: '/_auth/sign-up'
+      path: '/sign-up'
+      fullPath: '/sign-up'
+      preLoaderRoute: typeof AuthSignUpRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/sign-in': {
+      id: '/_auth/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
       preLoaderRoute: typeof AuthSignInRouteImport
       parentRoute: typeof AuthRoute
     }
@@ -119,20 +136,22 @@ declare module "@tanstack/react-router" {
 
 interface AuthRouteChildren {
   AuthSignInRoute: typeof AuthSignInRoute
+  AuthSignUpRoute: typeof AuthSignUpRoute
 }
 
 const AuthRouteChildren: AuthRouteChildren = {
   AuthSignInRoute: AuthSignInRoute,
+  AuthSignUpRoute: AuthSignUpRoute,
 }
 
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
 interface DashboardRouteChildren {
-  DashboardEmployeeRoute: typeof DashboardEmployeeRoute
+  DashboardCollaboratorRoute: typeof DashboardCollaboratorRoute
 }
 
 const DashboardRouteChildren: DashboardRouteChildren = {
-  DashboardEmployeeRoute: DashboardEmployeeRoute,
+  DashboardCollaboratorRoute: DashboardCollaboratorRoute,
 }
 
 const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
