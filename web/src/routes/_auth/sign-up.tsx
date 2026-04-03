@@ -73,7 +73,7 @@ function SignUp() {
           <div className="flex gap-4">
             <FormField
               control={form.control}
-              name="firstName"
+              name="first_name"
               render={({ field, fieldState }) => (
                 <InputField
                   {...field}
@@ -86,7 +86,7 @@ function SignUp() {
             />
             <FormField
               control={form.control}
-              name="lastName"
+              name="last_name"
               render={({ field, fieldState }) => (
                 <InputField
                   {...field}

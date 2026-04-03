@@ -105,7 +105,10 @@ function SignIn() {
           <span className="text-muted-foreground">
             Don&apos;t have an account?{" "}
           </span>
-          <Link to="/" className="text-theme font-medium hover:underline">
+          <Link
+            to="/sign-up"
+            className="text-theme font-medium hover:underline"
+          >
             Create account
           </Link>
         </div>

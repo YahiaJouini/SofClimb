@@ -11,6 +11,7 @@ from app.core.security import (
     verify_token,
 )
 from app.database.models.user import User
+from app.database.models.enum import SystemRole
 from app.schemas.auth import TokenPair
 
 
@@ -75,6 +76,7 @@ class AuthService:
             password=hashed_password,
             first_name=first_name,
             last_name=last_name,
+            system_role=SystemRole.COLLABORATOR,
         )
 
         self.db.add(user)

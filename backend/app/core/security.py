@@ -1,7 +1,9 @@
 from datetime import datetime, timedelta
 from uuid import UUID
 import jwt
-from passlib.context import CryptContext
+from pwdlib import PasswordHash
+from pwdlib.hashers.argon2 import Argon2Hasher
+from pwdlib.hashers.bcrypt import BcryptHasher
 from pydantic import ValidationError
 
 from app.schemas.auth import Claims
@@ -17,8 +19,10 @@ class TokenType(str, Enum):
     ACCESS_TOKEN = "ACCESS_TOKEN"
 
 
-# set up hasing config
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+pwd_context = PasswordHash((
+    Argon2Hasher(),
+    BcryptHasher(),
+))
 
 
 def hash_password(password: str) -> str:
