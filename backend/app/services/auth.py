@@ -30,7 +30,7 @@ class AuthService:
 
         return user
 
-    async def login(self, email: str, password: str) -> TokenPair | None:
+    async def login(self, email: str, password: str) -> tuple[TokenPair, User] | None:
         user = await self.authenticate(email, password)
 
         if not user:
@@ -39,10 +39,9 @@ class AuthService:
         return TokenPair(
             access_token=generate_token(user, TokenType.ACCESS_TOKEN),
             refresh_token=generate_token(user, TokenType.REFRESH_TOKEN),
-            user=user,
-        )
+        ), user
 
-    async def refresh(self, refresh_token: str) -> TokenPair | None:
+    async def refresh(self, refresh_token: str) -> tuple[TokenPair, User] | None:
         claims = verify_token(refresh_token, TokenType.REFRESH_TOKEN)
 
         result = await self.db.execute(select(User).where(User.id == claims.user_id))
@@ -54,8 +53,7 @@ class AuthService:
         return TokenPair(
             access_token=generate_token(user, TokenType.ACCESS_TOKEN),
             refresh_token=generate_token(user, TokenType.REFRESH_TOKEN),
-            user=user,
-        )
+        ), user
 
     async def register(
         self,
@@ -63,7 +61,7 @@ class AuthService:
         password: str,
         first_name: str,
         last_name: str,
-    ) -> TokenPair:
+    ) -> tuple[TokenPair, User]:
         result = await self.db.execute(select(User).where(User.email == email))
         existing_user = result.scalar_one_or_none()
 
@@ -86,5 +84,4 @@ class AuthService:
         return TokenPair(
             access_token=generate_token(user, TokenType.ACCESS_TOKEN),
             refresh_token=generate_token(user, TokenType.REFRESH_TOKEN),
-            user=user,
-        )
+        ), user

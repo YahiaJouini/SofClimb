@@ -8,7 +8,6 @@ from app.schemas.auth import Claims
 from app.core.exceptions import InvalidTokenException
 
 from app.database.models import User
-from app.database.models.enum import SystemRole
 from .config import settings
 from enum import Enum
 
@@ -43,6 +42,7 @@ def generate_token(user: User, token_type: TokenType) -> str:
     claims = Claims(
         user_id=user.id,
         email=user.email,
+        system_role=user.system_role,
         iat=now,
         exp=now + expire,
     )

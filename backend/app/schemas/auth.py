@@ -25,12 +25,11 @@ class TokenResponse(BaseModel):
 class Claims(BaseModel):
     user_id: UUID
     email: str
+    system_role: str
     exp: datetime
     iat: datetime
 
 
 class TokenPair(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
     access_token: str
     refresh_token: str
-    user: UserResponse
