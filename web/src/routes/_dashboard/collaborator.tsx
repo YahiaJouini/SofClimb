@@ -4,6 +4,7 @@ export const Route = createFileRoute("/_dashboard/collaborator")({
   component: RouteComponent,
 })
 
+// secure route
 function RouteComponent() {
-  return <div>Hello Employee!</div>
+  return <div>Hello collaborator!</div>
 }

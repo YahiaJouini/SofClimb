@@ -1,13 +1,17 @@
-import { createFileRoute, Link } from "@tanstack/react-router"
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router"
 import { Lock, Mail } from "lucide-react"
 import Header from "@/components/auth/Header"
 import InputField from "@/components/global/InputField"
 import SubmitButton from "@/components/global/SubmitButton"
 import { Form, FormField } from "@/components/ui/form"
-import { INITIAL_VALUES, SignInSchema } from "@/schema/sign-in"
+import { INITIAL_VALUES, SignInSchema, type SignInType } from "@/schema/sign-in"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import type z from "zod"
+import { toast } from "sonner"
+import { useAuthStore } from "@/store/auth"
+import type { AuthResponse } from "@/types/auth"
+import { authClient } from "@/lib/axios"
+import axios from "axios"
 
 export const Route = createFileRoute("/_auth/sign-in")({
   component: SignIn,
@@ -20,8 +24,34 @@ function SignIn() {
     defaultValues: INITIAL_VALUES,
   })
 
-  const onSubmit = async (values: z.infer<typeof SignInSchema>) => {
-    console.log(values)
+  const { setAuth } = useAuthStore()
+  const navigate = useNavigate()
+
+  const onSubmit = async (values: SignInType) => {
+    toast.promise(
+      async () => {
+        const { data: res } = await authClient.post<AuthResponse>(
+          "/auth/login",
+          values,
+        )
+        setAuth({ accessToken: res.data.access_token, user: res.data.user })
+      },
+      {
+        loading: "Signing in...",
+        success: () => {
+          navigate({ to: "/collaborator" })
+          return "Signed in successfully"
+        },
+        error: (err: any) => {
+          if (axios.isAxiosError(err)) {
+            return (
+              err.response?.data?.error || "An error occurred during sign in"
+            )
+          }
+          return "An unexpected error occurred"
+        },
+      },
+    )
   }
 
   return (
