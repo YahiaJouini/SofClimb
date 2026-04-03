@@ -42,7 +42,7 @@ async def login(
     set_refresh_cookie(response,result.refresh_token)
 
     return ResponseSchema(
-        data=TokenResponse(access_token=result.access_token, token_type="bearer"),
+        data=TokenResponse(access_token=result.access_token, user=result.user),
         message="Login successful"
     )
 
@@ -60,7 +60,7 @@ async def register(
     set_refresh_cookie(response,result.refresh_token)
 
     return ResponseSchema(
-        data=TokenResponse(access_token=result.access_token, token_type="bearer"),
+        data=TokenResponse(access_token=result.access_token, user=result.user),
         message="Registration successful"
     )
 
@@ -82,6 +82,6 @@ async def refresh(
     set_refresh_cookie(response,result.refresh_token)
 
     return ResponseSchema(
-        data=TokenResponse(access_token=result.access_token, token_type="bearer"),
+        data=TokenResponse(access_token=result.access_token, user=result.user),
         message="Token refreshed successfully"
     )
