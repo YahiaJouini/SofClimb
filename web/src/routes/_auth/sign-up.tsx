@@ -1,7 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router"
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Lock, Mail, User } from "lucide-react"
-import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import Header from "@/components/auth/Header"
@@ -9,19 +8,51 @@ import InputField from "@/components/global/InputField"
 import SubmitButton from "@/components/global/SubmitButton"
 import { Form, FormField } from "../../components/ui/form"
 import { INITIAL_VALUES, SignUpSchema, type SignUpType } from "@/schema/sign-up"
+import axios from "axios"
+import { useAuthStore } from "@/store/auth"
+import type { AuthResponse } from "@/types/auth"
+import { authClient } from "@/lib/axios"
 
 export const Route = createFileRoute("/_auth/sign-up")({
   component: SignUp,
 })
+
 function SignUp() {
+  const { setAuth } = useAuthStore()
+  const navigate = useNavigate()
   const form = useForm({
     mode: "onSubmit",
     resolver: zodResolver(SignUpSchema),
     defaultValues: INITIAL_VALUES,
   })
-  const [isSubmitting, setIsSubmitting] = useState(false)
 
-  const onSubmit = async (values: SignUpType) => { }
+  const onSubmit = async (values: SignUpType) => {
+    toast.promise(
+      async () => {
+        const { data: res } = await authClient.post<AuthResponse>(
+          "/auth/register",
+          values,
+        )
+        setAuth({ accessToken: res.data.access_token, user: res.data.user })
+      },
+      {
+        loading: "Creating account...",
+        success: () => {
+          navigate({ to: "/collaborator" })
+          return "Account created successfully"
+        },
+        error: (err: any) => {
+          if (axios.isAxiosError(err)) {
+            return (
+              err.response?.data?.error ||
+              "An error occurred during account creation"
+            )
+          }
+          return "An unexpected error occurred"
+        },
+      },
+    )
+  }
 
   return (
     <Form {...form}>
@@ -102,7 +133,7 @@ function SignUp() {
         <SubmitButton
           text="Create Account"
           disabled={!form.formState.isValid}
-          loading={isSubmitting}
+          loading={form.formState.isSubmitting}
         />
 
         <div className="text-center text-sm">

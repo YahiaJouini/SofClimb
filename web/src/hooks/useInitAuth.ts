@@ -1,22 +1,19 @@
-// hooks/useInitAuth.ts
 import axios from "axios"
 import { useEffect } from "react"
 import { useAuthStore } from "@/store/auth"
 import { ENV } from "@/config/env"
-import type { TokenResponse } from "@/types/global"
+import type { AuthResponse } from "@/types/auth"
 
 export function useInitAuth() {
-  const { setAccessToken, setInitialized } = useAuthStore()
+  const { setAuth, clearAuth, setInitialized } = useAuthStore()
 
   useEffect(() => {
     axios
-      .post<TokenResponse>(
-        `${ENV.API_URL}/token`,
-        {},
-        { withCredentials: true },
+      .post<AuthResponse>(`${ENV.API_URL}/token`, {}, { withCredentials: true })
+      .then(({ data: res }) =>
+        setAuth({ accessToken: res.data.access_token, user: res.data.user }),
       )
-      .then(({ data: res }) => setAccessToken(res.data.access_token))
-      .catch(() => setAccessToken(null)) // no valid cookie, not logged in
+      .catch(() => clearAuth())
       .finally(() => setInitialized())
   }, [])
 }

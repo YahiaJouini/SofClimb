@@ -1,17 +1,21 @@
-// lib/axios.ts
 import axios from "axios"
 import { useAuthStore } from "@/store/auth"
 import { ENV } from "@/config/env"
-import type { TokenResponse } from "@/types/global"
+import type { AuthResponse } from "@/types/auth"
 
-const axiosInstance = axios.create({
+export const authClient = axios.create({
+  baseURL: ENV.API_URL,
+  withCredentials: true,
+})
+
+export const apiClient = axios.create({
   baseURL: ENV.API_URL,
   withCredentials: true,
 })
 
 let refreshPromise: Promise<string> | null = null
 
-axiosInstance.interceptors.request.use((config) => {
+apiClient.interceptors.request.use((config) => {
   const token = useAuthStore.getState().accessToken
   if (token) {
     config.headers["Authorization"] = `Bearer ${token}`
@@ -19,44 +23,37 @@ axiosInstance.interceptors.request.use((config) => {
   return config
 })
 
-axiosInstance.interceptors.response.use(
+apiClient.interceptors.response.use(
   (res) => res,
   async (error) => {
     const originalRequest = error.config
-
     if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true
-
       try {
-        // if a refresh is already in flight, wait for it instead of firing another
         if (!refreshPromise) {
-          // plain axios instance to avoid recursive 401 loop
-          refreshPromise = axios
-            .post<TokenResponse>(
-              `${ENV.API_URL}/token`,
-              {},
-              { withCredentials: true },
-            )
+          refreshPromise = authClient
+            .post<AuthResponse>("/token", {})
             .then(({ data: res }) => {
-              useAuthStore.getState().setAccessToken(res.data.access_token)
+              useAuthStore.getState().setAuth({
+                accessToken: res.data.access_token,
+                user: res.data.user,
+              })
               return res.data.access_token
             })
             .finally(() => {
-              refreshPromise = null // clear lock when done
+              refreshPromise = null
             })
         }
-
         const newToken = await refreshPromise
         originalRequest.headers["Authorization"] = `Bearer ${newToken}`
-        return axiosInstance(originalRequest)
+        return apiClient(originalRequest)
       } catch (err) {
-        useAuthStore.getState().setAccessToken(null)
+        useAuthStore.getState().clearAuth()
         return Promise.reject(err)
       }
     }
-
     return Promise.reject(error)
   },
 )
 
-export default axiosInstance
+export default apiClient

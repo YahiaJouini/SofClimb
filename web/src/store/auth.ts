@@ -1,15 +1,17 @@
+import { authClient } from "@/lib/axios"
+import type { AuthState } from "@/types/auth"
 import { create } from "zustand"
-
-type AuthState = {
-  accessToken: string | null
-  isInitialized: boolean
-  setAccessToken: (token: string | null) => void
-  setInitialized: () => void
-}
 
 export const useAuthStore = create<AuthState>((set) => ({
   accessToken: null,
+  user: null,
   isInitialized: false,
-  setAccessToken: (token) => set({ accessToken: token }),
+  setAuth: ({ accessToken, user }) =>
+    set({ accessToken, user, isInitialized: true }),
+  clearAuth: () => set({ accessToken: null, user: null }),
   setInitialized: () => set({ isInitialized: true }),
+  logout: async () => {
+    await authClient.post("/auth/logout")
+    set({ accessToken: null, user: null })
+  },
 }))

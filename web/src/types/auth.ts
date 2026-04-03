@@ -1,13 +1,17 @@
+import type { ApiResponse } from "./global"
 import type { User } from "./user"
 
 export type AuthState = {
-  user: User | null
-  isLoading: boolean
-  logout: () => Promise<void>
-  setAccessToken: (token: string | null) => void
   accessToken: string | null
+  user: User | null
+  isInitialized: boolean
+  setAuth: (auth: { accessToken: string; user: User }) => void
+  clearAuth: () => void
+  setInitialized: () => void
+  logout: () => void
 }
 
-export type AuthResponse = {
-  accessToken: string
-}
+export type AuthResponse = ApiResponse<{
+  access_token: string
+  user: User
+}>
