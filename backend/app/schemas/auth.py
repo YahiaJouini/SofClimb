@@ -1,7 +1,8 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, ConfigDict, EmailStr
 from datetime import datetime
 from uuid import UUID
 from app.database.models.enum import SystemRole
+from app.schemas.user import UserResponse
 
 
 class LoginRequest(BaseModel):
@@ -18,7 +19,7 @@ class RegisterRequest(BaseModel):
 
 class TokenResponse(BaseModel):
     access_token: str
-    token_type: str = "bearer"
+    user: UserResponse
 
 
 class Claims(BaseModel):
@@ -29,6 +30,7 @@ class Claims(BaseModel):
 
 
 class TokenPair(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
     access_token: str
     refresh_token: str
-    token_type: str = "bearer"
+    user: UserResponse

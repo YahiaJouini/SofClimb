@@ -39,6 +39,7 @@ class AuthService:
         return TokenPair(
             access_token=generate_token(user, TokenType.ACCESS_TOKEN),
             refresh_token=generate_token(user, TokenType.REFRESH_TOKEN),
+            user=user,
         )
 
     async def refresh(self, refresh_token: str) -> TokenPair | None:
@@ -53,6 +54,7 @@ class AuthService:
         return TokenPair(
             access_token=generate_token(user, TokenType.ACCESS_TOKEN),
             refresh_token=generate_token(user, TokenType.REFRESH_TOKEN),
+            user=user,
         )
 
     async def register(
@@ -84,4 +86,5 @@ class AuthService:
         return TokenPair(
             access_token=generate_token(user, TokenType.ACCESS_TOKEN),
             refresh_token=generate_token(user, TokenType.REFRESH_TOKEN),
+            user=user,
         )
