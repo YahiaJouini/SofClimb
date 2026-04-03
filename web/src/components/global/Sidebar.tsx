@@ -1,71 +1,19 @@
-import { useAuth } from "@/context/auth"
 import { cn } from "@/lib/utils"
 import { Link } from "@tanstack/react-router"
 import { ChevronLeft, ChevronRight, LogOut } from "lucide-react"
 import { useState } from "react"
-import { Skeleton } from "@/components/ui/skeleton"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { DASHBOARD_LINKS } from "@/lib/navigation"
+import { useAuthStore } from "@/store/auth"
 
 export function Sidebar() {
-  const { user, logout, isLoading } = useAuth()
+  const { user, logout } = useAuthStore()
   const [isOpen, setIsOpen] = useState(true)
 
   const asideClasses = cn(
     "text-muted-foreground border-border bg-card fixed top-0 left-0 flex h-screen flex-col border-r transition-all duration-300 ease-in-out z-50 overflow-hidden",
     isOpen ? "w-64" : "w-20",
   )
-
-  if (isLoading) {
-    return (
-      <>
-        <aside className={asideClasses}>
-          <div className="border-border flex min-h-18.25 items-center justify-between border-b px-4 py-4">
-            <Skeleton
-              className={cn(
-                "h-6 transition-all",
-                isOpen ? "w-32" : "w-0 opacity-0",
-              )}
-            />
-            <div className="p-1.5">
-              <Skeleton className="h-6 w-6 rounded-md" />
-            </div>
-          </div>
-          <div className="flex flex-1 flex-col gap-2 px-3 py-6">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="flex items-center gap-3 px-4 py-3">
-                <Skeleton className="h-5 w-5 shrink-0" />
-                <Skeleton
-                  className={cn(
-                    "h-4 transition-all",
-                    isOpen ? "w-24" : "w-0 opacity-0",
-                  )}
-                />
-              </div>
-            ))}
-          </div>
-          <div className="border-border border-t p-4">
-            <div className="flex items-center gap-3 px-2">
-              <Skeleton className="h-10 w-10 shrink-0 rounded-full" />
-              <div
-                className={cn(
-                  "space-y-2 transition-all",
-                  isOpen ? "w-24" : "w-0 opacity-0",
-                )}
-              >
-                <Skeleton className="h-3 w-full" />
-                <Skeleton className="h-2 w-2/3" />
-              </div>
-            </div>
-          </div>
-        </aside>
-        <div
-          className="transition-all duration-300"
-          style={{ width: isOpen ? "16rem" : "5rem" }}
-        />
-      </>
-    )
-  }
 
   if (!user) return null
   const items = DASHBOARD_LINKS["employee"] || []
@@ -134,10 +82,10 @@ export function Sidebar() {
             )}
           >
             <Avatar className="h-10 w-10 shrink-0">
-              <AvatarImage src={user?.image} alt={user?.firstName} />
+              <AvatarImage src={user?.image_url} alt={user?.first_name} />
               <AvatarFallback>
-                {user?.firstName?.[0]}
-                {user?.lastName?.[0]}
+                {user.first_name[0]}
+                {user.last_name[0]}
               </AvatarFallback>
             </Avatar>
             <div
@@ -147,10 +95,10 @@ export function Sidebar() {
               )}
             >
               <span className="text-foreground text-sm font-medium">
-                {user?.firstName} {user?.lastName}
+                {user?.first_name} {user.last_name}
               </span>
               <span className="text-muted-foreground text-xs capitalize">
-                {user?.role}
+                {user?.system_role}
               </span>
             </div>
           </div>
