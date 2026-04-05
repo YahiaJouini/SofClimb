@@ -39,3 +39,18 @@ class InvalidFileType(HTTPException):
 class FileTooLargeException(HTTPException):
     def __init__(self, detail="File too large"):
         super().__init__(status_code=status.HTTP_400_BAD_REQUEST, detail=detail)
+
+
+class CollaboratorNotFoundException(HTTPException):
+    def __init__(self, detail="Collaborator profile not found"):
+        super().__init__(status_code=status.HTTP_404_NOT_FOUND, detail=detail)
+
+
+class SkillNotFoundException(HTTPException):
+    def __init__(self, detail="Skill not found"):
+        super().__init__(status_code=status.HTTP_404_NOT_FOUND, detail=detail)
+
+
+class SkillAlreadyAssignedException(HTTPException):
+    def __init__(self, detail="Skill already assigned"):
+        super().__init__(status_code=status.HTTP_400_BAD_REQUEST, detail=detail)
