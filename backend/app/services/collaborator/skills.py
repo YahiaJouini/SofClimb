@@ -20,7 +20,7 @@ class CollaboratorSkillsService:
 
     async def _get_collaborator(self, user_id: UUID) -> Collaborator:
         result = await self.db.execute(
-            select(Collaborator).where(Collaborator.user_id == user_id)
+            select(Collaborator).where(Collaborator.id == user_id)
         )
         collaborator = result.scalar_one_or_none()
 

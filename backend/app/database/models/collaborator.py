@@ -1,7 +1,7 @@
 from datetime import datetime
 import uuid
 from typing import TYPE_CHECKING, Optional, List
-from sqlalchemy import CheckConstraint, Text, UUID, Integer, ForeignKey, TIMESTAMP, func, Date
+from sqlalchemy import Boolean, CheckConstraint, Text, UUID, Integer, ForeignKey, TIMESTAMP, func, Date
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from ..database import Base
@@ -15,11 +15,17 @@ if TYPE_CHECKING:
 class Collaborator(Base):
     __tablename__ = "collaborators"
 
-    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), unique=True, nullable=False)
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("users.id", ondelete="CASCADE", onupdate="CASCADE"),
+        primary_key=True,
+    )
     current_position_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("positions.id"), nullable=False)
     bio: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     years_of_experience: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+    is_profile_public: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true", nullable=False)
+    cv_url: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    is_cv_public: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false", nullable=False)
 
     user: Mapped["User"] = relationship(back_populates="collaborator", lazy="raise")
     current_position: Mapped["Position"] = relationship(
