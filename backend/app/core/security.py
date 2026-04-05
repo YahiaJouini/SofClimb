@@ -1,5 +1,4 @@
 from datetime import datetime, timedelta
-from uuid import UUID
 import jwt
 from pwdlib import PasswordHash
 from pwdlib.hashers.argon2 import Argon2Hasher
@@ -19,10 +18,12 @@ class TokenType(str, Enum):
     ACCESS_TOKEN = "ACCESS_TOKEN"
 
 
-pwd_context = PasswordHash((
-    Argon2Hasher(),
-    BcryptHasher(),
-))
+pwd_context = PasswordHash(
+    (
+        Argon2Hasher(),
+        BcryptHasher(),
+    )
+)
 
 
 def hash_password(password: str) -> str:
@@ -52,7 +53,10 @@ def generate_token(user: User, token_type: TokenType) -> str:
     )
 
     payload = claims.model_dump()
-
+    payload["user_id"] = str(payload["user_id"])
+    payload["iat"] = int(payload["iat"].timestamp())
+    payload["exp"] = int(payload["exp"].timestamp())
+    
     token = jwt.encode(payload, secret, algorithm=settings.ALGORITHM)
     return token
 

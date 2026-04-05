@@ -1,12 +1,18 @@
+from pathlib import Path
+
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
+from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.routers.router import v1_router
 from app.schemas.response import ResponseSchema
 from app.core.config import settings
 from app.api.middleware.security_headers import SecurityHeadersMiddleware
+
+UPLOADS_DIR = Path("uploads")
+UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 
 API_VERSION = "v1"
 
@@ -58,3 +64,4 @@ app.add_middleware(
 
 app.add_middleware(SecurityHeadersMiddleware)
 app.include_router(v1_router, prefix=f"/api/{API_VERSION}")
+app.mount("/files", StaticFiles(directory=UPLOADS_DIR), name="uploads")
