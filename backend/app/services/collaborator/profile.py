@@ -1,0 +1,128 @@
+import io
+import os
+from uuid import UUID
+
+from fastapi import UploadFile
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import joinedload
+
+from app.core.exceptions import CollaboratorNotFoundException
+from app.database.models.collaborator import Collaborator
+from app.schemas.collaborator import CollaboratorMeOut, CvOut
+from app.services.upload import UploadService
+
+
+class CollaboratorProfileService:
+    def __init__(self, db: AsyncSession):
+        self.db = db
+
+    async def _get_collaborator(self, user_id: UUID) -> Collaborator:
+        result = await self.db.execute(
+            select(Collaborator).where(Collaborator.id == user_id)
+        )
+        collaborator = result.scalar_one_or_none()
+
+        if not collaborator:
+            raise CollaboratorNotFoundException()
+
+        return collaborator
+
+    async def get_me(self, user_id: UUID) -> CollaboratorMeOut:
+        result = await self.db.execute(
+            select(Collaborator)
+            .options(joinedload(Collaborator.user))
+            .where(Collaborator.id == user_id)
+        )
+        collaborator = result.scalar_one_or_none()
+
+        if not collaborator:
+            raise CollaboratorNotFoundException()
+
+        user = collaborator.user
+
+        return CollaboratorMeOut(
+            id=user.id,
+            email=user.email,
+            first_name=user.first_name,
+            last_name=user.last_name,
+            image_url=user.image_url,
+            system_role=user.system_role,
+            bio=collaborator.bio,
+            years_of_experience=collaborator.years_of_experience,
+            is_profile_public=collaborator.is_profile_public,
+            cv_url=collaborator.cv_url,
+            is_cv_public=collaborator.is_cv_public,
+        )
+
+    async def update_me(self, user_id: UUID, update_data: dict) -> CollaboratorMeOut:
+        collaborator = await self._get_collaborator(user_id)
+
+        for key, value in update_data.items():
+            setattr(collaborator, key, value)
+
+        await self.db.commit()
+        await self.db.refresh(collaborator)
+
+        return await self.get_me(user_id)
+
+    async def update_privacy(self, user_id: UUID, is_profile_public: bool) -> CollaboratorMeOut:
+        collaborator = await self._get_collaborator(user_id)
+
+        collaborator.is_profile_public = is_profile_public
+        await self.db.commit()
+        await self.db.refresh(collaborator)
+
+        return await self.get_me(user_id)
+
+    async def upload_cv(self, user_id: UUID, file: UploadFile) -> CvOut:
+        collaborator = await self._get_collaborator(user_id)
+
+        contents = await file.read()
+        upload_service = UploadService()
+
+        result = upload_service.save_file(
+            file_stream=io.BytesIO(contents),
+            original_filename=file.filename,
+            content_type=file.content_type,
+            size=len(contents),
+            user_id=str(user_id),
+        )
+
+        # Delete old CV file if one exists
+        if collaborator.cv_url:
+            old_path = collaborator.cv_url.lstrip("/")
+            if os.path.exists(old_path):
+                os.remove(old_path)
+
+        collaborator.cv_url = result.url
+        await self.db.commit()
+        await self.db.refresh(collaborator)
+
+        return CvOut(
+            cv_url=collaborator.cv_url,
+            is_cv_public=collaborator.is_cv_public,
+        )
+
+    async def delete_cv(self, user_id: UUID) -> None:
+        collaborator = await self._get_collaborator(user_id)
+
+        if collaborator.cv_url:
+            old_path = collaborator.cv_url.lstrip("/")
+            if os.path.exists(old_path):
+                os.remove(old_path)
+
+        collaborator.cv_url = None
+        await self.db.commit()
+
+    async def update_cv_privacy(self, user_id: UUID, is_cv_public: bool) -> CvOut:
+        collaborator = await self._get_collaborator(user_id)
+
+        collaborator.is_cv_public = is_cv_public
+        await self.db.commit()
+        await self.db.refresh(collaborator)
+
+        return CvOut(
+            cv_url=collaborator.cv_url,
+            is_cv_public=collaborator.is_cv_public,
+        )
