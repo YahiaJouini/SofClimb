@@ -3,6 +3,11 @@ from .position import Position
 from .skill import Skill
 from .project import Project, ProjectRole
 from .collaborator import Collaborator, CollaboratorSkill, CollaboratorPosition, ProjectAssignment
+from .contact_info import ContactInformation
+from .work_experience import WorkExperience
+from .education import Education
+from .training import Training
+from .certification import Certification
 
 __all__ = [
     "User",
@@ -13,5 +18,10 @@ __all__ = [
     "Collaborator",
     "CollaboratorSkill",
     "CollaboratorPosition",
-    "ProjectAssignment"
+    "ProjectAssignment",
+    "ContactInformation",
+    "WorkExperience",
+    "Education",
+    "Training",
+    "Certification"
 ]
