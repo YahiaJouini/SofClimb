@@ -38,7 +38,7 @@ function SignUp() {
       {
         loading: "Creating account...",
         success: () => {
-          navigate({ to: "/collaborator" })
+          navigate({ to: "/collaborator/overview" })
           return "Account created successfully"
         },
         error: (err: any) => {

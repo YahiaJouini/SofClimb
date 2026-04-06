@@ -9,15 +9,25 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as DashboardRouteImport } from './routes/_dashboard'
+import { Route as UnauthorizedRouteImport } from './routes/unauthorized'
+import { Route as ProtectedRouteImport } from './routes/_protected'
 import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as DashboardCollaboratorRouteImport } from './routes/_dashboard/collaborator'
+import { Route as ProtectedHrRouteImport } from './routes/_protected/_hr'
+import { Route as ProtectedCollaboratorRouteImport } from './routes/_protected/_collaborator'
 import { Route as AuthSignUpRouteImport } from './routes/_auth/sign-up'
 import { Route as AuthSignInRouteImport } from './routes/_auth/sign-in'
+import { Route as ProtectedHrHrUsersRouteImport } from './routes/_protected/_hr/hr/users'
+import { Route as ProtectedHrHrOverviewRouteImport } from './routes/_protected/_hr/hr/overview'
+import { Route as ProtectedCollaboratorCollaboratorOverviewRouteImport } from './routes/_protected/_collaborator/collaborator/overview'
 
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/_dashboard',
+const UnauthorizedRoute = UnauthorizedRouteImport.update({
+  id: '/unauthorized',
+  path: '/unauthorized',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProtectedRoute = ProtectedRouteImport.update({
+  id: '/_protected',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -29,10 +39,13 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardCollaboratorRoute = DashboardCollaboratorRouteImport.update({
-  id: '/collaborator',
-  path: '/collaborator',
-  getParentRoute: () => DashboardRoute,
+const ProtectedHrRoute = ProtectedHrRouteImport.update({
+  id: '/_hr',
+  getParentRoute: () => ProtectedRoute,
+} as any)
+const ProtectedCollaboratorRoute = ProtectedCollaboratorRouteImport.update({
+  id: '/_collaborator',
+  getParentRoute: () => ProtectedRoute,
 } as any)
 const AuthSignUpRoute = AuthSignUpRouteImport.update({
   id: '/sign-up',
@@ -44,56 +57,110 @@ const AuthSignInRoute = AuthSignInRouteImport.update({
   path: '/sign-in',
   getParentRoute: () => AuthRoute,
 } as any)
+const ProtectedHrHrUsersRoute = ProtectedHrHrUsersRouteImport.update({
+  id: '/hr/users',
+  path: '/hr/users',
+  getParentRoute: () => ProtectedHrRoute,
+} as any)
+const ProtectedHrHrOverviewRoute = ProtectedHrHrOverviewRouteImport.update({
+  id: '/hr/overview',
+  path: '/hr/overview',
+  getParentRoute: () => ProtectedHrRoute,
+} as any)
+const ProtectedCollaboratorCollaboratorOverviewRoute =
+  ProtectedCollaboratorCollaboratorOverviewRouteImport.update({
+    id: '/collaborator/overview',
+    path: '/collaborator/overview',
+    getParentRoute: () => ProtectedCollaboratorRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/unauthorized': typeof UnauthorizedRoute
   '/sign-in': typeof AuthSignInRoute
   '/sign-up': typeof AuthSignUpRoute
-  '/collaborator': typeof DashboardCollaboratorRoute
+  '/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
+  '/hr/overview': typeof ProtectedHrHrOverviewRoute
+  '/hr/users': typeof ProtectedHrHrUsersRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/unauthorized': typeof UnauthorizedRoute
   '/sign-in': typeof AuthSignInRoute
   '/sign-up': typeof AuthSignUpRoute
-  '/collaborator': typeof DashboardCollaboratorRoute
+  '/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
+  '/hr/overview': typeof ProtectedHrHrOverviewRoute
+  '/hr/users': typeof ProtectedHrHrUsersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_auth': typeof AuthRouteWithChildren
-  '/_dashboard': typeof DashboardRouteWithChildren
+  '/_protected': typeof ProtectedRouteWithChildren
+  '/unauthorized': typeof UnauthorizedRoute
   '/_auth/sign-in': typeof AuthSignInRoute
   '/_auth/sign-up': typeof AuthSignUpRoute
-  '/_dashboard/collaborator': typeof DashboardCollaboratorRoute
+  '/_protected/_collaborator': typeof ProtectedCollaboratorRouteWithChildren
+  '/_protected/_hr': typeof ProtectedHrRouteWithChildren
+  '/_protected/_collaborator/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
+  '/_protected/_hr/hr/overview': typeof ProtectedHrHrOverviewRoute
+  '/_protected/_hr/hr/users': typeof ProtectedHrHrUsersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sign-in' | '/sign-up' | '/collaborator'
+  fullPaths:
+    | '/'
+    | '/unauthorized'
+    | '/sign-in'
+    | '/sign-up'
+    | '/collaborator/overview'
+    | '/hr/overview'
+    | '/hr/users'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sign-in' | '/sign-up' | '/collaborator'
+  to:
+    | '/'
+    | '/unauthorized'
+    | '/sign-in'
+    | '/sign-up'
+    | '/collaborator/overview'
+    | '/hr/overview'
+    | '/hr/users'
   id:
     | '__root__'
     | '/'
     | '/_auth'
-    | '/_dashboard'
+    | '/_protected'
+    | '/unauthorized'
     | '/_auth/sign-in'
     | '/_auth/sign-up'
-    | '/_dashboard/collaborator'
+    | '/_protected/_collaborator'
+    | '/_protected/_hr'
+    | '/_protected/_collaborator/collaborator/overview'
+    | '/_protected/_hr/hr/overview'
+    | '/_protected/_hr/hr/users'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRouteWithChildren
-  DashboardRoute: typeof DashboardRouteWithChildren
+  ProtectedRoute: typeof ProtectedRouteWithChildren
+  UnauthorizedRoute: typeof UnauthorizedRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/_dashboard': {
-      id: '/_dashboard'
+    '/unauthorized': {
+      id: '/unauthorized'
+      path: '/unauthorized'
+      fullPath: '/unauthorized'
+      preLoaderRoute: typeof UnauthorizedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_protected': {
+      id: '/_protected'
       path: ''
       fullPath: '/'
-      preLoaderRoute: typeof DashboardRouteImport
+      preLoaderRoute: typeof ProtectedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_auth': {
@@ -110,12 +177,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_dashboard/collaborator': {
-      id: '/_dashboard/collaborator'
-      path: '/collaborator'
-      fullPath: '/collaborator'
-      preLoaderRoute: typeof DashboardCollaboratorRouteImport
-      parentRoute: typeof DashboardRoute
+    '/_protected/_hr': {
+      id: '/_protected/_hr'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof ProtectedHrRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
+    '/_protected/_collaborator': {
+      id: '/_protected/_collaborator'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof ProtectedCollaboratorRouteImport
+      parentRoute: typeof ProtectedRoute
     }
     '/_auth/sign-up': {
       id: '/_auth/sign-up'
@@ -130,6 +204,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/sign-in'
       preLoaderRoute: typeof AuthSignInRouteImport
       parentRoute: typeof AuthRoute
+    }
+    '/_protected/_hr/hr/users': {
+      id: '/_protected/_hr/hr/users'
+      path: '/hr/users'
+      fullPath: '/hr/users'
+      preLoaderRoute: typeof ProtectedHrHrUsersRouteImport
+      parentRoute: typeof ProtectedHrRoute
+    }
+    '/_protected/_hr/hr/overview': {
+      id: '/_protected/_hr/hr/overview'
+      path: '/hr/overview'
+      fullPath: '/hr/overview'
+      preLoaderRoute: typeof ProtectedHrHrOverviewRouteImport
+      parentRoute: typeof ProtectedHrRoute
+    }
+    '/_protected/_collaborator/collaborator/overview': {
+      id: '/_protected/_collaborator/collaborator/overview'
+      path: '/collaborator/overview'
+      fullPath: '/collaborator/overview'
+      preLoaderRoute: typeof ProtectedCollaboratorCollaboratorOverviewRouteImport
+      parentRoute: typeof ProtectedCollaboratorRoute
     }
   }
 }
@@ -146,22 +241,53 @@ const AuthRouteChildren: AuthRouteChildren = {
 
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
-interface DashboardRouteChildren {
-  DashboardCollaboratorRoute: typeof DashboardCollaboratorRoute
+interface ProtectedCollaboratorRouteChildren {
+  ProtectedCollaboratorCollaboratorOverviewRoute: typeof ProtectedCollaboratorCollaboratorOverviewRoute
 }
 
-const DashboardRouteChildren: DashboardRouteChildren = {
-  DashboardCollaboratorRoute: DashboardCollaboratorRoute,
+const ProtectedCollaboratorRouteChildren: ProtectedCollaboratorRouteChildren = {
+  ProtectedCollaboratorCollaboratorOverviewRoute:
+    ProtectedCollaboratorCollaboratorOverviewRoute,
 }
 
-const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
-  DashboardRouteChildren,
+const ProtectedCollaboratorRouteWithChildren =
+  ProtectedCollaboratorRoute._addFileChildren(
+    ProtectedCollaboratorRouteChildren,
+  )
+
+interface ProtectedHrRouteChildren {
+  ProtectedHrHrOverviewRoute: typeof ProtectedHrHrOverviewRoute
+  ProtectedHrHrUsersRoute: typeof ProtectedHrHrUsersRoute
+}
+
+const ProtectedHrRouteChildren: ProtectedHrRouteChildren = {
+  ProtectedHrHrOverviewRoute: ProtectedHrHrOverviewRoute,
+  ProtectedHrHrUsersRoute: ProtectedHrHrUsersRoute,
+}
+
+const ProtectedHrRouteWithChildren = ProtectedHrRoute._addFileChildren(
+  ProtectedHrRouteChildren,
+)
+
+interface ProtectedRouteChildren {
+  ProtectedCollaboratorRoute: typeof ProtectedCollaboratorRouteWithChildren
+  ProtectedHrRoute: typeof ProtectedHrRouteWithChildren
+}
+
+const ProtectedRouteChildren: ProtectedRouteChildren = {
+  ProtectedCollaboratorRoute: ProtectedCollaboratorRouteWithChildren,
+  ProtectedHrRoute: ProtectedHrRouteWithChildren,
+}
+
+const ProtectedRouteWithChildren = ProtectedRoute._addFileChildren(
+  ProtectedRouteChildren,
 )
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRouteWithChildren,
-  DashboardRoute: DashboardRouteWithChildren,
+  ProtectedRoute: ProtectedRouteWithChildren,
+  UnauthorizedRoute: UnauthorizedRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

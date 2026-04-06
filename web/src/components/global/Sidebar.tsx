@@ -10,13 +10,14 @@ export function Sidebar() {
   const { user, logout } = useAuthStore()
   const [isOpen, setIsOpen] = useState(true)
 
+  if (!user) return null
+
   const asideClasses = cn(
     "text-muted-foreground border-border bg-card fixed top-0 left-0 flex h-screen flex-col border-r transition-all duration-300 ease-in-out z-50 overflow-hidden",
     isOpen ? "w-64" : "w-20",
   )
 
-  if (!user) return null
-  const items = DASHBOARD_LINKS["employee"] || []
+  const items = DASHBOARD_LINKS[user.system_role]
 
   return (
     <>
@@ -29,7 +30,7 @@ export function Sidebar() {
               isOpen ? "mr-2 w-auto opacity-100" : "w-0 opacity-0",
             )}
           >
-            CareFlow
+            Sofclimb
           </Link>
           <button
             onClick={() => setIsOpen(!isOpen)}
@@ -47,7 +48,7 @@ export function Sidebar() {
             const Icon = item.icon
             return (
               <Link
-                to={item.href as any}
+                to={item.href}
                 key={item.href}
                 className={cn(
                   "text-foreground hover:bg-accent hover:text-accent-foreground flex items-center rounded-lg px-4 py-3 text-sm font-semibold transition-all",

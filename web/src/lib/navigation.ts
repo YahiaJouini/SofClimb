@@ -1,25 +1,22 @@
 import type { Role } from "@/types/user"
+import type { LinkProps } from "@tanstack/react-router"
 import { Home, LayoutDashboard, Scroll, Settings, Users } from "lucide-react"
 
 export type SidebarLink = {
   label: string
-  href: string
+  href: LinkProps["to"]
   icon: any
 }
 
 export const DASHBOARD_LINKS: Record<Role, SidebarLink[]> = {
-  employee: [
-    { label: "Overview", href: "/dashboard/employee", icon: Home },
-    { label: "Profile", href: "/dashboard/settings/profile", icon: Settings },
-  ],
-  manager: [
-    { label: "Overview", href: "/dashboard/manager", icon: Home },
-    { label: "Profile", href: "/dashboard/settings/profile", icon: Settings },
+  collaborator: [
+    { label: "Overview", href: "/collaborator/overview", icon: Home },
+    { label: "Profile", href: "/collaborator/overview", icon: Settings },
   ],
   hr: [
-    { label: "Overview", href: "/dashboard/hr", icon: LayoutDashboard },
-    { label: "Users", href: "/dashboard/hr/users", icon: Users },
-    { label: "Logs", href: "/dashboard/hr/logs", icon: Scroll },
-    { label: "Profile", href: "/dashboard/settings/profile", icon: Settings },
+    { label: "Overview", href: "/hr/overview", icon: LayoutDashboard },
+    { label: "Users", href: "/hr/overview", icon: Users },
+    { label: "Logs", href: "/hr/overview", icon: Scroll },
+    { label: "Profile", href: "/hr/overview", icon: Settings },
   ],
 }

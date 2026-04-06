@@ -1,19 +1,18 @@
-import { useInitAuth } from "@/hooks/useInitAuth"
+// routes/__root.tsx
+import { initAuth } from "@/lib/initAuth"
 import QueryProvider from "@/lib/queryClient"
 import { useAuthStore } from "@/store/auth"
 import { createRootRoute, Outlet } from "@tanstack/react-router"
 
-const RootLayout = () => (
-  <QueryProvider>
-    <AuthGate />
-  </QueryProvider>
-)
-
-const AuthGate = () => {
-  useInitAuth()
-  const isInitialized = useAuthStore((s) => s.isInitialized)
-  if (!isInitialized) return <div>Loading...</div>
-  return <Outlet />
-}
-
-export const Route = createRootRoute({ component: RootLayout })
+export const Route = createRootRoute({
+  beforeLoad: async () => {
+    if (!useAuthStore.getState().isInitialized) {
+      await initAuth()
+    }
+  },
+  component: () => (
+    <QueryProvider>
+      <Outlet />
+    </QueryProvider>
+  ),
+})

@@ -35,12 +35,17 @@ function SignIn() {
           values,
         )
         setAuth({ accessToken: res.data.access_token, user: res.data.user })
+        return res
       },
       {
         loading: "Signing in...",
-        success: () => {
-          navigate({ to: "/collaborator" })
-          return "Signed in successfully"
+        success: ({ data, message }) => {
+          if (data.user.system_role === "collaborator") {
+            navigate({ to: "/collaborator/overview" })
+          } else {
+            navigate({ to: "/hr/overview" })
+          }
+          return message
         },
         error: (err: any) => {
           if (axios.isAxiosError(err)) {
