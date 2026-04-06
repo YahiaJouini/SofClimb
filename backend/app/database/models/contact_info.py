@@ -1,6 +1,6 @@
 from typing import TYPE_CHECKING, Optional
 import uuid
-from sqlalchemy import String, ForeignKey
+from sqlalchemy import String, ForeignKey, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from ..database import Base
 

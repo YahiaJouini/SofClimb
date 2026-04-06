@@ -38,3 +38,11 @@ class CollaboratorMeOut(BaseModel):
     is_profile_public: bool
     cv_url: str | None
     is_cv_public: bool
+
+    # contact info
+    phone_number: str | None = None
+    linkedin_url: str | None = None
+    github_url: str | None = None
+    street: str | None = None
+    city: str | None = None
+    country: str | None = None

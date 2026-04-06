@@ -37,9 +37,7 @@ async def update_me(
     claims: Claims = Depends(require_auth()),
     service: UserService = Depends(get_user_service),
 ):
-    updated_user = await service.update_user(
-        claims.user_id, payload.model_dump(exclude_unset=True)
-    )
+    updated_user = await service.update_user(claims.user_id, payload)
     if not updated_user:
         raise UserNotFoundException()
 

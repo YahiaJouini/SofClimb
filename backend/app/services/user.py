@@ -3,7 +3,7 @@ from sqlalchemy import select
 from uuid import UUID
 
 from app.database.models.user import User
-
+from app.schemas.user import UserUpdate
 
 class UserService:
     def __init__(self, db: AsyncSession):
@@ -17,14 +17,14 @@ class UserService:
             return None
         return user
 
-    async def update_user(self, user_id: UUID, update_data: dict) -> User | None:
+    async def update_user(self, user_id: UUID, update_data: UserUpdate) -> User | None:
         result = await self.db.execute(select(User).where(User.id == user_id))
         user = result.scalar_one_or_none()
 
         if not user:
             return None
 
-        for key, value in update_data.items():
+        for key, value in update_data.model_dump(exclude_unset=True).items():
             if value is not None:
                 setattr(user, key, value)
 
