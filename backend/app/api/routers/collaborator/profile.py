@@ -38,9 +38,7 @@ async def update_me(
     claims: Claims = Depends(require_auth()),
     service: CollaboratorProfileService = Depends(get_collaborator_profile_service),
 ):
-    data = await service.update_me(
-        claims.user_id, payload.model_dump(exclude_unset=True)
-    )
+    data = await service.update_me(claims.user_id, payload)
     return ResponseSchema(data=data, message="Profile updated successfully")
 
 
