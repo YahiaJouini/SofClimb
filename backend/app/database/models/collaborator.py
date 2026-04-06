@@ -11,6 +11,11 @@ if TYPE_CHECKING:
     from .position import Position
     from .skill import Skill
     from .project import ProjectRole
+    from .contact_info import ContactInformation
+    from .work_experience import WorkExperience
+    from .education import Education
+    from .training import Training
+    from .certification import Certification
 
 class Collaborator(Base):
     __tablename__ = "collaborators"
@@ -37,6 +42,12 @@ class Collaborator(Base):
     skills: Mapped[List["CollaboratorSkill"]] = relationship(back_populates="collaborator", lazy="raise")
     position_history: Mapped[List["CollaboratorPosition"]] = relationship(back_populates="collaborator", lazy="raise")
     project_assignments: Mapped[List["ProjectAssignment"]] = relationship(back_populates="collaborator", lazy="raise")
+    
+    contact_info: Mapped[Optional["ContactInformation"]] = relationship(back_populates="collaborator", uselist=False, lazy="raise")
+    work_experiences: Mapped[List["WorkExperience"]] = relationship(back_populates="collaborator", lazy="raise")
+    educations: Mapped[List["Education"]] = relationship(back_populates="collaborator", lazy="raise")
+    trainings: Mapped[List["Training"]] = relationship(back_populates="collaborator", lazy="raise")
+    certifications: Mapped[List["Certification"]] = relationship(back_populates="collaborator", lazy="raise")
 
 
 class CollaboratorSkill(Base):
