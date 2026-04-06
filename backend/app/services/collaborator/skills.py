@@ -18,17 +18,6 @@ class CollaboratorSkillsService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    async def _get_collaborator(self, user_id: UUID) -> Collaborator:
-        result = await self.db.execute(
-            select(Collaborator).where(Collaborator.id == user_id)
-        )
-        collaborator = result.scalar_one_or_none()
-
-        if not collaborator:
-            raise CollaboratorNotFoundException()
-
-        return collaborator
-
     async def _build_skill_out(self, cs: CollaboratorSkill) -> UserSkillOut:
         skill = await self.db.execute(
             select(Skill).options(joinedload(Skill.category)).where(Skill.id == cs.skill_id)
@@ -43,11 +32,9 @@ class CollaboratorSkillsService:
         )
 
     async def get_skills(self, user_id: UUID) -> list[UserSkillOut]:
-        collaborator = await self._get_collaborator(user_id)
-
         result = await self.db.execute(
             select(CollaboratorSkill).where(
-                CollaboratorSkill.collaborator_id == collaborator.id
+                CollaboratorSkill.collaborator_id == user_id
             )
         )
         collaborator_skills = result.scalars().all()
@@ -55,8 +42,6 @@ class CollaboratorSkillsService:
         return [await self._build_skill_out(cs) for cs in collaborator_skills]
 
     async def add_skills(self, user_id: UUID, skill_ids: list[int]) -> list[UserSkillOut]:
-        collaborator = await self._get_collaborator(user_id)
-
         # Validate all skill_ids exist in master list
         result = await self.db.execute(
             select(Skill).where(Skill.id.in_(skill_ids))
@@ -73,7 +58,7 @@ class CollaboratorSkillsService:
         # Check for already assigned skills
         result = await self.db.execute(
             select(CollaboratorSkill).where(
-                CollaboratorSkill.collaborator_id == collaborator.id,
+                CollaboratorSkill.collaborator_id == user_id,
                 CollaboratorSkill.skill_id.in_(skill_ids),
             )
         )
@@ -88,7 +73,7 @@ class CollaboratorSkillsService:
         # Add new skills with default proficiency
         new_entries = [
             CollaboratorSkill(
-                collaborator_id=collaborator.id,
+                collaborator_id=user_id,
                 skill_id=sid,
                 proficiency_level=1,
             )
@@ -102,11 +87,9 @@ class CollaboratorSkillsService:
     async def update_proficiency(
         self, user_id: UUID, skill_id: int, proficiency_level: int
     ) -> UserSkillOut:
-        collaborator = await self._get_collaborator(user_id)
-
         result = await self.db.execute(
             select(CollaboratorSkill).where(
-                CollaboratorSkill.collaborator_id == collaborator.id,
+                CollaboratorSkill.collaborator_id == user_id,
                 CollaboratorSkill.skill_id == skill_id,
             )
         )
@@ -122,11 +105,9 @@ class CollaboratorSkillsService:
         return await self._build_skill_out(cs)
 
     async def remove_skills(self, user_id: UUID, skill_ids: list[int]) -> None:
-        collaborator = await self._get_collaborator(user_id)
-
         result = await self.db.execute(
             delete(CollaboratorSkill).where(
-                CollaboratorSkill.collaborator_id == collaborator.id,
+                CollaboratorSkill.collaborator_id == user_id,
                 CollaboratorSkill.skill_id.in_(skill_ids),
             )
         )

@@ -10,26 +10,15 @@ class WorkExperienceService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    async def _get_collaborator(self, user_id: UUID) -> Collaborator:
-        result = await self.db.execute(
-            select(Collaborator).where(Collaborator.id == user_id)
-        )
-        collaborator = result.scalar_one_or_none()
-        if not collaborator:
-            raise CollaboratorNotFoundException()
-        return collaborator
-
     async def get_all(self, user_id: UUID) -> list[WorkExperience]:
-        collaborator = await self._get_collaborator(user_id)
         result = await self.db.execute(
-            select(WorkExperience).where(WorkExperience.collaborator_id == collaborator.id)
+            select(WorkExperience).where(WorkExperience.collaborator_id == user_id)
         )
         return list(result.scalars().all())
 
     async def add_one(self, user_id: UUID, data: WorkExperienceCreate) -> WorkExperience:
-        collaborator = await self._get_collaborator(user_id)
         new_experience = WorkExperience(
-            collaborator_id=collaborator.id,
+            collaborator_id=user_id,
             **data.model_dump()
         )
         self.db.add(new_experience)
@@ -38,11 +27,10 @@ class WorkExperienceService:
         return new_experience
 
     async def update_one(self, user_id: UUID, exp_id: UUID, data: WorkExperienceUpdate) -> WorkExperience:
-        collaborator = await self._get_collaborator(user_id)
         result = await self.db.execute(
             select(WorkExperience).where(
                 WorkExperience.id == exp_id,
-                WorkExperience.collaborator_id == collaborator.id
+                WorkExperience.collaborator_id == user_id
             )
         )
         experience = result.scalar_one_or_none()
@@ -57,11 +45,10 @@ class WorkExperienceService:
         return experience
 
     async def delete_one(self, user_id: UUID, exp_id: UUID) -> None:
-        collaborator = await self._get_collaborator(user_id)
         result = await self.db.execute(
             select(WorkExperience).where(
                 WorkExperience.id == exp_id,
-                WorkExperience.collaborator_id == collaborator.id
+                WorkExperience.collaborator_id == user_id
             )
         )
         experience = result.scalar_one_or_none()

@@ -10,26 +10,15 @@ class TrainingService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    async def _get_collaborator(self, user_id: UUID) -> Collaborator:
-        result = await self.db.execute(
-            select(Collaborator).where(Collaborator.id == user_id)
-        )
-        collaborator = result.scalar_one_or_none()
-        if not collaborator:
-            raise CollaboratorNotFoundException()
-        return collaborator
-
     async def get_all(self, user_id: UUID) -> list[Training]:
-        collaborator = await self._get_collaborator(user_id)
         result = await self.db.execute(
-            select(Training).where(Training.collaborator_id == collaborator.id)
+            select(Training).where(Training.collaborator_id == user_id)
         )
         return list(result.scalars().all())
 
     async def add_one(self, user_id: UUID, data: TrainingCreate) -> Training:
-        collaborator = await self._get_collaborator(user_id)
         new_training = Training(
-            collaborator_id=collaborator.id,
+            collaborator_id=user_id,
             **data.model_dump()
         )
         self.db.add(new_training)
@@ -38,11 +27,10 @@ class TrainingService:
         return new_training
 
     async def update_one(self, user_id: UUID, trn_id: UUID, data: TrainingUpdate) -> Training:
-        collaborator = await self._get_collaborator(user_id)
         result = await self.db.execute(
             select(Training).where(
                 Training.id == trn_id,
-                Training.collaborator_id == collaborator.id
+                Training.collaborator_id == user_id
             )
         )
         training = result.scalar_one_or_none()
@@ -57,11 +45,10 @@ class TrainingService:
         return training
 
     async def delete_one(self, user_id: UUID, trn_id: UUID) -> None:
-        collaborator = await self._get_collaborator(user_id)
         result = await self.db.execute(
             select(Training).where(
                 Training.id == trn_id,
-                Training.collaborator_id == collaborator.id
+                Training.collaborator_id == user_id
             )
         )
         training = result.scalar_one_or_none()
