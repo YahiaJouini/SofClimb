@@ -10,26 +10,15 @@ class CertificationService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    async def _get_collaborator(self, user_id: UUID) -> Collaborator:
-        result = await self.db.execute(
-            select(Collaborator).where(Collaborator.id == user_id)
-        )
-        collaborator = result.scalar_one_or_none()
-        if not collaborator:
-            raise CollaboratorNotFoundException()
-        return collaborator
-
     async def get_all(self, user_id: UUID) -> list[Certification]:
-        collaborator = await self._get_collaborator(user_id)
         result = await self.db.execute(
-            select(Certification).where(Certification.collaborator_id == collaborator.id)
+            select(Certification).where(Certification.collaborator_id == user_id)
         )
         return list(result.scalars().all())
 
     async def add_one(self, user_id: UUID, data: CertificationCreate) -> Certification:
-        collaborator = await self._get_collaborator(user_id)
         new_certification = Certification(
-            collaborator_id=collaborator.id,
+            collaborator_id=user_id,
             **data.model_dump()
         )
         self.db.add(new_certification)
@@ -38,11 +27,10 @@ class CertificationService:
         return new_certification
 
     async def update_one(self, user_id: UUID, cert_id: UUID, data: CertificationUpdate) -> Certification:
-        collaborator = await self._get_collaborator(user_id)
         result = await self.db.execute(
             select(Certification).where(
                 Certification.id == cert_id,
-                Certification.collaborator_id == collaborator.id
+                Certification.collaborator_id == user_id
             )
         )
         certification = result.scalar_one_or_none()
@@ -57,11 +45,10 @@ class CertificationService:
         return certification
 
     async def delete_one(self, user_id: UUID, cert_id: UUID) -> None:
-        collaborator = await self._get_collaborator(user_id)
         result = await self.db.execute(
             select(Certification).where(
                 Certification.id == cert_id,
-                Certification.collaborator_id == collaborator.id
+                Certification.collaborator_id == user_id
             )
         )
         certification = result.scalar_one_or_none()

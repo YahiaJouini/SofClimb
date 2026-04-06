@@ -10,26 +10,15 @@ class EducationService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    async def _get_collaborator(self, user_id: UUID) -> Collaborator:
-        result = await self.db.execute(
-            select(Collaborator).where(Collaborator.id == user_id)
-        )
-        collaborator = result.scalar_one_or_none()
-        if not collaborator:
-            raise CollaboratorNotFoundException()
-        return collaborator
-
     async def get_all(self, user_id: UUID) -> list[Education]:
-        collaborator = await self._get_collaborator(user_id)
         result = await self.db.execute(
-            select(Education).where(Education.collaborator_id == collaborator.id)
+            select(Education).where(Education.collaborator_id == user_id)
         )
         return list(result.scalars().all())
 
     async def add_one(self, user_id: UUID, data: EducationCreate) -> Education:
-        collaborator = await self._get_collaborator(user_id)
         new_education = Education(
-            collaborator_id=collaborator.id,
+            collaborator_id=user_id,
             **data.model_dump()
         )
         self.db.add(new_education)
@@ -38,11 +27,10 @@ class EducationService:
         return new_education
 
     async def update_one(self, user_id: UUID, edu_id: UUID, data: EducationUpdate) -> Education:
-        collaborator = await self._get_collaborator(user_id)
         result = await self.db.execute(
             select(Education).where(
                 Education.id == edu_id,
-                Education.collaborator_id == collaborator.id
+                Education.collaborator_id == user_id
             )
         )
         education = result.scalar_one_or_none()
@@ -57,11 +45,10 @@ class EducationService:
         return education
 
     async def delete_one(self, user_id: UUID, edu_id: UUID) -> None:
-        collaborator = await self._get_collaborator(user_id)
         result = await self.db.execute(
             select(Education).where(
                 Education.id == edu_id,
-                Education.collaborator_id == collaborator.id
+                Education.collaborator_id == user_id
             )
         )
         education = result.scalar_one_or_none()
