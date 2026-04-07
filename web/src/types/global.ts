@@ -7,3 +7,9 @@ export type ApiResponse<T = unknown> = {
 export type UUID = string
 export type ISODateString = string
 export type ISODateTimeString = string
+
+export type QueryKeyFactory = {
+  all: readonly unknown[]
+  list: (params?: unknown) => readonly unknown[]
+  detail: (id: string) => readonly unknown[]
+}
