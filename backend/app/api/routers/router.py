@@ -1,47 +1,43 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 
-from . import skill, auth, user, upload
+from app.api.dependencies.auth import require_auth
+from app.database.models.enum import SystemRole
+
+from .public import public_router
+from .auth import router as auth_router
+from .user import router as user_router
+from .upload import router as upload_router
 from .collaborator import skills as collaborator_skills
-from .collaborator import profile as collaborator_profile
-from .collaborator import work_experience
-from .collaborator import education
-from .collaborator import training
-from .collaborator import certification
 
-v1_router = APIRouter()
+api_router = APIRouter()
+
+# unprotected
+api_router.include_router(auth_router, prefix="/auth", tags=["Auth"])
+api_router.include_router(public_router, prefix="/public")
+
+# requires authentication, any user
+general_auth_router = APIRouter(dependencies=[Depends(require_auth())])
+general_auth_router.include_router(upload_router, prefix="/upload", tags=["Upload"])
 
 
-v1_router.include_router(auth.router, prefix="/auth", tags=["Auth"])
-v1_router.include_router(skill.router, prefix="/skills", tags=["Skills"])
-v1_router.include_router(user.router, prefix="/users", tags=["Users"])
-v1_router.include_router(upload.router, prefix="/upload", tags=["Upload"])
-v1_router.include_router(
-    collaborator_skills.router,
-    prefix="/collaborator/skills",
-    tags=["Collaborator Skills"],
+
+admin_router = APIRouter(dependencies=[Depends(require_auth(SystemRole.ADMIN))],prefix="/admin")
+# admin_router.include_router(user_router, prefix="/users", tags=["Users"])
+
+
+collaborator_router = APIRouter(dependencies=[Depends(require_auth(SystemRole.COLLABORATOR))],prefix="/collaborator")
+
+collaborator_router.include_router(
+    collaborator_skills.router, 
+    prefix="/skills", 
+    tags=["Collaborator Skills"]
 )
-v1_router.include_router(
-    collaborator_profile.router,
-    prefix="/collaborator/profile",
-    tags=["Collaborator Profile"],
-)
-v1_router.include_router(
-    work_experience.router,
-    prefix="/collaborator/work-experiences",
-    tags=["Collaborator Work Experiences"],
-)
-v1_router.include_router(
-    education.router,
-    prefix="/collaborator/educations",
-    tags=["Collaborator Educations"],
-)
-v1_router.include_router(
-    training.router,
-    prefix="/collaborator/trainings",
-    tags=["Collaborator Trainings"],
-)
-v1_router.include_router(
-    certification.router,
-    prefix="/collaborator/certifications",
-    tags=["Collaborator Certifications"],
-)
+
+hr_router = APIRouter(dependencies=[Depends(require_auth(SystemRole.HR))],prefix="/hr")
+
+
+# mount RBAC routes
+api_router.include_router(general_auth_router)
+api_router.include_router(collaborator_router)
+api_router.include_router(admin_router)
+api_router.include_router(hr_router)
