@@ -7,4 +7,3 @@ export type ApiResponse<T = unknown> = {
 export type UUID = string
 export type ISODateString = string
 export type ISODateTimeString = string
-export type Optional<T> = T | null

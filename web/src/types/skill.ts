@@ -3,5 +3,3 @@ export type MasterSkill = {
   category_id: number
   name: string
 }
-
-export type MasterSkills = MasterSkill[]
