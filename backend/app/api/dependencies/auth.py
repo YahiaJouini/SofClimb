@@ -31,8 +31,6 @@ def require_auth(required_role: SystemRole | None = None):
         if required_role and claims.system_role != required_role:
             raise InsufficientPermissionsException()
 
-        request.state.user = claims
-
         return claims
 
     return dependency
