@@ -1,25 +1,22 @@
-import type { ISODateString, Optional, UUID } from "../global"
+import type { ISODateString, UUID } from "../global"
 
-type TrainingFields = {
+type TrainingRequired = {
   title: string
-  location: Optional<string>
   start_date: ISODateString
-  end_date: Optional<ISODateString>
-  description: Optional<string>
 }
+
+type TrainingOptional = {
+  location?: string
+  end_date?: ISODateString
+  description?: string
+}
+
+type TrainingFields = TrainingRequired & TrainingOptional
 
 export type Training = TrainingFields & {
   id: UUID
   collaborator_id: UUID
 }
 
-export type CreateTraining = Omit<TrainingFields, "location" | "end_date" | "description"> & {
-  location?: Optional<string>
-  end_date?: Optional<ISODateString>
-  description?: Optional<string>
-}
-
+export type CreateTraining = TrainingRequired & TrainingOptional
 export type UpdateTraining = Partial<CreateTraining>
-
-export type Trainings = Training[]
-export type DeleteTraining = null

@@ -1,7 +1,3 @@
-export type UploadFile = {
-  file: File
-}
-
 export type Upload = {
   filename: string
   path: string

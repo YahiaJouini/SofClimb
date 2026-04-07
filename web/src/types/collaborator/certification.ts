@@ -1,29 +1,23 @@
-import type { ISODateString, Optional, UUID } from "../global"
+import type { ISODateString, UUID } from "../global"
 
-type CertificationFields = {
+type CertificationRequired = {
   title: string
   issuer: string
   issue_date: ISODateString
-  expiration_date: Optional<ISODateString>
-  credential_url: Optional<string>
-  document_url: Optional<string>
 }
+
+type CertificationOptional = {
+  expiration_date?: ISODateString
+  credential_url?: string
+  document_url?: string
+}
+
+type CertificationFields = CertificationRequired & CertificationOptional
 
 export type Certification = CertificationFields & {
   id: UUID
   collaborator_id: UUID
 }
 
-export type CreateCertification = Omit<
-  CertificationFields,
-  "expiration_date" | "credential_url" | "document_url"
-> & {
-  expiration_date?: Optional<ISODateString>
-  credential_url?: Optional<string>
-  document_url?: Optional<string>
-}
-
+export type CreateCertification = CertificationRequired & CertificationOptional
 export type UpdateCertification = Partial<CreateCertification>
-
-export type Certifications = Certification[]
-export type DeleteCertification = null
