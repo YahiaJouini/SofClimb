@@ -1,19 +1,15 @@
 import type { ApiResponse } from "./global"
 import type { User } from "./user"
 
-type Credentials = {
+export type Login = {
   email: string
   password: string
 }
 
-export type Login = Credentials
-
-export type Register = Credentials & {
+export type Register = Login & {
   first_name: string
   last_name: string
 }
-
-export type RefreshToken = Record<string, never>
 
 export type Token = {
   access_token: string
