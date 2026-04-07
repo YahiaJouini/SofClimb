@@ -1,4 +1,5 @@
 // routes/__root.tsx
+import { Toaster } from "@/components/ui/sonner"
 import { initAuth } from "@/lib/initAuth"
 import QueryProvider from "@/lib/queryClient"
 import { useAuthStore } from "@/store/auth"
@@ -13,6 +14,27 @@ export const Route = createRootRoute({
   component: () => (
     <QueryProvider>
       <Outlet />
+      <Toaster
+        position="top-center"
+        richColors
+        expand
+        closeButton
+        visibleToasts={5}
+        duration={4000}
+        gap={8}
+        toastOptions={{
+          classNames: {
+            toast:
+              "group toast group-[.toaster]:bg-background group-[.toaster]:text-foreground group-[.toaster]:border-border group-[.toaster]:shadow-lg",
+            description: "group-[.toast]:text-muted-foreground text-sm",
+            actionButton:
+              "group-[.toast]:bg-primary group-[.toast]:text-primary-foreground",
+            cancelButton:
+              "group-[.toast]:bg-muted group-[.toast]:text-muted-foreground",
+            error: "group-[.toaster]:!text-destructive",
+          },
+        }}
+      />
     </QueryProvider>
   ),
 })

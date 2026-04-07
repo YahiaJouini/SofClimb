@@ -1,7 +1,7 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from "@tanstack/react-router"
 
 export const Route = createFileRoute(
-  '/_protected/_collaborator/collaborator/overview',
+  "/_protected/_collaborator/collaborator/overview",
 )({
   component: RouteComponent,
 })

@@ -1,4 +1,5 @@
 from pathlib import Path
+import asyncio
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
@@ -38,6 +39,13 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
             success=False, message=f"Validation error: {errors}"
         ).model_dump(),
     )
+
+
+@app.middleware("http")
+async def artificial_delay_middleware(request: Request, call_next):
+    # TODO: Remove this middleware after verifying frontend loading state
+    await asyncio.sleep(1)
+    return await call_next(request)
 
 
 @app.middleware("http")

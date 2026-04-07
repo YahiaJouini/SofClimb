@@ -68,7 +68,7 @@ async def register(
     )
 
 
-@router.post("/refresh", response_model=ResponseSchema[TokenResponse])
+@router.post("/token", response_model=ResponseSchema[TokenResponse])
 async def refresh(
     request: Request,
     response: Response,
