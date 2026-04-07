@@ -32,7 +32,7 @@ apiClient.interceptors.response.use(
       try {
         if (!refreshPromise) {
           refreshPromise = authClient
-            .post<AuthResponse>("/token", {})
+            .post<AuthResponse>("/auth/token", {})
             .then(({ data: res }) => {
               useAuthStore.getState().setAuth({
                 accessToken: res.data.access_token,

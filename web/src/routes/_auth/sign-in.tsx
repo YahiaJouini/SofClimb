@@ -24,40 +24,35 @@ function SignIn() {
     defaultValues: INITIAL_VALUES,
   })
 
-  const { setAuth } = useAuthStore()
+  const { setAuth,user } = useAuthStore()
   const navigate = useNavigate()
+  console.log(user)
 
-  const onSubmit = async (values: SignInType) => {
-    toast.promise(
-      async () => {
-        const { data: res } = await authClient.post<AuthResponse>(
-          "/auth/login",
-          values,
-        )
-        setAuth({ accessToken: res.data.access_token, user: res.data.user })
-        return res
-      },
-      {
-        loading: "Signing in...",
-        success: ({ data, message }) => {
-          if (data.user.system_role === "collaborator") {
-            navigate({ to: "/collaborator/overview" })
-          } else {
-            navigate({ to: "/hr/overview" })
-          }
-          return message
-        },
-        error: (err: any) => {
-          if (axios.isAxiosError(err)) {
-            return (
-              err.response?.data?.error || "An error occurred during sign in"
-            )
-          }
-          return "An unexpected error occurred"
-        },
-      },
+const onSubmit = async (values: SignInType) => {
+  const toastId = toast.loading("Signing in…")
+
+  try {
+    const { data: res } = await authClient.post<AuthResponse>(
+      "/auth/login",
+      values,
     )
+    setAuth({ accessToken: res.data.access_token, user: res.data.user })
+    toast.success("Welcome back!", { id: toastId })
+    setTimeout(() => {
+      navigate({
+        to: res.data.user.system_role === "COLLABORATOR"
+          ? "/collaborator/overview"
+          : "/hr/overview",
+      })
+    }, 500)
+  } catch (err) {
+    const message = axios.isAxiosError(err)
+      ? (err.response?.data?.error ?? "An error occurred during sign in.")
+      : "An unexpected error occurred."
+
+    toast.error(message, { id: toastId, duration: 6000 })
   }
+}
 
   return (
     <Form {...form}>
@@ -100,11 +95,11 @@ function SignIn() {
             />
           )}
         />
-        <SubmitButton
-          text="Sign In"
-          loading={false}
-          disabled={!form.formState.isValid}
-        />
+<SubmitButton
+  text="Sign In"
+  disabled={!form.formState.isValid || form.formState.isSubmitting}
+  loading={form.formState.isSubmitting}
+/>
 
         <div className="text-center text-sm">
           <span className="text-muted-foreground">

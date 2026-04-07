@@ -7,7 +7,7 @@ export async function initAuth() {
   const { setAuth, clearAuth } = useAuthStore.getState()
   try {
     const { data: res } = await axios.post<AuthResponse>(
-      `${ENV.API_URL}/token`,
+      `${ENV.API_URL}/auth/token`,
       {},
       { withCredentials: true },
     )

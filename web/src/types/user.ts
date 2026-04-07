@@ -1,4 +1,4 @@
-export type Role = "collaborator" | "hr"
+export type Role = "COLLABORATOR" | "HR"
 
 export type User = {
   id: number

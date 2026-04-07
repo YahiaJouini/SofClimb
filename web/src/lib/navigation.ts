@@ -9,11 +9,11 @@ export type SidebarLink = {
 }
 
 export const DASHBOARD_LINKS: Record<Role, SidebarLink[]> = {
-  collaborator: [
+  COLLABORATOR: [
     { label: "Overview", href: "/collaborator/overview", icon: Home },
     { label: "Profile", href: "/collaborator/overview", icon: Settings },
   ],
-  hr: [
+  HR: [
     { label: "Overview", href: "/hr/overview", icon: LayoutDashboard },
     { label: "Users", href: "/hr/overview", icon: Users },
     { label: "Logs", href: "/hr/overview", icon: Scroll },
