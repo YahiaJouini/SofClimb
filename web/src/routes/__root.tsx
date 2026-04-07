@@ -1,5 +1,6 @@
 // routes/__root.tsx
 import { Toaster } from "@/components/ui/sonner"
+import { TooltipProvider } from "@/components/ui/tooltip"
 import { initAuth } from "@/lib/initAuth"
 import QueryProvider from "@/lib/queryClient"
 import { useAuthStore } from "@/store/auth"
@@ -13,7 +14,10 @@ export const Route = createRootRoute({
   },
   component: () => (
     <QueryProvider>
+        <TooltipProvider>
+
       <Outlet />
+        </TooltipProvider>
       <Toaster
         position="top-center"
         richColors
