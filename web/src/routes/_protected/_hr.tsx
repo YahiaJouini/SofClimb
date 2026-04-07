@@ -4,7 +4,7 @@ import { useAuthStore } from "@/store/auth"
 export const Route = createFileRoute("/_protected/_hr")({
   beforeLoad: () => {
     const { user } = useAuthStore.getState()
-    if (user?.system_role !== "hr") {
+    if (user?.system_role !== "HR") {
       throw redirect({ to: "/unauthorized" })
     }
   },
