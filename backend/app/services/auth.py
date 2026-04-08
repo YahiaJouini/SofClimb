@@ -11,6 +11,7 @@ from app.core.security import (
     verify_token,
 )
 from app.database.models.user import User
+from app.database.models.collaborator import Collaborator
 from app.database.models.enum import SystemRole
 from app.schemas.auth import TokenPair
 
@@ -56,30 +57,22 @@ class AuthService:
             refresh_token=generate_token(user, TokenType.REFRESH_TOKEN),
         ), user
 
-    async def register(
-        self,
-        email: str,
-        password: str,
-        first_name: str,
-        last_name: str,
-    ) -> tuple[TokenPair, User]:
+    async def register(self, email: str, password: str, first_name: str, last_name: str) -> tuple[TokenPair, User]:
         result = await self.db.execute(select(User).where(User.email == email))
-        existing_user = result.scalar_one_or_none()
-
-        if existing_user:
+        if result.scalar_one_or_none():
             raise EmailAlreadyRegisteredException()
-
-        hashed_password = hash_password(password)
 
         user = User(
             email=email,
-            password=hashed_password,
+            password=hash_password(password),
             first_name=first_name,
             last_name=last_name,
             system_role=SystemRole.COLLABORATOR,
-        )
-
+            )
         self.db.add(user)
+        await self.db.flush()  # Needed to generate user.id before creating Collaborator
+
+        self.db.add(Collaborator(id=user.id))
         await self.db.commit()
         await self.db.refresh(user)
 
