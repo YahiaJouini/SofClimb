@@ -19,6 +19,7 @@ import { Route as AuthSignUpRouteImport } from './routes/_auth/sign-up'
 import { Route as AuthSignInRouteImport } from './routes/_auth/sign-in'
 import { Route as ProtectedHrHrUsersRouteImport } from './routes/_protected/_hr/hr/users'
 import { Route as ProtectedHrHrOverviewRouteImport } from './routes/_protected/_hr/hr/overview'
+import { Route as ProtectedCollaboratorCollaboratorProfileRouteImport } from './routes/_protected/_collaborator/collaborator/profile'
 import { Route as ProtectedCollaboratorCollaboratorOverviewRouteImport } from './routes/_protected/_collaborator/collaborator/overview'
 
 const UnauthorizedRoute = UnauthorizedRouteImport.update({
@@ -67,6 +68,12 @@ const ProtectedHrHrOverviewRoute = ProtectedHrHrOverviewRouteImport.update({
   path: '/hr/overview',
   getParentRoute: () => ProtectedHrRoute,
 } as any)
+const ProtectedCollaboratorCollaboratorProfileRoute =
+  ProtectedCollaboratorCollaboratorProfileRouteImport.update({
+    id: '/collaborator/profile',
+    path: '/collaborator/profile',
+    getParentRoute: () => ProtectedCollaboratorRoute,
+  } as any)
 const ProtectedCollaboratorCollaboratorOverviewRoute =
   ProtectedCollaboratorCollaboratorOverviewRouteImport.update({
     id: '/collaborator/overview',
@@ -80,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/sign-in': typeof AuthSignInRoute
   '/sign-up': typeof AuthSignUpRoute
   '/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
+  '/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
   '/hr/overview': typeof ProtectedHrHrOverviewRoute
   '/hr/users': typeof ProtectedHrHrUsersRoute
 }
@@ -89,6 +97,7 @@ export interface FileRoutesByTo {
   '/sign-in': typeof AuthSignInRoute
   '/sign-up': typeof AuthSignUpRoute
   '/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
+  '/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
   '/hr/overview': typeof ProtectedHrHrOverviewRoute
   '/hr/users': typeof ProtectedHrHrUsersRoute
 }
@@ -103,6 +112,7 @@ export interface FileRoutesById {
   '/_protected/_collaborator': typeof ProtectedCollaboratorRouteWithChildren
   '/_protected/_hr': typeof ProtectedHrRouteWithChildren
   '/_protected/_collaborator/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
+  '/_protected/_collaborator/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
   '/_protected/_hr/hr/overview': typeof ProtectedHrHrOverviewRoute
   '/_protected/_hr/hr/users': typeof ProtectedHrHrUsersRoute
 }
@@ -114,6 +124,7 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/sign-up'
     | '/collaborator/overview'
+    | '/collaborator/profile'
     | '/hr/overview'
     | '/hr/users'
   fileRoutesByTo: FileRoutesByTo
@@ -123,6 +134,7 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/sign-up'
     | '/collaborator/overview'
+    | '/collaborator/profile'
     | '/hr/overview'
     | '/hr/users'
   id:
@@ -136,6 +148,7 @@ export interface FileRouteTypes {
     | '/_protected/_collaborator'
     | '/_protected/_hr'
     | '/_protected/_collaborator/collaborator/overview'
+    | '/_protected/_collaborator/collaborator/profile'
     | '/_protected/_hr/hr/overview'
     | '/_protected/_hr/hr/users'
   fileRoutesById: FileRoutesById
@@ -219,6 +232,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedHrHrOverviewRouteImport
       parentRoute: typeof ProtectedHrRoute
     }
+    '/_protected/_collaborator/collaborator/profile': {
+      id: '/_protected/_collaborator/collaborator/profile'
+      path: '/collaborator/profile'
+      fullPath: '/collaborator/profile'
+      preLoaderRoute: typeof ProtectedCollaboratorCollaboratorProfileRouteImport
+      parentRoute: typeof ProtectedCollaboratorRoute
+    }
     '/_protected/_collaborator/collaborator/overview': {
       id: '/_protected/_collaborator/collaborator/overview'
       path: '/collaborator/overview'
@@ -243,11 +263,14 @@ const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
 interface ProtectedCollaboratorRouteChildren {
   ProtectedCollaboratorCollaboratorOverviewRoute: typeof ProtectedCollaboratorCollaboratorOverviewRoute
+  ProtectedCollaboratorCollaboratorProfileRoute: typeof ProtectedCollaboratorCollaboratorProfileRoute
 }
 
 const ProtectedCollaboratorRouteChildren: ProtectedCollaboratorRouteChildren = {
   ProtectedCollaboratorCollaboratorOverviewRoute:
     ProtectedCollaboratorCollaboratorOverviewRoute,
+  ProtectedCollaboratorCollaboratorProfileRoute:
+    ProtectedCollaboratorCollaboratorProfileRoute,
 }
 
 const ProtectedCollaboratorRouteWithChildren =
