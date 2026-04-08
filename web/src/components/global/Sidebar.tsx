@@ -60,7 +60,7 @@ export function Sidebar() {
               {section}
             </SidebarGroupLabel>
             <SidebarGroupContent>
-              <SidebarMenu>
+              <SidebarMenu className="gap-1">
                 {links.map((item) => {
                   const isActive = location.pathname === item.href
                   return (
