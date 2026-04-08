@@ -51,8 +51,7 @@ export function Sidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild className="hover:bg-transparent active:bg-transparent">
-              {/* Fallback link to overview, adjust as needed */}
-              <Link to={DASHBOARD_LINKS[user.system_role]?.[0]?.href || "/"} className="flex items-center gap-2">
+              <Link to={DASHBOARD_LINKS[user.system_role][0].href} className="flex items-center gap-2">
                 <div className="flex aspect-square size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
                   <Mountain className="h-4 w-4" strokeWidth={2.5} />
                 </div>
