@@ -25,7 +25,7 @@ class Collaborator(Base):
         ForeignKey("users.id", ondelete="CASCADE", onupdate="CASCADE"),
         primary_key=True,
     )
-    current_position_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("positions.id"), nullable=False)
+    current_position_id: Mapped[Optional[uuid.UUID]] = mapped_column(ForeignKey("positions.id"), nullable=True)
     bio: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     years_of_experience: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
     is_profile_public: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true", nullable=False)
@@ -33,7 +33,7 @@ class Collaborator(Base):
     is_cv_public: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false", nullable=False)
 
     user: Mapped["User"] = relationship(back_populates="collaborator", lazy="raise")
-    current_position: Mapped["Position"] = relationship(
+    current_position: Mapped[Optional["Position"]] = relationship(
         back_populates="current_collaborators",
         foreign_keys=[current_position_id],
         lazy="raise"
