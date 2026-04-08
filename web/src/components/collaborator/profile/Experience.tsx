@@ -1,5 +1,6 @@
 import { useExperiences } from "@/hooks/queries/collaborator/useExperiences";
 import ExperienceItem from "./ExperienceItem";
+import type { Experience } from "@/types/collaborator";
 
 export default function Experience() {
   const { data: items, isLoading, isError } = useExperiences();
@@ -23,11 +24,11 @@ export default function Experience() {
       is_current: true,
       description: "Led the development of scalable microservices architecture.",
     }
-  ];
+  ] as Experience;
 
   return (
     <div className="divide-y divide-zinc-100">
-      {displayItems.map((exp: any) => (
+      {displayItems.map((exp) => (
         <ExperienceItem key={exp.id} experience={exp} />
       ))}
     </div>
