@@ -1,4 +1,4 @@
-export * from "./profile"
+export * from "./collaborator"
 export * from "./education"
 export * from "./training"
 export * from "./experience"
