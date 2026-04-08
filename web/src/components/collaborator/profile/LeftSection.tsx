@@ -31,7 +31,7 @@ export function LeftSection() {
     .join(", ")
 
   return (
-    <div className="w-[25%] border-r pr-6 flex flex-col gap-5">
+    <div className="w-[30%] border-r pr-6 flex flex-col gap-5">
       <h2 className="text-xl font-bold tracking-tight">Profile</h2>
 
       {/* Avatar + Name + Role */}
