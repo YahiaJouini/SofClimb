@@ -1,13 +1,14 @@
 from pathlib import Path
 import asyncio
 
-from fastapi import FastAPI, Request
+from typing import Callable, Awaitable
+from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from app.api.routers.router import v1_router
+from app.api.routers.router import api_router
 from app.schemas.response import ResponseSchema
 from app.core.config import settings
 from app.api.middleware.security_headers import SecurityHeadersMiddleware
@@ -42,14 +43,18 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 
 
 @app.middleware("http")
-async def artificial_delay_middleware(request: Request, call_next):
+async def artificial_delay_middleware(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
     # TODO: Remove this middleware after verifying frontend loading state
     await asyncio.sleep(1)
     return await call_next(request)
 
 
 @app.middleware("http")
-async def catch_exceptions_middleware(request: Request, call_next):
+async def catch_exceptions_middleware(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
     try:
         return await call_next(request)
     except Exception as exc:
@@ -71,5 +76,5 @@ app.add_middleware(
 
 
 app.add_middleware(SecurityHeadersMiddleware)
-app.include_router(v1_router, prefix=f"/api/{API_VERSION}")
+app.include_router(api_router, prefix=f"/api/{API_VERSION}")
 app.mount("/files", StaticFiles(directory=UPLOADS_DIR), name="uploads")
