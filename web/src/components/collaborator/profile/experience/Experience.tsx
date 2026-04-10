@@ -9,7 +9,8 @@ import type { Experience } from "@/types/collaborator"
 import { useState, useMemo } from "react"
 import { ExperienceDialog } from "./ExperienceDialog"
 import SectionHeader from "../SectionHeader"
-import StatBadge from "@/components/collaborator/profile/StatBadge"
+import ProfileSectionCard from "../ProfileSectionCard"
+import StatBadge from "../StatBadge"
 import { GlobalConfirmDialog } from "@/components/global/GlobalConfirmDialog"
 import { toast } from "sonner"
 
@@ -52,7 +53,7 @@ export default function Experience() {
   }
 
   return (
-    <div className="rounded-xl border border-zinc-200 bg-white">
+    <ProfileSectionCard>
       {/* HEADER */}
       <SectionHeader title="Work experiences" onAdd={() => setCreateOpen(true)}>
         <StatBadge>{stats.count} work experiences</StatBadge>
@@ -98,22 +99,21 @@ export default function Experience() {
 
       {/* LIST */}
       {items.length === 0 ? (
-        <div className="px-6 py-10 text-sm text-zinc-500">
+        <div className="px-6 py-10 text-center text-sm text-zinc-500">
           No work experiences yet.
         </div>
       ) : (
-        <div className="divide-y divide-zinc-200">
+        <div className="flex flex-col gap-4 p-5 sm:p-6">
           {items.map((exp) => (
-            <div key={exp.id} className="px-6 py-5">
-              <ExperienceItem
-                experience={exp}
-                onEdit={setSelected}
-                onDelete={(exp) => setDeletingId(exp.id)}
-              />
-            </div>
+            <ExperienceItem
+              key={exp.id}
+              experience={exp}
+              onEdit={setSelected}
+              onDelete={(exp) => setDeletingId(exp.id)}
+            />
           ))}
         </div>
       )}
-    </div>
+    </ProfileSectionCard>
   )
 }

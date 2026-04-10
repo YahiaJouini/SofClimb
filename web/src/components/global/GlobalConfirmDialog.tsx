@@ -9,7 +9,7 @@ import {
   AlertDialogCancel,
 } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
-import { Loader2 } from "lucide-react"
+
 
 interface GlobalConfirmDialogProps {
   open: boolean
@@ -46,14 +46,23 @@ export function GlobalConfirmDialog({
     <AlertDialog open={open} onOpenChange={!loading ? onOpenChange : undefined}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{title}</AlertDialogTitle>
-          <AlertDialogDescription>{description}</AlertDialogDescription>
+          <AlertDialogTitle>
+            {title}
+          </AlertDialogTitle>
+          <AlertDialogDescription>
+            {description}
+          </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={loading}>{cancelText}</AlertDialogCancel>
-          <Button variant="destructive" onClick={handleConfirm} disabled={loading}>
-            {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            {confirmText}
+          <AlertDialogCancel disabled={loading}>
+            {cancelText}
+          </AlertDialogCancel>
+          <Button
+            variant="destructive"
+            onClick={handleConfirm}
+            disabled={loading}
+          >
+            {loading ? "Loading..." : confirmText}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>
