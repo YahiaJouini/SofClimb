@@ -17,7 +17,7 @@ export default function Certification() {
   const { data: items, isLoading, isError } = useCertifications()
   const [createOpen, setCreateOpen] = useState(false)
   const [selected, setSelected] = useState<Certification | null>(null)
-  const [deletingId, setDeletingId] = useState<string | null>(null)
+  const [deletingId, setDeletingId] = useState<Certification["id"] | null>(null)
   const { mutateAsync: createCertification } = useCreateCertification()
   const { mutateAsync: updateCertification } = useUpdateCertification()
   const { mutateAsync: deleteCertification } = useDeleteCertification()
