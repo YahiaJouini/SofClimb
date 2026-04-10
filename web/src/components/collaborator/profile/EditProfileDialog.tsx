@@ -4,14 +4,15 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "sonner"
 import { User, Type } from "lucide-react"
 
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Form, FormField } from "@/components/ui/form"
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
 import InputField from "@/components/global/InputField"
 import SubmitButton from "@/components/global/SubmitButton"
 import { BaseDialog } from "@/components/global/BaseDialog"
 
 import { ProfileSchema, type ProfileSchemaType } from "@/schema/profile"
-import { uploadFile } from "@/api/upload"
+import { uploadFile } from "@/lib/upload"
+import { getFileUrl } from "@/lib/file-url"
 import type { Collaborator } from "@/types/collaborator"
 import type { UpdateUser } from "@/types/user"
 
@@ -28,6 +29,7 @@ export function EditProfileDialog({
   defaultValues,
   onUpdate,
 }: EditProfileDialogProps) {
+  const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [previewImage, setPreviewImage] = useState<string | null>(null)
 
   const form = useForm<ProfileSchemaType>({
@@ -36,7 +38,7 @@ export function EditProfileDialog({
     defaultValues: {
       first_name: defaultValues.first_name,
       last_name: defaultValues.last_name,
-      image_url: defaultValues.image_url,
+      image_url: defaultValues.image_url ?? undefined,
     },
   })
 
@@ -45,26 +47,18 @@ export function EditProfileDialog({
       form.reset({
         first_name: defaultValues.first_name,
         last_name: defaultValues.last_name,
-        image_url: defaultValues.image_url,
+        image_url: defaultValues.image_url ?? undefined,
       })
+      setSelectedFile(null)
       setPreviewImage(null)
     }
   }, [open])
 
-  const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (!file) return
-
-    // show local preview immediately
+    setSelectedFile(file)
     setPreviewImage(URL.createObjectURL(file))
-
-    try {
-      const url = await uploadFile(file)
-      form.setValue("image_url", url)
-    } catch {
-      toast.error("Failed to upload image.")
-      setPreviewImage(null)
-    }
   }
 
   const initials = `${defaultValues.first_name[0]}${defaultValues.last_name[0]}`
@@ -72,7 +66,19 @@ export function EditProfileDialog({
   const handleSubmit = async (values: ProfileSchemaType) => {
     const toastId = toast.loading("Updating profile…")
     try {
-      await onUpdate(values)
+      let imageUrl = values.image_url
+
+      // Upload image on save if a new file was selected
+      if (selectedFile) {
+        imageUrl = await uploadFile(selectedFile)
+      }
+
+      await onUpdate({
+        first_name: values.first_name,
+        last_name: values.last_name,
+        image_url: imageUrl,
+      })
+
       toast.success("Profile updated!", { id: toastId })
       onOpenChange(false)
     } catch (err: any) {
@@ -95,14 +101,14 @@ export function EditProfileDialog({
           onSubmit={form.handleSubmit(handleSubmit)}
           className="flex flex-col gap-5"
         >
-          {/* Avatar Upload */}
+          {/* Avatar Upload — hover overlay */}
           <div className="flex justify-center">
-            <div className="group relative">
-              <Avatar className="h-24 w-24">
+            <div className="group relative h-24 w-24">
+              <Avatar className="h-full w-full">
                 <AvatarImage
                   src={
                     previewImage ??
-                    defaultValues.image_url ??
+                    getFileUrl(defaultValues.image_url) ??
                     undefined
                   }
                   alt={defaultValues.first_name}

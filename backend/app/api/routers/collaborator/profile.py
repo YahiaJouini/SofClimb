@@ -4,7 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.api.dependencies.auth import require_auth
 from app.database.database import get_session
 from app.schemas.auth import Claims
-from app.schemas.collaborator import (
+from app.schemas.collaborator.collaborator import (
     CollaboratorMeOut,
     CollaboratorUpdateRequest,
     ContactInfoUpdateRequest,

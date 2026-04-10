@@ -10,7 +10,7 @@ from sqlalchemy.orm import joinedload
 from app.core.exceptions import CollaboratorNotFoundException
 from app.database.models.collaborator import Collaborator
 from app.database.models.contact_info import ContactInformation
-from app.schemas.collaborator import CollaboratorMeOut, CvOut, CollaboratorUpdateRequest, ContactInfoUpdateRequest
+from app.schemas.collaborator.collaborator import CollaboratorMeOut, CvOut, CollaboratorUpdateRequest, ContactInfoUpdateRequest
 from app.services.upload import UploadService
 
 

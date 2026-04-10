@@ -1,6 +1,6 @@
 import { LogOut, User as UserIcon } from "lucide-react"
 import { useAuthStore } from "@/store/auth"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { UserAvatar } from "@/components/global/UserAvatar"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,12 +23,9 @@ export function UserMenu() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-          <Avatar className="h-8 w-8">
-            <AvatarImage src={user.image_url} alt={user.first_name} />
-            <AvatarFallback className="bg-primary/10 text-primary font-medium">
-              {initials}
-            </AvatarFallback>
-          </Avatar>
+          <div className="h-8 w-8">
+            <UserAvatar imageUrl={user.image_url} initials={initials} />
+          </div>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56" align="end" forceMount>
