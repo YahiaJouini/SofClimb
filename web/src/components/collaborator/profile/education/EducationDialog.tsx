@@ -14,6 +14,7 @@ import {
   type EducationType,
   EDUCATION_INITIAL_VALUES,
 } from "@/schema/education"
+import { cleanEmptyStrings } from "@/lib/helpers"
 import type {
   CreateEducation,
   Education,
@@ -25,14 +26,16 @@ import DatePickerField from "@/components/global/DatePickerField"
 
 type CreateMode = {
   mode: "create"
-  onSubmit: (data: CreateEducation) => Promise<Education>
+  onCreate: (data: CreateEducation) => Promise<Education>
+  onUpdate?: never
   defaultValues?: undefined
 }
 
 type UpdateMode = {
   mode: "update"
+  onUpdate: (data: UpdateEducation) => Promise<Education>
+  onCreate?: never
   defaultValues: Education
-  onSubmit: (data: UpdateEducation) => Promise<Education>
 }
 
 type EducationDialogProps = (CreateMode | UpdateMode) & {
@@ -40,13 +43,8 @@ type EducationDialogProps = (CreateMode | UpdateMode) & {
   onOpenChange: (open: boolean) => void
 }
 
-export function EducationDialog({
-  open,
-  onOpenChange,
-  mode,
-  defaultValues,
-  onSubmit,
-}: EducationDialogProps) {
+export function EducationDialog(props: EducationDialogProps) {
+  const { open, onOpenChange, mode, defaultValues } = props
   const isUpdate = mode === "update"
 
   const form = useForm<EducationType>({
@@ -79,13 +77,20 @@ export function EducationDialog({
       isUpdate ? "Updating education…" : "Adding education…",
     )
     try {
-      await onSubmit(values as any)
+      const payload = cleanEmptyStrings(values)
+
+      if (props.mode === "update") {
+        await props.onUpdate(payload)
+      } else {
+        await props.onCreate(payload)
+      }
+
       toast.success(isUpdate ? "Education updated!" : "Education added!", {
         id: toastId,
       })
       onOpenChange(false)
     } catch (err: any) {
-      toast.error(err?.response?.data?.error ?? "Something went wrong.", {
+      toast.error(err?.response?.data?.message ?? "Something went wrong.", {
         id: toastId,
         duration: 6000,
       })
@@ -184,7 +189,10 @@ export function EducationDialog({
                   checked={!!field.value}
                   onCheckedChange={field.onChange}
                 />
-                <Label htmlFor="edu_is_current" className="cursor-pointer text-sm">
+                <Label
+                  htmlFor="edu_is_current"
+                  className="cursor-pointer text-sm"
+                >
                   I currently study here
                 </Label>
               </div>

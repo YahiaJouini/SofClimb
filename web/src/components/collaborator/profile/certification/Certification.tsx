@@ -7,8 +7,8 @@ import CertificationItem from "./CertificationItem"
 import type { Certification } from "@/types/collaborator"
 import { useState, useMemo } from "react"
 import { CertificationDialog } from "./CertificationDialog"
-import { Button } from "@/components/ui/button"
-import { Plus } from "lucide-react"
+import SectionHeader from "../SectionHeader"
+import StatBadge from "@/components/collaborator/profile/StatBadge"
 
 export default function Certification() {
   const { data: items, isLoading, isError } = useCertifications()
@@ -41,38 +41,17 @@ export default function Certification() {
   return (
     <div className="rounded-xl border border-zinc-200 bg-white">
       {/* HEADER */}
-      <div className="flex items-center justify-between border-b border-zinc-200 px-6 py-5">
-        <div>
-          <h2 className="text-lg font-semibold text-zinc-800">
-            Certifications
-          </h2>
-
-          <div className="mt-2 flex gap-2">
-            <span className="rounded-full bg-zinc-100 px-2 py-1 text-xs text-zinc-600">
-              {stats.count} certifications
-            </span>
-            <span className="rounded-full bg-zinc-100 px-2 py-1 text-xs text-zinc-600">
-              {stats.issuers} issuers
-            </span>
-          </div>
-        </div>
-
-        <Button
-          variant="outline"
-          className="flex items-center gap-2"
-          onClick={() => setCreateOpen(true)}
-        >
-          <Plus size={16} />
-          Add
-        </Button>
-      </div>
+      <SectionHeader title="Certifications" onAdd={() => setCreateOpen(true)}>
+        <StatBadge>{stats.count} certifications</StatBadge>
+        <StatBadge>{stats.issuers} issuers</StatBadge>
+      </SectionHeader>
 
       {/* DIALOGS */}
       <CertificationDialog
         mode="create"
         open={createOpen}
         onOpenChange={setCreateOpen}
-        onSubmit={(data) => createCertification(data)}
+        onCreate={(data) => createCertification(data)}
       />
 
       {selected && (
@@ -83,7 +62,7 @@ export default function Certification() {
             if (!val) setSelected(null)
           }}
           defaultValues={selected}
-          onSubmit={(data) => updateCertification({ id: selected.id, data })}
+          onUpdate={(data) => updateCertification({ id: selected.id, data })}
         />
       )}
 

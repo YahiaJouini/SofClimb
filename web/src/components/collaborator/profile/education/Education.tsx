@@ -7,8 +7,8 @@ import EducationItem from "./EducationItem"
 import type { Education } from "@/types/collaborator"
 import { useState, useMemo } from "react"
 import { EducationDialog } from "./EducationDialog"
-import { Button } from "@/components/ui/button"
-import { Plus } from "lucide-react"
+import SectionHeader from "../SectionHeader"
+import StatBadge from "@/components/collaborator/profile/StatBadge"
 
 export default function Education() {
   const { data: items, isLoading, isError } = useEducation()
@@ -41,38 +41,17 @@ export default function Education() {
   return (
     <div className="rounded-xl border border-zinc-200 bg-white">
       {/* HEADER */}
-      <div className="flex items-center justify-between border-b border-zinc-200 px-6 py-5">
-        <div>
-          <h2 className="text-lg font-semibold text-zinc-800">
-            Education
-          </h2>
-
-          <div className="mt-2 flex gap-2">
-            <span className="rounded-full bg-zinc-100 px-2 py-1 text-xs text-zinc-600">
-              {stats.count} entries
-            </span>
-            <span className="rounded-full bg-zinc-100 px-2 py-1 text-xs text-zinc-600">
-              {stats.institutions} institutions
-            </span>
-          </div>
-        </div>
-
-        <Button
-          variant="outline"
-          className="flex items-center gap-2"
-          onClick={() => setCreateOpen(true)}
-        >
-          <Plus size={16} />
-          Add
-        </Button>
-      </div>
+      <SectionHeader title="Education" onAdd={() => setCreateOpen(true)}>
+        <StatBadge>{stats.count} entries</StatBadge>
+        <StatBadge>{stats.institutions} institutions</StatBadge>
+      </SectionHeader>
 
       {/* DIALOGS */}
       <EducationDialog
         mode="create"
         open={createOpen}
         onOpenChange={setCreateOpen}
-        onSubmit={(data) => createEducation(data)}
+        onCreate={(data) => createEducation(data)}
       />
 
       {selected && (
@@ -83,7 +62,7 @@ export default function Education() {
             if (!val) setSelected(null)
           }}
           defaultValues={selected}
-          onSubmit={(data) => updateEducation({ id: selected.id, data })}
+          onUpdate={(data) => updateEducation({ id: selected.id, data })}
         />
       )}
 
