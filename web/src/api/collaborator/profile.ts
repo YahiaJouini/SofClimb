@@ -3,10 +3,10 @@ import { extractData } from "@/lib/helpers"
 import type { Collaborator } from "@/types/collaborator"
 import type { ApiResponse, QueryKeyFactory } from "@/types/global"
 
-export const collaboratorKeys: QueryKeyFactory = {
+export const collaboratorKeys: QueryKeyFactory<Collaborator["id"] | "me"> = {
   all: ["collaborator"],
   list: () => [...collaboratorKeys.all, "list"],
-  detail: (id: string | "me") => [...collaboratorKeys.all, "detail", id],
+  detail: (id: Collaborator["id"] | "me") => [...collaboratorKeys.all, "detail", id],
 }
 
 export const getCollaboratorMe = async (): Promise<Collaborator> => {

@@ -17,7 +17,7 @@ export default function Training() {
   const { data: items, isLoading, isError } = useTrainings()
   const [createOpen, setCreateOpen] = useState(false)
   const [selected, setSelected] = useState<Training | null>(null)
-  const [deletingId, setDeletingId] = useState<string | null>(null)
+  const [deletingId, setDeletingId] = useState<Training["id"] | null>(null)
   const { mutateAsync: createTraining } = useCreateTraining()
   const { mutateAsync: updateTraining } = useUpdateTraining()
   const { mutateAsync: deleteTraining } = useDeleteTraining()

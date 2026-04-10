@@ -32,13 +32,13 @@ export const updateCertification = async ({
   id,
   data,
 }: {
-  id: string
+  id: Certification["id"]
   data: UpdateCertification
 }): Promise<Certification> => {
   const res = await apiClient.patch(`/collaborator/certification/${id}`, data)
   return res.data.data
 }
 
-export const deleteCertification = async (id: string): Promise<void> => {
+export const deleteCertification = async (id: Certification["id"]): Promise<void> => {
   await apiClient.delete(`/collaborator/certification/${id}`)
 }

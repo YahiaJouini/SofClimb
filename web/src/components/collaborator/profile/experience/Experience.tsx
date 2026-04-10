@@ -17,7 +17,7 @@ export default function Experience() {
   const { data: items, isLoading, isError } = useExperiences()
   const [createOpen, setCreateOpen] = useState(false)
   const [selected, setSelected] = useState<Experience | null>(null)
-  const [deletingId, setDeletingId] = useState<string | null>(null)
+  const [deletingId, setDeletingId] = useState<Experience["id"] | null>(null)
   const { mutateAsync: createExperience } = useCreateExperience()
   const { mutateAsync: updateExperience } = useUpdateExperience()
   const { mutateAsync: deleteExperience } = useDeleteExperience()
