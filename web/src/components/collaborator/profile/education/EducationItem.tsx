@@ -1,7 +1,6 @@
-import { Button } from "@/components/ui/button"
 import { formatDate } from "@/lib/helpers"
 import type { Education } from "@/types/collaborator"
-import { Pencil, Trash2 } from "lucide-react"
+import ProfileItemCard from "../ProfileItemCard"
 
 type Props = {
   education: Education
@@ -17,29 +16,14 @@ export default function EducationItem({ education, onEdit, onDelete }: Props) {
       : "Present"
 
   return (
-    <div className="group flex flex-col gap-3 py-5">
+    <ProfileItemCard
+      onEdit={() => onEdit(education)}
+      onDelete={() => onDelete(education)}
+    >
       <div className="flex items-start justify-between gap-4">
         <h2 className="text-base leading-tight font-semibold tracking-wide text-zinc-900 uppercase">
           {education.degree}
         </h2>
-        <div className="flex shrink-0 items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100">
-          <Button
-            onClick={() => onEdit(education)}
-            className="rounded p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700"
-            variant="ghost"
-            size="icon"
-          >
-            <Pencil className="h-4 w-4" />
-          </Button>
-          <Button
-            onClick={() => onDelete(education)}
-            className="rounded p-1 text-zinc-400 hover:bg-red-50 hover:text-red-600 cursor-pointer"
-            variant="ghost"
-            size="icon"
-          >
-            <Trash2 className="h-4 w-4" />
-          </Button>
-        </div>
       </div>
 
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
@@ -56,6 +40,6 @@ export default function EducationItem({ education, onEdit, onDelete }: Props) {
           {education.description}
         </p>
       )}
-    </div>
+    </ProfileItemCard>
   )
 }
