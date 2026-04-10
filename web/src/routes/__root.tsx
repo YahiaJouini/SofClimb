@@ -14,10 +14,9 @@ export const Route = createRootRoute({
   },
   component: () => (
     <QueryProvider>
-        <TooltipProvider>
-
-      <Outlet />
-        </TooltipProvider>
+      <TooltipProvider>
+        <Outlet />
+      </TooltipProvider>
       <Toaster
         position="top-center"
         richColors
