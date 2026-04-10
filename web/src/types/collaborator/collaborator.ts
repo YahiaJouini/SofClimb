@@ -18,3 +18,19 @@ export type Collaborator = Pick<
 }
 
 export type Cv = Pick<Collaborator, "cv_url" | "is_cv_public">
+
+export type UpdateCollaboratorProfile = Partial<
+  Pick<Collaborator, "bio" | "years_of_experience">
+>
+
+export type UpdateContactInfo = Partial<
+  Pick<
+    Collaborator,
+    | "phone_number"
+    | "linkedin_url"
+    | "github_url"
+    | "street"
+    | "city"
+    | "country"
+  >
+>
