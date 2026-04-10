@@ -1,0 +1,45 @@
+import { Button } from "@/components/ui/button"
+import { formatDate } from "@/lib/helpers"
+import type { Training } from "@/types/collaborator"
+import { Pencil } from "lucide-react"
+
+type Props = {
+  training: Training
+  onEdit: (training: Training) => void
+}
+
+export default function TrainingItem({ training, onEdit }: Props) {
+  return (
+    <div className="group flex flex-col gap-3 py-5">
+      <div className="flex items-start justify-between gap-4">
+        <h2 className="text-base leading-tight font-semibold tracking-wide text-zinc-900 uppercase">
+          {training.title}
+        </h2>
+        <Button
+          onClick={() => onEdit(training)}
+          className="shrink-0 rounded p-1 text-zinc-400 opacity-0 transition-opacity group-hover:opacity-100 hover:bg-zinc-100 hover:text-zinc-700"
+        >
+          <Pencil className="h-4 w-4" />
+        </Button>
+      </div>
+
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+        {training.location && (
+          <span className="text-sm font-medium text-zinc-800">
+            {training.location}
+          </span>
+        )}
+        <span className="ml-auto font-mono text-xs tracking-tight text-zinc-400">
+          {formatDate(training.start_date)}
+          {training.end_date && ` — ${formatDate(training.end_date)}`}
+        </span>
+      </div>
+
+      {training.description && (
+        <p className="text-sm leading-relaxed text-zinc-500">
+          {training.description}
+        </p>
+      )}
+    </div>
+  )
+}

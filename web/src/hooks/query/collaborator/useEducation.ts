@@ -1,9 +1,34 @@
-import { educationKeys, getEducation } from "@/api/collaborator/education"
-import { useQuery } from "@tanstack/react-query"
+import {
+  createEducation,
+  educationKeys,
+  getEducation,
+  updateEducation,
+} from "@/api/collaborator/education"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
 export const useEducation = () => {
   return useQuery({
     queryKey: educationKeys.list(),
     queryFn: getEducation,
+  })
+}
+
+export function useCreateEducation() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: createEducation,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: educationKeys.list() })
+    },
+  })
+}
+
+export function useUpdateEducation() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: updateEducation,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: educationKeys.list() })
+    },
   })
 }

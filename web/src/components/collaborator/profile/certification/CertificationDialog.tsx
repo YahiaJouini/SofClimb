@@ -1,0 +1,211 @@
+import { useEffect } from "react"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { toast } from "sonner"
+import { Award, Building2, Globe, FileText } from "lucide-react"
+
+import { Form, FormField } from "@/components/ui/form"
+import InputField from "@/components/global/InputField"
+import SubmitButton from "@/components/global/SubmitButton"
+
+import {
+  CertificationSchema,
+  type CertificationType,
+  CERTIFICATION_INITIAL_VALUES,
+} from "@/schema/certification"
+import type {
+  CreateCertification,
+  Certification,
+  UpdateCertification,
+} from "@/types/collaborator"
+import { BaseDialog } from "@/components/global/BaseDialog"
+import DatePickerField from "@/components/global/DatePickerField"
+
+type CreateMode = {
+  mode: "create"
+  onSubmit: (data: CreateCertification) => Promise<Certification>
+  defaultValues?: undefined
+}
+
+type UpdateMode = {
+  mode: "update"
+  defaultValues: Certification
+  onSubmit: (data: UpdateCertification) => Promise<Certification>
+}
+
+type CertificationDialogProps = (CreateMode | UpdateMode) & {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+}
+
+export function CertificationDialog({
+  open,
+  onOpenChange,
+  mode,
+  defaultValues,
+  onSubmit,
+}: CertificationDialogProps) {
+  const isUpdate = mode === "update"
+
+  const form = useForm<CertificationType>({
+    mode: "onSubmit",
+    resolver: zodResolver(CertificationSchema),
+    defaultValues: isUpdate
+      ? {
+          title: defaultValues.title,
+          issuer: defaultValues.issuer,
+          issue_date: defaultValues.issue_date,
+          expiration_date: defaultValues.expiration_date ?? "",
+          credential_url: defaultValues.credential_url ?? "",
+          document_url: defaultValues.document_url ?? "",
+        }
+      : CERTIFICATION_INITIAL_VALUES,
+  })
+
+  useEffect(() => {
+    if (open) form.reset(isUpdate ? defaultValues : CERTIFICATION_INITIAL_VALUES)
+  }, [open])
+
+  const handleSubmit = async (values: CertificationType) => {
+    const toastId = toast.loading(
+      isUpdate ? "Updating certification…" : "Adding certification…",
+    )
+    try {
+      await onSubmit(values as any)
+      toast.success(
+        isUpdate ? "Certification updated!" : "Certification added!",
+        { id: toastId },
+      )
+      onOpenChange(false)
+    } catch (err: any) {
+      toast.error(err?.response?.data?.error ?? "Something went wrong.", {
+        id: toastId,
+        duration: 6000,
+      })
+    }
+  }
+
+  return (
+    <BaseDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={isUpdate ? "Update Certification" : "Add Certification"}
+      description={
+        isUpdate
+          ? "Edit the details of your certification."
+          : "Fill in your certification details."
+      }
+    >
+      <Form {...form}>
+        <form
+          onSubmit={form.handleSubmit(handleSubmit)}
+          className="flex flex-col gap-5"
+        >
+          {/* Title */}
+          <FormField
+            control={form.control}
+            name="title"
+            render={({ field, fieldState }) => (
+              <InputField
+                {...field}
+                label="Title"
+                placeholder="e.g. AWS Solutions Architect"
+                icon={<Award className="h-5 w-5" />}
+                hasError={!!fieldState.error}
+              />
+            )}
+          />
+
+          {/* Issuer */}
+          <FormField
+            control={form.control}
+            name="issuer"
+            render={({ field, fieldState }) => (
+              <InputField
+                {...field}
+                label="Issuer"
+                placeholder="e.g. Amazon Web Services"
+                icon={<Building2 className="h-5 w-5" />}
+                hasError={!!fieldState.error}
+              />
+            )}
+          />
+
+          {/* Issue date / Expiration date */}
+          <div className="grid grid-cols-2 gap-4">
+            <FormField
+              control={form.control}
+              name="issue_date"
+              render={({ field, fieldState }) => (
+                <DatePickerField
+                  value={field.value}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  label="Issue Date"
+                  hasError={!!fieldState.error}
+                />
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="expiration_date"
+              render={({ field, fieldState }) => (
+                <DatePickerField
+                  value={field.value ?? ""}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  label="Expiration Date"
+                  hasError={!!fieldState.error}
+                  disabledDates={(date) => {
+                    const issue = form.getValues("issue_date")
+                    return issue ? date < new Date(issue) : false
+                  }}
+                />
+              )}
+            />
+          </div>
+
+          {/* Credential URL */}
+          <FormField
+            control={form.control}
+            name="credential_url"
+            render={({ field, fieldState }) => (
+              <InputField
+                {...field}
+                value={field.value ?? ""}
+                label="Credential URL"
+                placeholder="https://credential.example.com"
+                type="text"
+                icon={<Globe className="h-5 w-5" />}
+                hasError={!!fieldState.error}
+              />
+            )}
+          />
+
+          {/* Document URL */}
+          <FormField
+            control={form.control}
+            name="document_url"
+            render={({ field, fieldState }) => (
+              <InputField
+                {...field}
+                value={field.value ?? ""}
+                label="Document URL"
+                placeholder="https://document.example.com"
+                type="text"
+                icon={<FileText className="h-5 w-5" />}
+                hasError={!!fieldState.error}
+              />
+            )}
+          />
+
+          <SubmitButton
+            text={isUpdate ? "Save Changes" : "Add Certification"}
+            disabled={form.formState.isSubmitting}
+            loading={form.formState.isSubmitting}
+          />
+        </form>
+      </Form>
+    </BaseDialog>
+  )
+}

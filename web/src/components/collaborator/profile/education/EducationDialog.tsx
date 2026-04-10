@@ -1,0 +1,218 @@
+import { useEffect } from "react"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { toast } from "sonner"
+import { GraduationCap, Building2 } from "lucide-react"
+
+import { Form, FormField } from "@/components/ui/form"
+import { Label } from "@/components/ui/label"
+import InputField from "@/components/global/InputField"
+import SubmitButton from "@/components/global/SubmitButton"
+
+import {
+  EducationSchema,
+  type EducationType,
+  EDUCATION_INITIAL_VALUES,
+} from "@/schema/education"
+import type {
+  CreateEducation,
+  Education,
+  UpdateEducation,
+} from "@/types/collaborator"
+import { BaseDialog } from "@/components/global/BaseDialog"
+import { Checkbox } from "@/components/ui/checkbox"
+import DatePickerField from "@/components/global/DatePickerField"
+
+type CreateMode = {
+  mode: "create"
+  onSubmit: (data: CreateEducation) => Promise<Education>
+  defaultValues?: undefined
+}
+
+type UpdateMode = {
+  mode: "update"
+  defaultValues: Education
+  onSubmit: (data: UpdateEducation) => Promise<Education>
+}
+
+type EducationDialogProps = (CreateMode | UpdateMode) & {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+}
+
+export function EducationDialog({
+  open,
+  onOpenChange,
+  mode,
+  defaultValues,
+  onSubmit,
+}: EducationDialogProps) {
+  const isUpdate = mode === "update"
+
+  const form = useForm<EducationType>({
+    mode: "onSubmit",
+    resolver: zodResolver(EducationSchema),
+    defaultValues: isUpdate
+      ? {
+          degree: defaultValues.degree,
+          institution: defaultValues.institution,
+          start_date: defaultValues.start_date,
+          end_date: defaultValues.end_date ?? "",
+          is_current: defaultValues.is_current ?? false,
+          description: defaultValues.description ?? "",
+        }
+      : EDUCATION_INITIAL_VALUES,
+  })
+
+  const isCurrent = form.watch("is_current")
+
+  useEffect(() => {
+    if (open) form.reset(isUpdate ? defaultValues : EDUCATION_INITIAL_VALUES)
+  }, [open])
+
+  useEffect(() => {
+    if (isCurrent) form.setValue("end_date", "")
+  }, [isCurrent])
+
+  const handleSubmit = async (values: EducationType) => {
+    const toastId = toast.loading(
+      isUpdate ? "Updating education…" : "Adding education…",
+    )
+    try {
+      await onSubmit(values as any)
+      toast.success(isUpdate ? "Education updated!" : "Education added!", {
+        id: toastId,
+      })
+      onOpenChange(false)
+    } catch (err: any) {
+      toast.error(err?.response?.data?.error ?? "Something went wrong.", {
+        id: toastId,
+        duration: 6000,
+      })
+    }
+  }
+
+  return (
+    <BaseDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={isUpdate ? "Update Education" : "Add Education"}
+      description={
+        isUpdate
+          ? "Edit the details of your education."
+          : "Fill in your education details."
+      }
+    >
+      <Form {...form}>
+        <form
+          onSubmit={form.handleSubmit(handleSubmit)}
+          className="flex flex-col gap-5"
+        >
+          {/* Degree */}
+          <FormField
+            control={form.control}
+            name="degree"
+            render={({ field, fieldState }) => (
+              <InputField
+                {...field}
+                label="Degree"
+                placeholder="e.g. Bachelor of Computer Science"
+                icon={<GraduationCap className="h-5 w-5" />}
+                hasError={!!fieldState.error}
+              />
+            )}
+          />
+
+          {/* Institution */}
+          <FormField
+            control={form.control}
+            name="institution"
+            render={({ field, fieldState }) => (
+              <InputField
+                {...field}
+                label="Institution"
+                placeholder="e.g. MIT"
+                icon={<Building2 className="h-5 w-5" />}
+                hasError={!!fieldState.error}
+              />
+            )}
+          />
+
+          {/* Start date / End date */}
+          <div className="grid grid-cols-2 gap-4">
+            <FormField
+              control={form.control}
+              name="start_date"
+              render={({ field, fieldState }) => (
+                <DatePickerField
+                  value={field.value}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  label="Start Date"
+                  hasError={!!fieldState.error}
+                />
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="end_date"
+              render={({ field, fieldState }) => (
+                <DatePickerField
+                  value={field.value ?? ""}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  label="End Date"
+                  hasError={!!fieldState.error}
+                  disabled={!!form.watch("is_current")}
+                  disabledDates={(date) => {
+                    const start = form.getValues("start_date")
+                    return start ? date < new Date(start) : false
+                  }}
+                />
+              )}
+            />
+          </div>
+
+          {/* Is current */}
+          <FormField
+            control={form.control}
+            name="is_current"
+            render={({ field }) => (
+              <div className="flex items-center gap-2">
+                <Checkbox
+                  id="edu_is_current"
+                  checked={!!field.value}
+                  onCheckedChange={field.onChange}
+                />
+                <Label htmlFor="edu_is_current" className="cursor-pointer text-sm">
+                  I currently study here
+                </Label>
+              </div>
+            )}
+          />
+
+          {/* Description */}
+          <FormField
+            control={form.control}
+            name="description"
+            render={({ field, fieldState }) => (
+              <InputField
+                {...field}
+                value={field.value ?? ""}
+                label="Description"
+                placeholder="Briefly describe your studies…"
+                hasError={!!fieldState.error}
+              />
+            )}
+          />
+
+          <SubmitButton
+            text={isUpdate ? "Save Changes" : "Add Education"}
+            disabled={form.formState.isSubmitting}
+            loading={form.formState.isSubmitting}
+          />
+        </form>
+      </Form>
+    </BaseDialog>
+  )
+}

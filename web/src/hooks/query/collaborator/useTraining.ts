@@ -1,0 +1,34 @@
+import {
+  createTraining,
+  trainingKeys,
+  getTrainings,
+  updateTraining,
+} from "@/api/collaborator/training"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+
+export const useTrainings = () => {
+  return useQuery({
+    queryKey: trainingKeys.list(),
+    queryFn: getTrainings,
+  })
+}
+
+export function useCreateTraining() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: createTraining,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: trainingKeys.list() })
+    },
+  })
+}
+
+export function useUpdateTraining() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: updateTraining,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: trainingKeys.list() })
+    },
+  })
+}
