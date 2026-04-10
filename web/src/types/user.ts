@@ -11,3 +11,5 @@ export type User = {
   system_role: SystemRole
   image_url?: string
 }
+
+export type UpdateUser = Partial<Pick<User, "first_name" | "last_name">>

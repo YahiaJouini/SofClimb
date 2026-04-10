@@ -1,9 +1,34 @@
-import { collaboratorKeys, getCollaboratorMe } from "@/api/collaborator/profile"
-import { useQuery } from "@tanstack/react-query"
+import {
+  collaboratorKeys,
+  getCollaboratorMe,
+  updateCollaboratorProfile,
+  updateContactInfo,
+} from "@/api/collaborator/profile"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
 export const useCollaborator = () => {
   return useQuery({
     queryKey: collaboratorKeys.detail("me"),
     queryFn: getCollaboratorMe,
+  })
+}
+
+export function useUpdateCollaboratorProfile() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: updateCollaboratorProfile,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: collaboratorKeys.detail("me") })
+    },
+  })
+}
+
+export function useUpdateContactInfo() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: updateContactInfo,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: collaboratorKeys.detail("me") })
+    },
   })
 }

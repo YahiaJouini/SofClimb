@@ -7,6 +7,7 @@ from app.schemas.auth import Claims
 from app.schemas.collaborator import (
     CollaboratorMeOut,
     CollaboratorUpdateRequest,
+    ContactInfoUpdateRequest,
     CvOut,
     UpdateCvPrivacyRequest,
     UpdatePrivacyRequest,
@@ -40,6 +41,16 @@ async def update_me(
 ):
     data = await service.update_me(claims.user_id, payload)
     return ResponseSchema(data=data, message="Profile updated successfully")
+
+
+@router.patch("/contact", response_model=ResponseSchema[CollaboratorMeOut])
+async def update_contact_info(
+    payload: ContactInfoUpdateRequest,
+    claims: Claims = Depends(require_auth()),
+    service: CollaboratorProfileService = Depends(get_collaborator_profile_service),
+):
+    data = await service.update_contact_info(claims.user_id, payload)
+    return ResponseSchema(data=data, message="Contact info updated successfully")
 
 
 @router.patch("/privacy", response_model=ResponseSchema[CollaboratorMeOut])
