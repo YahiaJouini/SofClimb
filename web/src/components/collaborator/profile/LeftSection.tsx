@@ -1,10 +1,18 @@
-import { useCollaborator } from "@/hooks/queries/collaborator/useCollaborator"
+import { useCollaborator } from "@/hooks/query/collaborator/collaborator"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import {
-  Mail, Phone, MapPin, Linkedin, Github,
-  FileText, Briefcase, Globe, Eye, EyeOff
+  Mail,
+  Phone,
+  MapPin,
+  Linkedin,
+  Github,
+  FileText,
+  Briefcase,
+  Globe,
+  Eye,
+  EyeOff,
 } from "lucide-react"
 
 export function LeftSection() {
@@ -12,106 +20,163 @@ export function LeftSection() {
 
   if (isLoading)
     return (
-      <div className="w-[30%] border-r pr-6 flex flex-col gap-4 text-sm text-zinc-500">
+      <div className="flex w-[30%] flex-col gap-4 border-r pr-6 text-sm text-zinc-500">
         Loading profile...
       </div>
     )
 
   if (isError || !collaborator)
     return (
-      <div className="w-[30%] border-r pr-6 flex flex-col gap-4 text-sm text-red-500">
+      <div className="flex w-[30%] flex-col gap-4 border-r pr-6 text-sm text-red-500">
         Something went wrong
       </div>
     )
 
   const initials = `${collaborator.first_name[0]}${collaborator.last_name[0]}`
 
-  const location = [collaborator.street, collaborator.city, collaborator.country]
+  const location = [
+    collaborator.street,
+    collaborator.city,
+    collaborator.country,
+  ]
     .filter(Boolean)
     .join(", ")
 
   return (
-    <div className="w-[30%] border-r pr-6 flex flex-col gap-5">
+    <div className="flex w-[30%] flex-col gap-5 border-r pr-6">
       <h2 className="text-xl font-bold tracking-tight">Profile</h2>
 
       {/* Avatar + Name + Role */}
-      <div className="flex flex-col items-center p-6 border rounded-xl bg-card text-card-foreground shadow-sm gap-3">
+      <div className="bg-card text-card-foreground flex flex-col items-center gap-3 rounded-xl border p-6 shadow-sm">
         <Avatar className="h-24 w-24">
-          <AvatarImage src={collaborator.image_url ?? undefined} alt={collaborator.first_name} />
-          <AvatarFallback className="text-2xl bg-primary/10 text-primary font-medium">
+          <AvatarImage
+            src={collaborator.image_url ?? undefined}
+            alt={collaborator.first_name}
+          />
+          <AvatarFallback className="bg-primary/10 text-primary text-2xl font-medium">
             {initials}
           </AvatarFallback>
         </Avatar>
 
-        <div className="text-center space-y-1">
-          <h3 className="font-semibold text-lg">
+        <div className="space-y-1 text-center">
+          <h3 className="text-lg font-semibold">
             {collaborator.first_name} {collaborator.last_name}
           </h3>
-          <p className="text-sm text-muted-foreground capitalize">
+          <p className="text-muted-foreground text-sm capitalize">
             {collaborator.system_role.toLowerCase()}
           </p>
         </div>
 
-        <div className="flex gap-2 flex-wrap justify-center">
-          <Badge variant={collaborator.is_profile_public ? "default" : "secondary"} className="text-xs gap-1">
-            {collaborator.is_profile_public ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
-            {collaborator.is_profile_public ? "Public Profile" : "Private Profile"}
+        <div className="flex flex-wrap justify-center gap-2">
+          <Badge
+            variant={collaborator.is_profile_public ? "default" : "secondary"}
+            className="gap-1 text-xs"
+          >
+            {collaborator.is_profile_public ? (
+              <Eye className="h-3 w-3" />
+            ) : (
+              <EyeOff className="h-3 w-3" />
+            )}
+            {collaborator.is_profile_public
+              ? "Public Profile"
+              : "Private Profile"}
           </Badge>
         </div>
       </div>
 
       {/* Bio */}
       {collaborator.bio && (
-        <div className="border rounded-xl p-4 bg-card shadow-sm space-y-1">
-          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">About</p>
-          <p className="text-sm text-foreground leading-relaxed">{collaborator.bio}</p>
+        <div className="bg-card space-y-1 rounded-xl border p-4 shadow-sm">
+          <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+            About
+          </p>
+          <p className="text-foreground text-sm leading-relaxed">
+            {collaborator.bio}
+          </p>
         </div>
       )}
 
       {/* Experience */}
       {collaborator.years_of_experience != null && (
-        <div className="border rounded-xl p-4 bg-card shadow-sm flex items-center gap-3">
-          <Briefcase className="h-4 w-4 text-muted-foreground shrink-0" />
+        <div className="bg-card flex items-center gap-3 rounded-xl border p-4 shadow-sm">
+          <Briefcase className="text-muted-foreground h-4 w-4 shrink-0" />
           <div>
-            <p className="text-xs text-muted-foreground">Experience</p>
-            <p className="text-sm font-medium">{collaborator.years_of_experience} years</p>
+            <p className="text-muted-foreground text-xs">Experience</p>
+            <p className="text-sm font-medium">
+              {collaborator.years_of_experience} years
+            </p>
           </div>
         </div>
       )}
 
       {/* Contact & Links */}
-      <div className="border rounded-xl p-4 bg-card shadow-sm space-y-3">
-        <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Contact & Links</p>
+      <div className="bg-card space-y-3 rounded-xl border p-4 shadow-sm">
+        <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+          Contact & Links
+        </p>
         <Separator />
 
         <div className="flex flex-col gap-2.5 text-sm">
-          <InfoRow icon={<Mail className="h-4 w-4" />} value={collaborator.email} href={`mailto:${collaborator.email}`} />
-          <InfoRow icon={<Phone className="h-4 w-4" />} value={collaborator.phone_number} />
-          {location && <InfoRow icon={<MapPin className="h-4 w-4" />} value={location} />}
-          <InfoRow icon={<Linkedin className="h-4 w-4" />} value={collaborator.linkedin_url} href={collaborator.linkedin_url} label="LinkedIn" />
-          <InfoRow icon={<Github className="h-4 w-4" />} value={collaborator.github_url} href={collaborator.github_url} label="GitHub" />
+          <InfoRow
+            icon={<Mail className="h-4 w-4" />}
+            value={collaborator.email}
+            href={`mailto:${collaborator.email}`}
+          />
+          <InfoRow
+            icon={<Phone className="h-4 w-4" />}
+            value={collaborator.phone_number}
+          />
+          {location && (
+            <InfoRow icon={<MapPin className="h-4 w-4" />} value={location} />
+          )}
+          <InfoRow
+            icon={<Linkedin className="h-4 w-4" />}
+            value={collaborator.linkedin_url}
+            href={collaborator.linkedin_url}
+            label="LinkedIn"
+          />
+          <InfoRow
+            icon={<Github className="h-4 w-4" />}
+            value={collaborator.github_url}
+            href={collaborator.github_url}
+            label="GitHub"
+          />
         </div>
       </div>
 
       {/* CV */}
-      <div className="border rounded-xl p-4 bg-card shadow-sm flex items-center justify-between">
+      <div className="bg-card flex items-center justify-between rounded-xl border p-4 shadow-sm">
         <div className="flex items-center gap-3">
-          <FileText className="h-4 w-4 text-muted-foreground" />
+          <FileText className="text-muted-foreground h-4 w-4" />
           <div>
-            <p className="text-xs text-muted-foreground">CV / Resume</p>
+            <p className="text-muted-foreground text-xs">CV / Resume</p>
             <p className="text-sm font-medium">
               {collaborator.cv_url ? (
-                <a href={collaborator.cv_url} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">
+                <a
+                  href={collaborator.cv_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary underline underline-offset-2"
+                >
                   View CV
                 </a>
               ) : (
-                <span className="text-muted-foreground italic">Not uploaded</span>
+                <span className="text-muted-foreground italic">
+                  Not uploaded
+                </span>
               )}
             </p>
           </div>
         </div>
-        <Badge variant={collaborator.is_cv_public ? "default" : "secondary"} className="text-xs gap-1">
-          {collaborator.is_cv_public ? <Globe className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
+        <Badge
+          variant={collaborator.is_cv_public ? "default" : "secondary"}
+          className="gap-1 text-xs"
+        >
+          {collaborator.is_cv_public ? (
+            <Globe className="h-3 w-3" />
+          ) : (
+            <EyeOff className="h-3 w-3" />
+          )}
           {collaborator.is_cv_public ? "Public" : "Private"}
         </Badge>
       </div>
@@ -135,14 +200,14 @@ function InfoRow({
   const displayText = label ?? value
 
   return (
-    <div className="flex items-center gap-2.5 text-muted-foreground">
+    <div className="text-muted-foreground flex items-center gap-2.5">
       <span className="shrink-0">{icon}</span>
       {href ? (
-        
-          <a href={href}
+        <a
+          href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-foreground hover:text-primary hover:underline underline-offset-2 truncate transition-colors"
+          className="text-foreground hover:text-primary truncate underline-offset-2 transition-colors hover:underline"
         >
           {displayText}
         </a>

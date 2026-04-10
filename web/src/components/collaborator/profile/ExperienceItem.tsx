@@ -1,27 +1,32 @@
-import { formatDate } from "@/lib/helpers";
-import type { Experience } from "@/types/collaborator";
-import { Pencil } from "lucide-react";
+import { Button } from "@/components/ui/button"
+import { formatDate } from "@/lib/helpers"
+import type { Experience } from "@/types/collaborator"
+import { Pencil } from "lucide-react"
 
 type Props = {
-  experience: Experience;
-};
+  experience: Experience
+  onEdit: (experience: Experience) => void
+}
 
-export default function ExperienceItem({ experience }: Props) {
+export default function ExperienceItem({ experience, onEdit }: Props) {
   const endLabel = experience.is_current
     ? "Present"
     : experience.end_date
-    ? formatDate(experience.end_date)
-    : "Present";
+      ? formatDate(experience.end_date)
+      : "Present"
 
   return (
-    <div className="group py-5 flex flex-col gap-3">
+    <div className="group flex flex-col gap-3 py-5">
       <div className="flex items-start justify-between gap-4">
-        <h2 className="text-base font-semibold tracking-wide uppercase text-zinc-900 leading-tight">
+        <h2 className="text-base leading-tight font-semibold tracking-wide text-zinc-900 uppercase">
           {experience.role}
         </h2>
-        <button className="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded hover:bg-zinc-100 text-zinc-400 hover:text-zinc-700 shrink-0">
-          <Pencil className="w-4 h-4" />
-        </button>
+        <Button
+          onClick={() => onEdit(experience)}
+          className="shrink-0 rounded p-1 text-zinc-400 opacity-0 transition-opacity group-hover:opacity-100 hover:bg-zinc-100 hover:text-zinc-700"
+        >
+          <Pencil className="h-4 w-4" />
+        </Button>
       </div>
 
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
@@ -33,27 +38,27 @@ export default function ExperienceItem({ experience }: Props) {
             {experience.company_address}
           </span>
         )}
-        <span className="text-xs text-zinc-400 font-mono tracking-tight ml-auto">
+        <span className="ml-auto font-mono text-xs tracking-tight text-zinc-400">
           {formatDate(experience.start_date)} — {endLabel}
         </span>
       </div>
 
       {experience.company_website && (
-        
-          <a href={experience.company_website}
+        <a
+          href={experience.company_website}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xs text-zinc-400 hover:text-zinc-700 underline underline-offset-2 w-fit"
+          className="w-fit text-xs text-zinc-400 underline underline-offset-2 hover:text-zinc-700"
         >
           {experience.company_website}
         </a>
       )}
 
       {experience.description && (
-        <p className="text-sm text-zinc-500 leading-relaxed">
+        <p className="text-sm leading-relaxed text-zinc-500">
           {experience.description}
         </p>
       )}
     </div>
-  );
+  )
 }
