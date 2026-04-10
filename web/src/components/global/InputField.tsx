@@ -18,30 +18,34 @@ type InputFieldProps = {
   onChange: (val: string) => void
   className?: string
   hasError: boolean
+  disabled?: boolean
 }
 
 const InputField = ({ type = "text", ...props }: InputFieldProps) => {
   const [showPassword, setShowPassword] = useState(false)
-  const { hasError, ...rest } = props
+  const { hasError, disabled, ...rest } = props
+
   const handlePasswordDisplay = () => {
     if (type !== "password") return null
     if (props.value === "") return null
-
     return showPassword ? (
       <EyeOff onClick={() => setShowPassword(false)} className="h-5 w-5" />
     ) : (
       <Eye onClick={() => setShowPassword(true)} className="h-5 w-5" />
     )
   }
+
   const handleDisplay = () => {
     return (
       <div className="relative">
         <input
           {...rest}
           type={showPassword && type === "password" ? "text" : type}
+          disabled={disabled} // ← forwarded
           onChange={(e) => props.onChange(e.target.value)}
           className={cn(
             "bg-input text-mainText w-full rounded-md px-5 py-3 text-[15px] transition-all outline-none placeholder:text-sm focus:bg-none focus:pl-5.5 focus:ring-0",
+            "disabled:cursor-not-allowed disabled:opacity-50",
             props.className,
             props.icon && "pl-10 focus:pl-10.5",
           )}
@@ -70,7 +74,6 @@ const InputField = ({ type = "text", ...props }: InputFieldProps) => {
           </FormLabel>
         )}
         <FormControl>{handleDisplay()}</FormControl>
-
         {hasError && (
           <FormMessage className="absolute top-0 right-0 text-[13px] text-red-400">
             This field has an error
