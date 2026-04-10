@@ -11,7 +11,7 @@ import { ExperienceDialog } from "./ExperienceDialog"
 import SectionHeader from "../SectionHeader"
 import ProfileSectionCard from "../ProfileSectionCard"
 import StatBadge from "../StatBadge"
-import { GlobalConfirmDialog } from "@/components/global/GlobalConfirmDialog"
+import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import { toast } from "sonner"
 
 export default function Experience() {
@@ -81,7 +81,7 @@ export default function Experience() {
         />
       )}
 
-      <GlobalConfirmDialog
+      <ConfirmDialog
         open={!!deletingId}
         onOpenChange={(val) => {
           if (!val) setDeletingId(null)
