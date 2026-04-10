@@ -41,7 +41,7 @@ const DatePickerField = ({
   const selected = value ? new Date(value) : undefined
 
   const handleSelect = (date: Date | undefined) => {
-    onChange(date ? date.toISOString() : "")
+    onChange(date ? format(date, "yyyy-MM-dd") : "")
     onBlur()
   }
 
