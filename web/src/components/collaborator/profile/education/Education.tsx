@@ -9,7 +9,8 @@ import type { Education } from "@/types/collaborator"
 import { useState, useMemo } from "react"
 import { EducationDialog } from "./EducationDialog"
 import SectionHeader from "../SectionHeader"
-import StatBadge from "@/components/collaborator/profile/StatBadge"
+import ProfileSectionCard from "../ProfileSectionCard"
+import StatBadge from "../StatBadge"
 import { GlobalConfirmDialog } from "@/components/global/GlobalConfirmDialog"
 import { toast } from "sonner"
 
@@ -44,7 +45,7 @@ export default function Education() {
   }
 
   return (
-    <div className="rounded-xl border border-zinc-200 bg-white">
+    <ProfileSectionCard>
       {/* HEADER */}
       <SectionHeader title="Education" onAdd={() => setCreateOpen(true)}>
         <StatBadge>{stats.count} entries</StatBadge>
@@ -105,6 +106,6 @@ export default function Education() {
           ))}
         </div>
       )}
-    </div>
+    </ProfileSectionCard>
   )
 }

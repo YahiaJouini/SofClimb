@@ -9,7 +9,8 @@ import type { Training } from "@/types/collaborator"
 import { useState, useMemo } from "react"
 import { TrainingDialog } from "./TrainingDialog"
 import SectionHeader from "../SectionHeader"
-import StatBadge from "@/components/collaborator/profile/StatBadge"
+import ProfileSectionCard from "../ProfileSectionCard"
+import StatBadge from "../StatBadge"
 import { GlobalConfirmDialog } from "@/components/global/GlobalConfirmDialog"
 import { toast } from "sonner"
 
@@ -41,7 +42,7 @@ export default function Training() {
   }
 
   return (
-    <div className="rounded-xl border border-zinc-200 bg-white">
+    <ProfileSectionCard>
       {/* HEADER */}
       <SectionHeader title="Trainings" onAdd={() => setCreateOpen(true)}>
         <StatBadge>{stats.count} trainings</StatBadge>
@@ -85,22 +86,21 @@ export default function Training() {
 
       {/* LIST */}
       {items.length === 0 ? (
-        <div className="px-6 py-10 text-sm text-zinc-500">
+        <div className="px-6 py-10 text-center text-sm text-zinc-500">
           No trainings yet.
         </div>
       ) : (
-        <div className="divide-y divide-zinc-200">
+        <div className="flex flex-col gap-4 p-5 sm:p-6">
           {items.map((exp) => (
-            <div key={exp.id} className="px-6 py-5">
-              <TrainingItem
-                training={exp}
-                onEdit={setSelected}
-                onDelete={(exp) => setDeletingId(exp.id)}
-              />
-            </div>
+            <TrainingItem
+              key={exp.id}
+              training={exp}
+              onEdit={setSelected}
+              onDelete={(exp) => setDeletingId(exp.id)}
+            />
           ))}
         </div>
       )}
-    </div>
+    </ProfileSectionCard>
   )
 }
