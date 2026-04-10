@@ -2,6 +2,7 @@ import {
   useCreateExperience,
   useExperiences,
   useUpdateExperience,
+  useDeleteExperience,
 } from "@/hooks/query/collaborator/useExperience"
 import ExperienceItem from "./ExperienceItem"
 import type { Experience } from "@/types/collaborator"
@@ -9,13 +10,17 @@ import { useState, useMemo } from "react"
 import { ExperienceDialog } from "./ExperienceDialog"
 import SectionHeader from "../SectionHeader"
 import StatBadge from "@/components/collaborator/profile/StatBadge"
+import { GlobalConfirmDialog } from "@/components/global/GlobalConfirmDialog"
+import { toast } from "sonner"
 
 export default function Experience() {
   const { data: items, isLoading, isError } = useExperiences()
   const [createOpen, setCreateOpen] = useState(false)
   const [selected, setSelected] = useState<Experience | null>(null)
+  const [deletingId, setDeletingId] = useState<string | null>(null)
   const { mutateAsync: createExperience } = useCreateExperience()
   const { mutateAsync: updateExperience } = useUpdateExperience()
+  const { mutateAsync: deleteExperience } = useDeleteExperience()
 
   const stats = useMemo(() => {
     if (!items || items.length === 0) {
@@ -75,6 +80,22 @@ export default function Experience() {
         />
       )}
 
+      <GlobalConfirmDialog
+        open={!!deletingId}
+        onOpenChange={(val) => {
+          if (!val) setDeletingId(null)
+        }}
+        onConfirm={async () => {
+          if (!deletingId) return
+          try {
+            await deleteExperience(deletingId)
+            toast.success("Experience deleted")
+          } catch (e: any) {
+            toast.error(e?.response?.data?.message || "Something went wrong.")
+          }
+        }}
+      />
+
       {/* LIST */}
       {items.length === 0 ? (
         <div className="px-6 py-10 text-sm text-zinc-500">
@@ -84,7 +105,11 @@ export default function Experience() {
         <div className="divide-y divide-zinc-200">
           {items.map((exp) => (
             <div key={exp.id} className="px-6 py-5">
-              <ExperienceItem experience={exp} onEdit={setSelected} />
+              <ExperienceItem
+                experience={exp}
+                onEdit={setSelected}
+                onDelete={(exp) => setDeletingId(exp.id)}
+              />
             </div>
           ))}
         </div>
