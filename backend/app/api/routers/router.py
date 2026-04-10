@@ -6,6 +6,7 @@ from app.database.models.enum import SystemRole
 from .public import public_router
 from .auth import router as auth_router
 from .upload import router as upload_router
+from .user import router as user_router
 from .collaborator import (
     skills as collaborator_skills,
     certification as collaborator_certification,
@@ -24,6 +25,7 @@ api_router.include_router(public_router, prefix="/public")
 # requires authentication, any user
 general_auth_router = APIRouter(dependencies=[Depends(require_auth())])
 general_auth_router.include_router(upload_router, prefix="/upload", tags=["Upload"])
+general_auth_router.include_router(user_router, prefix="/users", tags=["Users"])
 
 
 

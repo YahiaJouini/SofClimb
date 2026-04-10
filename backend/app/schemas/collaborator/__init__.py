@@ -18,6 +18,15 @@ class CollaboratorUpdateRequest(BaseModel):
     years_of_experience: int | None = None
 
 
+class ContactInfoUpdateRequest(BaseModel):
+    phone_number: str | None = None
+    linkedin_url: str | None = None
+    github_url: str | None = None
+    street: str | None = None
+    city: str | None = None
+    country: str | None = None
+
+
 class CvOut(BaseModel):
     cv_url: str | None
     is_cv_public: bool

@@ -9,7 +9,8 @@ from sqlalchemy.orm import joinedload
 
 from app.core.exceptions import CollaboratorNotFoundException
 from app.database.models.collaborator import Collaborator
-from app.schemas.collaborator import CollaboratorMeOut, CvOut, CollaboratorUpdateRequest
+from app.database.models.contact_info import ContactInformation
+from app.schemas.collaborator import CollaboratorMeOut, CvOut, CollaboratorUpdateRequest, ContactInfoUpdateRequest
 from app.services.upload import UploadService
 
 
@@ -136,3 +137,24 @@ class CollaboratorProfileService:
             cv_url=collaborator.cv_url,
             is_cv_public=collaborator.is_cv_public,
         )
+
+    async def update_contact_info(self, user_id: UUID, update_data: ContactInfoUpdateRequest) -> CollaboratorMeOut:
+        collaborator = await self._get_collaborator(user_id)
+
+        result = await self.db.execute(
+            select(ContactInformation).where(ContactInformation.collaborator_id == user_id)
+        )
+        contact_info = result.scalar_one_or_none()
+
+        if contact_info:
+            for key, value in update_data.model_dump(exclude_unset=True).items():
+                setattr(contact_info, key, value)
+        else:
+            contact_info = ContactInformation(
+                collaborator_id=user_id,
+                **update_data.model_dump(exclude_unset=True),
+            )
+            self.db.add(contact_info)
+
+        await self.db.commit()
+        return await self.get_me(user_id)

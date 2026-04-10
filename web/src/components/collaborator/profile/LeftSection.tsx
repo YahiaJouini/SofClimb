@@ -1,6 +1,9 @@
-import { useCollaborator } from "@/hooks/query/collaborator/useCollaborator"
+import { useState } from "react"
+import { useCollaborator, useUpdateCollaboratorProfile, useUpdateContactInfo } from "@/hooks/query/collaborator/useCollaborator"
+import { useUpdateUser } from "@/hooks/query/useUser"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import {
   Mail,
@@ -13,10 +16,22 @@ import {
   Globe,
   Eye,
   EyeOff,
+  Pencil,
 } from "lucide-react"
+
+import { EditProfileDialog } from "./EditProfileDialog"
+import { EditAboutDialog } from "./EditAboutDialog"
+import { EditContactDialog } from "./EditContactDialog"
 
 export function LeftSection() {
   const { data: collaborator, isLoading, isError } = useCollaborator()
+  const updateUser = useUpdateUser()
+  const updateCollaboratorProfile = useUpdateCollaboratorProfile()
+  const updateContactInfo = useUpdateContactInfo()
+
+  const [profileOpen, setProfileOpen] = useState(false)
+  const [aboutOpen, setAboutOpen] = useState(false)
+  const [contactOpen, setContactOpen] = useState(false)
 
   if (isLoading)
     return (
@@ -46,7 +61,9 @@ export function LeftSection() {
     <div className="flex w-[30%] flex-col gap-5 border-r pr-6">
 
       {/* Avatar + Name + Role */}
-      <div className="bg-card text-card-foreground flex flex-col items-center gap-3 rounded-xl border p-6 shadow-sm">
+      <div className="bg-card text-card-foreground relative flex flex-col items-center gap-3 rounded-xl border p-6 shadow-sm">
+        <EditButton onClick={() => setProfileOpen(true)} />
+
         <Avatar className="h-24 w-24">
           <AvatarImage
             src={collaborator.image_url ?? undefined}
@@ -83,33 +100,39 @@ export function LeftSection() {
         </div>
       </div>
 
-      {/* Bio */}
-      {collaborator.bio && (
-        <div className="bg-card space-y-1 rounded-xl border p-4 shadow-sm">
-          <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
-            About
-          </p>
+      {/* Bio + Experience */}
+      <div className="bg-card relative space-y-3 rounded-xl border p-4 shadow-sm">
+        <EditButton onClick={() => setAboutOpen(true)} />
+
+        <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+          About
+        </p>
+
+        {collaborator.bio ? (
           <p className="text-foreground text-sm leading-relaxed">
             {collaborator.bio}
           </p>
-        </div>
-      )}
+        ) : (
+          <p className="text-muted-foreground text-sm italic">No bio yet</p>
+        )}
 
-      {/* Experience */}
-      {collaborator.years_of_experience != null && (
-        <div className="bg-card flex items-center gap-3 rounded-xl border p-4 shadow-sm">
-          <Briefcase className="text-muted-foreground h-4 w-4 shrink-0" />
-          <div>
-            <p className="text-muted-foreground text-xs">Experience</p>
-            <p className="text-sm font-medium">
-              {collaborator.years_of_experience} years
-            </p>
+        {collaborator.years_of_experience != null && (
+          <div className="flex items-center gap-3 pt-1">
+            <Briefcase className="text-muted-foreground h-4 w-4 shrink-0" />
+            <div>
+              <p className="text-muted-foreground text-xs">Experience</p>
+              <p className="text-sm font-medium">
+                {collaborator.years_of_experience} years
+              </p>
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
 
       {/* Contact & Links */}
-      <div className="bg-card space-y-3 rounded-xl border p-4 shadow-sm">
+      <div className="bg-card relative space-y-3 rounded-xl border p-4 shadow-sm">
+        <EditButton onClick={() => setContactOpen(true)} />
+
         <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
           Contact & Links
         </p>
@@ -179,7 +202,40 @@ export function LeftSection() {
           {collaborator.is_cv_public ? "Public" : "Private"}
         </Badge>
       </div>
+
+      {/* Dialogs */}
+      <EditProfileDialog
+        open={profileOpen}
+        onOpenChange={setProfileOpen}
+        defaultValues={collaborator}
+        onUpdate={(data) => updateUser.mutateAsync(data)}
+      />
+      <EditAboutDialog
+        open={aboutOpen}
+        onOpenChange={setAboutOpen}
+        defaultValues={collaborator}
+        onUpdate={(data) => updateCollaboratorProfile.mutateAsync(data)}
+      />
+      <EditContactDialog
+        open={contactOpen}
+        onOpenChange={setContactOpen}
+        defaultValues={collaborator}
+        onUpdate={(data) => updateContactInfo.mutateAsync(data)}
+      />
     </div>
+  )
+}
+
+function EditButton({ onClick }: { onClick: () => void }) {
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      className="absolute top-3 right-3 h-7 w-7"
+      onClick={onClick}
+    >
+      <Pencil className="h-3.5 w-3.5" />
+    </Button>
   )
 }
 
