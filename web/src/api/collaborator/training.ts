@@ -7,10 +7,10 @@ import type {
 } from "@/types/collaborator"
 import type { ApiResponse, QueryKeyFactory } from "@/types/global"
 
-export const trainingKeys: QueryKeyFactory = {
+export const trainingKeys: QueryKeyFactory<Training["id"]> = {
   all: ["trainings"],
   list: () => [...trainingKeys.all, "list"],
-  detail: (id: string) => [...trainingKeys.all, id],
+  detail: (id: Training["id"]) => [...trainingKeys.all, id],
 }
 
 export const getTrainings = async (): Promise<Training[]> => {
@@ -32,13 +32,13 @@ export const updateTraining = async ({
   id,
   data,
 }: {
-  id: string
+  id: Training["id"]
   data: UpdateTraining
 }): Promise<Training> => {
   const res = await apiClient.patch(`/collaborator/training/${id}`, data)
   return res.data.data
 }
 
-export const deleteTraining = async (id: string): Promise<void> => {
+export const deleteTraining = async (id: Training["id"]): Promise<void> => {
   await apiClient.delete(`/collaborator/training/${id}`)
 }

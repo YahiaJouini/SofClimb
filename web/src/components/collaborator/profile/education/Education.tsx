@@ -17,7 +17,7 @@ export default function Education() {
   const { data: items, isLoading, isError } = useEducation()
   const [createOpen, setCreateOpen] = useState(false)
   const [selected, setSelected] = useState<Education | null>(null)
-  const [deletingId, setDeletingId] = useState<string | null>(null)
+  const [deletingId, setDeletingId] = useState<Education["id"] | null>(null)
   const { mutateAsync: createEducation } = useCreateEducation()
   const { mutateAsync: updateEducation } = useUpdateEducation()
   const { mutateAsync: deleteEducation } = useDeleteEducation()

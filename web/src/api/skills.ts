@@ -5,10 +5,10 @@ import type { ApiResponse, QueryKeyFactory } from "@/types/global"
 
 // master skills
 
-export const skillsKeys: QueryKeyFactory = {
+export const skillsKeys: QueryKeyFactory<Skill["skill_id"]> = {
   all: ["skills"],
   list: () => [...skillsKeys.all, "list"],
-  detail: (id: string) => [...skillsKeys.all, id],
+  detail: (id: Skill["skill_id"]) => [...skillsKeys.all, id],
 }
 
 export const getSkills = async (): Promise<Skill[]> => {
