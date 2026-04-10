@@ -13,6 +13,7 @@ import {
   type TrainingType,
   TRAINING_INITIAL_VALUES,
 } from "@/schema/training"
+import { cleanEmptyStrings } from "@/lib/helpers"
 import type {
   CreateTraining,
   Training,
@@ -23,14 +24,16 @@ import DatePickerField from "@/components/global/DatePickerField"
 
 type CreateMode = {
   mode: "create"
-  onSubmit: (data: CreateTraining) => Promise<Training>
+  onCreate: (data: CreateTraining) => Promise<Training>
+  onUpdate?: never
   defaultValues?: undefined
 }
 
 type UpdateMode = {
   mode: "update"
+  onUpdate: (data: UpdateTraining) => Promise<Training>
+  onCreate?: never
   defaultValues: Training
-  onSubmit: (data: UpdateTraining) => Promise<Training>
 }
 
 type TrainingDialogProps = (CreateMode | UpdateMode) & {
@@ -38,13 +41,8 @@ type TrainingDialogProps = (CreateMode | UpdateMode) & {
   onOpenChange: (open: boolean) => void
 }
 
-export function TrainingDialog({
-  open,
-  onOpenChange,
-  mode,
-  defaultValues,
-  onSubmit,
-}: TrainingDialogProps) {
+export function TrainingDialog(props: TrainingDialogProps) {
+  const { open, onOpenChange, mode, defaultValues } = props
   const isUpdate = mode === "update"
 
   const form = useForm<TrainingType>({
@@ -70,13 +68,20 @@ export function TrainingDialog({
       isUpdate ? "Updating training…" : "Adding training…",
     )
     try {
-      await onSubmit(values as any)
+      const payload = cleanEmptyStrings(values)
+
+      if (props.mode === "update") {
+        await props.onUpdate(payload)
+      } else {
+        await props.onCreate(payload)
+      }
+
       toast.success(isUpdate ? "Training updated!" : "Training added!", {
         id: toastId,
       })
       onOpenChange(false)
     } catch (err: any) {
-      toast.error(err?.response?.data?.error ?? "Something went wrong.", {
+      toast.error(err?.response?.data?.message ?? "Something went wrong.", {
         id: toastId,
         duration: 6000,
       })
