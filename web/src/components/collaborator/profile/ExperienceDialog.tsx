@@ -1,0 +1,254 @@
+import { useEffect } from "react"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { toast } from "sonner"
+import { Briefcase, Building2, Globe, MapPin } from "lucide-react"
+
+import { Form, FormField } from "@/components/ui/form"
+import { Label } from "@/components/ui/label"
+import InputField from "@/components/global/InputField"
+import SubmitButton from "@/components/global/SubmitButton"
+
+import {
+  ExperienceSchema,
+  type ExperienceType,
+  INITIAL_VALUES,
+} from "@/schema/experience"
+import type {
+  CreateExperience,
+  Experience,
+  UpdateExperience,
+} from "@/types/collaborator"
+import { BaseDialog } from "@/components/global/BaseDialog"
+import { Checkbox } from "@/components/ui/checkbox"
+import DatePickerField from "@/components/global/DatePickerField"
+
+type CreateMode = {
+  mode: "create"
+  onSubmit: (data: CreateExperience) => Promise<Experience>
+  defaultValues?: undefined
+}
+
+type UpdateMode = {
+  mode: "update"
+  defaultValues: Experience
+  onSubmit: (data: UpdateExperience) => Promise<Experience>
+}
+
+type ExperienceDialogProps = (CreateMode | UpdateMode) & {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+}
+
+export function ExperienceDialog({
+  open,
+  onOpenChange,
+  mode,
+  defaultValues,
+  onSubmit,
+}: ExperienceDialogProps) {
+  const isUpdate = mode === "update"
+
+  const form = useForm<ExperienceType>({
+    mode: "onSubmit",
+    resolver: zodResolver(ExperienceSchema),
+    defaultValues: isUpdate
+      ? {
+        role: defaultValues.role,
+        company: defaultValues.company,
+        start_date: defaultValues.start_date,
+        end_date: defaultValues.end_date ?? "",
+        is_current: defaultValues.is_current ?? false,
+        description: defaultValues.description ?? "",
+        company_address: defaultValues.company_address ?? "",
+        company_website: defaultValues.company_website ?? "",
+      }
+      : INITIAL_VALUES,
+  })
+
+  const isCurrent = form.watch("is_current")
+
+  useEffect(() => {
+    if (open) form.reset(isUpdate ? defaultValues : INITIAL_VALUES)
+  }, [open])
+
+  useEffect(() => {
+    if (isCurrent) form.setValue("end_date", "")
+  }, [isCurrent])
+
+  const handleSubmit = async (values: ExperienceType) => {
+    const toastId = toast.loading(
+      isUpdate ? "Updating experience…" : "Adding experience…",
+    )
+    try {
+      await onSubmit(values as any)
+      toast.success(isUpdate ? "Experience updated!" : "Experience added!", {
+        id: toastId,
+      })
+      onOpenChange(false)
+    } catch (err: any) {
+      toast.error(err?.response?.data?.error ?? "Something went wrong.", {
+        id: toastId,
+        duration: 6000,
+      })
+    }
+  }
+
+  return (
+    <BaseDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={isUpdate ? "Update Experience" : "Add Experience"}
+      description={
+        isUpdate
+          ? "Edit the details of your work experience."
+          : "Fill in your work experience details."
+      }
+    >
+      <Form {...form}>
+        <form
+          onSubmit={form.handleSubmit(handleSubmit)}
+          className="flex flex-col gap-5"
+        >
+          {/* Role */}
+          <FormField
+            control={form.control}
+            name="role"
+            render={({ field, fieldState }) => (
+              <InputField
+                {...field}
+                label="Role"
+                placeholder="e.g. Frontend Engineer"
+                icon={<Briefcase className="h-5 w-5" />}
+                hasError={!!fieldState.error}
+              />
+            )}
+          />
+
+          {/* Company */}
+          <FormField
+            control={form.control}
+            name="company"
+            render={({ field, fieldState }) => (
+              <InputField
+                {...field}
+                label="Company"
+                placeholder="e.g. Acme Corp"
+                icon={<Building2 className="h-5 w-5" />}
+                hasError={!!fieldState.error}
+              />
+            )}
+          />
+
+          {/* Start date / End date */}
+          <div className="grid grid-cols-2 gap-4">
+            <FormField
+              control={form.control}
+              name="start_date"
+              render={({ field, fieldState }) => (
+                <DatePickerField
+                  value={field.value}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  label="Start Date"
+                  hasError={!!fieldState.error}
+                />
+              )}
+            />
+            // End date
+            <FormField
+              control={form.control}
+              name="end_date"
+              render={({ field, fieldState }) => (
+                <DatePickerField
+                  value={field.value ?? ""}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  label="End Date"
+                  hasError={!!fieldState.error}
+                  disabled={!!form.watch("is_current")}
+                  disabledDates={(date) => {
+                    const start = form.getValues("start_date")
+                    return start ? date < new Date(start) : false
+                  }}
+                />
+              )}
+            />
+          </div>
+
+          {/* Is current */}
+          <FormField
+            control={form.control}
+            name="is_current"
+            render={({ field }) => (
+              <div className="flex items-center gap-2">
+                <Checkbox
+                  id="is_current"
+                  checked={!!field.value}
+                  onCheckedChange={field.onChange}
+                />
+                <Label htmlFor="is_current" className="cursor-pointer text-sm">
+                  I currently work here
+                </Label>
+              </div>
+            )}
+          />
+
+          {/* Description */}
+          <FormField
+            control={form.control}
+            name="description"
+            render={({ field, fieldState }) => (
+              <InputField
+                {...field}
+                value={field.value ?? ""}
+                label="Description"
+                placeholder="Briefly describe your responsibilities…"
+                hasError={!!fieldState.error}
+              />
+            )}
+          />
+
+          {/* Company address */}
+          <FormField
+            control={form.control}
+            name="company_address"
+            render={({ field, fieldState }) => (
+              <InputField
+                {...field}
+                value={field.value ?? ""}
+                label="Company Address"
+                placeholder="e.g. San Francisco, CA"
+                icon={<MapPin className="h-5 w-5" />}
+                hasError={!!fieldState.error}
+              />
+            )}
+          />
+
+          {/* Company website */}
+          <FormField
+            control={form.control}
+            name="company_website"
+            render={({ field, fieldState }) => (
+              <InputField
+                {...field}
+                value={field.value ?? ""}
+                label="Company Website"
+                placeholder="https://company.com"
+                type="text"
+                icon={<Globe className="h-5 w-5" />}
+                hasError={!!fieldState.error}
+              />
+            )}
+          />
+
+          <SubmitButton
+            text={isUpdate ? "Save Changes" : "Add Experience"}
+            disabled={form.formState.isSubmitting}
+            loading={form.formState.isSubmitting}
+          />
+        </form>
+      </Form>
+    </BaseDialog>
+  )
+}
