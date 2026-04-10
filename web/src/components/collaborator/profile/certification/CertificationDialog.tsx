@@ -13,6 +13,7 @@ import {
   type CertificationType,
   CERTIFICATION_INITIAL_VALUES,
 } from "@/schema/certification"
+import { cleanEmptyStrings } from "@/lib/helpers"
 import type {
   CreateCertification,
   Certification,
@@ -23,14 +24,16 @@ import DatePickerField from "@/components/global/DatePickerField"
 
 type CreateMode = {
   mode: "create"
-  onSubmit: (data: CreateCertification) => Promise<Certification>
+  onCreate: (data: CreateCertification) => Promise<Certification>
+  onUpdate?: never
   defaultValues?: undefined
 }
 
 type UpdateMode = {
   mode: "update"
+  onUpdate: (data: UpdateCertification) => Promise<Certification>
+  onCreate?: never
   defaultValues: Certification
-  onSubmit: (data: UpdateCertification) => Promise<Certification>
 }
 
 type CertificationDialogProps = (CreateMode | UpdateMode) & {
@@ -38,13 +41,8 @@ type CertificationDialogProps = (CreateMode | UpdateMode) & {
   onOpenChange: (open: boolean) => void
 }
 
-export function CertificationDialog({
-  open,
-  onOpenChange,
-  mode,
-  defaultValues,
-  onSubmit,
-}: CertificationDialogProps) {
+export function CertificationDialog(props: CertificationDialogProps) {
+  const { open, onOpenChange, mode, defaultValues } = props
   const isUpdate = mode === "update"
 
   const form = useForm<CertificationType>({
@@ -63,7 +61,8 @@ export function CertificationDialog({
   })
 
   useEffect(() => {
-    if (open) form.reset(isUpdate ? defaultValues : CERTIFICATION_INITIAL_VALUES)
+    if (open)
+      form.reset(isUpdate ? defaultValues : CERTIFICATION_INITIAL_VALUES)
   }, [open])
 
   const handleSubmit = async (values: CertificationType) => {
@@ -71,14 +70,21 @@ export function CertificationDialog({
       isUpdate ? "Updating certification…" : "Adding certification…",
     )
     try {
-      await onSubmit(values as any)
+      const payload = cleanEmptyStrings(values)
+
+      if (props.mode === "update") {
+        await props.onUpdate(payload)
+      } else {
+        await props.onCreate(payload)
+      }
+
       toast.success(
         isUpdate ? "Certification updated!" : "Certification added!",
         { id: toastId },
       )
       onOpenChange(false)
     } catch (err: any) {
-      toast.error(err?.response?.data?.error ?? "Something went wrong.", {
+      toast.error(err?.response?.data?.message ?? "Something went wrong.", {
         id: toastId,
         duration: 6000,
       })

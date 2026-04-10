@@ -25,4 +25,3 @@ function RouteComponent() {
     </div>
   )
 }
-

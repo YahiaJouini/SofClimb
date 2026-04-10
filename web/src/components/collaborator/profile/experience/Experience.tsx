@@ -7,8 +7,8 @@ import ExperienceItem from "./ExperienceItem"
 import type { Experience } from "@/types/collaborator"
 import { useState, useMemo } from "react"
 import { ExperienceDialog } from "./ExperienceDialog"
-import { Button } from "@/components/ui/button"
-import { Plus } from "lucide-react"
+import SectionHeader from "../SectionHeader"
+import StatBadge from "@/components/collaborator/profile/StatBadge"
 
 export default function Experience() {
   const { data: items, isLoading, isError } = useExperiences()
@@ -49,41 +49,18 @@ export default function Experience() {
   return (
     <div className="rounded-xl border border-zinc-200 bg-white">
       {/* HEADER */}
-      <div className="flex items-center justify-between border-b border-zinc-200 px-6 py-5">
-        <div>
-          <h2 className="text-lg font-semibold text-zinc-800">
-            Work experiences
-          </h2>
-
-          <div className="mt-2 flex gap-2">
-            <span className="rounded-full bg-zinc-100 px-2 py-1 text-xs text-zinc-600">
-              {stats.count} work experiences
-            </span>
-            <span className="rounded-full bg-zinc-100 px-2 py-1 text-xs text-zinc-600">
-              {stats.years} years
-            </span>
-            <span className="rounded-full bg-zinc-100 px-2 py-1 text-xs text-zinc-600">
-              {stats.companies} companies
-            </span>
-          </div>
-        </div>
-
-        <Button
-          variant="outline"
-          className="flex items-center gap-2"
-          onClick={() => setCreateOpen(true)}
-        >
-          <Plus size={16} />
-          Add
-        </Button>
-      </div>
+      <SectionHeader title="Work experiences" onAdd={() => setCreateOpen(true)}>
+        <StatBadge>{stats.count} work experiences</StatBadge>
+        <StatBadge>{stats.years} years</StatBadge>
+        <StatBadge>{stats.companies} companies</StatBadge>
+      </SectionHeader>
 
       {/* DIALOGS */}
       <ExperienceDialog
         mode="create"
         open={createOpen}
         onOpenChange={setCreateOpen}
-        onSubmit={(data) => createExperience(data)}
+        onCreate={(data) => createExperience(data)}
       />
 
       {selected && (
@@ -94,7 +71,7 @@ export default function Experience() {
             if (!val) setSelected(null)
           }}
           defaultValues={selected}
-          onSubmit={(data) => updateExperience({ id: selected.id, data })}
+          onUpdate={(data) => updateExperience({ id: selected.id, data })}
         />
       )}
 

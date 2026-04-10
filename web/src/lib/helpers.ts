@@ -8,3 +8,13 @@ export function formatDate(iso: string) {
     year: "numeric",
   })
 }
+
+export function cleanEmptyStrings<T extends Record<string, any>>(obj: T): T {
+  const result = { ...obj }
+  Object.keys(result).forEach((key) => {
+    if (result[key] === "") {
+      delete result[key]
+    }
+  })
+  return result
+}

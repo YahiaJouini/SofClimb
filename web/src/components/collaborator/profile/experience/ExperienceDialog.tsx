@@ -14,6 +14,7 @@ import {
   type ExperienceType,
   INITIAL_VALUES,
 } from "@/schema/experience"
+import { cleanEmptyStrings } from "@/lib/helpers"
 import type {
   CreateExperience,
   Experience,
@@ -25,14 +26,16 @@ import DatePickerField from "@/components/global/DatePickerField"
 
 type CreateMode = {
   mode: "create"
-  onSubmit: (data: CreateExperience) => Promise<Experience>
+  onCreate: (data: CreateExperience) => Promise<Experience>
+  onUpdate?: never
   defaultValues?: undefined
 }
 
 type UpdateMode = {
   mode: "update"
+  onUpdate: (data: UpdateExperience) => Promise<Experience>
+  onCreate?: never
   defaultValues: Experience
-  onSubmit: (data: UpdateExperience) => Promise<Experience>
 }
 
 type ExperienceDialogProps = (CreateMode | UpdateMode) & {
@@ -40,13 +43,8 @@ type ExperienceDialogProps = (CreateMode | UpdateMode) & {
   onOpenChange: (open: boolean) => void
 }
 
-export function ExperienceDialog({
-  open,
-  onOpenChange,
-  mode,
-  defaultValues,
-  onSubmit,
-}: ExperienceDialogProps) {
+export function ExperienceDialog(props: ExperienceDialogProps) {
+  const { open, onOpenChange, mode, defaultValues } = props
   const isUpdate = mode === "update"
 
   const form = useForm<ExperienceType>({
@@ -81,13 +79,20 @@ export function ExperienceDialog({
       isUpdate ? "Updating experience…" : "Adding experience…",
     )
     try {
-      await onSubmit(values as any)
+      const payload = cleanEmptyStrings(values)
+
+      if (props.mode === "update") {
+        await props.onUpdate(payload)
+      } else {
+        await props.onCreate(payload)
+      }
+
       toast.success(isUpdate ? "Experience updated!" : "Experience added!", {
         id: toastId,
       })
       onOpenChange(false)
     } catch (err: any) {
-      toast.error(err?.response?.data?.error ?? "Something went wrong.", {
+      toast.error(err?.response?.data?.message ?? "Something went wrong.", {
         id: toastId,
         duration: 6000,
       })
