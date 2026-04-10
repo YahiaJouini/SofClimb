@@ -12,4 +12,4 @@ export type User = {
   image_url?: string
 }
 
-export type UpdateUser = Partial<Pick<User, "first_name" | "last_name">>
+export type UpdateUser = Partial<Pick<User, "first_name" | "last_name" | "image_url">>
