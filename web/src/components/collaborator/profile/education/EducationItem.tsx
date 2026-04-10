@@ -1,14 +1,15 @@
 import { Button } from "@/components/ui/button"
 import { formatDate } from "@/lib/helpers"
 import type { Education } from "@/types/collaborator"
-import { Pencil } from "lucide-react"
+import { Pencil, Trash2 } from "lucide-react"
 
 type Props = {
   education: Education
   onEdit: (education: Education) => void
+  onDelete: (education: Education) => void
 }
 
-export default function EducationItem({ education, onEdit }: Props) {
+export default function EducationItem({ education, onEdit, onDelete }: Props) {
   const endLabel = education.is_current
     ? "Present"
     : education.end_date
@@ -21,12 +22,24 @@ export default function EducationItem({ education, onEdit }: Props) {
         <h2 className="text-base leading-tight font-semibold tracking-wide text-zinc-900 uppercase">
           {education.degree}
         </h2>
-        <Button
-          onClick={() => onEdit(education)}
-          className="shrink-0 rounded p-1 text-zinc-400 opacity-0 transition-opacity group-hover:opacity-100 hover:bg-zinc-100 hover:text-zinc-700"
-        >
-          <Pencil className="h-4 w-4" />
-        </Button>
+        <div className="flex shrink-0 items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100">
+          <Button
+            onClick={() => onEdit(education)}
+            className="rounded p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700"
+            variant="ghost"
+            size="icon"
+          >
+            <Pencil className="h-4 w-4" />
+          </Button>
+          <Button
+            onClick={() => onDelete(education)}
+            className="rounded p-1 text-zinc-400 hover:bg-red-50 hover:text-red-600 cursor-pointer"
+            variant="ghost"
+            size="icon"
+          >
+            <Trash2 className="h-4 w-4" />
+          </Button>
+        </div>
       </div>
 
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
