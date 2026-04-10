@@ -1,5 +1,6 @@
 import {
   createEducation,
+  deleteEducation,
   educationKeys,
   getEducation,
   updateEducation,
@@ -28,7 +29,17 @@ export function useUpdateEducation() {
   return useMutation({
     mutationFn: updateEducation,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: educationKeys.list() })
+      queryClient.invalidateQueries({ queryKey: educationKeys.all })
+    },
+  })
+}
+
+export function useDeleteEducation() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: deleteEducation,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: educationKeys.all })
     },
   })
 }

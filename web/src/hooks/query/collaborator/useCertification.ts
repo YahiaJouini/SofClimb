@@ -1,5 +1,6 @@
 import {
   createCertification,
+  deleteCertification,
   certificationKeys,
   getCertifications,
   updateCertification,
@@ -27,6 +28,16 @@ export function useUpdateCertification() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: updateCertification,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: certificationKeys.list() })
+    },
+  })
+}
+
+export function useDeleteCertification() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: deleteCertification,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: certificationKeys.list() })
     },

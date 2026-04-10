@@ -1,5 +1,6 @@
 import {
   createExperience,
+  deleteExperience,
   experiencesKeys,
   getExperiences,
   updateExperience,
@@ -28,7 +29,17 @@ export function useUpdateExperience() {
   return useMutation({
     mutationFn: updateExperience,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: experiencesKeys.list() })
+      queryClient.invalidateQueries({ queryKey: experiencesKeys.all })
+    },
+  })
+}
+
+export function useDeleteExperience() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: deleteExperience,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: experiencesKeys.all })
     },
   })
 }

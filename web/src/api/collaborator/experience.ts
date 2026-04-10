@@ -38,3 +38,7 @@ export const updateExperience = async ({
   const res = await apiClient.patch(`/collaborator/work-experience/${id}`, data)
   return res.data.data
 }
+
+export const deleteExperience = async (id: string): Promise<void> => {
+  await apiClient.delete(`/collaborator/work-experience/${id}`)
+}

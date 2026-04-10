@@ -1,5 +1,6 @@
 import {
   createTraining,
+  deleteTraining,
   trainingKeys,
   getTrainings,
   updateTraining,
@@ -27,6 +28,16 @@ export function useUpdateTraining() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: updateTraining,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: trainingKeys.list() })
+    },
+  })
+}
+
+export function useDeleteTraining() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: deleteTraining,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: trainingKeys.list() })
     },

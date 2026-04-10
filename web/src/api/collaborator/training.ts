@@ -38,3 +38,7 @@ export const updateTraining = async ({
   const res = await apiClient.patch(`/collaborator/training/${id}`, data)
   return res.data.data
 }
+
+export const deleteTraining = async (id: string): Promise<void> => {
+  await apiClient.delete(`/collaborator/training/${id}`)
+}
