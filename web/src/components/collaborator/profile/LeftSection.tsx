@@ -44,7 +44,6 @@ export function LeftSection() {
 
   return (
     <div className="flex w-[30%] flex-col gap-5 border-r pr-6">
-      <h2 className="text-xl font-bold tracking-tight">Profile</h2>
 
       {/* Avatar + Name + Role */}
       <div className="bg-card text-card-foreground flex flex-col items-center gap-3 rounded-xl border p-6 shadow-sm">

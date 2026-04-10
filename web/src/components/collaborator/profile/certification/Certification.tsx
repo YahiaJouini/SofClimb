@@ -11,7 +11,7 @@ import { CertificationDialog } from "./CertificationDialog"
 import SectionHeader from "../SectionHeader"
 import ProfileSectionCard from "../ProfileSectionCard"
 import StatBadge from "../StatBadge"
-import { GlobalConfirmDialog } from "@/components/global/GlobalConfirmDialog"
+import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import { toast } from "sonner"
 
 export default function Certification() {
@@ -72,7 +72,7 @@ export default function Certification() {
         />
       )}
 
-      <GlobalConfirmDialog
+      <ConfirmDialog
         open={!!deletingId}
         onOpenChange={(val) => {
           if (!val) setDeletingId(null)

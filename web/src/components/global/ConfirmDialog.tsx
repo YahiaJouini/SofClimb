@@ -11,7 +11,7 @@ import {
 import { Button } from "@/components/ui/button"
 
 
-interface GlobalConfirmDialogProps {
+interface ConfirmDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   onConfirm: () => Promise<void>
@@ -21,7 +21,7 @@ interface GlobalConfirmDialogProps {
   cancelText?: string
 }
 
-export function GlobalConfirmDialog({
+export function ConfirmDialog({
   open,
   onOpenChange,
   onConfirm,
@@ -29,7 +29,7 @@ export function GlobalConfirmDialog({
   description = "This action cannot be undone. This will permanently delete and remove your data from our servers.",
   confirmText = "Confirm",
   cancelText = "Cancel",
-}: GlobalConfirmDialogProps) {
+}: ConfirmDialogProps) {
   const [loading, setLoading] = useState(false)
 
   const handleConfirm = async () => {

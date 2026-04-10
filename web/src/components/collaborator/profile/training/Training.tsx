@@ -11,7 +11,7 @@ import { TrainingDialog } from "./TrainingDialog"
 import SectionHeader from "../SectionHeader"
 import ProfileSectionCard from "../ProfileSectionCard"
 import StatBadge from "../StatBadge"
-import { GlobalConfirmDialog } from "@/components/global/GlobalConfirmDialog"
+import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import { toast } from "sonner"
 
 export default function Training() {
@@ -68,7 +68,7 @@ export default function Training() {
         />
       )}
 
-      <GlobalConfirmDialog
+      <ConfirmDialog
         open={!!deletingId}
         onOpenChange={(val) => {
           if (!val) setDeletingId(null)
