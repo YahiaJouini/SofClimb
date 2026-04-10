@@ -10,6 +10,8 @@ export const collaboratorKeys: QueryKeyFactory = {
 }
 
 export const getCollaboratorMe = async (): Promise<Collaborator> => {
-  const { data } = await apiClient.get<ApiResponse<Collaborator>>("/collaborator/profile/me")
+  const { data } = await apiClient.get<ApiResponse<Collaborator>>(
+    "/collaborator/profile/me",
+  )
   return extractData(data)
 }

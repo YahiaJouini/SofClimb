@@ -16,7 +16,7 @@ export const Route = createFileRoute("/_protected")({
     return (
       <SidebarProvider>
         <Sidebar />
-        <main className="flex-1 flex flex-col min-h-screen bg-background w-full">
+        <main className="bg-background flex min-h-screen w-full flex-1 flex-col">
           <header className="flex h-14 shrink-0 items-center justify-between border-b px-4">
             <SidebarTrigger className="text-muted-foreground hover:text-primary hover:bg-primary/10" />
             <UserMenu />

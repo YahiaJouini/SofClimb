@@ -26,25 +26,26 @@ function SignUp() {
     defaultValues: INITIAL_VALUES,
   })
 
-const onSubmit = async (values: SignUpType) => {
-  const toastId = toast.loading("Creating your account…")
+  const onSubmit = async (values: SignUpType) => {
+    const toastId = toast.loading("Creating your account…")
 
-  try {
-    const { data: res } = await authClient.post<AuthResponse>(
-      "/auth/register",
-      values,
-    )
-    setAuth({ accessToken: res.data.access_token, user: res.data.user })
-    toast.success("Account created successfully!", { id: toastId })
-    setTimeout(() => navigate({ to: "/collaborator/overview" }), 500)
-  } catch (err) {
-    const message = axios.isAxiosError(err)
-      ? (err.response?.data?.error ?? "An error occurred during account creation.")
-      : "An unexpected error occurred."
+    try {
+      const { data: res } = await authClient.post<AuthResponse>(
+        "/auth/register",
+        values,
+      )
+      setAuth({ accessToken: res.data.access_token, user: res.data.user })
+      toast.success("Account created successfully!", { id: toastId })
+      setTimeout(() => navigate({ to: "/collaborator/overview" }), 500)
+    } catch (err) {
+      const message = axios.isAxiosError(err)
+        ? (err.response?.data?.error ??
+          "An error occurred during account creation.")
+        : "An unexpected error occurred."
 
-    toast.error(message, { id: toastId, duration: 6000 })
+      toast.error(message, { id: toastId, duration: 6000 })
+    }
   }
-}
 
   return (
     <Form {...form}>

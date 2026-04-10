@@ -14,7 +14,7 @@ type ExperienceOptional = {
   company_website?: string
 }
 
-type ExperienceFields = ExperienceRequired &ExperienceOptional
+type ExperienceFields = ExperienceRequired & ExperienceOptional
 
 export type Experience = ExperienceFields & {
   id: UUID
