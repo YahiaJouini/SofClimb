@@ -2,7 +2,11 @@ import { useMemo } from "react"
 import { Link, useLocation } from "@tanstack/react-router"
 import { Mountain } from "lucide-react"
 import { useAuthStore } from "@/store/auth"
-import { DASHBOARD_LINKS, type SidebarSection, type SidebarLink } from "@/lib/navigation"
+import {
+  DASHBOARD_LINKS,
+  type SidebarSection,
+  type SidebarLink,
+} from "@/lib/navigation"
 import {
   Sidebar as ShadcnSidebar,
   SidebarContent,
@@ -31,19 +35,25 @@ export function Sidebar() {
 
   if (!user) return null
 
-
   return (
     <ShadcnSidebar collapsible="icon">
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg" asChild className="hover:bg-transparent active:bg-transparent">
-              <Link to={DASHBOARD_LINKS[user.system_role][0].href} className="flex items-center gap-2">
-                <div className="flex aspect-square size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
+            <SidebarMenuButton
+              size="lg"
+              asChild
+              className="hover:bg-transparent active:bg-transparent"
+            >
+              <Link
+                to={DASHBOARD_LINKS[user.system_role][0].href}
+                className="flex items-center gap-2"
+              >
+                <div className="bg-primary text-primary-foreground flex aspect-square size-8 shrink-0 items-center justify-center rounded-lg shadow-sm">
                   <Mountain className="h-4 w-4" strokeWidth={2.5} />
                 </div>
                 <div className="grid flex-1 text-left text-lg leading-tight group-data-[collapsible=icon]:hidden">
-                  <span className="truncate font-bold tracking-tight text-foreground">
+                  <span className="text-foreground truncate font-bold tracking-tight">
                     Sof<span className="text-primary">climb</span>
                   </span>
                 </div>
@@ -56,7 +66,7 @@ export function Sidebar() {
       <SidebarContent>
         {Array.from(sections.entries()).map(([section, links]) => (
           <SidebarGroup key={section}>
-            <SidebarGroupLabel className="text-xs font-semibold tracking-wider uppercase text-muted-foreground">
+            <SidebarGroupLabel className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
               {section}
             </SidebarGroupLabel>
             <SidebarGroupContent>
