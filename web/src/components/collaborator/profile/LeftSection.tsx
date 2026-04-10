@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { useCollaborator, useUpdateCollaboratorProfile, useUpdateContactInfo } from "@/hooks/query/collaborator/useCollaborator"
 import { useUpdateUser } from "@/hooks/query/useUser"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { UserAvatar } from "@/components/global/UserAvatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
@@ -64,15 +64,9 @@ export function LeftSection() {
       <div className="bg-card text-card-foreground relative flex flex-col items-center gap-3 rounded-xl border p-6 shadow-sm">
         <EditButton onClick={() => setProfileOpen(true)} />
 
-        <Avatar className="h-24 w-24">
-          <AvatarImage
-            src={collaborator.image_url ?? undefined}
-            alt={collaborator.first_name}
-          />
-          <AvatarFallback className="bg-primary/10 text-primary text-2xl font-medium">
-            {initials}
-          </AvatarFallback>
-        </Avatar>
+        <div className="h-24 w-24">
+          <UserAvatar imageUrl={collaborator.image_url} initials={initials} />
+        </div>
 
         <div className="space-y-1 text-center">
           <h3 className="text-lg font-semibold">
