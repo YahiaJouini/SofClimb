@@ -1,0 +1,59 @@
+import { useState } from "react"
+import { Button } from "@/components/ui/button"
+import { Briefcase, Pencil } from "lucide-react"
+import { EditAboutDialog } from "./EditAboutDialog"
+import { useUpdateCollaboratorProfile } from "@/hooks/query/collaborator/useCollaborator"
+import type { Collaborator } from "@/types/collaborator"
+
+type AboutCardProps = {
+  collaborator: Collaborator
+}
+
+export function AboutCard({ collaborator }: AboutCardProps) {
+  const [aboutOpen, setAboutOpen] = useState(false)
+  const updateCollaboratorProfile = useUpdateCollaboratorProfile()
+
+  return (
+    <div className="bg-card relative space-y-3 rounded-xl border p-4 shadow-sm">
+      <Button
+        variant="ghost"
+        size="icon"
+        className="absolute top-3 right-3 h-7 w-7"
+        onClick={() => setAboutOpen(true)}
+      >
+        <Pencil className="h-3.5 w-3.5" />
+      </Button>
+
+      <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+        About
+      </p>
+
+      {collaborator.bio ? (
+        <p className="text-foreground text-sm leading-relaxed">
+          {collaborator.bio}
+        </p>
+      ) : (
+        <p className="text-muted-foreground text-sm italic">No bio yet</p>
+      )}
+
+      {collaborator.years_of_experience != null && (
+        <div className="flex items-center gap-3 pt-1">
+          <Briefcase className="text-muted-foreground h-4 w-4 shrink-0" />
+          <div>
+            <p className="text-muted-foreground text-xs">Experience</p>
+            <p className="text-sm font-medium">
+              {collaborator.years_of_experience} years
+            </p>
+          </div>
+        </div>
+      )}
+
+      <EditAboutDialog
+        open={aboutOpen}
+        onOpenChange={setAboutOpen}
+        defaultValues={collaborator}
+        onUpdate={(data) => updateCollaboratorProfile.mutateAsync(data)}
+      />
+    </div>
+  )
+}
