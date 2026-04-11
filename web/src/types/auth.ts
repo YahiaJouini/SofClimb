@@ -1,14 +1,13 @@
 import type { ApiResponse } from "./global"
 import type { User } from "./user"
 
-export type Login = {
+export type RequestOtp = {
   email: string
-  password: string
 }
 
-export type Register = Login & {
-  first_name: string
-  last_name: string
+export type VerifyOtp = {
+  email: string
+  code: string
 }
 
 export type Token = {

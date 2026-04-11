@@ -6,9 +6,12 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 
 export const Route = createFileRoute("/_protected")({
   beforeLoad: () => {
-    const { accessToken } = useAuthStore.getState()
+    const { accessToken, user } = useAuthStore.getState()
     if (!accessToken) {
       throw redirect({ to: "/sign-in" })
+    }
+    if (user && !user.is_onboarded) {
+      throw redirect({ to: "/onboarding" as any })
     }
   },
 
