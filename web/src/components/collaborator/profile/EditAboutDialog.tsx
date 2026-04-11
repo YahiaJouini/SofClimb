@@ -2,12 +2,22 @@ import { useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "sonner"
-import { Briefcase, FileText } from "lucide-react"
+import { Briefcase, FileText, ChevronDown } from "lucide-react"
 
 import { Form, FormField } from "@/components/ui/form"
+import { Button } from "@/components/ui/button"
 import InputField from "@/components/global/InputField"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
 import { BaseDialog } from "@/components/global/BaseDialog"
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu"
 
 import {
   CollaboratorProfileSchema,
@@ -15,6 +25,7 @@ import {
 } from "@/schema/collaborator-profile"
 import { cleanEmptyStrings } from "@/lib/helpers"
 import type { Collaborator, UpdateCollaboratorProfile } from "@/types/collaborator"
+import { MobilityStatus, MOBILITY_STATUS_LABELS } from "@/types/collaborator"
 
 type EditAboutDialogProps = {
   open: boolean
@@ -37,6 +48,7 @@ export function EditAboutDialog({
       years_of_experience: defaultValues.years_of_experience != null
         ? String(defaultValues.years_of_experience)
         : "",
+      mobility_status: defaultValues.mobility_status ?? undefined,
     },
   })
 
@@ -47,6 +59,7 @@ export function EditAboutDialog({
         years_of_experience: defaultValues.years_of_experience != null
           ? String(defaultValues.years_of_experience)
           : "",
+        mobility_status: defaultValues.mobility_status ?? undefined,
       })
     }
   }, [open])
@@ -60,6 +73,7 @@ export function EditAboutDialog({
         years_of_experience: cleaned.years_of_experience
           ? Number(cleaned.years_of_experience)
           : undefined,
+        mobility_status: values.mobility_status,
       }
       await onUpdate(payload)
       toast.success("Profile updated!", { id: toastId })
@@ -71,6 +85,8 @@ export function EditAboutDialog({
       })
     }
   }
+
+  const currentStatus = form.watch("mobility_status")
 
   return (
     <BaseDialog
@@ -117,6 +133,43 @@ export function EditAboutDialog({
             )}
           />
 
+          {/* Mobility Status Dropdown */}
+          <div className="space-y-1.5">
+            <label className="text-sm font-medium">Mobility Status</label>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="outline"
+                  className="w-full justify-between font-normal"
+                  type="button"
+                >
+                  <span className={currentStatus ? "" : "text-muted-foreground"}>
+                    {currentStatus
+                      ? MOBILITY_STATUS_LABELS[currentStatus]
+                      : "Select mobility status"}
+                  </span>
+                  <ChevronDown className="h-4 w-4 opacity-50" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start">
+                <DropdownMenuLabel>Mobility Status</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuRadioGroup
+                  value={currentStatus ?? ""}
+                  onValueChange={(value) =>
+                    form.setValue("mobility_status", value as UpdateCollaboratorProfile["mobility_status"], { shouldDirty: true })
+                  }
+                >
+                  {Object.values(MobilityStatus).map((status) => (
+                    <DropdownMenuRadioItem key={status} value={status}>
+                      {MOBILITY_STATUS_LABELS[status]}
+                    </DropdownMenuRadioItem>
+                  ))}
+                </DropdownMenuRadioGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+
           <DialogFormActions
             loading={form.formState.isSubmitting}
             disabled={form.formState.isSubmitting}
@@ -127,3 +180,4 @@ export function EditAboutDialog({
     </BaseDialog>
   )
 }
+

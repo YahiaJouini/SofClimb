@@ -1,9 +1,11 @@
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Briefcase, Pencil } from "lucide-react"
+import { Briefcase, Pencil, ArrowRightLeft, UserCheck } from "lucide-react"
 import { EditAboutDialog } from "./EditAboutDialog"
 import { useUpdateCollaboratorProfile } from "@/hooks/query/collaborator/useCollaborator"
 import type { Collaborator } from "@/types/collaborator"
+import { MOBILITY_STATUS_LABELS } from "@/types/collaborator"
+import { UserAvatar } from "@/components/global/UserAvatar"
 
 type AboutCardProps = {
   collaborator: Collaborator
@@ -48,6 +50,38 @@ export function AboutCard({ collaborator }: AboutCardProps) {
         </div>
       )}
 
+      {collaborator.mobility_status && (
+        <div className="flex items-center gap-3 pt-1">
+          <ArrowRightLeft className="text-muted-foreground h-4 w-4 shrink-0" />
+          <div>
+            <p className="text-muted-foreground text-xs">Mobility</p>
+            <p className="text-sm font-medium">
+              {MOBILITY_STATUS_LABELS[collaborator.mobility_status]}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {collaborator.manager && (
+        <div className="flex items-center gap-3 pt-1">
+          <UserCheck className="text-muted-foreground h-4 w-4 shrink-0" />
+          <div className="flex items-center gap-2">
+            <div className="h-6 w-6">
+              <UserAvatar
+                imageUrl={collaborator.manager.image_url}
+                initials={`${collaborator.manager.first_name[0]}${collaborator.manager.last_name[0]}`}
+              />
+            </div>
+            <div>
+              <p className="text-muted-foreground text-xs">Manager</p>
+              <p className="text-sm font-medium">
+                {collaborator.manager.first_name} {collaborator.manager.last_name}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
       <EditAboutDialog
         open={aboutOpen}
         onOpenChange={setAboutOpen}
@@ -57,3 +91,4 @@ export function AboutCard({ collaborator }: AboutCardProps) {
     </div>
   )
 }
+
