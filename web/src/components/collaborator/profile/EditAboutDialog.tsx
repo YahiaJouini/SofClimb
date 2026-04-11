@@ -2,22 +2,26 @@ import { useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "sonner"
-import { Briefcase, FileText, ChevronDown } from "lucide-react"
+import { Briefcase, FileText } from "lucide-react"
 
-import { Form, FormField } from "@/components/ui/form"
-import { Button } from "@/components/ui/button"
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form"
 import InputField from "@/components/global/InputField"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
 import { BaseDialog } from "@/components/global/BaseDialog"
 import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-} from "@/components/ui/dropdown-menu"
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 
 import {
   CollaboratorProfileSchema,
@@ -91,8 +95,6 @@ export function EditAboutDialog({
     }
   }
 
-  const currentStatus = form.watch("mobility_status")
-
   return (
     <BaseDialog
       open={open}
@@ -137,47 +139,34 @@ export function EditAboutDialog({
           />
 
           {/* Mobility Status Dropdown */}
-          <div className="space-y-1.5">
-            <label className="text-sm font-medium">Mobility Status</label>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="outline"
-                  className="w-full justify-between font-normal"
-                  type="button"
+          <FormField
+            control={form.control}
+            name="mobility_status"
+            render={({ field }) => (
+              <FormItem className="space-y-1.5">
+                <FormLabel className="text-sm font-medium">Mobility Status</FormLabel>
+                <Select
+                  onValueChange={field.onChange}
+                  defaultValue={field.value}
+
                 >
-                  <span
-                    className={currentStatus ? "" : "text-muted-foreground"}
-                  >
-                    {currentStatus
-                      ? MOBILITY_STATUS_LABELS[currentStatus]
-                      : "Select mobility status"}
-                  </span>
-                  <ChevronDown className="h-4 w-4 opacity-50" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start">
-                <DropdownMenuLabel>Mobility Status</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuRadioGroup
-                  value={currentStatus ?? ""}
-                  onValueChange={(value) =>
-                    form.setValue(
-                      "mobility_status",
-                      value as UpdateCollaboratorProfile["mobility_status"],
-                      { shouldDirty: true },
-                    )
-                  }
-                >
-                  {Object.values(MobilityStatus).map((status) => (
-                    <DropdownMenuRadioItem key={status} value={status}>
-                      {MOBILITY_STATUS_LABELS[status]}
-                    </DropdownMenuRadioItem>
-                  ))}
-                </DropdownMenuRadioGroup>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
+                  <FormControl>
+                    <SelectTrigger className="w-full">
+                      <SelectValue placeholder="Select mobility status" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent className="w-full">
+                    {Object.values(MobilityStatus).map((status) => (
+                      <SelectItem key={status} value={status}>
+                        {MOBILITY_STATUS_LABELS[status]}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
 
           <DialogFormActions
             loading={form.formState.isSubmitting}
