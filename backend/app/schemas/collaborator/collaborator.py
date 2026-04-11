@@ -31,8 +31,8 @@ class CvOut(BaseModel):
 
 
 class ManagerOut(BaseModel):
-    first_name: str
-    last_name: str
+    first_name: str | None
+    last_name: str | None
     image_url: str | None
 
 
@@ -40,8 +40,8 @@ class CollaboratorMeOut(BaseModel):
     # user fields
     id: uuid.UUID
     email: str
-    first_name: str
-    last_name: str
+    first_name: str | None
+    last_name: str | None
     image_url: str | None
     system_role: SystemRole
 
