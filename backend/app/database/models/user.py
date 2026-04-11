@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Optional
 import uuid
 from typing import TYPE_CHECKING
-from sqlalchemy import TIMESTAMP, String, Text, UUID, func, Enum
+from sqlalchemy import TIMESTAMP, String, Text, UUID, func, Enum, Boolean
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from ..database import Base
 from .enum import SystemRole
@@ -25,6 +25,7 @@ class User(Base):
     password: Mapped[str] = mapped_column(String(255), nullable=False)
     image_url: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     system_role: Mapped[SystemRole] = mapped_column(Enum(SystemRole), nullable=False)
+    is_public: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true", nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         TIMESTAMP(timezone=True), server_default=func.now()
     )

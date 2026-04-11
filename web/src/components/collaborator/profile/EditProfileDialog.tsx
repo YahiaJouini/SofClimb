@@ -33,7 +33,7 @@ export function EditProfileDialog({
 }: EditProfileDialogProps) {
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [previewImage, setPreviewImage] = useState<string | null>(null)
-  const [isPublic, setIsPublic] = useState(defaultValues.is_profile_public)
+  const [isPublic, setIsPublic] = useState(defaultValues.is_public)
 
   const form = useForm<ProfileSchemaType>({
     mode: "onSubmit",
@@ -54,7 +54,7 @@ export function EditProfileDialog({
       })
       setSelectedFile(null)
       setPreviewImage(null)
-      setIsPublic(defaultValues.is_profile_public)
+      setIsPublic(defaultValues.is_public)
     }
   }, [open])
 
@@ -80,7 +80,7 @@ export function EditProfileDialog({
         first_name: values.first_name,
         last_name: values.last_name,
         image_url: imageUrl,
-        is_profile_public: isPublic,
+        is_public: isPublic,
       })
 
       toast.success("Profile updated!", { id: toastId })

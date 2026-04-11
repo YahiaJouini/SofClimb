@@ -2,9 +2,8 @@ import type { User } from "../user"
 
 export type Collaborator = Pick<
   User,
-  "id" | "email" | "first_name" | "last_name" | "system_role" | "image_url"
+  "id" | "email" | "first_name" | "last_name" | "system_role" | "image_url" | "is_public"
 > & {
-  is_profile_public: boolean
   is_cv_public: boolean
   bio?: string
   years_of_experience?: number
