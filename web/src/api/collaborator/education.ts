@@ -24,8 +24,8 @@ export const getEducation = async (): Promise<Education[]> => {
 export const createEducation = async (
   data: CreateEducation,
 ): Promise<Education> => {
-  const res = await apiClient.post("/collaborator/education", data)
-  return res.data.data
+  const res = await apiClient.post<ApiResponse<Education>>("/collaborator/education", data)
+  return extractData(res.data)
 }
 
 export const updateEducation = async ({
@@ -35,8 +35,8 @@ export const updateEducation = async ({
   id: Education["id"]
   data: UpdateEducation
 }): Promise<Education> => {
-  const res = await apiClient.patch(`/collaborator/education/${id}`, data)
-  return res.data.data
+  const res = await apiClient.patch<ApiResponse<Education>>(`/collaborator/education/${id}`, data)
+  return extractData(res.data)
 }
 
 export const deleteEducation = async (id: Education["id"]): Promise<void> => {
