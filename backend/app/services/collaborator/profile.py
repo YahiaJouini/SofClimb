@@ -10,7 +10,7 @@ from sqlalchemy.orm import joinedload
 from app.core.exceptions import CollaboratorNotFoundException
 from app.database.models.collaborator import Collaborator
 from app.database.models.contact_info import ContactInformation
-from app.schemas.collaborator.collaborator import CollaboratorMeOut, CvOut, CollaboratorUpdateRequest, ContactInfoUpdateRequest
+from app.schemas.collaborator.collaborator import CollaboratorMeOut, CvOut, CollaboratorUpdateRequest, ContactInfoUpdateRequest, ManagerOut
 from app.services.upload import UploadService
 
 
@@ -34,7 +34,8 @@ class CollaboratorProfileService:
             select(Collaborator)
             .options(
                 joinedload(Collaborator.user),
-                joinedload(Collaborator.contact_info)
+                joinedload(Collaborator.contact_info),
+                joinedload(Collaborator.manager),
             )
             .where(Collaborator.id == user_id)
         )
@@ -45,6 +46,7 @@ class CollaboratorProfileService:
 
         user = collaborator.user
         contact_info = collaborator.contact_info
+        manager = collaborator.manager
 
         return CollaboratorMeOut(
             id=user.id,
@@ -55,9 +57,15 @@ class CollaboratorProfileService:
             system_role=user.system_role,
             bio=collaborator.bio,
             years_of_experience=collaborator.years_of_experience,
+            mobility_status=collaborator.mobility_status,
             is_public=user.is_public,
             cv_url=collaborator.cv_url,
             is_cv_public=collaborator.is_cv_public,
+            manager=ManagerOut(
+                first_name=manager.first_name,
+                last_name=manager.last_name,
+                image_url=manager.image_url,
+            ) if manager else None,
             phone_number=contact_info.phone_number if contact_info else None,
             linkedin_url=contact_info.linkedin_url if contact_info else None,
             github_url=contact_info.github_url if contact_info else None,

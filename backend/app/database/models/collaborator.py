@@ -1,7 +1,8 @@
 from datetime import datetime
 import uuid
 from typing import TYPE_CHECKING, Optional, List
-from sqlalchemy import Boolean, CheckConstraint, Text, UUID, Integer, ForeignKey, TIMESTAMP, func, Date
+from sqlalchemy import Boolean, CheckConstraint, Text, UUID, Integer, ForeignKey, TIMESTAMP, func, Date, Enum
+from .enum import MobilityStatus
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from ..database import Base
@@ -30,8 +31,11 @@ class Collaborator(Base):
     years_of_experience: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
     cv_url: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     is_cv_public: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false", nullable=False)
+    mobility_status: Mapped[Optional[MobilityStatus]] = mapped_column(Enum(MobilityStatus), nullable=True)
+    manager_id: Mapped[Optional[uuid.UUID]] = mapped_column(ForeignKey("users.id"), nullable=True)
 
-    user: Mapped["User"] = relationship(back_populates="collaborator", lazy="raise")
+    user: Mapped["User"] = relationship(back_populates="collaborator", foreign_keys=[id], lazy="raise")
+    manager: Mapped[Optional["User"]] = relationship(foreign_keys=[manager_id], lazy="raise")
     current_position: Mapped[Optional["Position"]] = relationship(
         back_populates="current_collaborators",
         foreign_keys=[current_position_id],
