@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Optional
+from typing import Optional, List
 import uuid
 from typing import TYPE_CHECKING
 from sqlalchemy import TIMESTAMP, String, Text, UUID, func, Enum, Boolean
@@ -34,5 +34,8 @@ class User(Base):
     )
 
     collaborator: Mapped[Optional["Collaborator"]] = relationship(
-        back_populates="user", uselist=False, lazy="raise"
+        back_populates="user", uselist=False, foreign_keys="[Collaborator.id]", lazy="raise"
+    )
+    managed_collaborators: Mapped[List["Collaborator"]] = relationship(
+        foreign_keys="[Collaborator.manager_id]", lazy="raise"
     )
