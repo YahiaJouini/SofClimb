@@ -69,13 +69,13 @@ export function AboutCard({ collaborator }: AboutCardProps) {
             <div className="h-6 w-6">
               <UserAvatar
                 imageUrl={collaborator.manager.image_url}
-                initials={`${collaborator.manager.first_name[0]}${collaborator.manager.last_name[0]}`}
+                initials={`${collaborator.manager.first_name?.[0] || ""}${collaborator.manager.last_name?.[0] || ""}`}
               />
             </div>
             <div>
               <p className="text-muted-foreground text-xs">Manager</p>
               <p className="text-sm font-medium">
-                {collaborator.manager.first_name} {collaborator.manager.last_name}
+                {collaborator.manager.first_name || "New Manager"} {collaborator.manager.last_name || ""}
               </p>
             </div>
           </div>

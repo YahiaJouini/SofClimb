@@ -14,11 +14,7 @@ export const MOBILITY_STATUS_LABELS: Record<MobilityStatus, string> = {
   [MobilityStatus.OPEN]: "I am open to opportunities",
 }
 
-export type ManagerInfo = {
-  first_name: string
-  last_name: string
-  image_url?: string
-}
+export type ManagerInfo = Pick<User, "first_name" | "last_name" | "image_url">
 
 export type Collaborator = Pick<
   User,

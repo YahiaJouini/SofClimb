@@ -15,7 +15,7 @@ export function ProfileCard({ collaborator }: ProfileCardProps) {
   const [profileOpen, setProfileOpen] = useState(false)
   const updateUser = useUpdateUser()
 
-  const initials = `${collaborator.first_name[0]}${collaborator.last_name[0]}`
+  const initials = `${collaborator.first_name?.[0]}${collaborator.last_name?.[0]}`
 
   return (
     <div className="bg-card text-card-foreground relative flex flex-col items-center gap-3 rounded-xl border p-6 shadow-sm">
