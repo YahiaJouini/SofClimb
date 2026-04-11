@@ -5,9 +5,6 @@ from pydantic import BaseModel
 from app.database.models.enum import SystemRole
 
 
-class UpdatePrivacyRequest(BaseModel):
-    is_profile_public: bool
-
 
 class UpdateCvPrivacyRequest(BaseModel):
     is_cv_public: bool
@@ -44,7 +41,7 @@ class CollaboratorMeOut(BaseModel):
     # collaborator fields
     bio: str | None
     years_of_experience: int | None
-    is_profile_public: bool
+    is_public: bool
     cv_url: str | None
     is_cv_public: bool
 

@@ -28,7 +28,6 @@ class Collaborator(Base):
     current_position_id: Mapped[Optional[uuid.UUID]] = mapped_column(ForeignKey("positions.id"), nullable=True)
     bio: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     years_of_experience: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
-    is_profile_public: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true", nullable=False)
     cv_url: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     is_cv_public: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false", nullable=False)
 

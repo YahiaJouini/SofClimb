@@ -42,15 +42,15 @@ export function ProfileCard({ collaborator }: ProfileCardProps) {
       </div>
 
       <Badge
-        variant={collaborator.is_profile_public ? "default" : "secondary"}
+        variant={collaborator.is_public ? "default" : "secondary"}
         className="gap-1 text-xs"
       >
-        {collaborator.is_profile_public ? (
+        {collaborator.is_public ? (
           <Eye className="h-3 w-3" />
         ) : (
           <EyeOff className="h-3 w-3" />
         )}
-        {collaborator.is_profile_public ? "Public Profile" : "Private Profile"}
+        {collaborator.is_public ? "Public Profile" : "Private Profile"}
       </Badge>
 
       <EditProfileDialog
