@@ -6,14 +6,28 @@ from app.core.exceptions import UserNotFoundException
 from app.database.database import get_session
 from app.schemas.auth import Claims
 from app.schemas.response import ResponseSchema
-from app.schemas.user import UserResponse, UserUpdate
+from app.schemas.user import UserResponse, UserUpdate, OnboardRequest
 from app.services.user import UserService
 
 router = APIRouter()
 
-
 async def get_user_service(db: AsyncSession = Depends(get_session)) -> UserService:
     return UserService(db)
+
+@router.patch("/me/onboard", response_model=ResponseSchema[UserResponse])
+async def onboard_me(
+    payload: OnboardRequest,
+    claims: Claims = Depends(require_auth()),
+    user_service: UserService = Depends(get_user_service),
+):
+    updated_user = await user_service.onboard_user(claims.user_id, payload.first_name, payload.last_name)
+    if not updated_user:
+        raise UserNotFoundException()
+
+    return ResponseSchema(
+        data=UserResponse.model_validate(updated_user),
+        message="User onboarded successfully",
+    )
 
 
 @router.get("/me", response_model=ResponseSchema[UserResponse])

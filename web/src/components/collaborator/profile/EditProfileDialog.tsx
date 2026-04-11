@@ -65,7 +65,7 @@ export function EditProfileDialog({
     setPreviewImage(URL.createObjectURL(file))
   }
 
-  const initials = `${defaultValues.first_name[0]}${defaultValues.last_name[0]}`
+  const initials = `${defaultValues.first_name?.[0] || ""}${defaultValues.last_name?.[0] || ""}`
 
   const handleSubmit = async (values: ProfileSchemaType) => {
     const toastId = toast.loading("Updating profile…")
