@@ -6,7 +6,7 @@ import { BookOpen, MapPin } from "lucide-react"
 
 import { Form, FormField } from "@/components/ui/form"
 import InputField from "@/components/global/InputField"
-import SubmitButton from "@/components/global/SubmitButton"
+import { DialogFormActions } from "@/components/global/DialogFormActions"
 
 import {
   TrainingSchema,
@@ -184,10 +184,11 @@ export function TrainingDialog(props: TrainingDialogProps) {
             )}
           />
 
-          <SubmitButton
-            text={isUpdate ? "Save Changes" : "Add Training"}
+          <DialogFormActions
+            submitText={isUpdate ? "Save Changes" : "Add Training"}
             disabled={form.formState.isSubmitting}
             loading={form.formState.isSubmitting}
+            onCancel={() => onOpenChange(false)}
           />
         </form>
       </Form>

@@ -8,7 +8,7 @@ export const uploadFile = async (file: File): Promise<string> => {
   formData.append("file", file)
 
   const { data } = await apiClient.post<ApiResponse<Upload>>(
-    "/upload/upload",
+    "/upload",
     formData,
   )
 

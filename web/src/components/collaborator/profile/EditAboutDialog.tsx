@@ -6,7 +6,7 @@ import { Briefcase, FileText } from "lucide-react"
 
 import { Form, FormField } from "@/components/ui/form"
 import InputField from "@/components/global/InputField"
-import SubmitButton from "@/components/global/SubmitButton"
+import { DialogFormActions } from "@/components/global/DialogFormActions"
 import { BaseDialog } from "@/components/global/BaseDialog"
 
 import {
@@ -117,10 +117,10 @@ export function EditAboutDialog({
             )}
           />
 
-          <SubmitButton
-            text="Save Changes"
-            disabled={form.formState.isSubmitting}
+          <DialogFormActions
             loading={form.formState.isSubmitting}
+            disabled={form.formState.isSubmitting}
+            onCancel={() => onOpenChange(false)}
           />
         </form>
       </Form>

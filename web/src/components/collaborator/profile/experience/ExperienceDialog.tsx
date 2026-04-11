@@ -7,7 +7,7 @@ import { Briefcase, Building2, Globe, MapPin } from "lucide-react"
 import { Form, FormField } from "@/components/ui/form"
 import { Label } from "@/components/ui/label"
 import InputField from "@/components/global/InputField"
-import SubmitButton from "@/components/global/SubmitButton"
+import { DialogFormActions } from "@/components/global/DialogFormActions"
 
 import {
   ExperienceSchema,
@@ -247,10 +247,11 @@ export function ExperienceDialog(props: ExperienceDialogProps) {
             )}
           />
 
-          <SubmitButton
-            text={isUpdate ? "Save Changes" : "Add Experience"}
+          <DialogFormActions
+            submitText={isUpdate ? "Save Changes" : "Add Experience"}
             disabled={form.formState.isSubmitting}
             loading={form.formState.isSubmitting}
+            onCancel={() => onOpenChange(false)}
           />
         </form>
       </Form>

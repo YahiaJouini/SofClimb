@@ -23,7 +23,7 @@ export function UserMenu() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-          <div className="h-8 w-8">
+          <div className="h-8 w-8 shrink-0 overflow-hidden rounded-full">
             <UserAvatar imageUrl={user.image_url} initials={initials} />
           </div>
         </Button>
