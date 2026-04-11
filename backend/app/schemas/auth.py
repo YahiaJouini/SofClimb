@@ -5,16 +5,13 @@ from app.database.models.enum import SystemRole
 from app.schemas.user import UserResponse
 
 
-class LoginRequest(BaseModel):
+class OTPRequest(BaseModel):
     email: EmailStr
-    password: str
 
 
-class RegisterRequest(BaseModel):
+class OTPVerifyRequest(BaseModel):
     email: EmailStr
-    password: str
-    first_name: str
-    last_name: str
+    code: str
 
 
 class TokenResponse(BaseModel):

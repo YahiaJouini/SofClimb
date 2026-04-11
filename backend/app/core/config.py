@@ -40,6 +40,11 @@ class Settings(BaseSettings):
     # frontend
     FRONTEND_ORIGINS: str
 
+    # email functionality
+    EMAIL_USER: str
+    EMAIL_PASS: str
+    OTP_EXPIRY_MINUTES: int = 5
+
     model_config = SettingsConfigDict(
         env_file=".env", case_sensitive=True, extra="ignore"
     )

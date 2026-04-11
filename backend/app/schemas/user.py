@@ -8,15 +8,20 @@ class UserResponse(BaseModel):
 
     id: uuid.UUID
     email: str
-    first_name: str
-    last_name: str
+    first_name: str | None
+    last_name: str | None
     image_url: str | None
     system_role: SystemRole
     is_public: bool
+    is_onboarded: bool
 
 class UserUpdate(BaseModel):
     first_name: str | None = None
     last_name: str | None = None
     image_url: str | None = None
     is_public: bool | None = None
+
+class OnboardRequest(BaseModel):
+    first_name: str
+    last_name: str
 

@@ -11,7 +11,13 @@ class UploadService:
     def __init__(self, base_upload_dir: Path = Path("uploads"), max_size: int = 5 * 1024 * 1024):
         self.base_upload_dir = base_upload_dir
         self.max_size = max_size
-        self.allowed_types = {"image/jpeg", "image/png", "application/pdf"}
+        self.allowed_types = {
+            "image/jpeg", 
+            "image/png", 
+            "application/pdf", 
+            "application/msword", 
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        }
 
     def _ensure_upload_dir(self, directory: Path) -> None:
         directory.mkdir(parents=True, exist_ok=True)

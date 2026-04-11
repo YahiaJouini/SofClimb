@@ -8,6 +8,7 @@ from .work_experience import WorkExperience
 from .education import Education
 from .training import Training
 from .certification import Certification
+from .otp import OTP
 
 __all__ = [
     "User",
@@ -23,5 +24,6 @@ __all__ = [
     "WorkExperience",
     "Education",
     "Training",
-    "Certification"
+    "Certification",
+    "OTP"
 ]

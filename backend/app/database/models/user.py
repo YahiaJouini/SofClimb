@@ -17,12 +17,12 @@ class User(Base):
     id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
     )
-    first_name: Mapped[str] = mapped_column(String(255), nullable=False)
-    last_name: Mapped[str] = mapped_column(String(255), nullable=False)
+    first_name: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    last_name: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     email: Mapped[str] = mapped_column(
         String(255), unique=True, index=True, nullable=False
     )
-    password: Mapped[str] = mapped_column(String(255), nullable=False)
+    is_onboarded: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false", nullable=False)
     image_url: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     system_role: Mapped[SystemRole] = mapped_column(Enum(SystemRole), nullable=False)
     is_public: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true", nullable=False)
