@@ -55,7 +55,7 @@ class CollaboratorProfileService:
             system_role=user.system_role,
             bio=collaborator.bio,
             years_of_experience=collaborator.years_of_experience,
-            is_profile_public=collaborator.is_profile_public,
+            is_public=user.is_public,
             cv_url=collaborator.cv_url,
             is_cv_public=collaborator.is_cv_public,
             phone_number=contact_info.phone_number if contact_info else None,
@@ -72,15 +72,6 @@ class CollaboratorProfileService:
         for key, value in update_data.model_dump(exclude_unset=True).items():
             setattr(collaborator, key, value)
 
-        await self.db.commit()
-        await self.db.refresh(collaborator)
-
-        return await self.get_me(user_id)
-
-    async def update_privacy(self, user_id: UUID, is_profile_public: bool) -> CollaboratorMeOut:
-        collaborator = await self._get_collaborator(user_id)
-
-        collaborator.is_profile_public = is_profile_public
         await self.db.commit()
         await self.db.refresh(collaborator)
 
