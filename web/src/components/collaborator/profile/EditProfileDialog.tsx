@@ -5,9 +5,11 @@ import { toast } from "sonner"
 import { User, Type } from "lucide-react"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Switch } from "@/components/ui/switch"
+import { Label } from "@/components/ui/label"
 import { Form, FormField } from "@/components/ui/form"
 import InputField from "@/components/global/InputField"
-import SubmitButton from "@/components/global/SubmitButton"
+import { DialogFormActions } from "@/components/global/DialogFormActions"
 import { BaseDialog } from "@/components/global/BaseDialog"
 
 import { ProfileSchema, type ProfileSchemaType } from "@/schema/profile"
@@ -31,6 +33,7 @@ export function EditProfileDialog({
 }: EditProfileDialogProps) {
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [previewImage, setPreviewImage] = useState<string | null>(null)
+  const [isPublic, setIsPublic] = useState(defaultValues.is_profile_public)
 
   const form = useForm<ProfileSchemaType>({
     mode: "onSubmit",
@@ -51,6 +54,7 @@ export function EditProfileDialog({
       })
       setSelectedFile(null)
       setPreviewImage(null)
+      setIsPublic(defaultValues.is_profile_public)
     }
   }, [open])
 
@@ -68,7 +72,6 @@ export function EditProfileDialog({
     try {
       let imageUrl = values.image_url
 
-      // Upload image on save if a new file was selected
       if (selectedFile) {
         imageUrl = await uploadFile(selectedFile)
       }
@@ -77,6 +80,7 @@ export function EditProfileDialog({
         first_name: values.first_name,
         last_name: values.last_name,
         image_url: imageUrl,
+        is_profile_public: isPublic,
       })
 
       toast.success("Profile updated!", { id: toastId })
@@ -104,7 +108,7 @@ export function EditProfileDialog({
           {/* Avatar Upload — hover overlay */}
           <div className="flex justify-center">
             <div className="group relative h-24 w-24">
-              <Avatar className="h-full w-full">
+              <Avatar className="h-full w-full shrink-0">
                 <AvatarImage
                   src={
                     previewImage ??
@@ -164,10 +168,27 @@ export function EditProfileDialog({
             )}
           />
 
-          <SubmitButton
-            text="Save Changes"
-            disabled={form.formState.isSubmitting}
+          {/* Privacy Toggle */}
+          <div className="bg-muted/50 flex items-center justify-between rounded-lg border p-3">
+            <div className="space-y-0.5">
+              <Label htmlFor="privacy-toggle" className="text-sm font-medium">
+                Public Profile
+              </Label>
+              <p className="text-muted-foreground text-xs">
+                Allow others to view your profile
+              </p>
+            </div>
+            <Switch
+              id="privacy-toggle"
+              checked={isPublic}
+              onCheckedChange={setIsPublic}
+            />
+          </div>
+
+          <DialogFormActions
             loading={form.formState.isSubmitting}
+            disabled={form.formState.isSubmitting}
+            onCancel={() => onOpenChange(false)}
           />
         </form>
       </Form>

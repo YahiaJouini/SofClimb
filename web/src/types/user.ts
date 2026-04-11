@@ -10,6 +10,7 @@ export type User = {
   email: string
   system_role: SystemRole
   image_url?: string
+  is_profile_public: boolean
 }
 
-export type UpdateUser = Partial<Pick<User, "first_name" | "last_name" | "image_url">>
+export type UpdateUser = Partial<Pick<User, "first_name" | "last_name" | "image_url" | "is_profile_public">>
