@@ -17,7 +17,7 @@ export function UserMenu() {
 
   if (!user) return null
 
-  const initials = `${user.first_name[0]}${user.last_name[0]}`
+  const initials = `${user?.first_name?.[0]}${user.last_name?.[0]}`
 
   return (
     <DropdownMenu>

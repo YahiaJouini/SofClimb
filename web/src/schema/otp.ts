@@ -2,7 +2,6 @@ import { z } from "zod"
 
 export const RequestOtpSchema = z.object({
   email: z
-    .string()
     .email("Invalid email address")
     .regex(/@(sofrecom\.tn|sofrecom\.com|orange\.com)$/, "Must be a corporate domain (@sofrecom.tn, @sofrecom.com, @orange.com)"),
 })
@@ -10,7 +9,7 @@ export const RequestOtpSchema = z.object({
 export type RequestOtpType = z.infer<typeof RequestOtpSchema>
 
 export const VerifyOtpSchema = z.object({
-  email: z.string().email("Invalid email address"),
+  email: z.email("Invalid email address"),
   code: z.string().length(6, "Verification code must be 6 digits"),
 })
 
