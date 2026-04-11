@@ -1,4 +1,9 @@
-import { createFileRoute, Outlet, redirect, useLocation } from "@tanstack/react-router"
+import {
+  createFileRoute,
+  Outlet,
+  redirect,
+  useLocation,
+} from "@tanstack/react-router"
 import { useAuthStore } from "@/store/auth"
 import { Sidebar } from "@/components/global/Sidebar"
 import { UserMenu } from "@/components/global/UserMenu"
@@ -11,15 +16,15 @@ export const Route = createFileRoute("/_protected")({
       throw redirect({ to: "/sign-in" })
     }
     if (user && !user.is_onboarded) {
-      throw redirect({ to: "/onboarding" as any })
+      throw redirect({ to: "/onboarding" })
     }
   },
 
   component: () => {
     const location = useLocation()
-    const pathSegments = location.pathname.split('/').filter(Boolean)
-    const lastSegment = pathSegments[pathSegments.length - 1] || 'Dashboard'
-    const formattedTitle = lastSegment.replace(/-/g, ' ')
+    const pathSegments = location.pathname.split("/").filter(Boolean)
+    const lastSegment = pathSegments[pathSegments.length - 1] || "Dashboard"
+    const formattedTitle = lastSegment.replace(/-/g, " ")
 
     return (
       <SidebarProvider>
@@ -28,7 +33,9 @@ export const Route = createFileRoute("/_protected")({
           <header className="flex h-14 shrink-0 items-center justify-between border-b px-4">
             <div className="flex items-center gap-4">
               <SidebarTrigger className="text-muted-foreground hover:text-primary hover:bg-primary/10" />
-              <h1 className="text-lg font-semibold tracking-tight capitalize">{formattedTitle}</h1>
+              <h1 className="text-lg font-semibold tracking-tight capitalize">
+                {formattedTitle}
+              </h1>
             </div>
             <UserMenu />
           </header>

@@ -8,7 +8,11 @@ type Props = {
   onDelete: (certification: Certification) => void
 }
 
-export default function CertificationItem({ certification, onEdit, onDelete }: Props) {
+export default function CertificationItem({
+  certification,
+  onEdit,
+  onDelete,
+}: Props) {
   return (
     <ProfileItemCard
       onEdit={() => onEdit(certification)}

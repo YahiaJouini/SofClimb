@@ -8,7 +8,11 @@ export const CollaboratorProfileSchema = z.object({
     .optional()
     .or(z.literal(""))
     .refine(
-      (val) => !val || (!isNaN(Number(val)) && Number(val) >= 0 && Number.isInteger(Number(val))),
+      (val) =>
+        !val ||
+        (!isNaN(Number(val)) &&
+          Number(val) >= 0 &&
+          Number.isInteger(Number(val))),
       { message: "Must be a non-negative whole number" },
     ),
   mobility_status: z.nativeEnum(MobilityStatus).optional(),
@@ -24,4 +28,3 @@ export const COLLABORATOR_PROFILE_INITIAL_VALUES: CollaboratorProfileSchemaType 
     years_of_experience: "",
     mobility_status: undefined,
   }
-

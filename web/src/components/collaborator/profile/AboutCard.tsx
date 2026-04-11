@@ -75,7 +75,8 @@ export function AboutCard({ collaborator }: AboutCardProps) {
             <div>
               <p className="text-muted-foreground text-xs">Manager</p>
               <p className="text-sm font-medium">
-                {collaborator.manager.first_name || "New Manager"} {collaborator.manager.last_name || ""}
+                {collaborator.manager.first_name || "New Manager"}{" "}
+                {collaborator.manager.last_name || ""}
               </p>
             </div>
           </div>
@@ -91,4 +92,3 @@ export function AboutCard({ collaborator }: AboutCardProps) {
     </div>
   )
 }
-

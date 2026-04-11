@@ -8,7 +8,11 @@ type Props = {
   onDelete: (experience: Experience) => void
 }
 
-export default function ExperienceItem({ experience, onEdit, onDelete }: Props) {
+export default function ExperienceItem({
+  experience,
+  onEdit,
+  onDelete,
+}: Props) {
   const endLabel = experience.is_current
     ? "Present"
     : experience.end_date
