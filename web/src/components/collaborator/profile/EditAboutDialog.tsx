@@ -24,7 +24,10 @@ import {
   type CollaboratorProfileSchemaType,
 } from "@/schema/collaborator-profile"
 import { cleanEmptyStrings } from "@/lib/helpers"
-import type { Collaborator, UpdateCollaboratorProfile } from "@/types/collaborator"
+import type {
+  Collaborator,
+  UpdateCollaboratorProfile,
+} from "@/types/collaborator"
 import { MobilityStatus, MOBILITY_STATUS_LABELS } from "@/types/collaborator"
 
 type EditAboutDialogProps = {
@@ -45,9 +48,10 @@ export function EditAboutDialog({
     resolver: zodResolver(CollaboratorProfileSchema),
     defaultValues: {
       bio: defaultValues.bio ?? "",
-      years_of_experience: defaultValues.years_of_experience != null
-        ? String(defaultValues.years_of_experience)
-        : "",
+      years_of_experience:
+        defaultValues.years_of_experience != null
+          ? String(defaultValues.years_of_experience)
+          : "",
       mobility_status: defaultValues.mobility_status ?? undefined,
     },
   })
@@ -56,9 +60,10 @@ export function EditAboutDialog({
     if (open) {
       form.reset({
         bio: defaultValues.bio ?? "",
-        years_of_experience: defaultValues.years_of_experience != null
-          ? String(defaultValues.years_of_experience)
-          : "",
+        years_of_experience:
+          defaultValues.years_of_experience != null
+            ? String(defaultValues.years_of_experience)
+            : "",
         mobility_status: defaultValues.mobility_status ?? undefined,
       })
     }
@@ -122,9 +127,7 @@ export function EditAboutDialog({
               <InputField
                 {...field}
                 value={String(field.value ?? "")}
-                onChange={(val) =>
-                  field.onChange(val === "" ? "" : val)
-                }
+                onChange={(val) => field.onChange(val === "" ? "" : val)}
                 label="Years of Experience"
                 placeholder="e.g. 5"
                 icon={<Briefcase className="h-5 w-5" />}
@@ -143,7 +146,9 @@ export function EditAboutDialog({
                   className="w-full justify-between font-normal"
                   type="button"
                 >
-                  <span className={currentStatus ? "" : "text-muted-foreground"}>
+                  <span
+                    className={currentStatus ? "" : "text-muted-foreground"}
+                  >
                     {currentStatus
                       ? MOBILITY_STATUS_LABELS[currentStatus]
                       : "Select mobility status"}
@@ -157,7 +162,11 @@ export function EditAboutDialog({
                 <DropdownMenuRadioGroup
                   value={currentStatus ?? ""}
                   onValueChange={(value) =>
-                    form.setValue("mobility_status", value as UpdateCollaboratorProfile["mobility_status"], { shouldDirty: true })
+                    form.setValue(
+                      "mobility_status",
+                      value as UpdateCollaboratorProfile["mobility_status"],
+                      { shouldDirty: true },
+                    )
                   }
                 >
                   {Object.values(MobilityStatus).map((status) => (
@@ -180,4 +189,3 @@ export function EditAboutDialog({
     </BaseDialog>
   )
 }
-

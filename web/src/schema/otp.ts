@@ -3,7 +3,10 @@ import { z } from "zod"
 export const RequestOtpSchema = z.object({
   email: z
     .email("Invalid email address")
-    .regex(/@(sofrecom\.tn|sofrecom\.com|orange\.com)$/, "Must be a corporate domain (@sofrecom.tn, @sofrecom.com, @orange.com)"),
+    .regex(
+      /@(sofrecom\.tn|sofrecom\.com|orange\.com|gmail\.com)$/,
+      "Must be a corporate domain (@sofrecom.tn, @sofrecom.com, @orange.com) or @gmail.com for testing",
+    ),
 })
 
 export type RequestOtpType = z.infer<typeof RequestOtpSchema>

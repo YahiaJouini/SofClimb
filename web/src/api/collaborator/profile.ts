@@ -11,7 +11,11 @@ import type { ApiResponse, QueryKeyFactory } from "@/types/global"
 export const collaboratorKeys: QueryKeyFactory<Collaborator["id"] | "me"> = {
   all: ["collaborator"],
   list: () => [...collaboratorKeys.all, "list"],
-  detail: (id: Collaborator["id"] | "me") => [...collaboratorKeys.all, "detail", id],
+  detail: (id: Collaborator["id"] | "me") => [
+    ...collaboratorKeys.all,
+    "detail",
+    id,
+  ],
 }
 
 export const getCollaboratorMe = async (): Promise<Collaborator> => {
@@ -41,7 +45,6 @@ export const updateContactInfo = async (
   return extractData(res.data)
 }
 
-
 export const uploadCv = async (file: File): Promise<Cv> => {
   const formData = new FormData()
   formData.append("file", file)
@@ -56,9 +59,7 @@ export const deleteCv = async (): Promise<void> => {
   await apiClient.delete("/collaborator/profile/cv")
 }
 
-export const updateCvPrivacy = async (
-  is_cv_public: boolean,
-): Promise<Cv> => {
+export const updateCvPrivacy = async (is_cv_public: boolean): Promise<Cv> => {
   const res = await apiClient.patch<ApiResponse<Cv>>(
     "/collaborator/profile/cv/privacy",
     { is_cv_public },

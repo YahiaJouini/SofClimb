@@ -20,7 +20,12 @@ export const Route = createFileRoute("/_auth/onboarding")({
       throw redirect({ to: "/sign-in" })
     }
     if (user?.is_onboarded) {
-      throw redirect({ to: user.system_role === "COLLABORATOR" ? "/collaborator/overview" : "/hr/overview" })
+      throw redirect({
+        to:
+          user.system_role === "COLLABORATOR"
+            ? "/collaborator/overview"
+            : "/hr/overview",
+      })
     }
   },
   component: Onboarding,
@@ -40,16 +45,25 @@ function Onboarding() {
     const toastId = toast.loading("Setting up your profile…")
 
     try {
-      const { data: res } = await apiClient.patch<{ data: User }>("/users/me/onboard", values)
-      
+      const { data: res } = await apiClient.patch<{ data: User }>(
+        "/users/me/onboard",
+        values,
+      )
+
       const updatedUser = res.data
-      setAuth({ accessToken: useAuthStore.getState().accessToken!, user: updatedUser })
+      setAuth({
+        accessToken: useAuthStore.getState().accessToken!,
+        user: updatedUser,
+      })
 
       toast.success("Profile setup complete!", { id: toastId })
-      
+
       setTimeout(() => {
         navigate({
-          to: updatedUser.system_role === "COLLABORATOR" ? "/collaborator/overview" : "/hr/overview",
+          to:
+            updatedUser.system_role === "COLLABORATOR"
+              ? "/collaborator/overview"
+              : "/hr/overview",
         })
       }, 500)
     } catch (err) {
@@ -62,7 +76,10 @@ function Onboarding() {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="mx-auto flex w-full flex-col gap-5">
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="mx-auto flex w-full flex-col gap-5"
+      >
         <Header
           title="Complete your profile"
           subtitle="Provide your identity details to continue."

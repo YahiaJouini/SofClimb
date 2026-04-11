@@ -14,4 +14,6 @@ export type User = {
   is_onboarded: boolean
 }
 
-export type UpdateUser = Partial<Pick<User, "first_name" | "last_name" | "image_url" | "is_public">>
+export type UpdateUser = Partial<
+  Pick<User, "first_name" | "last_name" | "image_url" | "is_public">
+>

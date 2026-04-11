@@ -9,7 +9,10 @@ import InputField from "@/components/global/InputField"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
 import { BaseDialog } from "@/components/global/BaseDialog"
 
-import { ContactInfoSchema, type ContactInfoSchemaType } from "@/schema/contact-info"
+import {
+  ContactInfoSchema,
+  type ContactInfoSchemaType,
+} from "@/schema/contact-info"
 import { cleanEmptyStrings } from "@/lib/helpers"
 import type { Collaborator, UpdateContactInfo } from "@/types/collaborator"
 

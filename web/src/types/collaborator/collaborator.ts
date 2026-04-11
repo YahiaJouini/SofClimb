@@ -6,7 +6,8 @@ export const MobilityStatus = {
   OPEN: "OPEN",
 } as const
 
-export type MobilityStatus = (typeof MobilityStatus)[keyof typeof MobilityStatus]
+export type MobilityStatus =
+  (typeof MobilityStatus)[keyof typeof MobilityStatus]
 
 export const MOBILITY_STATUS_LABELS: Record<MobilityStatus, string> = {
   [MobilityStatus.NO_STATUS]: "No mobility status",
@@ -18,7 +19,13 @@ export type ManagerInfo = Pick<User, "first_name" | "last_name" | "image_url">
 
 export type Collaborator = Pick<
   User,
-  "id" | "email" | "first_name" | "last_name" | "system_role" | "image_url" | "is_public"
+  | "id"
+  | "email"
+  | "first_name"
+  | "last_name"
+  | "system_role"
+  | "image_url"
+  | "is_public"
 > & {
   is_cv_public: boolean
   bio?: string
