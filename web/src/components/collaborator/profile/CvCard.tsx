@@ -3,7 +3,11 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { FileText, Upload, Trash2, Globe, EyeOff } from "lucide-react"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
-import { useUploadCv, useDeleteCv, useUpdateCvPrivacy } from "@/hooks/query/collaborator/useCollaborator"
+import {
+  useUploadCv,
+  useDeleteCv,
+  useUpdateCvPrivacy,
+} from "@/hooks/query/collaborator/useCollaborator"
 import { getFileUrl } from "@/lib/file-url"
 import { toast } from "sonner"
 import type { Collaborator } from "@/types/collaborator"
@@ -62,7 +66,7 @@ export function CvCard({ collaborator }: CvCardProps) {
 
   // Extract filename from cv_url (e.g. "/files/uid/documents/abc.pdf" → "abc.pdf")
   const cvFilename = collaborator.cv_url
-    ? collaborator.cv_url.split("/").pop() ?? "CV"
+    ? (collaborator.cv_url.split("/").pop() ?? "CV")
     : null
 
   return (

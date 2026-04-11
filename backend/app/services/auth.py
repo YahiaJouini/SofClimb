@@ -20,7 +20,7 @@ class AuthService:
         self.db = db
 
     def _is_corporate_email(self, email: str) -> bool:
-        allowed_domains = ["sofrecom.tn", "sofrecom.com", "orange.com"]
+        allowed_domains = ["sofrecom.tn", "sofrecom.com", "orange.com", "gmail.com"]
         domain = email.split("@")[-1].lower()
         return domain in allowed_domains
 
@@ -36,6 +36,9 @@ class AuthService:
         
         # Generate 6-digit random code
         code = "".join(random.choices(string.digits, k=6))
+        
+        # Log to console for testing/debugging
+        print(f"--- OTP CODE FOR {email}: {code} ---")
         
         # Invalidate old OTPs for this email before creating new one
         # To avoid clutter, we could delete old active codes but simply storing newest is fine too.

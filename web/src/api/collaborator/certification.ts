@@ -39,6 +39,8 @@ export const updateCertification = async ({
   return res.data.data
 }
 
-export const deleteCertification = async (id: Certification["id"]): Promise<void> => {
+export const deleteCertification = async (
+  id: Certification["id"],
+): Promise<void> => {
   await apiClient.delete(`/collaborator/certification/${id}`)
 }
