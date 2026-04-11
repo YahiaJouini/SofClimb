@@ -1,14 +1,17 @@
 import { authClient } from "@/lib/axios"
-import type { AuthResponse } from "@/types/auth"
+import { extractData } from "@/lib/helpers"
+import type { Token } from "@/types/auth"
+import type { ApiResponse } from "@/types/global"
 
-export const authApi = {
-  requestOtp: async (email: string) => {
-    return await authClient.post("/auth/otp/request", { email })
-  },
-  verifyOtp: async (email: string, code: string) => {
-    return await authClient.post<AuthResponse>("/auth/otp/verify", {
-      email,
-      code,
-    })
-  },
+export const requestOtp = async (email: string): Promise<null> => {
+  const { data } = await authClient.post<ApiResponse<null>>("/auth/otp/request", { email })
+  return extractData(data)
+}
+
+export const verifyOtp = async (email: string, code: string): Promise<Token> => {
+  const { data } = await authClient.post<ApiResponse<Token>>("/auth/otp/verify", {
+    email,
+    code,
+  })
+  return extractData(data)
 }
