@@ -6,7 +6,7 @@ import { Award, Building2, Globe, FileText } from "lucide-react"
 
 import { Form, FormField } from "@/components/ui/form"
 import InputField from "@/components/global/InputField"
-import SubmitButton from "@/components/global/SubmitButton"
+import { DialogFormActions } from "@/components/global/DialogFormActions"
 
 import {
   CertificationSchema,
@@ -205,10 +205,11 @@ export function CertificationDialog(props: CertificationDialogProps) {
             )}
           />
 
-          <SubmitButton
-            text={isUpdate ? "Save Changes" : "Add Certification"}
+          <DialogFormActions
+            submitText={isUpdate ? "Save Changes" : "Add Certification"}
             disabled={form.formState.isSubmitting}
             loading={form.formState.isSubmitting}
+            onCancel={() => onOpenChange(false)}
           />
         </form>
       </Form>

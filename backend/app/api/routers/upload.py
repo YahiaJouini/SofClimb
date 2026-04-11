@@ -13,7 +13,7 @@ async def get_upload_service() -> UploadService:
     return UploadService()
 
 
-@router.post("/upload", response_model=ResponseSchema[UploadResponse])
+@router.post("/", response_model=ResponseSchema[UploadResponse])
 async def upload(
     file: UploadFile = File(...),
     claims: Claims = Depends(require_auth()),

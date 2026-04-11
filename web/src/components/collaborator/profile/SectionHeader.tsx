@@ -9,19 +9,20 @@ type Props = {
 
 export default function SectionHeader({ title, onAdd, children }: Props) {
   return (
-    <div className="flex items-center justify-between border-b border-zinc-200 px-6 py-5">
+    <div className="flex items-center justify-between border-b px-6 py-5">
       <div>
-        <h2 className="text-lg font-semibold text-zinc-800">{title}</h2>
+        <h2 className="text-foreground text-lg font-semibold">{title}</h2>
 
         {children && <div className="mt-2 flex gap-2">{children}</div>}
       </div>
 
       <Button
         variant="outline"
-        className="flex items-center gap-2"
+        size="sm"
+        className="gap-1.5 rounded-md"
         onClick={onAdd}
       >
-        <Plus size={16} />
+        <Plus size={14} />
         Add
       </Button>
     </div>

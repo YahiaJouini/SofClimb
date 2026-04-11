@@ -1,15 +1,14 @@
 import { useState } from "react"
 import {
   AlertDialog,
+  AlertDialogCancel,
   AlertDialogContent,
-  AlertDialogHeader,
-  AlertDialogTitle,
   AlertDialogDescription,
   AlertDialogFooter,
-  AlertDialogCancel,
+  AlertDialogHeader,
+  AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
-
 
 interface ConfirmDialogProps {
   open: boolean
@@ -27,16 +26,18 @@ export function ConfirmDialog({
   onConfirm,
   title = "Are you absolutely sure?",
   description = "This action cannot be undone. This will permanently delete and remove your data from our servers.",
-  confirmText = "Confirm",
+  confirmText = "Continue",
   cancelText = "Cancel",
 }: ConfirmDialogProps) {
   const [loading, setLoading] = useState(false)
 
   const handleConfirm = async () => {
-    setLoading(true)
     try {
+      setLoading(true)
       await onConfirm()
       onOpenChange(false)
+    } catch (err) {
+      throw err
     } finally {
       setLoading(false)
     }
@@ -44,23 +45,17 @@ export function ConfirmDialog({
 
   return (
     <AlertDialog open={open} onOpenChange={!loading ? onOpenChange : undefined}>
-      <AlertDialogContent>
+      <AlertDialogContent className="max-w-full">
         <AlertDialogHeader>
-          <AlertDialogTitle>
-            {title}
-          </AlertDialogTitle>
-          <AlertDialogDescription>
-            {description}
-          </AlertDialogDescription>
+          <AlertDialogTitle>{title}</AlertDialogTitle>
+          <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={loading}>
-            {cancelText}
-          </AlertDialogCancel>
+          <AlertDialogCancel disabled={loading}>{cancelText}</AlertDialogCancel>
           <Button
-            variant="destructive"
             onClick={handleConfirm}
             disabled={loading}
+            className="bg-red-500 text-white hover:bg-red-600"
           >
             {loading ? "Loading..." : confirmText}
           </Button>

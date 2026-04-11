@@ -6,7 +6,7 @@ import { Phone, Linkedin, Github, MapPin, Building, Globe } from "lucide-react"
 
 import { Form, FormField } from "@/components/ui/form"
 import InputField from "@/components/global/InputField"
-import SubmitButton from "@/components/global/SubmitButton"
+import { DialogFormActions } from "@/components/global/DialogFormActions"
 import { BaseDialog } from "@/components/global/BaseDialog"
 
 import { ContactInfoSchema, type ContactInfoSchemaType } from "@/schema/contact-info"
@@ -171,10 +171,10 @@ export function EditContactDialog({
             )}
           />
 
-          <SubmitButton
-            text="Save Changes"
-            disabled={form.formState.isSubmitting}
+          <DialogFormActions
             loading={form.formState.isSubmitting}
+            disabled={form.formState.isSubmitting}
+            onCancel={() => onOpenChange(false)}
           />
         </form>
       </Form>

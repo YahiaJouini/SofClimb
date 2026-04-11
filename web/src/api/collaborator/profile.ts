@@ -41,15 +41,6 @@ export const updateContactInfo = async (
   return extractData(res.data)
 }
 
-export const updatePrivacy = async (
-  is_profile_public: boolean,
-): Promise<Collaborator> => {
-  const res = await apiClient.patch<ApiResponse<Collaborator>>(
-    "/collaborator/profile/privacy",
-    { is_profile_public },
-  )
-  return extractData(res.data)
-}
 
 export const uploadCv = async (file: File): Promise<Cv> => {
   const formData = new FormData()
