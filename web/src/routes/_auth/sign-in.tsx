@@ -9,7 +9,7 @@ import { RequestOtpSchema, type RequestOtpType } from "@/schema/otp"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "sonner"
-import { authApi } from "@/api/auth"
+import { requestOtp } from "@/api/auth"
 import axios from "axios"
 import Verification from "@/components/auth/Verification"
 
@@ -30,7 +30,7 @@ function SignIn() {
   const onRequestSubmit = async (values: RequestOtpType) => {
     const toastId = toast.loading("Sending Verification Code…")
     try {
-      await authApi.requestOtp(values.email)
+      await requestOtp(values.email)
       setEmailValue(values.email)
       setStep("verify")
       toast.success("Code sent! Check your inbox.", { id: toastId })
