@@ -24,8 +24,8 @@ export const getTrainings = async (): Promise<Training[]> => {
 export const createTraining = async (
   data: CreateTraining,
 ): Promise<Training> => {
-  const res = await apiClient.post("/collaborator/training", data)
-  return res.data.data
+  const res = await apiClient.post<ApiResponse<Training>>("/collaborator/training", data)
+  return extractData(res.data)
 }
 
 export const updateTraining = async ({
@@ -35,8 +35,8 @@ export const updateTraining = async ({
   id: Training["id"]
   data: UpdateTraining
 }): Promise<Training> => {
-  const res = await apiClient.patch(`/collaborator/training/${id}`, data)
-  return res.data.data
+  const res = await apiClient.patch<ApiResponse<Training>>(`/collaborator/training/${id}`, data)
+  return extractData(res.data)
 }
 
 export const deleteTraining = async (id: Training["id"]): Promise<void> => {

@@ -24,8 +24,8 @@ export const getCertifications = async (): Promise<Certification[]> => {
 export const createCertification = async (
   data: CreateCertification,
 ): Promise<Certification> => {
-  const res = await apiClient.post("/collaborator/certification", data)
-  return res.data.data
+  const res = await apiClient.post<ApiResponse<Certification>>("/collaborator/certification", data)
+  return extractData(res.data)
 }
 
 export const updateCertification = async ({
@@ -35,8 +35,8 @@ export const updateCertification = async ({
   id: Certification["id"]
   data: UpdateCertification
 }): Promise<Certification> => {
-  const res = await apiClient.patch(`/collaborator/certification/${id}`, data)
-  return res.data.data
+  const res = await apiClient.patch<ApiResponse<Certification>>(`/collaborator/certification/${id}`, data)
+  return extractData(res.data)
 }
 
 export const deleteCertification = async (
