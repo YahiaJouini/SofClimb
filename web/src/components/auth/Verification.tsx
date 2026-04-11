@@ -4,7 +4,7 @@ import { AlertCircle } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 import { useAuthStore } from "@/store/auth"
-import { authApi } from "@/api/auth"
+import { requestOtp, verifyOtp } from "@/api/auth"
 import SubmitButton from "@/components/global/SubmitButton"
 import axios from "axios"
 import {
@@ -33,21 +33,21 @@ const Verification = ({ email }: Props) => {
     const toastId = toast.loading("Verifying...")
     try {
       setEmailVerification({ ...emailVerification, loading: true })
-      const { data: res } = await authApi.verifyOtp(
+      const res = await verifyOtp(
         email,
         emailVerification.code,
       )
 
-      setAuth({ accessToken: res.data.access_token, user: res.data.user })
+      setAuth({ accessToken: res.access_token, user: res.user })
       toast.success("Identity verified successfully!", { id: toastId })
 
       setTimeout(() => {
-        if (!res.data.user.is_onboarded) {
+        if (!res.user.is_onboarded) {
           navigate({ to: "/onboarding" })
         } else {
           navigate({
             to:
-              res.data.user.system_role === "COLLABORATOR"
+              res.user.system_role === "COLLABORATOR"
                 ? "/collaborator/overview"
                 : "/hr/overview",
           })
@@ -67,7 +67,7 @@ const Verification = ({ email }: Props) => {
     const toastId = toast.loading("Resending...")
     try {
       setIsResending(true)
-      await authApi.requestOtp(email)
+      await requestOtp(email)
       toast.success("Verification code resent", { id: toastId })
     } catch (err) {
       const message = axios.isAxiosError(err)
