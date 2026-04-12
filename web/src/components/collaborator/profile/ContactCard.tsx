@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { Mail, Phone, MapPin, Linkedin, Github, Pencil } from "lucide-react"
 import { EditContactDialog } from "./EditContactDialog"
+import ProfileSectionCard from "./ProfileSectionCard"
 import { useUpdateContactInfo } from "@/hooks/query/collaborator/useCollaborator"
 import type { Collaborator } from "@/types/collaborator"
 
@@ -23,7 +24,7 @@ export function ContactCard({ collaborator }: ContactCardProps) {
     .join(", ")
 
   return (
-    <div className="bg-card relative space-y-3 rounded-xl border p-4 shadow-sm">
+    <ProfileSectionCard className="relative space-y-3">
       <Button
         variant="ghost"
         size="icon"
@@ -71,7 +72,7 @@ export function ContactCard({ collaborator }: ContactCardProps) {
         defaultValues={collaborator}
         onUpdate={(data) => updateContactInfo.mutateAsync(data)}
       />
-    </div>
+    </ProfileSectionCard>
   )
 }
 

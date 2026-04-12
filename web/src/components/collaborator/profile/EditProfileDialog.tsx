@@ -169,7 +169,7 @@ export function EditProfileDialog({
           />
 
           {/* Privacy Toggle */}
-          <div className="bg-muted/50 flex items-center justify-between rounded-lg border p-3">
+          <div className="bg-muted/50 flex items-center justify-between rounded-md border p-3">
             <div className="space-y-0.5">
               <Label htmlFor="privacy-toggle" className="text-sm font-medium">
                 Public Profile
