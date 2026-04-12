@@ -90,13 +90,13 @@ export default function Education() {
 
       {/* LIST */}
       {items.length === 0 ? (
-        <div className="px-6 py-10 text-sm text-zinc-500">
+        <div className="py-4 text-center text-sm text-zinc-500">
           No education entries yet.
         </div>
       ) : (
         <div className="divide-y divide-zinc-200">
           {items.map((exp) => (
-            <div key={exp.id} className="px-6 py-5">
+            <div key={exp.id} className="py-5">
               <EducationItem
                 education={exp}
                 onEdit={setSelected}

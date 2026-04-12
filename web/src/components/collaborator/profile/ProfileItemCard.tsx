@@ -1,6 +1,7 @@
 import React from "react"
 import { Button } from "@/components/ui/button"
 import { Pencil, Trash2 } from "lucide-react"
+import ProfileSectionCard from "./ProfileSectionCard"
 
 type Props = {
   onEdit: () => void
@@ -10,7 +11,7 @@ type Props = {
 
 export default function ProfileItemCard({ onEdit, onDelete, children }: Props) {
   return (
-    <div className="group relative flex flex-col gap-3 rounded-xl border border-zinc-200 bg-white p-5 shadow-sm transition-all hover:border-zinc-300 hover:shadow-md">
+    <ProfileSectionCard className="group relative flex flex-col gap-3 border-zinc-200 bg-white transition-all hover:border-zinc-300 hover:shadow-md">
       <div className="absolute top-5 right-5 flex items-center gap-2 opacity-0 transition-opacity group-hover:opacity-100">
         <Button
           onClick={onEdit}
@@ -34,6 +35,6 @@ export default function ProfileItemCard({ onEdit, onDelete, children }: Props) {
 
       {/* The rest of the content passed via children */}
       {children}
-    </div>
+    </ProfileSectionCard>
   )
 }

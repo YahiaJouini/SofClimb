@@ -2,6 +2,7 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Briefcase, Pencil, ArrowRightLeft, UserCheck } from "lucide-react"
 import { EditAboutDialog } from "./EditAboutDialog"
+import ProfileSectionCard from "./ProfileSectionCard"
 import { useUpdateCollaboratorProfile } from "@/hooks/query/collaborator/useCollaborator"
 import type { Collaborator } from "@/types/collaborator"
 import { MOBILITY_STATUS_LABELS } from "@/types/collaborator"
@@ -16,7 +17,7 @@ export function AboutCard({ collaborator }: AboutCardProps) {
   const updateCollaboratorProfile = useUpdateCollaboratorProfile()
 
   return (
-    <div className="bg-card relative space-y-3 rounded-xl border p-4 shadow-sm">
+    <ProfileSectionCard className="relative space-y-3">
       <Button
         variant="ghost"
         size="icon"
@@ -89,6 +90,6 @@ export function AboutCard({ collaborator }: AboutCardProps) {
         defaultValues={collaborator}
         onUpdate={(data) => updateCollaboratorProfile.mutateAsync(data)}
       />
-    </div>
+    </ProfileSectionCard>
   )
 }

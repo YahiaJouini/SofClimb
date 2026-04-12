@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { FileText, Upload, Trash2, Globe, EyeOff } from "lucide-react"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
+import ProfileSectionCard from "./ProfileSectionCard"
 import {
   useUploadCv,
   useDeleteCv,
@@ -70,7 +71,7 @@ export function CvCard({ collaborator }: CvCardProps) {
     : null
 
   return (
-    <div className="bg-card space-y-3 rounded-xl border p-4 shadow-sm">
+    <ProfileSectionCard className="space-y-3">
       <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
         CV / Resume
       </p>
@@ -159,6 +160,6 @@ export function CvCard({ collaborator }: CvCardProps) {
         description="This will permanently remove your CV. You can upload a new one anytime."
         confirmText="Remove"
       />
-    </div>
+    </ProfileSectionCard>
   )
 }
