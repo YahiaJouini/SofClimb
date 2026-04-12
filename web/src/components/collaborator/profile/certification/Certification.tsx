@@ -90,11 +90,11 @@ export default function Certification() {
 
       {/* LIST */}
       {items.length === 0 ? (
-        <div className="px-6 py-10 text-center text-sm text-zinc-500">
+        <div className="py-4 text-center text-sm text-zinc-500">
           No certifications yet.
         </div>
       ) : (
-        <div className="flex flex-col gap-4 p-5 sm:p-6">
+        <div className="flex flex-col gap-4">
           {items.map((exp) => (
             <CertificationItem
               key={exp.id}

@@ -52,15 +52,15 @@ export function ExperienceDialog(props: ExperienceDialogProps) {
     resolver: zodResolver(ExperienceSchema),
     defaultValues: isUpdate
       ? {
-          role: defaultValues.role,
-          company: defaultValues.company,
-          start_date: defaultValues.start_date,
-          end_date: defaultValues.end_date ?? "",
-          is_current: defaultValues.is_current ?? false,
-          description: defaultValues.description ?? "",
-          company_address: defaultValues.company_address ?? "",
-          company_website: defaultValues.company_website ?? "",
-        }
+        role: defaultValues.role,
+        company: defaultValues.company,
+        start_date: defaultValues.start_date,
+        end_date: defaultValues.end_date ?? "",
+        is_current: defaultValues.is_current ?? false,
+        description: defaultValues.description ?? "",
+        company_address: defaultValues.company_address ?? "",
+        company_website: defaultValues.company_website ?? "",
+      }
       : INITIAL_VALUES,
   })
 
@@ -160,7 +160,6 @@ export function ExperienceDialog(props: ExperienceDialogProps) {
                 />
               )}
             />
-            // End date
             <FormField
               control={form.control}
               name="end_date"

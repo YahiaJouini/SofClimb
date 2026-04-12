@@ -57,6 +57,19 @@ async def verify_otp(
         message="Verification successful"
     )
 
+@router.post("/logout", response_model=ResponseSchema)
+async def logout(response: Response):
+    response.delete_cookie(
+        key=REFRESH_TOKEN_KEY,
+        path="/",
+        secure=True,
+        samesite="strict",
+    )
+    return ResponseSchema(
+        data=None,
+        message="Logged out successfully"
+    )
+
 
 @router.post("/token", response_model=ResponseSchema[TokenResponse])
 async def refresh(

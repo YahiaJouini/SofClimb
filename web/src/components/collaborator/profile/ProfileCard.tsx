@@ -3,6 +3,7 @@ import { UserAvatar } from "@/components/global/UserAvatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Eye, EyeOff, Pencil } from "lucide-react"
+import ProfileSectionCard from "./ProfileSectionCard"
 import { EditProfileDialog } from "./EditProfileDialog"
 import { useUpdateUser } from "@/hooks/query/useUser"
 import type { Collaborator } from "@/types/collaborator"
@@ -18,7 +19,7 @@ export function ProfileCard({ collaborator }: ProfileCardProps) {
   const initials = `${collaborator.first_name?.[0]}${collaborator.last_name?.[0]}`
 
   return (
-    <div className="bg-card text-card-foreground relative flex flex-col items-center gap-3 rounded-xl border p-6 shadow-sm">
+    <ProfileSectionCard className="relative flex flex-col items-center gap-3">
       <Button
         variant="ghost"
         size="icon"
@@ -59,6 +60,6 @@ export function ProfileCard({ collaborator }: ProfileCardProps) {
         defaultValues={collaborator}
         onUpdate={(data) => updateUser.mutateAsync(data)}
       />
-    </div>
+    </ProfileSectionCard>
   )
 }
