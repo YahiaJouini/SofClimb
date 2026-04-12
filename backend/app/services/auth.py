@@ -25,40 +25,27 @@ class AuthService:
         return domain in allowed_domains
 
     async def request_otp(self, email: str) -> None:
-        """
-        Validates domain, generates 6-digit code, stores it in OTP table, and sends email.
-        """
         if not self._is_corporate_email(email):
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN, 
                 detail="Unauthorized: Internal Use Only"
             )
         
-        # Generate 6-digit random code
         code = "".join(random.choices(string.digits, k=6))
         
-        # Log to console for testing/debugging
         print(f"--- OTP CODE FOR {email}: {code} ---")
         
-        # Invalidate old OTPs for this email before creating new one
-        # To avoid clutter, we could delete old active codes but simply storing newest is fine too.
-        # We will retrieve newest upon verification.
+
         otp = OTP(email=email.lower(), code=code)
         self.db.add(otp)
         await self.db.commit()
         
-        # Send Email (Note: sync SMTP inside async func could technically block event loop, 
-        # but is acceptable for basic scale/POC. Better to run in threadpool for prod.)
-        EmailService.send_otp_email(email, code)
+        # TODO! uncomment Send Email
+        # EmailService.send_otp_email(email, code)
 
     async def verify_otp(self, email: str, code: str) -> tuple[TokenPair, User] | None:
-        """
-        Verifies 6-digit code against latest DB entry. 
-        If valid, creates/retrieves User and returns token_pair, user.
-        """
         email_clean = email.lower()
         
-        # Fetch newest valid OTP
         result = await self.db.execute(
             select(OTP).where(OTP.email == email_clean).order_by(OTP.created_at.desc()).limit(1)
         )
@@ -69,33 +56,27 @@ class AuthService:
             
         # Check expiry
         now_dt = datetime.now(timezone.utc)
-        # Note: server_default func.now() returns naive or aware timestamp based on DB driver.
-        # SQLAlchemy with asyncpg timezone=True typically parses as UTC aware.
-        # Ensure we compute relative deltas generically
         elapsed = (now_dt.replace(tzinfo=None) - latest_otp.created_at.replace(tzinfo=None)).total_seconds()
         
         if elapsed > settings.OTP_EXPIRY_MINUTES * 60:
             raise InvalidCredentialsException(detail="Verification code has expired")
             
-        # Code is valid, now retrieve or create user
         usr_res = await self.db.execute(select(User).where(User.email == email_clean))
         user = usr_res.scalar_one_or_none()
         
         if not user:
-            # Provision new user
             user = User(
                 email=email_clean,
                 system_role=SystemRole.COLLABORATOR,
                 is_onboarded=False
             )
             self.db.add(user)
-            await self.db.flush() # Secure user.id Generation
+            await self.db.flush()
             
             self.db.add(Collaborator(id=user.id))
             await self.db.commit()
             await self.db.refresh(user)
         
-        # Cleanup used OTP to prevent reuse 
         await self.db.delete(latest_otp)
         await self.db.commit()
         
