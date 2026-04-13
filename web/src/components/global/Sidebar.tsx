@@ -50,7 +50,7 @@ export function Sidebar() {
                 className="flex items-center gap-2"
               >
                 <div className="bg-primary text-primary-foreground flex aspect-square size-8 shrink-0 items-center justify-center rounded-md shadow-sm">
-                  <Mountain className="h-4 w-4" strokeWidth={2.5} />
+                  <Mountain className="h-5 w-5" strokeWidth={2.5} />
                 </div>
                 <div className="grid flex-1 text-left text-lg leading-tight group-data-[collapsible=icon]:hidden">
                   <span className="text-foreground truncate font-bold tracking-tight">
@@ -70,7 +70,7 @@ export function Sidebar() {
               {section}
             </SidebarGroupLabel>
             <SidebarGroupContent>
-              <SidebarMenu className="gap-1">
+              <SidebarMenu className="gap-2">
                 {links.map((item) => {
                   const isActive = location.pathname === item.href
                   return (
@@ -79,11 +79,11 @@ export function Sidebar() {
                         asChild
                         isActive={isActive}
                         tooltip={item.label}
-                        className="hover:bg-primary/10 hover:text-primary data-[active=true]:bg-primary/10 data-[active=true]:text-primary font-medium transition-colors"
+                        className="hover:bg-primary/10 hover:text-primary data-[active=true]:bg-primary/10 data-[active=true]:text-primary font-medium transition-colors py-2"
                       >
                         <Link to={item.href}>
-                          <item.icon className="h-4 w-4 shrink-0" />
-                          <span>{item.label}</span>
+                          <item.icon className="h-5 w-5 shrink-0" />
+                          <span className="text-sm">{item.label}</span>
                         </Link>
                       </SidebarMenuButton>
                     </SidebarMenuItem>

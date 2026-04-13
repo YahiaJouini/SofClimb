@@ -8,6 +8,7 @@ import { Form, FormField } from "@/components/ui/form"
 import InputField from "@/components/global/InputField"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
 import { BaseDialog } from "@/components/global/BaseDialog"
+import { FormSectionDivider } from "@/components/global/FormSectionDivider"
 
 import {
   ContactInfoSchema,
@@ -80,99 +81,105 @@ export function EditContactDialog({
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(handleSubmit)}
-          className="flex flex-col gap-5"
+          className="flex flex-col overflow-hidden max-h-full"
         >
-          <FormField
-            control={form.control}
-            name="phone_number"
-            render={({ field, fieldState }) => (
-              <InputField
-                {...field}
-                value={field.value ?? ""}
-                label="Phone Number"
-                placeholder="+1 234 567 890"
-                icon={<Phone className="h-5 w-5" />}
-                hasError={!!fieldState.error}
+          <div className="flex-1 overflow-y-auto overflow-x-hidden pr-2 pb-2">
+            <div className="flex flex-col gap-4">
+              <FormField
+                control={form.control}
+                name="phone_number"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    value={field.value ?? ""}
+                    label="Phone Number"
+                    placeholder="+1 234 567 890"
+                    icon={<Phone className="h-5 w-5" />}
+                    hasError={!!fieldState.error}
+                  />
+                )}
               />
-            )}
-          />
 
-          <FormField
-            control={form.control}
-            name="linkedin_url"
-            render={({ field, fieldState }) => (
-              <InputField
-                {...field}
-                value={field.value ?? ""}
-                label="LinkedIn URL"
-                placeholder="https://linkedin.com/in/username"
-                icon={<Linkedin className="h-5 w-5" />}
-                hasError={!!fieldState.error}
+              <FormField
+                control={form.control}
+                name="linkedin_url"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    value={field.value ?? ""}
+                    label="LinkedIn URL"
+                    placeholder="https://linkedin.com/in/username"
+                    icon={<Linkedin className="h-5 w-5" />}
+                    hasError={!!fieldState.error}
+                  />
+                )}
               />
-            )}
-          />
 
-          <FormField
-            control={form.control}
-            name="github_url"
-            render={({ field, fieldState }) => (
-              <InputField
-                {...field}
-                value={field.value ?? ""}
-                label="GitHub URL"
-                placeholder="https://github.com/username"
-                icon={<Github className="h-5 w-5" />}
-                hasError={!!fieldState.error}
+              <FormField
+                control={form.control}
+                name="github_url"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    value={field.value ?? ""}
+                    label="GitHub URL"
+                    placeholder="https://github.com/username"
+                    icon={<Github className="h-5 w-5" />}
+                    hasError={!!fieldState.error}
+                  />
+                )}
               />
-            )}
-          />
 
-          <div className="grid grid-cols-2 gap-4">
-            <FormField
-              control={form.control}
-              name="street"
-              render={({ field, fieldState }) => (
-                <InputField
-                  {...field}
-                  value={field.value ?? ""}
-                  label="Street"
-                  placeholder="123 Main St"
-                  icon={<MapPin className="h-5 w-5" />}
-                  hasError={!!fieldState.error}
+              <FormSectionDivider title="Location Details" />
+
+              <div className="grid grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="street"
+                  render={({ field, fieldState }) => (
+                    <InputField
+                      {...field}
+                      value={field.value ?? ""}
+                      label="Street"
+                      placeholder="123 Main St"
+                      icon={<MapPin className="h-5 w-5" />}
+                      hasError={!!fieldState.error}
+                    />
+                  )}
                 />
-              )}
-            />
 
-            <FormField
-              control={form.control}
-              name="city"
-              render={({ field, fieldState }) => (
-                <InputField
-                  {...field}
-                  value={field.value ?? ""}
-                  label="City"
-                  placeholder="New York"
-                  icon={<Building className="h-5 w-5" />}
-                  hasError={!!fieldState.error}
+                <FormField
+                  control={form.control}
+                  name="city"
+                  render={({ field, fieldState }) => (
+                    <InputField
+                      {...field}
+                      value={field.value ?? ""}
+                      label="City"
+                      placeholder="New York"
+                      icon={<Building className="h-5 w-5" />}
+                      hasError={!!fieldState.error}
+                    />
+                  )}
                 />
-              )}
-            />
+              </div>
+
+              <FormField
+                control={form.control}
+                name="country"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    value={field.value ?? ""}
+                    label="Country"
+                    placeholder="United States"
+                    icon={<Globe className="h-5 w-5" />}
+                    hasError={!!fieldState.error}
+                  />
+                )}
+              />
+            </div>
           </div>
-
-          <FormField
-            control={form.control}
-            name="country"
-            render={({ field, fieldState }) => (
-              <InputField
-                {...field}
-                value={field.value ?? ""}
-                label="Country"
-                placeholder="United States"
-                icon={<Globe className="h-5 w-5" />}
-                hasError={!!fieldState.error}
-              />
-            )}
-          />
 
           <DialogFormActions
             loading={form.formState.isSubmitting}

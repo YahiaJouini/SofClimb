@@ -11,6 +11,7 @@ import { Form, FormField } from "@/components/ui/form"
 import InputField from "@/components/global/InputField"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
 import { BaseDialog } from "@/components/global/BaseDialog"
+import { FormSectionDivider } from "@/components/global/FormSectionDivider"
 
 import { ProfileSchema, type ProfileSchemaType } from "@/schema/profile"
 import { uploadFile } from "@/lib/upload"
@@ -103,86 +104,92 @@ export function EditProfileDialog({
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(handleSubmit)}
-          className="flex flex-col gap-5"
+          className="flex flex-col overflow-hidden max-h-full"
         >
-          {/* Avatar Upload — hover overlay */}
-          <div className="flex justify-center">
-            <div className="group relative h-24 w-24">
-              <Avatar className="h-full w-full shrink-0">
-                <AvatarImage
-                  src={
-                    previewImage ??
-                    getFileUrl(defaultValues.image_url) ??
-                    undefined
-                  }
-                  alt={defaultValues.first_name}
-                />
-                <AvatarFallback className="bg-primary/10 text-primary text-2xl font-medium">
-                  {initials}
-                </AvatarFallback>
-              </Avatar>
+          <div className="flex-1 overflow-y-auto overflow-x-hidden pr-2 pb-2">
+            <div className="flex flex-col gap-4">
+              {/* Avatar Upload — hover overlay */}
+              <div className="flex justify-center">
+                <div className="group relative h-24 w-24">
+                  <Avatar className="h-full w-full shrink-0">
+                    <AvatarImage
+                      src={
+                        previewImage ??
+                        getFileUrl(defaultValues.image_url) ??
+                        undefined
+                      }
+                      alt={defaultValues.first_name}
+                    />
+                    <AvatarFallback className="bg-primary/10 text-primary text-2xl font-medium">
+                      {initials}
+                    </AvatarFallback>
+                  </Avatar>
 
-              <div className="absolute inset-0 flex items-center justify-center rounded-full bg-black/50 opacity-0 transition-opacity group-hover:opacity-100">
-                <label
-                  htmlFor="avatar-upload"
-                  className="bg-primary cursor-pointer rounded-md px-3 py-1 text-xs font-medium text-white"
-                >
-                  Change
-                </label>
-                <input
-                  type="file"
-                  accept="image/*"
-                  onChange={handleImageChange}
-                  id="avatar-upload"
-                  className="hidden"
+                  <div className="absolute inset-0 flex items-center justify-center rounded-full bg-black/50 opacity-0 transition-opacity group-hover:opacity-100">
+                    <label
+                      htmlFor="avatar-upload"
+                      className="bg-primary cursor-pointer rounded-md px-3 py-1 text-xs font-medium text-white"
+                    >
+                      Change
+                    </label>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageChange}
+                      id="avatar-upload"
+                      className="hidden"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <FormField
+                control={form.control}
+                name="first_name"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    label="First Name"
+                    placeholder="John"
+                    icon={<User className="h-5 w-5" />}
+                    hasError={!!fieldState.error}
+                  />
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="last_name"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    label="Last Name"
+                    placeholder="Doe"
+                    icon={<Type className="h-5 w-5" />}
+                    hasError={!!fieldState.error}
+                  />
+                )}
+              />
+
+              <FormSectionDivider title="Privacy Settings" description="Manage your profile visibility" />
+
+              {/* Privacy Toggle */}
+              <div className="bg-muted/50 flex items-center justify-between rounded-md border p-3">
+                <div className="space-y-0.5">
+                  <Label htmlFor="privacy-toggle" className="text-sm font-medium">
+                    Public Profile
+                  </Label>
+                  <p className="text-muted-foreground text-xs">
+                    Allow others to view your profile
+                  </p>
+                </div>
+                <Switch
+                  id="privacy-toggle"
+                  checked={isPublic}
+                  onCheckedChange={setIsPublic}
                 />
               </div>
             </div>
-          </div>
-
-          <FormField
-            control={form.control}
-            name="first_name"
-            render={({ field, fieldState }) => (
-              <InputField
-                {...field}
-                label="First Name"
-                placeholder="John"
-                icon={<User className="h-5 w-5" />}
-                hasError={!!fieldState.error}
-              />
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="last_name"
-            render={({ field, fieldState }) => (
-              <InputField
-                {...field}
-                label="Last Name"
-                placeholder="Doe"
-                icon={<Type className="h-5 w-5" />}
-                hasError={!!fieldState.error}
-              />
-            )}
-          />
-
-          {/* Privacy Toggle */}
-          <div className="bg-muted/50 flex items-center justify-between rounded-md border p-3">
-            <div className="space-y-0.5">
-              <Label htmlFor="privacy-toggle" className="text-sm font-medium">
-                Public Profile
-              </Label>
-              <p className="text-muted-foreground text-xs">
-                Allow others to view your profile
-              </p>
-            </div>
-            <Switch
-              id="privacy-toggle"
-              checked={isPublic}
-              onCheckedChange={setIsPublic}
-            />
           </div>
 
           <DialogFormActions
