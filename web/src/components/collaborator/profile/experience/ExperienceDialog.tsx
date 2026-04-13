@@ -23,6 +23,7 @@ import type {
 import { BaseDialog } from "@/components/global/BaseDialog"
 import { Checkbox } from "@/components/ui/checkbox"
 import DatePickerField from "@/components/global/DatePickerField"
+import { FormSectionDivider } from "@/components/global/FormSectionDivider"
 
 type CreateMode = {
   mode: "create"
@@ -113,138 +114,146 @@ export function ExperienceDialog(props: ExperienceDialogProps) {
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(handleSubmit)}
-          className="flex flex-col gap-5"
+          className="flex flex-col overflow-hidden max-h-full"
         >
-          {/* Role */}
-          <FormField
-            control={form.control}
-            name="role"
-            render={({ field, fieldState }) => (
-              <InputField
-                {...field}
-                label="Role"
-                placeholder="e.g. Frontend Engineer"
-                icon={<Briefcase className="h-5 w-5" />}
-                hasError={!!fieldState.error}
+          <div className="flex-1 overflow-y-auto overflow-x-hidden pr-2 pb-2">
+            <div className="flex flex-col gap-4">
+              {/* Role */}
+              <FormField
+                control={form.control}
+                name="role"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    label="Role"
+                    placeholder="e.g. Frontend Engineer"
+                    icon={<Briefcase className="h-5 w-5" />}
+                    hasError={!!fieldState.error}
+                  />
+                )}
               />
-            )}
-          />
 
-          {/* Company */}
-          <FormField
-            control={form.control}
-            name="company"
-            render={({ field, fieldState }) => (
-              <InputField
-                {...field}
-                label="Company"
-                placeholder="e.g. Acme Corp"
-                icon={<Building2 className="h-5 w-5" />}
-                hasError={!!fieldState.error}
+              {/* Company */}
+              <FormField
+                control={form.control}
+                name="company"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    label="Company"
+                    placeholder="e.g. Acme Corp"
+                    icon={<Building2 className="h-5 w-5" />}
+                    hasError={!!fieldState.error}
+                  />
+                )}
               />
-            )}
-          />
 
-          {/* Start date / End date */}
-          <div className="grid grid-cols-2 gap-4">
-            <FormField
-              control={form.control}
-              name="start_date"
-              render={({ field, fieldState }) => (
-                <DatePickerField
-                  value={field.value}
-                  onChange={field.onChange}
-                  onBlur={field.onBlur}
-                  label="Start Date"
-                  hasError={!!fieldState.error}
-                />
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="end_date"
-              render={({ field, fieldState }) => (
-                <DatePickerField
-                  value={field.value ?? ""}
-                  onChange={field.onChange}
-                  onBlur={field.onBlur}
-                  label="End Date"
-                  hasError={!!fieldState.error}
-                  disabled={!!form.watch("is_current")}
-                  disabledDates={(date) => {
-                    const start = form.getValues("start_date")
-                    return start ? date < new Date(start) : false
-                  }}
-                />
-              )}
-            />
-          </div>
+              <FormSectionDivider title="Duration & Description" />
 
-          {/* Is current */}
-          <FormField
-            control={form.control}
-            name="is_current"
-            render={({ field }) => (
-              <div className="flex items-center gap-2">
-                <Checkbox
-                  id="is_current"
-                  checked={!!field.value}
-                  onCheckedChange={field.onChange}
+              {/* Start date / End date */}
+              <div className="grid grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="start_date"
+                  render={({ field, fieldState }) => (
+                    <DatePickerField
+                      value={field.value}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      label="Start Date"
+                      hasError={!!fieldState.error}
+                    />
+                  )}
                 />
-                <Label htmlFor="is_current" className="cursor-pointer text-sm">
-                  I currently work here
-                </Label>
+                <FormField
+                  control={form.control}
+                  name="end_date"
+                  render={({ field, fieldState }) => (
+                    <DatePickerField
+                      value={field.value ?? ""}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      label="End Date"
+                      hasError={!!fieldState.error}
+                      disabled={!!form.watch("is_current")}
+                      disabledDates={(date) => {
+                        const start = form.getValues("start_date")
+                        return start ? date < new Date(start) : false
+                      }}
+                    />
+                  )}
+                />
               </div>
-            )}
-          />
 
-          {/* Description */}
-          <FormField
-            control={form.control}
-            name="description"
-            render={({ field, fieldState }) => (
-              <InputField
-                {...field}
-                value={field.value ?? ""}
-                label="Description"
-                placeholder="Briefly describe your responsibilities…"
-                hasError={!!fieldState.error}
+              {/* Is current */}
+              <FormField
+                control={form.control}
+                name="is_current"
+                render={({ field }) => (
+                  <div className="flex items-center gap-2">
+                    <Checkbox
+                      id="is_current"
+                      checked={!!field.value}
+                      onCheckedChange={field.onChange}
+                    />
+                    <Label htmlFor="is_current" className="cursor-pointer text-sm">
+                      I currently work here
+                    </Label>
+                  </div>
+                )}
               />
-            )}
-          />
 
-          {/* Company address */}
-          <FormField
-            control={form.control}
-            name="company_address"
-            render={({ field, fieldState }) => (
-              <InputField
-                {...field}
-                value={field.value ?? ""}
-                label="Company Address"
-                placeholder="e.g. San Francisco, CA"
-                icon={<MapPin className="h-5 w-5" />}
-                hasError={!!fieldState.error}
+              {/* Description */}
+              <FormField
+                control={form.control}
+                name="description"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    value={field.value ?? ""}
+                    label="Description"
+                    placeholder="Briefly describe your responsibilities…"
+                    hasError={!!fieldState.error}
+                  />
+                )}
               />
-            )}
-          />
 
-          {/* Company website */}
-          <FormField
-            control={form.control}
-            name="company_website"
-            render={({ field, fieldState }) => (
-              <InputField
-                {...field}
-                value={field.value ?? ""}
-                label="Company Website"
-                placeholder="https://company.com"
-                type="text"
-                icon={<Globe className="h-5 w-5" />}
-                hasError={!!fieldState.error}
+              <FormSectionDivider title="Additional Details" />
+
+              {/* Company address */}
+              <FormField
+                control={form.control}
+                name="company_address"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    value={field.value ?? ""}
+                    label="Company Address"
+                    placeholder="e.g. San Francisco, CA"
+                    icon={<MapPin className="h-5 w-5" />}
+                    hasError={!!fieldState.error}
+                  />
+                )}
               />
-            )}
-          />
+
+              {/* Company website */}
+              <FormField
+                control={form.control}
+                name="company_website"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    value={field.value ?? ""}
+                    label="Company Website"
+                    placeholder="https://company.com"
+                    type="text"
+                    icon={<Globe className="h-5 w-5" />}
+                    hasError={!!fieldState.error}
+                  />
+                )}
+              />
+            </div>
+          </div>
 
           <DialogFormActions
             submitText={isUpdate ? "Save Changes" : "Add Experience"}
