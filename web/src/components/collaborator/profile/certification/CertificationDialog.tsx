@@ -21,6 +21,7 @@ import type {
 } from "@/types/collaborator"
 import { BaseDialog } from "@/components/global/BaseDialog"
 import DatePickerField from "@/components/global/DatePickerField"
+import { FormSectionDivider } from "@/components/global/FormSectionDivider"
 
 type CreateMode = {
   mode: "create"
@@ -105,105 +106,111 @@ export function CertificationDialog(props: CertificationDialogProps) {
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(handleSubmit)}
-          className="flex flex-col gap-5"
+          className="flex flex-col overflow-hidden max-h-full"
         >
-          {/* Title */}
-          <FormField
-            control={form.control}
-            name="title"
-            render={({ field, fieldState }) => (
-              <InputField
-                {...field}
-                label="Title"
-                placeholder="e.g. AWS Solutions Architect"
-                icon={<Award className="h-5 w-5" />}
-                hasError={!!fieldState.error}
+          <div className="flex-1 overflow-y-auto overflow-x-hidden pr-2 pb-2">
+            <div className="flex flex-col gap-4">
+              {/* Title */}
+              <FormField
+                control={form.control}
+                name="title"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    label="Title"
+                    placeholder="e.g. AWS Solutions Architect"
+                    icon={<Award className="h-5 w-5" />}
+                    hasError={!!fieldState.error}
+                  />
+                )}
               />
-            )}
-          />
 
-          {/* Issuer */}
-          <FormField
-            control={form.control}
-            name="issuer"
-            render={({ field, fieldState }) => (
-              <InputField
-                {...field}
-                label="Issuer"
-                placeholder="e.g. Amazon Web Services"
-                icon={<Building2 className="h-5 w-5" />}
-                hasError={!!fieldState.error}
+              {/* Issuer */}
+              <FormField
+                control={form.control}
+                name="issuer"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    label="Issuer"
+                    placeholder="e.g. Amazon Web Services"
+                    icon={<Building2 className="h-5 w-5" />}
+                    hasError={!!fieldState.error}
+                  />
+                )}
               />
-            )}
-          />
 
-          {/* Issue date / Expiration date */}
-          <div className="grid grid-cols-2 gap-4">
-            <FormField
-              control={form.control}
-              name="issue_date"
-              render={({ field, fieldState }) => (
-                <DatePickerField
-                  value={field.value}
-                  onChange={field.onChange}
-                  onBlur={field.onBlur}
-                  label="Issue Date"
-                  hasError={!!fieldState.error}
+              <FormSectionDivider title="Duration & Links" />
+
+              {/* Issue date / Expiration date */}
+              <div className="grid grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="issue_date"
+                  render={({ field, fieldState }) => (
+                    <DatePickerField
+                      value={field.value}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      label="Issue Date"
+                      hasError={!!fieldState.error}
+                    />
+                  )}
                 />
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="expiration_date"
-              render={({ field, fieldState }) => (
-                <DatePickerField
-                  value={field.value ?? ""}
-                  onChange={field.onChange}
-                  onBlur={field.onBlur}
-                  label="Expiration Date"
-                  hasError={!!fieldState.error}
-                  disabledDates={(date) => {
-                    const issue = form.getValues("issue_date")
-                    return issue ? date < new Date(issue) : false
-                  }}
+                <FormField
+                  control={form.control}
+                  name="expiration_date"
+                  render={({ field, fieldState }) => (
+                    <DatePickerField
+                      value={field.value ?? ""}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      label="Expiration Date"
+                      hasError={!!fieldState.error}
+                      disabledDates={(date) => {
+                        const issue = form.getValues("issue_date")
+                        return issue ? date < new Date(issue) : false
+                      }}
+                    />
+                  )}
                 />
-              )}
-            />
+              </div>
+
+              {/* Credential URL */}
+              <FormField
+                control={form.control}
+                name="credential_url"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    value={field.value ?? ""}
+                    label="Credential URL"
+                    placeholder="https://credential.example.com"
+                    type="text"
+                    icon={<Globe className="h-5 w-5" />}
+                    hasError={!!fieldState.error}
+                  />
+                )}
+              />
+
+              {/* Document URL */}
+              <FormField
+                control={form.control}
+                name="document_url"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    value={field.value ?? ""}
+                    label="Document URL"
+                    placeholder="https://document.example.com"
+                    type="text"
+                    icon={<FileText className="h-5 w-5" />}
+                    hasError={!!fieldState.error}
+                  />
+                )}
+              />
+            </div>
           </div>
-
-          {/* Credential URL */}
-          <FormField
-            control={form.control}
-            name="credential_url"
-            render={({ field, fieldState }) => (
-              <InputField
-                {...field}
-                value={field.value ?? ""}
-                label="Credential URL"
-                placeholder="https://credential.example.com"
-                type="text"
-                icon={<Globe className="h-5 w-5" />}
-                hasError={!!fieldState.error}
-              />
-            )}
-          />
-
-          {/* Document URL */}
-          <FormField
-            control={form.control}
-            name="document_url"
-            render={({ field, fieldState }) => (
-              <InputField
-                {...field}
-                value={field.value ?? ""}
-                label="Document URL"
-                placeholder="https://document.example.com"
-                type="text"
-                icon={<FileText className="h-5 w-5" />}
-                hasError={!!fieldState.error}
-              />
-            )}
-          />
 
           <DialogFormActions
             submitText={isUpdate ? "Save Changes" : "Add Certification"}

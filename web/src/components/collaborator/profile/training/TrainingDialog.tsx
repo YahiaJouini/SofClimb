@@ -21,6 +21,7 @@ import type {
 } from "@/types/collaborator"
 import { BaseDialog } from "@/components/global/BaseDialog"
 import DatePickerField from "@/components/global/DatePickerField"
+import { FormSectionDivider } from "@/components/global/FormSectionDivider"
 
 type CreateMode = {
   mode: "create"
@@ -102,87 +103,93 @@ export function TrainingDialog(props: TrainingDialogProps) {
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(handleSubmit)}
-          className="flex flex-col gap-5"
+          className="flex flex-col overflow-hidden max-h-full"
         >
-          {/* Title */}
-          <FormField
-            control={form.control}
-            name="title"
-            render={({ field, fieldState }) => (
-              <InputField
-                {...field}
-                label="Title"
-                placeholder="e.g. Advanced React Workshop"
-                icon={<BookOpen className="h-5 w-5" />}
-                hasError={!!fieldState.error}
+          <div className="flex-1 overflow-y-auto overflow-x-hidden pr-2 pb-2">
+            <div className="flex flex-col gap-4">
+              {/* Title */}
+              <FormField
+                control={form.control}
+                name="title"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    label="Title"
+                    placeholder="e.g. Advanced React Workshop"
+                    icon={<BookOpen className="h-5 w-5" />}
+                    hasError={!!fieldState.error}
+                  />
+                )}
               />
-            )}
-          />
 
-          {/* Location */}
-          <FormField
-            control={form.control}
-            name="location"
-            render={({ field, fieldState }) => (
-              <InputField
-                {...field}
-                value={field.value ?? ""}
-                label="Location"
-                placeholder="e.g. Online, Paris, etc."
-                icon={<MapPin className="h-5 w-5" />}
-                hasError={!!fieldState.error}
+              {/* Location */}
+              <FormField
+                control={form.control}
+                name="location"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    value={field.value ?? ""}
+                    label="Location"
+                    placeholder="e.g. Online, Paris, etc."
+                    icon={<MapPin className="h-5 w-5" />}
+                    hasError={!!fieldState.error}
+                  />
+                )}
               />
-            )}
-          />
 
-          {/* Start date / End date */}
-          <div className="grid grid-cols-2 gap-4">
-            <FormField
-              control={form.control}
-              name="start_date"
-              render={({ field, fieldState }) => (
-                <DatePickerField
-                  value={field.value}
-                  onChange={field.onChange}
-                  onBlur={field.onBlur}
-                  label="Start Date"
-                  hasError={!!fieldState.error}
+              <FormSectionDivider title="Duration & Details" />
+
+              {/* Start date / End date */}
+              <div className="grid grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="start_date"
+                  render={({ field, fieldState }) => (
+                    <DatePickerField
+                      value={field.value}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      label="Start Date"
+                      hasError={!!fieldState.error}
+                    />
+                  )}
                 />
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="end_date"
-              render={({ field, fieldState }) => (
-                <DatePickerField
-                  value={field.value ?? ""}
-                  onChange={field.onChange}
-                  onBlur={field.onBlur}
-                  label="End Date"
-                  hasError={!!fieldState.error}
-                  disabledDates={(date) => {
-                    const start = form.getValues("start_date")
-                    return start ? date < new Date(start) : false
-                  }}
+                <FormField
+                  control={form.control}
+                  name="end_date"
+                  render={({ field, fieldState }) => (
+                    <DatePickerField
+                      value={field.value ?? ""}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      label="End Date"
+                      hasError={!!fieldState.error}
+                      disabledDates={(date) => {
+                        const start = form.getValues("start_date")
+                        return start ? date < new Date(start) : false
+                      }}
+                    />
+                  )}
                 />
-              )}
-            />
+              </div>
+
+              {/* Description */}
+              <FormField
+                control={form.control}
+                name="description"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    value={field.value ?? ""}
+                    label="Description"
+                    placeholder="Briefly describe the training…"
+                    hasError={!!fieldState.error}
+                  />
+                )}
+              />
+            </div>
           </div>
-
-          {/* Description */}
-          <FormField
-            control={form.control}
-            name="description"
-            render={({ field, fieldState }) => (
-              <InputField
-                {...field}
-                value={field.value ?? ""}
-                label="Description"
-                placeholder="Briefly describe the training…"
-                hasError={!!fieldState.error}
-              />
-            )}
-          />
 
           <DialogFormActions
             submitText={isUpdate ? "Save Changes" : "Add Training"}
