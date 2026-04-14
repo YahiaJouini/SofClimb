@@ -1,6 +1,7 @@
 from .user import User
 from .position import Position
-from .skill import Skill, SkillCategory
+from .skill import Skill
+from .category import Category
 from .project import Project, ProjectRole
 from .collaborator import Collaborator, CollaboratorSkill, CollaboratorPosition, ProjectAssignment
 from .contact_info import ContactInformation
@@ -15,7 +16,7 @@ __all__ = [
     "User",
     "Position",
     "Skill",
-    "SkillCategory",
+    "Category",
     "Project",
     "ProjectRole",
     "Collaborator",

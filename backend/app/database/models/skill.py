@@ -7,6 +7,7 @@ from .enum import SystemRole
 
 if TYPE_CHECKING:
     from .collaborator import CollaboratorSkill
+    from .category import Category
 
 
 class Skill(Base):
@@ -14,14 +15,14 @@ class Skill(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     category_id: Mapped[int] = mapped_column(
-        ForeignKey("skill_categories.id", ondelete="CASCADE"), nullable=False
+        ForeignKey("categories.id", ondelete="CASCADE"), nullable=False
     )
     name: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
     created_by_role: Mapped[SystemRole] = mapped_column(Enum(SystemRole), nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         TIMESTAMP(timezone=True), server_default=func.now()
     )
-    category: Mapped["SkillCategory"] = relationship(
+    category: Mapped["Category"] = relationship(
         back_populates="skills", lazy="raise"
     )
     collaborators: Mapped[list["CollaboratorSkill"]] = relationship(
@@ -29,15 +30,3 @@ class Skill(Base):
     )
 
 
-class SkillCategory(Base):
-    __tablename__ = "skill_categories"
-
-    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    name: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
-    created_at: Mapped[datetime] = mapped_column(
-        TIMESTAMP(timezone=True), server_default=func.now()
-    )
-
-    skills: Mapped[list["Skill"]] = relationship(
-        back_populates="category", lazy="raise"
-    )
