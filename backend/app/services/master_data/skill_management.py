@@ -2,7 +2,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from fastapi import HTTPException
 
-from app.database.models.skill import Skill, SkillCategory
+from app.database.models.skill import Skill
+from app.database.models.category import Category
 from app.database.models.enum import SystemRole
 from app.schemas.master_data.skills import (
     SkillCreate,
@@ -14,7 +15,7 @@ class SkillManagementService:
         self.db = db
 
     async def create_skill(self, payload: SkillCreate, requester_role: SystemRole) -> Skill:
-        target_res = await self.db.execute(select(SkillCategory).where(SkillCategory.id == payload.category_id))
+        target_res = await self.db.execute(select(Category).where(Category.id == payload.category_id))
         if not target_res.scalar_one_or_none():
             raise HTTPException(status_code=404, detail="Category not found")
 

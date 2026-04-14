@@ -1,12 +1,12 @@
-export type SkillCategoryOut = {
+export type CategoryOut = {
   id: number
   name: string
 }
 
-export type SkillCategoryCreate = {
+export type CategoryCreate = {
   name: string
 }
 
-export type SkillCategoryUpdate = {
+export type CategoryUpdate = {
   name: string
 }

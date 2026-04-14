@@ -5,7 +5,7 @@ from app.api.dependencies.auth import require_auth
 from app.database.database import get_session
 from app.schemas.auth import Claims
 from app.schemas.response import ResponseSchema
-from app.schemas.skill import (
+from app.schemas.collaborator.skills import (
     AddSkillsRequest,
     RemoveSkillsRequest,
     UpdateProficiencyRequest,

@@ -1,26 +1,6 @@
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-class SkillCategoryCreate(BaseModel):
-    name: str = Field(min_length=1)
-
-    @field_validator('name')
-    @classmethod
-    def trim_name(cls, v: str) -> str:
-        return v.strip()
-
-class SkillCategoryUpdate(BaseModel):
-    name: str = Field(min_length=1)
-
-    @field_validator('name')
-    @classmethod
-    def trim_name(cls, v: str) -> str:
-        return v.strip()
-
-class SkillCategoryOut(BaseModel):
-    id: int
-    name: str
-
-    model_config = ConfigDict(from_attributes=True)
+from app.schemas.admin.category import CategoryOut
 
 class SkillCreate(BaseModel):
     name: str = Field(min_length=1)
@@ -46,5 +26,5 @@ class SkillOut(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
-class SkillCategoryWithSkillsOut(SkillCategoryOut):
+class CategoryWithSkillsOut(CategoryOut):
     skills: list[SkillOut] = []
