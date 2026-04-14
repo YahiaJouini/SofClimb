@@ -1,8 +1,9 @@
 from datetime import datetime
 from typing import TYPE_CHECKING
-from sqlalchemy import ForeignKey, String, Integer, TIMESTAMP, func
+from sqlalchemy import ForeignKey, String, Integer, TIMESTAMP, func, Enum
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from ..database import Base
+from .enum import SystemRole
 
 if TYPE_CHECKING:
     from .collaborator import CollaboratorSkill
@@ -16,6 +17,7 @@ class Skill(Base):
         ForeignKey("skill_categories.id", ondelete="CASCADE"), nullable=False
     )
     name: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
+    created_by_role: Mapped[SystemRole] = mapped_column(Enum(SystemRole), nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         TIMESTAMP(timezone=True), server_default=func.now()
     )
