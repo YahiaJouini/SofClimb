@@ -1,11 +1,8 @@
 import { authClient } from "@/lib/axios"
 import { extractData } from "@/lib/helpers"
 import type { ApiResponse, QueryKeyFactory } from "@/types/global"
-import type {
-  CategoryOut,
-  CategoryCreate,
-  CategoryUpdate,
-} from "@/types/admin/category"
+import type { CategoryCreate, CategoryUpdate } from "@/types/admin/category"
+import type { Category } from "@/types/category"
 
 export const categoryKeys: QueryKeyFactory<number> = {
   all: ["admin_categories"],
@@ -15,8 +12,8 @@ export const categoryKeys: QueryKeyFactory<number> = {
 
 export const createCategory = async (
   payload: CategoryCreate,
-): Promise<CategoryOut> => {
-  const { data } = await authClient.post<ApiResponse<CategoryOut>>(
+): Promise<Category> => {
+  const { data } = await authClient.post<ApiResponse<Category>>(
     "/admin/categories",
     payload,
   )
@@ -26,8 +23,8 @@ export const createCategory = async (
 export const updateCategory = async (
   id: number,
   payload: CategoryUpdate,
-): Promise<CategoryOut> => {
-  const { data } = await authClient.patch<ApiResponse<CategoryOut>>(
+): Promise<Category> => {
+  const { data } = await authClient.patch<ApiResponse<Category>>(
     `/admin/categories/${id}`,
     payload,
   )
