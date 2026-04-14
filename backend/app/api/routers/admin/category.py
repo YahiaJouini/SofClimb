@@ -3,10 +3,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.database import get_session
 from app.schemas.response import ResponseSchema
-from app.schemas.master_data.skills import (
-    SkillCategoryCreate,
-    SkillCategoryUpdate,
-    SkillCategoryOut
+from app.schemas.admin.category import (
+    CategoryCreate,
+    CategoryUpdate,
+    CategoryOut
 )
 from app.services.admin.category import AdminCategoryService
 
@@ -17,18 +17,18 @@ async def get_admin_category_service(
 ) -> AdminCategoryService:
     return AdminCategoryService(db)
 
-@router.post("/", response_model=ResponseSchema[SkillCategoryOut])
+@router.post("/", response_model=ResponseSchema[CategoryOut])
 async def create_category(
-    payload: SkillCategoryCreate,
+    payload: CategoryCreate,
     service: AdminCategoryService = Depends(get_admin_category_service),
 ):
     category = await service.create_category(payload)
     return ResponseSchema(data=category, message="Category created successfully")
 
-@router.patch("/{category_id}", response_model=ResponseSchema[SkillCategoryOut])
+@router.patch("/{category_id}", response_model=ResponseSchema[CategoryOut])
 async def update_category(
     category_id: int,
-    payload: SkillCategoryUpdate,
+    payload: CategoryUpdate,
     service: AdminCategoryService = Depends(get_admin_category_service),
 ):
     category = await service.update_category(category_id, payload)

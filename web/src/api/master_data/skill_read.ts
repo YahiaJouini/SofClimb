@@ -1,8 +1,8 @@
 import { authClient } from "@/lib/axios"
 import { extractData } from "@/lib/helpers"
 import type { ApiResponse } from "@/types/global"
-import type { SkillCategoryWithSkillsOut, SkillOut } from "@/types/master_data/skills"
-import type { SkillCategoryOut } from "@/types/admin/category"
+import type { CategoryWithSkillsOut, SkillOut } from "@/types/master_data/skills"
+import type { CategoryOut } from "@/types/admin/category"
 
 export const skillReadKeys = {
   all: ["master_data_skills"] as const,
@@ -11,13 +11,13 @@ export const skillReadKeys = {
   byCategory: (categoryId: number) => [...skillReadKeys.all, "by_category", categoryId] as const,
 }
 
-export const getCategories = async (): Promise<SkillCategoryOut[]> => {
-  const { data } = await authClient.get<ApiResponse<SkillCategoryOut[]>>("/skills/categories")
+export const getCategories = async (): Promise<CategoryOut[]> => {
+  const { data } = await authClient.get<ApiResponse<CategoryOut[]>>("/skills/categories")
   return extractData(data)
 }
 
-export const getGroupedSkills = async (): Promise<SkillCategoryWithSkillsOut[]> => {
-  const { data } = await authClient.get<ApiResponse<SkillCategoryWithSkillsOut[]>>("/skills")
+export const getGroupedSkills = async (): Promise<CategoryWithSkillsOut[]> => {
+  const { data } = await authClient.get<ApiResponse<CategoryWithSkillsOut[]>>("/skills")
   return extractData(data)
 }
 

@@ -4,9 +4,9 @@ from typing import List
 
 from app.database.database import get_session
 from app.schemas.response import ResponseSchema
+from app.schemas.admin.category import CategoryOut
 from app.schemas.master_data.skills import (
-    SkillCategoryOut,
-    SkillCategoryWithSkillsOut,
+    CategoryWithSkillsOut,
     SkillOut
 )
 from app.services.master_data.skill_read import SkillReadService
@@ -18,14 +18,14 @@ async def get_skill_read_service(
 ) -> SkillReadService:
     return SkillReadService(db)
 
-@router.get("/categories", response_model=ResponseSchema[List[SkillCategoryOut]])
+@router.get("/categories", response_model=ResponseSchema[List[CategoryOut]])
 async def get_categories(
     service: SkillReadService = Depends(get_skill_read_service),
 ):
     categories = await service.get_all_categories(include_skills=False)
     return ResponseSchema(data=categories, message="Categories retrieved successfully")
 
-@router.get("/", response_model=ResponseSchema[List[SkillCategoryWithSkillsOut]])
+@router.get("/", response_model=ResponseSchema[List[CategoryWithSkillsOut]])
 async def get_skills_grouped(
     service: SkillReadService = Depends(get_skill_read_service),
 ):

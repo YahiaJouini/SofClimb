@@ -13,7 +13,7 @@ export type SkillUpdate = {
   name: string
 }
 
-export type SkillCategoryWithSkillsOut = {
+export type CategoryWithSkillsOut = {
   id: number
   name: string
   skills: SkillOut[]

@@ -10,7 +10,7 @@ from app.core.exceptions import (
 )
 from app.database.models.collaborator import CollaboratorSkill
 from app.database.models.skill import Skill
-from app.schemas.skill import UserSkillOut
+from app.schemas.collaborator.skills import UserSkillOut
 
 
 class CollaboratorSkillsService:
