@@ -11,30 +11,30 @@ from app.database.models.enum import SystemRole
 
 
 def require_auth(allowed_roles: list[SystemRole] | SystemRole | None = None):
+    if allowed_roles is None:
+        authorized_roles = None
+    elif isinstance(allowed_roles, SystemRole):
+        authorized_roles = {allowed_roles}
+    else:
+        authorized_roles = set(allowed_roles)
+
     async def dependency(request: Request) -> Claims:
         auth_header = request.headers.get("Authorization")
-
         if not auth_header:
             raise MissingTokenException()
 
         parts = auth_header.split()
-
         if len(parts) != 2 or parts[0].lower() != "bearer":
             raise InvalidTokenException(
                 detail="Authorization header must be 'Bearer <token>'",
             )
 
         token = parts[1]
-
         claims = verify_token(token, TokenType.ACCESS_TOKEN)
 
-        if allowed_roles:
-            if isinstance(allowed_roles, SystemRole):
-                if claims.system_role != allowed_roles:
-                    raise InsufficientPermissionsException()
-            elif isinstance(allowed_roles, list):
-                if claims.system_role not in allowed_roles:
-                    raise InsufficientPermissionsException()
+        if authorized_roles is not None:
+            if claims.system_role not in authorized_roles:
+                raise InsufficientPermissionsException()
 
         return claims
 
