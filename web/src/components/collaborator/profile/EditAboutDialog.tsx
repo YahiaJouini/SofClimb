@@ -106,9 +106,9 @@ export function EditAboutDialog({
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(handleSubmit)}
-          className="flex flex-col overflow-hidden max-h-full"
+          className="flex max-h-full flex-col overflow-hidden"
         >
-          <div className="flex-1 overflow-y-auto overflow-x-hidden pr-2 pb-2">
+          <div className="flex-1 overflow-x-hidden overflow-y-auto pr-2 pb-2">
             <div className="flex flex-col gap-4">
               <FormField
                 control={form.control}
@@ -148,15 +148,16 @@ export function EditAboutDialog({
                 control={form.control}
                 name="mobility_status"
                 render={({ field }) => (
-                  <FormItem className="space-y-1.5">
-                    <FormLabel className="text-sm font-medium">Mobility Status</FormLabel>
+                  <FormItem className="space-y-0.5">
+                    <FormLabel className="text-sm font-medium">
+                      Mobility Status
+                    </FormLabel>
                     <Select
                       onValueChange={field.onChange}
                       defaultValue={field.value}
-
                     >
                       <FormControl>
-                        <SelectTrigger className="w-full">
+                        <SelectTrigger className="bg-input w-full py-2.5">
                           <SelectValue placeholder="Select mobility status" />
                         </SelectTrigger>
                       </FormControl>

@@ -33,10 +33,7 @@ const Verification = ({ email }: Props) => {
     const toastId = toast.loading("Verifying...")
     try {
       setEmailVerification({ ...emailVerification, loading: true })
-      const res = await verifyOtp(
-        email,
-        emailVerification.code,
-      )
+      const res = await verifyOtp(email, emailVerification.code)
 
       setAuth({ accessToken: res.access_token, user: res.user })
       toast.success("Identity verified successfully!", { id: toastId })

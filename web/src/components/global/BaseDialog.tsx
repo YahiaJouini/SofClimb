@@ -26,12 +26,21 @@ export function BaseDialog({
 }: BaseDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className={cn("sm:max-w-125 flex flex-col max-h-[85vh] p-0 overflow-hidden", className)}>
-        <DialogHeader className="px-5 py-4 pb-3 border-b">
+      <DialogContent
+        className={cn(
+          "flex max-h-[85vh] flex-col overflow-hidden p-0 sm:max-w-125",
+          className,
+        )}
+      >
+        <DialogHeader className="border-b px-5 py-4 pb-3">
           <DialogTitle>{title}</DialogTitle>
-          {description && <DialogDescription className="text-muted-foreground">{description}</DialogDescription>}
+          {description && (
+            <DialogDescription className="text-muted-foreground">
+              {description}
+            </DialogDescription>
+          )}
         </DialogHeader>
-        <div className="px-5 pb-5 pt-3 flex flex-col flex-1 overflow-hidden min-h-0">
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden px-5 pt-3 pb-5">
           {children}
         </div>
       </DialogContent>

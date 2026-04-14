@@ -22,7 +22,7 @@ export type AuthState = {
   setAuth: (auth: { accessToken: string; user: User }) => void
   clearAuth: () => void
   setInitialized: () => void
-  logout: () => void
+  logout: () => Promise<void>
 }
 
 export type AuthResponse = ApiResponse<Token>
