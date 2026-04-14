@@ -18,7 +18,7 @@ export function FormSectionDivider({
         <div className="space-y-0.5">
           <h4 className="text-sm font-semibold tracking-tight">{title}</h4>
           {description && (
-            <p className="text-xs text-muted-foreground">{description}</p>
+            <p className="text-muted-foreground text-xs">{description}</p>
           )}
         </div>
       )}

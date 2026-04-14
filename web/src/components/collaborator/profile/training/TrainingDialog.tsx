@@ -103,9 +103,9 @@ export function TrainingDialog(props: TrainingDialogProps) {
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(handleSubmit)}
-          className="flex flex-col overflow-hidden max-h-full"
+          className="flex max-h-full flex-col overflow-hidden"
         >
-          <div className="flex-1 overflow-y-auto overflow-x-hidden pr-2 pb-2">
+          <div className="flex-1 overflow-x-hidden overflow-y-auto pr-2 pb-2">
             <div className="flex flex-col gap-4">
               {/* Title */}
               <FormField

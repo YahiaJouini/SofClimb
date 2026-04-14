@@ -79,7 +79,7 @@ export function Sidebar() {
                         asChild
                         isActive={isActive}
                         tooltip={item.label}
-                        className="hover:bg-primary/10 hover:text-primary data-[active=true]:bg-primary/10 data-[active=true]:text-primary font-medium transition-colors py-2"
+                        className="hover:bg-primary/10 hover:text-primary data-[active=true]:bg-primary/10 data-[active=true]:text-primary py-2 font-medium transition-colors"
                       >
                         <Link to={item.href}>
                           <item.icon className="h-5 w-5 shrink-0" />
