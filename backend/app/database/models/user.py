@@ -9,6 +9,7 @@ from .enum import SystemRole
 
 if TYPE_CHECKING:
     from .collaborator import Collaborator
+    from .hr import HR
 
 
 class User(Base):
@@ -35,6 +36,9 @@ class User(Base):
 
     collaborator: Mapped[Optional["Collaborator"]] = relationship(
         back_populates="user", uselist=False, foreign_keys="[Collaborator.id]", lazy="raise"
+    )
+    hr: Mapped[Optional["HR"]] = relationship(
+        back_populates="user", uselist=False, foreign_keys="[HR.id]", lazy="raise"
     )
     managed_collaborators: Mapped[List["Collaborator"]] = relationship(
         foreign_keys="[Collaborator.manager_id]", lazy="raise"
