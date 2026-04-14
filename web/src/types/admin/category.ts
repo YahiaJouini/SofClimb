@@ -1,12 +1,5 @@
-export type CategoryOut = {
-  id: number
-  name: string
-}
+import type { Category } from "../category"
 
-export type CategoryCreate = {
-  name: string
-}
+export type CategoryCreate = Pick<Category, "name">
 
-export type CategoryUpdate = {
-  name: string
-}
+export type CategoryUpdate = Partial<CategoryCreate>

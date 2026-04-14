@@ -2,20 +2,22 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.database import get_session
+from app.schemas.category import CategoryOut
 from app.schemas.response import ResponseSchema
 from app.schemas.admin.category import (
     CategoryCreate,
     CategoryUpdate,
-    CategoryOut
 )
 from app.services.admin.category import AdminCategoryService
 
 router = APIRouter()
 
+
 async def get_admin_category_service(
     db: AsyncSession = Depends(get_session),
 ) -> AdminCategoryService:
     return AdminCategoryService(db)
+
 
 @router.post("/", response_model=ResponseSchema[CategoryOut])
 async def create_category(
@@ -25,6 +27,7 @@ async def create_category(
     category = await service.create_category(payload)
     return ResponseSchema(data=category, message="Category created successfully")
 
+
 @router.patch("/{category_id}", response_model=ResponseSchema[CategoryOut])
 async def update_category(
     category_id: int,
@@ -33,6 +36,7 @@ async def update_category(
 ):
     category = await service.update_category(category_id, payload)
     return ResponseSchema(data=category, message="Category updated successfully")
+
 
 @router.delete("/{category_id}", response_model=ResponseSchema)
 async def delete_category(
