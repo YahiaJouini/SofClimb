@@ -24,7 +24,10 @@ export const getExperiences = async (): Promise<Experience[]> => {
 export const createExperience = async (
   data: CreateExperience,
 ): Promise<Experience> => {
-  const res = await apiClient.post<ApiResponse<Experience>>("/collaborator/work-experience", data)
+  const res = await apiClient.post<ApiResponse<Experience>>(
+    "/collaborator/work-experience",
+    data,
+  )
   return extractData(res.data)
 }
 
@@ -35,7 +38,10 @@ export const updateExperience = async ({
   id: Experience["id"]
   data: UpdateExperience
 }): Promise<Experience> => {
-  const res = await apiClient.patch<ApiResponse<Experience>>(`/collaborator/work-experience/${id}`, data)
+  const res = await apiClient.patch<ApiResponse<Experience>>(
+    `/collaborator/work-experience/${id}`,
+    data,
+  )
   return extractData(res.data)
 }
 

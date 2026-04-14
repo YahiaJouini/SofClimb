@@ -104,9 +104,9 @@ export function EditProfileDialog({
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(handleSubmit)}
-          className="flex flex-col overflow-hidden max-h-full"
+          className="flex max-h-full flex-col overflow-hidden"
         >
-          <div className="flex-1 overflow-y-auto overflow-x-hidden pr-2 pb-2">
+          <div className="flex-1 overflow-x-hidden overflow-y-auto pr-2 pb-2">
             <div className="flex flex-col gap-4">
               {/* Avatar Upload — hover overlay */}
               <div className="flex justify-center">
@@ -171,12 +171,18 @@ export function EditProfileDialog({
                 )}
               />
 
-              <FormSectionDivider title="Privacy Settings" description="Manage your profile visibility" />
+              <FormSectionDivider
+                title="Privacy Settings"
+                description="Manage your profile visibility"
+              />
 
               {/* Privacy Toggle */}
               <div className="bg-muted/50 flex items-center justify-between rounded-md border p-3">
                 <div className="space-y-0.5">
-                  <Label htmlFor="privacy-toggle" className="text-sm font-medium">
+                  <Label
+                    htmlFor="privacy-toggle"
+                    className="text-sm font-medium"
+                  >
                     Public Profile
                   </Label>
                   <p className="text-muted-foreground text-xs">

@@ -61,7 +61,7 @@ const DatePickerField = ({
                 variant="outline"
                 disabled={disabled}
                 className={cn(
-                  "bg-input text-mainText w-full justify-start rounded-md px-5 py-3 text-[15px] font-normal transition-all outline-none",
+                  "bg-input text-mainText w-full justify-start rounded-md px-3 py-2 text-[15px] font-normal transition-all outline-none",
                   "disabled:cursor-not-allowed disabled:opacity-50",
                   !selected && "text-muted-foreground",
                   className,

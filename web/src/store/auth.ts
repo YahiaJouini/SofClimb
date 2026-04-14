@@ -11,7 +11,10 @@ export const useAuthStore = create<AuthState>((set) => ({
   clearAuth: () => set({ accessToken: null, user: null }),
   setInitialized: () => set({ isInitialized: true }),
   logout: async () => {
-    await authClient.post("/auth/logout")
-    set({ accessToken: null, user: null })
+    try {
+      await authClient.post("/auth/logout")
+    } finally {
+      set({ accessToken: null, user: null })
+    }
   },
 }))

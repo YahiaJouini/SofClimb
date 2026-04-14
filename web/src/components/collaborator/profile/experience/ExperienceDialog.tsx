@@ -53,15 +53,15 @@ export function ExperienceDialog(props: ExperienceDialogProps) {
     resolver: zodResolver(ExperienceSchema),
     defaultValues: isUpdate
       ? {
-        role: defaultValues.role,
-        company: defaultValues.company,
-        start_date: defaultValues.start_date,
-        end_date: defaultValues.end_date ?? "",
-        is_current: defaultValues.is_current ?? false,
-        description: defaultValues.description ?? "",
-        company_address: defaultValues.company_address ?? "",
-        company_website: defaultValues.company_website ?? "",
-      }
+          role: defaultValues.role,
+          company: defaultValues.company,
+          start_date: defaultValues.start_date,
+          end_date: defaultValues.end_date ?? "",
+          is_current: defaultValues.is_current ?? false,
+          description: defaultValues.description ?? "",
+          company_address: defaultValues.company_address ?? "",
+          company_website: defaultValues.company_website ?? "",
+        }
       : INITIAL_VALUES,
   })
 
@@ -114,9 +114,9 @@ export function ExperienceDialog(props: ExperienceDialogProps) {
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(handleSubmit)}
-          className="flex flex-col overflow-hidden max-h-full"
+          className="flex max-h-full flex-col overflow-hidden"
         >
-          <div className="flex-1 overflow-y-auto overflow-x-hidden pr-2 pb-2">
+          <div className="flex-1 overflow-x-hidden overflow-y-auto pr-2 pb-2">
             <div className="flex flex-col gap-4">
               {/* Role */}
               <FormField
@@ -196,7 +196,10 @@ export function ExperienceDialog(props: ExperienceDialogProps) {
                       checked={!!field.value}
                       onCheckedChange={field.onChange}
                     />
-                    <Label htmlFor="is_current" className="cursor-pointer text-sm">
+                    <Label
+                      htmlFor="is_current"
+                      className="cursor-pointer text-sm"
+                    >
                       I currently work here
                     </Label>
                   </div>
