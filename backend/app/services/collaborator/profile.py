@@ -10,7 +10,13 @@ from sqlalchemy.orm import joinedload
 from app.core.exceptions import CollaboratorNotFoundException
 from app.database.models.collaborator import Collaborator
 from app.database.models.contact_info import ContactInformation
-from app.schemas.collaborator.collaborator import CollaboratorMeOut, CvOut, CollaboratorUpdateRequest, ContactInfoUpdateRequest, ManagerOut
+from app.schemas.collaborator.collaborator import (
+    CollaboratorMeOut,
+    CvOut,
+    CollaboratorUpdateRequest,
+    ContactInfoUpdateRequest,
+    ManagerOut,
+)
 from app.services.upload import UploadService
 
 
@@ -65,7 +71,9 @@ class CollaboratorProfileService:
                 first_name=manager.first_name,
                 last_name=manager.last_name,
                 image_url=manager.image_url,
-            ) if manager else None,
+            )
+            if manager
+            else None,
             phone_number=contact_info.phone_number if contact_info else None,
             linkedin_url=contact_info.linkedin_url if contact_info else None,
             github_url=contact_info.github_url if contact_info else None,
@@ -74,7 +82,9 @@ class CollaboratorProfileService:
             country=contact_info.country if contact_info else None,
         )
 
-    async def update_me(self, user_id: UUID, update_data: CollaboratorUpdateRequest) -> CollaboratorMeOut:
+    async def update_me(
+        self, user_id: UUID, update_data: CollaboratorUpdateRequest
+    ) -> CollaboratorMeOut:
         collaborator = await self._get_collaborator(user_id)
 
         for key, value in update_data.model_dump(exclude_unset=True).items():
@@ -137,11 +147,13 @@ class CollaboratorProfileService:
             is_cv_public=collaborator.is_cv_public,
         )
 
-    async def update_contact_info(self, user_id: UUID, update_data: ContactInfoUpdateRequest) -> CollaboratorMeOut:
-        collaborator = await self._get_collaborator(user_id)
-
+    async def update_contact_info(
+        self, user_id: UUID, update_data: ContactInfoUpdateRequest
+    ) -> CollaboratorMeOut:
         result = await self.db.execute(
-            select(ContactInformation).where(ContactInformation.collaborator_id == user_id)
+            select(ContactInformation).where(
+                ContactInformation.collaborator_id == user_id
+            )
         )
         contact_info = result.scalar_one_or_none()
 

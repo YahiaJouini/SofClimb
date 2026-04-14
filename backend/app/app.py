@@ -1,11 +1,13 @@
 from pathlib import Path
 import asyncio
 
+import random
 from typing import Callable, Awaitable
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy.exc import IntegrityError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.routers.router import api_router
@@ -21,6 +23,17 @@ API_VERSION = "v1"
 app = FastAPI(
     version=API_VERSION,
 )
+
+
+@app.exception_handler(IntegrityError)
+async def integrity_error_handler(request: Request, exc: IntegrityError):
+    return JSONResponse(
+        status_code=409,
+        content=ResponseSchema(
+            success=False,
+            message="Data integrity error: invalid reference or duplicate entry",
+        ).model_dump(),
+    )
 
 
 @app.exception_handler(StarletteHTTPException)
@@ -47,7 +60,8 @@ async def artificial_delay_middleware(
     request: Request, call_next: Callable[[Request], Awaitable[Response]]
 ) -> Response:
     # TODO: Remove this middleware after verifying frontend loading state
-    await asyncio.sleep(1)
+    delay = random.uniform(0.5, 2.0)  # 500ms to 2000ms
+    await asyncio.sleep(delay)
     return await call_next(request)
 
 
