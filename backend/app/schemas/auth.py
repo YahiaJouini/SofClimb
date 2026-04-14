@@ -22,7 +22,7 @@ class TokenResponse(BaseModel):
 class Claims(BaseModel):
     user_id: UUID
     email: str
-    system_role: str
+    system_role: SystemRole
     exp: datetime
     iat: datetime
 
