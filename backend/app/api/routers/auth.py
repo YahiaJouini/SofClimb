@@ -1,7 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException, Response, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.exceptions import InvalidCredentialsException, MissingTokenException, InvalidTokenException
+from app.core.exceptions import (
+    MissingTokenException,
+)
 from app.database.database import get_session
 from app.schemas.auth import OTPRequest, OTPVerifyRequest, TokenResponse
 from app.schemas.response import ResponseSchema
@@ -15,14 +17,16 @@ router = APIRouter()
 async def get_auth_service(db: AsyncSession = Depends(get_session)) -> AuthService:
     return AuthService(db)
 
-REFRESH_TOKEN_KEY="refresh_token"
 
-def set_refresh_cookie(res:Response,token:str):
+REFRESH_TOKEN_KEY = "refresh_token"
+
+
+def set_refresh_cookie(res: Response, token: str):
     res.set_cookie(
         key=REFRESH_TOKEN_KEY,
         value=token,
         httponly=True,
-        max_age=30*24*60*60,
+        max_age=30 * 24 * 60 * 60,
         path="/",
         secure=True,
         samesite="strict",
@@ -35,10 +39,7 @@ async def request_otp(
     service: AuthService = Depends(get_auth_service),
 ):
     await service.request_otp(payload.email)
-    return ResponseSchema(
-        data=None,
-        message="OTP sent successfully"
-    )
+    return ResponseSchema(data=None, message="OTP sent successfully")
 
 
 @router.post("/otp/verify", response_model=ResponseSchema[TokenResponse])
@@ -48,14 +49,17 @@ async def verify_otp(
     service: AuthService = Depends(get_auth_service),
 ):
     result = await service.verify_otp(payload.email, payload.code)
-    
+
     token_pair, user = result
     set_refresh_cookie(response, token_pair.refresh_token)
 
     return ResponseSchema(
-        data=TokenResponse(access_token=token_pair.access_token, user=UserResponse.model_validate(user)),
-        message="Verification successful"
+        data=TokenResponse(
+            access_token=token_pair.access_token, user=UserResponse.model_validate(user)
+        ),
+        message="Verification successful",
     )
+
 
 @router.post("/logout", response_model=ResponseSchema)
 async def logout(response: Response):
@@ -65,10 +69,7 @@ async def logout(response: Response):
         secure=True,
         samesite="strict",
     )
-    return ResponseSchema(
-        data=None,
-        message="Logged out successfully"
-    )
+    return ResponseSchema(data=None, message="Logged out successfully")
 
 
 @router.post("/token", response_model=ResponseSchema[TokenResponse])
@@ -82,13 +83,13 @@ async def refresh(
         raise MissingTokenException(detail="Refresh token missing")
 
     result = await service.refresh(refresh_token)
-    if not result:
-        raise InvalidTokenException(detail="Invalid refresh token")
 
     token_pair, user = result
     set_refresh_cookie(response, token_pair.refresh_token)
 
     return ResponseSchema(
-        data=TokenResponse(access_token=token_pair.access_token, user=UserResponse.model_validate(user)),
-        message="Token refreshed successfully"
+        data=TokenResponse(
+            access_token=token_pair.access_token, user=UserResponse.model_validate(user)
+        ),
+        message="Token refreshed successfully",
     )

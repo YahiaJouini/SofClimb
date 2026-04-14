@@ -5,11 +5,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import joinedload
 
 from app.core.exceptions import (
-    CollaboratorNotFoundException,
     SkillNotFoundException,
     SkillAlreadyAssignedException,
 )
-from app.database.models.collaborator import Collaborator, CollaboratorSkill
+from app.database.models.collaborator import CollaboratorSkill
 from app.database.models.skill import Skill
 from app.schemas.skill import UserSkillOut
 
@@ -20,7 +19,9 @@ class CollaboratorSkillsService:
 
     async def _build_skill_out(self, cs: CollaboratorSkill) -> UserSkillOut:
         skill = await self.db.execute(
-            select(Skill).options(joinedload(Skill.category)).where(Skill.id == cs.skill_id)
+            select(Skill)
+            .options(joinedload(Skill.category))
+            .where(Skill.id == cs.skill_id)
         )
         skill = skill.scalar_one()
 
@@ -41,11 +42,11 @@ class CollaboratorSkillsService:
 
         return [await self._build_skill_out(cs) for cs in collaborator_skills]
 
-    async def add_skills(self, user_id: UUID, skill_ids: list[int]) -> list[UserSkillOut]:
+    async def add_skills(
+        self, user_id: UUID, skill_ids: list[int]
+    ) -> list[UserSkillOut]:
         # Validate all skill_ids exist in master list
-        result = await self.db.execute(
-            select(Skill).where(Skill.id.in_(skill_ids))
-        )
+        result = await self.db.execute(select(Skill).where(Skill.id.in_(skill_ids)))
         found_skills = result.scalars().all()
         found_ids = {s.id for s in found_skills}
 
@@ -106,13 +107,17 @@ class CollaboratorSkillsService:
 
     async def remove_skills(self, user_id: UUID, skill_ids: list[int]) -> None:
         result = await self.db.execute(
-            delete(CollaboratorSkill).where(
+            delete(CollaboratorSkill)
+            .where(
                 CollaboratorSkill.collaborator_id == user_id,
                 CollaboratorSkill.skill_id.in_(skill_ids),
             )
+            .returning(CollaboratorSkill.id)
         )
 
-        if result.rowcount == 0:
-            raise SkillNotFoundException(detail="None of the specified skills were found on your profile")
+        if not result.fetchall():
+            raise SkillNotFoundException(
+                detail="None of the specified skills were found on your profile"
+            )
 
         await self.db.commit()

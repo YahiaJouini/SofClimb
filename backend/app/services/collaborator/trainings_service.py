@@ -1,10 +1,10 @@
 from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from app.core.exceptions import CollaboratorNotFoundException, ResourceNotFoundException
-from app.database.models.collaborator import Collaborator
+from app.core.exceptions import ResourceNotFoundException
 from app.database.models.training import Training
 from app.schemas.collaborator.training import TrainingCreate, TrainingUpdate
+
 
 class TrainingService:
     def __init__(self, db: AsyncSession):
@@ -17,20 +17,18 @@ class TrainingService:
         return list(result.scalars().all())
 
     async def add_one(self, user_id: UUID, data: TrainingCreate) -> Training:
-        new_training = Training(
-            collaborator_id=user_id,
-            **data.model_dump()
-        )
+        new_training = Training(collaborator_id=user_id, **data.model_dump())
         self.db.add(new_training)
         await self.db.commit()
         await self.db.refresh(new_training)
         return new_training
 
-    async def update_one(self, user_id: UUID, trn_id: UUID, data: TrainingUpdate) -> Training:
+    async def update_one(
+        self, user_id: UUID, trn_id: UUID, data: TrainingUpdate
+    ) -> Training:
         result = await self.db.execute(
             select(Training).where(
-                Training.id == trn_id,
-                Training.collaborator_id == user_id
+                Training.id == trn_id, Training.collaborator_id == user_id
             )
         )
         training = result.scalar_one_or_none()
@@ -47,8 +45,7 @@ class TrainingService:
     async def delete_one(self, user_id: UUID, trn_id: UUID) -> None:
         result = await self.db.execute(
             select(Training).where(
-                Training.id == trn_id,
-                Training.collaborator_id == user_id
+                Training.id == trn_id, Training.collaborator_id == user_id
             )
         )
         training = result.scalar_one_or_none()
