@@ -3,10 +3,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.database import get_session
 from app.api.dependencies.auth import require_auth
-from app.database.models.enum import SystemRole
 from app.schemas.auth import Claims
 from app.schemas.response import ResponseSchema
-from app.schemas.master_data.skills import SkillCreate, SkillUpdate, SkillOut
+from app.schemas.master_data.skills import SkillCreate, SkillUpdate
+from app.schemas.skill import SkillOut
 from app.services.master_data.skill_management import SkillManagementService
 
 router = APIRouter()

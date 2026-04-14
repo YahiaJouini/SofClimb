@@ -20,6 +20,7 @@ export type SidebarSection =
   | "Account"
   | "Workforce"
   | "Staffing"
+
 export type SidebarLink = {
   label: string
   href: any //LinkProps["to"]

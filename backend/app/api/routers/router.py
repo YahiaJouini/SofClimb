@@ -8,7 +8,9 @@ from .user import router as user_router
 from .collaborator import router as collaborator_router
 from .admin import router as admin_router
 from .hr import router as hr_router
-from .master_data import hr_admin_router, global_skills_router
+from .master_data import hr_admin_router
+from .category import router as category_router
+from .skill import router as skill_router
 
 api_router = APIRouter()
 
@@ -19,7 +21,10 @@ api_router.include_router(auth_router, prefix="/auth", tags=["Auth"])
 general_auth_router = APIRouter(dependencies=[Depends(require_auth())])
 general_auth_router.include_router(upload_router, prefix="/upload", tags=["Upload"])
 general_auth_router.include_router(user_router, prefix="/users", tags=["Users"])
-general_auth_router.include_router(global_skills_router)
+general_auth_router.include_router(
+    category_router, prefix="/category", tags=["Categories"]
+)
+general_auth_router.include_router(skill_router, prefix="/skill", tags=["Skills"])
 
 # Mount RBAC routes
 api_router.include_router(general_auth_router)
