@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.dependencies.auth import require_auth
-from app.core.exceptions import UserNotFoundException
+
 from app.database.database import get_session
 from app.schemas.auth import Claims
 from app.schemas.response import ResponseSchema
@@ -21,8 +21,6 @@ async def onboard_me(
     user_service: UserService = Depends(get_user_service),
 ):
     updated_user = await user_service.onboard_user(claims.user_id, payload.first_name, payload.last_name)
-    if not updated_user:
-        raise UserNotFoundException()
 
     return ResponseSchema(
         data=UserResponse.model_validate(updated_user),
@@ -37,9 +35,6 @@ async def me(
 ):
     user = await service.get_user(claims.user_id)
 
-    if not user:
-        raise UserNotFoundException()
-
     return ResponseSchema(
         data=UserResponse.model_validate(user), message="User retrieved successfully"
     )
@@ -52,8 +47,6 @@ async def update_me(
     service: UserService = Depends(get_user_service),
 ):
     updated_user = await service.update_user(claims.user_id, payload)
-    if not updated_user:
-        raise UserNotFoundException()
 
     return ResponseSchema(
         data=UserResponse.model_validate(updated_user),
@@ -67,9 +60,7 @@ async def delete_me(
     claims: Claims = Depends(require_auth()),
     service: UserService = Depends(get_user_service),
 ):
-    success = await service.delete_user(claims.user_id)
-    if not success:
-        raise UserNotFoundException()
+    await service.delete_user(claims.user_id)
 
     response.delete_cookie("refresh_token")
     return ResponseSchema(data=None, message="User deleted successfully")

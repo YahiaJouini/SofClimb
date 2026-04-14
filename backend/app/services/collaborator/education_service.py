@@ -1,10 +1,10 @@
 from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from app.core.exceptions import CollaboratorNotFoundException, ResourceNotFoundException
-from app.database.models.collaborator import Collaborator
+from app.core.exceptions import ResourceNotFoundException
 from app.database.models.education import Education
 from app.schemas.collaborator.education import EducationCreate, EducationUpdate
+
 
 class EducationService:
     def __init__(self, db: AsyncSession):
@@ -17,20 +17,18 @@ class EducationService:
         return list(result.scalars().all())
 
     async def add_one(self, user_id: UUID, data: EducationCreate) -> Education:
-        new_education = Education(
-            collaborator_id=user_id,
-            **data.model_dump()
-        )
+        new_education = Education(collaborator_id=user_id, **data.model_dump())
         self.db.add(new_education)
         await self.db.commit()
         await self.db.refresh(new_education)
         return new_education
 
-    async def update_one(self, user_id: UUID, edu_id: UUID, data: EducationUpdate) -> Education:
+    async def update_one(
+        self, user_id: UUID, edu_id: UUID, data: EducationUpdate
+    ) -> Education:
         result = await self.db.execute(
             select(Education).where(
-                Education.id == edu_id,
-                Education.collaborator_id == user_id
+                Education.id == edu_id, Education.collaborator_id == user_id
             )
         )
         education = result.scalar_one_or_none()
@@ -47,8 +45,7 @@ class EducationService:
     async def delete_one(self, user_id: UUID, edu_id: UUID) -> None:
         result = await self.db.execute(
             select(Education).where(
-                Education.id == edu_id,
-                Education.collaborator_id == user_id
+                Education.id == edu_id, Education.collaborator_id == user_id
             )
         )
         education = result.scalar_one_or_none()
