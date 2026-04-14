@@ -10,7 +10,7 @@ from app.schemas.auth import Claims
 from app.database.models.enum import SystemRole
 
 
-def require_auth(required_role: SystemRole | None = None):
+def require_auth(allowed_roles: list[SystemRole] | SystemRole | None = None):
     async def dependency(request: Request) -> Claims:
         auth_header = request.headers.get("Authorization")
 
@@ -28,8 +28,13 @@ def require_auth(required_role: SystemRole | None = None):
 
         claims = verify_token(token, TokenType.ACCESS_TOKEN)
 
-        if required_role and claims.system_role != required_role:
-            raise InsufficientPermissionsException()
+        if allowed_roles:
+            if isinstance(allowed_roles, SystemRole):
+                if claims.system_role != allowed_roles:
+                    raise InsufficientPermissionsException()
+            elif isinstance(allowed_roles, list):
+                if claims.system_role not in allowed_roles:
+                    raise InsufficientPermissionsException()
 
         return claims
 
