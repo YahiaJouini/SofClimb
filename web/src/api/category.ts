@@ -7,7 +7,6 @@ import type { ApiResponse, QueryKeyFactory } from "@/types/global"
 export const categoryKeys: QueryKeyFactory<number> = {
   all: ["categories"],
   list: (params) => [...categoryKeys.all, "list", params ?? {}],
-  // Corrected detail key to focus on the specific category id
   detail: (id) => [...categoryKeys.all, "detail", id],
 }
 

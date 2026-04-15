@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict, EmailStr
+from pydantic import BaseModel, EmailStr
 from datetime import datetime
 from uuid import UUID
 from app.database.models.enum import SystemRole
