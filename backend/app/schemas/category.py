@@ -2,8 +2,6 @@ from datetime import datetime
 from typing import List, Optional
 from pydantic import BaseModel, ConfigDict, field_validator
 
-from app.schemas.skill import SkillOut
-
 
 class CategoryBase(BaseModel):
     name: str
@@ -20,10 +18,6 @@ class CategoryOut(CategoryBase):
     created_at: datetime
     skill_count: int = 0
     model_config = ConfigDict(from_attributes=True)
-
-
-class CategoryWithSkillsOut(CategoryOut):
-    skills: List[SkillOut] = []
 
 
 class CategoryTreeOut(CategoryOut):
