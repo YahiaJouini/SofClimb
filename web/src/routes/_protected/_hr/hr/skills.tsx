@@ -1,5 +1,5 @@
 import CategorySidebar from "@/components/global/CategorySidebar"
-import { useCategoriesCount } from "@/hooks/query/useCategory"
+import { useCategories } from "@/hooks/query/useCategory"
 import type { Category } from "@/types/category"
 import { createFileRoute } from "@tanstack/react-router"
 import { useState } from "react"
@@ -9,7 +9,12 @@ export const Route = createFileRoute("/_protected/_hr/hr/skills")({
 })
 
 function RouteComponent() {
-  const { data: items, isLoading, isError, error } = useCategoriesCount()
+  const {
+    data: items,
+    isLoading,
+    isError,
+    error,
+  } = useCategories({ count: true })
   const [selectedCategoryId, setSelectedCategoryId] = useState<
     Category["id"] | null
   >(null)

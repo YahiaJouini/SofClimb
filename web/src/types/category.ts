@@ -3,6 +3,14 @@ import type { Skill } from "./skills"
 export type Category = {
   id: number
   name: string
+  parent_id: number | null
+  created_at: string
+  skill_count: number
+}
+
+export type CategoryTree = Category & {
+  subcategories: CategoryTree[]
+  skills?: Skill[]
 }
 
 export type CategorySkills = Category & {
