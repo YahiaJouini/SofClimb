@@ -50,7 +50,6 @@ class CategoryService:
             cat = row[0]
             count = row[1] if count_skills else 0
 
-            # Manual instantiation is safe and fast
             cat_out = CategoryTreeOut(
                 id=cat.id,
                 name=cat.name,
