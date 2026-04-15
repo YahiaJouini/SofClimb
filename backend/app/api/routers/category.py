@@ -17,7 +17,7 @@ async def get_category_service(
     return CategoryService(db)
 
 
-@router.get("/", response_model=ResponseSchema[List[CategoryOut]])
+@router.get("", response_model=ResponseSchema[List[CategoryOut]])
 async def get_categories(service: CategoryService = Depends(get_category_service)):
     categories = await service.get_categories(include_skills=False)
     return ResponseSchema(data=categories, message="Categories retrieved successfully")
