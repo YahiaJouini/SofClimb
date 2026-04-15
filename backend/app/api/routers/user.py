@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, Depends, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.dependencies.auth import require_auth
@@ -11,8 +11,10 @@ from app.services.user import UserService
 
 router = APIRouter()
 
+
 async def get_user_service(db: AsyncSession = Depends(get_session)) -> UserService:
     return UserService(db)
+
 
 @router.patch("/me/onboard", response_model=ResponseSchema[UserResponse])
 async def onboard_me(
@@ -20,7 +22,9 @@ async def onboard_me(
     claims: Claims = Depends(require_auth()),
     user_service: UserService = Depends(get_user_service),
 ):
-    updated_user = await user_service.onboard_user(claims.user_id, payload.first_name, payload.last_name)
+    updated_user = await user_service.onboard_user(
+        claims.user_id, payload.first_name, payload.last_name
+    )
 
     return ResponseSchema(
         data=UserResponse.model_validate(updated_user),
@@ -64,4 +68,3 @@ async def delete_me(
 
     response.delete_cookie("refresh_token")
     return ResponseSchema(data=None, message="User deleted successfully")
-
