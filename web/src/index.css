@@ -7,6 +7,8 @@
 
 :root {
   --radius: 0.625rem;
+  --topbar-height: 3.5rem;
+  --main-padding: 1.5rem;
 
   /* Orange Group / light */
   --background: 0 0% 100%;
@@ -182,6 +184,9 @@
     0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --shadow-xl:
     0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+  --spacing-topbar: var(--topbar-height);
+  --spacing-main-pad: var(--main-padding);
 }
 
 @layer base {
@@ -213,6 +218,24 @@
 
   .vertical-align {
     @apply flex items-center gap-3;
+  }
+
+  .h-screen-topbar {
+    height: calc(100dvh - var(--topbar-height));
+  }
+
+  /* Max-height of screen minus the topbar */
+  .max-h-screen-topbar {
+    max-height: calc(100dvh - var(--topbar-height));
+  }
+
+  /* Padding-top equivalent to topbar height */
+  .pt-topbar {
+    padding-top: var(--topbar-height);
+  }
+
+  .h-content-area {
+    height: calc(100dvh - var(--topbar-height) - (var(--main-padding) * 2));
   }
 }
 
