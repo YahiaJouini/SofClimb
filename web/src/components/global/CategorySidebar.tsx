@@ -1,13 +1,13 @@
 import { cn } from "@/lib/utils"
 import { Button } from "../ui/button"
 import { Plus, Layers } from "lucide-react"
-import type { CategoryCount } from "@/types/category"
+import type { CategoryTree } from "@/types/category"
 import { useAuthStore } from "@/store/auth"
 
 type Props = {
-  items: CategoryCount[]
-  onSelect: (id: CategoryCount["id"] | null) => void
-  selectedId: CategoryCount["id"] | null
+  items: CategoryTree[]
+  onSelect: (id: CategoryTree["id"] | null) => void
+  selectedId: CategoryTree["id"] | null
 }
 
 export default function CategorySidebar({

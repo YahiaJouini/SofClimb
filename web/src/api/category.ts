@@ -1,39 +1,28 @@
 import apiClient from "@/lib/axios"
 import { extractData } from "@/lib/helpers"
-import type {
-  CategoriesParams,
-  Category,
-  CategoryCount,
-  CategorySkills,
-} from "@/types/category"
+import type { CategoriesParams, Category, CategoryTree } from "@/types/category"
+import type { Skill } from "@/types/skills"
 import type { ApiResponse, QueryKeyFactory } from "@/types/global"
 
 export const categoryKeys: QueryKeyFactory<number> = {
   all: ["categories"],
   list: (params) => [...categoryKeys.all, "list", params ?? {}],
+  // Corrected detail key to focus on the specific category id
   detail: (id) => [...categoryKeys.all, "detail", id],
 }
 
-export async function getCategories(params: {
-  include_skills: true
-}): Promise<CategorySkills[]>
-export async function getCategories(params: {
-  count_skills: true
-}): Promise<CategoryCount[]>
 export async function getCategories(
   params?: CategoriesParams,
-): Promise<Category[]>
-export async function getCategories(
-  params?: CategoriesParams,
-): Promise<Category[] | CategorySkills[] | CategoryCount[]> {
-  const res = await apiClient.get<
-    ApiResponse<Category[] | CategorySkills[] | CategoryCount[]>
-  >("/category", { params })
+): Promise<CategoryTree[]> {
+  const res = await apiClient.get<ApiResponse<CategoryTree[]>>("/category", {
+    params,
+  })
   return extractData(res.data)
 }
 
-export const getCategorySkills = async (): Promise<CategorySkills[]> => {
-  const res =
-    await apiClient.get<ApiResponse<CategorySkills[]>>("/category/skills")
+export async function getCategorySkills(id: Category["id"]): Promise<Skill[]> {
+  const res = await apiClient.get<ApiResponse<Skill[]>>(
+    `/category/${id}/skills`,
+  )
   return extractData(res.data)
 }
