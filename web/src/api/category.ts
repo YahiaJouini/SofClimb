@@ -9,7 +9,7 @@ export const categoryKeys: QueryKeyFactory<number> = {
   detail: (id: number) => [...categoryKeys.all, id],
 }
 
-export const getCategories = async (): Promise<ApiResponse<Category[]>> => {
-  const res = await apiClient.patch("/category")
+export const getCategories = async (): Promise<Category[]> => {
+  const res = await apiClient.get<ApiResponse<Category[]>>("/category")
   return extractData(res.data)
 }

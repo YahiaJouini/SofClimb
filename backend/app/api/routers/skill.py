@@ -17,7 +17,7 @@ async def get_skill_service(
     return SkillService(db)
 
 
-@router.get("/", response_model=ResponseSchema[List[SkillOut]])
+@router.get("", response_model=ResponseSchema[List[SkillOut]])
 async def get_skills(
     service: SkillService = Depends(get_skill_service),
 ):
