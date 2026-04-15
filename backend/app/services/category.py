@@ -1,4 +1,4 @@
-from fastapi import HTTPException, status
+from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import func, select
 from sqlalchemy.orm import selectinload
@@ -13,10 +13,7 @@ class CategoryService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    async def get_categories(
-        self, count_skills: bool = False, include_skills: bool = False
-    ) -> list[CategoryTreeOut]:
-
+    async def get_categories(self, count_skills: bool = False) -> list[CategoryTreeOut]:
         if count_skills:
             recursive_cte = select(
                 Category.id.label("root_id"), Category.id.label("descendant_id")
@@ -43,9 +40,6 @@ class CategoryService:
         else:
             stmt = select(Category)
 
-        if include_skills:
-            stmt = stmt.options(selectinload(Category.skills))
-
         result = await self.db.execute(stmt)
         rows = result.all()
 
@@ -53,15 +47,21 @@ class CategoryService:
         roots = []
 
         for row in rows:
-            cat = row[0] if count_skills else row[0]
+            cat = row[0]
             count = row[1] if count_skills else 0
 
-            cat_out = CategoryTreeOut.model_validate(cat)
-            cat_out.skill_count = count or 0
-
+            # Manual instantiation is safe and fast
+            cat_out = CategoryTreeOut(
+                id=cat.id,
+                name=cat.name,
+                parent_id=cat.parent_id,
+                created_at=cat.created_at,
+                skill_count=count or 0,
+                subcategories=[],
+            )
             category_map[cat_out.id] = cat_out
 
-        for cat_id, cat_obj in category_map.items():
+        for cat_obj in category_map.values():
             if cat_obj.parent_id is None:
                 roots.append(cat_obj)
             else:
@@ -75,24 +75,20 @@ class CategoryService:
         stmt = (
             select(Category)
             .where(Category.id == category_id)
-            .options(selectinload(Category.subcategories))
+            .options(
+                selectinload(Category.subcategories), selectinload(Category.skills)
+            )
         )
         result = await self.db.execute(stmt)
         category = result.scalar_one_or_none()
 
         if not category:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND, detail="Category not found"
-            )
+            raise HTTPException(status_code=404, detail="Category not found")
 
         if category.subcategories:
             raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="This is a parent category. Skills are only assigned to leaf (sub) categories.",
+                status_code=400,
+                detail="This is a parent category. Please select a sub-category to view skills.",
             )
 
-        skills_stmt = select(Skill).where(Skill.category_id == category_id)
-        skills_result = await self.db.execute(skills_stmt)
-        skills = skills_result.scalars().all()
-
-        return [SkillOut.model_validate(skill) for skill in skills]
+        return [SkillOut.model_validate(skill) for skill in category.skills]
