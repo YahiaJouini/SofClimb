@@ -1,6 +1,6 @@
 import type { UUID } from "./global"
 
-export type SystemRole = "COLLABORATOR" | "HR"
+export type SystemRole = "COLLABORATOR" | "HR" | "ADMIN"
 export type Role = Extract<SystemRole, "COLLABORATOR" | "HR">
 
 export type User = {
