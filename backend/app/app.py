@@ -7,6 +7,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 from fastapi.staticfiles import StaticFiles
+from fastapi_pagination import add_pagination
 from sqlalchemy.exc import IntegrityError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -23,6 +24,8 @@ API_VERSION = "v1"
 app = FastAPI(
     version=API_VERSION,
 )
+
+add_pagination(app)
 
 
 @app.exception_handler(IntegrityError)

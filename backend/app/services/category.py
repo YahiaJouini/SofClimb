@@ -2,9 +2,10 @@ from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import func, select
 from sqlalchemy.orm import selectinload
-
+from fastapi_pagination import Page, Params
 from app.database.models.category import Category
 from app.database.models.skill import Skill
+from fastapi_pagination.ext.sqlalchemy import paginate
 from app.schemas.category import CategoryTreeOut
 from app.schemas.skill import SkillOut
 
@@ -70,13 +71,13 @@ class CategoryService:
 
         return roots
 
-    async def get_category_skills(self, category_id: int) -> list[SkillOut]:
+    async def get_category_skills(
+        self, category_id: int, params: Params
+    ) -> Page[SkillOut]:
         stmt = (
             select(Category)
             .where(Category.id == category_id)
-            .options(
-                selectinload(Category.subcategories), selectinload(Category.skills)
-            )
+            .options(selectinload(Category.subcategories))
         )
         result = await self.db.execute(stmt)
         category = result.scalar_one_or_none()
@@ -90,4 +91,8 @@ class CategoryService:
                 detail="This is a parent category. Please select a sub-category to view skills.",
             )
 
-        return [SkillOut.model_validate(skill) for skill in category.skills]
+        return await paginate(
+            self.db,
+            select(Skill).where(Skill.category_id == category_id),
+            params=params,
+        )
