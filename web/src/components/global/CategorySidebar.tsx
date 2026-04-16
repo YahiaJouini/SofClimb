@@ -12,7 +12,7 @@ import { useAuthStore } from "@/store/auth"
 
 type Props = {
   items: CategoryTree[]
-  onSelect: (item: CategoryTree | null) => void
+  onSelect: (item: CategoryTree) => void
   selectedId: number | null
 }
 

@@ -1,0 +1,11 @@
+# Project Root: .aiignore
+node_modules/
+.venv/
+__pycache__/
+dist/
+build/
+.git/
+*.log
+uv.lock
+bun.lockb
+*.pyc

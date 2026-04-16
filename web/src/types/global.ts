@@ -4,6 +4,19 @@ export type ApiResponse<T = unknown> = {
   data: T
 }
 
+export type Paginated<T> = {
+  items: T[]
+  total: number
+  page: number
+  size: number
+  pages: number
+}
+
+export interface PaginationParams {
+  page?: number
+  size?: number
+}
+
 export type UUID = string
 export type ISODateString = string
 export type ISODateTimeString = string
