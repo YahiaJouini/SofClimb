@@ -1,0 +1,28 @@
+# --- Backend (Python/uv) ---
+backend/.venv/
+backend/__pycache__/
+backend/*.pyc
+backend/.pytest_cache/
+backend/openapi.json
+backend/.ruff_cache/
+backend/.mypy_cache/
+
+# --- Frontend (React/Bun) ---
+web/node_modules/
+web/dist/
+web/.DS_Store
+web/npm-debug.log*
+web/bun.lockb
+web/.next/
+
+# --- Local Environment / OS ---
+# .env
+# .env.local
+# .env.development.local
+# .env.test.local
+# .env.production.local
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
