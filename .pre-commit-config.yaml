@@ -1,0 +1,20 @@
+repos:
+-   repo: local
+    hooks:
+      - id: update-schema
+        name: Update Schema Markdown
+        entry: bash -c "cd backend && uv run python generate_schema.py"
+        language: system
+        files: ^backend/app/database/models/.*\.py$
+
+      - id: update-components
+        name: Update Components Inventory
+        entry: zsh -c "find web/src/components -name '*.tsx' > COMPONENTS.md"
+        language: system
+        files: ^web/src/components/.*\.tsx$
+
+      - id: update-api-spec
+        name: Update API Specification
+        entry: bash -c "cd backend && uv run python generate_api_spec.py"
+        language: system
+        files: ^backend/app/(api|schemas|app\.py|main\.py).*
