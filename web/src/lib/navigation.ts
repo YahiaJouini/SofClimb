@@ -1,4 +1,4 @@
-import type { Role } from "@/types/user"
+import type { SystemRole } from "@/types/user"
 import {
   LayoutDashboard,
   UserCircle,
@@ -28,7 +28,7 @@ export type SidebarLink = {
   section: SidebarSection
 }
 
-export const DASHBOARD_LINKS: Record<Role, SidebarLink[]> = {
+export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
   COLLABORATOR: [
     {
       label: "Overview",
@@ -123,4 +123,5 @@ export const DASHBOARD_LINKS: Record<Role, SidebarLink[]> = {
       section: "Account",
     },
   ],
+  ADMIN: [],
 }
