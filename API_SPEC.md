@@ -1,0 +1,498 @@
+# FastAPI API Specification
+
+> **System Note:** Generated offline via FastAPI.openapi().
+
+## POST `/api/v1/auth/otp/request`
+**Summary:** Request Otp
+
+**Request Body (application/json):** `OTPRequest`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## POST `/api/v1/auth/otp/verify`
+**Summary:** Verify Otp
+
+**Request Body (application/json):** `OTPVerifyRequest`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## POST `/api/v1/auth/logout`
+**Summary:** Logout
+
+**Responses:**
+- `200`: Successful Response
+
+---
+
+## POST `/api/v1/auth/token`
+**Summary:** Refresh
+
+**Responses:**
+- `200`: Successful Response
+
+---
+
+## POST `/api/v1/upload/`
+**Summary:** Upload
+
+**Request Body (multipart/form-data):** `Body_upload_api_v1_upload__post`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## PATCH `/api/v1/users/me/onboard`
+**Summary:** Onboard Me
+
+**Request Body (application/json):** `OnboardRequest`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/users/me`
+**Summary:** Me
+
+**Responses:**
+- `200`: Successful Response
+
+---
+
+## DELETE `/api/v1/users/me`
+**Summary:** Delete Me
+
+**Responses:**
+- `200`: Successful Response
+
+---
+
+## PATCH `/api/v1/users/me`
+**Summary:** Update Me
+
+**Request Body (application/json):** `UserUpdate`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/category`
+**Summary:** Get Categories
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| count_skills | query | boolean | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/category/{category_id}/skills`
+**Summary:** Get Skills By Category
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| category_id | path | integer | True |
+| page | query | integer | False |
+| size | query | integer | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/skill`
+**Summary:** Get Skills
+
+**Responses:**
+- `200`: Successful Response
+
+---
+
+## GET `/api/v1/collaborator/skills/`
+**Summary:** Get My Skills
+
+**Responses:**
+- `200`: Successful Response
+
+---
+
+## POST `/api/v1/collaborator/skills/`
+**Summary:** Add Skills
+
+**Request Body (application/json):** `AddSkillsRequest`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## DELETE `/api/v1/collaborator/skills/`
+**Summary:** Remove Skills
+
+**Request Body (application/json):** `RemoveSkillsRequest`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## PATCH `/api/v1/collaborator/skills/{skill_id}`
+**Summary:** Update Skill Proficiency
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| skill_id | path | integer | True |
+
+**Request Body (application/json):** `UpdateProficiencyRequest`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/collaborator/certification`
+**Summary:** Get All
+
+**Responses:**
+- `200`: Successful Response
+
+---
+
+## POST `/api/v1/collaborator/certification`
+**Summary:** Add One
+
+**Request Body (application/json):** `CertificationCreate`
+
+**Responses:**
+- `201`: Successful Response
+- `422`: Validation Error
+
+---
+
+## PATCH `/api/v1/collaborator/certification/{cert_id}`
+**Summary:** Update One
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| cert_id | path | string | True |
+
+**Request Body (application/json):** `CertificationUpdate`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## DELETE `/api/v1/collaborator/certification/{cert_id}`
+**Summary:** Delete One
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| cert_id | path | string | True |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/collaborator/education`
+**Summary:** Get All
+
+**Responses:**
+- `200`: Successful Response
+
+---
+
+## POST `/api/v1/collaborator/education`
+**Summary:** Add One
+
+**Request Body (application/json):** `EducationCreate`
+
+**Responses:**
+- `201`: Successful Response
+- `422`: Validation Error
+
+---
+
+## PATCH `/api/v1/collaborator/education/{edu_id}`
+**Summary:** Update One
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| edu_id | path | string | True |
+
+**Request Body (application/json):** `EducationUpdate`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## DELETE `/api/v1/collaborator/education/{edu_id}`
+**Summary:** Delete One
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| edu_id | path | string | True |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/collaborator/profile/me`
+**Summary:** Get Me
+
+**Responses:**
+- `200`: Successful Response
+
+---
+
+## PATCH `/api/v1/collaborator/profile/me`
+**Summary:** Update Me
+
+**Request Body (application/json):** `CollaboratorUpdateRequest`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## PATCH `/api/v1/collaborator/profile/contact`
+**Summary:** Update Contact Info
+
+**Request Body (application/json):** `ContactInfoUpdateRequest`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## POST `/api/v1/collaborator/profile/cv`
+**Summary:** Upload Cv
+
+**Request Body (multipart/form-data):** `Body_upload_cv_api_v1_collaborator_profile_cv_post`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## DELETE `/api/v1/collaborator/profile/cv`
+**Summary:** Delete Cv
+
+**Responses:**
+- `200`: Successful Response
+
+---
+
+## PATCH `/api/v1/collaborator/profile/cv/privacy`
+**Summary:** Update Cv Privacy
+
+**Request Body (application/json):** `UpdateCvPrivacyRequest`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/collaborator/training`
+**Summary:** Get All
+
+**Responses:**
+- `200`: Successful Response
+
+---
+
+## POST `/api/v1/collaborator/training`
+**Summary:** Add One
+
+**Request Body (application/json):** `TrainingCreate`
+
+**Responses:**
+- `201`: Successful Response
+- `422`: Validation Error
+
+---
+
+## PATCH `/api/v1/collaborator/training/{trn_id}`
+**Summary:** Update One
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| trn_id | path | string | True |
+
+**Request Body (application/json):** `TrainingUpdate`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## DELETE `/api/v1/collaborator/training/{trn_id}`
+**Summary:** Delete One
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| trn_id | path | string | True |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/collaborator/work-experience`
+**Summary:** Get All
+
+**Responses:**
+- `200`: Successful Response
+
+---
+
+## POST `/api/v1/collaborator/work-experience`
+**Summary:** Add One
+
+**Request Body (application/json):** `WorkExperienceCreate`
+
+**Responses:**
+- `201`: Successful Response
+- `422`: Validation Error
+
+---
+
+## PATCH `/api/v1/collaborator/work-experience/{exp_id}`
+**Summary:** Update One
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| exp_id | path | string | True |
+
+**Request Body (application/json):** `WorkExperienceUpdate`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## DELETE `/api/v1/collaborator/work-experience/{exp_id}`
+**Summary:** Delete One
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| exp_id | path | string | True |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## POST `/api/v1/admin/categories/`
+**Summary:** Create Category
+
+**Request Body (application/json):** `CategoryCreate`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## PATCH `/api/v1/admin/categories/{category_id}`
+**Summary:** Update Category
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| category_id | path | integer | True |
+
+**Request Body (application/json):** `CategoryUpdate`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## DELETE `/api/v1/admin/categories/{category_id}`
+**Summary:** Delete Category
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| category_id | path | integer | True |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## POST `/api/v1/hr-admin/skills/`
+**Summary:** Create Skill
+
+**Request Body (application/json):** `SkillCreate`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## PATCH `/api/v1/hr-admin/skills/{skill_id}`
+**Summary:** Update Skill
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| skill_id | path | integer | True |
+
+**Request Body (application/json):** `SkillUpdate`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## DELETE `/api/v1/hr-admin/skills/{skill_id}`
+**Summary:** Delete Skill
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| skill_id | path | integer | True |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
