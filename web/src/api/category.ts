@@ -1,7 +1,7 @@
 import apiClient from "@/lib/axios"
 import { extractData } from "@/lib/helpers"
 import type { CategoriesParams, Category, CategoryTree } from "@/types/category"
-import type { Skill } from "@/types/skills"
+import type { Skill } from "@/types/skill"
 import type {
   ApiResponse,
   Paginated,

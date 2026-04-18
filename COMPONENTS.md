@@ -4,7 +4,6 @@ web/src/components/auth/Verification.tsx
 web/src/components/collaborator/profile/AboutCard.tsx
 web/src/components/collaborator/profile/ContactCard.tsx
 web/src/components/collaborator/profile/CvCard.tsx
-web/src/components/collaborator/profile/EditContactDialog.tsx
 web/src/components/collaborator/profile/EditProfileDialog.tsx
 web/src/components/collaborator/profile/LeftSection.tsx
 web/src/components/collaborator/profile/ProfileCard.tsx
@@ -25,6 +24,7 @@ web/src/components/collaborator/profile/training/Training.tsx
 web/src/components/collaborator/profile/training/TrainingDialog.tsx
 web/src/components/collaborator/profile/training/TrainingItem.tsx
 web/src/components/collaborator/profile/EditAboutDialog.tsx
+web/src/components/collaborator/profile/EditContactDialog.tsx
 web/src/components/global/BaseDialog.tsx
 web/src/components/global/ConfirmDialog.tsx
 web/src/components/global/DialogFormActions.tsx
@@ -35,9 +35,10 @@ web/src/components/global/FormSectionDivider.tsx
 web/src/components/global/InputField.tsx
 web/src/components/global/DatePickerField.tsx
 web/src/components/global/UserMenu.tsx
-web/src/components/global/CategorySidebar.tsx
 web/src/components/global/Pagination.tsx
-web/src/components/global/SkillsDisplay.tsx
+web/src/components/global/SkillItem.tsx
+web/src/components/global/CategorySidebar.tsx
+web/src/components/global/SkillsList.tsx
 web/src/components/svg/Loader.tsx
 web/src/components/ui/alert-dialog.tsx
 web/src/components/ui/avatar.tsx
@@ -62,3 +63,4 @@ web/src/components/ui/tooltip.tsx
 web/src/components/ui/select.tsx
 web/src/components/ui/collapsible.tsx
 web/src/components/ui/pagination.tsx
+web/src/components/hr-admin/SkillDialog.tsx
