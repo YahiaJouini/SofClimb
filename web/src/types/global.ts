@@ -29,9 +29,9 @@ export type QueryKeyFactory<TId = UUID> = {
   detail: (id: TId) => readonly unknown[]
 }
 
-export interface BaseTableMeta<TData> {
+export interface BaseTableMeta<TData extends Record<"id", any>> {
   userRole?: SystemRole
   onEdit?: (item: TData) => void
-  onDelete?: (id: number) => Promise<void> | void
+  onDelete?: (id: TData["id"]) => Promise<void> | void
   onDeleteMany?: (ids: number[]) => Promise<void> | void
 }

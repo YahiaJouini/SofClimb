@@ -46,7 +46,6 @@ web/src/components/ui/button.tsx
 web/src/components/ui/calendar.tsx
 web/src/components/ui/checkbox.tsx
 web/src/components/ui/dialog.tsx
-web/src/components/ui/dropdown-menu.tsx
 web/src/components/ui/form.tsx
 web/src/components/ui/input-otp.tsx
 web/src/components/ui/input.tsx
@@ -64,6 +63,7 @@ web/src/components/ui/collapsible.tsx
 web/src/components/ui/pagination.tsx
 web/src/components/ui/table.tsx
 web/src/components/ui/data-table.tsx
+web/src/components/ui/dropdown-menu.tsx
 web/src/components/hr-admin/skills/SkillDialog.tsx
 web/src/components/hr-admin/skills/columns.tsx
 web/src/components/hr-admin/skills/SkillsTable.tsx

@@ -12,6 +12,13 @@ export const Route = createRootRoute({
       await initAuth()
     }
   },
+  // to trigger the pending state while beforeLoad is resolving.
+  loader: () => { },
+  pendingComponent: () => (
+    <div className="flex min-h-screen items-center justify-center">
+      <span className="text-muted-foreground">Loading...</span>
+    </div>
+  ),
   component: () => (
     <QueryProvider>
       <TooltipProvider>
