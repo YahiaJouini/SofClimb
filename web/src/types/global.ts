@@ -12,7 +12,7 @@ export type Paginated<T> = {
   pages: number
 }
 
-export interface PaginationParams {
+export type PaginationParams = {
   page?: number
   size?: number
 }
