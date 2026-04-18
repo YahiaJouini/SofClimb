@@ -1,5 +1,6 @@
 import type { ColumnDef } from "@tanstack/react-table"
 import { MoreHorizontal, Pencil, Trash2, Lock, ShieldCheck, User } from "lucide-react"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -13,6 +14,39 @@ import { getTableMeta } from "@/lib/table"
 import { TableCell } from "@/components/global/TableCell"
 
 export const columns: ColumnDef<Skill>[] = [
+  // ── Row selection ──────────────────────────────────────────────────────
+  {
+    id: "select",
+    // Header checkbox: select-all / deselect-all
+    header: ({ table }) => (
+      <div className="flex items-center px-1">
+        <Checkbox
+          checked={
+            table.getIsAllPageRowsSelected()
+              ? true
+              : table.getIsSomePageRowsSelected()
+                ? "indeterminate"
+                : false
+          }
+          onCheckedChange={(v) => table.toggleAllPageRowsSelected(!!v)}
+          aria-label="Select all"
+        />
+      </div>
+    ),
+    cell: ({ row }) => (
+      <div className="flex items-center px-1">
+        <Checkbox
+          checked={row.getIsSelected()}
+          onCheckedChange={(v) => row.toggleSelected(!!v)}
+          aria-label="Select row"
+        />
+      </div>
+    ),
+    enableSorting: false,
+    enableHiding: false,
+  },
+
+  // ── Skill name ─────────────────────────────────────────────────────────
   {
     accessorKey: "name",
     header: "Skill Name",
@@ -30,6 +64,8 @@ export const columns: ColumnDef<Skill>[] = [
       )
     },
   },
+
+  // ── Ownership ──────────────────────────────────────────────────────────
   {
     accessorKey: "created_by_role",
     header: "Ownership",
@@ -51,6 +87,8 @@ export const columns: ColumnDef<Skill>[] = [
       )
     },
   },
+
+  // ── Created at ─────────────────────────────────────────────────────────
   {
     accessorKey: "created_at",
     header: "Added",
@@ -68,6 +106,8 @@ export const columns: ColumnDef<Skill>[] = [
       )
     },
   },
+
+  // ── Actions ────────────────────────────────────────────────────────────
   {
     id: "actions",
     header: () => <div className="text-right">Actions</div>,
@@ -100,6 +140,7 @@ export const columns: ColumnDef<Skill>[] = [
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 disabled={isRestricted}
+                // Note: onDelete is intercepted at SkillsTable level to show ConfirmDialog
                 onClick={() => meta.onDelete?.(skill.id)}
                 className="text-destructive focus:text-destructive focus:bg-destructive/10"
               >

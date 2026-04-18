@@ -1,11 +1,15 @@
 // @/components/ui/data-table.tsx
-import { useState } from "react"
+import { useState, useMemo } from "react"
 import {
   type ColumnDef,
   type ColumnFiltersState,
+  type ExpandedState,
+  type PaginationState,
+  type RowSelectionState,
   type VisibilityState,
   flexRender,
   getCoreRowModel,
+  getExpandedRowModel,
   getFilteredRowModel,
   useReactTable,
 } from "@tanstack/react-table"
@@ -17,6 +21,15 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import {
@@ -29,51 +42,107 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { SlidersHorizontal, Search } from "lucide-react"
 import type { BaseTableMeta } from "@/types/global"
+import type { Paginated } from "@/types/global"
 
-interface DataTableProps<TData, TValue> {
+interface DataTableProps<TData extends { id: number }, TValue> {
   columns: ColumnDef<TData, TValue>[]
-  data: TData[]
+  paginatedData: Paginated<TData>
   meta?: BaseTableMeta<TData>
+  onPageChange: (page: number) => void
   searchColumn?: string
   searchPlaceholder?: string
+  enableRowSelection?: boolean
 }
 
-export function DataTable<TData, TValue>({
+function buildPageNumbers(current: number, total: number): (number | "ellipsis")[] {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1)
+
+  const pages: (number | "ellipsis")[] = [1]
+
+  if (current > 3) pages.push("ellipsis")
+
+  const rangeStart = Math.max(2, current - 1)
+  const rangeEnd = Math.min(total - 1, current + 1)
+  for (let i = rangeStart; i <= rangeEnd; i++) pages.push(i)
+
+  if (current < total - 2) pages.push("ellipsis")
+
+  pages.push(total)
+  return pages
+}
+
+export function DataTable<TData extends { id: number }, TValue>({
   columns,
-  data,
+  paginatedData,
   meta,
+  onPageChange,
   searchColumn,
   searchPlaceholder = "Search...",
+  enableRowSelection = true,
 }: DataTableProps<TData, TValue>) {
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
+  const [rowSelection, setRowSelection] = useState<RowSelectionState>({})
+  const [expanded, setExpanded] = useState<ExpandedState>({})
+
+  const { page, size: pageSize } = paginatedData
+
+  const pagination: PaginationState = {
+    pageIndex: page - 1,
+    pageSize,
+  }
+
+  const activeColumns = useMemo(() => {
+    return enableRowSelection ? columns : columns.filter((col) => col.id !== "select")
+  }, [columns, enableRowSelection])
 
   const table = useReactTable({
-    data,
-    columns,
+    data: paginatedData.items,
+    columns: activeColumns,
+    rowCount: paginatedData.total,
+    enableRowSelection,
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
+    getExpandedRowModel: getExpandedRowModel(),
+    manualPagination: true,
+    onPaginationChange: (updater) => {
+      const next =
+        typeof updater === "function" ? updater(pagination) : updater
+      onPageChange(next.pageIndex + 1)
+    },
     onColumnFiltersChange: setColumnFilters,
     onColumnVisibilityChange: setColumnVisibility,
+    onRowSelectionChange: setRowSelection,
+    onExpandedChange: setExpanded,
     state: {
+      pagination,
       columnFilters,
       columnVisibility,
+      rowSelection,
+      expanded,
     },
     meta,
   })
 
+  const selectedRows = table.getSelectedRowModel().rows
+  const selectedCount = selectedRows.length
+  const hasSelection = selectedCount > 0
+
+  // Build page numbers for pagination UI
+  const pageNumbers = buildPageNumbers(page, paginatedData.pages)
+
   return (
     <div className="flex h-full flex-col">
-      {/* Toolbar — pinned to top, inside the card */}
-      <div className="flex shrink-0 items-center gap-3 border-b border-border px-4 py-3">
+      {/* ── Toolbar ─────────────────────────────────────────────────── */}
+      <div className="flex shrink-0 items-center gap-3 border-b border-border px-4 py-2.5">
+        {/* Search */}
         {searchColumn && (
-          <div className="relative w-64">
-            <Search className="absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+          <div className="relative w-56">
+            <Search className="absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
             <Input
               placeholder={searchPlaceholder}
               value={
-                (table.getColumn(searchColumn)?.getFilterValue() as string) ??
-                ""
+                (table.getColumn(searchColumn)?.getFilterValue() as string) ?? ""
               }
               onChange={(e) =>
                 table.getColumn(searchColumn)?.setFilterValue(e.target.value)
@@ -83,9 +152,10 @@ export function DataTable<TData, TValue>({
           </div>
         )}
 
+        {/* Right side */}
         <div className="ml-auto flex items-center gap-2">
           <span className="text-xs text-muted-foreground tabular-nums">
-            {table.getFilteredRowModel().rows.length} record(s)
+            {paginatedData.total} total
           </span>
 
           {/* Column visibility */}
@@ -119,7 +189,7 @@ export function DataTable<TData, TValue>({
         </div>
       </div>
 
-      {/* Table — fills remaining height, scrolls independently */}
+      {/* ── Table ───────────────────────────────────────────────────── */}
       <div className="flex-1 overflow-auto">
         <Table>
           <TableHeader>
@@ -129,28 +199,22 @@ export function DataTable<TData, TValue>({
                   <TableHead key={header.id}>
                     {header.isPlaceholder
                       ? null
-                      : flexRender(
-                        header.column.columnDef.header,
-                        header.getContext(),
-                      )}
+                      : flexRender(header.column.columnDef.header, header.getContext())}
                   </TableHead>
                 ))}
               </TableRow>
             ))}
           </TableHeader>
           <TableBody>
-            {table.getRowModel().rows?.length ? (
+            {table.getRowModel().rows.length ? (
               table.getRowModel().rows.map((row) => (
                 <TableRow
                   key={row.id}
-                  data-state={row.getIsSelected() && "selected"}
+                  data-state={row.getIsSelected() ? "selected" : undefined}
                 >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id}>
-                      {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext(),
-                      )}
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
                   ))}
                 </TableRow>
@@ -168,6 +232,76 @@ export function DataTable<TData, TValue>({
           </TableBody>
         </Table>
       </div>
+
+      {/* ── Server-side Pagination ───────────────────────────────────── */}
+      {paginatedData.pages > 1 && (
+        <div className="flex shrink-0 items-center justify-between border-t border-border px-4 py-2.5">
+          {/* Left: selection count or page info */}
+          <p className="text-xs text-muted-foreground tabular-nums">
+            {hasSelection
+              ? `${selectedCount} of ${paginatedData.total} row(s) selected`
+              : `Page ${page} of ${paginatedData.pages}`}
+          </p>
+
+          {/* Right: page controls */}
+          <Pagination className="w-auto mx-0 justify-end">
+            <PaginationContent>
+              <PaginationItem>
+                <PaginationPrevious
+                  onClick={() => table.previousPage()}
+                  aria-disabled={!table.getCanPreviousPage()}
+                  className={
+                    !table.getCanPreviousPage()
+                      ? "pointer-events-none opacity-40"
+                      : "cursor-pointer"
+                  }
+                />
+              </PaginationItem>
+
+              {pageNumbers.map((p, i) =>
+                p === "ellipsis" ? (
+                  <PaginationItem key={`ellipsis-${i}`}>
+                    <PaginationEllipsis />
+                  </PaginationItem>
+                ) : (
+                  <PaginationItem key={p}>
+                    <PaginationLink
+                      isActive={p === page}
+                      onClick={() => onPageChange(p)}
+                      className="cursor-pointer"
+                    >
+                      {p}
+                    </PaginationLink>
+                  </PaginationItem>
+                ),
+              )}
+
+              <PaginationItem>
+                <PaginationNext
+                  onClick={() => table.nextPage()}
+                  aria-disabled={!table.getCanNextPage()}
+                  className={
+                    !table.getCanNextPage()
+                      ? "pointer-events-none opacity-40"
+                      : "cursor-pointer"
+                  }
+                />
+              </PaginationItem>
+            </PaginationContent>
+          </Pagination>
+        </div>
+      )}
+
+      {/* Single-page footer info (no pagination nav needed) */}
+      {paginatedData.pages <= 1 && paginatedData.total > 0 && (
+        <div className="flex shrink-0 items-center border-t border-border px-4 py-2.5">
+          <p className="text-xs text-muted-foreground tabular-nums">
+            {hasSelection
+              ? `${selectedCount} of ${paginatedData.total} row(s) selected`
+              : `${paginatedData.total} row(s)`}
+          </p>
+        </div>
+      )}
     </div>
   )
 }

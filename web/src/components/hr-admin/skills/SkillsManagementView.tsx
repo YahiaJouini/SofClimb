@@ -56,10 +56,9 @@ export default function SkillsManagementView({ role, search }: Props) {
     })
   }
 
-  const tableMeta: BaseTableMeta<Skill> = {
+  const tableMeta: Omit<BaseTableMeta<Skill>, "onDelete"> = {
     userRole: role,
     onEdit: setEditingSkill,
-    onDelete: async (id) => confirm("Delete skill?") && (await deleteSkill(id)),
   }
 
   if (catLoading) return <Loader />
@@ -90,6 +89,7 @@ export default function SkillsManagementView({ role, search }: Props) {
           params={search}
           paginateFn={(page) => updateSearch({ page })}
           tableMeta={tableMeta}
+          onDeleteSkill={async (id) => { await deleteSkill(id) }}
         />
       ) : (
         <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
