@@ -102,12 +102,12 @@
 
 ---
 
-## GET `/api/v1/category/{category_id}/skills`
+## GET `/api/v1/category/{category_slug}/skills`
 **Summary:** Get Skills By Category
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
-| category_id | path | integer | True |
+| category_slug | path | string | True |
 | page | query | integer | False |
 | size | query | integer | False |
 
@@ -155,12 +155,12 @@
 
 ---
 
-## PATCH `/api/v1/collaborator/skills/{skill_id}`
+## PATCH `/api/v1/collaborator/skills/{skill_slug}`
 **Summary:** Update Skill Proficiency
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
-| skill_id | path | integer | True |
+| skill_slug | path | string | True |
 
 **Request Body (application/json):** `UpdateProficiencyRequest`
 
@@ -429,12 +429,12 @@
 
 ---
 
-## PATCH `/api/v1/admin/categories/{category_id}`
+## PATCH `/api/v1/admin/categories/{category_slug}`
 **Summary:** Update Category
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
-| category_id | path | integer | True |
+| category_slug | path | string | True |
 
 **Request Body (application/json):** `CategoryUpdate`
 
@@ -468,12 +468,12 @@
 
 ---
 
-## PATCH `/api/v1/hr-admin/skills/{skill_id}`
+## PATCH `/api/v1/hr-admin/skills/{skill_slug}`
 **Summary:** Update Skill
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
-| skill_id | path | integer | True |
+| skill_slug | path | string | True |
 
 **Request Body (application/json):** `SkillUpdate`
 
@@ -483,12 +483,12 @@
 
 ---
 
-## DELETE `/api/v1/hr-admin/skills/{skill_id}`
+## DELETE `/api/v1/hr-admin/skills/{skill_slug}`
 **Summary:** Delete Skill
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
-| skill_id | path | integer | True |
+| skill_slug | path | string | True |
 
 **Responses:**
 - `200`: Successful Response

@@ -1,4 +1,21 @@
 {
   "venvPath": ".",
-  "venv": ".venv"
+  "venv": ".venv",
+  "typeCheckingMode": "strict",
+
+  "reportImportCycles": "none",
+
+  "reportMissingTypeStubs": "none",
+
+  "reportUnknownVariableType": "none",
+  "reportUnknownMemberType": "none",
+  "reportUnknownArgumentType": "none",
+  "reportUnknownParameterType": "none",
+  "reportUnknownLambdaType": "none",
+
+  "reportUnusedImport": "warning",
+  "reportUnusedVariable": "warning",
+
+  "reportMissingParameterType": "none",
+  "reportMissingTypeArgument": "none"
 }

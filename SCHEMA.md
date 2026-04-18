@@ -5,9 +5,9 @@
 ## categories
 | Column | Type | Nullable | PK | FK |
 | --- | --- | --- | --- | --- |
-| id | INTEGER | False | True |  |
+| slug | VARCHAR(255) | False | True |  |
 | name | VARCHAR(255) | False | False |  |
-| parent_id | INTEGER | True | False | categories.id |
+| parent_slug | INTEGER | True | False | categories.slug |
 | created_at | TIMESTAMP | False | False |  |
 
 ## certifications
@@ -27,7 +27,7 @@
 | --- | --- | --- | --- | --- |
 | id | INTEGER | False | True |  |
 | collaborator_id | UUID | False | False | collaborators.id |
-| position_id | UUID | False | False | positions.id |
+| position_id | NULL | False | False | positions.id |
 | start_date | DATE | False | False |  |
 | end_date | DATE | True | False |  |
 
@@ -36,7 +36,7 @@
 | --- | --- | --- | --- | --- |
 | id | INTEGER | False | True |  |
 | collaborator_id | UUID | False | False | collaborators.id |
-| skill_id | INTEGER | False | False | skills.id |
+| skill_slug | VARCHAR(255) | False | False | skills.slug |
 | proficiency_level | INTEGER | False | False |  |
 | created_at | TIMESTAMP | False | False |  |
 
@@ -44,7 +44,7 @@
 | Column | Type | Nullable | PK | FK |
 | --- | --- | --- | --- | --- |
 | id | UUID | False | True | users.id |
-| current_position_id | UUID | True | False | positions.id |
+| current_position_id | NULL | True | False | positions.id |
 | bio | TEXT | True | False |  |
 | years_of_experience | INTEGER | True | False |  |
 | cv_url | TEXT | True | False |  |
@@ -93,7 +93,7 @@
 ## positions
 | Column | Type | Nullable | PK | FK |
 | --- | --- | --- | --- | --- |
-| id | UUID | False | True |  |
+| slug | VARCHAR(255) | False | True |  |
 | title | VARCHAR(255) | False | False |  |
 | description | TEXT | True | False |  |
 | created_at | TIMESTAMP | False | False |  |
@@ -130,11 +130,11 @@
 ## skills
 | Column | Type | Nullable | PK | FK |
 | --- | --- | --- | --- | --- |
-| id | INTEGER | False | True |  |
-| category_id | INTEGER | False | False | categories.id |
+| slug | VARCHAR(255) | False | True |  |
 | name | VARCHAR(255) | False | False |  |
 | created_by_role | Enum(SystemRole) | False | False |  |
 | created_at | TIMESTAMP | False | False |  |
+| category_slug | VARCHAR(255) | False | False | categories.slug |
 
 ## trainings
 | Column | Type | Nullable | PK | FK |

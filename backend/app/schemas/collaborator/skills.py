@@ -2,18 +2,18 @@ from pydantic import BaseModel, Field
 
 
 class UserSkillOut(BaseModel):
-    skill_id: int
-    skill_name: str
+    slug: str
+    name: str
     category: str
     proficiency_level: int
 
 
 class AddSkillsRequest(BaseModel):
-    skill_ids: list[int] = Field(min_length=1)
+    skill_slugs: list[str] = Field(min_length=1)
 
 
 class RemoveSkillsRequest(BaseModel):
-    skill_ids: list[int] = Field(min_length=1)
+    skill_slugs: list[str] = Field(min_length=1)
 
 
 class UpdateProficiencyRequest(BaseModel):

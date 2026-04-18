@@ -6,6 +6,7 @@ from app.schemas.auth import Claims
 from app.schemas.response import ResponseSchema
 from app.schemas.upload import UploadResponse
 
+
 router = APIRouter()
 
 

@@ -3,7 +3,7 @@ from pydantic import BaseModel, Field, field_validator
 
 class SkillCreate(BaseModel):
     name: str = Field(min_length=1)
-    category_id: int
+    category_slug: str
 
     @field_validator("name")
     @classmethod
