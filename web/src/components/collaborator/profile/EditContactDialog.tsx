@@ -64,7 +64,7 @@ export function EditContactDialog({
       toast.success("Contact info updated!", { id: toastId })
       onOpenChange(false)
     } catch (err: any) {
-      toast.error(err?.response?.data?.message ?? "Something went wrong.", {
+      toast.error(err?.response.data.message ?? "Something went wrong.", {
         id: toastId,
         duration: 6000,
       })
