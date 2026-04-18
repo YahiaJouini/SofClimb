@@ -1,4 +1,3 @@
-from typing import Optional
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
@@ -13,26 +12,19 @@ class AdminCategoryService:
         self.db = db
 
     async def _check_parent_validity(
-        self, category_id: Optional[int], parent_id: Optional[int]
+        self, category_slug: str | None, parent_slug: str | None
     ):
-        """
-        Validates the hierarchy rules:
-        1. A category cannot be its own parent.
-        2. The parent category must exist.
-        3. The parent category must not have any skills (Leaf-only rule).
-        """
-        if parent_id is None:
+        if parent_slug is None:
             return
 
-        if category_id is not None and category_id == parent_id:
+        if category_slug is not None and category_slug == parent_slug:
             raise HTTPException(
                 status_code=400, detail="A category cannot be its own parent."
             )
 
-        # Fetch parent with its skills and subcategories (to be thorough)
         parent_stmt = (
             select(Category)
-            .where(Category.id == parent_id)
+            .where(Category.slug == parent_slug)
             .options(selectinload(Category.skills))
         )
         result = await self.db.execute(parent_stmt)
@@ -48,22 +40,22 @@ class AdminCategoryService:
             )
 
     async def create_category(self, payload: CategoryCreate) -> Category:
-        # Validate parent before creation
-        await self._check_parent_validity(category_id=None, parent_id=payload.parent_id)
+        await self._check_parent_validity(
+            category_slug=None, parent_slug=payload.parent_slug
+        )
 
-        category = Category(name=payload.name, parent_id=payload.parent_id)
+        category = Category(name=payload.name, parent_slug=payload.parent_slug)
         self.db.add(category)
         await self.db.commit()
         await self.db.refresh(category)
         return category
 
     async def update_category(
-        self, category_id: int, payload: CategoryUpdate
+        self, category_slug: str, payload: CategoryUpdate
     ) -> Category:
-        # 1. Fetch the existing category
         stmt = (
             select(Category)
-            .where(Category.id == category_id)
+            .where(Category.slug == category_slug)
             .options(selectinload(Category.subcategories))
         )
         result = await self.db.execute(stmt)
@@ -72,15 +64,10 @@ class AdminCategoryService:
         if not category:
             raise HTTPException(status_code=404, detail="Category not found.")
 
-        # 2. If parent_id is being changed, validate the new parent
-        if payload.parent_id != category.parent_id:
-            await self._check_parent_validity(category_id, payload.parent_id)
+        if payload.parent_slug != category.parent_slug:
+            await self._check_parent_validity(category_slug, payload.parent_slug)
+            category.parent_slug = payload.parent_slug
 
-            # Rule: If this category HAS subcategories, it can't be moved under another parent
-            # if you want to limit depth. Otherwise, it's fine.
-            category.parent_id = payload.parent_id
-
-        # 3. Handle name update
         if payload.name:
             category.name = payload.name
 
@@ -88,9 +75,9 @@ class AdminCategoryService:
         await self.db.refresh(category)
         return category
 
-    async def delete_category(self, category_id: int) -> None:
+    async def delete_category(self, category_slug: int) -> None:
         result = await self.db.execute(
-            select(Category).where(Category.id == category_id)
+            select(Category).where(Category.slug == category_slug)
         )
         category = result.scalar_one_or_none()
 

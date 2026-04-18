@@ -17,26 +17,27 @@ class CategoryService:
     async def get_categories(self, count_skills: bool = False) -> list[CategoryTreeOut]:
         if count_skills:
             recursive_cte = select(
-                Category.id.label("root_id"), Category.id.label("descendant_id")
+                Category.slug.label("root_slug"), Category.slug.label("descendant_slug")
             ).cte(name="category_hierarchy", recursive=True)
 
             recursive_cte = recursive_cte.union_all(
-                select(recursive_cte.c.root_id, Category.id).join(
-                    Category, Category.parent_id == recursive_cte.c.descendant_id
+                select(recursive_cte.c.root_slug, Category.slug).join(
+                    Category, Category.parent_slug == recursive_cte.c.descendant_id
                 )
             )
 
             skill_counts_stmt = (
                 select(
-                    recursive_cte.c.root_id, func.count(Skill.id).label("total_count")
+                    recursive_cte.c.root_slug,
+                    func.count(Skill.slug).label("total_count"),
                 )
-                .join(Skill, Skill.category_id == recursive_cte.c.descendant_id)
+                .join(Skill, Skill.category_slug == recursive_cte.c.descendant_id)
                 .group_by(recursive_cte.c.root_id)
                 .subquery()
             )
 
             stmt = select(Category, skill_counts_stmt.c.total_count).outerjoin(
-                skill_counts_stmt, Category.id == skill_counts_stmt.c.root_id
+                skill_counts_stmt, Category.slug == skill_counts_stmt.c.root_slug
             )
         else:
             stmt = select(Category)
@@ -52,14 +53,14 @@ class CategoryService:
             count = row[1] if count_skills else 0
 
             cat_out = CategoryTreeOut(
-                id=cat.id,
+                slug=cat.slug,
                 name=cat.name,
-                parent_id=cat.parent_id,
+                parent_slug=cat.parent_slug,
                 created_at=cat.created_at,
                 skill_count=count or 0,
                 subcategories=[],
             )
-            category_map[cat_out.id] = cat_out
+            category_map[cat_out.slug] = cat_out
 
         for cat_obj in category_map.values():
             if cat_obj.parent_id is None:
@@ -72,11 +73,11 @@ class CategoryService:
         return roots
 
     async def get_category_skills(
-        self, category_id: int, params: Params
+        self, category_slug: str, params: Params
     ) -> Page[SkillOut]:
         stmt = (
             select(Category)
-            .where(Category.id == category_id)
+            .where(Category.slug == category_slug)
             .options(selectinload(Category.subcategories))
         )
         result = await self.db.execute(stmt)
@@ -93,6 +94,6 @@ class CategoryService:
 
         return await paginate(
             self.db,
-            select(Skill).where(Skill.category_id == category_id),
+            select(Skill).where(Skill.category_slug == category_slug),
             params=params,
         )

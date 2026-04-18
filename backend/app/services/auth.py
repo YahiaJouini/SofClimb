@@ -61,7 +61,7 @@ class AuthService:
         # Check expiry
         now_dt = datetime.now(timezone.utc)
         elapsed = (
-            now_dt.replace(tzinfo=None) - latest_otp.created_at.replace(tzinfo=None)
+            now_dt - latest_otp.created_at.replace(tzinfo=timezone.utc)
         ).total_seconds()
 
         if elapsed > settings.OTP_EXPIRY_MINUTES * 60:

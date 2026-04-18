@@ -28,13 +28,13 @@ async def get_categories(
     return ResponseSchema(data=categories, message="Categories retrieved successfully")
 
 
-@router.get("/{category_id}/skills", response_model=ResponseSchema[Page[SkillOut]])
+@router.get("/{category_slug}/skills", response_model=ResponseSchema[Page[SkillOut]])
 async def get_skills_by_category(
-    category_id: int,
+    category_slug: str,
     service: CategoryService = Depends(get_category_service),
     params: Params = Depends(),
 ):
-    category_skills = await service.get_category_skills(category_id, params)
+    category_skills = await service.get_category_skills(category_slug, params)
     return ResponseSchema(
         data=category_skills, message="Category Skills retrieved successfully"
     )

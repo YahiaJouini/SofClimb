@@ -5,7 +5,7 @@ from app.database.models.enum import SystemRole
 
 
 class SkillOut(BaseModel):
-    id: int
+    slug: str
     name: str
     category_id: int
     created_by_role: SystemRole
