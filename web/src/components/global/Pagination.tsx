@@ -36,7 +36,7 @@ export default function Pagination({
   if (pages <= 1) return null
 
   return (
-    <div className="mt-8 flex justify-center">
+    <div className="flex justify-center">
       <PaginationWrapper>
         <PaginationContent>
           <PaginationItem>
@@ -46,7 +46,7 @@ export default function Pagination({
               className={
                 !hasPrevPage
                   ? "pointer-events-none opacity-50"
-                  : "cursor-pointer"
+                  : "cursor-pointer rounded-lg hover:bg-muted"
               }
             />
           </PaginationItem>
@@ -59,7 +59,7 @@ export default function Pagination({
                 <PaginationLink
                   onClick={() => handlePageChange(pageNumber as number)}
                   isActive={pageNumber === page}
-                  className="cursor-pointer"
+                  className={pageNumber === page ? "pointer-events-none rounded-lg shadow-sm" : "cursor-pointer rounded-lg hover:bg-muted"}
                 >
                   {pageNumber}
                 </PaginationLink>
@@ -74,7 +74,7 @@ export default function Pagination({
               className={
                 !hasNextPage
                   ? "pointer-events-none opacity-50"
-                  : "cursor-pointer"
+                  : "cursor-pointer rounded-lg hover:bg-muted"
               }
             />
           </PaginationItem>
