@@ -36,9 +36,8 @@ web/src/components/global/InputField.tsx
 web/src/components/global/DatePickerField.tsx
 web/src/components/global/UserMenu.tsx
 web/src/components/global/Pagination.tsx
-web/src/components/global/SkillItem.tsx
 web/src/components/global/CategorySidebar.tsx
-web/src/components/global/SkillsList.tsx
+web/src/components/global/TableCell.tsx
 web/src/components/svg/Loader.tsx
 web/src/components/ui/alert-dialog.tsx
 web/src/components/ui/avatar.tsx
@@ -63,4 +62,10 @@ web/src/components/ui/tooltip.tsx
 web/src/components/ui/select.tsx
 web/src/components/ui/collapsible.tsx
 web/src/components/ui/pagination.tsx
-web/src/components/hr-admin/SkillDialog.tsx
+web/src/components/ui/table.tsx
+web/src/components/ui/data-table.tsx
+web/src/components/hr-admin/skills/SkillDialog.tsx
+web/src/components/hr-admin/skills/columns.tsx
+web/src/components/hr-admin/skills/SkillsTable.tsx
+web/src/components/hr-admin/skills/SkillsManagementView.tsx
+web/src/components/hr-admin/CategorizedResourceLayout.tsx
