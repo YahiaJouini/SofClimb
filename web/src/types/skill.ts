@@ -6,4 +6,5 @@ export type Skill = {
   name: string
   category_id: Category["id"]
   created_by_role: SystemRole
+  created_at: string
 }
