@@ -1,9 +1,7 @@
 from datetime import datetime
-import uuid
-from typing import TYPE_CHECKING, List
-from sqlalchemy import String, Text, UUID, TIMESTAMP, func
+from typing import TYPE_CHECKING
+from sqlalchemy import String, Text, TIMESTAMP, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from typing import Optional
 
 from ..database import Base
 
@@ -14,20 +12,18 @@ if TYPE_CHECKING:
 class Position(Base):
     __tablename__ = "positions"
 
-    id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
-    )
+    slug: Mapped[str] = mapped_column(String(255), primary_key=True)
     title: Mapped[str] = mapped_column(String(255), nullable=False)
-    description: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         TIMESTAMP(timezone=True), server_default=func.now()
     )
 
-    current_collaborators: Mapped[List["Collaborator"]] = relationship(
+    current_collaborators: Mapped[list["Collaborator"]] = relationship(
         back_populates="current_position",
         foreign_keys="Collaborator.current_position_id",
         lazy="raise",
     )
-    position_history_entries: Mapped[List["CollaboratorPosition"]] = relationship(
+    position_history_entries: Mapped[list["CollaboratorPosition"]] = relationship(
         back_populates="position", lazy="raise"
     )

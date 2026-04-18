@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import jwt
 from pwdlib import PasswordHash
 from pwdlib.hashers.argon2 import Argon2Hasher
@@ -35,7 +35,7 @@ def verify_password(plain: str, hashed: str) -> bool:
 
 
 def generate_token(user: User, token_type: TokenType) -> str:
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc)
 
     if token_type == TokenType.REFRESH_TOKEN:
         expire = timedelta(days=30)
@@ -56,7 +56,7 @@ def generate_token(user: User, token_type: TokenType) -> str:
     payload["user_id"] = str(payload["user_id"])
     payload["iat"] = int(payload["iat"].timestamp())
     payload["exp"] = int(payload["exp"].timestamp())
-    
+
     token = jwt.encode(payload, secret, algorithm=settings.ALGORITHM)
     return token
 

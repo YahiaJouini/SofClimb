@@ -1,5 +1,5 @@
 from datetime import date
-from typing import TYPE_CHECKING, Optional
+from typing import TYPE_CHECKING
 import uuid
 from sqlalchemy import String, Date, ForeignKey, CheckConstraint, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -8,12 +8,13 @@ from ..database import Base
 if TYPE_CHECKING:
     from .collaborator import Collaborator
 
+
 class Certification(Base):
     __tablename__ = "certifications"
     __table_args__ = (
         CheckConstraint(
             "issue_date <= expiration_date OR expiration_date IS NULL",
-            name="ck_cert_dates"
+            name="ck_cert_dates",
         ),
     )
 
@@ -26,8 +27,10 @@ class Certification(Base):
     title: Mapped[str] = mapped_column(String(255), nullable=False)
     issuer: Mapped[str] = mapped_column(String(255), nullable=False)
     issue_date: Mapped[date] = mapped_column(Date, nullable=False)
-    expiration_date: Mapped[Optional[date]] = mapped_column(Date, nullable=True)
-    credential_url: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
-    document_url: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    expiration_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    credential_url: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    document_url: Mapped[str | None] = mapped_column(String(255), nullable=True)
 
-    collaborator: Mapped["Collaborator"] = relationship(back_populates="certifications", lazy="raise")
+    collaborator: Mapped["Collaborator"] = relationship(
+        back_populates="certifications", lazy="raise"
+    )

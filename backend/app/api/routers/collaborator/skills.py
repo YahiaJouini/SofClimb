@@ -37,19 +37,19 @@ async def add_skills(
     claims: Claims = Depends(require_auth()),
     service: CollaboratorSkillsService = Depends(get_collaborator_skills_service),
 ):
-    skills = await service.add_skills(claims.user_id, payload.skill_ids)
+    skills = await service.add_skills(claims.user_id, payload.skill_slugs)
     return ResponseSchema(data=skills, message="Skills added successfully")
 
 
-@router.patch("/{skill_id}", response_model=ResponseSchema[UserSkillOut])
+@router.patch("/{skill_slug}", response_model=ResponseSchema[UserSkillOut])
 async def update_skill_proficiency(
-    skill_id: int,
+    skill_slug: str,
     payload: UpdateProficiencyRequest,
     claims: Claims = Depends(require_auth()),
     service: CollaboratorSkillsService = Depends(get_collaborator_skills_service),
 ):
     skill = await service.update_proficiency(
-        claims.user_id, skill_id, payload.proficiency_level
+        claims.user_id, skill_slug, payload.proficiency_level
     )
     return ResponseSchema(data=skill, message="Skill proficiency updated successfully")
 
@@ -60,5 +60,5 @@ async def remove_skills(
     claims: Claims = Depends(require_auth()),
     service: CollaboratorSkillsService = Depends(get_collaborator_skills_service),
 ):
-    await service.remove_skills(claims.user_id, payload.skill_ids)
+    await service.remove_skills(claims.user_id, payload.skill_slugs)
     return ResponseSchema(data=None, message="Skills removed successfully")

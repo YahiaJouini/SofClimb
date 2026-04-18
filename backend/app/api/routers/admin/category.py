@@ -28,13 +28,13 @@ async def create_category(
     return ResponseSchema(data=category, message="Category created successfully")
 
 
-@router.patch("/{category_id}", response_model=ResponseSchema[CategoryOut])
+@router.patch("/{category_slug}", response_model=ResponseSchema[CategoryOut])
 async def update_category(
-    category_id: int,
+    category_slug: str,
     payload: CategoryUpdate,
     service: AdminCategoryService = Depends(get_admin_category_service),
 ):
-    category = await service.update_category(category_id, payload)
+    category = await service.update_category(category_slug, payload)
     return ResponseSchema(data=category, message="Category updated successfully")
 
 
