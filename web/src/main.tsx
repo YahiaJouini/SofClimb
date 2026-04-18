@@ -5,7 +5,10 @@ import { RouterProvider, createRouter } from "@tanstack/react-router"
 import { routeTree } from "./routeTree.gen"
 import "./index.css"
 
-const router = createRouter({ routeTree })
+const router = createRouter({
+  routeTree,
+  defaultPendingMs: 0,
+})
 
 declare module "@tanstack/react-router" {
   interface Register {

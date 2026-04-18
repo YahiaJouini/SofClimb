@@ -1,11 +1,10 @@
+import { TABLE_PAGE_SIZE } from "@/config/constants"
 import type { Category } from "@/types/category"
 import { z } from "zod"
 
-export const PAGE_SIZE = 10
-
 export const paginationSchema = z.object({
   page: z.coerce.number().catch(1).default(1),
-  size: z.coerce.number().catch(PAGE_SIZE).default(PAGE_SIZE),
+  size: z.coerce.number().catch(TABLE_PAGE_SIZE).default(TABLE_PAGE_SIZE),
 }) satisfies z.ZodType<{
   page: number
   size: number

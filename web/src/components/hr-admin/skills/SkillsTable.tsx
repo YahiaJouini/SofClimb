@@ -33,7 +33,7 @@ export function SkillsTable({
 
   if (isLoading) {
     return (
-      <div className="flex flex-1 flex-col items-center justify-center gap-3 text-muted-foreground">
+      <div className="text-muted-foreground flex flex-1 flex-col items-center justify-center gap-3">
         <Loader />
         <span className="text-xs">Loading skills...</span>
       </div>
@@ -42,7 +42,7 @@ export function SkillsTable({
 
   if (isError) {
     return (
-      <div className="flex flex-1 flex-col items-center justify-center gap-2 text-destructive">
+      <div className="text-destructive flex flex-1 flex-col items-center justify-center gap-2">
         <AlertCircle className="h-6 w-6" />
         <span className="text-sm font-medium">Failed to load skills.</span>
       </div>
@@ -52,12 +52,12 @@ export function SkillsTable({
   if (!data?.items || data.items.length === 0) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-3">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted">
-          <Inbox className="h-6 w-6 text-muted-foreground" />
+        <div className="bg-muted flex h-12 w-12 items-center justify-center rounded-full">
+          <Inbox className="text-muted-foreground h-6 w-6" />
         </div>
         <div className="text-center">
-          <p className="text-sm font-semibold text-foreground">No skills yet</p>
-          <p className="mt-0.5 text-xs text-muted-foreground">
+          <p className="text-foreground text-sm font-semibold">No skills yet</p>
+          <p className="text-muted-foreground mt-0.5 text-xs">
             Add the first skill to this category.
           </p>
         </div>
@@ -86,7 +86,6 @@ export function SkillsTable({
         />
       </div>
 
-      {/* ── Single row delete confirm ─────────────────────────────────── */}
       <ConfirmDialog
         open={pendingDeleteId !== null}
         onOpenChange={(open) => !open && setPendingDeleteId(null)}
@@ -100,8 +99,6 @@ export function SkillsTable({
           }
         }}
       />
-
-
     </>
   )
 }

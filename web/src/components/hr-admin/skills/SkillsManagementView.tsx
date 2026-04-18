@@ -21,6 +21,7 @@ import type { SystemRole } from "@/types/user"
 import type { BaseTableMeta } from "@/types/global"
 import { SkillsTable } from "./SkillsTable"
 import type { SkillsFiltersType } from "@/schema/filters"
+import { toast } from "sonner"
 
 type Props = {
   role: SystemRole
@@ -61,7 +62,12 @@ export default function SkillsManagementView({ role, search }: Props) {
     onEdit: setEditingSkill,
   }
 
-  if (catLoading) return <Loader />
+  if (catLoading)
+    return (
+      <div className="h-screen-area flex-center">
+        <Loader />
+      </div>
+    )
 
   return (
     <CategorizedResourceLayout
@@ -89,16 +95,32 @@ export default function SkillsManagementView({ role, search }: Props) {
           params={search}
           paginateFn={(page) => updateSearch({ page })}
           tableMeta={tableMeta}
-          onDeleteSkill={async (id) => { await deleteSkill(id) }}
+          onDeleteSkill={async (id) => {
+            const toastId = toast.loading("Deleting skill...")
+            try {
+              await deleteSkill(id)
+              toast.success("Skill deleted!", { id: toastId })
+            } catch (err: any) {
+              toast.error(
+                err?.response.data.message ?? "Failed to delete skill.",
+                {
+                  id: toastId,
+                },
+              )
+            }
+          }}
         />
       ) : (
         <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
-          <div className="bg-muted flex h-16 w-16 items-center justify-center rounded-full mb-4">
+          <div className="bg-muted mb-4 flex h-16 w-16 items-center justify-center rounded-full">
             <Layers className="text-muted-foreground h-8 w-8" />
           </div>
-          <h3 className="text-foreground text-lg font-semibold tracking-tight">No Category Selected</h3>
-          <p className="text-muted-foreground mt-1 max-w-[280px] text-sm">
-            Please choose a category from the sidebar to view or manage its associated skills.
+          <h3 className="text-foreground text-lg font-semibold tracking-tight">
+            No Category Selected
+          </h3>
+          <p className="text-muted-foreground mt-1 max-w-70 text-sm">
+            Please choose a category from the sidebar to view or manage its
+            associated skills.
           </p>
         </div>
       )}
