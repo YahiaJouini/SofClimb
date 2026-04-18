@@ -1,6 +1,8 @@
 import { useState } from "react"
 import { useNavigate } from "@tanstack/react-router"
-import { Plus } from "lucide-react"
+import { Plus, Layers } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
 
 import Loader from "@/components/svg/Loader"
 import CategorySidebar from "@/components/global/CategorySidebar"
@@ -64,9 +66,7 @@ export default function SkillsManagementView({ role, search }: Props) {
 
   return (
     <CategorizedResourceLayout
-      headerTitle={
-        search.categoryId ? "Skills Management" : "Select a category"
-      }
+      headerTitle="Skills Management"
       sidebar={
         <CategorySidebar
           items={categories ?? []}
@@ -75,14 +75,14 @@ export default function SkillsManagementView({ role, search }: Props) {
         />
       }
       headerAction={
-        <button
+        <Button
           disabled={!search.categoryId}
           onClick={() => setIsCreating(true)}
-          className="rounded-lg bg-blue-600 px-4 py-2 text-white disabled:opacity-50"
+          className="shadow-sm transition-all hover:shadow-md"
         >
-          <Plus className="mr-2 inline h-4 w-4" />
+          <Plus className="mr-2 h-4 w-4" />
           Add Skill
-        </button>
+        </Button>
       }
     >
       {search.categoryId ? (
@@ -92,8 +92,14 @@ export default function SkillsManagementView({ role, search }: Props) {
           tableMeta={tableMeta}
         />
       ) : (
-        <div className="flex-center text-muted-foreground h-full">
-          Select a category to view skills
+        <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
+          <div className="bg-muted flex h-16 w-16 items-center justify-center rounded-full mb-4">
+            <Layers className="text-muted-foreground h-8 w-8" />
+          </div>
+          <h3 className="text-foreground text-lg font-semibold tracking-tight">No Category Selected</h3>
+          <p className="text-muted-foreground mt-1 max-w-[280px] text-sm">
+            Please choose a category from the sidebar to view or manage its associated skills.
+          </p>
         </div>
       )}
 
