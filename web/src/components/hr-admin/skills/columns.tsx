@@ -1,5 +1,12 @@
 import type { ColumnDef } from "@tanstack/react-table"
-import { MoreHorizontal, Pencil, Trash2, Lock, ShieldCheck, User } from "lucide-react"
+import {
+  MoreHorizontal,
+  Pencil,
+  Trash2,
+  Lock,
+  ShieldCheck,
+  User,
+} from "lucide-react"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Button } from "@/components/ui/button"
 import {
@@ -14,10 +21,8 @@ import { getTableMeta } from "@/lib/table"
 import { TableCell } from "@/components/global/TableCell"
 
 export const columns: ColumnDef<Skill>[] = [
-  // ── Row selection ──────────────────────────────────────────────────────
   {
     id: "select",
-    // Header checkbox: select-all / deselect-all
     header: ({ table }) => (
       <div className="flex items-center px-1">
         <Checkbox
@@ -53,7 +58,7 @@ export const columns: ColumnDef<Skill>[] = [
     cell: ({ row }) => {
       const isManagedByAdmin = row.original.created_by_role === "ADMIN"
       return (
-        <TableCell className="font-medium text-foreground">
+        <TableCell className="text-foreground font-medium">
           <div className="flex items-center gap-2">
             {row.original.name}
             {isManagedByAdmin && (
@@ -65,7 +70,6 @@ export const columns: ColumnDef<Skill>[] = [
     },
   },
 
-  // ── Ownership ──────────────────────────────────────────────────────────
   {
     accessorKey: "created_by_role",
     header: "Ownership",
@@ -76,11 +80,15 @@ export const columns: ColumnDef<Skill>[] = [
         <TableCell>
           <span
             className={`inline-flex items-center gap-1.5 rounded px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${isAdmin
-              ? "bg-blue-50 text-blue-700 ring-blue-600/20 dark:bg-blue-500/10 dark:text-blue-400 dark:ring-blue-500/20"
-              : "bg-muted text-muted-foreground ring-border"
+                ? "bg-blue-50 text-blue-700 ring-blue-600/20 dark:bg-blue-500/10 dark:text-blue-400 dark:ring-blue-500/20"
+                : "bg-muted text-muted-foreground ring-border"
               }`}
           >
-            {isAdmin ? <ShieldCheck className="h-3 w-3" /> : <User className="h-3 w-3" />}
+            {isAdmin ? (
+              <ShieldCheck className="h-3 w-3" />
+            ) : (
+              <User className="h-3 w-3" />
+            )}
             {role}
           </span>
         </TableCell>
@@ -88,7 +96,6 @@ export const columns: ColumnDef<Skill>[] = [
     },
   },
 
-  // ── Created at ─────────────────────────────────────────────────────────
   {
     accessorKey: "created_at",
     header: "Added",
@@ -100,21 +107,21 @@ export const columns: ColumnDef<Skill>[] = [
       }).format(new Date(row.original.created_at))
 
       return (
-        <TableCell className="text-sm text-muted-foreground tabular-nums">
+        <TableCell className="text-muted-foreground text-sm tabular-nums">
           {formatted}
         </TableCell>
       )
     },
   },
 
-  // ── Actions ────────────────────────────────────────────────────────────
   {
     id: "actions",
     header: () => <div className="text-right">Actions</div>,
     cell: ({ row, table }) => {
       const skill = row.original
       const meta = getTableMeta(table)
-      const isRestricted = meta.userRole === "HR" && skill.created_by_role === "ADMIN"
+      const isRestricted =
+        meta.userRole === "HR" && skill.created_by_role === "ADMIN"
 
       return (
         <TableCell align="right" truncate={false}>
@@ -123,7 +130,7 @@ export const columns: ColumnDef<Skill>[] = [
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-7 w-7 text-muted-foreground hover:text-foreground"
+                className="text-muted-foreground hover:text-foreground h-7 w-7"
               >
                 <span className="sr-only">Open menu</span>
                 <MoreHorizontal className="h-4 w-4" />
@@ -131,7 +138,7 @@ export const columns: ColumnDef<Skill>[] = [
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-36">
               <DropdownMenuItem
-                disabled={isRestricted}
+                disabled={!isRestricted}
                 onClick={() => meta.onEdit?.(skill)}
               >
                 <Pencil className="mr-2 h-3.5 w-3.5" />
@@ -139,8 +146,7 @@ export const columns: ColumnDef<Skill>[] = [
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
-                disabled={isRestricted}
-                // Note: onDelete is intercepted at SkillsTable level to show ConfirmDialog
+                disabled={!isRestricted}
                 onClick={() => meta.onDelete?.(skill.id)}
                 className="text-destructive focus:text-destructive focus:bg-destructive/10"
               >
@@ -148,7 +154,7 @@ export const columns: ColumnDef<Skill>[] = [
                 Delete
               </DropdownMenuItem>
               {isRestricted && (
-                <p className="px-2 py-1.5 text-[10px] text-muted-foreground italic">
+                <p className="text-muted-foreground px-2 py-1.5 text-[10px] italic">
                   Admin-owned skill
                 </p>
               )}
