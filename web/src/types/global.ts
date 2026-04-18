@@ -32,5 +32,6 @@ export type QueryKeyFactory<TId = UUID> = {
 export interface BaseTableMeta<TData> {
   userRole?: SystemRole
   onEdit?: (item: TData) => void
-  onDelete?: (id: number) => void
+  onDelete?: (id: number) => Promise<void> | void
+  onDeleteMany?: (ids: number[]) => Promise<void> | void
 }

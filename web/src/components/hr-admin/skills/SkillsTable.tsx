@@ -1,7 +1,8 @@
+import { useState } from "react"
 import { useCategorySkills } from "@/hooks/query/useCategory"
 import { DataTable } from "@/components/ui/data-table"
 import { columns } from "./columns"
-import Pagination from "@/components/global/Pagination"
+import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import Loader from "@/components/svg/Loader"
 import { AlertCircle, Inbox } from "lucide-react"
 
@@ -12,14 +13,18 @@ import type { SkillsFiltersType } from "@/schema/filters"
 type Props = {
   params: SkillsFiltersType
   paginateFn: (page: number) => void
-  tableMeta: BaseTableMeta<Skill>
+  tableMeta: Omit<BaseTableMeta<Skill>, "onDelete">
+  onDeleteSkill: (id: number) => Promise<void>
 }
 
 export function SkillsTable({
   params: { categoryId, page, size },
   paginateFn,
   tableMeta,
+  onDeleteSkill,
 }: Props) {
+  const [pendingDeleteId, setPendingDeleteId] = useState<number | null>(null)
+
   const { data, isLoading, isError } = useCategorySkills({
     categoryId,
     page,
@@ -52,35 +57,51 @@ export function SkillsTable({
         </div>
         <div className="text-center">
           <p className="text-sm font-semibold text-foreground">No skills yet</p>
-          <p className="mt-0.5 text-xs text-muted-foreground">Add the first skill to this category.</p>
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            Add the first skill to this category.
+          </p>
         </div>
       </div>
     )
   }
 
+  const meta: BaseTableMeta<Skill> = {
+    ...tableMeta,
+    onDelete: (id) => setPendingDeleteId(id),
+  }
+
+  const isAdmin = tableMeta.userRole === "ADMIN"
+
   return (
     <>
-      {/* DataTable fills the card — it handles its own toolbar + table scroll internally */}
       <div className="flex-1 overflow-hidden">
         <DataTable
           columns={columns}
-          data={data.items}
-          meta={tableMeta}
+          paginatedData={data}
+          meta={meta}
+          onPageChange={paginateFn}
           searchColumn="name"
           searchPlaceholder="Search skills..."
+          enableRowSelection={isAdmin}
         />
       </div>
 
-      {/* Pagination — pinned footer row inside the card */}
-      <div className="shrink-0 border-t border-border px-4 py-3">
-        <Pagination
-          page={data.page}
-          pages={data.pages}
-          hasNextPage={data.page < data.pages}
-          hasPrevPage={data.page > 1}
-          onPageChange={paginateFn}
-        />
-      </div>
+      {/* ── Single row delete confirm ─────────────────────────────────── */}
+      <ConfirmDialog
+        open={pendingDeleteId !== null}
+        onOpenChange={(open) => !open && setPendingDeleteId(null)}
+        title="Delete skill?"
+        description="This will permanently remove the skill from this category. This action cannot be undone."
+        confirmText="Delete"
+        onConfirm={async () => {
+          if (pendingDeleteId !== null) {
+            await onDeleteSkill(pendingDeleteId)
+            setPendingDeleteId(null)
+          }
+        }}
+      />
+
+
     </>
   )
 }
