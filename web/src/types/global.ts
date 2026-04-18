@@ -1,3 +1,5 @@
+import type { SystemRole } from "./user"
+
 export type ApiResponse<T = unknown> = {
   success: boolean
   message: string
@@ -25,4 +27,10 @@ export type QueryKeyFactory<TId = UUID> = {
   all: readonly unknown[]
   list: (params?: unknown) => readonly unknown[]
   detail: (id: TId) => readonly unknown[]
+}
+
+export interface BaseTableMeta<TData> {
+  userRole?: SystemRole
+  onEdit?: (item: TData) => void
+  onDelete?: (id: number) => void
 }

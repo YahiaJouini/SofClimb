@@ -10,127 +10,109 @@
   --topbar-height: 3.5rem;
   --main-padding: 1.5rem;
 
-  /* Orange Group / light */
+  /* Modern Monochrome - Light */
   --background: 0 0% 100%;
-  --foreground: 0 0% 0%;
+  --foreground: 240 10% 3.9%;
 
   --card: 0 0% 100%;
-  --card-foreground: 0 0% 0%;
+  --card-foreground: 240 10% 3.9%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 0 0% 0%;
+  --popover-foreground: 240 10% 3.9%;
 
-  /* Orange brand */
-  --primary: 28 100% 50%;
-  /* #ff7900 */
-  --primary-foreground: 0 0% 100%;
+  --primary: 240 5.9% 10%;
+  --primary-foreground: 0 0% 98%;
 
-  /* Neutral support */
-  --secondary: 0 0% 93%;
-  /* #eeeeee */
-  --secondary-foreground: 0 0% 20%;
-  /* #333333 */
+  --secondary: 240 4.8% 95.9%;
+  --secondary-foreground: 240 5.9% 10%;
 
-  --muted: 0 0% 96%;
-  /* very light neutral */
-  --muted-foreground: 0 0% 30%;
-  /* #4d4d4d */
+  --muted: 240 4.8% 95.9%;
+  --muted-foreground: 240 3.8% 46.1%;
 
-  /* Soft orange accent, not loud */
-  --accent: 28 100% 95%;
-  --accent-foreground: 28 100% 40%;
+  --accent: 240 4.8% 95.9%;
+  --accent-foreground: 240 5.9% 10%;
 
-  --destructive: 14 82% 44%;
-  /* close to Orange functional red */
-  --destructive-foreground: 0 0% 100%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
 
-  --border: 0 0% 80%;
-  --input: 210 15% 92%;
-  --ring: 28 100% 50%;
-  /* #ff7900 */
+  /* Borders: Hardened from 90% to 82% for visibility */
+  --border: 240 5% 82%;
+  --input: 240 5% 82%;
+  --ring: 240 5.9% 10%;
 
-  --chart-1: 28 100% 50%;
-  /* orange */
-  --chart-2: 198 76% 60%;
-  /* supporting blue */
-  --chart-3: 48 100% 50%;
-  /* yellow */
-  --chart-4: 146 46% 53%;
-  /* green */
-  --chart-5: 270 49% 68%;
-  /* supporting purple */
+  --chart-1: 240 5.9% 10%;
+  --chart-2: 240 3.8% 46.1%;
+  --chart-3: 221 83% 53%;
+  --chart-4: 240 5% 64.9%;
+  --chart-5: 240 5.9% 90%;
 
-  --sidebar: 0 0% 100%;
-  --sidebar-foreground: 0 0% 0%;
-  --sidebar-primary: 28 100% 50%;
-  --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 28 100% 95%;
-  --sidebar-accent-foreground: 28 100% 40%;
-  --sidebar-border: 0 0% 87%;
-  --sidebar-ring: 28 100% 50%;
+  --sidebar: 0 0% 98%;
+  --sidebar-foreground: 240 5.3% 26.1%;
+  --sidebar-primary: 240 5.9% 10%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 240 4.8% 95.9%;
+  --sidebar-accent-foreground: 240 5.9% 10%;
+  --sidebar-border: 220 13% 88%;
+  --sidebar-ring: 240 5.9% 10%;
 
-  /* Custom app vars */
   --mainBg: 0 0% 100%;
-  --lightBg: 0 0% 96%;
-  --theme: 28 100% 50%;
-  --mainText: 0 0% 0%;
-  --inputBg: 0 0% 87%;
+  --lightBg: 240 4.8% 95.9%;
+  --theme: 240 5.9% 10%;
+  --mainText: 240 10% 3.9%;
+  --inputBg: 0 0% 100%;
 }
 
 .dark {
-  /* Orange Group / dark */
-  --background: 0 0% 0%;
-  --foreground: 0 0% 100%;
+  /* Industrial Dark */
+  --background: 240 10% 3.9%;
+  --foreground: 0 0% 98%;
 
-  --card: 0 0% 10%;
-  --card-foreground: 0 0% 100%;
+  --card: 240 10% 3.9%;
+  --card-foreground: 0 0% 98%;
 
-  --popover: 0 0% 10%;
-  --popover-foreground: 0 0% 100%;
+  --popover: 240 10% 3.9%;
+  --popover-foreground: 0 0% 98%;
 
-  /* Slightly more accessible orange for dark mode */
-  --primary: 28 89% 47%;
-  /* approx #f16e00 */
-  --primary-foreground: 0 0% 100%;
+  --primary: 0 0% 98%;
+  --primary-foreground: 240 5.9% 10%;
 
-  --secondary: 0 0% 20%;
-  /* #333333 */
-  --secondary-foreground: 0 0% 100%;
+  --secondary: 240 3.7% 15.9%;
+  --secondary-foreground: 0 0% 98%;
 
-  --muted: 0 0% 16%;
-  --muted-foreground: 0 0% 85%;
+  --muted: 240 3.7% 15.9%;
+  --muted-foreground: 240 5% 64.9%;
 
-  --accent: 28 35% 16%;
-  --accent-foreground: 28 100% 62%;
+  --accent: 240 3.7% 15.9%;
+  --accent-foreground: 0 0% 98%;
 
-  --destructive: 14 82% 44%;
-  --destructive-foreground: 0 0% 100%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
 
-  --border: 0 0% 30%;
-  --input: 0 0% 30%;
-  --ring: 28 100% 50%;
+  /* Borders: Hardened from 15.9% to 26% for visibility against background */
+  --border: 240 5% 26%;
+  --input: 240 5% 26%;
+  --ring: 240 4.9% 83.9%;
 
-  --chart-1: 28 100% 50%;
-  --chart-2: 198 76% 60%;
-  --chart-3: 48 100% 50%;
-  --chart-4: 146 46% 53%;
-  --chart-5: 270 49% 68%;
+  --chart-1: 0 0% 98%;
+  --chart-2: 240 5% 64.9%;
+  --chart-3: 217 91% 60%;
+  --chart-4: 240 3.7% 15.9%;
+  --chart-5: 240 3.8% 46.1%;
 
-  --sidebar: 0 0% 8%;
-  --sidebar-foreground: 0 0% 100%;
-  --sidebar-primary: 28 100% 50%;
-  --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 28 35% 16%;
-  --sidebar-accent-foreground: 28 100% 62%;
-  --sidebar-border: 0 0% 24%;
-  --sidebar-ring: 28 100% 50%;
+  --sidebar: 240 5.9% 10%;
+  --sidebar-foreground: 240 4.8% 95.9%;
+  --sidebar-primary: 0 0% 98%;
+  --sidebar-primary-foreground: 240 5.9% 10%;
+  --sidebar-accent: 240 3.7% 15.9%;
+  --sidebar-accent-foreground: 0 0% 98%;
+  --sidebar-border: 240 5% 22%;
+  --sidebar-ring: 240 4.9% 83.9%;
 
-  /* Custom app vars */
-  --mainBg: 0 0% 0%;
-  --lightBg: 0 0% 10%;
-  --theme: 28 100% 50%;
-  --mainText: 0 0% 100%;
-  --inputBg: 0 0% 24%;
+  --mainBg: 240 10% 3.9%;
+  --lightBg: 240 5.9% 10%;
+  --theme: 0 0% 98%;
+  --mainText: 0 0% 98%;
+  --inputBg: 240 3.7% 15.9%;
 }
 
 @theme inline {
@@ -176,7 +158,6 @@
   --color-mainText: hsl(var(--mainText));
   --color-inputBg: hsl(var(--inputBg));
 
-  /* Enhanced Shadows */
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
@@ -193,11 +174,9 @@
   * {
     @apply border-border outline-ring/50;
   }
-
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
   }
-
   button {
     @apply cursor-pointer;
   }
@@ -207,45 +186,32 @@
   .text-balance {
     text-wrap: balance;
   }
-
   .flex-center {
     @apply flex items-center justify-center;
   }
-
   .wrapper {
     @apply mx-auto w-[95%] md:w-[90%] 2xl:w-[80%];
   }
-
   .vertical-align {
     @apply flex items-center gap-3;
   }
-
   .h-screen-topbar {
     height: calc(100dvh - var(--topbar-height));
   }
-
-  /* Max-height of screen minus the topbar */
   .max-h-screen-topbar {
     max-height: calc(100dvh - var(--topbar-height));
   }
-
-  /* Padding-top equivalent to topbar height */
   .pt-topbar {
     padding-top: var(--topbar-height);
   }
-
   .h-content-area {
     height: calc(100dvh - var(--topbar-height) - (var(--main-padding) * 2));
   }
 }
 
-input:-webkit-autofill,
-input:-webkit-autofill:hover,
-input:-webkit-autofill:focus,
-input:-webkit-autofill:active {
-  -webkit-background-clip: var(--color-mainText);
-  -webkit-text-fill-color: var(--color-mainText);
-  transition: background-color 5000s ease-in-out 0s;
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0px 1000px hsl(var(--background)) inset;
+  -webkit-text-fill-color: hsl(var(--foreground));
 }
 
 [data-sonner-toast][data-type="loading"] {
