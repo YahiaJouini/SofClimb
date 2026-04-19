@@ -6,19 +6,18 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
+import { useCategories } from "@/hooks/query/useCategory"
+import Loader from "@/components/svg/Loader"
 import type { CategoryTree } from "@/types/category"
 
 type Props = {
-  items: CategoryTree[]
   onSelect: (item: CategoryTree) => void
   selectedSlug: CategoryTree["slug"] | null
 }
 
-export default function CategorySidebar({
-  items,
-  selectedSlug,
-  onSelect,
-}: Props) {
+export default function CategorySidebar({ selectedSlug, onSelect }: Props) {
+  const { data: items, isLoading } = useCategories({ count: true })
+
   return (
     <div className="flex h-full flex-col">
       {/* Sidebar header — matches topbar height */}
@@ -30,17 +29,27 @@ export default function CategorySidebar({
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto p-3">
-        <div className="space-y-0.5">
-          {items.map((item) => (
-            <SidebarItem
-              key={item.id}
-              item={item}
-              level={0}
-              selectedSlug={selectedSlug}
-              onSelect={onSelect}
-            />
-          ))}
-        </div>
+        {isLoading ? (
+          <div className="flex-center py-8">
+            <Loader />
+          </div>
+        ) : !items || items.length === 0 ? (
+          <p className="text-muted-foreground px-2 py-4 text-center text-xs">
+            No categories found.
+          </p>
+        ) : (
+          <div className="space-y-0.5">
+            {items.map((item) => (
+              <SidebarItem
+                key={item.id}
+                item={item}
+                level={0}
+                selectedSlug={selectedSlug}
+                onSelect={onSelect}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   )

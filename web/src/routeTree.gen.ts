@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProtectedHrRouteImport } from './routes/_protected/_hr'
 import { Route as ProtectedCollaboratorRouteImport } from './routes/_protected/_collaborator'
+import { Route as ProtectedAdminRouteImport } from './routes/_protected/_admin'
 import { Route as AuthSignInRouteImport } from './routes/_auth/sign-in'
 import { Route as AuthOnboardingRouteImport } from './routes/_auth/onboarding'
 import { Route as ProtectedHrHrUsersRouteImport } from './routes/_protected/_hr/hr/users'
@@ -22,6 +23,7 @@ import { Route as ProtectedHrHrSkillsRouteImport } from './routes/_protected/_hr
 import { Route as ProtectedHrHrOverviewRouteImport } from './routes/_protected/_hr/hr/overview'
 import { Route as ProtectedCollaboratorCollaboratorProfileRouteImport } from './routes/_protected/_collaborator/collaborator/profile'
 import { Route as ProtectedCollaboratorCollaboratorOverviewRouteImport } from './routes/_protected/_collaborator/collaborator/overview'
+import { Route as ProtectedAdminAdminSkillsRouteImport } from './routes/_protected/_admin/admin/skills'
 
 const UnauthorizedRoute = UnauthorizedRouteImport.update({
   id: '/unauthorized',
@@ -47,6 +49,10 @@ const ProtectedHrRoute = ProtectedHrRouteImport.update({
 } as any)
 const ProtectedCollaboratorRoute = ProtectedCollaboratorRouteImport.update({
   id: '/_collaborator',
+  getParentRoute: () => ProtectedRoute,
+} as any)
+const ProtectedAdminRoute = ProtectedAdminRouteImport.update({
+  id: '/_admin',
   getParentRoute: () => ProtectedRoute,
 } as any)
 const AuthSignInRoute = AuthSignInRouteImport.update({
@@ -86,12 +92,19 @@ const ProtectedCollaboratorCollaboratorOverviewRoute =
     path: '/collaborator/overview',
     getParentRoute: () => ProtectedCollaboratorRoute,
   } as any)
+const ProtectedAdminAdminSkillsRoute =
+  ProtectedAdminAdminSkillsRouteImport.update({
+    id: '/admin/skills',
+    path: '/admin/skills',
+    getParentRoute: () => ProtectedAdminRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/unauthorized': typeof UnauthorizedRoute
   '/onboarding': typeof AuthOnboardingRoute
   '/sign-in': typeof AuthSignInRoute
+  '/admin/skills': typeof ProtectedAdminAdminSkillsRoute
   '/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
   '/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
   '/hr/overview': typeof ProtectedHrHrOverviewRoute
@@ -103,6 +116,7 @@ export interface FileRoutesByTo {
   '/unauthorized': typeof UnauthorizedRoute
   '/onboarding': typeof AuthOnboardingRoute
   '/sign-in': typeof AuthSignInRoute
+  '/admin/skills': typeof ProtectedAdminAdminSkillsRoute
   '/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
   '/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
   '/hr/overview': typeof ProtectedHrHrOverviewRoute
@@ -117,8 +131,10 @@ export interface FileRoutesById {
   '/unauthorized': typeof UnauthorizedRoute
   '/_auth/onboarding': typeof AuthOnboardingRoute
   '/_auth/sign-in': typeof AuthSignInRoute
+  '/_protected/_admin': typeof ProtectedAdminRouteWithChildren
   '/_protected/_collaborator': typeof ProtectedCollaboratorRouteWithChildren
   '/_protected/_hr': typeof ProtectedHrRouteWithChildren
+  '/_protected/_admin/admin/skills': typeof ProtectedAdminAdminSkillsRoute
   '/_protected/_collaborator/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
   '/_protected/_collaborator/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
   '/_protected/_hr/hr/overview': typeof ProtectedHrHrOverviewRoute
@@ -132,6 +148,7 @@ export interface FileRouteTypes {
     | '/unauthorized'
     | '/onboarding'
     | '/sign-in'
+    | '/admin/skills'
     | '/collaborator/overview'
     | '/collaborator/profile'
     | '/hr/overview'
@@ -143,6 +160,7 @@ export interface FileRouteTypes {
     | '/unauthorized'
     | '/onboarding'
     | '/sign-in'
+    | '/admin/skills'
     | '/collaborator/overview'
     | '/collaborator/profile'
     | '/hr/overview'
@@ -156,8 +174,10 @@ export interface FileRouteTypes {
     | '/unauthorized'
     | '/_auth/onboarding'
     | '/_auth/sign-in'
+    | '/_protected/_admin'
     | '/_protected/_collaborator'
     | '/_protected/_hr'
+    | '/_protected/_admin/admin/skills'
     | '/_protected/_collaborator/collaborator/overview'
     | '/_protected/_collaborator/collaborator/profile'
     | '/_protected/_hr/hr/overview'
@@ -216,6 +236,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedCollaboratorRouteImport
       parentRoute: typeof ProtectedRoute
     }
+    '/_protected/_admin': {
+      id: '/_protected/_admin'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof ProtectedAdminRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
     '/_auth/sign-in': {
       id: '/_auth/sign-in'
       path: '/sign-in'
@@ -265,6 +292,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedCollaboratorCollaboratorOverviewRouteImport
       parentRoute: typeof ProtectedCollaboratorRoute
     }
+    '/_protected/_admin/admin/skills': {
+      id: '/_protected/_admin/admin/skills'
+      path: '/admin/skills'
+      fullPath: '/admin/skills'
+      preLoaderRoute: typeof ProtectedAdminAdminSkillsRouteImport
+      parentRoute: typeof ProtectedAdminRoute
+    }
   }
 }
 
@@ -279,6 +313,18 @@ const AuthRouteChildren: AuthRouteChildren = {
 }
 
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
+
+interface ProtectedAdminRouteChildren {
+  ProtectedAdminAdminSkillsRoute: typeof ProtectedAdminAdminSkillsRoute
+}
+
+const ProtectedAdminRouteChildren: ProtectedAdminRouteChildren = {
+  ProtectedAdminAdminSkillsRoute: ProtectedAdminAdminSkillsRoute,
+}
+
+const ProtectedAdminRouteWithChildren = ProtectedAdminRoute._addFileChildren(
+  ProtectedAdminRouteChildren,
+)
 
 interface ProtectedCollaboratorRouteChildren {
   ProtectedCollaboratorCollaboratorOverviewRoute: typeof ProtectedCollaboratorCollaboratorOverviewRoute
@@ -314,11 +360,13 @@ const ProtectedHrRouteWithChildren = ProtectedHrRoute._addFileChildren(
 )
 
 interface ProtectedRouteChildren {
+  ProtectedAdminRoute: typeof ProtectedAdminRouteWithChildren
   ProtectedCollaboratorRoute: typeof ProtectedCollaboratorRouteWithChildren
   ProtectedHrRoute: typeof ProtectedHrRouteWithChildren
 }
 
 const ProtectedRouteChildren: ProtectedRouteChildren = {
+  ProtectedAdminRoute: ProtectedAdminRouteWithChildren,
   ProtectedCollaboratorRoute: ProtectedCollaboratorRouteWithChildren,
   ProtectedHrRoute: ProtectedHrRouteWithChildren,
 }

@@ -17,8 +17,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import type { Skill } from "@/types/skill"
-import { getTableMeta } from "@/lib/table"
 import { TableCell } from "@/components/global/TableCell"
+import { useSkillsPageStore } from "@/store/useSkillsPageStore"
+import { useAuthStore } from "@/store/auth"
 
 export const columns: ColumnDef<Skill>[] = [
   {
@@ -80,8 +81,8 @@ export const columns: ColumnDef<Skill>[] = [
         <TableCell>
           <span
             className={`inline-flex items-center gap-1.5 rounded px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${isAdmin
-                ? "bg-blue-50 text-blue-700 ring-blue-600/20 dark:bg-blue-500/10 dark:text-blue-400 dark:ring-blue-500/20"
-                : "bg-muted text-muted-foreground ring-border"
+              ? "bg-blue-50 text-blue-700 ring-blue-600/20 dark:bg-blue-500/10 dark:text-blue-400 dark:ring-blue-500/20"
+              : "bg-muted text-muted-foreground ring-border"
               }`}
           >
             {isAdmin ? (
@@ -117,51 +118,58 @@ export const columns: ColumnDef<Skill>[] = [
   {
     id: "actions",
     header: () => <div className="text-right">Actions</div>,
-    cell: ({ row, table }) => {
-      const skill = row.original
-      const meta = getTableMeta(table)
-      const isRestricted =
-        meta.userRole === "HR" && skill.created_by_role === "ADMIN"
-
-      return (
-        <TableCell align="right" truncate={false}>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="text-muted-foreground hover:text-foreground h-7 w-7"
-              >
-                <span className="sr-only">Open menu</span>
-                <MoreHorizontal className="h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-36">
-              <DropdownMenuItem
-                disabled={!isRestricted}
-                onClick={() => meta.onEdit?.(skill)}
-              >
-                <Pencil className="mr-2 h-3.5 w-3.5" />
-                Edit
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem
-                disabled={!isRestricted}
-                onClick={() => meta.onDelete?.(skill.id)}
-                className="text-destructive focus:text-destructive focus:bg-destructive/10"
-              >
-                <Trash2 className="mr-2 h-3.5 w-3.5" />
-                Delete
-              </DropdownMenuItem>
-              {isRestricted && (
-                <p className="text-muted-foreground px-2 py-1.5 text-[10px] italic">
-                  Admin-owned skill
-                </p>
-              )}
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </TableCell>
-      )
-    },
+    cell: ({ row }) => <SkillActions skill={row.original} />,
   },
 ]
+
+/** Extracted to a proper component so we can call hooks (Zustand store). */
+function SkillActions({ skill }: { skill: Skill }) {
+  const role = useAuthStore((s) => s.user?.system_role)
+  const openEditDialog = useSkillsPageStore((s) => s.openEditDialog)
+  const requestDelete = useSkillsPageStore((s) => s.requestDelete)
+
+  // HR can only edit/delete skills they own (created_by_role === "HR")
+  // ADMIN can edit/delete everything
+  const isRestricted =
+    role === "HR" && skill.created_by_role === "ADMIN"
+
+  return (
+    <TableCell align="right" truncate={false}>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="text-muted-foreground hover:text-foreground h-7 w-7"
+          >
+            <span className="sr-only">Open menu</span>
+            <MoreHorizontal className="h-4 w-4" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-36">
+          <DropdownMenuItem
+            disabled={isRestricted}
+            onClick={() => openEditDialog(skill)}
+          >
+            <Pencil className="mr-2 h-3.5 w-3.5" />
+            Edit
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem
+            disabled={isRestricted}
+            onClick={() => requestDelete(skill.id)}
+            className="text-destructive focus:text-destructive focus:bg-destructive/10"
+          >
+            <Trash2 className="mr-2 h-3.5 w-3.5" />
+            Delete
+          </DropdownMenuItem>
+          {isRestricted && (
+            <p className="text-muted-foreground px-2 py-1.5 text-[10px] italic">
+              Admin-owned skill
+            </p>
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </TableCell>
+  )
+}
