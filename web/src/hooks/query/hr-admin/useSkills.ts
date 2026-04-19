@@ -7,6 +7,7 @@ import {
 } from "@/api/hr_admin/skill"
 import { categoryKeys } from "@/api/category"
 import type { SkillCreate, SkillUpdate } from "@/types/hr-admin/skill"
+import type { Skill } from "@/types/skill"
 
 export const useCreateSkill = () => {
   const queryClient = useQueryClient()
@@ -25,7 +26,7 @@ export const useUpdateSkill = () => {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: ({ id, payload }: { id: number; payload: SkillUpdate }) =>
+    mutationFn: ({ id, payload }: { id: Skill["id"]; payload: SkillUpdate }) =>
       updateSkill(id, payload),
     onSuccess: (_, { id }) => {
       queryClient.invalidateQueries({ queryKey: skillKeys.all })
@@ -38,7 +39,7 @@ export const useDeleteSkill = () => {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: (id: number) => deleteSkill(id),
+    mutationFn: (id: Skill["id"]) => deleteSkill(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: skillKeys.all })
       // decrement counts in sidebar

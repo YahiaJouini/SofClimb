@@ -4,23 +4,19 @@ import inspect
 from enum import Enum
 from sqlalchemy import Enum as SAEnum
 
-# 1. Dynamic Path Resolution (No hardcoded strings)
-current_file = os.path.abspath(__file__)
-backend_dir = os.path.dirname(current_file)
-project_root = os.path.dirname(backend_dir)
+current_dir = os.path.dirname(os.path.abspath(__file__))  # Gets /backend/scripts
+project_root = os.path.dirname(current_dir)  # Gets /backend
 
-# Ensure backend is in path so 'app' is a valid top-level module
-if backend_dir not in sys.path:
-    sys.path.insert(0, backend_dir)
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
 
 try:
     from app.database.database import Base
 
-    # Trigger model registration
-    import app.database.models
+    import app.database.models  # pyright: ignore[reportUnusedImport]
     from app.database.models import enum as project_enums
 except ImportError as e:
-    print(f"CRITICAL: Import failure. {e}")
+    print(f"CRITICAL: Import failure.\n{e}")
     sys.exit(1)
 
 
