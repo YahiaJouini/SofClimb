@@ -3,7 +3,7 @@ repos:
     hooks:
       - id: update-schema
         name: Update Schema Markdown
-        entry: bash -c "cd backend && uv run python generate_schema.py"
+        entry: bash -c "cd backend && uv run python ./scripts/generate_schema.py"
         language: system
         files: ^backend/app/database/models/.*\.py$
 
@@ -15,6 +15,6 @@ repos:
 
       - id: update-api-spec
         name: Update API Specification
-        entry: bash -c "cd backend && uv run python generate_api_spec.py"
+        entry: bash -c "cd backend && uv run python ./scripts/generate_api_spec.py"
         language: system
         files: ^backend/app/(api|schemas|app\.py|main\.py).*

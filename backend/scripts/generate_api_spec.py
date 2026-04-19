@@ -1,4 +1,3 @@
-import json
 import os
 import sys
 
@@ -6,16 +5,15 @@ import sys
 sys.path.append(os.getcwd())
 
 # 1. Import your FastAPI app object
-# Based on your tree: backend/app/app.py or backend/main.py
 try:
-    from app.app import app  # Adjust this if your FastAPI() instance is in main.py
+    from app.app import app
 except ImportError:
     from main import app
 
 
 def generate():
-    # Paths relative to backend/
-    output_path = os.path.join(os.getcwd(), "..", "API_SPEC.md")
+    # Paths relative to backend/scripts
+    output_path = os.path.join(os.getcwd(), "../..", "API_SPEC.md")
 
     # 2. Extract schema directly from the app instance (No server needed)
     data = app.openapi()
