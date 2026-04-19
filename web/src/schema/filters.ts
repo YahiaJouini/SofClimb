@@ -11,9 +11,9 @@ export const paginationSchema = z.object({
 }>
 
 export const skillsFiltersSchema = paginationSchema.extend({
-  categoryId: z.coerce.number().nullable().default(null),
+  category_slug: z.coerce.string().nullable().default(null),
 }) satisfies z.ZodType<{
-  categoryId: Category["id"] | null
+  category_slug: Category["slug"] | null
 }>
 
 export type SkillsFiltersType = z.infer<typeof skillsFiltersSchema>

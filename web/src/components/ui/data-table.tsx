@@ -1,4 +1,3 @@
-// @/components/ui/data-table.tsx
 import { useState, useMemo } from "react"
 import {
   type ColumnDef,
@@ -44,7 +43,10 @@ import { SlidersHorizontal, Search } from "lucide-react"
 import type { BaseTableMeta } from "@/types/global"
 import type { Paginated } from "@/types/global"
 
-interface DataTableProps<TData extends { id: number }, TValue> {
+interface DataTableProps<
+  TData extends { id: string | number },
+  TValue = unknown,
+> {
   columns: ColumnDef<TData, TValue>[]
   paginatedData: Paginated<TData>
   meta?: BaseTableMeta<TData>
@@ -54,7 +56,10 @@ interface DataTableProps<TData extends { id: number }, TValue> {
   enableRowSelection?: boolean
 }
 
-function buildPageNumbers(current: number, total: number): (number | "ellipsis")[] {
+function buildPageNumbers(
+  current: number,
+  total: number,
+): (number | "ellipsis")[] {
   if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1)
 
   const pages: (number | "ellipsis")[] = [1]
@@ -71,7 +76,10 @@ function buildPageNumbers(current: number, total: number): (number | "ellipsis")
   return pages
 }
 
-export function DataTable<TData extends { id: number }, TValue>({
+export function DataTable<
+  TData extends { id: string | number },
+  TValue = unknown,
+>({
   columns,
   paginatedData,
   meta,
@@ -93,21 +101,23 @@ export function DataTable<TData extends { id: number }, TValue>({
   }
 
   const activeColumns = useMemo(() => {
-    return enableRowSelection ? columns : columns.filter((col) => col.id !== "select")
+    return enableRowSelection
+      ? columns
+      : columns.filter((col) => col.id !== "select")
   }, [columns, enableRowSelection])
 
   const table = useReactTable({
     data: paginatedData.items,
     columns: activeColumns,
     rowCount: paginatedData.total,
+    getRowId: (row) => String(row.id),
     enableRowSelection,
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
     getExpandedRowModel: getExpandedRowModel(),
     manualPagination: true,
     onPaginationChange: (updater) => {
-      const next =
-        typeof updater === "function" ? updater(pagination) : updater
+      const next = typeof updater === "function" ? updater(pagination) : updater
       onPageChange(next.pageIndex + 1)
     },
     onColumnFiltersChange: setColumnFilters,
@@ -134,15 +144,16 @@ export function DataTable<TData extends { id: number }, TValue>({
   return (
     <div className="flex h-full flex-col">
       {/* ── Toolbar ─────────────────────────────────────────────────── */}
-      <div className="flex shrink-0 items-center gap-3 border-b border-border px-4 py-2.5">
+      <div className="border-border flex shrink-0 items-center gap-3 border-b px-4 py-2.5">
         {/* Search */}
         {searchColumn && (
           <div className="relative w-56">
-            <Search className="absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+            <Search className="text-muted-foreground absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2" />
             <Input
               placeholder={searchPlaceholder}
               value={
-                (table.getColumn(searchColumn)?.getFilterValue() as string) ?? ""
+                (table.getColumn(searchColumn)?.getFilterValue() as string) ??
+                ""
               }
               onChange={(e) =>
                 table.getColumn(searchColumn)?.setFilterValue(e.target.value)
@@ -154,20 +165,24 @@ export function DataTable<TData extends { id: number }, TValue>({
 
         {/* Right side */}
         <div className="ml-auto flex items-center gap-2">
-          <span className="text-xs text-muted-foreground tabular-nums">
+          <span className="text-muted-foreground text-xs tabular-nums">
             {paginatedData.total} total
           </span>
 
           {/* Column visibility */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm" className="h-8 gap-1.5 text-xs">
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-8 gap-1.5 text-xs"
+              >
                 <SlidersHorizontal className="h-3.5 w-3.5" />
                 Columns
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-44">
-              <DropdownMenuLabel className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+              <DropdownMenuLabel className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
                 Toggle Columns
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
@@ -177,7 +192,7 @@ export function DataTable<TData extends { id: number }, TValue>({
                 .map((col) => (
                   <DropdownMenuCheckboxItem
                     key={col.id}
-                    className="capitalize text-sm"
+                    className="text-sm capitalize"
                     checked={col.getIsVisible()}
                     onCheckedChange={(val) => col.toggleVisibility(val)}
                   >
@@ -199,7 +214,10 @@ export function DataTable<TData extends { id: number }, TValue>({
                   <TableHead key={header.id}>
                     {header.isPlaceholder
                       ? null
-                      : flexRender(header.column.columnDef.header, header.getContext())}
+                      : flexRender(
+                        header.column.columnDef.header,
+                        header.getContext(),
+                      )}
                   </TableHead>
                 ))}
               </TableRow>
@@ -214,7 +232,10 @@ export function DataTable<TData extends { id: number }, TValue>({
                 >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id}>
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      {flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext(),
+                      )}
                     </TableCell>
                   ))}
                 </TableRow>
@@ -223,7 +244,7 @@ export function DataTable<TData extends { id: number }, TValue>({
               <TableRow>
                 <TableCell
                   colSpan={columns.length}
-                  className="h-32 text-center text-sm text-muted-foreground"
+                  className="text-muted-foreground h-32 text-center text-sm"
                 >
                   No results.
                 </TableCell>
@@ -235,16 +256,16 @@ export function DataTable<TData extends { id: number }, TValue>({
 
       {/* ── Server-side Pagination ───────────────────────────────────── */}
       {paginatedData.pages > 1 && (
-        <div className="flex shrink-0 items-center justify-between border-t border-border px-4 py-2.5">
+        <div className="border-border flex shrink-0 items-center justify-between border-t px-4 py-2.5">
           {/* Left: selection count or page info */}
-          <p className="text-xs text-muted-foreground tabular-nums">
+          <p className="text-muted-foreground text-xs tabular-nums">
             {hasSelection
               ? `${selectedCount} of ${paginatedData.total} row(s) selected`
               : `Page ${page} of ${paginatedData.pages}`}
           </p>
 
           {/* Right: page controls */}
-          <Pagination className="w-auto mx-0 justify-end">
+          <Pagination className="mx-0 w-auto justify-end">
             <PaginationContent>
               <PaginationItem>
                 <PaginationPrevious
@@ -294,8 +315,8 @@ export function DataTable<TData extends { id: number }, TValue>({
 
       {/* Single-page footer info (no pagination nav needed) */}
       {paginatedData.pages <= 1 && paginatedData.total > 0 && (
-        <div className="flex shrink-0 items-center border-t border-border px-4 py-2.5">
-          <p className="text-xs text-muted-foreground tabular-nums">
+        <div className="border-border flex shrink-0 items-center border-t px-4 py-2.5">
+          <p className="text-muted-foreground text-xs tabular-nums">
             {hasSelection
               ? `${selectedCount} of ${paginatedData.total} row(s) selected`
               : `${paginatedData.total} row(s)`}

@@ -25,11 +25,11 @@ export async function getCategories(
 }
 
 export async function getCategorySkills(
-  id: Category["id"],
+  slug: Category["slug"],
   params: PaginationParams = { page: 1, size: 10 },
 ): Promise<Paginated<Skill>> {
   const res = await apiClient.get<ApiResponse<Paginated<Skill>>>(
-    `/category/${id}/skills`,
+    `/category/${slug}/skills`,
     { params },
   )
   return extractData(res.data)

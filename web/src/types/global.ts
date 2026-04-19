@@ -29,9 +29,11 @@ export type QueryKeyFactory<TId = UUID> = {
   detail: (id: TId) => readonly unknown[]
 }
 
-export interface BaseTableMeta<TData extends Record<"id", any>> {
+type ExtractId<T> = T extends { id: infer ID } ? ID : string | number
+
+export interface BaseTableMeta<TData> {
   userRole?: SystemRole
   onEdit?: (item: TData) => void
-  onDelete?: (id: TData["id"]) => Promise<void> | void
-  onDeleteMany?: (ids: number[]) => Promise<void> | void
+  onDelete?: (id: ExtractId<TData>) => Promise<void> | void
+  onDeleteMany?: (ids: ExtractId<TData>[]) => Promise<void> | void
 }
