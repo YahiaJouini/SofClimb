@@ -23,7 +23,9 @@ export function SkillsTable({
   tableMeta,
   onDeleteSkill,
 }: Props) {
-  const [pendingDeleteId, setPendingDeleteId] = useState<number | null>(null)
+  const [pendingDeleteId, setPendingDeleteId] = useState<Skill["id"] | null>(
+    null,
+  )
 
   const { data, isLoading, isError } = useCategorySkills({
     slug: category_slug,
@@ -71,6 +73,8 @@ export function SkillsTable({
   }
 
   const isAdmin = tableMeta.userRole === "ADMIN"
+
+  console.log("Rendering SkillsTable with pendingDeleteId:", pendingDeleteId)
 
   return (
     <>
