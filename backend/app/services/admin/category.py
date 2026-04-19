@@ -12,19 +12,19 @@ class AdminCategoryService:
         self.db = db
 
     async def _check_parent_validity(
-        self, category_slug: str | None, parent_slug: str | None
+        self, category_id: int | None, parent_id: int | None
     ):
-        if parent_slug is None:
+        if parent_id is None:
             return
 
-        if category_slug is not None and category_slug == parent_slug:
+        if category_id is not None and category_id == parent_id:
             raise HTTPException(
                 status_code=400, detail="A category cannot be its own parent."
             )
 
         parent_stmt = (
             select(Category)
-            .where(Category.slug == parent_slug)
+            .where(Category.id == parent_id)
             .options(selectinload(Category.skills))
         )
         result = await self.db.execute(parent_stmt)
@@ -40,22 +40,23 @@ class AdminCategoryService:
             )
 
     async def create_category(self, payload: CategoryCreate) -> Category:
-        await self._check_parent_validity(
-            category_slug=None, parent_slug=payload.parent_slug
+        await self._check_parent_validity(category_id=None, parent_id=payload.parent_id)
+
+        category = Category(
+            name=payload.name, slug=payload.slug, parent_id=payload.parent_id
         )
 
-        category = Category(name=payload.name, parent_slug=payload.parent_slug)
         self.db.add(category)
         await self.db.commit()
         await self.db.refresh(category)
         return category
 
     async def update_category(
-        self, category_slug: str, payload: CategoryUpdate
+        self, category_id: int, payload: CategoryUpdate
     ) -> Category:
         stmt = (
             select(Category)
-            .where(Category.slug == category_slug)
+            .where(Category.id == category_id)
             .options(selectinload(Category.subcategories))
         )
         result = await self.db.execute(stmt)
@@ -64,20 +65,25 @@ class AdminCategoryService:
         if not category:
             raise HTTPException(status_code=404, detail="Category not found.")
 
-        if payload.parent_slug != category.parent_slug:
-            await self._check_parent_validity(category_slug, payload.parent_slug)
-            category.parent_slug = payload.parent_slug
+        if payload.parent_id is not None and payload.parent_id != category.parent_id:
+            await self._check_parent_validity(category_id, payload.parent_id)
+            category.parent_id = payload.parent_id
+        elif payload.parent_id is None and "parent_id" in payload.model_fields_set:
+            category.parent_id = None
 
         if payload.name:
             category.name = payload.name
+
+        if payload.slug:
+            category.slug = payload.slug
 
         await self.db.commit()
         await self.db.refresh(category)
         return category
 
-    async def delete_category(self, category_slug: int) -> None:
+    async def delete_category(self, category_id: int) -> None:
         result = await self.db.execute(
-            select(Category).where(Category.slug == category_slug)
+            select(Category).where(Category.id == category_id)
         )
         category = result.scalar_one_or_none()
 

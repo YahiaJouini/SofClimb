@@ -9,11 +9,11 @@ class UserSkillOut(BaseModel):
 
 
 class AddSkillsRequest(BaseModel):
-    skill_slugs: list[str] = Field(min_length=1)
+    skill_ids: list[int] = Field(min_length=1)
 
 
 class RemoveSkillsRequest(BaseModel):
-    skill_slugs: list[str] = Field(min_length=1)
+    skill_ids: list[int] = Field(min_length=1)
 
 
 class UpdateProficiencyRequest(BaseModel):
