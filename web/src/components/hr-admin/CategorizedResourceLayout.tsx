@@ -16,27 +16,30 @@ export function CategorizedResourceLayout({
   className,
 }: Props) {
   return (
-    <div className={cn("h-content-area flex w-full", className)}>
-      {/* Sidebar — flat surface, no card wrapping */}
-      <aside className="w-72 shrink-0 border-r border-border bg-card flex flex-col">
-        <div className="min-h-0 flex-1 overflow-y-auto">
-          {sidebar}
-        </div>
+    <div
+      className={cn(
+        "h-content-area flex w-full overflow-hidden rounded-xl border border-border bg-card shadow-sm",
+        className,
+      )}
+    >
+      {/* ── Sidebar ───────────────────────────────────────────── */}
+      <aside className="flex w-64 shrink-0 flex-col border-r border-border bg-muted/30">
+        <div className="min-h-0 flex-1 overflow-y-auto">{sidebar}</div>
       </aside>
 
-      {/* Main — column of [topbar | content] */}
-      <div className="flex flex-1 flex-col overflow-hidden bg-background">
+      {/* ── Main column ───────────────────────────────────────── */}
+      <div className="flex flex-1 flex-col overflow-hidden">
         {/* Topbar */}
-        <div className="flex h-14 shrink-0 items-center justify-between border-b border-border bg-card px-6">
-          <span className="text-sm font-semibold text-foreground">{headerTitle}</span>
+        <div className="flex h-14 shrink-0 items-center justify-between border-b border-border px-5">
+          <span className="text-sm font-semibold text-foreground tracking-tight">
+            {headerTitle}
+          </span>
           {headerAction}
         </div>
 
-        {/* Content frame */}
-        <div className="flex flex-1 flex-col overflow-hidden p-6">
-          <div className="flex flex-1 flex-col overflow-hidden rounded-lg border border-border bg-card">
-            {children}
-          </div>
+        {/* Content — fills remaining space, no extra wrapper padding */}
+        <div className="flex flex-1 flex-col overflow-hidden">
+          {children}
         </div>
       </div>
     </div>

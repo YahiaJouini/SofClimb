@@ -41,7 +41,7 @@ async def update_skill(
     return ResponseSchema(data=skill, message="Skill updated successfully")
 
 
-@router.delete("/{skill_slug}", response_model=ResponseSchema)
+@router.delete("/{skill_id}", response_model=ResponseSchema)
 async def delete_skill(
     skill_id: int,
     claims: Claims = Depends(require_auth()),
