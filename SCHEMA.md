@@ -5,9 +5,10 @@
 ## categories
 | Column | Type | Nullable | PK | FK |
 | --- | --- | --- | --- | --- |
-| slug | VARCHAR(255) | False | True |  |
+| id | INTEGER | False | True |  |
+| slug | VARCHAR(255) | False | False |  |
 | name | VARCHAR(255) | False | False |  |
-| parent_slug | INTEGER | True | False | categories.slug |
+| parent_id | INTEGER | True | False | categories.id |
 | created_at | TIMESTAMP | False | False |  |
 
 ## certifications
@@ -36,7 +37,7 @@
 | --- | --- | --- | --- | --- |
 | id | INTEGER | False | True |  |
 | collaborator_id | UUID | False | False | collaborators.id |
-| skill_slug | VARCHAR(255) | False | False | skills.slug |
+| skill_id | INTEGER | False | False | skills.id |
 | proficiency_level | INTEGER | False | False |  |
 | created_at | TIMESTAMP | False | False |  |
 
@@ -130,11 +131,12 @@
 ## skills
 | Column | Type | Nullable | PK | FK |
 | --- | --- | --- | --- | --- |
-| slug | VARCHAR(255) | False | True |  |
+| id | INTEGER | False | True |  |
+| slug | VARCHAR(255) | False | False |  |
 | name | VARCHAR(255) | False | False |  |
 | created_by_role | Enum(SystemRole) | False | False |  |
 | created_at | TIMESTAMP | False | False |  |
-| category_slug | VARCHAR(255) | False | False | categories.slug |
+| category_id | INTEGER | False | False | categories.id |
 
 ## trainings
 | Column | Type | Nullable | PK | FK |

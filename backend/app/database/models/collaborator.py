@@ -106,7 +106,9 @@ class CollaboratorSkill(Base):
     collaborator_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("collaborators.id"), nullable=False
     )
-    skill_slug: Mapped[str] = mapped_column(ForeignKey("skills.slug"), nullable=False)
+    skill_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("skills.id"), nullable=False
+    )
     proficiency_level: Mapped[int] = mapped_column(Integer, nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         TIMESTAMP(timezone=True), server_default=func.now()
