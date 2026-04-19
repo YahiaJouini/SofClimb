@@ -10,17 +10,17 @@ export const useCategories = ({ count }: { count: boolean }) =>
   })
 
 type CategorySkillsProps = {
-  categoryId: Category["id"] | null
+  slug: Category["slug"] | null
 } & PaginationParams
 
 export const useCategorySkills = ({
-  categoryId,
+  slug,
   page = 1,
   size = 10,
 }: CategorySkillsProps) => {
   return useQuery({
-    queryKey: categoryKeys.list({ categoryId, page, size }),
-    queryFn: () => getCategorySkills(categoryId!, { page, size }),
-    enabled: !!categoryId,
+    queryKey: categoryKeys.list({ slug, page, size }),
+    queryFn: () => getCategorySkills(slug!, { page, size }),
+    enabled: !!slug,
   })
 }

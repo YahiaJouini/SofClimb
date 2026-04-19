@@ -11,20 +11,22 @@ import type { CategoryTree } from "@/types/category"
 type Props = {
   items: CategoryTree[]
   onSelect: (item: CategoryTree) => void
-  selectedId: number | null
+  selectedSlug: CategoryTree["slug"] | null
 }
 
 export default function CategorySidebar({
   items,
-  selectedId,
+  selectedSlug,
   onSelect,
 }: Props) {
   return (
     <div className="flex h-full flex-col">
       {/* Sidebar header — matches topbar height */}
-      <div className="flex h-14 shrink-0 items-center gap-2 border-b border-border px-4">
-        <Layers className="h-4 w-4 text-muted-foreground" />
-        <span className="text-sm font-semibold text-foreground">Categories</span>
+      <div className="border-border flex h-14 shrink-0 items-center gap-2 border-b px-4">
+        <Layers className="text-muted-foreground h-4 w-4" />
+        <span className="text-foreground text-sm font-semibold">
+          Categories
+        </span>
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto p-3">
@@ -34,7 +36,7 @@ export default function CategorySidebar({
               key={item.id}
               item={item}
               level={0}
-              selectedId={selectedId}
+              selectedSlug={selectedSlug}
               onSelect={onSelect}
             />
           ))}
@@ -47,17 +49,15 @@ export default function CategorySidebar({
 function SidebarItem({
   item,
   level,
-  selectedId,
   onSelect,
+  selectedSlug,
 }: {
   item: CategoryTree
   level: number
-  selectedId: Props["selectedId"]
-  onSelect: Props["onSelect"]
-}) {
+} & Pick<Props, "selectedSlug" | "onSelect">) {
   const [isOpen, setIsOpen] = useState(false)
   const isParent = item.subcategories.length > 0
-  const isSelected = selectedId === item.id
+  const isSelected = selectedSlug === item.slug
 
   const handleToggle = (e: React.MouseEvent) => {
     if (isParent) {
@@ -92,9 +92,7 @@ function SidebarItem({
             ) : (
               <Hash className="h-3 w-3 shrink-0 opacity-40" />
             )}
-            <span className="truncate text-[13px]">
-              {item.name}
-            </span>
+            <span className="truncate text-[13px]">{item.name}</span>
           </div>
 
           <span
@@ -117,7 +115,7 @@ function SidebarItem({
               key={sub.id}
               item={sub}
               level={level + 1}
-              selectedId={selectedId}
+              selectedSlug={selectedSlug}
               onSelect={onSelect}
             />
           ))}

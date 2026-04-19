@@ -57,7 +57,7 @@ export default function SkillsManagementView({ role, search }: Props) {
     })
   }
 
-  const tableMeta: Omit<BaseTableMeta<Skill>, "onDelete"> = {
+  const tableMeta: BaseTableMeta<Skill> = {
     userRole: role,
     onEdit: setEditingSkill,
   }
@@ -75,13 +75,13 @@ export default function SkillsManagementView({ role, search }: Props) {
       sidebar={
         <CategorySidebar
           items={categories ?? []}
-          selectedId={search.categoryId}
-          onSelect={(cat) => updateSearch({ categoryId: cat.id, page: 1 })}
+          selectedSlug={search.category_slug}
+          onSelect={(cat) => updateSearch({ category_slug: cat.slug, page: 1 })}
         />
       }
       headerAction={
         <Button
-          disabled={!search.categoryId}
+          disabled={!search.category_slug}
           onClick={() => setIsCreating(true)}
           className="shadow-sm transition-all hover:shadow-md"
         >
@@ -90,7 +90,7 @@ export default function SkillsManagementView({ role, search }: Props) {
         </Button>
       }
     >
-      {search.categoryId ? (
+      {search.category_slug ? (
         <SkillsTable
           params={search}
           paginateFn={(page) => updateSearch({ page })}
@@ -132,7 +132,7 @@ export default function SkillsManagementView({ role, search }: Props) {
           mode="create"
           open={isCreating}
           onOpenChange={setIsCreating}
-          activeCategoryId={Number(search.categoryId)}
+          activeCategoryId={Number(search.category_slug)}
           onCreate={async (data) => {
             await createSkill(data)
             setIsCreating(false)
