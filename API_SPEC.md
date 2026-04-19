@@ -160,7 +160,7 @@
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
-| skill_slug | path | string | True |
+| skill_id | query | integer | True |
 
 **Request Body (application/json):** `UpdateProficiencyRequest`
 
@@ -429,12 +429,12 @@
 
 ---
 
-## PATCH `/api/v1/admin/categories/{category_slug}`
+## PATCH `/api/v1/admin/categories/{category_id}`
 **Summary:** Update Category
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
-| category_slug | path | string | True |
+| category_id | path | integer | True |
 
 **Request Body (application/json):** `CategoryUpdate`
 
@@ -468,12 +468,12 @@
 
 ---
 
-## PATCH `/api/v1/hr-admin/skills/{skill_slug}`
+## PATCH `/api/v1/hr-admin/skills/{skill_id}`
 **Summary:** Update Skill
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
-| skill_slug | path | string | True |
+| skill_id | path | integer | True |
 
 **Request Body (application/json):** `SkillUpdate`
 
@@ -488,7 +488,7 @@
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
-| skill_slug | path | string | True |
+| skill_id | query | integer | True |
 
 **Responses:**
 - `200`: Successful Response

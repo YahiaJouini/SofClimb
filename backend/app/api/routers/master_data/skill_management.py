@@ -28,24 +28,24 @@ async def create_skill(
     return ResponseSchema(data=skill, message="Skill created successfully")
 
 
-@router.patch("/{skill_slug}", response_model=ResponseSchema[SkillOut])
+@router.patch("/{skill_id}", response_model=ResponseSchema[SkillOut])
 async def update_skill(
-    skill_slug: str,
+    skill_id: int,
     payload: SkillUpdate,
     claims: Claims = Depends(require_auth()),
     service: SkillManagementService = Depends(get_skill_management_service),
 ):
     skill = await service.update_skill(
-        skill_slug, payload, requester_role=claims.system_role
+        skill_id, payload, requester_role=claims.system_role
     )
     return ResponseSchema(data=skill, message="Skill updated successfully")
 
 
 @router.delete("/{skill_slug}", response_model=ResponseSchema)
 async def delete_skill(
-    skill_slug: str,
+    skill_id: int,
     claims: Claims = Depends(require_auth()),
     service: SkillManagementService = Depends(get_skill_management_service),
 ):
-    await service.delete_skill(skill_slug, requester_role=claims.system_role)
+    await service.delete_skill(skill_id, requester_role=claims.system_role)
     return ResponseSchema(data=None, message="Skill deleted successfully")

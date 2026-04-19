@@ -1,11 +1,10 @@
 from datetime import datetime
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, List
 
-from sqlalchemy import TIMESTAMP, Enum, ForeignKey, String, func
+from sqlalchemy import TIMESTAMP, Enum, ForeignKey, String, Integer, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database.database import Base
-
 from .enum import SystemRole
 
 if TYPE_CHECKING:
@@ -16,7 +15,10 @@ if TYPE_CHECKING:
 class Skill(Base):
     __tablename__ = "skills"
 
-    slug: Mapped[str] = mapped_column(String(255), primary_key=True, nullable=False)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    slug: Mapped[str] = mapped_column(
+        String(255), unique=True, index=True, nullable=False
+    )
     name: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
     created_by_role: Mapped[SystemRole] = mapped_column(
         Enum(SystemRole), nullable=False
@@ -24,11 +26,11 @@ class Skill(Base):
     created_at: Mapped[datetime] = mapped_column(
         TIMESTAMP(timezone=True), server_default=func.now()
     )
-
-    category_slug: Mapped[int] = mapped_column(
-        ForeignKey("categories.slug", ondelete="CASCADE"), nullable=False
+    category_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("categories.id", ondelete="CASCADE"), nullable=False
     )
+
     category: Mapped["Category"] = relationship(back_populates="skills", lazy="raise")
-    collaborators: Mapped[list["CollaboratorSkill"]] = relationship(
+    collaborators: Mapped[List["CollaboratorSkill"]] = relationship(
         back_populates="skill", lazy="raise"
     )
