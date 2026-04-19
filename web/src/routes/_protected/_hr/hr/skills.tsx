@@ -9,5 +9,5 @@ export const Route = createFileRoute("/_protected/_hr/hr/skills")({
 
 function HRSkillsPage() {
   const search = Route.useSearch()
-  return <SkillsManagementView role="HR" search={search} />
+  return <SkillsManagementView search={search} />
 }

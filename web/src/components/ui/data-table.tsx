@@ -40,7 +40,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { SlidersHorizontal, Search } from "lucide-react"
-import type { BaseTableMeta } from "@/types/global"
 import type { Paginated } from "@/types/global"
 
 interface DataTableProps<
@@ -49,7 +48,6 @@ interface DataTableProps<
 > {
   columns: ColumnDef<TData, TValue>[]
   paginatedData: Paginated<TData>
-  meta?: BaseTableMeta<TData>
   onPageChange: (page: number) => void
   searchColumn?: string
   searchPlaceholder?: string
@@ -82,7 +80,6 @@ export function DataTable<
 >({
   columns,
   paginatedData,
-  meta,
   onPageChange,
   searchColumn,
   searchPlaceholder = "Search...",
@@ -131,7 +128,6 @@ export function DataTable<
       rowSelection,
       expanded,
     },
-    meta,
   })
 
   const selectedRows = table.getSelectedRowModel().rows
@@ -140,7 +136,6 @@ export function DataTable<
 
   // Build page numbers for pagination UI
   const pageNumbers = buildPageNumbers(page, paginatedData.pages)
-
   return (
     <div className="flex h-full flex-col">
       {/* ── Toolbar ─────────────────────────────────────────────────── */}

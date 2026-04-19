@@ -67,5 +67,5 @@ web/src/components/ui/data-table.tsx
 web/src/components/hr-admin/skills/SkillDialog.tsx
 web/src/components/hr-admin/skills/columns.tsx
 web/src/components/hr-admin/skills/SkillsManagementView.tsx
-web/src/components/hr-admin/skills/SkillsTable.tsx
+web/src/components/hr-admin/skills/SkillsContent.tsx
 web/src/components/hr-admin/CategorizedResourceLayout.tsx
