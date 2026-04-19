@@ -18,7 +18,7 @@ type Props = {
 }
 
 export function SkillsTable({
-  params: { categoryId, page, size },
+  params: { category_slug, page, size },
   paginateFn,
   tableMeta,
   onDeleteSkill,
@@ -26,7 +26,7 @@ export function SkillsTable({
   const [pendingDeleteId, setPendingDeleteId] = useState<number | null>(null)
 
   const { data, isLoading, isError } = useCategorySkills({
-    categoryId,
+    slug: category_slug,
     page,
     size,
   })

@@ -1,7 +1,8 @@
 export type Category = {
   id: number
+  slug: string
   name: string
-  parent_id: number | null
+  parent_id: Category["id"] | null
   created_at: string
 }
 
