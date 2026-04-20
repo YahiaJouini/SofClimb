@@ -10,7 +10,9 @@ import { CategorizedResourceLayout } from "@/components/global/CategorizedResour
 import { BrowseGrid } from "./BrowseGrid"
 import { MySkillsTab } from "./MySkillsTab"
 
-import { useAddSkills } from "@/hooks/query/collaborator/useCollaboratorSkills"
+import { ConfirmDialog } from "@/components/global/ConfirmDialog"
+import { useAddSkills, useRemoveSkills } from "@/hooks/query/collaborator/useCollaboratorSkills"
+import { useCollaboratorSkillsStore } from "@/store/useCollaboratorSkillsStore"
 import type { CollaboratorSkillsFiltersType } from "@/schema/filters"
 
 type Props = {
@@ -19,8 +21,10 @@ type Props = {
 
 export default function SkillsView({ search }: Props) {
   const navigate = useNavigate()
+  const [deleteOpen, setDeleteOpen] = useState(false)
 
-  const [selectedSkills, setSelectedSkills] = useState<number[]>([])
+  const selectedSkillsObj = useCollaboratorSkillsStore((s) => s.selectedSkills)
+  const clearSkills = useCollaboratorSkillsStore((s) => s.clear)
 
   const updateSearch = (patch: Partial<CollaboratorSkillsFiltersType>) => {
     navigate({
@@ -30,7 +34,7 @@ export default function SkillsView({ search }: Props) {
   }
 
   const handleTabChange = (tab: string) => {
-    setSelectedSkills([]) // clear selections on tab switch
+    clearSkills() // clear selections on tab switch
     updateSearch({
       tab: tab as CollaboratorSkillsFiltersType["tab"],
       page: 1,
@@ -38,115 +42,163 @@ export default function SkillsView({ search }: Props) {
     })
   }
 
-  const handleRemoveSelection = (id: number) => {
-    setSelectedSkills((prev) => prev.filter((s) => s !== id))
-  }
+  const { mutateAsync: addSkills, isPending: isAdding } = useAddSkills()
+  const { mutateAsync: removeSkills, isPending: isRemoving } = useRemoveSkills()
 
-  const handleClearSelection = () => {
-    setSelectedSkills([])
-  }
-
-  const { mutateAsync: addSkills, isPending } = useAddSkills()
-
-  const handleSubmit = async () => {
-    if (selectedSkills.length === 0) return
+  const handleBulkAdd = async () => {
+    const selectedItems = Object.values(selectedSkillsObj)
+    if (selectedItems.length === 0) return
 
     const toastId = toast.loading("Adding skills...")
     try {
-      await addSkills({ skill_ids: selectedSkills })
-      toast.success(`${selectedSkills.length} skill(s) added to your profile!`, {
+      const payload = selectedItems.map((s) => ({
+        skill_id: s.id,
+        proficiency_level: s.proficiency,
+      }))
+      
+      await addSkills({ skills: payload })
+      toast.success(`${selectedItems.length} skill(s) added to your profile!`, {
         id: toastId,
       })
-      handleClearSelection()
+      clearSkills()
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : "Failed to add skills."
       toast.error(message, { id: toastId })
     }
   }
 
+  const handleBulkRemove = async () => {
+    const ids = Object.values(selectedSkillsObj).map((s) => s.id)
+    if (ids.length === 0) return
+
+    const toastId = toast.loading(`Removing ${ids.length} skills...`)
+    try {
+      await removeSkills({ skill_ids: ids })
+      toast.success("Skills removed successfully!", { id: toastId })
+      clearSkills()
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Failed to remove skills."
+      toast.error(message, { id: toastId })
+    }
+  }
+
   return (
-    <CategorizedResourceLayout
-      sidebar={
-        <CategorySidebar
-          selectedSlug={search.category_slug}
-          onSelect={(cat) =>
-            updateSearch({ category_slug: cat.slug, page: 1 })
-          }
-        />
-      }
-      topbar={
-        <div className="flex w-full items-center justify-between">
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => handleTabChange("my-skills")}
-              className={cn(
-                "rounded-full px-5 py-1.5 text-sm font-semibold transition-all shadow-sm",
-                search.tab === "my-skills"
-                  ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                  : "bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground",
-              )}
-            >
-              My Skills
-            </button>
-            <button
-              onClick={() => handleTabChange("browse")}
-              className={cn(
-                "rounded-full px-5 py-1.5 text-sm font-semibold transition-all shadow-sm",
-                search.tab === "browse"
-                  ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                  : "bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground",
-              )}
-            >
-              Browse Library
-            </button>
-          </div>
-          
-          {search.tab === "browse" && selectedSkills.length > 0 && (
-            <Button
-              size="sm"
-              onClick={handleSubmit}
-              disabled={isPending}
-              className="shrink-0 shadow-sm whitespace-nowrap"
-            >
-              {isPending ? "Adding..." : `Add Selected`}
-            </Button>
-          )}
-        </div>
-      }
-    >
-      {search.tab === "my-skills" ? (
-        <MySkillsTab />
-      ) : search.category_slug ? (
-        <div className="flex flex-col h-full overflow-hidden relative">
-          <BrowseGrid
-            params={search}
-            selected_skills={selectedSkills}
-            onPageChange={(page) => updateSearch({ page })}
-            onToggleSkill={(id) => {
-              const exists = selectedSkills.includes(id)
-              setSelectedSkills(
-                exists
-                  ? selectedSkills.filter((s) => s !== id)
-                  : [...selectedSkills, id],
-              )
-            }}
-            onRemoveSelection={handleRemoveSelection}
-            onClearSelection={handleClearSelection}
+    <>
+      <CategorizedResourceLayout
+        sidebar={
+          <CategorySidebar
+            selectedSlug={search.category_slug}
+            onSelect={(cat) =>
+              updateSearch({ category_slug: cat.slug, page: 1 })
+            }
           />
-        </div>
-      ) : (
-        <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
-          <div className="bg-muted mb-4 flex h-16 w-16 items-center justify-center rounded-full">
-            <Layers className="text-muted-foreground h-8 w-8" />
+        }
+        topbar={
+          <div className="flex w-full items-center justify-between">
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => handleTabChange("my-skills")}
+                className={cn(
+                  "rounded-full px-5 py-1.5 text-sm font-semibold transition-all shadow-sm",
+                  search.tab === "my-skills"
+                    ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                    : "bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground",
+                )}
+              >
+                My Skills
+              </button>
+              <button
+                onClick={() => handleTabChange("browse")}
+                className={cn(
+                  "rounded-full px-5 py-1.5 text-sm font-semibold transition-all shadow-sm",
+                  search.tab === "browse"
+                    ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                    : "bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground",
+                )}
+              >
+                Browse Library
+              </button>
+            </div>
+            
+            {search.tab === "browse" && Object.keys(selectedSkillsObj).length > 0 && (
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => clearSkills()}
+                  disabled={isAdding}
+                  className="shrink-0 text-muted-foreground hover:text-foreground"
+                >
+                  Clear All
+                </Button>
+                <Button
+                  size="sm"
+                  onClick={handleBulkAdd}
+                  disabled={isAdding}
+                  className="shrink-0 shadow-sm whitespace-nowrap"
+                >
+                  {isAdding ? "Adding..." : `Add Selected`}
+                </Button>
+              </div>
+            )}
+
+            {search.tab === "my-skills" && Object.keys(selectedSkillsObj).length > 0 && (
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => clearSkills()}
+                  disabled={isRemoving}
+                  className="shrink-0 text-muted-foreground hover:text-foreground"
+                >
+                  Clear All
+                </Button>
+                <Button
+                  size="sm"
+                  variant="destructive"
+                  onClick={() => setDeleteOpen(true)}
+                  disabled={isRemoving}
+                  className="shrink-0 shadow-sm whitespace-nowrap"
+                >
+                  {isRemoving ? "Removing..." : `Remove Selected`}
+                </Button>
+              </div>
+            )}
           </div>
-          <h3 className="text-foreground text-lg font-semibold tracking-tight">
-            Select a Category
-          </h3>
-          <p className="text-muted-foreground mt-1 max-w-70 text-sm">
-            Choose a category from the sidebar to browse available skills.
-          </p>
-        </div>
-      )}
-    </CategorizedResourceLayout>
+        }
+      >
+        {search.tab === "my-skills" ? (
+          <MySkillsTab />
+        ) : search.category_slug ? (
+          <div className="flex flex-col h-full overflow-hidden relative">
+            <BrowseGrid
+              params={search}
+              onPageChange={(page) => updateSearch({ page })}
+            />
+          </div>
+        ) : (
+          <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
+            <div className="bg-muted mb-4 flex h-16 w-16 items-center justify-center rounded-full">
+              <Layers className="text-muted-foreground h-8 w-8" />
+            </div>
+            <h3 className="text-foreground text-lg font-semibold tracking-tight">
+              Select a Category
+            </h3>
+            <p className="text-muted-foreground mt-1 max-w-70 text-sm">
+              Choose a category from the sidebar to browse available skills.
+            </p>
+          </div>
+        )}
+      </CategorizedResourceLayout>
+
+      <ConfirmDialog
+        open={deleteOpen}
+        onOpenChange={setDeleteOpen}
+        title={`Remove ${Object.keys(selectedSkillsObj).length} Skill(s)?`}
+        description="This will permanently delete the selected skills and their proficiencies from your profile."
+        confirmText="Remove Skills"
+        onConfirm={handleBulkRemove}
+      />
+    </>
   )
 }

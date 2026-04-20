@@ -5,10 +5,8 @@ import Loader from "@/components/svg/Loader"
 import Pagination from "@/components/global/Pagination"
 import { SkillPill } from "./SkillPill"
 import { ProficiencyDrawer } from "./ProficiencyDrawer"
-
-import { useEffect } from "react"
 import { useCollaboratorBrowse } from "@/hooks/query/useSkill"
-import { useSkillDictionaryStore } from "@/store/useSkillDictionaryStore"
+import { useCollaboratorSkillsStore } from "@/store/useCollaboratorSkillsStore"
 import { SelectionChipBar } from "./SelectionChipBar"
 
 import type { CollaboratorSkillsFiltersType } from "@/schema/filters"
@@ -16,34 +14,22 @@ import type { Skill } from "@/types/skill"
 
 type Props = {
   params: CollaboratorSkillsFiltersType
-  selected_skills: number[]
   onPageChange: (page: number) => void
-  onToggleSkill: (id: number) => void
-  onRemoveSelection: (id: number) => void
-  onClearSelection: () => void
 }
 
-export function BrowseGrid({ params, selected_skills, onPageChange, onToggleSkill, onRemoveSelection }: Props) {
+export function BrowseGrid({ params, onPageChange }: Props) {
   const { category_slug, page, size } = params
 
   const [drawerSkill, setDrawerSkill] = useState<Skill | null>(null)
   
-  const addSkillsToDict = useSkillDictionaryStore((s) => s.addSkills)
+  const selectedSkills = useCollaboratorSkillsStore((s) => s.selectedSkills)
+  const toggleSkill = useCollaboratorSkillsStore((s) => s.toggleSkill)
 
   const { data, isLoading, isError } = useCollaboratorBrowse({
     category_slug,
     page,
     size,
-  })
-
-  useEffect(() => {
-    if (data?.items) {
-      addSkillsToDict(data.items)
-    }
-  }, [data?.items, addSkillsToDict])
-
-  // We no longer need ownedSlugs since backend excludes them!
-  const isOwned = false 
+  }) 
 
   if (isLoading) {
     return (
@@ -92,25 +78,26 @@ export function BrowseGrid({ params, selected_skills, onPageChange, onToggleSkil
             gridTemplateColumns: "repeat(auto-fill, minmax(14rem, 1fr))",
           }}
         >
-          {data.items.map((skill) => (
-            <SkillPill
-              key={skill.id}
-              skill={skill}
-              isSelected={!!selected_skills.find((s) => s === skill.id)}
-              onToggle={() => onToggleSkill(skill.id)}
-              onNameClick={() => setDrawerSkill(skill)}
-            />
-          ))}
+          {data.items.map((skill) => {
+            const isSelected = !!selectedSkills[skill.id]
+            return (
+              <SkillPill
+                key={skill.id}
+                skill={skill}
+                isSelected={isSelected}
+                proficiency={isSelected ? selectedSkills[skill.id].proficiency : null}
+                onToggle={() => toggleSkill(skill.id, skill.name)}
+                onTriggerDrawer={() => setDrawerSkill(skill)}
+              />
+            )
+          })}
         </div>
       </div>
 
       {/* Sticky Chip Footer */}
-      {selected_skills.length > 0 && (
+      {Object.keys(selectedSkills).length > 0 && (
         <div className="shrink-0 border-t border-border bg-card/95 backdrop-blur-sm px-5 py-2.5">
-          <SelectionChipBar
-            selectedIds={selected_skills}
-            onRemove={onRemoveSelection}
-          />
+          <SelectionChipBar />
         </div>
       )}
 
@@ -130,8 +117,7 @@ export function BrowseGrid({ params, selected_skills, onPageChange, onToggleSkil
       {/* Proficiency drawer */}
       <ProficiencyDrawer
         skill={drawerSkill}
-        isOwned={isOwned}
-        currentProficiency={null}
+        currentProficiency={drawerSkill && selectedSkills[drawerSkill.id] ? selectedSkills[drawerSkill.id].proficiency : null}
         onClose={() => setDrawerSkill(null)}
       />
     </div>

@@ -1,19 +1,83 @@
-import { Inbox, AlertCircle } from "lucide-react"
+import { useState } from "react"
+import { Inbox, AlertCircle, Trash2 } from "lucide-react"
 
 import Loader from "@/components/svg/Loader"
 import { Badge } from "@/components/ui/badge"
-import { useMySkills } from "@/hooks/query/collaborator/useCollaboratorSkills"
+import { ConfirmDialog } from "@/components/global/ConfirmDialog"
+import { useMySkills, useRemoveSkills } from "@/hooks/query/collaborator/useCollaboratorSkills"
+import { PROFICIENCY_LEVELS } from "@/constants/proficiency"
+import { cn } from "@/lib/utils"
+import { useCollaboratorSkillsStore } from "@/store/useCollaboratorSkillsStore"
+import type { CollaboratorSkill } from "@/types/collaborator/collaborator-skill"
 
-const PROFICIENCY_LABELS: Record<number, string> = {
-  1: "Beginner",
-  2: "Elementary",
-  3: "Intermediate",
-  4: "Advanced",
-  5: "Expert",
+function OwnedSkillPill({ skill }: { skill: CollaboratorSkill }) {
+  const [deleteOpen, setDeleteOpen] = useState(false)
+  const isSelected = useCollaboratorSkillsStore((s) => !!s.selectedSkills[skill.id])
+  const toggleSkill = useCollaboratorSkillsStore((s) => s.toggleSkill)
+  const { mutateAsync: removeSkills, isPending } = useRemoveSkills()
+
+  const id = skill.id
+
+  return (
+    <>
+      <div
+        role="button"
+        tabIndex={0}
+        onClick={() => toggleSkill(id, skill.name)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault()
+            toggleSkill(id, skill.name)
+          }
+        }}
+        className={cn(
+          "group flex items-center justify-between rounded-xl border px-3 py-2 transition-all duration-200 cursor-pointer select-none",
+          isSelected
+            ? "border-destructive/60 bg-destructive/5 ring-1 ring-destructive/20"
+            : "border-border/60 bg-card hover:bg-muted/40",
+        )}
+      >
+        <span className="min-w-0 truncate text-sm font-medium text-foreground">
+          {skill.name}
+        </span>
+        <div className="flex items-center gap-2">
+          {!isSelected && (
+            <Badge variant="outline" className="shrink-0 text-[10px] bg-background">
+              {PROFICIENCY_LEVELS[skill.proficiency_level] ?? `Lv.${skill.proficiency_level}`}
+            </Badge>
+          )}
+
+          <button
+            type="button"
+            disabled={isPending}
+            onClick={(e) => {
+              e.stopPropagation()
+              setDeleteOpen(true)
+            }}
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-background text-muted-foreground border border-border/50 transition-colors hover:bg-destructive hover:text-destructive-foreground focus:outline-none focus:ring-2 focus:ring-destructive"
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </div>
+
+      <ConfirmDialog
+        open={deleteOpen}
+        onOpenChange={setDeleteOpen}
+        title={`Remove "${skill.name}"?`}
+        description="This will permanently delete this skill and its proficiency from your profile."
+        confirmText="Remove Skill"
+        onConfirm={async () => {
+          await removeSkills({ skill_ids: [id] })
+        }}
+      />
+    </>
+  )
 }
 
 export function MySkillsTab() {
   const { data: skills, isLoading, isError } = useMySkills()
+
 
   if (isLoading) {
     return (
@@ -70,18 +134,7 @@ export function MySkillsTab() {
               }}
             >
               {categorySkills.map((skill) => (
-                <div
-                  key={skill.slug}
-                  className="flex items-center justify-between rounded-lg border border-border bg-card px-3 py-2 transition-colors hover:bg-muted/40"
-                >
-                  <span className="min-w-0 truncate text-sm font-medium text-foreground">
-                    {skill.name}
-                  </span>
-                  <Badge variant="outline" className="ml-2 shrink-0 text-[10px]">
-                    {PROFICIENCY_LABELS[skill.proficiency_level] ??
-                      `Lv.${skill.proficiency_level}`}
-                  </Badge>
-                </div>
+                <OwnedSkillPill key={skill.slug} skill={skill} />
               ))}
             </div>
           </div>

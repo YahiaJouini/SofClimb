@@ -1,36 +1,28 @@
 import { X } from "lucide-react"
-
 import { Badge } from "@/components/ui/badge"
-import { useSkillDictionaryStore } from "@/store/useSkillDictionaryStore"
+import { useCollaboratorSkillsStore } from "@/store/useCollaboratorSkillsStore"
 
-type Props = {
-  selectedIds: number[]
-  onRemove: (id: number) => void
-}
+export function SelectionChipBar() {
+  const selectedSkills = useCollaboratorSkillsStore((s) => s.selectedSkills)
+  const removeSkill = useCollaboratorSkillsStore((s) => s.removeSkill)
 
-export function SelectionChipBar({
-  selectedIds,
-  onRemove,
-}: Props) {
-  const dict = useSkillDictionaryStore((s) => s.dict)
-
-  if (selectedIds.length === 0) return null
+  const items = Object.values(selectedSkills)
+  if (items.length === 0) return null
 
   return (
     <div className="flex items-center gap-3 w-full justify-between">
-      {/* Chip list */}
       <div className="flex min-w-0 flex-wrap items-center gap-1.5 flex-1">
-        <span className="text-sm font-medium text-muted-foreground mr-2">{selectedIds.length} Selected:</span>
-        {selectedIds.map((id) => (
+        <span className="text-sm font-medium text-muted-foreground mr-2">{items.length} Selected:</span>
+        {items.map((skill) => (
           <Badge
-            key={id}
+            key={skill.id}
             variant="outline"
             className="shrink-0 gap-1 pr-1 bg-background"
           >
-            <span className="max-w-24 truncate">{dict[id] || `Skill #${id}`}</span>
+            <span className="max-w-24 truncate">{skill.name}</span>
             <button
               type="button"
-              onClick={() => onRemove(id)}
+              onClick={() => removeSkill(skill.id)}
               className="ml-0.5 rounded-full p-0.5 transition-colors hover:bg-muted"
             >
               <X className="h-3 w-3" />
