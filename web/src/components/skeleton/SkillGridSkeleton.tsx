@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 
 export function SkillPillSkeleton() {
   return (
-    <div className="flex items-center justify-between overflow-hidden rounded-xl border p-3 border-border/50 bg-card/50">
+    <div className="border-border/50 bg-card/50 flex items-center justify-between overflow-hidden rounded-xl border p-3">
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <Skeleton className="h-4 w-[60%]" />
         <Skeleton className="h-3 w-[40%]" />

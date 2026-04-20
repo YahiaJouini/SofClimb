@@ -43,7 +43,7 @@ export default function SkillsManagementView({ search }: Props) {
       }
       topbar={
         <>
-          <span className="flex-1 text-sm font-semibold text-foreground tracking-tight">
+          <span className="text-foreground flex-1 text-sm font-semibold tracking-tight">
             Skills Management
           </span>
           <Button

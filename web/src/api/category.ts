@@ -1,10 +1,7 @@
 import apiClient from "@/lib/axios"
 import { extractData } from "@/lib/helpers"
 import type { CategoriesParams, CategoryTree } from "@/types/category"
-import type {
-  ApiResponse,
-  QueryKeyFactory,
-} from "@/types/global"
+import type { ApiResponse, QueryKeyFactory } from "@/types/global"
 
 export const categoryKeys: QueryKeyFactory<number> = {
   all: ["categories"],
@@ -20,5 +17,3 @@ export async function getCategories(
   })
   return extractData(res.data)
 }
-
-

@@ -31,10 +31,10 @@ export const Route = createFileRoute("/_protected")({
           {/* Content area */}
           <div className="flex flex-1 flex-col">
             {/* Header */}
-            <header className="sticky top-0 z-40 flex h-topbar items-center justify-between border-b bg-background/80 px-4 backdrop-blur-md">
+            <header className="h-topbar bg-background/80 sticky top-0 z-40 flex items-center justify-between border-b px-4 backdrop-blur-md">
               <div className="flex items-center gap-4">
                 <SidebarTrigger className="text-muted-foreground hover:bg-primary/10 hover:text-primary" />
-                <h1 className="text-lg font-semibold capitalize tracking-tight">
+                <h1 className="text-lg font-semibold tracking-tight capitalize">
                   {formattedTitle}
                 </h1>
               </div>
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/_protected")({
             </header>
 
             {/* Page content */}
-            <main className="flex-1 p-main-pad">
+            <main className="p-main-pad flex-1">
               <Outlet />
             </main>
           </div>

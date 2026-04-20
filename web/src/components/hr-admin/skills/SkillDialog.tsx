@@ -40,9 +40,9 @@ export function SkillDialog(props: SkillDialogProps) {
 
   const initialValues: SkillFormValues = isUpdate
     ? {
-      name: defaultValues.name,
-      category_id: defaultValues.category_id,
-    }
+        name: defaultValues.name,
+        category_id: defaultValues.category_id,
+      }
     : { name: "", category_id: props.activeCategoryId }
 
   const form = useForm<SkillFormValues>({

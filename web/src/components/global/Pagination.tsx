@@ -46,7 +46,7 @@ export default function Pagination({
               className={
                 !hasPrevPage
                   ? "pointer-events-none opacity-50"
-                  : "cursor-pointer rounded-lg hover:bg-muted"
+                  : "hover:bg-muted cursor-pointer rounded-lg"
               }
             />
           </PaginationItem>
@@ -59,7 +59,11 @@ export default function Pagination({
                 <PaginationLink
                   onClick={() => handlePageChange(pageNumber as number)}
                   isActive={pageNumber === page}
-                  className={pageNumber === page ? "pointer-events-none rounded-lg shadow-sm" : "cursor-pointer rounded-lg hover:bg-muted"}
+                  className={
+                    pageNumber === page
+                      ? "pointer-events-none rounded-lg shadow-sm"
+                      : "hover:bg-muted cursor-pointer rounded-lg"
+                  }
                 >
                   {pageNumber}
                 </PaginationLink>
@@ -74,7 +78,7 @@ export default function Pagination({
               className={
                 !hasNextPage
                   ? "pointer-events-none opacity-50"
-                  : "cursor-pointer rounded-lg hover:bg-muted"
+                  : "hover:bg-muted cursor-pointer rounded-lg"
               }
             />
           </PaginationItem>
