@@ -26,7 +26,7 @@ class CollaboratorSkillsService:
         skill = await self.db.execute(
             select(Skill)
             .options(joinedload(Skill.category))
-            .where(Skill.slug == cs.skill.id)
+            .where(Skill.id == cs.skill_id)
         )
         skill = skill.scalar_one()
 
@@ -51,7 +51,7 @@ class CollaboratorSkillsService:
         self, user_id: UUID, payload: AddSkillsRequest
     ) -> list[UserSkillOut]:
         skill_ids = payload.skill_ids
-        result = await self.db.execute(select(Skill).where(Skill.slug.in_(skill_ids)))
+        result = await self.db.execute(select(Skill).where(Skill.id.in_(skill_ids)))
         found_skills = result.scalars().all()
         found_ids = {s.id for s in found_skills}
 

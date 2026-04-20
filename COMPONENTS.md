@@ -25,11 +25,12 @@ web/src/components/collaborator/profile/training/TrainingDialog.tsx
 web/src/components/collaborator/profile/training/TrainingItem.tsx
 web/src/components/collaborator/profile/EditAboutDialog.tsx
 web/src/components/collaborator/profile/EditContactDialog.tsx
-web/src/components/collaborator/skills/CollaboratorSkillsView.tsx
-web/src/components/collaborator/skills/SkillsGrid.tsx
 web/src/components/collaborator/skills/SkillPill.tsx
-web/src/components/collaborator/skills/SelectionActionBar.tsx
 web/src/components/collaborator/skills/ProficiencyDrawer.tsx
+web/src/components/collaborator/skills/SkillsView.tsx
+web/src/components/collaborator/skills/MySkillsTab.tsx
+web/src/components/collaborator/skills/BrowseGrid.tsx
+web/src/components/collaborator/skills/SelectionChipBar.tsx
 web/src/components/global/ConfirmDialog.tsx
 web/src/components/global/DialogFormActions.tsx
 web/src/components/global/Sidebar.tsx
@@ -43,6 +44,7 @@ web/src/components/global/Pagination.tsx
 web/src/components/global/TableCell.tsx
 web/src/components/global/BaseDialog.tsx
 web/src/components/global/CategorySidebar.tsx
+web/src/components/global/CategorizedResourceLayout.tsx
 web/src/components/svg/Loader.tsx
 web/src/components/ui/alert-dialog.tsx
 web/src/components/ui/avatar.tsx
@@ -70,8 +72,8 @@ web/src/components/ui/table.tsx
 web/src/components/ui/dropdown-menu.tsx
 web/src/components/ui/data-table.tsx
 web/src/components/ui/drawer.tsx
+web/src/components/ui/tabs.tsx
 web/src/components/hr-admin/skills/SkillDialog.tsx
 web/src/components/hr-admin/skills/columns.tsx
 web/src/components/hr-admin/skills/SkillsManagementView.tsx
 web/src/components/hr-admin/skills/SkillsContent.tsx
-web/src/components/hr-admin/CategorizedResourceLayout.tsx

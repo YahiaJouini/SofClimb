@@ -4,7 +4,7 @@ import { Plus, Layers } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 import CategorySidebar from "@/components/global/CategorySidebar"
-import { CategorizedResourceLayout } from "../CategorizedResourceLayout"
+import { CategorizedResourceLayout } from "@/components/global/CategorizedResourceLayout"
 import { SkillsContent } from "./SkillsContent"
 
 import { useSkillsPageStore } from "@/store/useSkillsPageStore"
@@ -32,7 +32,6 @@ export default function SkillsManagementView({ search }: Props) {
 
   return (
     <CategorizedResourceLayout
-      headerTitle="Skills Management"
       sidebar={
         <CategorySidebar
           selectedSlug={search.category_slug}
@@ -42,15 +41,20 @@ export default function SkillsManagementView({ search }: Props) {
           }}
         />
       }
-      headerAction={
-        <Button
-          disabled={!search.category_slug}
-          onClick={openCreateDialog}
-          className="shadow-sm transition-all hover:shadow-md"
-        >
-          <Plus className="mr-2 h-4 w-4" />
-          Add Skill
-        </Button>
+      topbar={
+        <>
+          <span className="flex-1 text-sm font-semibold text-foreground tracking-tight">
+            Skills Management
+          </span>
+          <Button
+            disabled={!search.category_slug}
+            onClick={openCreateDialog}
+            className="shadow-sm transition-all hover:shadow-md"
+          >
+            <Plus className="mr-2 h-4 w-4" />
+            Add Skill
+          </Button>
+        </>
       }
     >
       {search.category_slug ? (

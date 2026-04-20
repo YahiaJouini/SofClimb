@@ -7,3 +7,4 @@ export const SYSTEM_ROLES: Record<SystemRole, string> = {
 }
 
 export const TABLE_PAGE_SIZE = 10
+export const SKILL_GRID_PAGE_SIZE = 50

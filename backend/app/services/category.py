@@ -76,26 +76,4 @@ class CategoryService:
 
         return roots
 
-    async def get_category_skills(
-        self, category_slug: str, params: Params
-    ) -> Page[SkillOut]:
-        stmt = (
-            select(Category)
-            .where(Category.slug == category_slug)
-            .options(selectinload(Category.subcategories))
-        )
-        result = await self.db.execute(stmt)
-        category = result.scalar_one_or_none()
 
-        if not category:
-            raise HTTPException(status_code=404, detail="Category not found")
-
-        if category.subcategories:
-            raise HTTPException(
-                status_code=400,
-                detail="This is a parent category. Please select a sub-category to view skills.",
-            )
-
-        query = select(Skill).where(Skill.category_id == category.id)
-
-        return await paginate(self.db, query, params=params)
