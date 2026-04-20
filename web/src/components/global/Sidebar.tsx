@@ -1,7 +1,7 @@
 import { useMemo } from "react"
 import { Link, useLocation } from "@tanstack/react-router"
-import { Mountain } from "lucide-react"
 import { useAuthStore } from "@/store/auth"
+import { Logo } from "@/components/global/Logo"
 import {
   DASHBOARD_LINKS,
   type SidebarSection,
@@ -47,16 +47,9 @@ export function Sidebar() {
             >
               <Link
                 to={DASHBOARD_LINKS[user.system_role][0].href}
-                className="flex items-center gap-2"
+                className="flex items-center"
               >
-                <div className="bg-primary text-primary-foreground flex aspect-square size-8 shrink-0 items-center justify-center rounded-md shadow-sm">
-                  <Mountain className="h-5 w-5" strokeWidth={2.5} />
-                </div>
-                <div className="grid flex-1 text-left text-lg leading-tight group-data-[collapsible=icon]:hidden">
-                  <span className="text-foreground truncate font-bold tracking-tight">
-                    Sof<span className="text-primary">climb</span>
-                  </span>
-                </div>
+                <Logo />
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>

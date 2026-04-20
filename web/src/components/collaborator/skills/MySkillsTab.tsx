@@ -2,7 +2,6 @@ import { useState } from "react"
 import { Inbox, AlertCircle, Trash2, Settings2 } from "lucide-react"
 import { toast } from "sonner"
 
-import Loader from "@/components/svg/Loader"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import {
   useMySkills,
@@ -14,6 +13,7 @@ import { useCollaboratorSkillsStore } from "@/store/useCollaboratorSkillsStore"
 import type { CollaboratorSkill } from "@/types/collaborator/collaborator-skill"
 import { ProficiencyDrawer } from "./ProficiencyDrawer"
 import { SkillPillBase } from "./SkillPillBase"
+import { MySkillsSkeleton } from "@/components/skeleton/MySkillsSkeleton"
 
 function OwnedSkillPill({
   skill,
@@ -115,12 +115,7 @@ export function MySkillsTab() {
   }
 
   if (isLoading) {
-    return (
-      <div className="text-muted-foreground flex flex-1 flex-col items-center justify-center gap-3">
-        <Loader />
-        <span className="text-xs">Loading your skills...</span>
-      </div>
-    )
+    return <MySkillsSkeleton />
   }
 
   if (isError) {
