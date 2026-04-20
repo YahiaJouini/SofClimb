@@ -1,4 +1,5 @@
 // routes/__root.tsx
+import { Logo } from "@/components/global/Logo"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { initAuth } from "@/lib/initAuth"
@@ -15,8 +16,8 @@ export const Route = createRootRoute({
   // to trigger the pending state while beforeLoad is resolving.
   loader: () => {},
   pendingComponent: () => (
-    <div className="flex min-h-screen items-center justify-center">
-      <span className="text-muted-foreground">Loading...</span>
+    <div className="flex min-h-screen w-full items-center justify-center bg-background">
+        <Logo className="scale-125" />
     </div>
   ),
   component: () => (
