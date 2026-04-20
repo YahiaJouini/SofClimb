@@ -13,6 +13,7 @@ import ProfileSectionCard from "../ProfileSectionCard"
 import StatBadge from "../StatBadge"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import { toast } from "sonner"
+import { ProfileSectionSkeleton } from "@/components/skeleton/ProfileSkeleton"
 
 export default function Certification() {
   const { data: items, isLoading, isError } = useCertifications()
@@ -37,7 +38,7 @@ export default function Certification() {
   }, [items])
 
   if (isLoading) {
-    return <div className="p-6 text-sm text-zinc-500">Loading...</div>
+    return <ProfileSectionSkeleton />
   }
 
   if (isError || !items) {

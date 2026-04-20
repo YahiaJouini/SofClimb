@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { useNavigate } from "@tanstack/react-router"
-import { Layers } from "lucide-react"
+import { Layers, Compass, Plus, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 
 import { cn } from "@/lib/utils"
@@ -99,23 +99,25 @@ export default function SkillsView({ search }: Props) {
               <button
                 onClick={() => handleTabChange("my-skills")}
                 className={cn(
-                  "rounded-full px-5 py-1.5 text-sm font-semibold transition-all shadow-sm",
+                  "flex items-center gap-2 rounded-md px-5 py-1.5 text-sm font-semibold transition-all shadow-sm",
                   search.tab === "my-skills"
                     ? "bg-primary text-primary-foreground hover:bg-primary/90"
                     : "bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
+                <Layers className="h-4 w-4" />
                 My Skills
               </button>
               <button
                 onClick={() => handleTabChange("browse")}
                 className={cn(
-                  "rounded-full px-5 py-1.5 text-sm font-semibold transition-all shadow-sm",
+                  "flex items-center gap-2 rounded-md px-5 py-1.5 text-sm font-semibold transition-all shadow-sm",
                   search.tab === "browse"
                     ? "bg-primary text-primary-foreground hover:bg-primary/90"
                     : "bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
+                <Compass className="h-4 w-4" />
                 Browse Library
               </button>
             </div>
@@ -127,7 +129,7 @@ export default function SkillsView({ search }: Props) {
                   size="sm"
                   onClick={() => clearSkills()}
                   disabled={isAdding}
-                  className="shrink-0 text-muted-foreground hover:text-foreground"
+                  className="shrink-0 rounded-md text-muted-foreground hover:text-foreground"
                 >
                   Clear All
                 </Button>
@@ -135,8 +137,9 @@ export default function SkillsView({ search }: Props) {
                   size="sm"
                   onClick={handleBulkAdd}
                   disabled={isAdding}
-                  className="shrink-0 shadow-sm whitespace-nowrap"
+                  className="shrink-0 rounded-md shadow-sm whitespace-nowrap flex items-center gap-2"
                 >
+                  <Plus className="h-4 w-4" />
                   {isAdding ? "Adding..." : `Add Selected`}
                 </Button>
               </div>
@@ -149,7 +152,7 @@ export default function SkillsView({ search }: Props) {
                   size="sm"
                   onClick={() => clearSkills()}
                   disabled={isRemoving}
-                  className="shrink-0 text-muted-foreground hover:text-foreground"
+                  className="shrink-0 rounded-md text-muted-foreground hover:text-foreground"
                 >
                   Clear All
                 </Button>
@@ -158,8 +161,9 @@ export default function SkillsView({ search }: Props) {
                   variant="destructive"
                   onClick={() => setDeleteOpen(true)}
                   disabled={isRemoving}
-                  className="shrink-0 shadow-sm whitespace-nowrap"
+                  className="shrink-0 rounded-md shadow-sm whitespace-nowrap flex items-center gap-2"
                 >
+                  <Trash2 className="h-4 w-4" />
                   {isRemoving ? "Removing..." : `Remove Selected`}
                 </Button>
               </div>
@@ -178,7 +182,7 @@ export default function SkillsView({ search }: Props) {
           </div>
         ) : (
           <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
-            <div className="bg-muted mb-4 flex h-16 w-16 items-center justify-center rounded-full">
+            <div className="bg-muted mb-4 flex h-16 w-16 items-center justify-center rounded-xl border border-zinc-200 shadow-sm">
               <Layers className="text-muted-foreground h-8 w-8" />
             </div>
             <h3 className="text-foreground text-lg font-semibold tracking-tight">

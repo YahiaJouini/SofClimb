@@ -41,7 +41,7 @@ export function SkillPill({
       {/* Skill Meta Data */}
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-1">
         <span
-          className="truncate text-left text-[14px] font-semibold text-foreground transition-colors group-hover:text-primary"
+          className="text-left text-[14px] font-semibold text-foreground transition-colors group-hover:text-primary break-words leading-tight"
         >
           {skill.name}
         </span>
@@ -58,7 +58,7 @@ export function SkillPill({
               Proficiency: {proficiency !== null ? PROFICIENCY_LEVELS[proficiency] : "Not set"}
             </span>
           ) : (
-            <div className="truncate text-[11px] font-medium uppercase tracking-wider text-muted-foreground/80">
+            <div className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground/80">
               ID: {skill.id}
             </div>
           )}
