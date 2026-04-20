@@ -3,7 +3,6 @@ import { AlertCircle, Inbox } from "lucide-react"
 
 import { DataTable } from "@/components/ui/data-table"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
-import Loader from "@/components/svg/Loader"
 import { SkillDialog } from "./SkillDialog"
 import { columns } from "./columns"
 
@@ -17,6 +16,8 @@ import {
 import { useSkillsPageStore } from "@/store/useSkillsPageStore"
 import { useAuthStore } from "@/store/auth"
 import type { SkillsFiltersType } from "@/schema/filters"
+
+import { DataTableLoader } from "@/components/global/DataTableLoader"
 
 type Props = {
   params: SkillsFiltersType
@@ -45,9 +46,8 @@ export function SkillsContent({ params, onPageChange }: Props) {
 
   if (isLoading) {
     return (
-      <div className="text-muted-foreground flex flex-1 flex-col items-center justify-center gap-3">
-        <Loader />
-        <span className="text-xs">Loading skills...</span>
+      <div className="flex-1 overflow-hidden">
+        <DataTableLoader columnCount={7} rowCount={10} searchable={true} />
       </div>
     )
   }
@@ -84,11 +84,16 @@ export function SkillsContent({ params, onPageChange }: Props) {
       <div className="flex-1 overflow-hidden">
         <DataTable
           columns={columns}
-          paginatedData={data}
+          data={data.items}
+          total={data.total}
+          page={data.page}
+          pageSize={data.size}
+          pages={data.pages}
           onPageChange={onPageChange}
           searchColumn="name"
           searchPlaceholder="Search skills..."
           enableRowSelection={isAdmin}
+          initialColumnVisibility={{ updated_by: false }}
         />
       </div>
 

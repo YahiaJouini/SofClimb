@@ -16,8 +16,6 @@ export function ProfileCard({ collaborator }: ProfileCardProps) {
   const [profileOpen, setProfileOpen] = useState(false)
   const updateUser = useUpdateUser()
 
-  const initials = `${collaborator.first_name?.[0]}${collaborator.last_name?.[0]}`
-
   return (
     <ProfileSectionCard className="relative flex flex-col items-center gap-3">
       <Button
@@ -30,7 +28,7 @@ export function ProfileCard({ collaborator }: ProfileCardProps) {
       </Button>
 
       <div className="h-24 w-24">
-        <UserAvatar imageUrl={collaborator.image_url} initials={initials} />
+        <UserAvatar imageUrl={collaborator.image_url} firstName={collaborator.first_name} lastName={collaborator.last_name} />
       </div>
 
       <div className="space-y-1 text-center">

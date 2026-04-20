@@ -1,7 +1,7 @@
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict
-
-from app.database.models.enum import SystemRole
+from typing import Optional
+from .user import UserTinyOut
 
 
 class SkillOut(BaseModel):
@@ -9,7 +9,8 @@ class SkillOut(BaseModel):
     slug: str
     name: str
     category_id: int
-    created_by_role: SystemRole
     created_at: datetime
+    created_by: UserTinyOut
+    updated_by: Optional[UserTinyOut] = None
 
     model_config = ConfigDict(from_attributes=True)
