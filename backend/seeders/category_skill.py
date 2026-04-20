@@ -15,7 +15,13 @@ try:
     from app.database.database import SessionLocal
     from app.database.models.category import Category
     from app.database.models.skill import Skill
+    from app.database.models.user import User
     from app.database.models.enum import SystemRole
+    import uuid
+    from sqlalchemy.future import select
+
+    admin_uuid = uuid.UUID('11111111-1111-1111-1111-111111111111')
+    hr_uuid = uuid.UUID('22222222-2222-2222-2222-222222222222')
 
     # 3. Absolute import for your seeder_data file
     from seeders.seeder_data import (
@@ -37,6 +43,15 @@ async def seed_database() -> None:
     # Instantiate the AsyncSession context manager
     async with SessionLocal() as session:
         print("Injecting realistic taxonomy...")
+        # Create default users for seeding if missing
+        admin_user = await session.execute(select(User).where(User.id == admin_uuid))
+        if not admin_user.scalar_one_or_none():
+            session.add(User(id=admin_uuid, first_name="Admin", last_name="System", email="admin@sofrecom.com", system_role=SystemRole.ADMIN, is_onboarded=True, is_public=False))
+        hr_user = await session.execute(select(User).where(User.id == hr_uuid))
+        if not hr_user.scalar_one_or_none():
+            session.add(User(id=hr_uuid, first_name="HR", last_name="Manager", email="hr@sofrecom.com", system_role=SystemRole.HR, is_onboarded=True, is_public=False))
+        await session.flush()
+
         tech_tree = get_realistic_taxonomy()
 
         root_categories: list[Category] = []
@@ -59,7 +74,7 @@ async def seed_database() -> None:
                         name=skill_name,
                         slug=generate_slug(skill_name),
                         category_id=cat.id,
-                        created_by_role=SystemRole.ADMIN,  # Cast if needed depending on your Enum config
+                        created_by_id=admin_uuid,  # baseline
                     )
                 )
 
@@ -93,7 +108,7 @@ async def seed_database() -> None:
                     name=name,
                     slug=f"{generate_slug(name)}-{i}",
                     category_id=cat.id,
-                    created_by_role=get_random_role(SystemRole),
+                    created_by_id=random.choice([admin_uuid, hr_uuid]),
                 )
             )
 

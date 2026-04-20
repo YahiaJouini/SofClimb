@@ -25,3 +25,13 @@ class OnboardRequest(BaseModel):
     first_name: str
     last_name: str
 
+
+
+class UserTinyOut(BaseModel):
+    id: uuid.UUID
+    first_name: str | None
+    last_name: str | None
+    image_url: str | None
+    system_role: SystemRole 
+
+    model_config = ConfigDict(from_attributes=True, populate_by_name=True)

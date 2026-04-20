@@ -107,7 +107,7 @@ class CollaboratorSkill(Base):
         ForeignKey("collaborators.id"), nullable=False
     )
     skill_id: Mapped[int] = mapped_column(
-        Integer, ForeignKey("skills.id"), nullable=False
+        Integer, ForeignKey("skills.id", ondelete="CASCADE"), nullable=False
     )
     proficiency_level: Mapped[int] = mapped_column(Integer, nullable=False)
     created_at: Mapped[datetime] = mapped_column(
