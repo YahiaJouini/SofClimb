@@ -64,7 +64,14 @@ function SidebarItem({
   item: CategoryTree
   level: number
 } & Pick<Props, "selectedSlug" | "onSelect">) {
-  const [isOpen, setIsOpen] = useState(false)
+  const hasSelectedChild = (cat: CategoryTree): boolean => {
+    if (cat.slug === selectedSlug) return true
+    return cat.subcategories.some(hasSelectedChild)
+  }
+
+  const [isOpen, setIsOpen] = useState(() =>
+    item.subcategories.some(hasSelectedChild),
+  )
   const isParent = item.subcategories.length > 0
   const isSelected = selectedSlug === item.slug
 
