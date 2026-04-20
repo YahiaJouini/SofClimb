@@ -1,6 +1,4 @@
 import { useState, useEffect } from "react"
-import { toast } from "sonner"
-
 import {
   Drawer,
   DrawerContent,
@@ -12,41 +10,23 @@ import {
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-import {
-  useAddSkills,
-  useUpdateProficiency,
-} from "@/hooks/query/collaborator/useCollaboratorSkills"
-
+import { PROFICIENCY_LEVELS } from "@/constants/proficiency"
 import type { Skill } from "@/types/skill"
-
-const PROFICIENCY_LEVELS = [
-  { level: 1, label: "Beginner" },
-  { level: 2, label: "Elementary" },
-  { level: 3, label: "Intermediate" },
-  { level: 4, label: "Advanced" },
-  { level: 5, label: "Expert" },
-] as const
+import { useCollaboratorSkillsStore } from "@/store/useCollaboratorSkillsStore"
 
 type Props = {
   skill: Skill | null
-  isOwned: boolean
   currentProficiency: number | null
   onClose: () => void
 }
 
 export function ProficiencyDrawer({
   skill,
-  isOwned,
   currentProficiency,
   onClose,
 }: Props) {
   const [selectedLevel, setSelectedLevel] = useState<number | null>(null)
-
-  const { mutateAsync: addSkills, isPending: isAdding } = useAddSkills()
-  const { mutateAsync: updateProf, isPending: isUpdating } =
-    useUpdateProficiency()
-
-  const isPending = isAdding || isUpdating
+  const setProficiency = useCollaboratorSkillsStore((s) => s.setProficiency)
 
   // Sync selected level when drawer opens
   useEffect(() => {
@@ -55,64 +35,28 @@ export function ProficiencyDrawer({
     }
   }, [skill, currentProficiency])
 
-  const handleSubmit = async () => {
+  const handleSubmit = () => {
     if (!skill) return
-
-    const toastId = toast.loading(
-      isOwned ? "Updating proficiency..." : "Adding skill...",
-    )
-
-    try {
-      if (isOwned) {
-        // Skill already in profile — update proficiency only if one is selected
-        if (selectedLevel !== null) {
-          await updateProf({
-            slug: skill.slug,
-            skillId: skill.id,
-            payload: { proficiency_level: selectedLevel },
-          })
-        }
-        toast.success("Proficiency updated!", { id: toastId })
-      } else {
-        // Not in profile — add via bulk API (single skill)
-        await addSkills({ skill_ids: [skill.id] })
-
-        // If a proficiency was selected, set it (backend defaults to 1)
-        if (selectedLevel !== null && selectedLevel > 1) {
-          await updateProf({
-            slug: skill.slug,
-            skillId: skill.id,
-            payload: { proficiency_level: selectedLevel },
-          })
-        }
-        toast.success(`"${skill.name}" added!`, { id: toastId })
-      }
-      onClose()
-    } catch (err: unknown) {
-      const message =
-        err instanceof Error ? err.message : "Operation failed."
-      toast.error(message, { id: toastId })
-    }
+    setProficiency(skill.id, selectedLevel)
+    onClose()
   }
 
   return (
     <Drawer
       open={skill !== null}
       onOpenChange={(open) => !open && onClose()}
-      direction="right"
+      direction="bottom"
     >
-      <DrawerContent className="flex flex-col">
-        <DrawerHeader>
-          <DrawerTitle>{skill?.name ?? "Skill"}</DrawerTitle>
+      <DrawerContent className="flex flex-col mx-auto w-full md:max-w-md pb-6 rounded-t-[1.5rem]">
+        <DrawerHeader className="text-left px-6 pt-6">
+          <DrawerTitle className="text-xl">{skill?.name ?? "Skill"}</DrawerTitle>
           <DrawerDescription>
-            {isOwned
-              ? "Update the proficiency level for this skill."
-              : "Add this skill to your profile. Proficiency is optional."}
+            Update the proficiency level for this selection.
           </DrawerDescription>
         </DrawerHeader>
 
         {/* Proficiency selector — optional */}
-        <div className="flex-1 px-4">
+        <div className="flex-1 px-6 mt-2">
           <p className="text-foreground mb-3 text-sm font-medium">
             Proficiency Level{" "}
             <span className="text-muted-foreground font-normal">
@@ -120,7 +64,9 @@ export function ProficiencyDrawer({
             </span>
           </p>
           <div className="flex flex-col gap-1.5">
-            {PROFICIENCY_LEVELS.map(({ level, label }) => (
+            {Object.entries(PROFICIENCY_LEVELS).map(([lvl, label]) => {
+              const level = parseInt(lvl, 10)
+              return (
               <button
                 key={level}
                 type="button"
@@ -146,26 +92,17 @@ export function ProficiencyDrawer({
                 </span>
                 <span className="text-sm font-medium">{label}</span>
               </button>
-            ))}
+            )})}
           </div>
         </div>
 
-        <DrawerFooter>
+        <DrawerFooter className="px-6 pt-4">
           <Button
-            className="w-full"
+            className="w-full text-md h-12"
             onClick={handleSubmit}
-            disabled={
-              isPending ||
-              (isOwned &&
-                (selectedLevel === currentProficiency ||
-                  selectedLevel === null))
-            }
+            disabled={selectedLevel === currentProficiency}
           >
-            {isPending
-              ? "Saving..."
-              : isOwned
-                ? "Update Proficiency"
-                : "Add Skill"}
+            Apply Proficiency
           </Button>
         </DrawerFooter>
       </DrawerContent>

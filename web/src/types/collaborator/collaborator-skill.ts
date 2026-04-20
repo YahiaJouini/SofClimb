@@ -1,4 +1,5 @@
 export type CollaboratorSkill = {
+  id: number
   slug: string
   name: string
   category: string
@@ -6,7 +7,7 @@ export type CollaboratorSkill = {
 }
 
 export type AddSkillsPayload = {
-  skill_ids: number[]
+  skills: { skill_id: number; proficiency_level?: number | null }[]
 }
 
 export type UpdateProficiencyPayload = {
