@@ -10,7 +10,10 @@ import { BrowseGrid } from "./BrowseGrid"
 import { MySkillsTab } from "./MySkillsTab"
 
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
-import { useAddSkills, useRemoveSkills } from "@/hooks/query/collaborator/useCollaboratorSkills"
+import {
+  useAddSkills,
+  useRemoveSkills,
+} from "@/hooks/query/collaborator/useCollaboratorSkills"
 import { useCollaboratorSkillsStore } from "@/store/useCollaboratorSkillsStore"
 import type { CollaboratorSkillsFiltersType } from "@/schema/filters"
 
@@ -54,14 +57,15 @@ export default function SkillsView({ search }: Props) {
         skill_id: s.id,
         proficiency_level: s.proficiency,
       }))
-      
+
       await addSkills({ skills: payload })
       toast.success(`${selectedItems.length} skill(s) added to your profile!`, {
         id: toastId,
       })
       clearSkills()
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Failed to add skills."
+      const message =
+        err instanceof Error ? err.message : "Failed to add skills."
       toast.error(message, { id: toastId })
     }
   }
@@ -76,7 +80,8 @@ export default function SkillsView({ search }: Props) {
       toast.success("Skills removed successfully!", { id: toastId })
       clearSkills()
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Failed to remove skills."
+      const message =
+        err instanceof Error ? err.message : "Failed to remove skills."
       toast.error(message, { id: toastId })
     }
   }
@@ -112,56 +117,58 @@ export default function SkillsView({ search }: Props) {
                 Browse Library
               </Button>
             </div>
-            
-            {search.tab === "browse" && Object.keys(selectedSkillsObj).length > 0 && (
-              <div className="flex items-center gap-2">
-                <Button
-                  variant="ghost"
-                  onClick={() => clearSkills()}
-                  disabled={isAdding}
-                >
-                  Clear All
-                </Button>
-                <Button
-                  onClick={handleBulkAdd}
-                  disabled={isAdding}
-                  className="gap-2"
-                >
-                  <Plus className="h-4 w-4" />
-                  {isAdding ? "Adding..." : `Add Selected`}
-                </Button>
-              </div>
-            )}
 
-            {search.tab === "my-skills" && Object.keys(selectedSkillsObj).length > 0 && (
-              <div className="flex items-center gap-2">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => clearSkills()}
-                  disabled={isRemoving}
-                >
-                  Clear All
-                </Button>
-                <Button
-                  size="sm"
-                  variant="destructive"
-                  onClick={() => setDeleteOpen(true)}
-                  disabled={isRemoving}
-                  className="gap-2"
-                >
-                  <Trash2 className="h-4 w-4" />
-                  {isRemoving ? "Removing..." : `Remove Selected`}
-                </Button>
-              </div>
-            )}
+            {search.tab === "browse" &&
+              Object.keys(selectedSkillsObj).length > 0 && (
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="ghost"
+                    onClick={() => clearSkills()}
+                    disabled={isAdding}
+                  >
+                    Clear All
+                  </Button>
+                  <Button
+                    onClick={handleBulkAdd}
+                    disabled={isAdding}
+                    className="gap-2"
+                  >
+                    <Plus className="h-4 w-4" />
+                    {isAdding ? "Adding..." : `Add Selected`}
+                  </Button>
+                </div>
+              )}
+
+            {search.tab === "my-skills" &&
+              Object.keys(selectedSkillsObj).length > 0 && (
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => clearSkills()}
+                    disabled={isRemoving}
+                  >
+                    Clear All
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="destructive"
+                    onClick={() => setDeleteOpen(true)}
+                    disabled={isRemoving}
+                    className="gap-2"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                    {isRemoving ? "Removing..." : `Remove Selected`}
+                  </Button>
+                </div>
+              )}
           </div>
         }
       >
         {search.tab === "my-skills" ? (
           <MySkillsTab />
         ) : search.category_slug ? (
-          <div className="flex flex-col h-full overflow-hidden relative">
+          <div className="relative flex h-full flex-col overflow-hidden">
             <BrowseGrid
               params={search}
               onPageChange={(page) => updateSearch({ page })}
