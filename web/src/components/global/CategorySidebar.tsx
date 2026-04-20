@@ -7,7 +7,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
 import { useCategories } from "@/hooks/query/useCategory"
-import Loader from "@/components/svg/Loader"
+import { CategorySidebarSkeleton } from "@/components/skeleton/CategorySidebarSkeleton"
 import type { CategoryTree } from "@/types/category"
 
 type Props = {
@@ -17,6 +17,10 @@ type Props = {
 
 export default function CategorySidebar({ selectedSlug, onSelect }: Props) {
   const { data: items, isLoading } = useCategories({ count: true })
+
+  if (isLoading) {
+    return <CategorySidebarSkeleton />
+  }
 
   return (
     <div className="flex h-full flex-col">
@@ -29,11 +33,7 @@ export default function CategorySidebar({ selectedSlug, onSelect }: Props) {
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto p-3">
-        {isLoading ? (
-          <div className="flex-center py-8">
-            <Loader />
-          </div>
-        ) : !items || items.length === 0 ? (
+        {!items || items.length === 0 ? (
           <p className="text-muted-foreground px-2 py-4 text-center text-xs">
             No categories found.
           </p>
