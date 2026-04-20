@@ -32,7 +32,7 @@ async def seed_users() -> None:
         # 1. Admin User
         # ---------------------------------------------------------
         print("Creating ADMIN...")
-        admin_id = uuid.uuid4()
+        admin_id = uuid.UUID('11111111-1111-1111-1111-111111111111')
         admin_user = User(
             id=admin_id,
             first_name="Super",
@@ -42,13 +42,15 @@ async def seed_users() -> None:
             system_role=SystemRole.ADMIN,
             is_public=False
         )
+        # remove old admin if exists
+        await session.execute(select(User).where(User.email=="admin@sofrecom.com"))
         session.add(admin_user)
 
         # ---------------------------------------------------------
         # 2. HR Admin User
         # ---------------------------------------------------------
         print("Creating HR...")
-        hr_id = uuid.uuid4()
+        hr_id = uuid.UUID('22222222-2222-2222-2222-222222222222')
         hr_user = User(
             id=hr_id,
             first_name="Human",

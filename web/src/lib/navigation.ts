@@ -11,6 +11,8 @@ import {
   ClipboardList,
   ListChecks,
   Settings,
+  Layers,
+  ShieldCheck,
 } from "lucide-react"
 
 export type SidebarSection =
@@ -20,10 +22,12 @@ export type SidebarSection =
   | "Account"
   | "Workforce"
   | "Staffing"
+  | "System Governance"
+  | "Master Data"
 
 export type SidebarLink = {
   label: string
-  href: any //LinkProps["to"]
+  href: any // LinkProps["to"] 
   icon: React.ComponentType<{ className?: string }>
   section: SidebarSection
 }
@@ -123,5 +127,42 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
       section: "Account",
     },
   ],
-  ADMIN: [],
+  ADMIN: [
+    {
+      label: "System Overview",
+      href: "/admin/overview",
+      icon: LayoutDashboard,
+      section: "Workspace",
+    },
+    {
+      label: "User Management",
+      href: "/admin/users",
+      icon: Users,
+      section: "System Governance",
+    },
+    {
+      label: "Role Audit",
+      href: "/admin/roles",
+      icon: ShieldCheck,
+      section: "System Governance",
+    },
+    {
+      label: "Category Management",
+      href: "/admin/categories",
+      icon: Layers,
+      section: "Master Data",
+    },
+    {
+      label: "Global Skills List",
+      href: "/admin/skills",
+      icon: ListChecks,
+      section: "Master Data",
+    },
+    {
+      label: "System Settings",
+      href: "/admin/settings",
+      icon: Settings,
+      section: "Account",
+    },
+  ],
 }

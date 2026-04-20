@@ -24,7 +24,7 @@ async def create_skill(
     claims: Claims = Depends(require_auth()),
     service: SkillManagementService = Depends(get_skill_management_service),
 ):
-    skill = await service.create_skill(payload, requester_role=claims.system_role)
+    skill = await service.create_skill(payload, requester=claims)
     return ResponseSchema(data=skill, message="Skill created successfully")
 
 
@@ -36,16 +36,15 @@ async def update_skill(
     service: SkillManagementService = Depends(get_skill_management_service),
 ):
     skill = await service.update_skill(
-        skill_id, payload, requester_role=claims.system_role
+        skill_id, payload, requester=claims
     )
     return ResponseSchema(data=skill, message="Skill updated successfully")
 
-
-@router.delete("/{skill_id}", response_model=ResponseSchema)
+@router.delete("/{skill_id}", response_model=ResponseSchema[None])
 async def delete_skill(
     skill_id: int,
     claims: Claims = Depends(require_auth()),
     service: SkillManagementService = Depends(get_skill_management_service),
 ):
-    await service.delete_skill(skill_id, requester_role=claims.system_role)
-    return ResponseSchema(data=None, message="Skill deleted successfully")
+    await service.delete_skill(skill_id, requester=claims)
+    return ResponseSchema[None](data=None, message="Skill deleted successfully")

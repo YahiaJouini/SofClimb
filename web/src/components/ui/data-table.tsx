@@ -40,38 +40,24 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { SlidersHorizontal, Search } from "lucide-react"
-import type { Paginated } from "@/types/global"
 
-interface DataTableProps<
+import { buildPageNumbers } from "@/lib/pagination"
+
+export interface DataTableProps<
   TData extends { id: string | number },
   TValue = unknown,
 > {
   columns: ColumnDef<TData, TValue>[]
-  paginatedData: Paginated<TData>
+  data: TData[]
+  total: number
+  page: number
+  pageSize: number
+  pages: number
   onPageChange: (page: number) => void
   searchColumn?: string
   searchPlaceholder?: string
   enableRowSelection?: boolean
-}
-
-function buildPageNumbers(
-  current: number,
-  total: number,
-): (number | "ellipsis")[] {
-  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1)
-
-  const pages: (number | "ellipsis")[] = [1]
-
-  if (current > 3) pages.push("ellipsis")
-
-  const rangeStart = Math.max(2, current - 1)
-  const rangeEnd = Math.min(total - 1, current + 1)
-  for (let i = rangeStart; i <= rangeEnd; i++) pages.push(i)
-
-  if (current < total - 2) pages.push("ellipsis")
-
-  pages.push(total)
-  return pages
+  initialColumnVisibility?: VisibilityState
 }
 
 export function DataTable<
@@ -79,18 +65,23 @@ export function DataTable<
   TValue = unknown,
 >({
   columns,
-  paginatedData,
+  data,
+  total,
+  page,
+  pageSize,
+  pages,
   onPageChange,
   searchColumn,
   searchPlaceholder = "Search...",
   enableRowSelection = true,
+  initialColumnVisibility,
 }: DataTableProps<TData, TValue>) {
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
+  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(
+    initialColumnVisibility || {},
+  )
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({})
   const [expanded, setExpanded] = useState<ExpandedState>({})
-
-  const { page, size: pageSize } = paginatedData
 
   const pagination: PaginationState = {
     pageIndex: page - 1,
@@ -104,10 +95,17 @@ export function DataTable<
   }, [columns, enableRowSelection])
 
   const table = useReactTable({
-    data: paginatedData.items,
+    data,
     columns: activeColumns,
-    rowCount: paginatedData.total,
+    rowCount: total,
     getRowId: (row) => String(row.id),
+    state: {
+      pagination,
+      columnFilters,
+      columnVisibility,
+      rowSelection,
+      expanded,
+    },
     enableRowSelection,
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
@@ -121,21 +119,14 @@ export function DataTable<
     onColumnVisibilityChange: setColumnVisibility,
     onRowSelectionChange: setRowSelection,
     onExpandedChange: setExpanded,
-    state: {
-      pagination,
-      columnFilters,
-      columnVisibility,
-      rowSelection,
-      expanded,
-    },
   })
 
   const selectedRows = table.getSelectedRowModel().rows
   const selectedCount = selectedRows.length
   const hasSelection = selectedCount > 0
 
-  // Build page numbers for pagination UI
-  const pageNumbers = buildPageNumbers(page, paginatedData.pages)
+  const pageNumbers = buildPageNumbers(page, pages)
+  
   return (
     <div className="flex h-full flex-col">
       {/* ── Toolbar ─────────────────────────────────────────────────── */}
@@ -161,7 +152,7 @@ export function DataTable<
         {/* Right side */}
         <div className="ml-auto flex items-center gap-2">
           <span className="text-muted-foreground text-xs tabular-nums">
-            {paginatedData.total} total
+            {total} total
           </span>
 
           {/* Column visibility */}
@@ -219,44 +210,33 @@ export function DataTable<
             ))}
           </TableHeader>
           <TableBody>
-            {table.getRowModel().rows.length ? (
-              table.getRowModel().rows.map((row) => (
-                <TableRow
-                  key={row.id}
-                  data-state={row.getIsSelected() ? "selected" : undefined}
-                >
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
-                      {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext(),
-                      )}
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))
-            ) : (
-              <TableRow>
-                <TableCell
-                  colSpan={columns.length}
-                  className="text-muted-foreground h-32 text-center text-sm"
-                >
-                  No results.
-                </TableCell>
+            {table.getRowModel().rows.map((row) => (
+              <TableRow
+                key={row.id}
+                data-state={row.getIsSelected() ? "selected" : undefined}
+              >
+                {row.getVisibleCells().map((cell) => (
+                  <TableCell key={cell.id}>
+                    {flexRender(
+                      cell.column.columnDef.cell,
+                      cell.getContext(),
+                    )}
+                  </TableCell>
+                ))}
               </TableRow>
-            )}
+            ))}
           </TableBody>
         </Table>
       </div>
 
       {/* ── Server-side Pagination ───────────────────────────────────── */}
-      {paginatedData.pages > 1 && (
+      {pages > 1 && (
         <div className="border-border flex shrink-0 items-center justify-between border-t px-4 py-2.5">
           {/* Left: selection count or page info */}
           <p className="text-muted-foreground text-xs tabular-nums">
             {hasSelection
-              ? `${selectedCount} of ${paginatedData.total} row(s) selected`
-              : `Page ${page} of ${paginatedData.pages}`}
+              ? `${selectedCount} of ${total} row(s) selected`
+              : `Page ${page} of ${pages}`}
           </p>
 
           {/* Right: page controls */}
@@ -283,7 +263,7 @@ export function DataTable<
                   <PaginationItem key={p}>
                     <PaginationLink
                       isActive={p === page}
-                      onClick={() => onPageChange(p)}
+                      onClick={() => onPageChange(p as number)}
                       className="cursor-pointer"
                     >
                       {p}
@@ -309,12 +289,12 @@ export function DataTable<
       )}
 
       {/* Single-page footer info (no pagination nav needed) */}
-      {paginatedData.pages <= 1 && paginatedData.total > 0 && (
+      {pages <= 1 && total > 0 && (
         <div className="border-border flex shrink-0 items-center border-t px-4 py-2.5">
           <p className="text-muted-foreground text-xs tabular-nums">
             {hasSelection
-              ? `${selectedCount} of ${paginatedData.total} row(s) selected`
-              : `${paginatedData.total} row(s)`}
+              ? `${selectedCount} of ${total} row(s) selected`
+              : `${total} row(s)`}
           </p>
         </div>
       )}

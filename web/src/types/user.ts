@@ -13,6 +13,8 @@ export type User = {
   is_onboarded: boolean
 }
 
+export type UserTinyOut =  Pick<User, "id" | "first_name" | "last_name" | "image_url" | "system_role">
+
 export type UpdateUser = Partial<
   Pick<User, "first_name" | "last_name" | "image_url" | "is_public">
 >

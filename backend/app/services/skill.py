@@ -7,18 +7,18 @@ from sqlalchemy import select
 from sqlalchemy.orm import joinedload
 
 from app.database.models.skill import Skill
+from app.database.models.user import User
 from app.database.models.collaborator import CollaboratorSkill
 from app.schemas.collaborator.skills import UserSkillOut
 from app.schemas.skill import SkillOut
-from app.core.exceptions import SkillNotFoundException
-
+from app.database.models.enum import SystemRole
 
 class SkillService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
     async def get_skills(self, params: Params, category_slug: str | None = None) -> Page[SkillOut]:
-        query = select(Skill)
+        query = select(Skill).options(joinedload(Skill.created_by), joinedload(Skill.updated_by))
         if category_slug:
             from app.database.models.category import Category
             query = query.join(Skill.category).where(Category.slug == category_slug)
@@ -54,7 +54,7 @@ class SkillService:
     async def get_for_collaborator_browse(
         self, user_id: UUID, params: Params, category_slug: str | None = None
     ) -> Page[SkillOut]:
-        query = select(Skill).where(
+        query = select(Skill).options(joinedload(Skill.created_by), joinedload(Skill.updated_by)).where(
             ~Skill.collaborators.any(CollaboratorSkill.collaborator_id == user_id)
         )
         if category_slug:
@@ -62,3 +62,8 @@ class SkillService:
             query = query.join(Skill.category).where(Category.slug == category_slug)
         
         return await paginate(self.db, query, params=params)
+
+    async def get_hr_skills(self,params:Params) -> Page[SkillOut]:
+        query = select(Skill).options(joinedload(Skill.created_by), joinedload(Skill.updated_by)).join(Skill.created_by).where(User.system_role==SystemRole.HR)
+
+        return await paginate(self.db,query,params=params)
