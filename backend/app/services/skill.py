@@ -41,6 +41,7 @@ class SkillService:
             
             grouped[cat_name].append(
                 UserSkillOut(
+                    id=cs.skill.id,
                     slug=cs.skill.slug,
                     name=cs.skill.name,
                     category=cat_name,

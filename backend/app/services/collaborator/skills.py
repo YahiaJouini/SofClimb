@@ -31,6 +31,7 @@ class CollaboratorSkillsService:
         skill = skill.scalar_one()
 
         return UserSkillOut(
+            id=skill.id,
             slug=skill.slug,
             name=skill.name,
             category=skill.category.name,
@@ -50,7 +51,9 @@ class CollaboratorSkillsService:
     async def add_skills(
         self, user_id: UUID, payload: AddSkillsRequest
     ) -> list[UserSkillOut]:
-        skill_ids = payload.skill_ids
+        skills_payload = payload.skills
+        skill_ids = [s.skill_id for s in skills_payload]
+        
         result = await self.db.execute(select(Skill).where(Skill.id.in_(skill_ids)))
         found_skills = result.scalars().all()
         found_ids = {s.id for s in found_skills}
@@ -75,14 +78,13 @@ class CollaboratorSkillsService:
                 detail=f"Skills already assigned: {', '.join(str(i) for i in duplicates)}"
             )
 
-        # Add new skills with default proficiency
         new_entries = [
             CollaboratorSkill(
                 collaborator_id=user_id,
-                skill_id=sid,
-                proficiency_level=1,
+                skill_id=s.skill_id,
+                proficiency_level=s.proficiency_level if s.proficiency_level is not None else 1,
             )
-            for sid in skill_ids
+            for s in skills_payload
         ]
         self.db.add_all(new_entries)
         await self.db.commit()

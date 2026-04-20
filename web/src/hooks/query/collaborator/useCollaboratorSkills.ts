@@ -4,7 +4,9 @@ import {
   getMySkills,
   addSkills,
   updateProficiency,
+  removeSkills,
 } from "@/api/collaborator/skill"
+import { skillKeys } from "@/api/skill"
 import type { AddSkillsPayload } from "@/types/collaborator/collaborator-skill"
 
 export const useMySkills = () => {
@@ -23,6 +25,9 @@ export const useAddSkills = () => {
       queryClient.invalidateQueries({
         queryKey: collaboratorSkillKeys.all,
       })
+      queryClient.invalidateQueries({
+        queryKey: skillKeys.all,
+      })
     },
   })
 }
@@ -35,6 +40,22 @@ export const useUpdateProficiency = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: collaboratorSkillKeys.all,
+      })
+    },
+  })
+}
+
+export const useRemoveSkills = () => {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: (payload: { skill_ids: number[] }) => removeSkills(payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: collaboratorSkillKeys.all,
+      })
+      queryClient.invalidateQueries({
+        queryKey: skillKeys.all,
       })
     },
   })

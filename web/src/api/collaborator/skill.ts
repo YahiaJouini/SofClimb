@@ -48,3 +48,12 @@ export const updateProficiency = async ({
   )
   return extractData(data)
 }
+
+export const removeSkills = async (
+  payload: { skill_ids: number[] }
+): Promise<void> => {
+  await apiClient.delete(
+    `/collaborator/skills/`,
+    { data: payload }
+  )
+}
