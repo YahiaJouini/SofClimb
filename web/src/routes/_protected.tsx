@@ -15,39 +15,39 @@ export const Route = createFileRoute("/_protected")({
     if (!accessToken) throw redirect({ to: "/sign-in" })
     if (user && !user.is_onboarded) throw redirect({ to: "/onboarding" })
   },
+
   component: () => {
     const location = useLocation()
     const pathSegments = location.pathname.split("/").filter(Boolean)
-    const lastSegment = pathSegments[pathSegments.length - 1] || "Dashboard"
+    const lastSegment = pathSegments[pathSegments.length - 1] || "dashboard"
     const formattedTitle = lastSegment.replace(/-/g, " ")
 
     return (
       <SidebarProvider>
-        <Sidebar />
-        <main className="relative flex min-h-screen w-full flex-1 flex-col">
-          <header
-            className="h-topbar bg-background/80 fixed top-0 right-0 z-40 flex items-center justify-between border-b px-4 backdrop-blur-md transition-[width,left] duration-200 ease-linear"
-            style={{
-              left: "var(--sidebar-width)",
-              width: "calc(100% - var(--sidebar-width))",
-            }}
-          >
-            <div className="flex items-center gap-4">
-              <SidebarTrigger className="text-muted-foreground hover:bg-primary/10 hover:text-primary" />
-              <h1 className="text-lg font-semibold tracking-tight capitalize">
-                {formattedTitle}
-              </h1>
-            </div>
-            <div className="flex items-center gap-2">
-              <UserMenu />
-            </div>
-          </header>
+        <div className="flex min-h-screen w-full">
+          {/* Sidebar */}
+          <Sidebar />
 
-          {/* Content wrapper with synchronized padding */}
-          <div className="mt-topbar p-main-pad">
-            <Outlet />
+          {/* Content area */}
+          <div className="flex flex-1 flex-col">
+            {/* Header */}
+            <header className="sticky top-0 z-40 flex h-topbar items-center justify-between border-b bg-background/80 px-4 backdrop-blur-md">
+              <div className="flex items-center gap-4">
+                <SidebarTrigger className="text-muted-foreground hover:bg-primary/10 hover:text-primary" />
+                <h1 className="text-lg font-semibold capitalize tracking-tight">
+                  {formattedTitle}
+                </h1>
+              </div>
+
+              <UserMenu />
+            </header>
+
+            {/* Page content */}
+            <main className="flex-1 p-main-pad">
+              <Outlet />
+            </main>
           </div>
-        </main>
+        </div>
       </SidebarProvider>
     )
   },
