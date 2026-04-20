@@ -15,9 +15,9 @@ export const collaboratorSkillKeys: QueryKeyFactory<string> = {
     [...collaboratorSkillKeys.all, "detail", slug] as const,
 }
 
-export const getMySkills = async (): Promise<CollaboratorSkill[]> => {
-  const { data } = await apiClient.get<ApiResponse<CollaboratorSkill[]>>(
-    "/collaborator/skills/",
+export const getMySkills = async (): Promise<Record<string, CollaboratorSkill[]>> => {
+  const { data } = await apiClient.get<ApiResponse<Record<string, CollaboratorSkill[]>>>(
+    "/skills/collaborator",
   )
   return extractData(data)
 }

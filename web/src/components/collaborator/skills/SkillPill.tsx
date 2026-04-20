@@ -1,54 +1,50 @@
 import { cn } from "@/lib/utils"
 import { Checkbox } from "@/components/ui/checkbox"
-import { Badge } from "@/components/ui/badge"
-import { useSkillSelectionStore } from "@/store/useSkillSelectionStore"
 
 import type { Skill } from "@/types/skill"
 
 type Props = {
   skill: Skill
-  isOwned: boolean
+  isSelected: boolean
+  onToggle: () => void
   onNameClick: () => void
 }
 
-export function SkillPill({ skill, isOwned, onNameClick }: Props) {
-  const isSelected = useSkillSelectionStore((s) => s.isSelected(skill.id))
-  const toggle = useSkillSelectionStore((s) => s.toggle)
-
-  const handleCheckbox = () => {
-    if (isOwned) return
-    toggle({ id: skill.id, name: skill.name })
-  }
-
+export function SkillPill({
+  skill,
+  isSelected,
+  onToggle,
+  onNameClick,
+}: Props) {
   return (
     <div
       className={cn(
-        "flex items-center gap-2.5 rounded-lg border border-border px-3 py-2 transition-colors",
-        isSelected && !isOwned && "bg-accent border-primary/20",
-        isOwned && "opacity-60",
+        "group relative flex items-center gap-3 overflow-hidden rounded-xl border p-3 transition-all duration-200",
+        isSelected
+          ? "border-primary/40 bg-primary/[0.03] shadow-sm"
+          : "border-border/60 bg-card hover:border-primary/20 hover:bg-muted/30 hover:shadow-sm",
       )}
     >
-      <Checkbox
-        id={`skill-${skill.id}`}
-        checked={isSelected}
-        onCheckedChange={handleCheckbox}
-        disabled={isOwned}
-        className="shrink-0"
-      />
+      <div className="flex h-5 w-5 shrink-0 items-center justify-center">
+        <Checkbox
+          checked={isSelected}
+          onCheckedChange={onToggle}
+          className="h-4 w-4 transition-transform data-[state=checked]:scale-110"
+        />
+      </div>
 
-      <button
-        type="button"
-        onClick={onNameClick}
-        className="min-w-0 flex-1 truncate text-left text-sm font-medium text-foreground transition-colors hover:text-primary"
-      >
-        {skill.name}
-      </button>
-
-      {isOwned && (
-        <Badge variant="secondary" className="shrink-0 text-[10px]">
-          Added
-        </Badge>
-      )}
+      <div className="flex min-w-0 flex-1 flex-col justify-center">
+        <button
+          type="button"
+          onClick={onNameClick}
+          className="truncate text-left text-[14px] font-semibold text-foreground transition-colors group-hover:text-primary focus:outline-none"
+        >
+          {skill.name}
+        </button>
+        <div className="mt-0.5 truncate text-[11px] font-medium uppercase tracking-wider text-muted-foreground/80">
+          ID: {skill.id}
+        </div>
+      </div>
     </div>
   )
 }

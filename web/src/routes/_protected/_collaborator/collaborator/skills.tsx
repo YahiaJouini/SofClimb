@@ -1,15 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router"
-import CollaboratorSkillsView from "@/components/collaborator/skills/CollaboratorSkillsView"
-import { skillsFiltersSchema } from "@/schema/filters"
+import SkillsView from "@/components/collaborator/skills/SkillsView"
+import { collaboratorSkillsFiltersSchema } from "@/schema/filters"
 
 export const Route = createFileRoute(
   "/_protected/_collaborator/collaborator/skills",
 )({
-  validateSearch: (search) => skillsFiltersSchema.parse(search),
+  validateSearch: (search) => collaboratorSkillsFiltersSchema.parse(search),
   component: CollaboratorSkillsPage,
 })
 
 function CollaboratorSkillsPage() {
   const search = Route.useSearch()
-  return <CollaboratorSkillsView search={search} />
+  return <SkillsView search={search} />
 }

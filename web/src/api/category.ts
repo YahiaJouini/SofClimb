@@ -1,11 +1,8 @@
 import apiClient from "@/lib/axios"
 import { extractData } from "@/lib/helpers"
-import type { CategoriesParams, Category, CategoryTree } from "@/types/category"
-import type { Skill } from "@/types/skill"
+import type { CategoriesParams, CategoryTree } from "@/types/category"
 import type {
   ApiResponse,
-  Paginated,
-  PaginationParams,
   QueryKeyFactory,
 } from "@/types/global"
 
@@ -24,13 +21,4 @@ export async function getCategories(
   return extractData(res.data)
 }
 
-export async function getCategorySkills(
-  slug: Category["slug"],
-  params: PaginationParams = { page: 1, size: 10 },
-): Promise<Paginated<Skill>> {
-  const res = await apiClient.get<ApiResponse<Paginated<Skill>>>(
-    `/category/${slug}/skills`,
-    { params },
-  )
-  return extractData(res.data)
-}
+
