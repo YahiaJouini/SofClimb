@@ -80,10 +80,11 @@ export const columns: ColumnDef<Skill>[] = [
       return (
         <TableCell>
           <span
-            className={`inline-flex items-center gap-1.5 rounded px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${isAdmin
-              ? "bg-blue-50 text-blue-700 ring-blue-600/20 dark:bg-blue-500/10 dark:text-blue-400 dark:ring-blue-500/20"
-              : "bg-muted text-muted-foreground ring-border"
-              }`}
+            className={`inline-flex items-center gap-1.5 rounded px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${
+              isAdmin
+                ? "bg-blue-50 text-blue-700 ring-blue-600/20 dark:bg-blue-500/10 dark:text-blue-400 dark:ring-blue-500/20"
+                : "bg-muted text-muted-foreground ring-border"
+            }`}
           >
             {isAdmin ? (
               <ShieldCheck className="h-3 w-3" />
@@ -130,8 +131,7 @@ function SkillActions({ skill }: { skill: Skill }) {
 
   // HR can only edit/delete skills they own (created_by_role === "HR")
   // ADMIN can edit/delete everything
-  const isRestricted =
-    role === "HR" && skill.created_by_role === "ADMIN"
+  const isRestricted = role === "HR" && skill.created_by_role === "ADMIN"
 
   return (
     <TableCell align="right" truncate={false}>

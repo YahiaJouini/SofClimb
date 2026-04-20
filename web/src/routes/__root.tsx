@@ -13,7 +13,7 @@ export const Route = createRootRoute({
     }
   },
   // to trigger the pending state while beforeLoad is resolving.
-  loader: () => { },
+  loader: () => {},
   pendingComponent: () => (
     <div className="flex min-h-screen items-center justify-center">
       <span className="text-muted-foreground">Loading...</span>

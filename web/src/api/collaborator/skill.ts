@@ -15,10 +15,12 @@ export const collaboratorSkillKeys: QueryKeyFactory<string> = {
     [...collaboratorSkillKeys.all, "detail", slug] as const,
 }
 
-export const getMySkills = async (): Promise<Record<string, CollaboratorSkill[]>> => {
-  const { data } = await apiClient.get<ApiResponse<Record<string, CollaboratorSkill[]>>>(
-    "/skills/collaborator",
-  )
+export const getMySkills = async (): Promise<
+  Record<string, CollaboratorSkill[]>
+> => {
+  const { data } = await apiClient.get<
+    ApiResponse<Record<string, CollaboratorSkill[]>>
+  >("/skills/collaborator")
   return extractData(data)
 }
 
@@ -49,11 +51,8 @@ export const updateProficiency = async ({
   return extractData(data)
 }
 
-export const removeSkills = async (
-  payload: { skill_ids: number[] }
-): Promise<void> => {
-  await apiClient.delete(
-    `/collaborator/skills/`,
-    { data: payload }
-  )
+export const removeSkills = async (payload: {
+  skill_ids: number[]
+}): Promise<void> => {
+  await apiClient.delete(`/collaborator/skills/`, { data: payload })
 }

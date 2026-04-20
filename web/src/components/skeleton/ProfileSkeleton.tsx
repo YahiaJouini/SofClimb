@@ -2,9 +2,9 @@ import { Skeleton } from "@/components/ui/skeleton"
 
 export function LeftSectionSkeleton() {
   return (
-    <div className="flex w-[30%] flex-col gap-5 border-r pr-6 animate-in fade-in duration-500">
+    <div className="animate-in fade-in flex w-[30%] flex-col gap-5 border-r pr-6 duration-500">
       {/* Profile Card Skeleton */}
-      <div className="flex flex-col items-center gap-4 rounded-xl border bg-card p-6 shadow-sm">
+      <div className="bg-card flex flex-col items-center gap-4 rounded-xl border p-6 shadow-sm">
         <Skeleton className="h-24 w-24 rounded-full" />
         <div className="flex w-full flex-col items-center gap-2">
           <Skeleton className="h-5 w-3/4" />
@@ -13,7 +13,7 @@ export function LeftSectionSkeleton() {
       </div>
 
       {/* About Card Skeleton */}
-      <div className="flex flex-col gap-3 rounded-xl border bg-card p-5 shadow-sm">
+      <div className="bg-card flex flex-col gap-3 rounded-xl border p-5 shadow-sm">
         <Skeleton className="h-5 w-24" />
         <Skeleton className="h-4 w-full" />
         <Skeleton className="h-4 w-[90%]" />
@@ -21,7 +21,7 @@ export function LeftSectionSkeleton() {
       </div>
 
       {/* Contact Card Skeleton */}
-      <div className="flex flex-col gap-4 rounded-xl border bg-card p-5 shadow-sm">
+      <div className="bg-card flex flex-col gap-4 rounded-xl border p-5 shadow-sm">
         <Skeleton className="h-5 w-24" />
         <div className="flex flex-col gap-3">
           <div className="flex items-center gap-3">
@@ -40,7 +40,7 @@ export function LeftSectionSkeleton() {
 
 export function ProfileSectionSkeleton() {
   return (
-    <div className="bg-card text-card-foreground rounded-xl border p-6 shadow-sm animate-in fade-in duration-500">
+    <div className="bg-card text-card-foreground animate-in fade-in rounded-xl border p-6 shadow-sm duration-500">
       <div className="mb-5 flex items-center justify-between border-b pb-5">
         <div className="flex flex-col gap-2">
           <Skeleton className="h-6 w-32" />
@@ -53,7 +53,10 @@ export function ProfileSectionSkeleton() {
       </div>
       <div className="flex flex-col gap-6">
         {Array.from({ length: 2 }).map((_, i) => (
-          <div key={i} className="flex flex-col gap-3 rounded-lg border border-dashed p-4">
+          <div
+            key={i}
+            className="flex flex-col gap-3 rounded-lg border border-dashed p-4"
+          >
             <div className="flex justify-between">
               <Skeleton className="h-5 w-1/2" />
               <div className="flex gap-2">
@@ -61,11 +64,11 @@ export function ProfileSectionSkeleton() {
                 <Skeleton className="h-8 w-8 rounded-md" />
               </div>
             </div>
-            <div className="flex justify-between items-baseline mt-1">
+            <div className="mt-1 flex items-baseline justify-between">
               <Skeleton className="h-4 w-1/3" />
               <Skeleton className="h-3 w-1/4" />
             </div>
-            <Skeleton className="h-4 w-full mt-2" />
+            <Skeleton className="mt-2 h-4 w-full" />
             <Skeleton className="h-4 w-[90%]" />
           </div>
         ))}
