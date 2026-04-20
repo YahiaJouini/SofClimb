@@ -1,8 +1,8 @@
 import { useState } from "react"
 import { AlertCircle, Inbox } from "lucide-react"
 
-import Loader from "@/components/svg/Loader"
 import Pagination from "@/components/global/Pagination"
+import { SkillGridSkeleton } from "@/components/skeleton/SkillGridSkeleton"
 import { SkillPill } from "./SkillPill"
 import { ProficiencyDrawer } from "./ProficiencyDrawer"
 import { useCollaboratorBrowse } from "@/hooks/query/useSkill"
@@ -21,7 +21,7 @@ export function BrowseGrid({ params, onPageChange }: Props) {
   const { category_slug, page, size } = params
 
   const [drawerSkill, setDrawerSkill] = useState<Skill | null>(null)
-  
+
   const selectedSkills = useCollaboratorSkillsStore((s) => s.selectedSkills)
   const toggleSkill = useCollaboratorSkillsStore((s) => s.toggleSkill)
 
@@ -29,13 +29,12 @@ export function BrowseGrid({ params, onPageChange }: Props) {
     category_slug,
     page,
     size,
-  }) 
+  })
 
   if (isLoading) {
     return (
-      <div className="text-muted-foreground flex flex-1 flex-col items-center justify-center gap-3">
-        <Loader />
-        <span className="text-xs">Loading skills...</span>
+      <div className="flex-1 overflow-y-auto p-4 md:p-6 mb-16">
+        <SkillGridSkeleton />
       </div>
     )
   }

@@ -13,6 +13,7 @@ import ProfileSectionCard from "../ProfileSectionCard"
 import StatBadge from "../StatBadge"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import { toast } from "sonner"
+import { ProfileSectionSkeleton } from "@/components/skeleton/ProfileSkeleton"
 
 export default function Experience() {
   const { data: items, isLoading, isError } = useExperiences()
@@ -45,7 +46,7 @@ export default function Experience() {
   }, [items])
 
   if (isLoading) {
-    return <div className="p-6 text-sm text-zinc-500">Loading...</div>
+    return <ProfileSectionSkeleton />
   }
 
   if (isError || !items) {
