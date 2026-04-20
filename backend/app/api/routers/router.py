@@ -24,7 +24,7 @@ general_auth_router.include_router(user_router, prefix="/users", tags=["Users"])
 general_auth_router.include_router(
     category_router, prefix="/category", tags=["Categories"]
 )
-general_auth_router.include_router(skill_router, prefix="/skill", tags=["Skills"])
+general_auth_router.include_router(skill_router, prefix="/skills", tags=["Skills"])
 
 # Mount RBAC routes
 api_router.include_router(general_auth_router)

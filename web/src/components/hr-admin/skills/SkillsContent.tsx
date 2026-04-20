@@ -7,7 +7,7 @@ import Loader from "@/components/svg/Loader"
 import { SkillDialog } from "./SkillDialog"
 import { columns } from "./columns"
 
-import { useCategorySkills } from "@/hooks/query/useCategory"
+import { useSkills } from "@/hooks/query/useSkill"
 import {
   useCreateSkill,
   useUpdateSkill,
@@ -33,8 +33,8 @@ export function SkillsContent({ params, onPageChange }: Props) {
   const clearDelete = useSkillsPageStore((s) => s.clearDelete)
   const activeCategoryId = useSkillsPageStore((s) => s.activeCategoryId)
 
-  const { data, isLoading, isError } = useCategorySkills({
-    slug: category_slug,
+  const { data, isLoading, isError } = useSkills({
+    category_slug,
     page,
     size,
   })

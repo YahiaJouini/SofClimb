@@ -1,4 +1,4 @@
-import { TABLE_PAGE_SIZE } from "@/config/constants"
+import { TABLE_PAGE_SIZE, SKILL_GRID_PAGE_SIZE } from "@/config/constants"
 import type { Category } from "@/types/category"
 import { z } from "zod"
 
@@ -17,3 +17,15 @@ export const skillsFiltersSchema = paginationSchema.extend({
 }>
 
 export type SkillsFiltersType = z.infer<typeof skillsFiltersSchema>
+
+export const collaboratorSkillsFiltersSchema = skillsFiltersSchema.extend({
+  tab: z.enum(["my-skills", "browse"]).catch("my-skills").default("my-skills"),
+  size: z.coerce
+    .number()
+    .catch(SKILL_GRID_PAGE_SIZE)
+    .default(SKILL_GRID_PAGE_SIZE),
+})
+
+export type CollaboratorSkillsFiltersType = z.infer<
+  typeof collaboratorSkillsFiltersSchema
+>

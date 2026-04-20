@@ -2,17 +2,17 @@ import { cn } from "@/lib/utils"
 
 type Props = {
   sidebar: React.ReactNode
-  headerTitle: string
-  headerAction?: React.ReactNode
+  topbar: React.ReactNode
   children: React.ReactNode
+  footer?: React.ReactNode
   className?: string
 }
 
 export function CategorizedResourceLayout({
   sidebar,
-  headerTitle,
-  headerAction,
+  topbar,
   children,
+  footer,
   className,
 }: Props) {
   return (
@@ -29,18 +29,22 @@ export function CategorizedResourceLayout({
 
       {/* ── Main column ───────────────────────────────────────── */}
       <div className="flex flex-1 flex-col overflow-hidden">
-        {/* Topbar */}
-        <div className="flex h-14 shrink-0 items-center justify-between border-b border-border px-5">
-          <span className="text-sm font-semibold text-foreground tracking-tight">
-            {headerTitle}
-          </span>
-          {headerAction}
+        {/* Topbar — flexibly composed by consumer */}
+        <div className="flex h-14 shrink-0 items-center border-b border-border px-5">
+          {topbar}
         </div>
 
-        {/* Content — fills remaining space, no extra wrapper padding */}
+        {/* Content — fills remaining space */}
         <div className="flex flex-1 flex-col overflow-hidden">
           {children}
         </div>
+
+        {/* Optional Footer (e.g. fixed pagination) */}
+        {footer && (
+          <div className="shrink-0 border-t border-border bg-card">
+            {footer}
+          </div>
+        )}
       </div>
     </div>
   )
