@@ -3,7 +3,6 @@ import { useNavigate } from "@tanstack/react-router"
 import { Layers, Compass, Plus, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 
-import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import CategorySidebar from "@/components/global/CategorySidebar"
 import { CategorizedResourceLayout } from "@/components/global/CategorizedResourceLayout"
@@ -96,48 +95,37 @@ export default function SkillsView({ search }: Props) {
         topbar={
           <div className="flex w-full items-center justify-between">
             <div className="flex items-center gap-2">
-              <button
+              <Button
+                variant={search.tab === "my-skills" ? "default" : "ghost"}
                 onClick={() => handleTabChange("my-skills")}
-                className={cn(
-                  "flex items-center gap-2 rounded-md px-5 py-1.5 text-sm font-semibold transition-all shadow-sm",
-                  search.tab === "my-skills"
-                    ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                    : "bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground",
-                )}
+                className="gap-2"
               >
                 <Layers className="h-4 w-4" />
                 My Skills
-              </button>
-              <button
+              </Button>
+              <Button
+                variant={search.tab === "browse" ? "default" : "ghost"}
                 onClick={() => handleTabChange("browse")}
-                className={cn(
-                  "flex items-center gap-2 rounded-md px-5 py-1.5 text-sm font-semibold transition-all shadow-sm",
-                  search.tab === "browse"
-                    ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                    : "bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground",
-                )}
+                className="gap-2"
               >
                 <Compass className="h-4 w-4" />
                 Browse Library
-              </button>
+              </Button>
             </div>
             
             {search.tab === "browse" && Object.keys(selectedSkillsObj).length > 0 && (
               <div className="flex items-center gap-2">
                 <Button
                   variant="ghost"
-                  size="sm"
                   onClick={() => clearSkills()}
                   disabled={isAdding}
-                  className="shrink-0 rounded-md text-muted-foreground hover:text-foreground"
                 >
                   Clear All
                 </Button>
                 <Button
-                  size="sm"
                   onClick={handleBulkAdd}
                   disabled={isAdding}
-                  className="shrink-0 rounded-md shadow-sm whitespace-nowrap flex items-center gap-2"
+                  className="gap-2"
                 >
                   <Plus className="h-4 w-4" />
                   {isAdding ? "Adding..." : `Add Selected`}
@@ -152,7 +140,6 @@ export default function SkillsView({ search }: Props) {
                   size="sm"
                   onClick={() => clearSkills()}
                   disabled={isRemoving}
-                  className="shrink-0 rounded-md text-muted-foreground hover:text-foreground"
                 >
                   Clear All
                 </Button>
@@ -161,7 +148,7 @@ export default function SkillsView({ search }: Props) {
                   variant="destructive"
                   onClick={() => setDeleteOpen(true)}
                   disabled={isRemoving}
-                  className="shrink-0 rounded-md shadow-sm whitespace-nowrap flex items-center gap-2"
+                  className="gap-2"
                 >
                   <Trash2 className="h-4 w-4" />
                   {isRemoving ? "Removing..." : `Remove Selected`}
