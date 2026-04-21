@@ -6,5 +6,5 @@ export const SYSTEM_ROLES: Record<SystemRole, string> = {
   COLLABORATOR: "Collaborator",
 }
 
-export const TABLE_PAGE_SIZE = 10
+export const TABLE_PAGE_SIZE = 14
 export const SKILL_GRID_PAGE_SIZE = 20
