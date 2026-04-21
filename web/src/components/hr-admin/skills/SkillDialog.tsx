@@ -1,13 +1,13 @@
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "sonner"
-import { Sparkles, Pencil, Hash } from "lucide-react"
+import { Sparkles, Pencil, Hash, Link } from "lucide-react"
 
 import { Form, FormField } from "@/components/ui/form"
 import InputField from "@/components/global/InputField"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
 import { BaseDialog } from "@/components/global/BaseDialog"
-import { cleanEmptyStrings } from "@/lib/helpers"
+import { cleanEmptyStrings, generateSlug } from "@/lib/helpers" 
 
 import { SkillSchema, type SkillFormValues } from "@/schema/skill"
 import type { SkillCreate, SkillUpdate } from "@/types/hr-admin/skill"
@@ -40,10 +40,11 @@ export function SkillDialog(props: SkillDialogProps) {
 
   const initialValues: SkillFormValues = isUpdate
     ? {
+        slug: defaultValues.slug, 
         name: defaultValues.name,
         category_id: defaultValues.category_id,
       }
-    : { name: "", category_id: props.activeCategoryId }
+    : { slug: "", name: "", category_id: props.activeCategoryId }
 
   const form = useForm<SkillFormValues>({
     resolver: zodResolver(SkillSchema),
@@ -99,23 +100,44 @@ export function SkillDialog(props: SkillDialogProps) {
                   {...field}
                   label="Skill Name"
                   placeholder="e.g. Distributed Systems Tracing"
-                  icon={
-                    isUpdate ? (
-                      <Pencil className="h-5 w-5" />
-                    ) : (
-                      <Sparkles className="h-5 w-5" />
-                    )
-                  }
+                  icon={isUpdate ? <Pencil className="h-5 w-5" /> : <Sparkles className="h-5 w-5" />}
                   hasError={!!fieldState.error}
+                  onChange={(value) => {
+                    field.onChange(value)
+                    if (!isUpdate) {
+                      form.setValue("slug", generateSlug(value), {
+                        shouldValidate: true,
+                        shouldDirty: true,
+                      })
+                    }
+                  }}
                 />
               )}
             />
 
-            {/* Logical guard: show category context but keep it immutable in the form */}
-            <div className="bg-muted/30 rounded-lg border border-dashed p-3">
-              <div className="text-muted-foreground flex items-center gap-2">
+            <FormField
+              control={form.control}
+              name="slug"
+              render={({ field, fieldState }) => (
+                <InputField
+                  {...field}
+                  label="URL Slug"
+                  placeholder="e.g. distributed-systems-tracing"
+                  icon={<Link className="h-5 w-5" />}
+                  hasError={!!fieldState.error}
+                  disabled={isUpdate} 
+                  onChange={(value) => {
+                    const sanitized = generateSlug(value)
+                    field.onChange(sanitized)
+                  }}
+                />
+              )}
+            />
+
+            <div className="rounded-lg border border-dashed bg-muted/30 p-3">
+              <div className="flex items-center gap-2 text-muted-foreground">
                 <Hash className="h-4 w-4" />
-                <span className="text-[10px] font-bold tracking-widest uppercase">
+                <span className="text-[10px] font-bold uppercase tracking-widest">
                   Target Category ID: {form.getValues("category_id")}
                 </span>
               </div>
