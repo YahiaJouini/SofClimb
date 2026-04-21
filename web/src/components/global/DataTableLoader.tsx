@@ -1,87 +1,52 @@
 import { Skeleton } from "@/components/ui/skeleton"
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table"
+import { TABLE_PAGE_SIZE } from "@/config/constants"
 
-export interface DataTableLoaderProps {
-  columnCount?: number
+type Props =  {
   rowCount?: number
   searchable?: boolean
 }
 
-const WIDTHS = ["w-[40%]", "w-[70%]", "w-[50%]", "w-[90%]", "w-[60%]", "w-[80%]"]
-
 export function DataTableLoader({
-  columnCount = 5,
-  rowCount = 10,
-  searchable = true,
-}: DataTableLoaderProps) {
+  rowCount = TABLE_PAGE_SIZE,
+  searchable = true
+}: Props) {
   return (
-    <div className="flex h-full flex-col space-y-4">
-      {/* Toolbar */}
-      <div className="flex items-center justify-between">
+    <div className="flex h-full flex-col">
+      {/* ── Toolbar ───────────────────────────────── */}
+      <div className="border-border flex shrink-0 items-center gap-3 border-b px-4 py-2.5">
         {searchable ? (
-          <Skeleton className="h-8 w-[250px]" />
+          <Skeleton className="h-8 w-56" />
         ) : (
           <div />
         )}
-        <div className="flex items-center space-x-2">
-          <Skeleton className="h-8 w-[80px]" />
+
+        <div className="ml-auto flex items-center gap-2">
+          <Skeleton className="h-4 w-16" /> {/* total */}
+          <Skeleton className="h-8 w-24" /> {/* columns btn */}
         </div>
       </div>
 
-      <div className="rounded-md border flex-1">
-        <Table>
-          <TableHeader>
-            <TableRow className="hover:bg-transparent">
-              {Array.from({ length: columnCount }).map((_, i) => (
-                <TableHead key={i} className="h-10">
-                  <Skeleton className="h-4 w-full max-w-[120px]" />
-                </TableHead>
-              ))}
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {Array.from({ length: rowCount }).map((_, rowIndex) => (
-              <TableRow key={rowIndex} className="hover:bg-transparent">
-                {Array.from({ length: columnCount }).map((_, colIndex) => {
-                  const isFirst = colIndex === 0
-                  const isLast = colIndex === columnCount - 1
-                  const randomWidth = WIDTHS[(rowIndex + colIndex) % WIDTHS.length]
-
-                  return (
-                    <TableCell key={colIndex} className="p-4 align-middle">
-                      {isFirst ? (
-                        <Skeleton className="h-4 w-4 rounded" />
-                      ) : isLast ? (
-                        <div className="flex justify-end">
-                          <Skeleton className="h-8 w-8 rounded-md" />
-                        </div>
-                      ) : (
-                        <Skeleton className={`h-4 ${randomWidth}`} />
-                      )}
-                    </TableCell>
-                  )
-                })}
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+      {/* ── Body (your rows stay generic) ─────────── */}
+      <div className="flex-1 overflow-hidden border-b">
+        {Array.from({ length: rowCount }).map((_, i) => (
+          <div
+            key={i}
+            className="flex items-center px-4 h-12 border-b last:border-b-0"
+          >
+            <Skeleton className="h-4.5 w-full" />
+          </div>
+        ))}
       </div>
 
-      {/* Footer */}
-      <div className="flex items-center justify-between">
-        <Skeleton className="h-4 w-[150px]" />
-        <div className="flex items-center space-x-2">
-          <Skeleton className="h-8 w-8 rounded-md" />
-          <Skeleton className="h-8 w-8 rounded-md" />
-          <Skeleton className="h-8 w-8 rounded-md" />
-          <Skeleton className="h-8 w-8 rounded-md" />
+      {/* ── Footer (always paginated) ─────────────── */}
+      <div className="border-border flex shrink-0 items-center justify-between px-4 py-2.5">
+        <Skeleton className="h-4 w-32" /> {/* page info */}
+
+        <div className="flex items-center gap-2">
+          <Skeleton className="h-8 w-8" />
+          <Skeleton className="h-8 w-8" />
+          <Skeleton className="h-8 w-8" />
+          <Skeleton className="h-8 w-8" />
         </div>
       </div>
     </div>

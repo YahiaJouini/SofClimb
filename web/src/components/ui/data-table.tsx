@@ -42,6 +42,7 @@ import {
 import { SlidersHorizontal, Search } from "lucide-react"
 
 import { buildPageNumbers } from "@/lib/pagination"
+import { TABLE_PAGE_SIZE } from "@/config/constants"
 
 export interface DataTableProps<
   TData extends { id: string | number },
@@ -51,7 +52,7 @@ export interface DataTableProps<
   data: TData[]
   total: number
   page: number
-  pageSize: number
+  pageSize?: number
   pages: number
   onPageChange: (page: number) => void
   searchColumn?: string
@@ -68,7 +69,7 @@ export function DataTable<
   data,
   total,
   page,
-  pageSize,
+  pageSize=TABLE_PAGE_SIZE,
   pages,
   onPageChange,
   searchColumn,
