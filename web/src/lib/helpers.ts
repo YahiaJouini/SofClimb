@@ -18,3 +18,14 @@ export function cleanEmptyStrings<T extends Record<string, any>>(obj: T): T {
   })
   return result
 }
+
+export function generateSlug(input: string): string {
+  return input
+    .toLowerCase()
+    .normalize("NFD") // Decompose accented characters
+    .replace(/[\u0300-\u036f]/g, "") // Strip accents
+    .replace(/[^a-z0-9\s-]/g, "") // Remove everything except alphanumeric, spaces, and hyphens
+    .trim()
+    .replace(/\s+/g, "-") // Convert spaces to hyphens
+    .replace(/-+/g, "-"); // Collapse multiple consecutive hyphens into one
+}
