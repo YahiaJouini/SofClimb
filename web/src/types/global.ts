@@ -1,5 +1,3 @@
-import type { SystemRole } from "./user"
-
 export type ApiResponse<T = unknown> = {
   success: boolean
   message: string
@@ -32,8 +30,5 @@ export type QueryKeyFactory<TId = UUID> = {
 type ExtractId<T> = T extends { id: infer ID } ? ID : string | number
 
 export interface BaseTableMeta<TData> {
-  userRole?: SystemRole
-  onEdit?: (item: TData) => void
-  onDelete?: (id: ExtractId<TData>) => Promise<void> | void
   onDeleteMany?: (ids: ExtractId<TData>[]) => Promise<void> | void
 }

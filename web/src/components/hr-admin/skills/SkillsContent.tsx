@@ -1,155 +1,71 @@
-import { toast } from "sonner"
+import { useMemo } from "react"
 import { AlertCircle, Inbox } from "lucide-react"
 
 import { DataTable } from "@/components/ui/data-table"
-import { ConfirmDialog } from "@/components/global/ConfirmDialog"
-import { SkillDialog } from "./SkillDialog"
-import { columns } from "./columns"
+import { DataTableLoader } from "@/components/global/DataTableLoader"
+import { getColumns } from "./columns"
 
 import { useSkills } from "@/hooks/query/useSkill"
-import {
-  useCreateSkill,
-  useUpdateSkill,
-  useDeleteSkill,
-} from "@/hooks/query/hr-admin/useSkills"
-
-import { useSkillsPageStore } from "@/store/useSkillsPageStore"
 import { useAuthStore } from "@/store/auth"
 import type { SkillsFiltersType } from "@/schema/filters"
-
-import { DataTableLoader } from "@/components/global/DataTableLoader"
+import type { Skill } from "@/types/skill"
 
 type Props = {
   params: SkillsFiltersType
   onPageChange: (page: number) => void
+  onEdit: (skill: Skill) => void
+  onDelete: (id: Skill["id"]) => void
 }
 
-export function SkillsContent({ params, onPageChange }: Props) {
+export function SkillsContent({ params, onPageChange, onEdit, onDelete }: Props) {
   const { category_slug, page, size } = params
 
-  const user = useAuthStore((s) => s.user)
-  const dialog = useSkillsPageStore((s) => s.dialog)
-  const closeDialog = useSkillsPageStore((s) => s.closeDialog)
-  const pendingDeleteId = useSkillsPageStore((s) => s.pendingDeleteId)
-  const clearDelete = useSkillsPageStore((s) => s.clearDelete)
-  const activeCategoryId = useSkillsPageStore((s) => s.activeCategoryId)
+  const userRole = useAuthStore((s) => s.user?.system_role)
+  const isAdmin = userRole === "ADMIN"
 
-  const { data, isLoading, isError } = useSkills({
-    category_slug,
-    page,
-    size,
-  })
+  const { data, isLoading, isError } = useSkills({ category_slug, page, size })
 
-  const { mutateAsync: createSkill } = useCreateSkill()
-  const { mutateAsync: updateSkill } = useUpdateSkill()
-  const { mutateAsync: deleteSkill } = useDeleteSkill()
+  const columns = useMemo(
+    () => getColumns(userRole, onEdit, onDelete),
+    [userRole, onEdit, onDelete]
+  )
 
-  if (isLoading) {
-    return (
-      <div className="flex-1 overflow-hidden">
-        <DataTableLoader  rowCount={size}/>
+  if (isLoading) return <div className="flex-1 overflow-hidden"><DataTableLoader rowCount={size} /></div>
+  
+  if (isError) return (
+    <div className="flex flex-1 flex-col items-center justify-center gap-2 text-destructive">
+      <AlertCircle className="h-6 w-6" />
+      <span className="text-sm font-medium">Failed to load skills.</span>
+    </div>
+  )
+
+  if (!data?.items || data.items.length === 0) return (
+    <div className="flex flex-1 flex-col items-center justify-center gap-3">
+      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted">
+        <Inbox className="h-6 w-6 text-muted-foreground" />
       </div>
-    )}
-
-
-  if (isError) {
-    return (
-      <div className="text-destructive flex flex-1 flex-col items-center justify-center gap-2">
-        <AlertCircle className="h-6 w-6" />
-        <span className="text-sm font-medium">Failed to load skills.</span>
+      <div className="text-center">
+        <p className="text-sm font-semibold text-foreground">No skills yet</p>
+        <p className="mt-0.5 text-xs text-muted-foreground">Add the first skill to this category.</p>
       </div>
-    )
-  }
-
-  if (!data?.items || data.items.length === 0) {
-    return (
-      <div className="flex flex-1 flex-col items-center justify-center gap-3">
-        <div className="bg-muted flex h-12 w-12 items-center justify-center rounded-full">
-          <Inbox className="text-muted-foreground h-6 w-6" />
-        </div>
-        <div className="text-center">
-          <p className="text-foreground text-sm font-semibold">No skills yet</p>
-          <p className="text-muted-foreground mt-0.5 text-xs">
-            Add the first skill to this category.
-          </p>
-        </div>
-      </div>
-    )
-  }
-
-  const isAdmin = user?.system_role === "ADMIN"
+    </div>
+  )
 
   return (
-    <>
-      <div className="flex-1 overflow-hidden">
-        <DataTable
-          columns={columns}
-          data={data.items}
-          total={data.total}
-          page={data.page}
-          pageSize={data.size}
-          pages={data.pages}
-          onPageChange={onPageChange}
-          searchColumn="name"
-          searchPlaceholder="Search skills..."
-          enableRowSelection={isAdmin}
-          initialColumnVisibility={{ updated_by: false }}
-        />
-      </div>
-
-      {/* Create Dialog */}
-      {dialog.mode === "create" && activeCategoryId !== null && (
-        <SkillDialog
-          key="create-modal"
-          mode="create"
-          open
-          onOpenChange={(open) => !open && closeDialog()}
-          activeCategoryId={activeCategoryId}
-          onCreate={async (data) => {
-            await createSkill(data)
-            closeDialog()
-          }}
-        />
-      )}
-
-      {/* Edit Dialog */}
-      {dialog.mode === "edit" && (
-        <SkillDialog
-          key={`edit-${dialog.skill.id}`}
-          mode="update"
-          open
-          onOpenChange={(open) => !open && closeDialog()}
-          defaultValues={dialog.skill}
-          onUpdate={async (payload) => {
-            await updateSkill({ id: dialog.skill.id, payload })
-            closeDialog()
-          }}
-        />
-      )}
-
-      {/* Delete Confirmation */}
-      <ConfirmDialog
-        open={pendingDeleteId !== null}
-        onOpenChange={(open) => !open && clearDelete()}
-        title="Delete skill?"
-        description="This will permanently remove the skill from this category. This action cannot be undone."
-        confirmText="Delete"
-        onConfirm={async () => {
-          if (pendingDeleteId !== null) {
-            const toastId = toast.loading("Deleting skill...")
-            try {
-              await deleteSkill(pendingDeleteId)
-              toast.success("Skill deleted!", { id: toastId })
-              clearDelete()
-            } catch (err: any) {
-              toast.error(
-                err?.response?.data?.message ?? "Failed to delete skill.",
-                { id: toastId },
-              )
-            }
-          }
-        }}
+    <div className="flex-1 overflow-hidden">
+      <DataTable
+        columns={columns}
+        data={data.items}
+        total={data.total}
+        page={data.page}
+        pageSize={data.size}
+        pages={data.pages}
+        onPageChange={onPageChange}
+        searchColumn="name"
+        searchPlaceholder="Search skills..."
+        enableRowSelection={isAdmin}
+        initialColumnVisibility={{ updated_by: false }}
       />
-    </>
+    </div>
   )
 }
