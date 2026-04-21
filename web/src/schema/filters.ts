@@ -13,6 +13,8 @@ export const paginationSchema = z.object({
 export const skillsFiltersSchema = paginationSchema.extend({
   category_slug: z.coerce.string().nullable().default(null),
 }) satisfies z.ZodType<{
+  page: number
+  size: number
   category_slug: Category["slug"] | null
 }>
 
@@ -29,3 +31,13 @@ export const collaboratorSkillsFiltersSchema = skillsFiltersSchema.extend({
 export type CollaboratorSkillsFiltersType = z.infer<
   typeof collaboratorSkillsFiltersSchema
 >
+
+export const adminCategoryFiltersSchema = paginationSchema.extend({
+  search: z.coerce.string().nullable().default(null),
+}) satisfies z.ZodType<{
+  page: number
+  size: number
+  search: string | null
+}>
+
+export type AdminCategoryFiltersType = z.infer<typeof adminCategoryFiltersSchema>
