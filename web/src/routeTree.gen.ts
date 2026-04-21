@@ -25,6 +25,7 @@ import { Route as ProtectedCollaboratorCollaboratorSkillsRouteImport } from './r
 import { Route as ProtectedCollaboratorCollaboratorProfileRouteImport } from './routes/_protected/_collaborator/collaborator/profile'
 import { Route as ProtectedCollaboratorCollaboratorOverviewRouteImport } from './routes/_protected/_collaborator/collaborator/overview'
 import { Route as ProtectedAdminAdminSkillsRouteImport } from './routes/_protected/_admin/admin/skills'
+import { Route as ProtectedAdminAdminCategoriesRouteImport } from './routes/_protected/_admin/admin/categories'
 
 const UnauthorizedRoute = UnauthorizedRouteImport.update({
   id: '/unauthorized',
@@ -105,12 +106,19 @@ const ProtectedAdminAdminSkillsRoute =
     path: '/admin/skills',
     getParentRoute: () => ProtectedAdminRoute,
   } as any)
+const ProtectedAdminAdminCategoriesRoute =
+  ProtectedAdminAdminCategoriesRouteImport.update({
+    id: '/admin/categories',
+    path: '/admin/categories',
+    getParentRoute: () => ProtectedAdminRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/unauthorized': typeof UnauthorizedRoute
   '/onboarding': typeof AuthOnboardingRoute
   '/sign-in': typeof AuthSignInRoute
+  '/admin/categories': typeof ProtectedAdminAdminCategoriesRoute
   '/admin/skills': typeof ProtectedAdminAdminSkillsRoute
   '/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
   '/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
@@ -124,6 +132,7 @@ export interface FileRoutesByTo {
   '/unauthorized': typeof UnauthorizedRoute
   '/onboarding': typeof AuthOnboardingRoute
   '/sign-in': typeof AuthSignInRoute
+  '/admin/categories': typeof ProtectedAdminAdminCategoriesRoute
   '/admin/skills': typeof ProtectedAdminAdminSkillsRoute
   '/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
   '/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
@@ -143,6 +152,7 @@ export interface FileRoutesById {
   '/_protected/_admin': typeof ProtectedAdminRouteWithChildren
   '/_protected/_collaborator': typeof ProtectedCollaboratorRouteWithChildren
   '/_protected/_hr': typeof ProtectedHrRouteWithChildren
+  '/_protected/_admin/admin/categories': typeof ProtectedAdminAdminCategoriesRoute
   '/_protected/_admin/admin/skills': typeof ProtectedAdminAdminSkillsRoute
   '/_protected/_collaborator/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
   '/_protected/_collaborator/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
@@ -158,6 +168,7 @@ export interface FileRouteTypes {
     | '/unauthorized'
     | '/onboarding'
     | '/sign-in'
+    | '/admin/categories'
     | '/admin/skills'
     | '/collaborator/overview'
     | '/collaborator/profile'
@@ -171,6 +182,7 @@ export interface FileRouteTypes {
     | '/unauthorized'
     | '/onboarding'
     | '/sign-in'
+    | '/admin/categories'
     | '/admin/skills'
     | '/collaborator/overview'
     | '/collaborator/profile'
@@ -189,6 +201,7 @@ export interface FileRouteTypes {
     | '/_protected/_admin'
     | '/_protected/_collaborator'
     | '/_protected/_hr'
+    | '/_protected/_admin/admin/categories'
     | '/_protected/_admin/admin/skills'
     | '/_protected/_collaborator/collaborator/overview'
     | '/_protected/_collaborator/collaborator/profile'
@@ -319,6 +332,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedAdminAdminSkillsRouteImport
       parentRoute: typeof ProtectedAdminRoute
     }
+    '/_protected/_admin/admin/categories': {
+      id: '/_protected/_admin/admin/categories'
+      path: '/admin/categories'
+      fullPath: '/admin/categories'
+      preLoaderRoute: typeof ProtectedAdminAdminCategoriesRouteImport
+      parentRoute: typeof ProtectedAdminRoute
+    }
   }
 }
 
@@ -335,10 +355,12 @@ const AuthRouteChildren: AuthRouteChildren = {
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
 interface ProtectedAdminRouteChildren {
+  ProtectedAdminAdminCategoriesRoute: typeof ProtectedAdminAdminCategoriesRoute
   ProtectedAdminAdminSkillsRoute: typeof ProtectedAdminAdminSkillsRoute
 }
 
 const ProtectedAdminRouteChildren: ProtectedAdminRouteChildren = {
+  ProtectedAdminAdminCategoriesRoute: ProtectedAdminAdminCategoriesRoute,
   ProtectedAdminAdminSkillsRoute: ProtectedAdminAdminSkillsRoute,
 }
 
