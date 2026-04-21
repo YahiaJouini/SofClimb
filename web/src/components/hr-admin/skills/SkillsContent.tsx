@@ -47,10 +47,10 @@ export function SkillsContent({ params, onPageChange }: Props) {
   if (isLoading) {
     return (
       <div className="flex-1 overflow-hidden">
-        <DataTableLoader columnCount={7} rowCount={10} searchable={true} />
+        <DataTableLoader  rowCount={size}/>
       </div>
-    )
-  }
+    )}
+
 
   if (isError) {
     return (
