@@ -7,12 +7,12 @@ import { CategoriesContent } from "@/components/admin/categories/CategoriesConte
 import { CategoryDialog } from "@/components/admin/categories/CategoryDialog"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import { useCategoryMutations } from "@/hooks/mutations/admin/useCategoryMutations"
-import { adminCategoryFiltersSchema } from "@/schema/filters"
+import { filtersSchema } from "@/schema/filters"
 
-import type { AdminCategoryOut } from "@/types/admin/category"
+import type { AdminCategory } from "@/types/admin/category"
 
 export const Route = createFileRoute("/_protected/_admin/admin/categories")({
-  validateSearch: (search) => adminCategoryFiltersSchema.parse(search),
+  validateSearch: (search) => filtersSchema.parse(search),
   component: CategoriesPage,
 })
 
@@ -20,8 +20,8 @@ function CategoriesPage() {
   const search = Route.useSearch()
   const navigate = useNavigate()
 
-  const [dialogState, setDialogState] = useState<{ mode: "create" | "edit" | null; category?: AdminCategoryOut }>({ mode: null })
-  const [pendingDeleteId, setPendingDeleteId] = useState<AdminCategoryOut["id"] | null>(null)
+  const [dialogState, setDialogState] = useState<{ mode: "create" | "edit" | null; category?: AdminCategory }>({ mode: null })
+  const [pendingDeleteId, setPendingDeleteId] = useState<AdminCategory["id"] | null>(null)
 
   const { create, update, remove } = useCategoryMutations()
 
@@ -83,7 +83,6 @@ function CategoriesPage() {
           }}
         />
       )}
-
       <ConfirmDialog
         open={pendingDeleteId !== null}
         onOpenChange={(open) => !open && setPendingDeleteId(null)}
@@ -92,12 +91,8 @@ function CategoriesPage() {
         confirmText="Delete"
         onConfirm={async () => {
           if (!pendingDeleteId) return
-          try {
             await remove.mutateAsync(pendingDeleteId)
             setPendingDeleteId(null)
-          } catch (err: any) {
-            // Error handled by mutation hook
-          }
         }}
       />
     </>

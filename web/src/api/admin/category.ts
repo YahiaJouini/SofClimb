@@ -1,8 +1,9 @@
 import apiClient, { authClient } from "@/lib/axios"
 import { extractData } from "@/lib/helpers"
-import type { ApiResponse, Paginated, PaginationParams, QueryKeyFactory } from "@/types/global"
-import type { CategoryCreate, CategoryUpdate, AdminCategoryOut } from "@/types/admin/category"
+import type { ApiResponse, Paginated, QueryKeyFactory } from "@/types/global"
+import type { CategoryCreate, CategoryUpdate, AdminCategory } from "@/types/admin/category"
 import type { Category } from "@/types/category"
+import type { FiltersType } from "@/schema/filters"
 
 export const categoryKeys: QueryKeyFactory<number> = {
   all: ["admin_categories"],
@@ -10,12 +11,10 @@ export const categoryKeys: QueryKeyFactory<number> = {
   detail: (id: number) => [...categoryKeys.all, id],
 }
 
-type BrowseParams = PaginationParams & { search?: string | null }
-
 export async function getAdminCategories(
-  params: BrowseParams = { page: 1, size: 10 },
-): Promise<Paginated<AdminCategoryOut>> {
-  const { data } = await apiClient.get<ApiResponse<Paginated<AdminCategoryOut>>>("/admin/categories", {
+  params: FiltersType
+): Promise<Paginated<AdminCategory>> {
+  const { data } = await apiClient.get<ApiResponse<Paginated<AdminCategory>>>("/admin/categories", {
     params,
   })
   return extractData(data)
