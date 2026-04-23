@@ -1,29 +1,18 @@
 import { useQuery } from "@tanstack/react-query"
 import { skillKeys, getSkills, getCollaboratorBrowse } from "@/api/skill"
-import type { PaginationParams } from "@/types/global"
+import type { SkillsFiltersType } from "@/schema/filters"
 
-type SkillProps = {
-  category_slug?: string | null
-} & PaginationParams
 
-export const useSkills = ({
-  category_slug,
-  page = 1,
-  size = 10,
-}: SkillProps) => {
+export const useSkills = (params: SkillsFiltersType) => {
   return useQuery({
-    queryKey: skillKeys.list({ category_slug, page, size }),
-    queryFn: () => getSkills({ category_slug, page, size }),
+    queryKey: skillKeys.list({...params}),
+    queryFn: () => getSkills({...params}),
   })
 }
 
-export const useCollaboratorBrowse = ({
-  category_slug,
-  page = 1,
-  size = 10,
-}: SkillProps) => {
+export const useCollaboratorBrowse = (params: SkillsFiltersType) => {
   return useQuery({
-    queryKey: skillKeys.list({ browse: true, category_slug, page, size }),
-    queryFn: () => getCollaboratorBrowse({ category_slug, page, size }),
+    queryKey: skillKeys.list({ browse: true,...params }),
+    queryFn: () => getCollaboratorBrowse({...params}),
   })
 }

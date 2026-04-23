@@ -1,9 +1,9 @@
 import apiClient from "@/lib/axios"
 import { extractData } from "@/lib/helpers"
-import type { CategoriesParams, CategoryTree } from "@/types/category"
+import type { CategoriesParams, Category, CategoryTree } from "@/types/category"
 import type { ApiResponse, QueryKeyFactory } from "@/types/global"
 
-export const categoryKeys: QueryKeyFactory<number> = {
+export const categoryKeys: QueryKeyFactory<Category["id"]> = {
   all: ["categories"],
   list: (params) => [...categoryKeys.all, "list", params ?? {}],
   detail: (id) => [...categoryKeys.all, "detail", id],

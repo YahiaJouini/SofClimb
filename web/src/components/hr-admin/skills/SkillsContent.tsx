@@ -18,15 +18,15 @@ type Props = {
 }
 
 export function SkillsContent({ params, onPageChange, onEdit, onDelete }: Props) {
-  const { category_slug, page, size } = params
+  const {  size } = params
 
   const userRole = useAuthStore((s) => s.user?.system_role)
   const isAdmin = userRole === "ADMIN"
 
-  const { data, isLoading, isError } = useSkills({ category_slug, page, size })
+  const { data, isLoading, isError } = useSkills(params)
 
   const columns = useMemo(
-    () => getColumns(userRole, onEdit, onDelete),
+    () => getColumns(userRole,onEdit, onDelete),
     [userRole, onEdit, onDelete]
   )
 

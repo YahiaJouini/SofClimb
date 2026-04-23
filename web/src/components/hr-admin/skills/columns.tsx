@@ -25,10 +25,11 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import type { SystemRole } from "@/types/user"
 
 
 export const getColumns = (
-  userRole: string | undefined,
+  userRole:SystemRole | undefined,
   onEdit: (skill: Skill) => void,
   onDelete: (id: Skill["id"]) => void
 ): ColumnDef<Skill>[] => [

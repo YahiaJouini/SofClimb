@@ -18,18 +18,14 @@ type Props = {
 }
 
 export function BrowseGrid({ params, onPageChange }: Props) {
-  const { category_slug, page, size } = params
+  const { page } = params
 
   const [drawerSkill, setDrawerSkill] = useState<Skill | null>(null)
 
   const selectedSkills = useCollaboratorSkillsStore((s) => s.selectedSkills)
   const toggleSkill = useCollaboratorSkillsStore((s) => s.toggleSkill)
 
-  const { data, isLoading, isError } = useCollaboratorBrowse({
-    category_slug,
-    page,
-    size,
-  })
+  const { data, isLoading, isError } = useCollaboratorBrowse(params)
 
   if (isLoading) {
     return (

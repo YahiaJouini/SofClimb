@@ -40,7 +40,7 @@ export default function SkillsView({ search }: Props) {
     updateSearch({
       tab: tab as CollaboratorSkillsFiltersType["tab"],
       page: 1,
-      category_slug: search.category_slug,
+      categoryId: search.categoryId,
     })
   }
 
@@ -91,9 +91,9 @@ export default function SkillsView({ search }: Props) {
       <CategorizedResourceLayout
         sidebar={
           <CategorySidebar
-            selectedSlug={search.category_slug}
+            selectedId={search.categoryId}
             onSelect={(cat) =>
-              updateSearch({ category_slug: cat.slug, page: 1 })
+              updateSearch({ categoryId: cat.id, page: 1 })
             }
           />
         }
@@ -167,7 +167,7 @@ export default function SkillsView({ search }: Props) {
       >
         {search.tab === "my-skills" ? (
           <MySkillsTab />
-        ) : search.category_slug ? (
+        ) : search.categoryId ? (
           <div className="relative flex h-full flex-col overflow-hidden">
             <BrowseGrid
               params={search}

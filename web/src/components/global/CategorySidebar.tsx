@@ -12,10 +12,10 @@ import type { CategoryTree } from "@/types/category"
 
 type Props = {
   onSelect: (item: CategoryTree) => void
-  selectedSlug: CategoryTree["slug"] | null
+  selectedId: CategoryTree["id"] | null
 }
 
-export default function CategorySidebar({ selectedSlug, onSelect }: Props) {
+export default function CategorySidebar({ selectedId, onSelect }: Props) {
   const { data: items, isLoading } = useCategories({ count: true })
 
   if (isLoading) {
@@ -44,7 +44,7 @@ export default function CategorySidebar({ selectedSlug, onSelect }: Props) {
                 key={item.id}
                 item={item}
                 level={0}
-                selectedSlug={selectedSlug}
+                selectedId={selectedId}
                 onSelect={onSelect}
               />
             ))}
@@ -59,13 +59,13 @@ function SidebarItem({
   item,
   level,
   onSelect,
-  selectedSlug,
+  selectedId,
 }: {
   item: CategoryTree
   level: number
-} & Pick<Props, "selectedSlug" | "onSelect">) {
+} & Pick<Props, "selectedId" | "onSelect">) {
   const hasSelectedChild = (cat: CategoryTree): boolean => {
-    if (cat.slug === selectedSlug) return true
+    if (cat.id === selectedId) return true
     return cat.subcategories.some(hasSelectedChild)
   }
 
@@ -73,7 +73,7 @@ function SidebarItem({
     item.subcategories.some(hasSelectedChild),
   )
   const isParent = item.subcategories.length > 0
-  const isSelected = selectedSlug === item.slug
+  const isSelected = selectedId === item.id
 
   const handleToggle = (e: React.MouseEvent) => {
     if (isParent) {
@@ -131,7 +131,7 @@ function SidebarItem({
               key={sub.id}
               item={sub}
               level={level + 1}
-              selectedSlug={selectedSlug}
+              selectedId={selectedId}
               onSelect={onSelect}
             />
           ))}

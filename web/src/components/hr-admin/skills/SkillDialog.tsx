@@ -42,9 +42,9 @@ export function SkillDialog(props: SkillDialogProps) {
     ? {
         slug: defaultValues.slug, 
         name: defaultValues.name,
-        category_id: defaultValues.category_id,
+        categoryId: defaultValues.categoryId,
       }
-    : { slug: "", name: "", category_id: props.activeCategoryId }
+    : { slug: "", name: "", categoryId: props.activeCategoryId }
 
   const form = useForm<SkillFormValues>({
     resolver: zodResolver(SkillSchema),
@@ -138,12 +138,12 @@ export function SkillDialog(props: SkillDialogProps) {
               <div className="flex items-center gap-2 text-muted-foreground">
                 <Hash className="h-4 w-4" />
                 <span className="text-[10px] font-bold uppercase tracking-widest">
-                  Target Category ID: {form.getValues("category_id")}
+                  Target Category ID: {form.getValues("categoryId")}
                 </span>
               </div>
             </div>
 
-            <input type="hidden" {...form.register("category_id")} />
+            <input type="hidden" {...form.register("categoryId")} />
           </div>
 
           <DialogFormActions

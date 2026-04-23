@@ -4,9 +4,9 @@ import type { Skill } from "@/types/skill"
 import type {
   ApiResponse,
   Paginated,
-  PaginationParams,
   QueryKeyFactory,
 } from "@/types/global"
+import type { SkillsFiltersType } from "@/schema/filters"
 
 export const skillKeys: QueryKeyFactory<number> = {
   all: ["skills"],
@@ -14,10 +14,8 @@ export const skillKeys: QueryKeyFactory<number> = {
   detail: (id) => [...skillKeys.all, "detail", id],
 }
 
-type BrowseParams = PaginationParams & { category_slug?: string | null }
-
 export async function getSkills(
-  params: BrowseParams = { page: 1, size: 10 },
+  params: SkillsFiltersType
 ): Promise<Paginated<Skill>> {
   const res = await apiClient.get<ApiResponse<Paginated<Skill>>>("/skills", {
     params,
@@ -26,7 +24,7 @@ export async function getSkills(
 }
 
 export async function getCollaboratorBrowse(
-  params: BrowseParams = { page: 1, size: 10 },
+  params: SkillsFiltersType
 ): Promise<Paginated<Skill>> {
   const res = await apiClient.get<ApiResponse<Paginated<Skill>>>(
     "/skills/collaborator/browse",
