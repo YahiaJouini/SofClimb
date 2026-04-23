@@ -39,10 +39,10 @@ export default function SkillsManagementView({ search }: Props) {
       <CategorizedResourceLayout
         sidebar={
           <CategorySidebar
-            selectedSlug={search.category_slug}
+            selectedId={search.categoryId}
             onSelect={(cat) => {
               setActiveCategoryId(cat.id)
-              updateSearch({ category_slug: cat.slug, page: 1 })
+              updateSearch({ categoryId: cat.id, page: 1 })
             }}
           />
         }
@@ -52,7 +52,7 @@ export default function SkillsManagementView({ search }: Props) {
               Skills Management
             </span>
             <Button
-              disabled={!search.category_slug || !activeCategoryId}
+              disabled={!search.categoryId || !activeCategoryId}
               onClick={() => setDialogState({ mode: "create" })} 
               className="shadow-sm transition-all hover:shadow-md"
             >
@@ -62,7 +62,7 @@ export default function SkillsManagementView({ search }: Props) {
           </>
         }
       >
-        {search.category_slug ? (
+        {search.categoryId ? (
           <SkillsContent
             params={search}
             onPageChange={(page) => updateSearch({ page })}

@@ -6,13 +6,14 @@ import { DataTableLoader } from "@/components/global/DataTableLoader"
 import { getColumns } from "./columns"
 
 import { useAdminCategories } from "@/hooks/query/admin/useAdminCategory"
-import type { AdminCategoryOut } from "@/types/admin/category"
+import type { AdminCategory } from "@/types/admin/category"
+import type { FiltersType } from "@/schema/filters"
 
 type Props = {
-  params: { page: number; size: number; search?: string | null }
+  params: FiltersType
   onPageChange: (page: number) => void
-  onEdit: (category: AdminCategoryOut) => void
-  onDelete: (id: AdminCategoryOut["id"]) => void
+  onEdit: (category: AdminCategory) => void
+  onDelete: (id: AdminCategory["id"]) => void
 }
 
 export function CategoriesContent({ params, onPageChange, onEdit, onDelete }: Props) {

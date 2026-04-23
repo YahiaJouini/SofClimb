@@ -6,6 +6,7 @@ import type {
   UpdateProficiencyPayload,
 } from "@/types/collaborator/collaborator-skill"
 import type { ApiResponse, QueryKeyFactory } from "@/types/global"
+import type { Skill } from "@/types/skill"
 
 export const collaboratorSkillKeys: QueryKeyFactory<string> = {
   all: ["collaborator-skills"] as const,
@@ -39,8 +40,8 @@ export const updateProficiency = async ({
   skillId,
   payload,
 }: {
-  slug: string
-  skillId: number
+  slug: Skill["slug"]
+  skillId: Skill["id"]
   payload: UpdateProficiencyPayload
 }): Promise<CollaboratorSkill> => {
   const { data } = await apiClient.patch<ApiResponse<CollaboratorSkill>>(
@@ -52,7 +53,7 @@ export const updateProficiency = async ({
 }
 
 export const removeSkills = async (payload: {
-  skill_ids: number[]
+  skill_ids: Skill["id"][]
 }): Promise<void> => {
   await apiClient.delete(`/collaborator/skills/`, { data: payload })
 }

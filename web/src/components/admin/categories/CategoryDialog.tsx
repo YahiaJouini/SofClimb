@@ -10,7 +10,7 @@ import { BaseDialog } from "@/components/global/BaseDialog"
 import { cleanEmptyStrings, generateSlug } from "@/lib/helpers" 
 
 import { categorySchema, type CategoryCreateSchema } from "@/schema/admin/category"
-import type { CategoryCreate, CategoryUpdate, AdminCategoryOut } from "@/types/admin/category"
+import type { CategoryCreate, CategoryUpdate, AdminCategory } from "@/types/admin/category"
 
 type CreateMode = {
   mode: "create"
@@ -23,7 +23,7 @@ type UpdateMode = {
   mode: "update"
   onUpdate: (data: CategoryUpdate) => Promise<any>
   onCreate?: never
-  defaultValues: AdminCategoryOut
+  defaultValues: AdminCategory
 }
 
 type CategoryDialogProps = (CreateMode | UpdateMode) & {

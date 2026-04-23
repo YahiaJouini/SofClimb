@@ -1,10 +1,8 @@
 import { useQuery, keepPreviousData } from "@tanstack/react-query"
 import { categoryKeys, getAdminCategories } from "@/api/admin/category"
-import type { PaginationParams } from "@/types/global"
+import type { FiltersType } from "@/schema/filters"
 
-type UseAdminCategoriesParams = PaginationParams & { search?: string | null }
-
-export const useAdminCategories = (params: UseAdminCategoriesParams) => {
+export const useAdminCategories = (params: FiltersType) => {
   return useQuery({
     queryKey: categoryKeys.list(params),
     queryFn: () => getAdminCategories(params),
