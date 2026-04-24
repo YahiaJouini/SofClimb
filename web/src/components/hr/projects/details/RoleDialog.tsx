@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useForm } from "react-hook-form"
+import { useForm, type Resolver } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useQuery } from "@tanstack/react-query"
 import { X, Briefcase } from "lucide-react"
@@ -27,23 +27,10 @@ import {
   type RoleType,
   ROLE_INITIAL_VALUES,
 } from "@/schema/hr/project"
+import type { DialogModeProps } from "@/types/dialog"
 import type { ProjectRoleCreate, SkillTiny } from "@/types/hr/project"
 
-type CreateMode = {
-  mode: "create"
-  onCreate: (data: ProjectRoleCreate) => Promise<void>
-  onUpdate?: never
-  defaultValues?: undefined
-}
-
-type UpdateMode = {
-  mode: "update"
-  onUpdate: (data: ProjectRoleCreate) => Promise<void>
-  onCreate?: never
-  defaultValues: Partial<ProjectRoleCreate> & { skills?: SkillTiny[] }
-}
-
-type RoleDialogProps = (CreateMode | UpdateMode) & {
+type RoleDialogProps = DialogModeProps<ProjectRoleCreate, ProjectRoleCreate & { skills?: SkillTiny[] }> & {
   open: boolean
   onOpenChange: (open: boolean) => void
 }
@@ -57,14 +44,14 @@ export function RoleDialog(props: RoleDialogProps) {
 
   const form = useForm<RoleType>({
     mode: "onSubmit",
-    resolver: zodResolver(RoleSchema) as any,
+    resolver: zodResolver(RoleSchema) as Resolver<RoleType>,
     defaultValues: isUpdate && defaultValues
       ? {
           title: defaultValues.title ?? "",
           description: defaultValues.description ?? "",
           start_date: defaultValues.start_date ?? "",
           end_date: defaultValues.end_date ?? "",
-          hours_per_week: defaultValues.hours_per_week ?? ("" as unknown as number),
+          hours_per_week: defaultValues.hours_per_week ?? 0,
           skill_ids: defaultValues.skills?.map((s) => s.id) ?? [],
         }
       : ROLE_INITIAL_VALUES,
@@ -129,13 +116,13 @@ export function RoleDialog(props: RoleDialogProps) {
     >
       <Form {...form}>
         <form
-          onSubmit={form.handleSubmit(handleSubmit as any)}
+          onSubmit={form.handleSubmit(handleSubmit)}
           className="flex max-h-[80vh] flex-col overflow-hidden"
         >
           <div className="flex-1 overflow-x-hidden overflow-y-auto pr-2 pb-2">
             <div className="flex flex-col gap-4">
               <FormField
-                control={form.control as any}
+                control={form.control}
                 name="title"
                 render={({ field, fieldState }) => (
                   <InputField
@@ -149,7 +136,7 @@ export function RoleDialog(props: RoleDialogProps) {
               />
 
               <FormField
-                control={form.control as any}
+                control={form.control}
                 name="description"
                 render={({ field, fieldState }) => (
                   <InputField
@@ -165,11 +152,12 @@ export function RoleDialog(props: RoleDialogProps) {
               <FormSectionDivider title="Duration & Commitment" />
 
               <FormField
-                control={form.control as any}
+                control={form.control}
                 name="hours_per_week"
                 render={({ field, fieldState }) => (
                   <InputField
                     {...field}
+                    value={String(field.value)}
                     type="number"
                     label="Hours per Week (1-40)"
                     placeholder="e.g. 10, 20, 40"
@@ -180,7 +168,7 @@ export function RoleDialog(props: RoleDialogProps) {
 
               <div className="grid grid-cols-2 gap-4">
                 <FormField
-                  control={form.control as any}
+                  control={form.control}
                   name="start_date"
                   render={({ field, fieldState }) => (
                     <DatePickerField
@@ -194,7 +182,7 @@ export function RoleDialog(props: RoleDialogProps) {
                 />
 
                 <FormField
-                  control={form.control as any}
+                  control={form.control}
                   name="end_date"
                   render={({ field, fieldState }) => (
                     <DatePickerField
@@ -216,7 +204,7 @@ export function RoleDialog(props: RoleDialogProps) {
 
               {/* Skill picker */}
               <FormField
-                control={form.control as any}
+                control={form.control}
                 name="skill_ids"
                 render={() => (
                   <FormItem className="flex flex-col gap-1.5 space-y-0">

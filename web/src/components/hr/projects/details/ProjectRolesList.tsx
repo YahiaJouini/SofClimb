@@ -36,7 +36,7 @@ export function ProjectRolesList({
           <Button
             size="sm"
             onClick={onAddRole}
-            className="gap-1"
+            className="gap-1 shadow-sm transition-all hover:shadow-md hover:scale-[1.02] active:scale-[0.98]"
           >
             <Plus className="h-4 w-4" />
             Add Role
@@ -66,9 +66,8 @@ export function ProjectRolesList({
           </p>
           {!isArchived && (
             <Button
-              variant="outline"
               size="sm"
-              className="mt-3"
+              className="mt-3 shadow-sm transition-all hover:shadow-md hover:scale-[1.02] active:scale-[0.98]"
               onClick={onAddRole}
             >
               <Plus className="mr-1 h-4 w-4" />
