@@ -4,7 +4,7 @@ import {
   getProject,
   getProjects,
   projectKeys,
-  projectNeedKeys,
+  projectRoleKeys,
 } from "@/api/hr/project"
 import type { UUID } from "@/types/global"
 
@@ -27,10 +27,10 @@ export const useProject = (id: UUID) => {
   })
 }
 
-export const useNeedApplications = (needId: number) => {
+export const useRoleApplications = (roleId: number) => {
   return useQuery({
-    queryKey: projectNeedKeys.applications(needId),
-    queryFn: () => getApplications(needId),
-    enabled: !!needId,
+    queryKey: projectRoleKeys.applications(roleId),
+    queryFn: () => getApplications(roleId),
+    enabled: !!roleId,
   })
 }

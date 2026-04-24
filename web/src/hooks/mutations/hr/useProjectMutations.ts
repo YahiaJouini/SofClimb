@@ -1,15 +1,15 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import {
   archiveProject,
-  cancelNeed,
-  createNeed,
+  cancelRole,
+  createRole,
   createProject,
   directAssign,
   projectKeys,
-  projectNeedKeys,
+  projectRoleKeys,
   reviewApplication,
   togglePublish,
-  updateNeed,
+  updateRole,
   updateProject,
 } from "@/api/hr/project"
 import type { UUID } from "@/types/global"
@@ -17,8 +17,8 @@ import type {
   ApplicationReviewPayload,
   DirectAssignPayload,
   ProjectCreate,
-  ProjectNeedCreate,
-  ProjectNeedUpdate,
+  ProjectRoleCreate,
+  ProjectRoleUpdate,
   ProjectUpdate,
   PublishTogglePayload,
 } from "@/types/hr/project"
@@ -60,10 +60,10 @@ export const useArchiveProject = () => {
 }
 
 // ---------------------------------------------------------------------------
-// Need mutations
+// Role mutations
 // ---------------------------------------------------------------------------
 
-export const useCreateNeed = () => {
+export const useCreateRole = () => {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: ({
@@ -71,34 +71,34 @@ export const useCreateNeed = () => {
       payload,
     }: {
       projectId: UUID
-      payload: ProjectNeedCreate
-    }) => createNeed(projectId, payload),
+      payload: ProjectRoleCreate
+    }) => createRole(projectId, payload),
     onSuccess: (_, { projectId }) => {
       qc.invalidateQueries({ queryKey: projectKeys.detail(projectId) })
     },
   })
 }
 
-export const useUpdateNeed = (projectId: UUID) => {
+export const useUpdateRole = (projectId: UUID) => {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: ({
-      needId,
+      roleId,
       payload,
     }: {
-      needId: number
-      payload: ProjectNeedUpdate
-    }) => updateNeed(needId, payload),
+      roleId: number
+      payload: ProjectRoleUpdate
+    }) => updateRole(roleId, payload),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: projectKeys.detail(projectId) })
     },
   })
 }
 
-export const useCancelNeed = (projectId: UUID) => {
+export const useCancelRole = (projectId: UUID) => {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (needId: number) => cancelNeed(needId),
+    mutationFn: (roleId: number) => cancelRole(roleId),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: projectKeys.detail(projectId) })
       qc.invalidateQueries({ queryKey: projectKeys.all })
@@ -110,12 +110,12 @@ export const useTogglePublish = (projectId: UUID) => {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: ({
-      needId,
+      roleId,
       payload,
     }: {
-      needId: number
+      roleId: number
       payload: PublishTogglePayload
-    }) => togglePublish(needId, payload),
+    }) => togglePublish(roleId, payload),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: projectKeys.detail(projectId) })
     },
@@ -126,12 +126,12 @@ export const useDirectAssign = (projectId: UUID) => {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: ({
-      needId,
+      roleId,
       payload,
     }: {
-      needId: number
+      roleId: number
       payload: DirectAssignPayload
-    }) => directAssign(needId, payload),
+    }) => directAssign(roleId, payload),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: projectKeys.detail(projectId) })
       qc.invalidateQueries({ queryKey: projectKeys.all })
@@ -143,7 +143,7 @@ export const useDirectAssign = (projectId: UUID) => {
 // Application mutations
 // ---------------------------------------------------------------------------
 
-export const useReviewApplication = (needId: number, projectId: UUID) => {
+export const useReviewApplication = (roleId: number, projectId: UUID) => {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: ({
@@ -155,7 +155,7 @@ export const useReviewApplication = (needId: number, projectId: UUID) => {
     }) => reviewApplication(applicationId, payload),
     onSuccess: () => {
       qc.invalidateQueries({
-        queryKey: projectNeedKeys.applications(needId),
+        queryKey: projectRoleKeys.applications(roleId),
       })
       qc.invalidateQueries({ queryKey: projectKeys.detail(projectId) })
       qc.invalidateQueries({ queryKey: projectKeys.all })

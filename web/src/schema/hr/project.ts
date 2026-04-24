@@ -18,7 +18,7 @@ export const PROJECT_INITIAL_VALUES: ProjectType = {
   lead_id: "",
 }
 
-export const NeedSchema = z.object({
+export const RoleSchema = z.object({
   title: z.string().nonempty({ message: "Role title is required" }),
   description: z.string().optional(),
   start_date: z.string().nonempty({ message: "Start date is required" }),
@@ -27,9 +27,9 @@ export const NeedSchema = z.object({
   skill_ids: z.array(z.number()).min(1, "At least one skill is required"),
 })
 
-export type NeedType = z.infer<typeof NeedSchema>
+export type RoleType = z.infer<typeof RoleSchema>
 
-export const NEED_INITIAL_VALUES: NeedType = {
+export const ROLE_INITIAL_VALUES: RoleType = {
   title: "",
   description: "",
   start_date: "",

@@ -11,28 +11,28 @@ import {
 } from "@/components/ui/sheet"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ApplicationReviewCard } from "./ApplicationReviewCard"
-import { useNeedApplications } from "@/hooks/query/hr/useProjects"
+import { useRoleApplications } from "@/hooks/query/hr/useProjects"
 import { useReviewApplication } from "@/hooks/mutations/hr/useProjectMutations"
 import type { UUID } from "@/types/global"
 
 type ApplicationsDrawerProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
-  needId: number
-  needTitle: string
+  roleId: number
+  roleTitle: string
   projectId: UUID
 }
 
 export function ApplicationsDrawer({
   open,
   onOpenChange,
-  needId,
-  needTitle,
+  roleId,
+  roleTitle,
   projectId,
 }: ApplicationsDrawerProps) {
-  const { data: applications, isLoading } = useNeedApplications(needId)
+  const { data: applications, isLoading } = useRoleApplications(roleId)
   const { mutateAsync: reviewApp, isPending } = useReviewApplication(
-    needId,
+    roleId,
     projectId,
   )
   const [reviewingId, setReviewingId] = useState<number | null>(null)
@@ -52,7 +52,7 @@ export function ApplicationsDrawer({
       })
       toast.success(
         decision === "ACCEPTED"
-          ? "Applicant accepted! Need is now fulfilled."
+          ? "Applicant accepted! Role is now fulfilled."
           : "Applicant rejected.",
         { id: toastId },
       )
@@ -71,7 +71,7 @@ export function ApplicationsDrawer({
         <SheetHeader>
           <SheetTitle>Applications</SheetTitle>
           <SheetDescription>
-            Reviewing applicants for &ldquo;{needTitle}&rdquo;
+            Reviewing applicants for &ldquo;{roleTitle}&rdquo;
           </SheetDescription>
         </SheetHeader>
 

@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { BaseDialog } from "@/components/global/BaseDialog"
-import { CollaboratorSearch } from "./CollaboratorSearch"
+import { CollaboratorSearch } from "../CollaboratorSearch"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
 import { Label } from "@/components/ui/label"
 import type { CollaboratorTiny } from "@/types/hr/project"
@@ -8,14 +8,14 @@ import type { CollaboratorTiny } from "@/types/hr/project"
 type DirectAssignDialogProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
-  needTitle: string
+  roleTitle: string
   onAssign: (collaboratorId: string) => Promise<void>
 }
 
 export function DirectAssignDialog({
   open,
   onOpenChange,
-  needTitle,
+  roleTitle,
   onAssign,
 }: DirectAssignDialogProps) {
   const [selected, setSelected] = useState<CollaboratorTiny | null>(null)
@@ -37,7 +37,7 @@ export function DirectAssignDialog({
       open={open}
       onOpenChange={onOpenChange}
       title="Direct Assignment"
-      description={`Assign a collaborator to "${needTitle}". This will immediately fulfill the need.`}
+      description={`Assign a collaborator to "${roleTitle}". This will immediately fulfill the role.`}
     >
       <form
         onSubmit={(e) => {

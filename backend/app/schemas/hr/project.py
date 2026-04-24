@@ -45,7 +45,7 @@ class ProjectUpdate(BaseModel):
     status: ProjectStatus | None = None
 
 
-class ProjectNeedCreate(BaseModel):
+class ProjectRoleCreate(BaseModel):
     title: str = Field(..., min_length=1, max_length=255)
     description: str | None = None
     skill_ids: list[int] = Field(..., min_length=1)
@@ -54,7 +54,7 @@ class ProjectNeedCreate(BaseModel):
     hours_per_week: int = Field(..., ge=1, le=40)
 
 
-class ProjectNeedUpdate(BaseModel):
+class ProjectRoleUpdate(BaseModel):
     title: str | None = Field(None, min_length=1, max_length=255)
     description: str | None = None
     skill_ids: list[int] | None = None
@@ -86,7 +86,7 @@ class ProjectOut(BaseModel):
     end_date: date | None
     status: ProjectStatus
     lead: CollaboratorTinyOut
-    needs_count: int
+    roles_count: int
     fulfilled_count: int
     created_at: datetime
 
@@ -101,13 +101,13 @@ class ProjectDetailOut(BaseModel):
     end_date: date | None
     status: ProjectStatus
     lead: CollaboratorTinyOut
-    needs: list[ProjectNeedOut]
+    roles: list[ProjectRoleOut]
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
 
 
-class ProjectNeedOut(BaseModel):
+class ProjectRoleOut(BaseModel):
     id: int
     title: str
     description: str | None
@@ -133,5 +133,5 @@ class ApplicationOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
-# Rebuild forward-refs so ProjectDetailOut can reference ProjectNeedOut
+# Rebuild forward-refs so ProjectDetailOut can reference ProjectRoleOut
 ProjectDetailOut.model_rebuild()

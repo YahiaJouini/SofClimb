@@ -19,7 +19,7 @@ export const STATUS_VARIANT: Record<
   CANCELLED: "destructive",
 }
 
-export const NEED_STATUS_VARIANT: Record<
+export const ROLE_STATUS_VARIANT: Record<
   string,
   "default" | "secondary" | "destructive" | "outline"
 > = {
@@ -27,4 +27,12 @@ export const NEED_STATUS_VARIANT: Record<
   OPEN: "default",
   FULFILLED: "secondary",
   CANCELLED: "destructive",
+}
+
+export const PROFICIENCY_LEVELS: Record<number, string> = {
+  1: "Beginner",
+  2: "Elementary",
+  3: "Intermediate",
+  4: "Advanced",
+  5: "Expert",
 }

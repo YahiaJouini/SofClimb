@@ -23,8 +23,8 @@ from app.schemas.hr.project import (
     ApplicationReviewRequest,
     DirectAssignRequest,
     ProjectCreate,
-    ProjectNeedCreate,
-    ProjectNeedUpdate,
+    ProjectRoleCreate,
+    ProjectRoleUpdate,
     ProjectUpdate,
     PublishToggleRequest,
     ProjectOut,
@@ -78,7 +78,7 @@ class ProjectService:
             end_date=project_orm.end_date,
             status=project_orm.status,
             lead=lead_tiny,
-            needs_count=0,
+            roles_count=0,
             fulfilled_count=0,
             created_at=project_orm.created_at
         )
@@ -119,7 +119,7 @@ class ProjectService:
         # Compute counts per project
         items = []
         for proj in projects:
-            needs_count, fulfilled_count = await self._get_need_counts(proj.id)
+            roles_count, fulfilled_count = await self._get_role_counts(proj.id)
             items.append(
                 {
                     "id": proj.id,
@@ -129,7 +129,7 @@ class ProjectService:
                     "end_date": proj.end_date,
                     "status": proj.status,
                     "lead": self._collaborator_tiny(proj.lead),
-                    "needs_count": needs_count,
+                    "roles_count": roles_count,
                     "fulfilled_count": fulfilled_count,
                     "created_at": proj.created_at,
                 }
@@ -139,7 +139,7 @@ class ProjectService:
 
     async def get_project_detail(self, project_id: uuid.UUID) -> dict:
         project = await self._load_project(project_id)
-        needs = await self._load_needs_for_project(project_id)
+        roles = await self._load_roles_for_project(project_id)
 
         return {
             "id": project.id,
@@ -149,7 +149,7 @@ class ProjectService:
             "end_date": project.end_date,
             "status": project.status,
             "lead": self._collaborator_tiny(project.lead),
-            "needs": needs,
+            "roles": roles,
             "created_at": project.created_at,
         }
 
@@ -181,11 +181,11 @@ class ProjectService:
         await self.db.commit()
 
     # ------------------------------------------------------------------
-    # Project Needs CRUD
+    # Project Roles CRUD
     # ------------------------------------------------------------------
 
-    async def create_need(
-        self, project_id: uuid.UUID, payload: ProjectNeedCreate
+    async def create_role(
+        self, project_id: uuid.UUID, payload: ProjectRoleCreate
     ) -> dict:
         # Verify project exists
         await self._load_project(project_id)
@@ -193,7 +193,7 @@ class ProjectService:
         # Validate all skill_ids
         await self._validate_skill_ids(payload.skill_ids)
 
-        need = ProjectRole(
+        role = ProjectRole(
             project_id=project_id,
             title=payload.title,
             description=payload.description,
@@ -203,134 +203,134 @@ class ProjectService:
             status=ProjectNeedStatus.DRAFT,
             is_published=False,
         )
-        self.db.add(need)
+        self.db.add(role)
         await self.db.flush()
 
         # Create M:N skill links
         for skill_id in payload.skill_ids:
             self.db.add(
-                ProjectNeedSkill(project_role_id=need.id, skill_id=skill_id)
+                ProjectNeedSkill(project_role_id=role.id, skill_id=skill_id)
             )
 
         await self.db.commit()
-        return await self._load_single_need(need.id)
+        return await self._load_single_role(role.id)
 
-    async def update_need(self, need_id: int, payload: ProjectNeedUpdate) -> dict:
-        need = await self._get_need_or_404(need_id)
+    async def update_role(self, role_id: int, payload: ProjectRoleUpdate) -> dict:
+        role = await self._get_role_or_404(role_id)
 
-        if need.status == ProjectNeedStatus.FULFILLED:
+        if role.status == ProjectNeedStatus.FULFILLED:
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
-                detail="Cannot modify a fulfilled need",
+                detail="Cannot modify a fulfilled role",
             )
 
         if payload.title is not None:
-            need.title = payload.title
+            role.title = payload.title
         if payload.description is not None:
-            need.description = payload.description
+            role.description = payload.description
         if payload.hours_per_week is not None:
-            need.hours_per_week = payload.hours_per_week
+            role.hours_per_week = payload.hours_per_week
         if payload.start_date is not None:
-            need.start_date = payload.start_date
+            role.start_date = payload.start_date
         if payload.end_date is not None:
-            need.end_date = payload.end_date
+            role.end_date = payload.end_date
 
         if payload.skill_ids is not None:
             await self._validate_skill_ids(payload.skill_ids)
             # Replace all skill links
             await self.db.execute(
                 select(ProjectNeedSkill)
-                .where(ProjectNeedSkill.project_role_id == need_id)
+                .where(ProjectNeedSkill.project_role_id == role_id)
             )
             # Delete existing
             from sqlalchemy import delete
 
             await self.db.execute(
                 delete(ProjectNeedSkill).where(
-                    ProjectNeedSkill.project_role_id == need_id
+                    ProjectNeedSkill.project_role_id == role_id
                 )
             )
             for skill_id in payload.skill_ids:
                 self.db.add(
-                    ProjectNeedSkill(project_role_id=need_id, skill_id=skill_id)
+                    ProjectNeedSkill(project_role_id=role_id, skill_id=skill_id)
                 )
 
         await self.db.commit()
-        return await self._load_single_need(need_id)
+        return await self._load_single_role(role_id)
 
-    async def cancel_need(self, need_id: int) -> None:
-        need = await self._get_need_or_404(need_id)
-        if need.status == ProjectNeedStatus.FULFILLED:
+    async def cancel_role(self, role_id: int) -> None:
+        role = await self._get_role_or_404(role_id)
+        if role.status == ProjectNeedStatus.FULFILLED:
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
-                detail="Cannot cancel a fulfilled need",
+                detail="Cannot cancel a fulfilled role",
             )
-        need.status = ProjectNeedStatus.CANCELLED
-        need.is_published = False
+        role.status = ProjectNeedStatus.CANCELLED
+        role.is_published = False
         await self.db.commit()
 
     async def toggle_publish(
-        self, need_id: int, payload: PublishToggleRequest
+        self, role_id: int, payload: PublishToggleRequest
     ) -> dict:
-        need = await self._get_need_or_404(need_id)
+        role = await self._get_role_or_404(role_id)
 
-        if need.status == ProjectNeedStatus.FULFILLED:
+        if role.status == ProjectNeedStatus.FULFILLED:
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
-                detail="Cannot change publish state of a fulfilled need",
+                detail="Cannot change publish state of a fulfilled role",
             )
 
         if payload.is_published:
-            need.status = ProjectNeedStatus.OPEN
-            need.is_published = True
+            role.status = ProjectNeedStatus.OPEN
+            role.is_published = True
         else:
-            need.status = ProjectNeedStatus.DRAFT
-            need.is_published = False
+            role.status = ProjectNeedStatus.DRAFT
+            role.is_published = False
 
         await self.db.commit()
-        return await self._load_single_need(need_id)
+        return await self._load_single_role(role_id)
 
     # ------------------------------------------------------------------
     # Direct Assignment (Path A)
     # ------------------------------------------------------------------
 
     async def direct_assign(
-        self, need_id: int, payload: DirectAssignRequest, requester: Claims
+        self, role_id: int, payload: DirectAssignRequest, requester: Claims
     ) -> dict:
-        need = await self._get_need_or_404(need_id)
+        role = await self._get_role_or_404(role_id)
 
-        if need.status == ProjectNeedStatus.OPEN:
+        if role.status == ProjectNeedStatus.OPEN:
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
-                detail="Cannot directly assign a need that is published for applications. Unpublish it first.",
+                detail="Cannot directly assign a role that is published for applications. Unpublish it first.",
             )
-        if need.status == ProjectNeedStatus.FULFILLED:
+        if role.status == ProjectNeedStatus.FULFILLED:
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
-                detail="This need is already fulfilled",
+                detail="This role is already fulfilled",
             )
 
         collaborator = await self._get_collaborator_or_404(payload.collaborator_id)
 
         assignment = ProjectAssignment(
             collaborator_id=collaborator.id,
-            project_role_id=need_id,
+            project_role_id=role_id,
             assigned_by_id=requester.user_id,
         )
         self.db.add(assignment)
 
-        need.status = ProjectNeedStatus.FULFILLED
-        need.is_published = False
+        role.status = ProjectNeedStatus.FULFILLED
+        role.is_published = False
 
         await self.db.commit()
-        return await self._load_single_need(need_id)
+        return await self._load_single_role(role_id)
 
     # ------------------------------------------------------------------
     # Applications (Path B)
     # ------------------------------------------------------------------
 
-    async def list_applications(self, need_id: int) -> list[dict]:
-        await self._get_need_or_404(need_id)
+    async def list_applications(self, role_id: int) -> list[dict]:
+        await self._get_role_or_404(role_id)
 
         stmt = (
             select(ProjectApplication)
@@ -342,7 +342,7 @@ class ProjectService:
                     Collaborator.current_position
                 ),
             )
-            .where(ProjectApplication.project_role_id == need_id)
+            .where(ProjectApplication.project_role_id == role_id)
             .order_by(ProjectApplication.applied_at.desc())
         )
         result = await self.db.execute(stmt)
@@ -396,12 +396,12 @@ class ProjectService:
         now = datetime.now(timezone.utc)
 
         if payload.status == "ACCEPTED":
-            need = application.project_role
+            role = application.project_role
 
-            if need.status == ProjectNeedStatus.FULFILLED:
+            if role.status == ProjectNeedStatus.FULFILLED:
                 raise HTTPException(
                     status_code=status.HTTP_409_CONFLICT,
-                    detail="This need is already fulfilled",
+                    detail="This role is already fulfilled",
                 )
 
             # Accept this application
@@ -412,20 +412,20 @@ class ProjectService:
             # Create the assignment
             assignment = ProjectAssignment(
                 collaborator_id=application.collaborator_id,
-                project_role_id=need.id,
+                project_role_id=role.id,
                 assigned_by_id=requester.user_id,
             )
             self.db.add(assignment)
 
             # Fulfill the need
-            need.status = ProjectNeedStatus.FULFILLED
-            need.is_published = False
+            role.status = ProjectNeedStatus.FULFILLED
+            role.is_published = False
 
             # Auto-reject all other pending applications for this need
             other_apps_stmt = (
                 select(ProjectApplication)
                 .where(
-                    ProjectApplication.project_role_id == need.id,
+                    ProjectApplication.project_role_id == role.id,
                     ProjectApplication.id != application_id,
                     ProjectApplication.status == ApplicationStatus.PENDING,
                 )
@@ -472,7 +472,7 @@ class ProjectService:
             )
         return project
 
-    async def _load_needs_for_project(self, project_id: uuid.UUID) -> list[dict]:
+    async def _load_roles_for_project(self, project_id: uuid.UUID) -> list[dict]:
         stmt = (
             select(ProjectRole)
             .options(
@@ -493,51 +493,51 @@ class ProjectService:
             .order_by(ProjectRole.created_at.desc())
         )
         result = await self.db.execute(stmt)
-        needs = result.scalars().unique().all()
+        roles = result.scalars().unique().all()
 
         items = []
-        for need in needs:
+        for role in roles:
             # Count applications
             app_count_stmt = (
                 select(func.count())
                 .select_from(ProjectApplication)
                 .where(
-                    ProjectApplication.project_role_id == need.id,
+                    ProjectApplication.project_role_id == role.id,
                     ProjectApplication.status == ApplicationStatus.PENDING,
                 )
             )
             app_count = (await self.db.execute(app_count_stmt)).scalar_one()
 
             assigned = None
-            if need.assignments:
-                a = need.assignments[0]
+            if role.assignments:
+                a = role.assignments[0]
                 assigned = self._collaborator_tiny(a.collaborator)
 
             items.append(
                 {
-                    "id": need.id,
-                    "title": need.title,
-                    "description": need.description,
+                    "id": role.id,
+                    "title": role.title,
+                    "description": role.description,
                     "skills": [
                         {
                             "id": ns.skill.id,
                             "name": ns.skill.name,
                             "slug": ns.skill.slug,
                         }
-                        for ns in need.required_skills
+                        for ns in role.required_skills
                     ],
-                    "status": need.status,
-                    "is_published": need.is_published,
-                    "hours_per_week": need.hours_per_week,
-                    "start_date": need.start_date,
-                    "end_date": need.end_date,
+                    "status": role.status,
+                    "is_published": role.is_published,
+                    "hours_per_week": role.hours_per_week,
+                    "start_date": role.start_date,
+                    "end_date": role.end_date,
                     "assigned_collaborator": assigned,
                     "applications_count": app_count,
                 }
             )
         return items
 
-    async def _load_single_need(self, need_id: int) -> dict:
+    async def _load_single_role(self, role_id: int) -> dict:
         stmt = (
             select(ProjectRole)
             .options(
@@ -551,56 +551,56 @@ class ProjectService:
                     ProjectAssignment.collaborator
                 ).joinedload(Collaborator.current_position),
             )
-            .where(ProjectRole.id == need_id)
+            .where(ProjectRole.id == role_id)
         )
         result = await self.db.execute(stmt)
-        need = result.scalar_one_or_none()
-        if not need:
+        role = result.scalar_one_or_none()
+        if not role:
             raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND, detail="Project need not found"
+                status_code=status.HTTP_404_NOT_FOUND, detail="Project role not found"
             )
 
         app_count_stmt = (
             select(func.count())
             .select_from(ProjectApplication)
             .where(
-                ProjectApplication.project_role_id == need.id,
+                ProjectApplication.project_role_id == role.id,
                 ProjectApplication.status == ApplicationStatus.PENDING,
             )
         )
         app_count = (await self.db.execute(app_count_stmt)).scalar_one()
 
         assigned = None
-        if need.assignments:
-            a = need.assignments[0]
+        if role.assignments:
+            a = role.assignments[0]
             assigned = self._collaborator_tiny(a.collaborator)
 
         return {
-            "id": need.id,
-            "title": need.title,
-            "description": need.description,
+            "id": role.id,
+            "title": role.title,
+            "description": role.description,
             "skills": [
                 {"id": ns.skill.id, "name": ns.skill.name, "slug": ns.skill.slug}
-                for ns in need.required_skills
+                for ns in role.required_skills
             ],
-            "status": need.status,
-            "is_published": need.is_published,
-            "hours_per_week": need.hours_per_week,
-            "start_date": need.start_date,
-            "end_date": need.end_date,
+            "status": role.status,
+            "is_published": role.is_published,
+            "hours_per_week": role.hours_per_week,
+            "start_date": role.start_date,
+            "end_date": role.end_date,
             "assigned_collaborator": assigned,
             "applications_count": app_count,
         }
 
-    async def _get_need_or_404(self, need_id: int) -> ProjectRole:
-        stmt = select(ProjectRole).where(ProjectRole.id == need_id)
+    async def _get_role_or_404(self, role_id: int) -> ProjectRole:
+        stmt = select(ProjectRole).where(ProjectRole.id == role_id)
         result = await self.db.execute(stmt)
-        need = result.scalar_one_or_none()
-        if not need:
+        role = result.scalar_one_or_none()
+        if not role:
             raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND, detail="Project need not found"
+                status_code=status.HTTP_404_NOT_FOUND, detail="Project role not found"
             )
-        return need
+        return role
 
     async def _get_collaborator_or_404(
         self, collaborator_id: uuid.UUID
@@ -615,7 +615,7 @@ class ProjectService:
             )
         return collaborator
 
-    async def _get_need_counts(
+    async def _get_role_counts(
         self, project_id: uuid.UUID
     ) -> tuple[int, int]:
         needs_stmt = (
@@ -634,9 +634,9 @@ class ProjectService:
                 ProjectRole.status == ProjectNeedStatus.FULFILLED,
             )
         )
-        needs_count = (await self.db.execute(needs_stmt)).scalar_one()
+        roles_count = (await self.db.execute(needs_stmt)).scalar_one()
         fulfilled_count = (await self.db.execute(fulfilled_stmt)).scalar_one()
-        return needs_count, fulfilled_count
+        return roles_count, fulfilled_count
 
     async def _validate_skill_ids(self, skill_ids: list[int]) -> None:
         stmt = (

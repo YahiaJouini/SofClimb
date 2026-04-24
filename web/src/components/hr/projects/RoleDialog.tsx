@@ -3,8 +3,9 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useQuery } from "@tanstack/react-query"
 import { X, Briefcase } from "lucide-react"
-import { toast } from "sonner"
 
+
+import { toast } from "sonner"
 import { BaseDialog } from "@/components/global/BaseDialog"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
 import { Badge } from "@/components/ui/badge"
@@ -22,41 +23,41 @@ import {
 import { getSkills } from "@/api/skill"
 import { cleanEmptyStrings } from "@/lib/helpers"
 import {
-  NeedSchema,
-  type NeedType,
-  NEED_INITIAL_VALUES,
+  RoleSchema,
+  type RoleType,
+  ROLE_INITIAL_VALUES,
 } from "@/schema/hr/project"
-import type { ProjectNeedCreate, SkillTiny } from "@/types/hr/project"
+import type { ProjectRoleCreate, SkillTiny } from "@/types/hr/project"
 
 type CreateMode = {
   mode: "create"
-  onCreate: (data: ProjectNeedCreate) => Promise<void>
+  onCreate: (data: ProjectRoleCreate) => Promise<void>
   onUpdate?: never
   defaultValues?: undefined
 }
 
 type UpdateMode = {
   mode: "update"
-  onUpdate: (data: ProjectNeedCreate) => Promise<void>
+  onUpdate: (data: ProjectRoleCreate) => Promise<void>
   onCreate?: never
-  defaultValues: Partial<ProjectNeedCreate> & { skills?: SkillTiny[] }
+  defaultValues: Partial<ProjectRoleCreate> & { skills?: SkillTiny[] }
 }
 
-type NeedDialogProps = (CreateMode | UpdateMode) & {
+type RoleDialogProps = (CreateMode | UpdateMode) & {
   open: boolean
   onOpenChange: (open: boolean) => void
 }
 
-export function NeedDialog(props: NeedDialogProps) {
+export function RoleDialog(props: RoleDialogProps) {
   const { open, onOpenChange, mode, defaultValues } = props
   const isUpdate = mode === "update"
 
   const [selectedSkills, setSelectedSkills] = useState<SkillTiny[]>([])
   const [skillSearch, setSkillSearch] = useState("")
 
-  const form = useForm<NeedType>({
+  const form = useForm<RoleType>({
     mode: "onSubmit",
-    resolver: zodResolver(NeedSchema) as any,
+    resolver: zodResolver(RoleSchema) as any,
     defaultValues: isUpdate && defaultValues
       ? {
           title: defaultValues.title ?? "",
@@ -66,7 +67,7 @@ export function NeedDialog(props: NeedDialogProps) {
           hours_per_week: defaultValues.hours_per_week ?? ("" as unknown as number),
           skill_ids: defaultValues.skills?.map((s) => s.id) ?? [],
         }
-      : NEED_INITIAL_VALUES,
+      : ROLE_INITIAL_VALUES,
   })
 
 
@@ -100,28 +101,22 @@ export function NeedDialog(props: NeedDialogProps) {
     form.setValue("skill_ids", newSkills.map((s) => s.id), { shouldValidate: true })
   }
 
-  const handleSubmit = async (values: NeedType) => {
-    const toastId = toast.loading(
-      isUpdate ? "Updating need…" : "Creating need…",
-    )
+  const handleSubmit = async (values: RoleType) => {
+    const toastId = toast.loading(isUpdate ? "Updating role…" : "Creating role…")
     try {
       const payload = cleanEmptyStrings(values)
 
       if (props.mode === "update") {
-        await props.onUpdate(payload as ProjectNeedCreate)
+        await props.onUpdate(payload as ProjectRoleCreate)
       } else {
-        await props.onCreate(payload as ProjectNeedCreate)
+        await props.onCreate(payload as ProjectRoleCreate)
       }
 
-      toast.success(isUpdate ? "Project need updated!" : "Project need added!", {
-        id: toastId,
-      })
+      toast.success(isUpdate ? "Role updated!" : "Role created!", { id: toastId })
       onOpenChange(false)
     } catch (err: any) {
-      toast.error(err?.response?.data?.message ?? "Something went wrong.", {
-        id: toastId,
-        duration: 6000,
-      })
+      toast.error(err?.response?.data?.message ?? "Execution failed.", { id: toastId })
+      console.error(err)
     }
   }
 
@@ -282,7 +277,7 @@ export function NeedDialog(props: NeedDialogProps) {
           </div>
 
           <DialogFormActions
-            submitText={isUpdate ? "Save Changes" : "Add Need"}
+            submitText={isUpdate ? "Save Changes" : "Add Role"}
             disabled={form.formState.isSubmitting}
             loading={form.formState.isSubmitting}
             onCancel={() => onOpenChange(false)}
