@@ -99,6 +99,17 @@
 | description | TEXT | True | False |  |
 | created_at | TIMESTAMP | False | False |  |
 
+## project_applications
+| Column | Type | Nullable | PK | FK |
+| --- | --- | --- | --- | --- |
+| id | INTEGER | False | True |  |
+| project_role_id | INTEGER | False | False | project_roles.id |
+| collaborator_id | UUID | False | False | collaborators.id |
+| status | Enum(ApplicationStatus) | False | False |  |
+| applied_at | TIMESTAMP | False | False |  |
+| reviewed_at | TIMESTAMP | True | False |  |
+| reviewed_by_id | UUID | True | False | users.id |
+
 ## project_assignments
 | Column | Type | Nullable | PK | FK |
 | --- | --- | --- | --- | --- |
@@ -107,6 +118,14 @@
 | project_role_id | INTEGER | False | False | project_roles.id |
 | assigned_at | TIMESTAMP | False | False |  |
 | end_date | DATE | True | False |  |
+| assigned_by_id | UUID | True | False | users.id |
+
+## project_need_skills
+| Column | Type | Nullable | PK | FK |
+| --- | --- | --- | --- | --- |
+| id | INTEGER | False | True |  |
+| project_role_id | INTEGER | False | False | project_roles.id |
+| skill_id | INTEGER | False | False | skills.id |
 
 ## project_roles
 | Column | Type | Nullable | PK | FK |
@@ -114,9 +133,13 @@
 | id | INTEGER | False | True |  |
 | project_id | UUID | False | False | projects.id |
 | title | VARCHAR(255) | False | False |  |
-| required_skills | JSON | True | False |  |
+| description | TEXT | True | False |  |
+| status | Enum(ProjectNeedStatus) | False | False |  |
+| is_published | BOOLEAN | False | False |  |
+| hours_per_week | INTEGER | False | False |  |
 | start_date | DATE | False | False |  |
 | end_date | DATE | True | False |  |
+| created_at | TIMESTAMP | False | False |  |
 
 ## projects
 | Column | Type | Nullable | PK | FK |
@@ -126,6 +149,9 @@
 | description | TEXT | True | False |  |
 | start_date | DATE | False | False |  |
 | end_date | DATE | True | False |  |
+| status | Enum(ProjectStatus) | False | False |  |
+| lead_id | UUID | False | False | collaborators.id |
+| created_by_id | UUID | False | False | users.id |
 | created_at | TIMESTAMP | False | False |  |
 
 ## skills
@@ -134,7 +160,8 @@
 | id | INTEGER | False | True |  |
 | slug | VARCHAR(255) | False | False |  |
 | name | VARCHAR(255) | False | False |  |
-| created_by_role | Enum(SystemRole) | False | False |  |
+| created_by_id | UUID | False | False | users.id |
+| updated_by_id | UUID | True | False | users.id |
 | created_at | TIMESTAMP | False | False |  |
 | category_id | INTEGER | False | False | categories.id |
 
@@ -182,8 +209,17 @@
 # Canonical Enums
 Reference these values for all status-based logic and frontend selects.
 
+### ApplicationStatus
+`PENDING`, `ACCEPTED`, `REJECTED`
+
 ### MobilityStatus
 `NO_STATUS`, `NOT_OPEN`, `OPEN`
+
+### ProjectNeedStatus
+`DRAFT`, `OPEN`, `FULFILLED`, `CANCELLED`
+
+### ProjectStatus
+`ACTIVE`, `COMPLETED`, `ARCHIVED`
 
 ### SystemRole
 `COLLABORATOR`, `HR`, `ADMIN`

@@ -32,7 +32,7 @@ export default function SkillsView({ search }: Props) {
   const updateSearch = (patch: Partial<CollaboratorSkillsFiltersType>) => {
     navigate({
       to: ".",
-      search: (prev) => ({ ...prev, ...patch }),
+      search: (prev: any) => ({ ...prev, ...patch }),
     })
   }
 
