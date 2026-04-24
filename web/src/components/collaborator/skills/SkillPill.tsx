@@ -38,9 +38,7 @@ export function SkillPill({
             )}
           >
             Proficiency:{" "}
-            {proficiency !== null
-              ? PROFICIENCY_LEVELS[proficiency]
-              : "Not set"}
+            {proficiency !== null ? PROFICIENCY_LEVELS[proficiency] : "Not set"}
           </span>
         ) : (
           <div className="text-muted-foreground/80 text-[11px] font-medium tracking-wider uppercase">

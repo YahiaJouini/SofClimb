@@ -1,11 +1,7 @@
 import apiClient from "@/lib/axios"
 import { extractData } from "@/lib/helpers"
 import type { Skill } from "@/types/skill"
-import type {
-  ApiResponse,
-  Paginated,
-  QueryKeyFactory,
-} from "@/types/global"
+import type { ApiResponse, Paginated, QueryKeyFactory } from "@/types/global"
 import type { SkillsFiltersType } from "@/schema/filters"
 
 export const skillKeys: QueryKeyFactory<number> = {
@@ -15,7 +11,7 @@ export const skillKeys: QueryKeyFactory<number> = {
 }
 
 export async function getSkills(
-  params: SkillsFiltersType
+  params: SkillsFiltersType,
 ): Promise<Paginated<Skill>> {
   const res = await apiClient.get<ApiResponse<Paginated<Skill>>>("/skills", {
     params,
@@ -24,7 +20,7 @@ export async function getSkills(
 }
 
 export async function getCollaboratorBrowse(
-  params: SkillsFiltersType
+  params: SkillsFiltersType,
 ): Promise<Paginated<Skill>> {
   const res = await apiClient.get<ApiResponse<Paginated<Skill>>>(
     "/skills/collaborator/browse",

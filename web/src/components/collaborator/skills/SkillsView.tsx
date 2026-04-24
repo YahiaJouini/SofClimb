@@ -16,6 +16,7 @@ import {
 } from "@/hooks/query/collaborator/useCollaboratorSkills"
 import { useCollaboratorSkillsStore } from "@/store/useCollaboratorSkillsStore"
 import type { CollaboratorSkillsFiltersType } from "@/schema/filters"
+import CategoryBreadcrumb from "@/components/global/CategoryBreadcrumb"
 
 type Props = {
   search: CollaboratorSkillsFiltersType
@@ -92,9 +93,7 @@ export default function SkillsView({ search }: Props) {
         sidebar={
           <CategorySidebar
             selectedId={search.categoryId}
-            onSelect={(cat) =>
-              updateSearch({ categoryId: cat.id, page: 1 })
-            }
+            onSelect={(cat) => updateSearch({ categoryId: cat.id, page: 1 })}
           />
         }
         topbar={
@@ -165,28 +164,34 @@ export default function SkillsView({ search }: Props) {
           </div>
         }
       >
-        {search.tab === "my-skills" ? (
-          <MySkillsTab />
-        ) : search.categoryId ? (
-          <div className="relative flex h-full flex-col overflow-hidden">
-            <BrowseGrid
-              params={search}
-              onPageChange={(page) => updateSearch({ page })}
-            />
-          </div>
-        ) : (
-          <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
-            <div className="bg-muted mb-4 flex h-16 w-16 items-center justify-center rounded-xl border border-zinc-200 shadow-sm">
-              <Layers className="text-muted-foreground h-8 w-8" />
+        <div className="flex min-h-0 flex-1 flex-col p-4 md:p-6">
+          {search.tab === "my-skills" ? (
+            <MySkillsTab />
+          ) : search.categoryId ? (
+            <div className="flex min-h-0 flex-1 flex-col gap-4">
+              <CategoryBreadcrumb
+                selectedId={search.categoryId}
+                onSelect={(categoryId) => updateSearch({ categoryId })}
+              />
+              <BrowseGrid
+                params={search}
+                onPageChange={(page) => updateSearch({ page })}
+              />
             </div>
-            <h3 className="text-foreground text-lg font-semibold tracking-tight">
-              Select a Category
-            </h3>
-            <p className="text-muted-foreground mt-1 max-w-70 text-sm">
-              Choose a category from the sidebar to browse available skills.
-            </p>
-          </div>
-        )}
+          ) : (
+            <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
+              <div className="bg-muted mb-4 flex h-16 w-16 items-center justify-center rounded-xl border border-zinc-200 shadow-sm">
+                <Layers className="text-muted-foreground h-8 w-8" />
+              </div>
+              <h3 className="text-foreground text-lg font-semibold tracking-tight">
+                Select a Category
+              </h3>
+              <p className="text-muted-foreground mt-1 max-w-[280px] text-sm">
+                Choose a category from the sidebar to browse available skills.
+              </p>
+            </div>
+          )}
+        </div>
       </CategorizedResourceLayout>
 
       <ConfirmDialog

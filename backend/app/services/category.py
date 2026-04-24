@@ -1,14 +1,9 @@
-from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import func, select
-from sqlalchemy.orm import selectinload
-from fastapi_pagination import Page, Params
-from fastapi_pagination.ext.sqlalchemy import paginate
 
 from app.database.models.category import Category
 from app.database.models.skill import Skill
 from app.schemas.category import CategoryTreeOut
-from app.schemas.skill import SkillOut
 
 
 class CategoryService:
@@ -17,29 +12,10 @@ class CategoryService:
 
     async def get_categories(self, count_skills: bool = False) -> list[CategoryTreeOut]:
         if count_skills:
-            recursive_cte = select(
-                Category.id.label("root_id"), Category.id.label("descendant_id")
-            ).cte(name="category_hierarchy", recursive=True)
-
-            recursive_cte = recursive_cte.union_all(
-                select(recursive_cte.c.root_id, Category.id).join(
-                    Category, Category.parent_id == recursive_cte.c.descendant_id
-                )
-            )
-
-            skill_counts_stmt = (
-                select(
-                    recursive_cte.c.root_id,
-                    func.count(Skill.id).label("total_count"),
-                )
-                .join(Skill, Skill.category_id == recursive_cte.c.descendant_id)
-                .group_by(recursive_cte.c.root_id)
-                .subquery()
-            )
-
-            # 3. Final statement joining categories with counts
-            stmt = select(Category, skill_counts_stmt.c.total_count).outerjoin(
-                skill_counts_stmt, Category.id == skill_counts_stmt.c.root_id
+            stmt = (
+                select(Category, func.count(Skill.id).label("total_count"))
+                .outerjoin(Skill, Category.id == Skill.category_id)
+                .group_by(Category.id)
             )
         else:
             stmt = select(Category)
@@ -65,7 +41,7 @@ class CategoryService:
             )
             category_map[cat_out.id] = cat_out
 
-        # 5. Build the Tree structure in memory
+        # Build the Tree structure in memory
         for cat_obj in category_map.values():
             if cat_obj.parent_id is None:
                 roots.append(cat_obj)
@@ -75,5 +51,3 @@ class CategoryService:
                     parent.subcategories.append(cat_obj)
 
         return roots
-
-

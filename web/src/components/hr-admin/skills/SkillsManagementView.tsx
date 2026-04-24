@@ -10,7 +10,11 @@ import { SkillsContent } from "./SkillsContent"
 import { SkillDialog } from "./SkillDialog"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 
-import { useCreateSkill, useUpdateSkill, useDeleteSkill } from "@/hooks/query/hr-admin/useSkills"
+import {
+  useCreateSkill,
+  useUpdateSkill,
+  useDeleteSkill,
+} from "@/hooks/query/hr-admin/useSkills"
 import type { SkillsFiltersType } from "@/schema/filters"
 import type { Skill } from "@/types/skill"
 import type { Category } from "@/types/category"
@@ -20,9 +24,16 @@ type Props = { search: SkillsFiltersType }
 export default function SkillsManagementView({ search }: Props) {
   const navigate = useNavigate()
 
-  const [activeCategoryId, setActiveCategoryId] = useState<Category["id"] | null>(null)
-  const [dialogState, setDialogState] = useState<{ mode: "create" | "edit" | null; skill?: Skill }>({ mode: null })
-  const [pendingDeleteId, setPendingDeleteId] = useState<Skill["id"] | null>(null)
+  const [activeCategoryId, setActiveCategoryId] = useState<
+    Category["id"] | null
+  >(null)
+  const [dialogState, setDialogState] = useState<{
+    mode: "create" | "edit" | null
+    skill?: Skill
+  }>({ mode: null })
+  const [pendingDeleteId, setPendingDeleteId] = useState<Skill["id"] | null>(
+    null,
+  )
 
   const { mutateAsync: createSkill } = useCreateSkill()
   const { mutateAsync: updateSkill } = useUpdateSkill()
@@ -48,12 +59,12 @@ export default function SkillsManagementView({ search }: Props) {
         }
         topbar={
           <>
-            <span className="flex-1 text-sm font-semibold tracking-tight text-foreground">
+            <span className="text-foreground flex-1 text-sm font-semibold tracking-tight">
               Skills Management
             </span>
             <Button
               disabled={!search.categoryId || !activeCategoryId}
-              onClick={() => setDialogState({ mode: "create" })} 
+              onClick={() => setDialogState({ mode: "create" })}
               className="shadow-sm transition-all hover:shadow-md"
             >
               <Plus className="mr-2 h-4 w-4" />
@@ -71,14 +82,15 @@ export default function SkillsManagementView({ search }: Props) {
           />
         ) : (
           <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
-            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-muted">
-              <Layers className="h-8 w-8 text-muted-foreground" />
+            <div className="bg-muted mb-4 flex h-16 w-16 items-center justify-center rounded-full">
+              <Layers className="text-muted-foreground h-8 w-8" />
             </div>
-            <h3 className="text-lg font-semibold tracking-tight text-foreground">
+            <h3 className="text-foreground text-lg font-semibold tracking-tight">
               No Category Selected
             </h3>
-            <p className="mt-1 max-w-70 text-sm text-muted-foreground">
-              Please choose a category from the sidebar to view or manage its associated skills.
+            <p className="text-muted-foreground mt-1 max-w-70 text-sm">
+              Please choose a category from the sidebar to view or manage its
+              associated skills.
             </p>
           </div>
         )}
@@ -126,7 +138,10 @@ export default function SkillsManagementView({ search }: Props) {
             toast.success("Skill deleted!", { id: toastId })
             setPendingDeleteId(null)
           } catch (err: any) {
-            toast.error(err?.response?.data?.message ?? "Failed to delete skill.", { id: toastId })
+            toast.error(
+              err?.response?.data?.message ?? "Failed to delete skill.",
+              { id: toastId },
+            )
           }
         }}
       />

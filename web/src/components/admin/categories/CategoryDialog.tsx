@@ -7,10 +7,17 @@ import { Form, FormField } from "@/components/ui/form"
 import InputField from "@/components/global/InputField"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
 import { BaseDialog } from "@/components/global/BaseDialog"
-import { cleanEmptyStrings, generateSlug } from "@/lib/helpers" 
+import { cleanEmptyStrings, generateSlug } from "@/lib/helpers"
 
-import { categorySchema, type CategoryCreateSchema } from "@/schema/admin/category"
-import type { CategoryCreate, CategoryUpdate, AdminCategory } from "@/types/admin/category"
+import {
+  categorySchema,
+  type CategoryCreateSchema,
+} from "@/schema/admin/category"
+import type {
+  CategoryCreate,
+  CategoryUpdate,
+  AdminCategory,
+} from "@/types/admin/category"
 
 type CreateMode = {
   mode: "create"
@@ -37,7 +44,7 @@ export function CategoryDialog(props: CategoryDialogProps) {
 
   const initialValues: CategoryCreateSchema = isUpdate
     ? {
-        slug: defaultValues.slug, 
+        slug: defaultValues.slug,
         name: defaultValues.name,
         parent_id: defaultValues.parent_id,
       }
@@ -98,7 +105,13 @@ export function CategoryDialog(props: CategoryDialogProps) {
                   value={field.value || ""}
                   label="Category Name"
                   placeholder="e.g. Software Engineering"
-                  icon={isUpdate ? <Pencil className="h-5 w-5" /> : <Layers className="h-5 w-5" />}
+                  icon={
+                    isUpdate ? (
+                      <Pencil className="h-5 w-5" />
+                    ) : (
+                      <Layers className="h-5 w-5" />
+                    )
+                  }
                   hasError={!!fieldState.error}
                   onChange={(value) => {
                     field.onChange(value)
@@ -124,7 +137,7 @@ export function CategoryDialog(props: CategoryDialogProps) {
                   placeholder="e.g. software-engineering"
                   icon={<Link className="h-5 w-5" />}
                   hasError={!!fieldState.error}
-                  disabled={isUpdate} 
+                  disabled={isUpdate}
                   onChange={(value) => {
                     const sanitized = generateSlug(value)
                     field.onChange(sanitized)

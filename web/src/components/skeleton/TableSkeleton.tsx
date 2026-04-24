@@ -14,9 +14,22 @@ export interface TableSkeletonProps {
   searchable?: boolean
 }
 
-const WIDTHS = ["w-[40%]", "w-[70%]", "w-[50%]", "w-[90%]", "w-[60%]", "w-[80%]"]
+const WIDTHS = [
+  "w-[40%]",
+  "w-[70%]",
+  "w-[50%]",
+  "w-[90%]",
+  "w-[60%]",
+  "w-[80%]",
+]
 
-export function TableBodySkeleton({ columnCount = 5, rowCount = 10 }: { columnCount?: number, rowCount?: number }) {
+export function TableBodySkeleton({
+  columnCount = 5,
+  rowCount = 10,
+}: {
+  columnCount?: number
+  rowCount?: number
+}) {
   return (
     <>
       {Array.from({ length: rowCount }).map((_, rowIndex) => (
@@ -55,17 +68,13 @@ export function TableSkeleton({
     <div className="flex h-full flex-col space-y-4">
       {/* ── Toolbar ─────────────────────────────────────────────────── */}
       <div className="flex items-center justify-between">
-        {searchable ? (
-          <Skeleton className="h-8 w-[250px]" />
-        ) : (
-          <div />
-        )}
+        {searchable ? <Skeleton className="h-8 w-[250px]" /> : <div />}
         <div className="flex items-center space-x-2">
           <Skeleton className="h-8 w-[80px]" />
         </div>
       </div>
 
-      <div className="rounded-md border flex-1">
+      <div className="flex-1 rounded-md border">
         <Table>
           <TableHeader>
             <TableRow className="hover:bg-transparent">

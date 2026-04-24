@@ -22,11 +22,11 @@ async def get_skill_service(
 
 @router.get("", response_model=ResponseSchema[Page[SkillOut]])
 async def get_skills(
-    category_slug: str | None = None,
+    categoryId: int | None = None,
     service: SkillService = Depends(get_skill_service),
     params: Params = Depends(),
 ):
-    skills = await service.get_skills(params, category_slug)
+    skills = await service.get_skills(params, categoryId)
     return ResponseSchema(data=skills, message="Skills retrieved successfully")
 
 @router.get("/collaborator", response_model=ResponseSchema[dict[str, list[UserSkillOut]]])
@@ -39,10 +39,10 @@ async def get_collaborator_skills(
 
 @router.get("/collaborator/browse", response_model=ResponseSchema[Page[SkillOut]])
 async def get_collaborator_browse(
-    category_slug: str | None = None,
+    categoryId: int | None = None,
     claims: Claims = Depends(require_auth()),
     service: SkillService = Depends(get_skill_service),
     params: Params = Depends(),
 ):
-    skills = await service.get_for_collaborator_browse(claims.user_id, params, category_slug)
+    skills = await service.get_for_collaborator_browse(claims.user_id, params, categoryId)
     return ResponseSchema(data=skills, message="Browse skills retrieved successfully")

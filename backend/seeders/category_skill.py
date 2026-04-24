@@ -11,7 +11,7 @@ if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
 try:
-    # 2. Absolute imports starting from the root 'backend' directory
+    # Absolute imports starting from the root 'backend' directory
     from app.database.database import SessionLocal
     from app.database.models.category import Category
     from app.database.models.skill import Skill
@@ -20,16 +20,15 @@ try:
     import uuid
     from sqlalchemy.future import select
 
-    admin_uuid = uuid.UUID('11111111-1111-1111-1111-111111111111')
-    hr_uuid = uuid.UUID('22222222-2222-2222-2222-222222222222')
+    admin_uuid = uuid.UUID("11111111-1111-1111-1111-111111111111")
+    hr_uuid = uuid.UUID("22222222-2222-2222-2222-222222222222")
 
-    # 3. Absolute import for your seeder_data file
+    # Absolute import for your seeder_data file
     from seeders.seeder_data import (
         generate_slug,
         get_realistic_taxonomy,
         generate_bulk_category_names,
         generate_bulk_skill_names,
-        get_random_role,
     )
 except ImportError as e:
     print(f"CRITICAL: Import failure.\n{e}")
@@ -46,10 +45,30 @@ async def seed_database() -> None:
         # Create default users for seeding if missing
         admin_user = await session.execute(select(User).where(User.id == admin_uuid))
         if not admin_user.scalar_one_or_none():
-            session.add(User(id=admin_uuid, first_name="Admin", last_name="System", email="admin@sofrecom.com", system_role=SystemRole.ADMIN, is_onboarded=True, is_public=False))
+            session.add(
+                User(
+                    id=admin_uuid,
+                    first_name="Admin",
+                    last_name="System",
+                    email="admin@sofrecom.com",
+                    system_role=SystemRole.ADMIN,
+                    is_onboarded=True,
+                    is_public=False,
+                )
+            )
         hr_user = await session.execute(select(User).where(User.id == hr_uuid))
         if not hr_user.scalar_one_or_none():
-            session.add(User(id=hr_uuid, first_name="HR", last_name="Manager", email="hr@sofrecom.com", system_role=SystemRole.HR, is_onboarded=True, is_public=False))
+            session.add(
+                User(
+                    id=hr_uuid,
+                    first_name="HR",
+                    last_name="Manager",
+                    email="hr@sofrecom.com",
+                    system_role=SystemRole.HR,
+                    is_onboarded=True,
+                    is_public=False,
+                )
+            )
         await session.flush()
 
         tech_tree = get_realistic_taxonomy()
@@ -81,28 +100,44 @@ async def seed_database() -> None:
         session.add_all(baseline_skills)
         await session.flush()
 
-        print("Generating bulk volume data...")
+        print("Generating bulk volume data (with random deep nesting)...")
 
         # 3. Bulk Categories
         bulk_cat_names = generate_bulk_category_names(50)
         bulk_categories: list[Category] = []
 
-        for name in bulk_cat_names:
-            parent = random.choice(root_categories)
-            bulk_categories.append(
-                Category(name=name, slug=generate_slug(name), parent_id=parent.id)
-            )
+        # Start the parent pool with root categories
+        available_parents = list(root_categories)
 
-        session.add_all(bulk_categories)
-        await session.flush()
+        # Batch size determines how many categories are added per depth level.
+        # Smaller chunks = deeper potential tree. Larger chunks = wider tree.
+        level_chunk_size = 10
+
+        for i in range(0, len(bulk_cat_names), level_chunk_size):
+            level_names = bulk_cat_names[i : i + level_chunk_size]
+            level_cats = []
+
+            for name in level_names:
+                parent = random.choice(available_parents)
+                level_cats.append(
+                    Category(name=name, slug=generate_slug(name), parent_id=parent.id)
+                )
+
+            session.add_all(level_cats)
+            # Flush once per batch to assign IDs for the next iteration's parent pool
+            await session.flush()
+
+            # Add the new tier to the pool so they can become parents
+            available_parents.extend(level_cats)
+            bulk_categories.extend(level_cats)
 
         # 4. Bulk Skills
-        all_categories = root_categories + bulk_categories
         bulk_skill_names = generate_bulk_skill_names(1500)
         bulk_skills: list[Skill] = []
 
         for i, name in enumerate(bulk_skill_names):
-            cat = random.choice(all_categories)
+            # Attach skills randomly across the entire deeply nested tree
+            cat = random.choice(available_parents)
             bulk_skills.append(
                 Skill(
                     name=name,
@@ -126,7 +161,7 @@ async def seed_database() -> None:
         duration = time.time() - start_time
         print(f"--- Seeding Complete in {duration:.2f}s ---")
         print(
-            f"Inserted: {len(all_categories)} Categories, {len(baseline_skills) + len(bulk_skills)} Skills."
+            f"Inserted: {len(available_parents)} Categories, {len(baseline_skills) + len(bulk_skills)} Skills."
         )
 
 

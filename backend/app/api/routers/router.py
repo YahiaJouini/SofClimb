@@ -8,7 +8,7 @@ from .user import router as user_router
 from .collaborator import router as collaborator_router
 from .admin import router as admin_router
 from .hr import router as hr_router
-from .master_data import hr_admin_router
+from .hr_admin import hr_admin_router
 from .category import router as category_router
 from .skill import router as skill_router
 

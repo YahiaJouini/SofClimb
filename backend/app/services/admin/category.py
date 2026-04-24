@@ -9,6 +9,7 @@ from app.database.models.category import Category
 from app.database.models.skill import Skill
 from app.schemas.admin.category import CategoryCreate, CategoryUpdate, AdminCategoryOut
 
+
 class AdminCategoryService:
     def __init__(self, db: AsyncSession):
         self.db = db
@@ -24,26 +25,18 @@ class AdminCategoryService:
                 status_code=400, detail="A category cannot be its own parent."
             )
 
-        parent_stmt = (
-            select(Category)
-            .where(Category.id == parent_id)
-            .options(selectinload(Category.skills))
-        )
+        parent_stmt = select(Category).where(Category.id == parent_id)
         result = await self.db.execute(parent_stmt)
         parent = result.scalar_one_or_none()
 
         if not parent:
             raise HTTPException(status_code=404, detail="Parent category not found.")
 
-        if parent.skills:
-            raise HTTPException(
-                status_code=400,
-                detail=f"Category '{parent.name}' already has skills and cannot be a parent.",
-            )
-
-    async def get_admin_categories(self, params: Params, search: str | None = None) -> Page[AdminCategoryOut]:
+    async def get_admin_categories(
+        self, params: Params, search: str | None = None
+    ) -> Page[AdminCategoryOut]:
         ParentCategory = aliased(Category)
-        
+
         query = (
             select(
                 Category.id,
@@ -59,7 +52,7 @@ class AdminCategoryService:
             .group_by(Category.id, ParentCategory.name)
             .order_by(Category.created_at.desc())
         )
-        
+
         if search:
             query = query.where(Category.name.ilike(f"%{search}%"))
 
