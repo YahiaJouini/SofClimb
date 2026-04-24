@@ -1,7 +1,7 @@
 import { Settings2 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { PROFICIENCY_LEVELS } from "@/constants/proficiency"
+import { PROFICIENCY_LEVELS } from "@/config/constants"
 
 import type { Skill } from "@/types/skill"
 import { SkillPillBase } from "./SkillPillBase"

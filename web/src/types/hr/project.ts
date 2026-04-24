@@ -4,7 +4,7 @@ import type { ISODateString, ISODateTimeString, UUID } from "../global"
 // Enums
 // ---------------------------------------------------------------------------
 export type ProjectStatus = "ACTIVE" | "COMPLETED" | "ARCHIVED"
-export type ProjectNeedStatus = "DRAFT" | "OPEN" | "FULFILLED" | "CANCELLED"
+export type ProjectRoleStatus = "DRAFT" | "OPEN" | "FULFILLED" | "CANCELLED"
 export type ApplicationStatus = "PENDING" | "ACCEPTED" | "REJECTED"
 
 // ---------------------------------------------------------------------------
@@ -36,7 +36,7 @@ export type Project = {
   end_date: ISODateString | null
   status: ProjectStatus
   lead: CollaboratorTiny
-  needs_count: number
+  roles_count: number
   fulfilled_count: number
   created_at: ISODateTimeString
 }
@@ -49,19 +49,19 @@ export type ProjectDetail = {
   end_date: ISODateString | null
   status: ProjectStatus
   lead: CollaboratorTiny
-  needs: ProjectNeed[]
+  roles: ProjectRole[]
   created_at: ISODateTimeString
 }
 
 // ---------------------------------------------------------------------------
-// Project Need (a.k.a. ProjectRole in the DB)
+// Project Role
 // ---------------------------------------------------------------------------
-export type ProjectNeed = {
+export type ProjectRole = {
   id: number
   title: string
   description: string | null
   skills: SkillTiny[]
-  status: ProjectNeedStatus
+  status: ProjectRoleStatus
   is_published: boolean
   hours_per_week: number
   start_date: ISODateString
@@ -95,17 +95,17 @@ export type ProjectUpdate = Partial<
   lead_id?: UUID
 }
 
-export type ProjectNeedCreate = Pick<
-  ProjectNeed,
+export type ProjectRoleCreate = Pick<
+  ProjectRole,
   "title" | "start_date" | "hours_per_week"
 > &
-  Partial<Pick<ProjectNeed, "description" | "end_date">> & {
+  Partial<Pick<ProjectRole, "description" | "end_date">> & {
     skill_ids: number[]
   }
 
-export type ProjectNeedUpdate = Partial<
+export type ProjectRoleUpdate = Partial<
   Pick<
-    ProjectNeed,
+    ProjectRole,
     "title" | "description" | "start_date" | "end_date" | "hours_per_week"
   >
 > & {

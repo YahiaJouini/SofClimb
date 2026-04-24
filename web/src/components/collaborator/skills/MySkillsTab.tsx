@@ -8,7 +8,7 @@ import {
   useRemoveSkills,
   useUpdateProficiency,
 } from "@/hooks/query/collaborator/useCollaboratorSkills"
-import { PROFICIENCY_LEVELS } from "@/constants/proficiency"
+import { PROFICIENCY_LEVELS } from "@/config/constants"
 import { useCollaboratorSkillsStore } from "@/store/useCollaboratorSkillsStore"
 import type { CollaboratorSkill } from "@/types/collaborator/collaborator-skill"
 import { ProficiencyDrawer } from "./ProficiencyDrawer"
