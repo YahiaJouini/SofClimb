@@ -22,7 +22,7 @@ async def get_collaborator_skills_service(
     return CollaboratorSkillsService(db)
 
 
-@router.get("/", response_model=ResponseSchema[list[UserSkillOut]])
+@router.get("", response_model=ResponseSchema[list[UserSkillOut]])
 async def get_my_skills(
     claims: Claims = Depends(require_auth()),
     service: CollaboratorSkillsService = Depends(get_collaborator_skills_service),
@@ -31,7 +31,7 @@ async def get_my_skills(
     return ResponseSchema(data=skills, message="Skills retrieved successfully")
 
 
-@router.post("/", response_model=ResponseSchema[list[UserSkillOut]])
+@router.post("", response_model=ResponseSchema[list[UserSkillOut]])
 async def add_skills(
     payload: AddSkillsRequest,
     claims: Claims = Depends(require_auth()),
@@ -41,7 +41,7 @@ async def add_skills(
     return ResponseSchema(data=skills, message="Skills added successfully")
 
 
-@router.patch("/{skill_slug}", response_model=ResponseSchema[UserSkillOut])
+@router.patch("/{skill_id}", response_model=ResponseSchema[UserSkillOut])
 async def update_skill_proficiency(
     skill_id: int,
     payload: UpdateProficiencyRequest,
@@ -52,7 +52,7 @@ async def update_skill_proficiency(
     return ResponseSchema(data=skill, message="Skill proficiency updated successfully")
 
 
-@router.delete("/", response_model=ResponseSchema)
+@router.delete("", response_model=ResponseSchema)
 async def remove_skills(
     payload: RemoveSkillsRequest,
     claims: Claims = Depends(require_auth()),

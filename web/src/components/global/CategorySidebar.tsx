@@ -1,6 +1,12 @@
-import { useState, useEffect, useRef, useMemo } from "react"
+import { useState, useEffect, useMemo } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Layers, ChevronRight, ChevronLeft, Hash } from "lucide-react"
+import {
+  Folder,
+  Hash,
+  ChevronRight,
+  ChevronLeft,
+  LayoutGrid,
+} from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useCategories } from "@/hooks/query/useCategory"
 import { CategorySidebarSkeleton } from "@/components/skeleton/CategorySidebarSkeleton"
@@ -10,6 +16,7 @@ import { findPathToNode } from "@/lib/category"
 type Props = {
   onSelect: (item: CategoryTree) => void
   selectedId: CategoryTree["id"] | null
+  disabled?: boolean
 }
 
 const getAggregatedCount = (node: CategoryTree): number => {
@@ -22,7 +29,11 @@ const getAggregatedCount = (node: CategoryTree): number => {
   return sum
 }
 
-export default function CategorySidebar({ selectedId, onSelect }: Props) {
+export default function CategorySidebar({
+  selectedId,
+  onSelect,
+  disabled = false,
+}: Props) {
   const { data: items, isLoading } = useCategories({ count: true })
 
   const [stack, setStack] = useState<CategoryTree[]>([])
@@ -68,7 +79,7 @@ export default function CategorySidebar({ selectedId, onSelect }: Props) {
     }
   }, [items, selectedId])
 
-  if (isLoading) {
+  if (isLoading && !items) {
     return <CategorySidebarSkeleton />
   }
 
@@ -103,20 +114,27 @@ export default function CategorySidebar({ selectedId, onSelect }: Props) {
   }
 
   return (
-    <div className="bg-background flex h-full flex-col overflow-hidden">
+    <div
+      className={cn(
+        "bg-background flex h-full flex-col overflow-hidden transition-all duration-200",
+        disabled &&
+          "pointer-events-none opacity-50 grayscale-[0.5] select-none",
+      )}
+    >
       <div className="border-border bg-background z-10 flex h-14 shrink-0 items-center border-b px-4">
         {currentParent ? (
           <button
             onClick={handleBack}
-            className="text-muted-foreground hover:text-foreground flex items-center text-sm font-semibold transition-colors outline-none"
+            disabled={disabled}
+            className="text-muted-foreground hover:text-foreground flex min-w-0 flex-1 items-center gap-2 text-sm font-medium transition-colors outline-none disabled:opacity-50"
           >
-            <ChevronLeft className="mr-1 h-4 w-4 shrink-0" />
+            <ChevronLeft className="h-4 w-4 shrink-0" />
             <span className="truncate">{currentParent.name}</span>
           </button>
         ) : (
-          <div className="flex items-center gap-2">
-            <Layers className="text-muted-foreground h-4 w-4 shrink-0" />
-            <span className="text-foreground text-sm font-semibold">
+          <div className="flex min-w-0 flex-1 items-center gap-2">
+            <LayoutGrid className="text-muted-foreground h-4 w-4 shrink-0" />
+            <span className="text-foreground truncate text-sm font-semibold">
               Categories
             </span>
           </div>
@@ -125,7 +143,7 @@ export default function CategorySidebar({ selectedId, onSelect }: Props) {
 
       <div className="relative min-h-0 flex-1 overflow-hidden">
         {!items || items.length === 0 ? (
-          <p className="text-muted-foreground px-2 py-4 text-center text-xs">
+          <p className="text-muted-foreground px-4 py-6 text-center text-sm">
             No categories found.
           </p>
         ) : (
@@ -138,7 +156,7 @@ export default function CategorySidebar({ selectedId, onSelect }: Props) {
               animate="center"
               exit="exit"
               transition={{ type: "spring", stiffness: 400, damping: 40 }}
-              className="absolute inset-0 flex flex-col gap-0.5 overflow-y-auto p-3"
+              className="absolute inset-0 flex flex-col gap-1 overflow-y-auto p-3"
             >
               {currentParent && (
                 <div className="border-border/50 mb-2 border-b pb-2">
@@ -185,7 +203,6 @@ export default function CategorySidebar({ selectedId, onSelect }: Props) {
 }
 
 function SidebarItem({
-  item,
   label,
   isSelected,
   isActiveParent,
@@ -204,37 +221,38 @@ function SidebarItem({
   return (
     <button
       onClick={onClick}
+      title={label}
       className={cn(
-        "group flex w-full items-center justify-between rounded-md px-2 py-1.5 text-sm transition-colors outline-none",
+        "group flex w-full items-center justify-between gap-2 rounded-md px-3 py-2 text-sm transition-colors outline-none",
         isSelected
           ? "bg-accent text-accent-foreground font-semibold"
-          : isActiveParent // 3. Subtly highlight the parent containing the active item
+          : isActiveParent
             ? "bg-accent/50 text-foreground font-medium"
             : "text-muted-foreground hover:bg-muted hover:text-foreground",
       )}
     >
-      <div className="flex items-center gap-2 truncate">
+      <div className="flex min-w-0 flex-1 items-center gap-3">
         {isLeaf ? (
-          <Hash className="h-3 w-3 shrink-0 opacity-40" />
+          <Hash className="h-4 w-4 shrink-0 opacity-40" />
         ) : (
-          <Layers className="h-3.5 w-3.5 shrink-0 opacity-40" />
+          <Folder className="h-4 w-4 shrink-0 opacity-50" />
         )}
-        <span className="truncate text-[13px]">{label}</span>
+        <span className="truncate">{label}</span>
       </div>
 
       <div className="flex shrink-0 items-center gap-2">
         <span
           className={cn(
-            "rounded px-1.5 py-0.5 text-[10px] font-semibold tabular-nums",
+            "rounded-md px-2 py-0.5 text-xs font-semibold tabular-nums",
             isSelected || isActiveParent
               ? "bg-primary text-primary-foreground"
-              : "bg-muted text-muted-foreground",
+              : "bg-muted text-muted-foreground group-hover:bg-muted-foreground/10",
           )}
         >
           {displayCount}
         </span>
         {!isLeaf && (
-          <ChevronRight className="h-3.5 w-3.5 opacity-50 transition-transform group-hover:translate-x-0.5" />
+          <ChevronRight className="h-4 w-4 opacity-40 transition-transform group-hover:translate-x-0.5" />
         )}
       </div>
     </button>
