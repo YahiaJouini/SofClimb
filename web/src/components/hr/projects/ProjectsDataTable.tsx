@@ -99,9 +99,9 @@ export function ProjectsDataTable({ search, onSearchChange }: Props) {
           </p>
           <Button 
             onClick={() => setShowCreate(true)} 
-            className="mt-4 shadow-sm transition-all hover:shadow-md hover:scale-[1.02] active:scale-[0.98]"
+            className="mt-4 shadow-sm transition-all hover:shadow-md hover:scale-[1.02] active:scale-[0.98] gap-2"
           >
-            <Plus className="mr-2 h-4 w-4" />
+            <Plus className="h-4 w-4" />
             Create Your First Project
           </Button>
         </div>
@@ -123,9 +123,9 @@ export function ProjectsDataTable({ search, onSearchChange }: Props) {
       <div className="flex items-center justify-end">
         <Button 
           onClick={() => setShowCreate(true)}
-          className="shadow-sm transition-all hover:shadow-md hover:scale-[1.02] active:scale-[0.98]"
+          className="shadow-sm transition-all hover:shadow-md hover:scale-[1.02] active:scale-[0.98] gap-2"
         >
-          <Plus className="mr-2 h-4 w-4" />
+          <Plus className="h-4 w-4" />
           Create New Project
         </Button>
       </div>

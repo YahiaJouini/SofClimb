@@ -1,4 +1,3 @@
-import { useState } from "react"
 import { ArrowLeft } from "lucide-react"
 import { toast } from "sonner"
 import { useNavigate } from "@tanstack/react-router"
@@ -9,7 +8,7 @@ import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 
 import { ProjectDetailHeader } from "./ProjectDetailHeader"
 import { ProjectRolesList } from "./ProjectRolesList"
-import { RoleDialog } from "../RoleDialog"
+import { RoleDialog } from "./RoleDialog"
 import { DirectAssignDialog } from "./DirectAssignDialog"
 import { ApplicationsDrawer } from "./ApplicationsDrawer"
 
@@ -22,7 +21,8 @@ import {
   useDirectAssign,
   useArchiveProject,
 } from "@/hooks/mutations/hr/useProjectMutations"
-import type { ProjectRole, ProjectRoleCreate } from "@/types/hr/project"
+import { useProjectUIStore } from "@/store/hr/useProjectUIStore"
+import type { ProjectRoleCreate } from "@/types/hr/project"
 import type { UUID } from "@/types/global"
 
 type Props = {
@@ -31,6 +31,7 @@ type Props = {
 
 export function ProjectDetailsContent({ projectId }: Props) {
   const navigate = useNavigate()
+  const ui = useProjectUIStore()
 
   const { data: project, isLoading } = useProject(projectId)
 
@@ -40,13 +41,6 @@ export function ProjectDetailsContent({ projectId }: Props) {
   const { mutateAsync: cancelRole } = useCancelRole(projectId)
   const { mutateAsync: archiveProject } = useArchiveProject()
   const { mutateAsync: updateRole } = useUpdateRole(projectId)
-
-  const [showRoleDialog, setShowRoleDialog] = useState(false)
-  const [assigningRole, setAssigningRole] = useState<ProjectRole | null>(null)
-  const [viewingAppsRole, setViewingAppsRole] = useState<ProjectRole | null>(null)
-  const [cancellingRoleId, setCancellingRoleId] = useState<number | null>(null)
-  const [showArchiveConfirm, setShowArchiveConfirm] = useState(false)
-  const [editingRole, setEditingRole] = useState<ProjectRole | null>(null)
 
   if (isLoading) {
     return (
@@ -65,7 +59,7 @@ export function ProjectDetailsContent({ projectId }: Props) {
   if (!project) return null
 
   return (
-    <div className="flex flex-col gap-6 p-6 overflow-y-auto">
+    <div className="flex h-content-area flex-col gap-6 overflow-y-auto pr-2 custom-scrollbar">
       {/* Back button */}
       <div className="flex items-center gap-3">
         <Button
@@ -75,7 +69,7 @@ export function ProjectDetailsContent({ projectId }: Props) {
             to: "/hr/projects",
             search: (prev: any) => ({ ...prev, page: 1 }),
           })}
-          className="gap-1"
+          className="gap-1 shadow-sm hover:shadow-md transition-all"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Projects
@@ -84,13 +78,13 @@ export function ProjectDetailsContent({ projectId }: Props) {
 
       <ProjectDetailHeader 
         project={project} 
-        onArchive={() => setShowArchiveConfirm(true)} 
+        onArchive={ui.openArchiveConfirm} 
       />
 
       <ProjectRolesList 
         project={project}
-        onAddRole={() => setShowRoleDialog(true)}
-        onAssignRole={setAssigningRole}
+        onAddRole={ui.openCreateRole}
+        onAssignRole={ui.openAssignRole}
         onPublishRole={async (role) => {
           const toastId = toast.loading("Publishing…")
           try {
@@ -109,17 +103,17 @@ export function ProjectDetailsContent({ projectId }: Props) {
             toast.error(err?.response?.data?.message ?? "Failed to unpublish", { id: toastId })
           }
         }}
-        onViewApplications={setViewingAppsRole}
-        onEditRole={setEditingRole}
-        onCancelRole={setCancellingRoleId}
+        onViewApplications={ui.openApplications}
+        onEditRole={ui.openEditRole}
+        onCancelRole={ui.openCancelConfirm}
       />
 
       {/* Modals and Drawers */}
-      {showRoleDialog && (
+      {ui.showRoleDialog && (
         <RoleDialog
           key="create-role"
-          open={showRoleDialog}
-          onOpenChange={setShowRoleDialog}
+          open={ui.showRoleDialog}
+          onOpenChange={ui.onOpenChangeRoleDialog}
           mode="create"
           onCreate={async (payload: ProjectRoleCreate) => {
             await createRole({ projectId, payload })
@@ -127,39 +121,39 @@ export function ProjectDetailsContent({ projectId }: Props) {
         />
       )}
 
-      {editingRole && (
+      {ui.editingRole && (
         <RoleDialog
-          key={`edit-${editingRole.id}`}
-          open={!!editingRole}
-          onOpenChange={(open) => !open && setEditingRole(null)}
+          key={`edit-${ui.editingRole.id}`}
+          open={!!ui.editingRole}
+          onOpenChange={(open) => !open && ui.closeAll()}
           mode="update"
           defaultValues={{
-            title: editingRole.title,
-            description: editingRole.description ?? undefined,
-            skill_ids: editingRole.skills.map((s) => s.id),
-            skills: editingRole.skills,
-            start_date: editingRole.start_date,
-            end_date: editingRole.end_date ?? undefined,
-            hours_per_week: editingRole.hours_per_week,
+            title: ui.editingRole.title,
+            description: ui.editingRole.description ?? undefined,
+            skill_ids: ui.editingRole.skills.map((s) => s.id),
+            skills: ui.editingRole.skills,
+            start_date: ui.editingRole.start_date,
+            end_date: ui.editingRole.end_date ?? undefined,
+            hours_per_week: ui.editingRole.hours_per_week,
           }}
           onUpdate={async (payload: ProjectRoleCreate) => {
-            await updateRole({ roleId: editingRole.id, payload })
-            setEditingRole(null)
+            await updateRole({ roleId: ui.editingRole!.id, payload })
+            ui.closeAll()
           }}
         />
       )}
 
-      {assigningRole && (
+      {ui.assigningRole && (
         <DirectAssignDialog
-          open={!!assigningRole}
-          onOpenChange={(open) => !open && setAssigningRole(null)}
-          roleTitle={assigningRole.title}
+          open={!!ui.assigningRole}
+          onOpenChange={(open) => !open && ui.closeAll()}
+          roleTitle={ui.assigningRole.title}
           onAssign={async (collaboratorId) => {
             const toastId = toast.loading("Assigning…")
             try {
-              await directAssign({ roleId: assigningRole.id, payload: { collaborator_id: collaboratorId } })
+              await directAssign({ roleId: ui.assigningRole!.id, payload: { collaborator_id: collaboratorId } })
               toast.success("Collaborator assigned!", { id: toastId })
-              setAssigningRole(null)
+              ui.closeAll()
             } catch (err: any) {
               toast.error(err?.response?.data?.message ?? "Failed to assign", { id: toastId })
             }
@@ -167,29 +161,29 @@ export function ProjectDetailsContent({ projectId }: Props) {
         />
       )}
 
-      {viewingAppsRole && (
+      {ui.viewingAppsRole && (
         <ApplicationsDrawer
-          open={!!viewingAppsRole}
-          onOpenChange={(open) => !open && setViewingAppsRole(null)}
-          roleId={viewingAppsRole.id}
-          roleTitle={viewingAppsRole.title}
+          open={!!ui.viewingAppsRole}
+          onOpenChange={(open) => !open && ui.closeAll()}
+          roleId={ui.viewingAppsRole.id}
+          roleTitle={ui.viewingAppsRole.title}
           projectId={projectId}
         />
       )}
 
       <ConfirmDialog
-        open={cancellingRoleId !== null}
-        onOpenChange={(open) => !open && setCancellingRoleId(null)}
+        open={ui.cancellingRoleId !== null}
+        onOpenChange={(open) => !open && ui.closeAll()}
         title="Cancel this role?"
-        description="The need will be marked as cancelled. This cannot be undone."
+        description="The role will be marked as cancelled. This cannot be undone."
         confirmText="Cancel Role"
         onConfirm={async () => {
-          if (!cancellingRoleId) return
+          if (!ui.cancellingRoleId) return
           const toastId = toast.loading("Cancelling…")
           try {
-            await cancelRole(cancellingRoleId)
+            await cancelRole(ui.cancellingRoleId)
             toast.success("Role cancelled", { id: toastId })
-            setCancellingRoleId(null)
+            ui.closeAll()
           } catch (err: any) {
             toast.error(err?.response?.data?.message ?? "Failed to cancel role", { id: toastId })
           }
@@ -197,8 +191,8 @@ export function ProjectDetailsContent({ projectId }: Props) {
       />
 
       <ConfirmDialog
-        open={showArchiveConfirm}
-        onOpenChange={setShowArchiveConfirm}
+        open={ui.showArchiveConfirm}
+        onOpenChange={ui.onOpenChangeArchiveConfirm}
         title="Archive project?"
         description="The project will be hidden from active views but all data will be preserved."
         confirmText="Archive"
@@ -207,6 +201,7 @@ export function ProjectDetailsContent({ projectId }: Props) {
           try {
             await archiveProject(projectId)
             toast.success("Project archived!", { id: toastId })
+            ui.closeAll()
             navigate({
               to: "/hr/projects",
               search: (prev: any) => ({ ...prev, page: 1 }),

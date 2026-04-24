@@ -94,7 +94,6 @@ web/src/components/hr/projects/CollaboratorSearch.tsx
 web/src/components/hr/projects/columns.tsx
 web/src/components/hr/projects/ProjectsDataTable.tsx
 web/src/components/hr/projects/ProjectDialog.tsx
-web/src/components/hr/projects/RoleDialog.tsx
 web/src/components/hr/projects/details/ApplicationReviewCard.tsx
 web/src/components/hr/projects/details/ApplicationsDrawer.tsx
 web/src/components/hr/projects/details/DirectAssignDialog.tsx
@@ -102,3 +101,4 @@ web/src/components/hr/projects/details/ProjectDetailHeader.tsx
 web/src/components/hr/projects/details/ProjectRoleCard.tsx
 web/src/components/hr/projects/details/ProjectRolesList.tsx
 web/src/components/hr/projects/details/ProjectDetailsContent.tsx
+web/src/components/hr/projects/details/RoleDialog.tsx
