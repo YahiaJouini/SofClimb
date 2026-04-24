@@ -1,13 +1,15 @@
-export type CollaboratorSkill = {
-  id: number
-  slug: string
-  name: string
-  category: string
+import type { Category } from "../category"
+import type { Skill } from "../skill"
+
+export type SkillCategory = Pick<Category, "id" | "name" | "slug">
+
+export type CollaboratorSkill = Pick<Skill, "id" | "slug" | "name"> & {
+  category: SkillCategory
   proficiency_level: number
 }
 
 export type AddSkillsPayload = {
-  skills: { skill_id: number; proficiency_level?: number | null }[]
+  skills: { skill_id: Skill["id"]; proficiency_level?: number | null }[]
 }
 
 export type UpdateProficiencyPayload = {

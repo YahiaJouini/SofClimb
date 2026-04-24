@@ -148,10 +148,10 @@ export function MySkillsTab() {
     <>
       <div className="mb-16">
         <div className="space-y-6">
-          {Object.entries(skills).map(([category, categorySkills]) => (
-            <div key={category}>
+          {skills.map((skill) => (
+            <div key={skill.category.id}>
               <h3 className="text-muted-foreground mb-3 pl-1 text-xs font-semibold tracking-wider uppercase">
-                {category}
+                {skill.category.name}
               </h3>
               <div
                 className="grid gap-3"
@@ -159,13 +159,11 @@ export function MySkillsTab() {
                   gridTemplateColumns: "repeat(auto-fill, minmax(14rem, 1fr))",
                 }}
               >
-                {categorySkills.map((skill) => (
-                  <OwnedSkillPill
-                    key={skill.slug}
-                    skill={skill}
-                    onEdit={() => setEditingSkill(skill)}
-                  />
-                ))}
+                <OwnedSkillPill
+                  key={skill.slug}
+                  skill={skill}
+                  onEdit={() => setEditingSkill(skill)}
+                />
               </div>
             </div>
           ))}
