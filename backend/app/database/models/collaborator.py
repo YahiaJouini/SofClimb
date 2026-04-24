@@ -28,6 +28,7 @@ if TYPE_CHECKING:
     from .education import Education
     from .training import Training
     from .certification import Certification
+    from .application import ProjectApplication
 
 
 class Collaborator(Base):
@@ -73,6 +74,9 @@ class Collaborator(Base):
         back_populates="collaborator", lazy="raise"
     )
     project_assignments: Mapped[List["ProjectAssignment"]] = relationship(
+        back_populates="collaborator", lazy="raise"
+    )
+    project_applications: Mapped[List["ProjectApplication"]] = relationship(
         back_populates="collaborator", lazy="raise"
     )
 
@@ -155,10 +159,16 @@ class ProjectAssignment(Base):
         TIMESTAMP(timezone=True), server_default=func.now()
     )
     end_date: Mapped[date] = mapped_column(Date, nullable=True)
+    assigned_by_id: Mapped[Optional[uuid.UUID]] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id"), nullable=True
+    )
 
     collaborator: Mapped["Collaborator"] = relationship(
         back_populates="project_assignments", lazy="raise"
     )
     project_role: Mapped["ProjectRole"] = relationship(
         back_populates="assignments", lazy="raise"
+    )
+    assigned_by: Mapped[Optional["User"]] = relationship(
+        foreign_keys=[assigned_by_id], lazy="raise"
     )

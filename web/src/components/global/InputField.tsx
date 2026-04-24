@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/form"
 
 type InputFieldProps = {
-  type?: "text" | "email" | "tel" | "date" | "password"
+  type?: "text" | "email" | "tel" | "date" | "password" | "number"
   value: string
   label?: string
   icon?: React.ReactNode
