@@ -94,6 +94,7 @@ export default function SkillsView({ search }: Props) {
           <CategorySidebar
             selectedId={search.categoryId}
             onSelect={(cat) => updateSearch({ categoryId: cat.id, page: 1 })}
+            disabled={search.tab === "my-skills"}
           />
         }
         topbar={

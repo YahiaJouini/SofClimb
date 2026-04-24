@@ -1,11 +1,17 @@
 from pydantic import BaseModel, Field
 
 
+class CategoryOut(BaseModel):
+    id: int
+    name: str
+    slug: str
+
+
 class UserSkillOut(BaseModel):
     id: int
     slug: str
     name: str
-    category: str
+    category: CategoryOut
     proficiency_level: int
 
 
