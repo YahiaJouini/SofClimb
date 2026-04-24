@@ -58,3 +58,10 @@ export type UpdateContactInfo = Partial<
     | "country"
   >
 >
+
+export type CollaboratorTiny = Pick<
+  Collaborator,
+  "id" | "first_name" | "last_name" | "image_url" | "email"
+> & {
+  current_position_title: string | null
+}

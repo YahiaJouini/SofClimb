@@ -1,4 +1,4 @@
-import { ArrowLeft } from "lucide-react"
+import { ArrowLeft, Calendar } from "lucide-react"
 import { toast } from "sonner"
 import { useNavigate } from "@tanstack/react-router"
 
@@ -22,11 +22,10 @@ import {
   useArchiveProject,
 } from "@/hooks/mutations/hr/useProjectMutations"
 import { useProjectUIStore } from "@/store/hr/useProjectUIStore"
-import type { ProjectRoleCreate } from "@/types/hr/project"
-import type { UUID } from "@/types/global"
+import type { Project, ProjectRoleCreate } from "@/types/hr/project"
 
 type Props = {
-  projectId: UUID
+  projectId: Project["id"]
 }
 
 export function ProjectDetailsContent({ projectId }: Props) {
@@ -59,48 +58,86 @@ export function ProjectDetailsContent({ projectId }: Props) {
   if (!project) return null
 
   return (
-    <div className="flex h-content-area flex-col gap-6 overflow-y-auto pr-2 custom-scrollbar">
-      {/* Back button */}
-      <div className="flex items-center gap-3">
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => navigate({
-            to: "/hr/projects",
-            search: (prev: any) => ({ ...prev, page: 1 }),
-          })}
-          className="gap-1 shadow-sm hover:shadow-md transition-all"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to Projects
-        </Button>
+    <div className="h-content-area custom-scrollbar flex flex-col gap-6 overflow-y-auto pr-2">
+      {/* Header and Back Button Aligned with the exact styling of parent page */}
+      <div className="mb-2 flex flex-col justify-between gap-4 md:flex-row md:items-center">
+        <div className="flex items-center gap-4">
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={() =>
+              navigate({
+                to: "/hr/projects",
+                search: (prev: any) => ({ ...prev, page: 1 }),
+              })
+            }
+            className="h-10 w-10 shrink-0 rounded-xl"
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </Button>
+          <div>
+            <h2 className="text-foreground line-clamp-1 text-2xl font-bold tracking-tight">
+              {project.name}
+            </h2>
+            <div className="text-muted-foreground mt-1 flex items-center gap-2 text-sm">
+              <span className="flex items-center gap-1.5">
+                <Calendar className="h-3.5 w-3.5" />
+                {new Date(project.start_date).toLocaleDateString("en-US", {
+                  month: "short",
+                  day: "numeric",
+                  year: "numeric",
+                })}
+              </span>
+              <span>•</span>
+              <span>
+                {Math.round(
+                  (project.fulfilled_count / Math.max(1, project.roles_count)) *
+                    100,
+                )}
+                % Staffed
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* We can place additional project-level actions here if we want them aligned to the right side, but they remain in the card below for now */}
       </div>
 
-      <ProjectDetailHeader 
-        project={project} 
-        onArchive={ui.openArchiveConfirm} 
+      <ProjectDetailHeader
+        project={project}
+        onArchive={ui.openArchiveConfirm}
       />
 
-      <ProjectRolesList 
+      <ProjectRolesList
         project={project}
         onAddRole={ui.openCreateRole}
         onAssignRole={ui.openAssignRole}
         onPublishRole={async (role) => {
           const toastId = toast.loading("Publishing…")
           try {
-            await togglePublish({ roleId: role.id, payload: { is_published: true } })
+            await togglePublish({
+              roleId: role.id,
+              payload: { is_published: true },
+            })
             toast.success("Role published to marketplace!", { id: toastId })
           } catch (err: any) {
-            toast.error(err?.response?.data?.message ?? "Failed to publish", { id: toastId })
+            toast.error(err?.response?.data?.message ?? "Failed to publish", {
+              id: toastId,
+            })
           }
         }}
         onUnpublishRole={async (role) => {
           const toastId = toast.loading("Unpublishing…")
           try {
-            await togglePublish({ roleId: role.id, payload: { is_published: false } })
+            await togglePublish({
+              roleId: role.id,
+              payload: { is_published: false },
+            })
             toast.success("Role unpublished", { id: toastId })
           } catch (err: any) {
-            toast.error(err?.response?.data?.message ?? "Failed to unpublish", { id: toastId })
+            toast.error(err?.response?.data?.message ?? "Failed to unpublish", {
+              id: toastId,
+            })
           }
         }}
         onViewApplications={ui.openApplications}
@@ -151,11 +188,16 @@ export function ProjectDetailsContent({ projectId }: Props) {
           onAssign={async (collaboratorId) => {
             const toastId = toast.loading("Assigning…")
             try {
-              await directAssign({ roleId: ui.assigningRole!.id, payload: { collaborator_id: collaboratorId } })
+              await directAssign({
+                roleId: ui.assigningRole!.id,
+                payload: { collaborator_id: collaboratorId },
+              })
               toast.success("Collaborator assigned!", { id: toastId })
               ui.closeAll()
             } catch (err: any) {
-              toast.error(err?.response?.data?.message ?? "Failed to assign", { id: toastId })
+              toast.error(err?.response?.data?.message ?? "Failed to assign", {
+                id: toastId,
+              })
             }
           }}
         />
@@ -185,7 +227,10 @@ export function ProjectDetailsContent({ projectId }: Props) {
             toast.success("Role cancelled", { id: toastId })
             ui.closeAll()
           } catch (err: any) {
-            toast.error(err?.response?.data?.message ?? "Failed to cancel role", { id: toastId })
+            toast.error(
+              err?.response?.data?.message ?? "Failed to cancel role",
+              { id: toastId },
+            )
           }
         }}
       />
@@ -207,7 +252,9 @@ export function ProjectDetailsContent({ projectId }: Props) {
               search: (prev: any) => ({ ...prev, page: 1 }),
             })
           } catch (err: any) {
-            toast.error(err?.response?.data?.message ?? "Failed to archive", { id: toastId })
+            toast.error(err?.response?.data?.message ?? "Failed to archive", {
+              id: toastId,
+            })
           }
         }}
       />

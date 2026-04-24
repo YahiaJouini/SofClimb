@@ -5,7 +5,7 @@ type ProjectUIState = {
   // Modal visibility
   showRoleDialog: boolean
   showArchiveConfirm: boolean
-  
+
   // Active entities being acted upon
   activeRole: ProjectRole | null
   editingRole: ProjectRole | null
@@ -20,7 +20,7 @@ type ProjectUIState = {
   openApplications: (role: ProjectRole) => void
   openCancelConfirm: (roleId: number) => void
   openArchiveConfirm: () => void
-  
+
   closeAll: () => void
   onOpenChangeRoleDialog: (open: boolean) => void
   onOpenChangeArchiveConfirm: (open: boolean) => void
@@ -29,7 +29,7 @@ type ProjectUIState = {
 export const useProjectUIStore = create<ProjectUIState>((set) => ({
   showRoleDialog: false,
   showArchiveConfirm: false,
-  
+
   activeRole: null,
   editingRole: null,
   assigningRole: null,
@@ -37,28 +37,30 @@ export const useProjectUIStore = create<ProjectUIState>((set) => ({
   cancellingRoleId: null,
 
   openCreateRole: () => set({ showRoleDialog: true, editingRole: null }),
-  
+
   openEditRole: (role) => set({ editingRole: role, showRoleDialog: false }),
-  
+
   openAssignRole: (role) => set({ assigningRole: role }),
-  
+
   openApplications: (role) => set({ viewingAppsRole: role }),
-  
+
   openCancelConfirm: (roleId) => set({ cancellingRoleId: roleId }),
-  
+
   openArchiveConfirm: () => set({ showArchiveConfirm: true }),
 
-  closeAll: () => set({
-    showRoleDialog: false,
-    showArchiveConfirm: false,
-    activeRole: null,
-    editingRole: null,
-    assigningRole: null,
-    viewingAppsRole: null,
-    cancellingRoleId: null,
-  }),
+  closeAll: () =>
+    set({
+      showRoleDialog: false,
+      showArchiveConfirm: false,
+      activeRole: null,
+      editingRole: null,
+      assigningRole: null,
+      viewingAppsRole: null,
+      cancellingRoleId: null,
+    }),
 
-  onOpenChangeRoleDialog: (open) => set({ showRoleDialog: open, editingRole: open ? undefined : null }),
-  
+  onOpenChangeRoleDialog: (open) =>
+    set({ showRoleDialog: open, editingRole: open ? undefined : null }),
+
   onOpenChangeArchiveConfirm: (open) => set({ showArchiveConfirm: open }),
 }))

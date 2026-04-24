@@ -1,61 +1,31 @@
-import type { ISODateString, ISODateTimeString, UUID } from "../global"
+import type { CollaboratorTiny } from "../collaborator"
+import type { ISODateString, ISODateTimeString } from "../global"
+import type { SkillTiny } from "../skill"
 
-// ---------------------------------------------------------------------------
-// Enums
-// ---------------------------------------------------------------------------
 export type ProjectStatus = "ACTIVE" | "COMPLETED" | "ARCHIVED"
 export type ProjectRoleStatus = "DRAFT" | "OPEN" | "FULFILLED" | "CANCELLED"
 export type ApplicationStatus = "PENDING" | "ACCEPTED" | "REJECTED"
 
-// ---------------------------------------------------------------------------
-// Shared tiny types
-// ---------------------------------------------------------------------------
-export type CollaboratorTiny = {
-  id: UUID
-  first_name: string | null
-  last_name: string | null
-  image_url: string | null
-  email: string
-  current_position_title: string | null
-}
-
-export type SkillTiny = {
-  id: number
-  name: string
-  slug: string
-}
-
-// ---------------------------------------------------------------------------
-// Project
-// ---------------------------------------------------------------------------
-export type Project = {
-  id: UUID
+type ProjectBase = {
+  id: string
   name: string
   description: string | null
   start_date: ISODateString
   end_date: ISODateString | null
   status: ProjectStatus
   lead: CollaboratorTiny
+  created_at: ISODateTimeString
+}
+
+export type Project = ProjectBase & {
   roles_count: number
   fulfilled_count: number
-  created_at: ISODateTimeString
 }
 
-export type ProjectDetail = {
-  id: UUID
-  name: string
-  description: string | null
-  start_date: ISODateString
-  end_date: ISODateString | null
-  status: ProjectStatus
-  lead: CollaboratorTiny
+export type ProjectDetail = Project & {
   roles: ProjectRole[]
-  created_at: ISODateTimeString
 }
 
-// ---------------------------------------------------------------------------
-// Project Role
-// ---------------------------------------------------------------------------
 export type ProjectRole = {
   id: number
   title: string
@@ -86,13 +56,13 @@ export type ProjectApplication = {
 // ---------------------------------------------------------------------------
 export type ProjectCreate = Pick<Project, "name" | "start_date"> &
   Partial<Pick<Project, "description" | "end_date">> & {
-    lead_id: UUID
+    lead_id: string
   }
 
 export type ProjectUpdate = Partial<
   Pick<Project, "name" | "description" | "start_date" | "end_date" | "status">
 > & {
-  lead_id?: UUID
+  lead_id?: string
 }
 
 export type ProjectRoleCreate = Pick<
@@ -113,7 +83,7 @@ export type ProjectRoleUpdate = Partial<
 }
 
 export type DirectAssignPayload = {
-  collaborator_id: UUID
+  collaborator_id: string
 }
 
 export type ApplicationReviewPayload = {

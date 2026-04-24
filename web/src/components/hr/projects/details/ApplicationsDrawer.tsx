@@ -13,14 +13,14 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { ApplicationReviewCard } from "./ApplicationReviewCard"
 import { useRoleApplications } from "@/hooks/query/hr/useProjects"
 import { useReviewApplication } from "@/hooks/mutations/hr/useProjectMutations"
-import type { UUID } from "@/types/global"
+import type { Project } from "@/types/hr/project"
 
 type ApplicationsDrawerProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
   roleId: number
   roleTitle: string
-  projectId: UUID
+  projectId: Project["id"]
 }
 
 export function ApplicationsDrawer({

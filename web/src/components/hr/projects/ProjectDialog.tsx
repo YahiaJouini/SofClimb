@@ -25,9 +25,10 @@ import {
   PROJECT_INITIAL_VALUES,
 } from "@/schema/hr/project"
 import type { DialogModeProps } from "@/types/dialog"
-import type { CollaboratorTiny, ProjectCreate } from "@/types/hr/project"
+import type { ProjectCreate, ProjectUpdate } from "@/types/hr/project"
+import type { CollaboratorTiny } from "@/types/collaborator"
 
-type ProjectDialogProps = DialogModeProps<ProjectCreate> & {
+type ProjectDialogProps = DialogModeProps<ProjectCreate, ProjectUpdate> & {
   open: boolean
   onOpenChange: (open: boolean) => void
 }
@@ -36,39 +37,46 @@ export function ProjectDialog(props: ProjectDialogProps) {
   const { open, onOpenChange, mode, defaultValues } = props
   const isUpdate = mode === "update"
 
-  const [selectedLead, setSelectedLead] = useState<CollaboratorTiny | null>(null)
+  const [selectedLead, setSelectedLead] = useState<CollaboratorTiny | null>(
+    null,
+  )
 
   const form = useForm<ProjectType>({
     mode: "onSubmit",
     resolver: zodResolver(ProjectSchema),
-    defaultValues: isUpdate && defaultValues
-      ? {
-          name: defaultValues.name ?? "",
-          description: defaultValues.description ?? "",
-          start_date: defaultValues.start_date ?? "",
-          end_date: defaultValues.end_date ?? "",
-          lead_id: defaultValues.lead_id ?? "",
-        }
-      : PROJECT_INITIAL_VALUES,
+    defaultValues:
+      isUpdate && defaultValues
+        ? {
+            name: defaultValues.name ?? "",
+            description: defaultValues.description ?? "",
+            start_date: defaultValues.start_date ?? "",
+            end_date: defaultValues.end_date ?? "",
+            lead_id: defaultValues.lead_id ?? "",
+          }
+        : PROJECT_INITIAL_VALUES,
   })
 
-
-
   const handleSubmit = async (values: ProjectType) => {
-    const toastId = toast.loading(isUpdate ? "Updating project…" : "Creating project…")
+    const toastId = toast.loading(
+      isUpdate ? "Updating project…" : "Creating project…",
+    )
     try {
       const payload = cleanEmptyStrings(values)
 
       if (props.mode === "update") {
-        await props.onUpdate(payload as ProjectCreate)
+        await props.onUpdate(payload)
       } else {
-        await props.onCreate(payload as ProjectCreate)
+        await props.onCreate(payload)
       }
 
-      toast.success(isUpdate ? "Project updated!" : "Project created!", { id: toastId })
+      toast.success(isUpdate ? "Project updated!" : "Project created!", {
+        id: toastId,
+      })
       onOpenChange(false)
     } catch (err: any) {
-      toast.error(err?.response?.data?.message ?? "Execution failed.", { id: toastId })
+      toast.error(err?.response?.data?.message ?? "Execution failed.", {
+        id: toastId,
+      })
     }
   }
 
@@ -164,7 +172,9 @@ export function ProjectDialog(props: ProjectDialogProps) {
                       <CollaboratorSearch
                         onSelect={(collab) => {
                           setSelectedLead(collab)
-                          form.setValue("lead_id", collab.id, { shouldValidate: true })
+                          form.setValue("lead_id", collab.id, {
+                            shouldValidate: true,
+                          })
                         }}
                         selectedCollaborator={selectedLead}
                         onClear={() => {

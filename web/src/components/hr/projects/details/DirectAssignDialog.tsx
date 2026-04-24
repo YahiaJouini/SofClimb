@@ -3,7 +3,7 @@ import { BaseDialog } from "@/components/global/BaseDialog"
 import { CollaboratorSearch } from "../CollaboratorSearch"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
 import { Label } from "@/components/ui/label"
-import type { CollaboratorTiny } from "@/types/hr/project"
+import type { CollaboratorTiny } from "@/types/collaborator"
 
 type DirectAssignDialogProps = {
   open: boolean

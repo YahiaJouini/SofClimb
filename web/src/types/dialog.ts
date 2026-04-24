@@ -1,17 +1,13 @@
-/**
- * Global type for dialog modes (Create vs Update).
- * Enforces strict typing for callbacks and default values based on the mode.
- */
-export type DialogModeProps<T, TUpdate = T> = 
+export type DialogModeProps<T, TUpdate = T> =
   | {
       mode: "create"
-      onCreate: (data: T) => Promise<void>
+      onCreate: (data: T) => Promise<any>
       onUpdate?: never
       defaultValues?: undefined
     }
   | {
       mode: "update"
-      onUpdate: (data: TUpdate) => Promise<void>
+      onUpdate: (data: TUpdate) => Promise<any>
       onCreate?: never
       defaultValues: Partial<TUpdate>
     }
