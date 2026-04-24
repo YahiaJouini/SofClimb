@@ -17,11 +17,11 @@ class SkillService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    async def get_skills(self, params: Params, category_slug: str | None = None) -> Page[SkillOut]:
+    async def get_skills(self, params: Params, categoryId: int | None = None) -> Page[SkillOut]:
         query = select(Skill).options(joinedload(Skill.created_by), joinedload(Skill.updated_by))
-        if category_slug:
+        if categoryId:
             from app.database.models.category import Category
-            query = query.join(Skill.category).where(Category.slug == category_slug)
+            query = query.join(Skill.category).where(Category.id == categoryId)
         return await paginate(self.db, query, params=params)
 
     async def get_collaborator(self, user_id: UUID) -> dict[str, list[UserSkillOut]]:
@@ -52,14 +52,14 @@ class SkillService:
         return grouped
 
     async def get_for_collaborator_browse(
-        self, user_id: UUID, params: Params, category_slug: str | None = None
+        self, user_id: UUID, params: Params, categoryId: int | None = None
     ) -> Page[SkillOut]:
         query = select(Skill).options(joinedload(Skill.created_by), joinedload(Skill.updated_by)).where(
             ~Skill.collaborators.any(CollaboratorSkill.collaborator_id == user_id)
         )
-        if category_slug:
+        if categoryId:
             from app.database.models.category import Category
-            query = query.join(Skill.category).where(Category.slug == category_slug)
+            query = query.join(Skill.category).where(Category.id == categoryId)
         
         return await paginate(self.db, query, params=params)
 

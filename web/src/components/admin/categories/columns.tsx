@@ -14,7 +14,7 @@ import type { AdminCategory } from "@/types/admin/category"
 
 export const getColumns = (
   onEdit: (category: AdminCategory) => void,
-  onDelete: (id: AdminCategory["id"]) => void
+  onDelete: (id: AdminCategory["id"]) => void,
 ): ColumnDef<AdminCategory>[] => [
   {
     id: "select",
@@ -52,7 +52,7 @@ export const getColumns = (
       return (
         <TableCell className="text-foreground font-medium">
           <div className="flex items-center gap-2">
-            <Layers className="h-4 w-4 text-muted-foreground shrink-0" />
+            <Layers className="text-muted-foreground h-4 w-4 shrink-0" />
             {row.original.name}
           </div>
         </TableCell>
@@ -78,7 +78,7 @@ export const getColumns = (
       return (
         <TableCell>
           {parentName ? (
-            <span className="inline-flex items-center rounded-md bg-secondary/50 px-2 py-1 text-xs font-medium text-secondary-foreground ring-1 ring-inset ring-secondary/20">
+            <span className="bg-secondary/50 text-secondary-foreground ring-secondary/20 inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset">
               {parentName}
             </span>
           ) : (
@@ -94,7 +94,7 @@ export const getColumns = (
     cell: ({ row }) => {
       return (
         <TableCell>
-          <div className="inline-flex items-center gap-1.5 rounded px-2 py-0.5 text-xs font-semibold bg-primary/10 text-primary">
+          <div className="bg-primary/10 text-primary inline-flex items-center gap-1.5 rounded px-2 py-0.5 text-xs font-semibold">
             <Hash className="h-3 w-3" />
             {row.original.skill_count}
           </div>
@@ -123,13 +123,17 @@ export const getColumns = (
     id: "actions",
     header: () => <div className="text-right">Actions</div>,
     cell: ({ row }) => {
-      const category = row.original;
+      const category = row.original
 
       return (
         <div className="text-right">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground hover:text-foreground">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="text-muted-foreground hover:text-foreground h-7 w-7"
+              >
                 <span className="sr-only">Open menu</span>
                 <MoreHorizontal className="h-4 w-4" />
               </Button>
@@ -150,7 +154,7 @@ export const getColumns = (
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-      );
+      )
     },
   },
-];
+]

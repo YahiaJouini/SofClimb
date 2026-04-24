@@ -38,24 +38,20 @@ export function SkillPillBase({
         onClick && "cursor-pointer",
         isSelected
           ? selectedVariant === "primary"
-            ? "border-primary bg-primary/[0.03] shadow-sm ring-1 ring-primary/20"
-            : "border-destructive/60 bg-destructive/5 shadow-sm ring-1 ring-destructive/20"
+            ? "border-primary bg-primary/[0.03] ring-primary/20 shadow-sm ring-1"
+            : "border-destructive/60 bg-destructive/5 ring-destructive/20 shadow-sm ring-1"
           : "border-border/60 bg-card hover:border-primary/30 hover:bg-muted/40 hover:shadow-sm",
       )}
     >
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-1">
-        <span className="text-left text-[14px] font-semibold text-foreground transition-colors group-hover:text-primary wrap-break-word leading-tight">
+        <span className="text-foreground group-hover:text-primary text-left text-[14px] leading-tight font-semibold wrap-break-word transition-colors">
           {name}
         </span>
-        <div className="max-w-full flex items-center gap-2">
-          {subtitle}
-        </div>
+        <div className="flex max-w-full items-center gap-2">{subtitle}</div>
       </div>
 
       {children && (
-        <div className="ml-3 flex shrink-0 items-center gap-2">
-          {children}
-        </div>
+        <div className="ml-3 flex shrink-0 items-center gap-2">{children}</div>
       )}
     </div>
   )

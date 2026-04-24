@@ -10,7 +10,7 @@ export const paginationSchema = z.object({
   size: number
 }>
 
-export const filtersSchema =  paginationSchema.extend({
+export const filtersSchema = paginationSchema.extend({
   search: z.coerce.string().nullable().default(null),
 }) satisfies z.ZodType<{
   page: number
@@ -19,7 +19,6 @@ export const filtersSchema =  paginationSchema.extend({
 }>
 
 export type FiltersType = z.infer<typeof filtersSchema>
-
 
 export const skillsFiltersSchema = filtersSchema.extend({
   categoryId: z.coerce.number().min(1).nullable().default(null),
@@ -30,7 +29,7 @@ export const skillsFiltersSchema = filtersSchema.extend({
 export type SkillsFiltersType = z.infer<typeof skillsFiltersSchema>
 
 export const collaboratorSkillsFiltersSchema = skillsFiltersSchema.extend({
-  tab: z.enum(["my-skills", "browse"]).catch("my-skills").default("my-skills"),
+  tab: z.enum(["my-skills", "browse"]).catch("my-skills").default("browse"),
   size: z.coerce
     .number()
     .catch(SKILL_GRID_PAGE_SIZE)

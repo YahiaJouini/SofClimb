@@ -4,22 +4,22 @@ from sqlalchemy.orm import joinedload
 from fastapi import HTTPException
 
 from app.database.models.skill import Skill
-from app.database.models.user import User
 from app.database.models.category import Category
 from app.database.models.enum import SystemRole
-from app.schemas.master_data.skills import SkillCreate, SkillUpdate
+from app.schemas.hr_admin.skills import SkillCreate, SkillUpdate
 from app.schemas.auth import Claims
+
 
 class SkillManagementService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
     def _base_query(self):
-        return select(Skill).options(joinedload(Skill.created_by), joinedload(Skill.updated_by))
+        return select(Skill).options(
+            joinedload(Skill.created_by), joinedload(Skill.updated_by)
+        )
 
-    async def create_skill(
-        self, payload: SkillCreate, requester: Claims
-    ) -> Skill:
+    async def create_skill(self, payload: SkillCreate, requester: Claims) -> Skill:
         target_res = await self.db.execute(
             select(Category.id).where(Category.id == payload.category_id)
         )
@@ -36,7 +36,7 @@ class SkillManagementService:
         self.db.add(skill)
         await self.db.commit()
         await self.db.refresh(skill)
-        
+
         # Reload with relationships
         res = await self.db.execute(self._base_query().where(Skill.id == skill.id))
         return res.scalar_one()

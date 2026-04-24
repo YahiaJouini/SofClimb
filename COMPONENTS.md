@@ -48,6 +48,7 @@ web/src/components/global/Sidebar.tsx
 web/src/components/global/UserAvatar.tsx
 web/src/components/global/UserMenu.tsx
 web/src/components/global/DataTableLoader.tsx
+web/src/components/global/CategoryBreadcrumb.tsx
 web/src/components/svg/Loader.tsx
 web/src/components/ui/alert-dialog.tsx
 web/src/components/ui/avatar.tsx
@@ -76,6 +77,7 @@ web/src/components/ui/table.tsx
 web/src/components/ui/tabs.tsx
 web/src/components/ui/data-table.tsx
 web/src/components/ui/skeleton.tsx
+web/src/components/ui/breadcrumb.tsx
 web/src/components/hr-admin/skills/SkillDialog.tsx
 web/src/components/hr-admin/skills/SkillsContent.tsx
 web/src/components/hr-admin/skills/SkillsManagementView.tsx

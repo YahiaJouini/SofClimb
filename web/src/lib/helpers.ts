@@ -27,5 +27,5 @@ export function generateSlug(input: string): string {
     .replace(/[^a-z0-9\s-]/g, "") // Remove everything except alphanumeric, spaces, and hyphens
     .trim()
     .replace(/\s+/g, "-") // Convert spaces to hyphens
-    .replace(/-+/g, "-"); // Collapse multiple consecutive hyphens into one
+    .replace(/-+/g, "-") // Collapse multiple consecutive hyphens into one
 }

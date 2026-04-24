@@ -17,8 +17,13 @@ type Props = {
   onDelete: (id: Skill["id"]) => void
 }
 
-export function SkillsContent({ params, onPageChange, onEdit, onDelete }: Props) {
-  const {  size } = params
+export function SkillsContent({
+  params,
+  onPageChange,
+  onEdit,
+  onDelete,
+}: Props) {
+  const { size } = params
 
   const userRole = useAuthStore((s) => s.user?.system_role)
   const isAdmin = userRole === "ADMIN"
@@ -26,30 +31,39 @@ export function SkillsContent({ params, onPageChange, onEdit, onDelete }: Props)
   const { data, isLoading, isError } = useSkills(params)
 
   const columns = useMemo(
-    () => getColumns(userRole,onEdit, onDelete),
-    [userRole, onEdit, onDelete]
+    () => getColumns(userRole, onEdit, onDelete),
+    [userRole, onEdit, onDelete],
   )
 
-  if (isLoading) return <div className="flex-1 overflow-hidden"><DataTableLoader rowCount={size} /></div>
-  
-  if (isError) return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-2 text-destructive">
-      <AlertCircle className="h-6 w-6" />
-      <span className="text-sm font-medium">Failed to load skills.</span>
-    </div>
-  )
+  if (isLoading)
+    return (
+      <div className="flex-1 overflow-hidden">
+        <DataTableLoader rowCount={size} />
+      </div>
+    )
 
-  if (!data?.items || data.items.length === 0) return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-3">
-      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted">
-        <Inbox className="h-6 w-6 text-muted-foreground" />
+  if (isError)
+    return (
+      <div className="text-destructive flex flex-1 flex-col items-center justify-center gap-2">
+        <AlertCircle className="h-6 w-6" />
+        <span className="text-sm font-medium">Failed to load skills.</span>
       </div>
-      <div className="text-center">
-        <p className="text-sm font-semibold text-foreground">No skills yet</p>
-        <p className="mt-0.5 text-xs text-muted-foreground">Add the first skill to this category.</p>
+    )
+
+  if (!data?.items || data.items.length === 0)
+    return (
+      <div className="flex flex-1 flex-col items-center justify-center gap-3">
+        <div className="bg-muted flex h-12 w-12 items-center justify-center rounded-full">
+          <Inbox className="text-muted-foreground h-6 w-6" />
+        </div>
+        <div className="text-center">
+          <p className="text-foreground text-sm font-semibold">No skills yet</p>
+          <p className="text-muted-foreground mt-0.5 text-xs">
+            Add the first skill to this category.
+          </p>
+        </div>
       </div>
-    </div>
-  )
+    )
 
   return (
     <div className="flex-1 overflow-hidden">
