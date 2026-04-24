@@ -64,7 +64,10 @@ export function ProjectRoleCard({
             <h4 className="text-foreground truncate text-sm font-semibold">
               {role.title}
             </h4>
-            <Badge variant={ROLE_STATUS_VARIANT[role.status]} className="shrink-0 gap-1 text-xs">
+            <Badge
+              variant={ROLE_STATUS_VARIANT[role.status]}
+              className="shrink-0 gap-1 text-xs"
+            >
               <StatusIcon className="h-3 w-3" />
               {config.label}
             </Badge>
@@ -113,10 +116,7 @@ export function ProjectRoleCard({
                   </DropdownMenuItem>
                 </>
               )}
-              <DropdownMenuItem
-                onClick={onCancel}
-                className="text-destructive"
-              >
+              <DropdownMenuItem onClick={onCancel} className="text-destructive">
                 <XCircle className="mr-2 h-4 w-4" />
                 Cancel Role
               </DropdownMenuItem>

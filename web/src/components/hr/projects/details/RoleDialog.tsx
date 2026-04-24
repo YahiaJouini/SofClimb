@@ -1,9 +1,7 @@
 import { useState } from "react"
-import { useForm, type Resolver } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useQuery } from "@tanstack/react-query"
 import { X, Briefcase } from "lucide-react"
-
 
 import { toast } from "sonner"
 import { BaseDialog } from "@/components/global/BaseDialog"
@@ -28,9 +26,14 @@ import {
   ROLE_INITIAL_VALUES,
 } from "@/schema/hr/project"
 import type { DialogModeProps } from "@/types/dialog"
-import type { ProjectRoleCreate, SkillTiny } from "@/types/hr/project"
+import type { ProjectRoleCreate } from "@/types/hr/project"
+import { useForm } from "react-hook-form"
+import type { SkillTiny } from "@/types/skill"
 
-type RoleDialogProps = DialogModeProps<ProjectRoleCreate, ProjectRoleCreate & { skills?: SkillTiny[] }> & {
+type RoleDialogProps = DialogModeProps<
+  ProjectRoleCreate,
+  ProjectRoleCreate & { skills?: SkillTiny[] }
+> & {
   open: boolean
   onOpenChange: (open: boolean) => void
 }
@@ -42,22 +45,21 @@ export function RoleDialog(props: RoleDialogProps) {
   const [selectedSkills, setSelectedSkills] = useState<SkillTiny[]>([])
   const [skillSearch, setSkillSearch] = useState("")
 
-  const form = useForm<RoleType>({
+  const form = useForm({
+    resolver: zodResolver(RoleSchema),
     mode: "onSubmit",
-    resolver: zodResolver(RoleSchema) as Resolver<RoleType>,
-    defaultValues: isUpdate && defaultValues
-      ? {
-          title: defaultValues.title ?? "",
-          description: defaultValues.description ?? "",
-          start_date: defaultValues.start_date ?? "",
-          end_date: defaultValues.end_date ?? "",
-          hours_per_week: defaultValues.hours_per_week ?? 0,
-          skill_ids: defaultValues.skills?.map((s) => s.id) ?? [],
-        }
-      : ROLE_INITIAL_VALUES,
+    defaultValues:
+      isUpdate && defaultValues
+        ? {
+            title: defaultValues.title,
+            description: defaultValues.description ?? "",
+            start_date: defaultValues.start_date,
+            end_date: defaultValues.end_date ?? "",
+            hours_per_week: defaultValues.hours_per_week,
+            skill_ids: defaultValues.skills?.map((s) => s.id) ?? [],
+          }
+        : ROLE_INITIAL_VALUES,
   })
-
-
 
   // Fetch all skills for the skill picker
   const { data: skillsData } = useQuery({
@@ -78,18 +80,28 @@ export function RoleDialog(props: RoleDialogProps) {
   const addSkill = (skill: SkillTiny) => {
     const newSkills = [...selectedSkills, skill]
     setSelectedSkills(newSkills)
-    form.setValue("skill_ids", newSkills.map((s) => s.id), { shouldValidate: true })
+    form.setValue(
+      "skill_ids",
+      newSkills.map((s) => s.id),
+      { shouldValidate: true },
+    )
     setSkillSearch("")
   }
 
   const removeSkill = (skillId: number) => {
     const newSkills = selectedSkills.filter((s) => s.id !== skillId)
     setSelectedSkills(newSkills)
-    form.setValue("skill_ids", newSkills.map((s) => s.id), { shouldValidate: true })
+    form.setValue(
+      "skill_ids",
+      newSkills.map((s) => s.id),
+      { shouldValidate: true },
+    )
   }
 
   const handleSubmit = async (values: RoleType) => {
-    const toastId = toast.loading(isUpdate ? "Updating role…" : "Creating role…")
+    const toastId = toast.loading(
+      isUpdate ? "Updating role…" : "Creating role…",
+    )
     try {
       const payload = cleanEmptyStrings(values)
 
@@ -99,10 +111,14 @@ export function RoleDialog(props: RoleDialogProps) {
         await props.onCreate(payload as ProjectRoleCreate)
       }
 
-      toast.success(isUpdate ? "Role updated!" : "Role created!", { id: toastId })
+      toast.success(isUpdate ? "Role updated!" : "Role created!", {
+        id: toastId,
+      })
       onOpenChange(false)
     } catch (err: any) {
-      toast.error(err?.response?.data?.message ?? "Execution failed.", { id: toastId })
+      toast.error(err?.response?.data?.message ?? "Execution failed.", {
+        id: toastId,
+      })
       console.error(err)
     }
   }
@@ -209,7 +225,7 @@ export function RoleDialog(props: RoleDialogProps) {
                 render={() => (
                   <FormItem className="flex flex-col gap-1.5 space-y-0">
                     <FormLabel>Required Skills *</FormLabel>
-                    
+
                     {/* Selected skills */}
                     {selectedSkills.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 pt-1">
@@ -241,20 +257,23 @@ export function RoleDialog(props: RoleDialogProps) {
                           placeholder="Search skills from taxonomy…"
                           className="bg-input text-foreground w-full rounded-md px-3 py-2 text-sm outline-none placeholder:text-sm"
                         />
-                        {skillSearch.length >= 1 && filteredSkills.length > 0 && (
-                          <div className="bg-popover border-border absolute top-full z-50 mt-1 max-h-40 w-full overflow-y-auto rounded-lg border shadow-lg">
-                            {filteredSkills.slice(0, 15).map((skill: SkillTiny) => (
-                              <button
-                                key={skill.id}
-                                type="button"
-                                onClick={() => addSkill(skill)}
-                                className="hover:bg-accent text-foreground block w-full px-3 py-2 text-left text-sm transition-colors"
-                              >
-                                {skill.name}
-                              </button>
-                            ))}
-                          </div>
-                        )}
+                        {skillSearch.length >= 1 &&
+                          filteredSkills.length > 0 && (
+                            <div className="bg-popover border-border absolute top-full z-50 mt-1 max-h-40 w-full overflow-y-auto rounded-lg border shadow-lg">
+                              {filteredSkills
+                                .slice(0, 15)
+                                .map((skill: SkillTiny) => (
+                                  <button
+                                    key={skill.id}
+                                    type="button"
+                                    onClick={() => addSkill(skill)}
+                                    className="hover:bg-accent text-foreground block w-full px-3 py-2 text-left text-sm transition-colors"
+                                  >
+                                    {skill.name}
+                                  </button>
+                                ))}
+                            </div>
+                          )}
                       </div>
                     </FormControl>
                     <FormMessage />
