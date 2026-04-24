@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query"
 import { Search, X } from "lucide-react"
 import { searchCollaborators } from "@/api/hr/project"
 import { UserAvatar } from "@/components/global/UserAvatar"
-import type { CollaboratorTiny } from "@/types/hr/project"
+import type { CollaboratorTiny } from "@/types/collaborator"
 
 type CollaboratorSearchProps = {
   onSelect: (collaborator: CollaboratorTiny) => void
@@ -103,7 +103,7 @@ export function CollaboratorSearch({
           onFocus={() => query.length >= 2 && setIsOpen(true)}
           placeholder={placeholder}
           disabled={disabled}
-          className="bg-input text-foreground w-full rounded-md py-2.5 pl-9 pr-3 text-sm outline-none transition-all placeholder:text-sm disabled:cursor-not-allowed disabled:opacity-50"
+          className="bg-input text-foreground w-full rounded-md py-2.5 pr-3 pl-9 text-sm transition-all outline-none placeholder:text-sm disabled:cursor-not-allowed disabled:opacity-50"
         />
       </div>
 

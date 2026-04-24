@@ -10,3 +10,5 @@ export type Skill = {
   created_by: UserTinyOut
   updated_by: UserTinyOut | null
 }
+
+export type SkillTiny = Pick<Skill, "id" | "name" | "slug">

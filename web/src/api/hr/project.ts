@@ -1,9 +1,14 @@
 import { apiClient } from "@/lib/axios"
 import { extractData } from "@/lib/helpers"
-import type { ApiResponse, Paginated, QueryKeyFactory, UUID } from "@/types/global"
+import type { CollaboratorTiny } from "@/types/collaborator"
+import type {
+  ApiResponse,
+  Paginated,
+  QueryKeyFactory,
+  UUID,
+} from "@/types/global"
 import type {
   ApplicationReviewPayload,
-  CollaboratorTiny,
   DirectAssignPayload,
   Project,
   ProjectApplication,

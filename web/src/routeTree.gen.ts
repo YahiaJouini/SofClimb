@@ -8,232 +8,232 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root'
-import { Route as UnauthorizedRouteImport } from './routes/unauthorized'
-import { Route as ProtectedRouteImport } from './routes/_protected'
-import { Route as AuthRouteImport } from './routes/_auth'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as ProtectedHrRouteImport } from './routes/_protected/_hr'
-import { Route as ProtectedCollaboratorRouteImport } from './routes/_protected/_collaborator'
-import { Route as ProtectedAdminRouteImport } from './routes/_protected/_admin'
-import { Route as AuthSignInRouteImport } from './routes/_auth/sign-in'
-import { Route as AuthOnboardingRouteImport } from './routes/_auth/onboarding'
-import { Route as ProtectedHrHrUsersRouteImport } from './routes/_protected/_hr/hr/users'
-import { Route as ProtectedHrHrSkillsRouteImport } from './routes/_protected/_hr/hr/skills'
-import { Route as ProtectedHrHrProjectsRouteImport } from './routes/_protected/_hr/hr/projects'
-import { Route as ProtectedHrHrOverviewRouteImport } from './routes/_protected/_hr/hr/overview'
-import { Route as ProtectedCollaboratorCollaboratorSkillsRouteImport } from './routes/_protected/_collaborator/collaborator/skills'
-import { Route as ProtectedCollaboratorCollaboratorProfileRouteImport } from './routes/_protected/_collaborator/collaborator/profile'
-import { Route as ProtectedCollaboratorCollaboratorOverviewRouteImport } from './routes/_protected/_collaborator/collaborator/overview'
-import { Route as ProtectedAdminAdminSkillsRouteImport } from './routes/_protected/_admin/admin/skills'
-import { Route as ProtectedAdminAdminCategoriesRouteImport } from './routes/_protected/_admin/admin/categories'
-import { Route as ProtectedHrHrProjectsDetailsProjectIdRouteImport } from './routes/_protected/_hr/hr/projects.details.$projectId'
+import { Route as rootRouteImport } from "./routes/__root"
+import { Route as UnauthorizedRouteImport } from "./routes/unauthorized"
+import { Route as ProtectedRouteImport } from "./routes/_protected"
+import { Route as AuthRouteImport } from "./routes/_auth"
+import { Route as IndexRouteImport } from "./routes/index"
+import { Route as ProtectedHrRouteImport } from "./routes/_protected/_hr"
+import { Route as ProtectedCollaboratorRouteImport } from "./routes/_protected/_collaborator"
+import { Route as ProtectedAdminRouteImport } from "./routes/_protected/_admin"
+import { Route as AuthSignInRouteImport } from "./routes/_auth/sign-in"
+import { Route as AuthOnboardingRouteImport } from "./routes/_auth/onboarding"
+import { Route as ProtectedHrHrUsersRouteImport } from "./routes/_protected/_hr/hr/users"
+import { Route as ProtectedHrHrSkillsRouteImport } from "./routes/_protected/_hr/hr/skills"
+import { Route as ProtectedHrHrProjectsRouteImport } from "./routes/_protected/_hr/hr/projects"
+import { Route as ProtectedHrHrOverviewRouteImport } from "./routes/_protected/_hr/hr/overview"
+import { Route as ProtectedCollaboratorCollaboratorSkillsRouteImport } from "./routes/_protected/_collaborator/collaborator/skills"
+import { Route as ProtectedCollaboratorCollaboratorProfileRouteImport } from "./routes/_protected/_collaborator/collaborator/profile"
+import { Route as ProtectedCollaboratorCollaboratorOverviewRouteImport } from "./routes/_protected/_collaborator/collaborator/overview"
+import { Route as ProtectedAdminAdminSkillsRouteImport } from "./routes/_protected/_admin/admin/skills"
+import { Route as ProtectedAdminAdminCategoriesRouteImport } from "./routes/_protected/_admin/admin/categories"
+import { Route as ProtectedHrHrProjectsDetailsProjectIdRouteImport } from "./routes/_protected/_hr/hr/projects.details.$projectId"
 
 const UnauthorizedRoute = UnauthorizedRouteImport.update({
-  id: '/unauthorized',
-  path: '/unauthorized',
+  id: "/unauthorized",
+  path: "/unauthorized",
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProtectedRoute = ProtectedRouteImport.update({
-  id: '/_protected',
+  id: "/_protected",
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
-  id: '/_auth',
+  id: "/_auth",
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+  id: "/",
+  path: "/",
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProtectedHrRoute = ProtectedHrRouteImport.update({
-  id: '/_hr',
+  id: "/_hr",
   getParentRoute: () => ProtectedRoute,
 } as any)
 const ProtectedCollaboratorRoute = ProtectedCollaboratorRouteImport.update({
-  id: '/_collaborator',
+  id: "/_collaborator",
   getParentRoute: () => ProtectedRoute,
 } as any)
 const ProtectedAdminRoute = ProtectedAdminRouteImport.update({
-  id: '/_admin',
+  id: "/_admin",
   getParentRoute: () => ProtectedRoute,
 } as any)
 const AuthSignInRoute = AuthSignInRouteImport.update({
-  id: '/sign-in',
-  path: '/sign-in',
+  id: "/sign-in",
+  path: "/sign-in",
   getParentRoute: () => AuthRoute,
 } as any)
 const AuthOnboardingRoute = AuthOnboardingRouteImport.update({
-  id: '/onboarding',
-  path: '/onboarding',
+  id: "/onboarding",
+  path: "/onboarding",
   getParentRoute: () => AuthRoute,
 } as any)
 const ProtectedHrHrUsersRoute = ProtectedHrHrUsersRouteImport.update({
-  id: '/hr/users',
-  path: '/hr/users',
+  id: "/hr/users",
+  path: "/hr/users",
   getParentRoute: () => ProtectedHrRoute,
 } as any)
 const ProtectedHrHrSkillsRoute = ProtectedHrHrSkillsRouteImport.update({
-  id: '/hr/skills',
-  path: '/hr/skills',
+  id: "/hr/skills",
+  path: "/hr/skills",
   getParentRoute: () => ProtectedHrRoute,
 } as any)
 const ProtectedHrHrProjectsRoute = ProtectedHrHrProjectsRouteImport.update({
-  id: '/hr/projects',
-  path: '/hr/projects',
+  id: "/hr/projects",
+  path: "/hr/projects",
   getParentRoute: () => ProtectedHrRoute,
 } as any)
 const ProtectedHrHrOverviewRoute = ProtectedHrHrOverviewRouteImport.update({
-  id: '/hr/overview',
-  path: '/hr/overview',
+  id: "/hr/overview",
+  path: "/hr/overview",
   getParentRoute: () => ProtectedHrRoute,
 } as any)
 const ProtectedCollaboratorCollaboratorSkillsRoute =
   ProtectedCollaboratorCollaboratorSkillsRouteImport.update({
-    id: '/collaborator/skills',
-    path: '/collaborator/skills',
+    id: "/collaborator/skills",
+    path: "/collaborator/skills",
     getParentRoute: () => ProtectedCollaboratorRoute,
   } as any)
 const ProtectedCollaboratorCollaboratorProfileRoute =
   ProtectedCollaboratorCollaboratorProfileRouteImport.update({
-    id: '/collaborator/profile',
-    path: '/collaborator/profile',
+    id: "/collaborator/profile",
+    path: "/collaborator/profile",
     getParentRoute: () => ProtectedCollaboratorRoute,
   } as any)
 const ProtectedCollaboratorCollaboratorOverviewRoute =
   ProtectedCollaboratorCollaboratorOverviewRouteImport.update({
-    id: '/collaborator/overview',
-    path: '/collaborator/overview',
+    id: "/collaborator/overview",
+    path: "/collaborator/overview",
     getParentRoute: () => ProtectedCollaboratorRoute,
   } as any)
 const ProtectedAdminAdminSkillsRoute =
   ProtectedAdminAdminSkillsRouteImport.update({
-    id: '/admin/skills',
-    path: '/admin/skills',
+    id: "/admin/skills",
+    path: "/admin/skills",
     getParentRoute: () => ProtectedAdminRoute,
   } as any)
 const ProtectedAdminAdminCategoriesRoute =
   ProtectedAdminAdminCategoriesRouteImport.update({
-    id: '/admin/categories',
-    path: '/admin/categories',
+    id: "/admin/categories",
+    path: "/admin/categories",
     getParentRoute: () => ProtectedAdminRoute,
   } as any)
 const ProtectedHrHrProjectsDetailsProjectIdRoute =
   ProtectedHrHrProjectsDetailsProjectIdRouteImport.update({
-    id: '/details/$projectId',
-    path: '/details/$projectId',
+    id: "/details/$projectId",
+    path: "/details/$projectId",
     getParentRoute: () => ProtectedHrHrProjectsRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/unauthorized': typeof UnauthorizedRoute
-  '/onboarding': typeof AuthOnboardingRoute
-  '/sign-in': typeof AuthSignInRoute
-  '/admin/categories': typeof ProtectedAdminAdminCategoriesRoute
-  '/admin/skills': typeof ProtectedAdminAdminSkillsRoute
-  '/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
-  '/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
-  '/collaborator/skills': typeof ProtectedCollaboratorCollaboratorSkillsRoute
-  '/hr/overview': typeof ProtectedHrHrOverviewRoute
-  '/hr/projects': typeof ProtectedHrHrProjectsRouteWithChildren
-  '/hr/skills': typeof ProtectedHrHrSkillsRoute
-  '/hr/users': typeof ProtectedHrHrUsersRoute
-  '/hr/projects/details/$projectId': typeof ProtectedHrHrProjectsDetailsProjectIdRoute
+  "/": typeof IndexRoute
+  "/unauthorized": typeof UnauthorizedRoute
+  "/onboarding": typeof AuthOnboardingRoute
+  "/sign-in": typeof AuthSignInRoute
+  "/admin/categories": typeof ProtectedAdminAdminCategoriesRoute
+  "/admin/skills": typeof ProtectedAdminAdminSkillsRoute
+  "/collaborator/overview": typeof ProtectedCollaboratorCollaboratorOverviewRoute
+  "/collaborator/profile": typeof ProtectedCollaboratorCollaboratorProfileRoute
+  "/collaborator/skills": typeof ProtectedCollaboratorCollaboratorSkillsRoute
+  "/hr/overview": typeof ProtectedHrHrOverviewRoute
+  "/hr/projects": typeof ProtectedHrHrProjectsRouteWithChildren
+  "/hr/skills": typeof ProtectedHrHrSkillsRoute
+  "/hr/users": typeof ProtectedHrHrUsersRoute
+  "/hr/projects/details/$projectId": typeof ProtectedHrHrProjectsDetailsProjectIdRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/unauthorized': typeof UnauthorizedRoute
-  '/onboarding': typeof AuthOnboardingRoute
-  '/sign-in': typeof AuthSignInRoute
-  '/admin/categories': typeof ProtectedAdminAdminCategoriesRoute
-  '/admin/skills': typeof ProtectedAdminAdminSkillsRoute
-  '/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
-  '/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
-  '/collaborator/skills': typeof ProtectedCollaboratorCollaboratorSkillsRoute
-  '/hr/overview': typeof ProtectedHrHrOverviewRoute
-  '/hr/projects': typeof ProtectedHrHrProjectsRouteWithChildren
-  '/hr/skills': typeof ProtectedHrHrSkillsRoute
-  '/hr/users': typeof ProtectedHrHrUsersRoute
-  '/hr/projects/details/$projectId': typeof ProtectedHrHrProjectsDetailsProjectIdRoute
+  "/": typeof IndexRoute
+  "/unauthorized": typeof UnauthorizedRoute
+  "/onboarding": typeof AuthOnboardingRoute
+  "/sign-in": typeof AuthSignInRoute
+  "/admin/categories": typeof ProtectedAdminAdminCategoriesRoute
+  "/admin/skills": typeof ProtectedAdminAdminSkillsRoute
+  "/collaborator/overview": typeof ProtectedCollaboratorCollaboratorOverviewRoute
+  "/collaborator/profile": typeof ProtectedCollaboratorCollaboratorProfileRoute
+  "/collaborator/skills": typeof ProtectedCollaboratorCollaboratorSkillsRoute
+  "/hr/overview": typeof ProtectedHrHrOverviewRoute
+  "/hr/projects": typeof ProtectedHrHrProjectsRouteWithChildren
+  "/hr/skills": typeof ProtectedHrHrSkillsRoute
+  "/hr/users": typeof ProtectedHrHrUsersRoute
+  "/hr/projects/details/$projectId": typeof ProtectedHrHrProjectsDetailsProjectIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/_auth': typeof AuthRouteWithChildren
-  '/_protected': typeof ProtectedRouteWithChildren
-  '/unauthorized': typeof UnauthorizedRoute
-  '/_auth/onboarding': typeof AuthOnboardingRoute
-  '/_auth/sign-in': typeof AuthSignInRoute
-  '/_protected/_admin': typeof ProtectedAdminRouteWithChildren
-  '/_protected/_collaborator': typeof ProtectedCollaboratorRouteWithChildren
-  '/_protected/_hr': typeof ProtectedHrRouteWithChildren
-  '/_protected/_admin/admin/categories': typeof ProtectedAdminAdminCategoriesRoute
-  '/_protected/_admin/admin/skills': typeof ProtectedAdminAdminSkillsRoute
-  '/_protected/_collaborator/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
-  '/_protected/_collaborator/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
-  '/_protected/_collaborator/collaborator/skills': typeof ProtectedCollaboratorCollaboratorSkillsRoute
-  '/_protected/_hr/hr/overview': typeof ProtectedHrHrOverviewRoute
-  '/_protected/_hr/hr/projects': typeof ProtectedHrHrProjectsRouteWithChildren
-  '/_protected/_hr/hr/skills': typeof ProtectedHrHrSkillsRoute
-  '/_protected/_hr/hr/users': typeof ProtectedHrHrUsersRoute
-  '/_protected/_hr/hr/projects/details/$projectId': typeof ProtectedHrHrProjectsDetailsProjectIdRoute
+  "/": typeof IndexRoute
+  "/_auth": typeof AuthRouteWithChildren
+  "/_protected": typeof ProtectedRouteWithChildren
+  "/unauthorized": typeof UnauthorizedRoute
+  "/_auth/onboarding": typeof AuthOnboardingRoute
+  "/_auth/sign-in": typeof AuthSignInRoute
+  "/_protected/_admin": typeof ProtectedAdminRouteWithChildren
+  "/_protected/_collaborator": typeof ProtectedCollaboratorRouteWithChildren
+  "/_protected/_hr": typeof ProtectedHrRouteWithChildren
+  "/_protected/_admin/admin/categories": typeof ProtectedAdminAdminCategoriesRoute
+  "/_protected/_admin/admin/skills": typeof ProtectedAdminAdminSkillsRoute
+  "/_protected/_collaborator/collaborator/overview": typeof ProtectedCollaboratorCollaboratorOverviewRoute
+  "/_protected/_collaborator/collaborator/profile": typeof ProtectedCollaboratorCollaboratorProfileRoute
+  "/_protected/_collaborator/collaborator/skills": typeof ProtectedCollaboratorCollaboratorSkillsRoute
+  "/_protected/_hr/hr/overview": typeof ProtectedHrHrOverviewRoute
+  "/_protected/_hr/hr/projects": typeof ProtectedHrHrProjectsRouteWithChildren
+  "/_protected/_hr/hr/skills": typeof ProtectedHrHrSkillsRoute
+  "/_protected/_hr/hr/users": typeof ProtectedHrHrUsersRoute
+  "/_protected/_hr/hr/projects/details/$projectId": typeof ProtectedHrHrProjectsDetailsProjectIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
-    | '/unauthorized'
-    | '/onboarding'
-    | '/sign-in'
-    | '/admin/categories'
-    | '/admin/skills'
-    | '/collaborator/overview'
-    | '/collaborator/profile'
-    | '/collaborator/skills'
-    | '/hr/overview'
-    | '/hr/projects'
-    | '/hr/skills'
-    | '/hr/users'
-    | '/hr/projects/details/$projectId'
+    | "/"
+    | "/unauthorized"
+    | "/onboarding"
+    | "/sign-in"
+    | "/admin/categories"
+    | "/admin/skills"
+    | "/collaborator/overview"
+    | "/collaborator/profile"
+    | "/collaborator/skills"
+    | "/hr/overview"
+    | "/hr/projects"
+    | "/hr/skills"
+    | "/hr/users"
+    | "/hr/projects/details/$projectId"
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
-    | '/unauthorized'
-    | '/onboarding'
-    | '/sign-in'
-    | '/admin/categories'
-    | '/admin/skills'
-    | '/collaborator/overview'
-    | '/collaborator/profile'
-    | '/collaborator/skills'
-    | '/hr/overview'
-    | '/hr/projects'
-    | '/hr/skills'
-    | '/hr/users'
-    | '/hr/projects/details/$projectId'
+    | "/"
+    | "/unauthorized"
+    | "/onboarding"
+    | "/sign-in"
+    | "/admin/categories"
+    | "/admin/skills"
+    | "/collaborator/overview"
+    | "/collaborator/profile"
+    | "/collaborator/skills"
+    | "/hr/overview"
+    | "/hr/projects"
+    | "/hr/skills"
+    | "/hr/users"
+    | "/hr/projects/details/$projectId"
   id:
-    | '__root__'
-    | '/'
-    | '/_auth'
-    | '/_protected'
-    | '/unauthorized'
-    | '/_auth/onboarding'
-    | '/_auth/sign-in'
-    | '/_protected/_admin'
-    | '/_protected/_collaborator'
-    | '/_protected/_hr'
-    | '/_protected/_admin/admin/categories'
-    | '/_protected/_admin/admin/skills'
-    | '/_protected/_collaborator/collaborator/overview'
-    | '/_protected/_collaborator/collaborator/profile'
-    | '/_protected/_collaborator/collaborator/skills'
-    | '/_protected/_hr/hr/overview'
-    | '/_protected/_hr/hr/projects'
-    | '/_protected/_hr/hr/skills'
-    | '/_protected/_hr/hr/users'
-    | '/_protected/_hr/hr/projects/details/$projectId'
+    | "__root__"
+    | "/"
+    | "/_auth"
+    | "/_protected"
+    | "/unauthorized"
+    | "/_auth/onboarding"
+    | "/_auth/sign-in"
+    | "/_protected/_admin"
+    | "/_protected/_collaborator"
+    | "/_protected/_hr"
+    | "/_protected/_admin/admin/categories"
+    | "/_protected/_admin/admin/skills"
+    | "/_protected/_collaborator/collaborator/overview"
+    | "/_protected/_collaborator/collaborator/profile"
+    | "/_protected/_collaborator/collaborator/skills"
+    | "/_protected/_hr/hr/overview"
+    | "/_protected/_hr/hr/projects"
+    | "/_protected/_hr/hr/skills"
+    | "/_protected/_hr/hr/users"
+    | "/_protected/_hr/hr/projects/details/$projectId"
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -243,138 +243,138 @@ export interface RootRouteChildren {
   UnauthorizedRoute: typeof UnauthorizedRoute
 }
 
-declare module '@tanstack/react-router' {
+declare module "@tanstack/react-router" {
   interface FileRoutesByPath {
-    '/unauthorized': {
-      id: '/unauthorized'
-      path: '/unauthorized'
-      fullPath: '/unauthorized'
+    "/unauthorized": {
+      id: "/unauthorized"
+      path: "/unauthorized"
+      fullPath: "/unauthorized"
       preLoaderRoute: typeof UnauthorizedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_protected': {
-      id: '/_protected'
-      path: ''
-      fullPath: '/'
+    "/_protected": {
+      id: "/_protected"
+      path: ""
+      fullPath: "/"
       preLoaderRoute: typeof ProtectedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_auth': {
-      id: '/_auth'
-      path: ''
-      fullPath: '/'
+    "/_auth": {
+      id: "/_auth"
+      path: ""
+      fullPath: "/"
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
+    "/": {
+      id: "/"
+      path: "/"
+      fullPath: "/"
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_protected/_hr': {
-      id: '/_protected/_hr'
-      path: ''
-      fullPath: '/'
+    "/_protected/_hr": {
+      id: "/_protected/_hr"
+      path: ""
+      fullPath: "/"
       preLoaderRoute: typeof ProtectedHrRouteImport
       parentRoute: typeof ProtectedRoute
     }
-    '/_protected/_collaborator': {
-      id: '/_protected/_collaborator'
-      path: ''
-      fullPath: '/'
+    "/_protected/_collaborator": {
+      id: "/_protected/_collaborator"
+      path: ""
+      fullPath: "/"
       preLoaderRoute: typeof ProtectedCollaboratorRouteImport
       parentRoute: typeof ProtectedRoute
     }
-    '/_protected/_admin': {
-      id: '/_protected/_admin'
-      path: ''
-      fullPath: '/'
+    "/_protected/_admin": {
+      id: "/_protected/_admin"
+      path: ""
+      fullPath: "/"
       preLoaderRoute: typeof ProtectedAdminRouteImport
       parentRoute: typeof ProtectedRoute
     }
-    '/_auth/sign-in': {
-      id: '/_auth/sign-in'
-      path: '/sign-in'
-      fullPath: '/sign-in'
+    "/_auth/sign-in": {
+      id: "/_auth/sign-in"
+      path: "/sign-in"
+      fullPath: "/sign-in"
       preLoaderRoute: typeof AuthSignInRouteImport
       parentRoute: typeof AuthRoute
     }
-    '/_auth/onboarding': {
-      id: '/_auth/onboarding'
-      path: '/onboarding'
-      fullPath: '/onboarding'
+    "/_auth/onboarding": {
+      id: "/_auth/onboarding"
+      path: "/onboarding"
+      fullPath: "/onboarding"
       preLoaderRoute: typeof AuthOnboardingRouteImport
       parentRoute: typeof AuthRoute
     }
-    '/_protected/_hr/hr/users': {
-      id: '/_protected/_hr/hr/users'
-      path: '/hr/users'
-      fullPath: '/hr/users'
+    "/_protected/_hr/hr/users": {
+      id: "/_protected/_hr/hr/users"
+      path: "/hr/users"
+      fullPath: "/hr/users"
       preLoaderRoute: typeof ProtectedHrHrUsersRouteImport
       parentRoute: typeof ProtectedHrRoute
     }
-    '/_protected/_hr/hr/skills': {
-      id: '/_protected/_hr/hr/skills'
-      path: '/hr/skills'
-      fullPath: '/hr/skills'
+    "/_protected/_hr/hr/skills": {
+      id: "/_protected/_hr/hr/skills"
+      path: "/hr/skills"
+      fullPath: "/hr/skills"
       preLoaderRoute: typeof ProtectedHrHrSkillsRouteImport
       parentRoute: typeof ProtectedHrRoute
     }
-    '/_protected/_hr/hr/projects': {
-      id: '/_protected/_hr/hr/projects'
-      path: '/hr/projects'
-      fullPath: '/hr/projects'
+    "/_protected/_hr/hr/projects": {
+      id: "/_protected/_hr/hr/projects"
+      path: "/hr/projects"
+      fullPath: "/hr/projects"
       preLoaderRoute: typeof ProtectedHrHrProjectsRouteImport
       parentRoute: typeof ProtectedHrRoute
     }
-    '/_protected/_hr/hr/overview': {
-      id: '/_protected/_hr/hr/overview'
-      path: '/hr/overview'
-      fullPath: '/hr/overview'
+    "/_protected/_hr/hr/overview": {
+      id: "/_protected/_hr/hr/overview"
+      path: "/hr/overview"
+      fullPath: "/hr/overview"
       preLoaderRoute: typeof ProtectedHrHrOverviewRouteImport
       parentRoute: typeof ProtectedHrRoute
     }
-    '/_protected/_collaborator/collaborator/skills': {
-      id: '/_protected/_collaborator/collaborator/skills'
-      path: '/collaborator/skills'
-      fullPath: '/collaborator/skills'
+    "/_protected/_collaborator/collaborator/skills": {
+      id: "/_protected/_collaborator/collaborator/skills"
+      path: "/collaborator/skills"
+      fullPath: "/collaborator/skills"
       preLoaderRoute: typeof ProtectedCollaboratorCollaboratorSkillsRouteImport
       parentRoute: typeof ProtectedCollaboratorRoute
     }
-    '/_protected/_collaborator/collaborator/profile': {
-      id: '/_protected/_collaborator/collaborator/profile'
-      path: '/collaborator/profile'
-      fullPath: '/collaborator/profile'
+    "/_protected/_collaborator/collaborator/profile": {
+      id: "/_protected/_collaborator/collaborator/profile"
+      path: "/collaborator/profile"
+      fullPath: "/collaborator/profile"
       preLoaderRoute: typeof ProtectedCollaboratorCollaboratorProfileRouteImport
       parentRoute: typeof ProtectedCollaboratorRoute
     }
-    '/_protected/_collaborator/collaborator/overview': {
-      id: '/_protected/_collaborator/collaborator/overview'
-      path: '/collaborator/overview'
-      fullPath: '/collaborator/overview'
+    "/_protected/_collaborator/collaborator/overview": {
+      id: "/_protected/_collaborator/collaborator/overview"
+      path: "/collaborator/overview"
+      fullPath: "/collaborator/overview"
       preLoaderRoute: typeof ProtectedCollaboratorCollaboratorOverviewRouteImport
       parentRoute: typeof ProtectedCollaboratorRoute
     }
-    '/_protected/_admin/admin/skills': {
-      id: '/_protected/_admin/admin/skills'
-      path: '/admin/skills'
-      fullPath: '/admin/skills'
+    "/_protected/_admin/admin/skills": {
+      id: "/_protected/_admin/admin/skills"
+      path: "/admin/skills"
+      fullPath: "/admin/skills"
       preLoaderRoute: typeof ProtectedAdminAdminSkillsRouteImport
       parentRoute: typeof ProtectedAdminRoute
     }
-    '/_protected/_admin/admin/categories': {
-      id: '/_protected/_admin/admin/categories'
-      path: '/admin/categories'
-      fullPath: '/admin/categories'
+    "/_protected/_admin/admin/categories": {
+      id: "/_protected/_admin/admin/categories"
+      path: "/admin/categories"
+      fullPath: "/admin/categories"
       preLoaderRoute: typeof ProtectedAdminAdminCategoriesRouteImport
       parentRoute: typeof ProtectedAdminRoute
     }
-    '/_protected/_hr/hr/projects/details/$projectId': {
-      id: '/_protected/_hr/hr/projects/details/$projectId'
-      path: '/details/$projectId'
-      fullPath: '/hr/projects/details/$projectId'
+    "/_protected/_hr/hr/projects/details/$projectId": {
+      id: "/_protected/_hr/hr/projects/details/$projectId"
+      path: "/details/$projectId"
+      fullPath: "/hr/projects/details/$projectId"
       preLoaderRoute: typeof ProtectedHrHrProjectsDetailsProjectIdRouteImport
       parentRoute: typeof ProtectedHrHrProjectsRoute
     }

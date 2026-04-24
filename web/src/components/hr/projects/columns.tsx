@@ -1,6 +1,13 @@
 import { Link } from "@tanstack/react-router"
 import type { ColumnDef } from "@tanstack/react-table"
-import { Eye, MoreHorizontal, Pencil, Trash, Briefcase, Calendar } from "lucide-react"
+import {
+  Eye,
+  MoreHorizontal,
+  Pencil,
+  Trash,
+  Briefcase,
+  Calendar,
+} from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -30,7 +37,7 @@ export const getProjectColumns = (
           <div className="bg-primary/10 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg">
             <Briefcase className="text-primary h-4 w-4" />
           </div>
-          <div className="min-w-0 max-w-[300px]">
+          <div className="max-w-[300px] min-w-0">
             <p className="text-foreground text-sm font-semibold tracking-tight">
               {row.original.name}
             </p>
@@ -52,7 +59,7 @@ export const getProjectColumns = (
       return (
         <TableCell>
           <div className="flex items-center gap-3">
-            <div className="h-8 w-8 ring-2 ring-background shadow-sm rounded-full overflow-hidden">
+            <div className="ring-background h-8 w-8 overflow-hidden rounded-full shadow-sm ring-2">
               <UserAvatar
                 imageUrl={lead.image_url}
                 firstName={lead.first_name}
@@ -63,7 +70,7 @@ export const getProjectColumns = (
               <p className="text-foreground truncate text-sm font-medium">
                 {lead.first_name} {lead.last_name}
               </p>
-              <p className="text-muted-foreground truncate text-[10px] uppercase font-bold tracking-widest">
+              <p className="text-muted-foreground truncate text-[10px] font-bold tracking-widest uppercase">
                 Project Lead
               </p>
             </div>
@@ -77,7 +84,10 @@ export const getProjectColumns = (
     header: "Status",
     cell: ({ row }) => (
       <TableCell>
-        <Badge variant={STATUS_VARIANT[row.original.status]} className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+        <Badge
+          variant={STATUS_VARIANT[row.original.status]}
+          className="px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase"
+        >
           {row.original.status}
         </Badge>
       </TableCell>
@@ -90,14 +100,21 @@ export const getProjectColumns = (
       <TableCell>
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-2">
-            <div className="h-1.5 flex-1 bg-muted rounded-full overflow-hidden max-w-[80px]">
-              <div 
-                className="h-full bg-primary transition-all duration-500" 
-                style={{ width: `${(row.original.fulfilled_count / Math.max(1, row.original.roles_count)) * 100}%` }}
+            <div className="bg-muted h-1.5 max-w-[80px] flex-1 overflow-hidden rounded-full">
+              <div
+                className="bg-primary h-full transition-all duration-500"
+                style={{
+                  width: `${(row.original.fulfilled_count / Math.max(1, row.original.roles_count)) * 100}%`,
+                }}
               />
             </div>
             <span className="text-[10px] font-bold tabular-nums">
-              {Math.round((row.original.fulfilled_count / Math.max(1, row.original.roles_count)) * 100)}%
+              {Math.round(
+                (row.original.fulfilled_count /
+                  Math.max(1, row.original.roles_count)) *
+                  100,
+              )}
+              %
             </span>
           </div>
           <span className="text-muted-foreground text-[11px] font-medium">
@@ -115,7 +132,7 @@ export const getProjectColumns = (
     header: "Timeline",
     cell: ({ row }) => (
       <TableCell>
-        <div className="flex items-center gap-2 text-muted-foreground">
+        <div className="text-muted-foreground flex items-center gap-2">
           <Calendar className="h-3.5 w-3.5 shrink-0" />
           <span className="text-xs font-medium tabular-nums">
             {new Date(row.original.start_date).toLocaleDateString("en-US", {
@@ -130,7 +147,7 @@ export const getProjectColumns = (
   },
   {
     id: "actions",
-    header: () => <div className="text-right pr-4">Actions</div>,
+    header: () => <div className="pr-4 text-right">Actions</div>,
     cell: ({ row }) => {
       const project = row.original
 
@@ -138,13 +155,17 @@ export const getProjectColumns = (
         <div className="flex justify-end pr-2">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-muted transition-colors">
-                <MoreHorizontal className="h-4 w-4 text-muted-foreground" />
+              <Button
+                variant="ghost"
+                size="icon"
+                className="hover:bg-muted h-8 w-8 transition-colors"
+              >
+                <MoreHorizontal className="text-muted-foreground h-4 w-4" />
                 <span className="sr-only">Open menu</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-48">
-              <DropdownMenuLabel className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest px-2 py-1.5">
+              <DropdownMenuLabel className="text-muted-foreground px-2 py-1.5 text-[10px] font-bold tracking-widest uppercase">
                 Management
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
@@ -155,24 +176,24 @@ export const getProjectColumns = (
                   search={(prev: any) => prev}
                   className="flex cursor-pointer items-center py-2"
                 >
-                  <Eye className="mr-2.5 h-4 w-4 text-muted-foreground" />
-                  <span className="font-medium text-sm">View Details</span>
+                  <Eye className="text-muted-foreground mr-2.5 h-4 w-4" />
+                  <span className="text-sm font-medium">View Details</span>
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem
                 className="flex cursor-pointer items-center py-2"
                 onClick={() => onEdit(project)}
               >
-                <Pencil className="mr-2.5 h-4 w-4 text-muted-foreground" />
-                <span className="font-medium text-sm">Edit Settings</span>
+                <Pencil className="text-muted-foreground mr-2.5 h-4 w-4" />
+                <span className="text-sm font-medium">Edit Settings</span>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
-                className="flex cursor-pointer items-center py-2 text-destructive focus:bg-destructive/10 focus:text-destructive"
+                className="text-destructive focus:bg-destructive/10 focus:text-destructive flex cursor-pointer items-center py-2"
                 onClick={() => onArchive(project.id)}
               >
                 <Trash className="mr-2.5 h-4 w-4" />
-                <span className="font-medium text-sm">Archive Project</span>
+                <span className="text-sm font-medium">Archive Project</span>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
