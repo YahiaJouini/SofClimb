@@ -9,9 +9,9 @@ import type {
   ProjectApplication,
   ProjectCreate,
   ProjectDetail,
-  ProjectNeed,
-  ProjectNeedCreate,
-  ProjectNeedUpdate,
+  ProjectRole,
+  ProjectRoleCreate,
+  ProjectRoleUpdate,
   ProjectUpdate,
   PublishTogglePayload,
 } from "@/types/hr/project"
@@ -25,12 +25,12 @@ export const projectKeys: QueryKeyFactory = {
   detail: (id: UUID) => [...projectKeys.all, "detail", id] as const,
 }
 
-export const projectNeedKeys = {
-  all: ["hr-project-needs"] as const,
+export const projectRoleKeys = {
+  all: ["hr-project-roles"] as const,
   list: (projectId: UUID) =>
-    [...projectNeedKeys.all, "list", projectId] as const,
-  applications: (needId: number) =>
-    [...projectNeedKeys.all, "applications", needId] as const,
+    [...projectRoleKeys.all, "list", projectId] as const,
+  applications: (roleId: number) =>
+    [...projectRoleKeys.all, "applications", roleId] as const,
 }
 
 // ---------------------------------------------------------------------------
@@ -81,51 +81,51 @@ export const archiveProject = async (id: UUID): Promise<void> => {
 }
 
 // ---------------------------------------------------------------------------
-// Project Needs
+// Project Roles
 // ---------------------------------------------------------------------------
-export const createNeed = async (
+export const createRole = async (
   projectId: UUID,
-  payload: ProjectNeedCreate,
-): Promise<ProjectNeed> => {
-  const { data } = await apiClient.post<ApiResponse<ProjectNeed>>(
-    `/hr/projects/${projectId}/needs`,
+  payload: ProjectRoleCreate,
+): Promise<ProjectRole> => {
+  const { data } = await apiClient.post<ApiResponse<ProjectRole>>(
+    `/hr/projects/${projectId}/roles`,
     payload,
   )
   return extractData(data)
 }
 
-export const updateNeed = async (
-  needId: number,
-  payload: ProjectNeedUpdate,
-): Promise<ProjectNeed> => {
-  const { data } = await apiClient.patch<ApiResponse<ProjectNeed>>(
-    `/hr/projects/needs/${needId}`,
+export const updateRole = async (
+  roleId: number,
+  payload: ProjectRoleUpdate,
+): Promise<ProjectRole> => {
+  const { data } = await apiClient.patch<ApiResponse<ProjectRole>>(
+    `/hr/projects/roles/${roleId}`,
     payload,
   )
   return extractData(data)
 }
 
-export const cancelNeed = async (needId: number): Promise<void> => {
-  await apiClient.delete(`/hr/projects/needs/${needId}`)
+export const cancelRole = async (roleId: number): Promise<void> => {
+  await apiClient.delete(`/hr/projects/roles/${roleId}`)
 }
 
 export const togglePublish = async (
-  needId: number,
+  roleId: number,
   payload: PublishTogglePayload,
-): Promise<ProjectNeed> => {
-  const { data } = await apiClient.patch<ApiResponse<ProjectNeed>>(
-    `/hr/projects/needs/${needId}/publish`,
+): Promise<ProjectRole> => {
+  const { data } = await apiClient.patch<ApiResponse<ProjectRole>>(
+    `/hr/projects/roles/${roleId}/publish`,
     payload,
   )
   return extractData(data)
 }
 
 export const directAssign = async (
-  needId: number,
+  roleId: number,
   payload: DirectAssignPayload,
-): Promise<ProjectNeed> => {
-  const { data } = await apiClient.post<ApiResponse<ProjectNeed>>(
-    `/hr/projects/needs/${needId}/assign`,
+): Promise<ProjectRole> => {
+  const { data } = await apiClient.post<ApiResponse<ProjectRole>>(
+    `/hr/projects/roles/${roleId}/assign`,
     payload,
   )
   return extractData(data)
@@ -135,10 +135,10 @@ export const directAssign = async (
 // Applications
 // ---------------------------------------------------------------------------
 export const getApplications = async (
-  needId: number,
+  roleId: number,
 ): Promise<ProjectApplication[]> => {
   const { data } = await apiClient.get<ApiResponse<ProjectApplication[]>>(
-    `/hr/projects/needs/${needId}/applications`,
+    `/hr/projects/roles/${roleId}/applications`,
   )
   return extractData(data)
 }

@@ -13,9 +13,9 @@ from app.schemas.hr.project import (
     DirectAssignRequest,
     ProjectCreate,
     ProjectDetailOut,
-    ProjectNeedCreate,
-    ProjectNeedOut,
-    ProjectNeedUpdate,
+    ProjectRoleCreate,
+    ProjectRoleOut,
+    ProjectRoleUpdate,
     ProjectOut,
     ProjectUpdate,
     PublishToggleRequest,
@@ -98,73 +98,73 @@ async def archive_project(
 
 
 # ---------------------------------------------------------------------------
-# Project Needs
+# Project Roles
 # ---------------------------------------------------------------------------
 
 
 @router.post(
-    "/{project_id}/needs",
-    response_model=ResponseSchema[ProjectNeedOut],
+    "/{project_id}/roles",
+    response_model=ResponseSchema[ProjectRoleOut],
     status_code=201,
 )
-async def create_need(
+async def create_role(
     project_id: uuid.UUID,
-    payload: ProjectNeedCreate,
+    payload: ProjectRoleCreate,
     claims: Claims = Depends(require_auth([SystemRole.HR, SystemRole.ADMIN])),
     service: ProjectService = Depends(get_service),
 ):
-    need = await service.create_need(project_id, payload)
-    return ResponseSchema(data=need, message="Project need created successfully")
+    role = await service.create_role(project_id, payload)
+    return ResponseSchema(data=role, message="Project role created successfully")
 
 
-@router.patch("/needs/{need_id}", response_model=ResponseSchema[ProjectNeedOut])
-async def update_need(
-    need_id: int,
-    payload: ProjectNeedUpdate,
+@router.patch("/roles/{role_id}", response_model=ResponseSchema[ProjectRoleOut])
+async def update_role(
+    role_id: int,
+    payload: ProjectRoleUpdate,
     claims: Claims = Depends(require_auth([SystemRole.HR, SystemRole.ADMIN])),
     service: ProjectService = Depends(get_service),
 ):
-    need = await service.update_need(need_id, payload)
-    return ResponseSchema(data=need, message="Project need updated successfully")
+    role = await service.update_role(role_id, payload)
+    return ResponseSchema(data=role, message="Project role updated successfully")
 
 
-@router.delete("/needs/{need_id}", response_model=ResponseSchema[None])
-async def cancel_need(
-    need_id: int,
+@router.delete("/roles/{role_id}", response_model=ResponseSchema[None])
+async def cancel_role(
+    role_id: int,
     claims: Claims = Depends(require_auth([SystemRole.HR, SystemRole.ADMIN])),
     service: ProjectService = Depends(get_service),
 ):
-    await service.cancel_need(need_id)
+    await service.cancel_role(role_id)
     return ResponseSchema[None](
-        data=None, message="Project need cancelled successfully"
+        data=None, message="Project role cancelled successfully"
     )
 
 
 @router.patch(
-    "/needs/{need_id}/publish", response_model=ResponseSchema[ProjectNeedOut]
+    "/roles/{role_id}/publish", response_model=ResponseSchema[ProjectRoleOut]
 )
 async def toggle_publish(
-    need_id: int,
+    role_id: int,
     payload: PublishToggleRequest,
     claims: Claims = Depends(require_auth([SystemRole.HR, SystemRole.ADMIN])),
     service: ProjectService = Depends(get_service),
 ):
-    need = await service.toggle_publish(need_id, payload)
+    role = await service.toggle_publish(role_id, payload)
     action = "published" if payload.is_published else "unpublished"
-    return ResponseSchema(data=need, message=f"Project need {action} successfully")
+    return ResponseSchema(data=role, message=f"Project role {action} successfully")
 
 
 @router.post(
-    "/needs/{need_id}/assign", response_model=ResponseSchema[ProjectNeedOut]
+    "/roles/{role_id}/assign", response_model=ResponseSchema[ProjectRoleOut]
 )
 async def direct_assign(
-    need_id: int,
+    role_id: int,
     payload: DirectAssignRequest,
     claims: Claims = Depends(require_auth([SystemRole.HR, SystemRole.ADMIN])),
     service: ProjectService = Depends(get_service),
 ):
-    need = await service.direct_assign(need_id, payload, claims)
-    return ResponseSchema(data=need, message="Collaborator assigned successfully")
+    role = await service.direct_assign(role_id, payload, claims)
+    return ResponseSchema(data=role, message="Collaborator assigned successfully")
 
 
 # ---------------------------------------------------------------------------
@@ -173,15 +173,15 @@ async def direct_assign(
 
 
 @router.get(
-    "/needs/{need_id}/applications",
+    "/roles/{role_id}/applications",
     response_model=ResponseSchema[list[ApplicationOut]],
 )
 async def list_applications(
-    need_id: int,
+    role_id: int,
     claims: Claims = Depends(require_auth([SystemRole.HR, SystemRole.ADMIN])),
     service: ProjectService = Depends(get_service),
 ):
-    applications = await service.list_applications(need_id)
+    applications = await service.list_applications(role_id)
     return ResponseSchema(
         data=applications, message="Applications retrieved successfully"
     )

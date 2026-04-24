@@ -68,9 +68,7 @@ export function ProjectDialog(props: ProjectDialogProps) {
 
 
   const handleSubmit = async (values: ProjectType) => {
-    const toastId = toast.loading(
-      isUpdate ? "Updating project…" : "Creating project…",
-    )
+    const toastId = toast.loading(isUpdate ? "Updating project…" : "Creating project…")
     try {
       const payload = cleanEmptyStrings(values)
 
@@ -80,15 +78,11 @@ export function ProjectDialog(props: ProjectDialogProps) {
         await props.onCreate(payload as ProjectCreate)
       }
 
-      toast.success(isUpdate ? "Project updated!" : "Project created!", {
-        id: toastId,
-      })
+      toast.success(isUpdate ? "Project updated!" : "Project created!", { id: toastId })
       onOpenChange(false)
     } catch (err: any) {
-      toast.error(err?.response?.data?.message ?? "Something went wrong.", {
-        id: toastId,
-        duration: 6000,
-      })
+      toast.error(err?.response?.data?.message ?? "Execution failed.", { id: toastId })
+      console.error(err)
     }
   }
 

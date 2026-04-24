@@ -10,7 +10,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-import { PROFICIENCY_LEVELS } from "@/constants/proficiency"
+import { PROFICIENCY_LEVELS } from "@/config/constants"
 
 type Props = {
   skillName?: string
@@ -101,7 +101,7 @@ export function ProficiencyDrawer({
                   >
                     {level}
                   </span>
-                  <span className="text-sm font-medium">{label}</span>
+                  <span className="text-sm font-medium">{label as string}</span>
                 </button>
               )
             })}
