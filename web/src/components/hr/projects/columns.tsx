@@ -30,12 +30,12 @@ export const getProjectColumns = (
           <div className="bg-primary/10 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg">
             <Briefcase className="text-primary h-4 w-4" />
           </div>
-          <div className="min-w-0">
-            <p className="text-foreground truncate text-sm font-semibold tracking-tight">
+          <div className="min-w-0 max-w-[300px]">
+            <p className="text-foreground text-sm font-semibold tracking-tight">
               {row.original.name}
             </p>
             {row.original.description && (
-              <p className="text-muted-foreground mt-0.5 truncate text-xs">
+              <p className="text-muted-foreground mt-0.5 line-clamp-2 text-xs leading-relaxed">
                 {row.original.description}
               </p>
             )}

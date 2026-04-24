@@ -24,23 +24,10 @@ import {
   type ProjectType,
   PROJECT_INITIAL_VALUES,
 } from "@/schema/hr/project"
+import type { DialogModeProps } from "@/types/dialog"
 import type { CollaboratorTiny, ProjectCreate } from "@/types/hr/project"
 
-type CreateMode = {
-  mode: "create"
-  onCreate: (data: ProjectCreate) => Promise<void>
-  onUpdate?: never
-  defaultValues?: undefined
-}
-
-type UpdateMode = {
-  mode: "update"
-  onUpdate: (data: ProjectCreate) => Promise<void>
-  onCreate?: never
-  defaultValues: Partial<ProjectCreate> & { lead?: CollaboratorTiny }
-}
-
-type ProjectDialogProps = (CreateMode | UpdateMode) & {
+type ProjectDialogProps = DialogModeProps<ProjectCreate> & {
   open: boolean
   onOpenChange: (open: boolean) => void
 }
@@ -82,7 +69,6 @@ export function ProjectDialog(props: ProjectDialogProps) {
       onOpenChange(false)
     } catch (err: any) {
       toast.error(err?.response?.data?.message ?? "Execution failed.", { id: toastId })
-      console.error(err)
     }
   }
 
@@ -105,7 +91,7 @@ export function ProjectDialog(props: ProjectDialogProps) {
           <div className="flex-1 overflow-x-hidden overflow-y-auto pr-2 pb-2">
             <div className="flex flex-col gap-4">
               <FormField
-                control={form.control as any}
+                control={form.control}
                 name="name"
                 render={({ field, fieldState }) => (
                   <InputField
@@ -119,7 +105,7 @@ export function ProjectDialog(props: ProjectDialogProps) {
               />
 
               <FormField
-                control={form.control as any}
+                control={form.control}
                 name="description"
                 render={({ field, fieldState }) => (
                   <InputField
@@ -136,7 +122,7 @@ export function ProjectDialog(props: ProjectDialogProps) {
 
               <div className="grid grid-cols-2 gap-4">
                 <FormField
-                  control={form.control as any}
+                  control={form.control}
                   name="start_date"
                   render={({ field, fieldState }) => (
                     <DatePickerField
@@ -150,7 +136,7 @@ export function ProjectDialog(props: ProjectDialogProps) {
                 />
 
                 <FormField
-                  control={form.control as any}
+                  control={form.control}
                   name="end_date"
                   render={({ field, fieldState }) => (
                     <DatePickerField
@@ -169,7 +155,7 @@ export function ProjectDialog(props: ProjectDialogProps) {
               </div>
 
               <FormField
-                control={form.control as any}
+                control={form.control}
                 name="lead_id"
                 render={() => (
                   <FormItem className="flex flex-col gap-1.5 space-y-0">
