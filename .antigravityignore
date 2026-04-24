@@ -1,0 +1,39 @@
+# .antigravityignore
+
+# Core Dependencies (Monorepo Globbed)
+**/node_modules/
+**/.venv/
+**/__pycache__/
+**/*.pyc
+
+# Linting & Type Checking Caches
+**/.pytest_cache/
+**/.ruff_cache/
+**/.mypy_cache/
+
+# Build Artifacts & Static Assets
+**/dist/
+**/build/
+**/.next/
+**/out/
+**/public/assets/
+**/*.log
+**/openapi.json
+
+# Lockfiles (Commit to Git, hide from AI to prevent context bloat)
+**/*.lockb
+**/uv.lock
+
+# Version Control, OS, & IDE
+**/.git/
+**/.svn/
+**/.idea/
+**/.vscode/
+**/.antigravity/
+**/*.swp
+**/*.swo
+**/.DS_Store
+
+# Project-Specific Exclusions
+docs/legacy/
+temp/
