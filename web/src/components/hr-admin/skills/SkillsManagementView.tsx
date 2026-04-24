@@ -42,7 +42,7 @@ export default function SkillsManagementView({ search }: Props) {
   const closeDialog = () => setDialogState({ mode: null })
 
   const updateSearch = (patch: Partial<SkillsFiltersType>) => {
-    navigate({ to: ".", search: (prev) => ({ ...prev, ...patch }) })
+    navigate({ to: ".", search: (prev: any) => ({ ...prev, ...patch }) })
   }
 
   return (

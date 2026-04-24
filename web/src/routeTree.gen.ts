@@ -20,12 +20,14 @@ import { Route as AuthSignInRouteImport } from './routes/_auth/sign-in'
 import { Route as AuthOnboardingRouteImport } from './routes/_auth/onboarding'
 import { Route as ProtectedHrHrUsersRouteImport } from './routes/_protected/_hr/hr/users'
 import { Route as ProtectedHrHrSkillsRouteImport } from './routes/_protected/_hr/hr/skills'
+import { Route as ProtectedHrHrProjectsRouteImport } from './routes/_protected/_hr/hr/projects'
 import { Route as ProtectedHrHrOverviewRouteImport } from './routes/_protected/_hr/hr/overview'
 import { Route as ProtectedCollaboratorCollaboratorSkillsRouteImport } from './routes/_protected/_collaborator/collaborator/skills'
 import { Route as ProtectedCollaboratorCollaboratorProfileRouteImport } from './routes/_protected/_collaborator/collaborator/profile'
 import { Route as ProtectedCollaboratorCollaboratorOverviewRouteImport } from './routes/_protected/_collaborator/collaborator/overview'
 import { Route as ProtectedAdminAdminSkillsRouteImport } from './routes/_protected/_admin/admin/skills'
 import { Route as ProtectedAdminAdminCategoriesRouteImport } from './routes/_protected/_admin/admin/categories'
+import { Route as ProtectedHrHrProjectsProjectIdRouteImport } from './routes/_protected/_hr/hr/projects.$projectId'
 
 const UnauthorizedRoute = UnauthorizedRouteImport.update({
   id: '/unauthorized',
@@ -77,6 +79,11 @@ const ProtectedHrHrSkillsRoute = ProtectedHrHrSkillsRouteImport.update({
   path: '/hr/skills',
   getParentRoute: () => ProtectedHrRoute,
 } as any)
+const ProtectedHrHrProjectsRoute = ProtectedHrHrProjectsRouteImport.update({
+  id: '/hr/projects',
+  path: '/hr/projects',
+  getParentRoute: () => ProtectedHrRoute,
+} as any)
 const ProtectedHrHrOverviewRoute = ProtectedHrHrOverviewRouteImport.update({
   id: '/hr/overview',
   path: '/hr/overview',
@@ -112,6 +119,12 @@ const ProtectedAdminAdminCategoriesRoute =
     path: '/admin/categories',
     getParentRoute: () => ProtectedAdminRoute,
   } as any)
+const ProtectedHrHrProjectsProjectIdRoute =
+  ProtectedHrHrProjectsProjectIdRouteImport.update({
+    id: '/$projectId',
+    path: '/$projectId',
+    getParentRoute: () => ProtectedHrHrProjectsRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -124,8 +137,10 @@ export interface FileRoutesByFullPath {
   '/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
   '/collaborator/skills': typeof ProtectedCollaboratorCollaboratorSkillsRoute
   '/hr/overview': typeof ProtectedHrHrOverviewRoute
+  '/hr/projects': typeof ProtectedHrHrProjectsRouteWithChildren
   '/hr/skills': typeof ProtectedHrHrSkillsRoute
   '/hr/users': typeof ProtectedHrHrUsersRoute
+  '/hr/projects/$projectId': typeof ProtectedHrHrProjectsProjectIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -138,8 +153,10 @@ export interface FileRoutesByTo {
   '/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
   '/collaborator/skills': typeof ProtectedCollaboratorCollaboratorSkillsRoute
   '/hr/overview': typeof ProtectedHrHrOverviewRoute
+  '/hr/projects': typeof ProtectedHrHrProjectsRouteWithChildren
   '/hr/skills': typeof ProtectedHrHrSkillsRoute
   '/hr/users': typeof ProtectedHrHrUsersRoute
+  '/hr/projects/$projectId': typeof ProtectedHrHrProjectsProjectIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -158,8 +175,10 @@ export interface FileRoutesById {
   '/_protected/_collaborator/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
   '/_protected/_collaborator/collaborator/skills': typeof ProtectedCollaboratorCollaboratorSkillsRoute
   '/_protected/_hr/hr/overview': typeof ProtectedHrHrOverviewRoute
+  '/_protected/_hr/hr/projects': typeof ProtectedHrHrProjectsRouteWithChildren
   '/_protected/_hr/hr/skills': typeof ProtectedHrHrSkillsRoute
   '/_protected/_hr/hr/users': typeof ProtectedHrHrUsersRoute
+  '/_protected/_hr/hr/projects/$projectId': typeof ProtectedHrHrProjectsProjectIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -174,8 +193,10 @@ export interface FileRouteTypes {
     | '/collaborator/profile'
     | '/collaborator/skills'
     | '/hr/overview'
+    | '/hr/projects'
     | '/hr/skills'
     | '/hr/users'
+    | '/hr/projects/$projectId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -188,8 +209,10 @@ export interface FileRouteTypes {
     | '/collaborator/profile'
     | '/collaborator/skills'
     | '/hr/overview'
+    | '/hr/projects'
     | '/hr/skills'
     | '/hr/users'
+    | '/hr/projects/$projectId'
   id:
     | '__root__'
     | '/'
@@ -207,8 +230,10 @@ export interface FileRouteTypes {
     | '/_protected/_collaborator/collaborator/profile'
     | '/_protected/_collaborator/collaborator/skills'
     | '/_protected/_hr/hr/overview'
+    | '/_protected/_hr/hr/projects'
     | '/_protected/_hr/hr/skills'
     | '/_protected/_hr/hr/users'
+    | '/_protected/_hr/hr/projects/$projectId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -297,6 +322,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedHrHrSkillsRouteImport
       parentRoute: typeof ProtectedHrRoute
     }
+    '/_protected/_hr/hr/projects': {
+      id: '/_protected/_hr/hr/projects'
+      path: '/hr/projects'
+      fullPath: '/hr/projects'
+      preLoaderRoute: typeof ProtectedHrHrProjectsRouteImport
+      parentRoute: typeof ProtectedHrRoute
+    }
     '/_protected/_hr/hr/overview': {
       id: '/_protected/_hr/hr/overview'
       path: '/hr/overview'
@@ -338,6 +370,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/categories'
       preLoaderRoute: typeof ProtectedAdminAdminCategoriesRouteImport
       parentRoute: typeof ProtectedAdminRoute
+    }
+    '/_protected/_hr/hr/projects/$projectId': {
+      id: '/_protected/_hr/hr/projects/$projectId'
+      path: '/$projectId'
+      fullPath: '/hr/projects/$projectId'
+      preLoaderRoute: typeof ProtectedHrHrProjectsProjectIdRouteImport
+      parentRoute: typeof ProtectedHrHrProjectsRoute
     }
   }
 }
@@ -388,14 +427,29 @@ const ProtectedCollaboratorRouteWithChildren =
     ProtectedCollaboratorRouteChildren,
   )
 
+interface ProtectedHrHrProjectsRouteChildren {
+  ProtectedHrHrProjectsProjectIdRoute: typeof ProtectedHrHrProjectsProjectIdRoute
+}
+
+const ProtectedHrHrProjectsRouteChildren: ProtectedHrHrProjectsRouteChildren = {
+  ProtectedHrHrProjectsProjectIdRoute: ProtectedHrHrProjectsProjectIdRoute,
+}
+
+const ProtectedHrHrProjectsRouteWithChildren =
+  ProtectedHrHrProjectsRoute._addFileChildren(
+    ProtectedHrHrProjectsRouteChildren,
+  )
+
 interface ProtectedHrRouteChildren {
   ProtectedHrHrOverviewRoute: typeof ProtectedHrHrOverviewRoute
+  ProtectedHrHrProjectsRoute: typeof ProtectedHrHrProjectsRouteWithChildren
   ProtectedHrHrSkillsRoute: typeof ProtectedHrHrSkillsRoute
   ProtectedHrHrUsersRoute: typeof ProtectedHrHrUsersRoute
 }
 
 const ProtectedHrRouteChildren: ProtectedHrRouteChildren = {
   ProtectedHrHrOverviewRoute: ProtectedHrHrOverviewRoute,
+  ProtectedHrHrProjectsRoute: ProtectedHrHrProjectsRouteWithChildren,
   ProtectedHrHrSkillsRoute: ProtectedHrHrSkillsRoute,
   ProtectedHrHrUsersRoute: ProtectedHrHrUsersRoute,
 }

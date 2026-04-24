@@ -90,3 +90,14 @@ web/src/components/skeleton/TableSkeleton.tsx
 web/src/components/admin/categories/CategoriesContent.tsx
 web/src/components/admin/categories/CategoryDialog.tsx
 web/src/components/admin/categories/columns.tsx
+web/src/components/hr/projects/CollaboratorSearch.tsx
+web/src/components/hr/projects/columns.tsx
+web/src/components/hr/projects/DirectAssignDialog.tsx
+web/src/components/hr/projects/ApplicationReviewCard.tsx
+web/src/components/hr/projects/ApplicationsDrawer.tsx
+web/src/components/hr/projects/ProjectNeedCard.tsx
+web/src/components/hr/projects/ProjectsDataTable.tsx
+web/src/components/hr/projects/ProjectDetailHeader.tsx
+web/src/components/hr/projects/ProjectNeedsList.tsx
+web/src/components/hr/projects/ProjectDialog.tsx
+web/src/components/hr/projects/NeedDialog.tsx
