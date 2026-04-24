@@ -12,7 +12,6 @@ web/node_modules/
 web/dist/
 web/.DS_Store
 web/npm-debug.log*
-web/bun.lockb
 web/.next/
 
 # --- Local Environment / OS ---

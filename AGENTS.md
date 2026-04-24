@@ -1,75 +1,42 @@
 # Project: Sofclimb (PFE @ Sofrecom Tunisia / Orange Group)
+Internal talent-mobility and career evolution platform. A closed-loop system designed to align employee aspirations with company needs through rigorous skill-gap analysis and automated staffing.
 
-Internal talent-mobility and career evolution platform. A closed-loop system designed to align employee aspirations with company needs through skill-gap analysis and automated staffing.
-
-
+## ⚠️ MANDATORY DISCOVERY PROTOCOLS (NO SCANNING)
+To eliminate token waste and prevent context hallucination, you MUST prioritize these manifests over recursive file searches. Blind `grep`ping or `find`ing is forbidden unless the spec is demonstrably incomplete.
+1. **API Logic:** Analyze `API_SPEC.md` for all API definitions, endpoints, request/response schemas, and status codes. Do not scan `routes/` or `main.py` to guess routing logic.
+2. **Database & Relationships:** Analyze `SCHEMA.md` for all SQLAlchemy models, table relationships (1:N, M:N), and cascade constraints. Before proposing or modifying a model, verify its architectural fit to avoid redundancy and data normalization violations.
+3. **Reusable Logic:** Refer to `COMPONENTS.md` before generating any new frontend UI elements. **The "Never Invent" protocol is absolute.**
 
 ## 1. Hierarchy & Data Governance
+- **Categories (ADMIN):** Infrastructural taxonomy. High-level, immutable grouping for skills and training vectors.
+- **Skills (HR/ADMIN):** Operational canonical list. **ZERO TOLERANCE** for free-text skills or user-generated duplicates. All skill tracking must map to this master list.
+- **Profiles (COLLABORATOR):** Individual usage and proficiency mapping of established skills.
+- **Core Logic:** Every system action revolves around calculating the **"delta" (gap)** between current Profiles and target Job Positions/Missions. Optimize all algorithms around this gap analysis.
 
-- **Categories (ADMIN):** Infrastructural taxonomy. High-level grouping for skills and training.
+## 2. Platform Roles & Business Context
+- **Role 1: Collaborator:** Profile & skill management, AI-driven CV parsing, and career path recommendations. Goal: Autonomy and internal visibility.
+- **Role 2: HR / Mobility Manager:** Master Skill governance, definition of Job Positions and Missions. Goal: AI-assisted, data-driven staffing and organizational efficiency.
+- **Role 3: System Admin:** Platform governance, global taxonomy (Category) overrides, and access control.
 
-- **Skills (HR/ADMIN):** Operational canonical list. No free-text skills allowed for users.
-
-- **Profiles (COLLABORATOR):** Individual usage and proficiency mapping of skills.
-
-- **Logic:** Everything revolves around the "delta" (gap) between current profiles and target Job Positions/Missions.
-
-
-
-## 2. Platform Roles
-
-- **Role 1: Collaborator:** Profile & skill management, CV AI parsing, AI-driven recommendations.
-
-- **Role 2: HR / Mobility Manager:** Management of Master Skills, Job Positions, and Missions. AI-assisted staffing.
-
-- **Role 3: System Admin:** Platform governance, Category (taxonomy) management, and global data overrides.
-
-
-
-# Tech Stack (STRICT)
-
+## 3. Tech Stack (STRICT)
 - **Backend:** Python (FastAPI, SQLAlchemy 2.0+, Pydantic v2, PostgreSQL).
+- **Frontend:** React 19, TanStack Router (Client-side), TanStack Query (Strict TypeScript, Vite, Bun runtime).
 
-- **Frontend:** React 19, TanStack Router (Client-side), TanStack Query (Strict TypeScript, Vite, Bun).
-
-
-
-# The "Never Invent" Protocol
-
-- **Discovery First:** Before generating any code, search the codebase (`find`, `grep`) for reusable components, utilities, or styles. **Refer to `COMPONENTS.md` first.**
-
-- **Consistency:** Align strictly with existing folder structures. No new paradigms without justification.
-
-- **No Reinvention:** If a pattern exists for DB access or UI state, use it.
-
-
-
-# Frontend & UI/UX Standards
-
-1. **Style Tokenization:** NEVER hardcode colors, backgrounds, or spacing. Always use CSS variables or theme tokens. Hardcoded hex codes or magic padding values are failures.
-
-2. **Design Integrity:** Professional, corporate-grade UI. No "vibe-coded" AI styles.
-
+## 4. Frontend & UI/UX Standards
+1. **Style Tokenization:** **FORBIDDEN** to hardcode colors, backgrounds, or spacing. Use CSS variables or predefined theme tokens exclusively. Magic numbers and hardcoded hex codes are immediate failures.
+2. **Design Integrity:** Professional, corporate-grade UI. No generic or "vibe-coded" AI styles. Must align with Orange Group visual standards.
 3. **Visual Consistency:** Strict grid system for all padding, margins, and layout spacing. Pixel-perfect alignment is non-negotiable.
+4. **State Management:** Choose the most pragmatic tool for the scope: Max 3-level prop drilling, React Context for theme/auth, or Zustand for complex global state.
+5. **Data Fetching:** Use TanStack Query hooks. Enforce aggressive stale-time and strict cache-key management to prevent network waterfalling.
 
-4. **State Management:** Choose the most pragmatic tool: Max 3-level prop drilling, React Context, or Zustand.
+## 5. Backend & Architectural Standards
+1. **Strict Decoupling:** Infrastructure layer (SQLAlchemy models) must remain entirely isolated from the API layer (Pydantic schemas). **Never leak DB model instances to the frontend.**
+2. **Type Safety:** The use of `any` or untyped dictionaries is a failure. Use strict TS generics on the frontend and Pydantic strict mode on the backend.
+3. **Performance:** Proactively optimize DB interactions. Use `selectinload` or `joinedload` to prevent N+1 query issues. If a query requires complex filtering across relationships, optimize the join strategy immediately.
+4. **Domain-Driven Design:** Organize logic by domain (e.g., `skills/`, `projects/`, `users/`). Keep routers extremely thin; push all business logic down to dedicated service layers.
 
-5. **Data Fetching:** Use TanStack Query hooks. Ensure proper stale-time and cache-key management.
-
-
-
-# Backend & Architectural Standards
-
-1. **Strict Decoupling:** Infrastructure layer (SQLAlchemy) must remain separate from the API layer (Pydantic). Never leak DB models to the frontend. **Refer to `SCHEMA.md` for relationships.**
-
-2. **Type Safety:** `any` is a failure. Use strict TS generics and Pydantic strict mode.
-
-3. **Performance:** Optimize DB interactions using `selectinload` or `joinedload` to prevent N+1 issues.
-
-4. **Domain Driven:** Organize logic by domain (Skills, Projects, Users). Keep routers thin.
-
-
-
-# Final Quality Gate
-
-Every generation must pass a mental "PFE Defense" check. If the code cannot be justified in a technical graduation defense at Sofrecom, it is not production-ready. Focus on maintainability, modularity, and the total elimination of magic numbers/strings. If unsure about the current state of a model or endpoint, verify the `.md` manifests immediately.
+## 6. Final Quality Gate (The PFE Defense Check)
+Every output must be **objective, smart, and contextually bound** to the project's core mission.
+- If a generated solution does not directly serve the goal of "Automated Staffing and Internal Mobility," discard it.
+- If the code cannot be justified in a rigorous technical graduation defense at Sofrecom (evaluating maintainability, modularity, and memory efficiency), it is not production-ready.
+- **Total elimination of magic numbers, magic strings, and redundant logic is required.**
