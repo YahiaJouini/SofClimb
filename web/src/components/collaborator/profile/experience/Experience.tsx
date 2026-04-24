@@ -1,19 +1,18 @@
-import {
-  useCreateExperience,
-  useExperiences,
-  useUpdateExperience,
-  useDeleteExperience,
-} from "@/hooks/query/collaborator/useExperience"
-import ExperienceItem from "./ExperienceItem"
-import type { Experience } from "@/types/collaborator"
-import { useState, useMemo } from "react"
-import { ExperienceDialog } from "./ExperienceDialog"
-import SectionHeader from "../SectionHeader"
-import ProfileSectionCard from "../ProfileSectionCard"
-import StatBadge from "../StatBadge"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
-import { toast } from "sonner"
 import { ProfileSectionSkeleton } from "@/components/skeleton/ProfileSkeleton"
+import {
+    useCreateExperience,
+    useDeleteExperience,
+    useExperiences,
+    useUpdateExperience,
+} from "@/hooks/query/collaborator/useExperience"
+import type { Experience } from "@/types/collaborator"
+import { useMemo, useState } from "react"
+import ProfileSectionCard from "../ProfileSectionCard"
+import SectionHeader from "../SectionHeader"
+import StatBadge from "../StatBadge"
+import { ExperienceDialog } from "./ExperienceDialog"
+import ExperienceItem from "./ExperienceItem"
 
 export default function Experience() {
   const { data: items, isLoading, isError } = useExperiences()
@@ -84,18 +83,10 @@ export default function Experience() {
 
       <ConfirmDialog
         open={!!deletingId}
-        onOpenChange={(val) => {
-          if (!val) setDeletingId(null)
-        }}
-        onConfirm={async () => {
-          if (!deletingId) return
-          try {
-            await deleteExperience(deletingId)
-            toast.success("Experience deleted")
-          } catch (e: any) {
-            toast.error(e?.response?.data?.message || "Something went wrong.")
-          }
-        }}
+        onOpenChange={(val) => !val && setDeletingId(null)}
+        resourceName="Experience"
+        successMessage="Experience deleted"
+        onConfirm={() => deleteExperience(deletingId!)}
       />
 
       {/* LIST */}

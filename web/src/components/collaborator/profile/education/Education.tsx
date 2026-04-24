@@ -1,19 +1,18 @@
-import {
-  useCreateEducation,
-  useEducation,
-  useUpdateEducation,
-  useDeleteEducation,
-} from "@/hooks/query/collaborator/useEducation"
-import EducationItem from "./EducationItem"
-import type { Education } from "@/types/collaborator"
-import { useState, useMemo } from "react"
-import { EducationDialog } from "./EducationDialog"
-import SectionHeader from "../SectionHeader"
-import ProfileSectionCard from "../ProfileSectionCard"
-import StatBadge from "../StatBadge"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
-import { toast } from "sonner"
 import { ProfileSectionSkeleton } from "@/components/skeleton/ProfileSkeleton"
+import {
+    useCreateEducation,
+    useDeleteEducation,
+    useEducation,
+    useUpdateEducation,
+} from "@/hooks/query/collaborator/useEducation"
+import type { Education } from "@/types/collaborator"
+import { useMemo, useState } from "react"
+import ProfileSectionCard from "../ProfileSectionCard"
+import SectionHeader from "../SectionHeader"
+import StatBadge from "../StatBadge"
+import { EducationDialog } from "./EducationDialog"
+import EducationItem from "./EducationItem"
 
 export default function Education() {
   const { data: items, isLoading, isError } = useEducation()
@@ -75,18 +74,10 @@ export default function Education() {
 
       <ConfirmDialog
         open={!!deletingId}
-        onOpenChange={(val) => {
-          if (!val) setDeletingId(null)
-        }}
-        onConfirm={async () => {
-          if (!deletingId) return
-          try {
-            await deleteEducation(deletingId)
-            toast.success("Education deleted")
-          } catch (e: any) {
-            toast.error(e?.response?.data?.message || "Something went wrong.")
-          }
-        }}
+        onOpenChange={(val) => !val && setDeletingId(null)}
+        resourceName="Education"
+        successMessage="Education deleted"
+        onConfirm={() => deleteEducation(deletingId!)}
       />
 
       {/* LIST */}

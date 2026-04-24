@@ -1,22 +1,22 @@
-import { useState } from "react"
 import { useNavigate } from "@tanstack/react-router"
-import { Layers, Compass, Plus, Trash2 } from "lucide-react"
+import { Compass, Layers, Plus, Trash2 } from "lucide-react"
+import { useState } from "react"
 import { toast } from "sonner"
 
-import { Button } from "@/components/ui/button"
-import CategorySidebar from "@/components/global/CategorySidebar"
 import { CategorizedResourceLayout } from "@/components/global/CategorizedResourceLayout"
+import CategorySidebar from "@/components/global/CategorySidebar"
+import { Button } from "@/components/ui/button"
 import { BrowseGrid } from "./BrowseGrid"
 import { MySkillsTab } from "./MySkillsTab"
 
+import CategoryBreadcrumb from "@/components/global/CategoryBreadcrumb"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import {
-  useAddSkills,
-  useRemoveSkills,
+    useAddSkills,
+    useRemoveSkills,
 } from "@/hooks/query/collaborator/useCollaboratorSkills"
-import { useCollaboratorSkillsStore } from "@/store/useCollaboratorSkillsStore"
 import type { CollaboratorSkillsFiltersType } from "@/schema/filters"
-import CategoryBreadcrumb from "@/components/global/CategoryBreadcrumb"
+import { useCollaboratorSkillsStore } from "@/store/useCollaboratorSkillsStore"
 
 type Props = {
   search: CollaboratorSkillsFiltersType
@@ -198,9 +198,11 @@ export default function SkillsView({ search }: Props) {
       <ConfirmDialog
         open={deleteOpen}
         onOpenChange={setDeleteOpen}
-        title={`Remove ${Object.keys(selectedSkillsObj).length} Skill(s)?`}
+        resourceName={`${Object.keys(selectedSkillsObj).length} skills`}
+        title="Remove selected skills?"
         description="This will permanently delete the selected skills and their proficiencies from your profile."
         confirmText="Remove Skills"
+        successMessage="Skills removed successfully"
         onConfirm={handleBulkRemove}
       />
     </>

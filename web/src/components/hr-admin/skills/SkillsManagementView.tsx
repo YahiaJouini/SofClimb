@@ -1,23 +1,22 @@
-import { useState } from "react"
 import { useNavigate } from "@tanstack/react-router"
-import { Plus, Layers } from "lucide-react"
-import { toast } from "sonner"
+import { Layers, Plus } from "lucide-react"
+import { useState } from "react"
 
-import { Button } from "@/components/ui/button"
-import CategorySidebar from "@/components/global/CategorySidebar"
 import { CategorizedResourceLayout } from "@/components/global/CategorizedResourceLayout"
-import { SkillsContent } from "./SkillsContent"
-import { SkillDialog } from "./SkillDialog"
+import CategorySidebar from "@/components/global/CategorySidebar"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
+import { Button } from "@/components/ui/button"
+import { SkillDialog } from "./SkillDialog"
+import { SkillsContent } from "./SkillsContent"
 
 import {
-  useCreateSkill,
-  useUpdateSkill,
-  useDeleteSkill,
+    useCreateSkill,
+    useDeleteSkill,
+    useUpdateSkill,
 } from "@/hooks/query/hr-admin/useSkills"
 import type { SkillsFiltersType } from "@/schema/filters"
-import type { Skill } from "@/types/skill"
 import type { Category } from "@/types/category"
+import type { Skill } from "@/types/skill"
 
 type Props = { search: SkillsFiltersType }
 
@@ -127,23 +126,12 @@ export default function SkillsManagementView({ search }: Props) {
       <ConfirmDialog
         open={pendingDeleteId !== null}
         onOpenChange={(open) => !open && setPendingDeleteId(null)}
+        resourceName="Skill" // Pass the actual skill name here if you have it
         title="Delete skill?"
         description="This will permanently remove the skill from this category. This action cannot be undone."
         confirmText="Delete"
-        onConfirm={async () => {
-          if (!pendingDeleteId) return
-          const toastId = toast.loading("Deleting skill...")
-          try {
-            await deleteSkill(pendingDeleteId)
-            toast.success("Skill deleted!", { id: toastId })
-            setPendingDeleteId(null)
-          } catch (err: any) {
-            toast.error(
-              err?.response?.data?.message ?? "Failed to delete skill.",
-              { id: toastId },
-            )
-          }
-        }}
+        successMessage="Skill deleted!"
+        onConfirm={() => deleteSkill(pendingDeleteId!)}
       />
     </>
   )

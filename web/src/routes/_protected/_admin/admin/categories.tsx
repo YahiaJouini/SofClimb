@@ -91,14 +91,12 @@ function CategoriesPage() {
       <ConfirmDialog
         open={pendingDeleteId !== null}
         onOpenChange={(open) => !open && setPendingDeleteId(null)}
+        resourceName="Category"
         title="Delete category?"
         description="This will permanently remove the category. This action cannot be undone."
         confirmText="Delete"
-        onConfirm={async () => {
-          if (!pendingDeleteId) return
-          await remove.mutateAsync(pendingDeleteId)
-          setPendingDeleteId(null)
-        }}
+        successMessage="Category deleted"
+        onConfirm={() => remove.mutateAsync(pendingDeleteId!)}
       />
     </>
   )

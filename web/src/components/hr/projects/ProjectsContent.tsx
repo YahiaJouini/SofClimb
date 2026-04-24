@@ -1,6 +1,5 @@
 import { AlertCircle, Inbox, Plus } from "lucide-react"
 import { useMemo, useState } from "react"
-import { toast } from "sonner"
 
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import { DataTableLoader } from "@/components/global/DataTableLoader"
@@ -36,16 +35,6 @@ export function ProjectsContent({ search, onSearchChange }: Props) {
   const { mutateAsync: archiveProject } = useArchiveProject()
 
   // --- Handlers ---
-  const handleArchive = async () => {
-    if (!archiveId) return
-    await toast.promise(archiveProject(archiveId), {
-      loading: "Archiving project...",
-      success: "Project archived!",
-      error: (err) => err?.response?.data?.message ?? "Failed to archive",
-    })
-    setArchiveId(null)
-  }
-
   const columns = useMemo(
     () => getProjectColumns(setEditingProject, setArchiveId),
     [],
@@ -139,9 +128,12 @@ export function ProjectsContent({ search, onSearchChange }: Props) {
       <ConfirmDialog
         open={!!archiveId}
         onOpenChange={(open) => !open && setArchiveId(null)}
+        resourceName="Project"
         title="Archive Project"
         description="Are you sure? This will cancel all active roles associated with it."
-        onConfirm={handleArchive}
+        confirmText="Archive"
+        successMessage="Project archived"
+        onConfirm={() => archiveProject(archiveId!)}
       />
     </div>
   )

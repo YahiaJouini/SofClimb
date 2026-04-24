@@ -75,16 +75,16 @@ function OwnedSkillPill({
         )}
       </SkillPillBase>
 
-      <ConfirmDialog
-        open={deleteOpen}
-        onOpenChange={setDeleteOpen}
-        title={`Remove "${skill.name}"?`}
-        description="This will permanently delete this skill and its proficiency from your profile."
-        confirmText="Remove Skill"
-        onConfirm={async () => {
-          await removeSkills({ skill_ids: [id] })
-        }}
-      />
+<ConfirmDialog
+  open={deleteOpen}
+  onOpenChange={setDeleteOpen}
+  resourceName={skill.name}
+  title={`Remove "${skill.name}"?`}
+  description="This will permanently delete this skill and its proficiency from your profile."
+  confirmText="Remove Skill"
+  successMessage="Skill removed successfully"
+  onConfirm={() => removeSkills({ skill_ids: [id] })}
+/>
     </>
   )
 }
