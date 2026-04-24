@@ -20,8 +20,13 @@ function CategoriesPage() {
   const search = Route.useSearch()
   const navigate = useNavigate()
 
-  const [dialogState, setDialogState] = useState<{ mode: "create" | "edit" | null; category?: AdminCategory }>({ mode: null })
-  const [pendingDeleteId, setPendingDeleteId] = useState<AdminCategory["id"] | null>(null)
+  const [dialogState, setDialogState] = useState<{
+    mode: "create" | "edit" | null
+    category?: AdminCategory
+  }>({ mode: null })
+  const [pendingDeleteId, setPendingDeleteId] = useState<
+    AdminCategory["id"] | null
+  >(null)
 
   const { create, update, remove } = useCategoryMutations()
 
@@ -36,11 +41,11 @@ function CategoriesPage() {
       <div className="h-content-area border-border bg-card flex w-full overflow-hidden rounded-xl border shadow-sm">
         <div className="flex flex-1 flex-col overflow-hidden">
           <div className="border-border flex h-14 shrink-0 items-center border-b px-5">
-            <span className="flex-1 text-sm font-semibold tracking-tight text-foreground">
+            <span className="text-foreground flex-1 text-sm font-semibold tracking-tight">
               Categories Management
             </span>
             <Button
-              onClick={() => setDialogState({ mode: "create" })} 
+              onClick={() => setDialogState({ mode: "create" })}
               className="shadow-sm transition-all hover:shadow-md"
             >
               <Plus className="mr-2 h-4 w-4" />
@@ -91,8 +96,8 @@ function CategoriesPage() {
         confirmText="Delete"
         onConfirm={async () => {
           if (!pendingDeleteId) return
-            await remove.mutateAsync(pendingDeleteId)
-            setPendingDeleteId(null)
+          await remove.mutateAsync(pendingDeleteId)
+          setPendingDeleteId(null)
         }}
       />
     </>

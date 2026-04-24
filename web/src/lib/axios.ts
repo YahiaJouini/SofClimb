@@ -1,7 +1,7 @@
 import { useAuthStore } from "@/store/auth"
 import { ENV } from "@/config/env"
 import type { AuthResponse } from "@/types/auth"
-import axios from "axios" 
+import axios from "axios"
 
 export const authClient = axios.create({
   baseURL: ENV.API_URL,

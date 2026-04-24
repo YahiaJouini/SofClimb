@@ -9,8 +9,9 @@ repos:
 
       - id: update-components
         name: Update Components Inventory
-        entry: zsh -c "find web/src/components -name '*.tsx' > COMPONENTS.md"
+        entry: zsh -c "find web/src/components -name '*.tsx' > COMPONENTS.md && git add COMPONENTS.md"
         language: system
+        pass_filenames: false
         files: ^web/src/components/.*\.tsx$
 
       - id: update-api-spec

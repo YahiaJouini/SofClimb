@@ -6,7 +6,10 @@ export const SkillSchema = z.object({
   slug: z
     .string()
     .min(2, "Slug is required")
-    .regex(/^[a-z0-9-]+$/, "Slug must contain only lowercase letters, numbers, and hyphens"),
+    .regex(
+      /^[a-z0-9-]+$/,
+      "Slug must contain only lowercase letters, numbers, and hyphens",
+    ),
   categoryId: z.number().int().positive("Category is required"),
 }) satisfies z.ZodType<SkillCreate>
 

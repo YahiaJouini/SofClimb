@@ -28,7 +28,11 @@ export function ProfileCard({ collaborator }: ProfileCardProps) {
       </Button>
 
       <div className="h-24 w-24">
-        <UserAvatar imageUrl={collaborator.image_url} firstName={collaborator.first_name} lastName={collaborator.last_name} />
+        <UserAvatar
+          imageUrl={collaborator.image_url}
+          firstName={collaborator.first_name}
+          lastName={collaborator.last_name}
+        />
       </div>
 
       <div className="space-y-1 text-center">

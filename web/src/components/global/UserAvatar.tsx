@@ -14,8 +14,12 @@ export function UserAvatar({ imageUrl, firstName, lastName }: UserAvatarProps) {
 
   return (
     <Avatar className="h-full w-full shrink-0">
-      <AvatarImage src={getFileUrl(imageUrl)} alt={initials} className="object-cover" />
-      <AvatarFallback className="bg-primary/10 text-primary text-xs font-medium uppercase flex items-center justify-center m-auto leading-none">
+      <AvatarImage
+        src={getFileUrl(imageUrl)}
+        alt={initials}
+        className="object-cover"
+      />
+      <AvatarFallback className="bg-primary/10 text-primary m-auto flex items-center justify-center text-xs leading-none font-medium uppercase">
         {initials}
       </AvatarFallback>
     </Avatar>

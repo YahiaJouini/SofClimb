@@ -146,7 +146,7 @@ export function MySkillsTab() {
 
   return (
     <>
-      <div className="mb-16 flex-1 overflow-y-auto p-4 md:p-6">
+      <div className="mb-16">
         <div className="space-y-6">
           {Object.entries(skills).map(([category, categorySkills]) => (
             <div key={category}>

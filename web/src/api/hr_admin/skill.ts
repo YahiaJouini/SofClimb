@@ -19,7 +19,7 @@ export const createSkill = async (payload: SkillCreate): Promise<Skill> => {
 }
 
 export const updateSkill = async (
-  id: number,
+  id: Skill["id"],
   payload: SkillUpdate,
 ): Promise<Skill> => {
   const { data } = await apiClient.patch<ApiResponse<Skill>>(
@@ -29,6 +29,6 @@ export const updateSkill = async (
   return extractData(data)
 }
 
-export const deleteSkill = async (id: number): Promise<void> => {
+export const deleteSkill = async (id: Skill["id"]): Promise<void> => {
   await apiClient.delete(`/hr-admin/skills/${id}`)
 }

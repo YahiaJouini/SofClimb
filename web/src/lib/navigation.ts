@@ -27,7 +27,7 @@ export type SidebarSection =
 
 export type SidebarLink = {
   label: string
-  href: any // LinkProps["to"] 
+  href: any // LinkProps["to"]
   icon: React.ComponentType<{ className?: string }>
   section: SidebarSection
 }

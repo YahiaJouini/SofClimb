@@ -16,34 +16,50 @@ type Props = {
   onDelete: (id: AdminCategory["id"]) => void
 }
 
-export function CategoriesContent({ params, onPageChange, onEdit, onDelete }: Props) {
+export function CategoriesContent({
+  params,
+  onPageChange,
+  onEdit,
+  onDelete,
+}: Props) {
   const { data, isLoading, isError } = useAdminCategories(params)
 
   const columns = useMemo(
     () => getColumns(onEdit, onDelete),
-    [onEdit, onDelete]
+    [onEdit, onDelete],
   )
 
-  if (isLoading) return <div className="flex-1 overflow-hidden"><DataTableLoader rowCount={params.size} /></div>
-  
-  if (isError) return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-2 text-destructive">
-      <AlertCircle className="h-6 w-6" />
-      <span className="text-sm font-medium">Failed to load categories.</span>
-    </div>
-  )
+  if (isLoading)
+    return (
+      <div className="flex-1 overflow-hidden">
+        <DataTableLoader rowCount={params.size} />
+      </div>
+    )
 
-  if (!data?.items || data.items.length === 0) return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-3">
-      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted">
-        <Inbox className="h-6 w-6 text-muted-foreground" />
+  if (isError)
+    return (
+      <div className="text-destructive flex flex-1 flex-col items-center justify-center gap-2">
+        <AlertCircle className="h-6 w-6" />
+        <span className="text-sm font-medium">Failed to load categories.</span>
       </div>
-      <div className="text-center">
-        <p className="text-sm font-semibold text-foreground">No categories yet</p>
-        <p className="mt-0.5 text-xs text-muted-foreground">Add the first category.</p>
+    )
+
+  if (!data?.items || data.items.length === 0)
+    return (
+      <div className="flex flex-1 flex-col items-center justify-center gap-3">
+        <div className="bg-muted flex h-12 w-12 items-center justify-center rounded-full">
+          <Inbox className="text-muted-foreground h-6 w-6" />
+        </div>
+        <div className="text-center">
+          <p className="text-foreground text-sm font-semibold">
+            No categories yet
+          </p>
+          <p className="text-muted-foreground mt-0.5 text-xs">
+            Add the first category.
+          </p>
+        </div>
       </div>
-    </div>
-  )
+    )
 
   return (
     <div className="flex-1 overflow-hidden">

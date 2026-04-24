@@ -69,7 +69,7 @@ export function DataTable<
   data,
   total,
   page,
-  pageSize=TABLE_PAGE_SIZE,
+  pageSize = TABLE_PAGE_SIZE,
   pages,
   onPageChange,
   searchColumn,
@@ -127,7 +127,7 @@ export function DataTable<
   const hasSelection = selectedCount > 0
 
   const pageNumbers = buildPageNumbers(page, pages)
-  
+
   return (
     <div className="flex h-full flex-col">
       {/* ── Toolbar ─────────────────────────────────────────────────── */}
@@ -218,10 +218,7 @@ export function DataTable<
               >
                 {row.getVisibleCells().map((cell) => (
                   <TableCell key={cell.id}>
-                    {flexRender(
-                      cell.column.columnDef.cell,
-                      cell.getContext(),
-                    )}
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
                 ))}
               </TableRow>

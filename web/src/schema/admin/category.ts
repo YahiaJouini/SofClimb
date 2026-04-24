@@ -7,7 +7,7 @@ export const categorySchema = z.object({
     .min(2, "Slug must be at least 2 characters")
     .regex(
       /^[a-z0-9-]+$/,
-      "Slug must contain only lowercase letters, numbers, and hyphens"
+      "Slug must contain only lowercase letters, numbers, and hyphens",
     )
     .optional(),
   parent_id: z.number().nullable().optional(),
