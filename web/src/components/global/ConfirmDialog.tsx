@@ -1,4 +1,7 @@
 import { useState } from "react"
+import { toast } from "sonner"
+import { Loader2 } from "lucide-react"
+
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -10,54 +13,76 @@ import {
 } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
 
-interface ConfirmDialogProps {
+type Props = {
   open: boolean
   onOpenChange: (open: boolean) => void
-  onConfirm: () => Promise<void>
+  onConfirm: () => Promise<any>
+  resourceName: string
   title?: string
   description?: string
   confirmText?: string
   cancelText?: string
+  successMessage?: string
+  errorMessage?: string
 }
 
 export function ConfirmDialog({
   open,
   onOpenChange,
   onConfirm,
+  resourceName,
   title = "Are you absolutely sure?",
-  description = "This action cannot be undone. This will permanently delete and remove your data from our servers.",
-  confirmText = "Continue",
+  description,
+  confirmText = "Confirm",
   cancelText = "Cancel",
-}: ConfirmDialogProps) {
+  successMessage,
+  errorMessage,
+}: Props) {
   const [loading, setLoading] = useState(false)
 
   const handleConfirm = async () => {
-    try {
-      setLoading(true)
-      await onConfirm()
-      onOpenChange(false)
-    } catch (err) {
-      throw err
-    } finally {
-      setLoading(false)
-    }
+    setLoading(true)
+
+    toast.promise(onConfirm(), {
+      loading: `Processing ${resourceName}...`,
+      success: () => {
+        onOpenChange(false)
+        return successMessage ?? `${resourceName} processed successfully.`
+      },
+      error: (err) => {
+        return (
+          errorMessage ??
+          err?.response?.data?.message ??
+          `Failed to process ${resourceName}.`
+        )
+      },
+      finally: () => setLoading(false),
+    })
   }
 
   return (
-    <AlertDialog open={open} onOpenChange={!loading ? onOpenChange : undefined}>
-      <AlertDialogContent className="max-w-full">
+    <AlertDialog open={open} onOpenChange={loading ? undefined : onOpenChange}>
+      <AlertDialogContent className="sm:max-w-[425px]">
         <AlertDialogHeader>
           <AlertDialogTitle>{title}</AlertDialogTitle>
-          <AlertDialogDescription>{description}</AlertDialogDescription>
+          <AlertDialogDescription>
+            {description ??
+              `This action will affect "${resourceName}". This cannot be undone.`}
+          </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel disabled={loading}>{cancelText}</AlertDialogCancel>
           <Button
             onClick={handleConfirm}
             disabled={loading}
-            className="bg-red-500 text-white hover:bg-red-600"
+            variant="destructive"
+            className="min-w-[100px]"
           >
-            {loading ? "Loading..." : confirmText}
+            {loading ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              confirmText
+            )}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

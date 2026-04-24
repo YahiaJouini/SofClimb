@@ -185,21 +185,12 @@ export function ProjectDetailsContent({ projectId }: Props) {
           open={!!ui.assigningRole}
           onOpenChange={(open) => !open && ui.closeAll()}
           roleTitle={ui.assigningRole.title}
-          onAssign={async (collaboratorId) => {
-            const toastId = toast.loading("Assigning…")
-            try {
-              await directAssign({
-                roleId: ui.assigningRole!.id,
-                payload: { collaborator_id: collaboratorId },
-              })
-              toast.success("Collaborator assigned!", { id: toastId })
-              ui.closeAll()
-            } catch (err: any) {
-              toast.error(err?.response?.data?.message ?? "Failed to assign", {
-                id: toastId,
-              })
-            }
-          }}
+          onAssign={(collaboratorId) =>
+            directAssign({
+              roleId: ui.assigningRole!.id,
+              payload: { collaborator_id: collaboratorId },
+            })
+          }
         />
       )}
 
@@ -216,46 +207,31 @@ export function ProjectDetailsContent({ projectId }: Props) {
       <ConfirmDialog
         open={ui.cancellingRoleId !== null}
         onOpenChange={(open) => !open && ui.closeAll()}
+        resourceName="Role"
         title="Cancel this role?"
         description="The role will be marked as cancelled. This cannot be undone."
         confirmText="Cancel Role"
-        onConfirm={async () => {
-          if (!ui.cancellingRoleId) return
-          const toastId = toast.loading("Cancelling…")
-          try {
-            await cancelRole(ui.cancellingRoleId)
-            toast.success("Role cancelled", { id: toastId })
-            ui.closeAll()
-          } catch (err: any) {
-            toast.error(
-              err?.response?.data?.message ?? "Failed to cancel role",
-              { id: toastId },
-            )
-          }
-        }}
+        successMessage="Role cancelled successfully"
+        onConfirm={() => cancelRole(ui.cancellingRoleId!)}
       />
 
       <ConfirmDialog
         open={ui.showArchiveConfirm}
         onOpenChange={ui.onOpenChangeArchiveConfirm}
+        resourceName="Project"
         title="Archive project?"
         description="The project will be hidden from active views but all data will be preserved."
-        confirmText="Archive"
+        confirmText="Archive Project"
+        successMessage="Project archived successfully"
         onConfirm={async () => {
-          const toastId = toast.loading("Archiving…")
-          try {
-            await archiveProject(projectId)
-            toast.success("Project archived!", { id: toastId })
-            ui.closeAll()
-            navigate({
-              to: "/hr/projects",
-              search: (prev: any) => ({ ...prev, page: 1 }),
-            })
-          } catch (err: any) {
-            toast.error(err?.response?.data?.message ?? "Failed to archive", {
-              id: toastId,
-            })
-          }
+          // Await the mutation, close UI, and trigger navigation.
+          // ConfirmDialog handles the toast and loading state during this await.
+          await archiveProject(projectId)
+          ui.closeAll()
+          navigate({
+            to: "/hr/projects",
+            search: (prev: any) => ({ ...prev, page: 1 }),
+          })
         }}
       />
     </div>

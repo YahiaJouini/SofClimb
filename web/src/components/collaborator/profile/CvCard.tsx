@@ -155,10 +155,12 @@ export function CvCard({ collaborator }: CvCardProps) {
       <ConfirmDialog
         open={deleteOpen}
         onOpenChange={setDeleteOpen}
+        resourceName="CV"
         onConfirm={handleDelete}
         title="Remove CV?"
         description="This will permanently remove your CV. You can upload a new one anytime."
         confirmText="Remove"
+        successMessage="CV removed successfully."
       />
     </ProfileSectionCard>
   )
