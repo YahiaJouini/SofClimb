@@ -1,19 +1,18 @@
-import {
-  useCreateCertification,
-  useCertifications,
-  useUpdateCertification,
-  useDeleteCertification,
-} from "@/hooks/query/collaborator/useCertification"
-import CertificationItem from "./CertificationItem"
-import type { Certification } from "@/types/collaborator"
-import { useState, useMemo } from "react"
-import { CertificationDialog } from "./CertificationDialog"
-import SectionHeader from "../SectionHeader"
-import ProfileSectionCard from "../ProfileSectionCard"
-import StatBadge from "../StatBadge"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
-import { toast } from "sonner"
 import { ProfileSectionSkeleton } from "@/components/skeleton/ProfileSkeleton"
+import {
+    useCertifications,
+    useCreateCertification,
+    useDeleteCertification,
+    useUpdateCertification,
+} from "@/hooks/query/collaborator/useCertification"
+import type { Certification } from "@/types/collaborator"
+import { useMemo, useState } from "react"
+import ProfileSectionCard from "../ProfileSectionCard"
+import SectionHeader from "../SectionHeader"
+import StatBadge from "../StatBadge"
+import { CertificationDialog } from "./CertificationDialog"
+import CertificationItem from "./CertificationItem"
 
 export default function Certification() {
   const { data: items, isLoading, isError } = useCertifications()
@@ -75,18 +74,10 @@ export default function Certification() {
 
       <ConfirmDialog
         open={!!deletingId}
-        onOpenChange={(val) => {
-          if (!val) setDeletingId(null)
-        }}
-        onConfirm={async () => {
-          if (!deletingId) return
-          try {
-            await deleteCertification(deletingId)
-            toast.success("Certification deleted")
-          } catch (e: any) {
-            toast.error(e?.response?.data?.message || "Something went wrong.")
-          }
-        }}
+        onOpenChange={(val) => !val && setDeletingId(null)}
+        resourceName="Certification"
+        successMessage="Certification deleted"
+        onConfirm={() => deleteCertification(deletingId!)}
       />
 
       {/* LIST */}

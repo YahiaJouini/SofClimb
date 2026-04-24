@@ -1,19 +1,18 @@
+import { ConfirmDialog } from "@/components/global/ConfirmDialog"
+import { ProfileSectionSkeleton } from "@/components/skeleton/ProfileSkeleton"
 import {
   useCreateTraining,
+  useDeleteTraining,
   useTrainings,
   useUpdateTraining,
-  useDeleteTraining,
 } from "@/hooks/query/collaborator/useTraining"
-import TrainingItem from "./TrainingItem"
 import type { Training } from "@/types/collaborator"
-import { useState, useMemo } from "react"
-import { TrainingDialog } from "./TrainingDialog"
-import SectionHeader from "../SectionHeader"
+import { useMemo, useState } from "react"
 import ProfileSectionCard from "../ProfileSectionCard"
+import SectionHeader from "../SectionHeader"
 import StatBadge from "../StatBadge"
-import { ConfirmDialog } from "@/components/global/ConfirmDialog"
-import { toast } from "sonner"
-import { ProfileSectionSkeleton } from "@/components/skeleton/ProfileSkeleton"
+import { TrainingDialog } from "./TrainingDialog"
+import TrainingItem from "./TrainingItem"
 
 export default function Training() {
   const { data: items, isLoading, isError } = useTrainings()
@@ -71,18 +70,10 @@ export default function Training() {
 
       <ConfirmDialog
         open={!!deletingId}
-        onOpenChange={(val) => {
-          if (!val) setDeletingId(null)
-        }}
-        onConfirm={async () => {
-          if (!deletingId) return
-          try {
-            await deleteTraining(deletingId)
-            toast.success("Training deleted")
-          } catch (e: any) {
-            toast.error(e?.response?.data?.message || "Something went wrong.")
-          }
-        }}
+        onOpenChange={(val) => !val && setDeletingId(null)}
+        resourceName="Training"
+        successMessage="Training deleted"
+        onConfirm={() => deleteTraining(deletingId!)}
       />
 
       {/* LIST */}

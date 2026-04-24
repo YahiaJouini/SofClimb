@@ -1,4 +1,5 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
+import { toast } from "sonner"
 import { BaseDialog } from "@/components/global/BaseDialog"
 import { CollaboratorSearch } from "../CollaboratorSearch"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
@@ -9,7 +10,7 @@ type DirectAssignDialogProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
   roleTitle: string
-  onAssign: (collaboratorId: string) => Promise<void>
+  onAssign: (collaboratorId: string) => Promise<any>
 }
 
 export function DirectAssignDialog({
@@ -21,21 +22,30 @@ export function DirectAssignDialog({
   const [selected, setSelected] = useState<CollaboratorTiny | null>(null)
   const [loading, setLoading] = useState(false)
 
+  useEffect(() => {
+    if (!open) setSelected(null)
+  }, [open])
+
   const handleSubmit = async () => {
     if (!selected) return
     setLoading(true)
-    try {
-      await onAssign(selected.id)
-      onOpenChange(false)
-    } finally {
-      setLoading(false)
-    }
+
+    toast.promise(onAssign(selected.id), {
+      loading: "Assigning collaborator...",
+      success: () => {
+        onOpenChange(false)
+        return "Collaborator assigned successfully!"
+      },
+      error: (err) =>
+        err?.response?.data?.message ?? "Failed to assign collaborator.",
+      finally: () => setLoading(false),
+    })
   }
 
   return (
     <BaseDialog
       open={open}
-      onOpenChange={onOpenChange}
+      onOpenChange={loading ? () => null : onOpenChange}
       title="Direct Assignment"
       description={`Assign a collaborator to "${roleTitle}". This will immediately fulfill the role.`}
     >
@@ -57,7 +67,7 @@ export function DirectAssignDialog({
 
         <DialogFormActions
           loading={loading}
-          disabled={!selected}
+          disabled={!selected || loading}
           submitText="Assign"
           onCancel={() => onOpenChange(false)}
         />
