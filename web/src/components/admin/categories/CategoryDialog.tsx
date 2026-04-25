@@ -13,39 +13,20 @@ import {
   categorySchema,
   type CategoryCreateSchema,
 } from "@/schema/admin/category"
-import type {
-  CategoryCreate,
-  CategoryUpdate,
-  AdminCategory,
-} from "@/types/admin/category"
+import type { CategoryCreate, CategoryUpdate } from "@/types/admin/category"
+import type { ActionDialogProps } from "@/types/dialog"
+import type { Category } from "@/types/category"
 
-type CreateMode = {
-  mode: "create"
-  onCreate: (data: CategoryCreate) => Promise<any>
-  onUpdate?: never
-  defaultValues?: undefined
-}
-
-type UpdateMode = {
-  mode: "update"
-  onUpdate: (data: CategoryUpdate) => Promise<any>
-  onCreate?: never
-  defaultValues: AdminCategory
-}
-
-type CategoryDialogProps = (CreateMode | UpdateMode) & {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-}
-
-export function CategoryDialog(props: CategoryDialogProps) {
+export function CategoryDialog(
+  props: ActionDialogProps<CategoryCreate, CategoryUpdate, Category>,
+) {
   const { open, onOpenChange, mode, defaultValues } = props
   const isUpdate = mode === "update"
 
   const initialValues: CategoryCreateSchema = isUpdate
     ? {
-        slug: defaultValues.slug,
-        name: defaultValues.name,
+        slug: defaultValues.slug ?? "",
+        name: defaultValues.name ?? "",
         parent_id: defaultValues.parent_id,
       }
     : { slug: "", name: "", parent_id: null }

@@ -86,6 +86,7 @@ export function AboutCard({ collaborator }: AboutCardProps) {
       )}
 
       <EditAboutDialog
+        mode="update"
         open={aboutOpen}
         onOpenChange={setAboutOpen}
         defaultValues={collaborator}

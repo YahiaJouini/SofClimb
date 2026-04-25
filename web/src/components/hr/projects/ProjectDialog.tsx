@@ -28,12 +28,12 @@ import type { DialogModeProps } from "@/types/dialog"
 import type { ProjectCreate, ProjectUpdate } from "@/types/hr/project"
 import type { CollaboratorTiny } from "@/types/collaborator"
 
-type ProjectDialogProps = DialogModeProps<ProjectCreate, ProjectUpdate> & {
+type Props = DialogModeProps<ProjectCreate, ProjectUpdate> & {
   open: boolean
   onOpenChange: (open: boolean) => void
 }
 
-export function ProjectDialog(props: ProjectDialogProps) {
+export function ProjectDialog(props: Props) {
   const { open, onOpenChange, mode, defaultValues } = props
   const isUpdate = mode === "update"
 

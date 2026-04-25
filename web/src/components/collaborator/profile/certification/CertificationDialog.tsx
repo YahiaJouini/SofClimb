@@ -22,27 +22,15 @@ import type {
 import { BaseDialog } from "@/components/global/BaseDialog"
 import DatePickerField from "@/components/global/DatePickerField"
 import { FormSectionDivider } from "@/components/global/FormSectionDivider"
+import type { ActionDialogProps } from "@/types/dialog"
 
-type CreateMode = {
-  mode: "create"
-  onCreate: (data: CreateCertification) => Promise<Certification>
-  onUpdate?: never
-  defaultValues?: undefined
-}
-
-type UpdateMode = {
-  mode: "update"
-  onUpdate: (data: UpdateCertification) => Promise<Certification>
-  onCreate?: never
-  defaultValues: Certification
-}
-
-type CertificationDialogProps = (CreateMode | UpdateMode) & {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-}
-
-export function CertificationDialog(props: CertificationDialogProps) {
+export function CertificationDialog(
+  props: ActionDialogProps<
+    CreateCertification,
+    UpdateCertification,
+    Certification
+  >,
+) {
   const { open, onOpenChange, mode, defaultValues } = props
   const isUpdate = mode === "update"
 

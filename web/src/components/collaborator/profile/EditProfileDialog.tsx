@@ -18,20 +18,16 @@ import { uploadFile } from "@/lib/upload"
 import { getFileUrl } from "@/lib/file-url"
 import type { Collaborator } from "@/types/collaborator"
 import type { UpdateUser } from "@/types/user"
+import type { BaseDialogProps, UpdateMode } from "@/types/dialog"
 
-type EditProfileDialogProps = {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  defaultValues: Collaborator
-  onUpdate: (data: UpdateUser) => Promise<unknown>
-}
+type Props = UpdateMode<UpdateUser, Collaborator> & BaseDialogProps
 
 export function EditProfileDialog({
   open,
   onOpenChange,
   defaultValues,
   onUpdate,
-}: EditProfileDialogProps) {
+}: Props) {
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [previewImage, setPreviewImage] = useState<string | null>(null)
   const [isPublic, setIsPublic] = useState(defaultValues.is_public)

@@ -173,7 +173,7 @@ export function ProjectDetailsContent({ projectId }: Props) {
             end_date: ui.editingRole.end_date ?? undefined,
             hours_per_week: ui.editingRole.hours_per_week,
           }}
-          onUpdate={async (payload: ProjectRoleCreate) => {
+          onUpdate={async (payload) => {
             await updateRole({ roleId: ui.editingRole!.id, payload })
             ui.closeAll()
           }}

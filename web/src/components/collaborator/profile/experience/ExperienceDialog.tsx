@@ -24,27 +24,11 @@ import { BaseDialog } from "@/components/global/BaseDialog"
 import { Checkbox } from "@/components/ui/checkbox"
 import DatePickerField from "@/components/global/DatePickerField"
 import { FormSectionDivider } from "@/components/global/FormSectionDivider"
+import type { ActionDialogProps } from "@/types/dialog"
 
-type CreateMode = {
-  mode: "create"
-  onCreate: (data: CreateExperience) => Promise<Experience>
-  onUpdate?: never
-  defaultValues?: undefined
-}
-
-type UpdateMode = {
-  mode: "update"
-  onUpdate: (data: UpdateExperience) => Promise<Experience>
-  onCreate?: never
-  defaultValues: Experience
-}
-
-type ExperienceDialogProps = (CreateMode | UpdateMode) & {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-}
-
-export function ExperienceDialog(props: ExperienceDialogProps) {
+export function ExperienceDialog(
+  props: ActionDialogProps<CreateExperience, UpdateExperience, Experience>,
+) {
   const { open, onOpenChange, mode, defaultValues } = props
   const isUpdate = mode === "update"
 

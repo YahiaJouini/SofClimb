@@ -22,27 +22,11 @@ import type {
 import { BaseDialog } from "@/components/global/BaseDialog"
 import DatePickerField from "@/components/global/DatePickerField"
 import { FormSectionDivider } from "@/components/global/FormSectionDivider"
+import type { ActionDialogProps } from "@/types/dialog"
 
-type CreateMode = {
-  mode: "create"
-  onCreate: (data: CreateTraining) => Promise<Training>
-  onUpdate?: never
-  defaultValues?: undefined
-}
-
-type UpdateMode = {
-  mode: "update"
-  onUpdate: (data: UpdateTraining) => Promise<Training>
-  onCreate?: never
-  defaultValues: Training
-}
-
-type TrainingDialogProps = (CreateMode | UpdateMode) & {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-}
-
-export function TrainingDialog(props: TrainingDialogProps) {
+export function TrainingDialog(
+  props: ActionDialogProps<CreateTraining, UpdateTraining, Training>,
+) {
   const { open, onOpenChange, mode, defaultValues } = props
   const isUpdate = mode === "update"
 
