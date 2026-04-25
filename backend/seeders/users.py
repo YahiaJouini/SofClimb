@@ -5,12 +5,6 @@ import uuid
 import random
 from datetime import date
 
-current_dir = os.path.dirname(os.path.abspath(__file__))
-project_root = os.path.dirname(current_dir)
-
-if project_root not in sys.path:
-    sys.path.insert(0, project_root)
-
 from sqlalchemy.future import select
 from app.database.database import SessionLocal
 from app.database.models.user import User
@@ -24,6 +18,13 @@ from app.database.models.education import Education
 from app.database.models.enum import SystemRole, MobilityStatus
 from app.database.models.skill import Skill
 
+current_dir = os.path.dirname(os.path.abspath(__file__))
+project_root = os.path.dirname(current_dir)
+
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
+
+
 async def seed_users() -> None:
     async with SessionLocal() as session:
         print("--- Starting User Seeding ---")
@@ -32,7 +33,7 @@ async def seed_users() -> None:
         # 1. Admin User
         # ---------------------------------------------------------
         print("Creating ADMIN...")
-        admin_id = uuid.UUID('11111111-1111-1111-1111-111111111111')
+        admin_id = uuid.UUID("11111111-1111-1111-1111-111111111111")
         admin_user = User(
             id=admin_id,
             first_name="Super",
@@ -40,32 +41,29 @@ async def seed_users() -> None:
             email="admin@sofrecom.com",
             is_onboarded=True,
             system_role=SystemRole.ADMIN,
-            is_public=False
+            is_public=False,
         )
         # remove old admin if exists
-        await session.execute(select(User).where(User.email=="admin@sofrecom.com"))
+        await session.execute(select(User).where(User.email == "admin@sofrecom.com"))
         session.add(admin_user)
 
         # ---------------------------------------------------------
         # 2. HR Admin User
         # ---------------------------------------------------------
         print("Creating HR...")
-        hr_id = uuid.UUID('22222222-2222-2222-2222-222222222222')
+        hr_id = uuid.UUID("22222222-2222-2222-2222-222222222222")
         hr_user = User(
             id=hr_id,
             first_name="Human",
             last_name="Resources",
-            email="hr_admin@sofrecom.com",
+            email="hr@sofrecom.com",
             is_onboarded=True,
             system_role=SystemRole.HR,
-            is_public=False
+            is_public=False,
         )
         session.add(hr_user)
 
-        hr_profile = HR(
-            id=hr_id,
-            department="Talent Acquisition"
-        )
+        hr_profile = HR(id=hr_id, department="Talent Acquisition")
         session.add(hr_profile)
 
         # ---------------------------------------------------------
@@ -80,7 +78,7 @@ async def seed_users() -> None:
             email="collaborator@sofrecom.com",
             is_onboarded=True,
             system_role=SystemRole.COLLABORATOR,
-            is_public=True
+            is_public=True,
         )
         session.add(collab_user)
 
@@ -90,7 +88,7 @@ async def seed_users() -> None:
             years_of_experience=5,
             is_cv_public=True,
             mobility_status=MobilityStatus.OPEN,
-            manager_id=None
+            manager_id=None,
         )
         session.add(collab_profile)
 
@@ -102,7 +100,7 @@ async def seed_users() -> None:
             github_url="https://github.com/johndoe",
             street="123 Sofrecom Avenue",
             city="Paris",
-            country="France"
+            country="France",
         )
         session.add(contact_info)
 
@@ -114,7 +112,7 @@ async def seed_users() -> None:
             start_date=date(2016, 9, 1),
             end_date=date(2018, 6, 30),
             is_current=False,
-            description="Focused on Distributed Systems and Artificial Intelligence."
+            description="Focused on Distributed Systems and Artificial Intelligence.",
         )
         session.add(education)
 
@@ -128,7 +126,7 @@ async def seed_users() -> None:
             is_current=False,
             description="Developed microservices using Python and Docker.",
             company_address="Lyon",
-            company_website="https://tech-xyz.example.com"
+            company_website="https://tech-xyz.example.com",
         )
         work_exp_2 = WorkExperience(
             collaborator_id=collab_id,
@@ -139,7 +137,7 @@ async def seed_users() -> None:
             is_current=True,
             description="Leading the development of enterprise internal tools using React and FastAPI.",
             company_address="Paris",
-            company_website="https://www.sofrecom.com"
+            company_website="https://www.sofrecom.com",
         )
         session.add_all([work_exp_1, work_exp_2])
 
@@ -151,7 +149,7 @@ async def seed_users() -> None:
             issue_date=date(2023, 5, 15),
             expiration_date=None,
             credential_url="https://aws.amazon.com/certification/verify/12345",
-            document_url=None
+            document_url=None,
         )
         session.add(cert)
 
@@ -162,7 +160,7 @@ async def seed_users() -> None:
             location="Online",
             start_date=date(2024, 1, 10),
             end_date=date(2024, 2, 20),
-            description="Deep dive into React concurrency, server components, and performance optimizations."
+            description="Deep dive into React concurrency, server components, and performance optimizations.",
         )
         session.add(training)
 
@@ -176,24 +174,27 @@ async def seed_users() -> None:
 
         collab_skills = []
         for idx, skill in enumerate(skills):
-            prof_level = random.randint(1, 5) # proficiency level between 1 and 5
+            prof_level = random.randint(1, 5)  # proficiency level between 1 and 5
             collab_skills.append(
                 CollaboratorSkill(
                     collaborator_id=collab_id,
                     skill_id=skill.id,
-                    proficiency_level=prof_level
+                    proficiency_level=prof_level,
                 )
             )
-        
+
         if collab_skills:
             session.add_all(collab_skills)
             print(f"Assigned {len(collab_skills)} skills to Collaborator.")
         else:
-            print("No skills found in database. Make sure to run category_skill seeder first!")
+            print(
+                "No skills found in database. Make sure to run category_skill seeder first!"
+            )
 
         # Commit transaction
         await session.commit()
         print("--- User Seeding Complete ---")
+
 
 if __name__ == "__main__":
     asyncio.run(seed_users())

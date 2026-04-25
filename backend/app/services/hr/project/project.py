@@ -1,0 +1,269 @@
+from __future__ import annotations
+
+import uuid
+
+from fastapi import HTTPException, status
+from fastapi_pagination import Params
+from fastapi_pagination.ext.sqlalchemy import paginate
+from sqlalchemy import case, func, select
+from sqlalchemy.orm import joinedload, selectinload
+
+from app.database.models.application import ProjectApplication
+from app.database.models.collaborator import Collaborator, ProjectAssignment
+from app.database.models.enum import (
+    ApplicationStatus,
+    ProjectNeedStatus,
+    ProjectStatus,
+)
+from app.database.models.project import Project, ProjectNeedSkill, ProjectRole
+from app.schemas.auth import Claims
+from app.schemas.hr.project.crud import ProjectCreate, ProjectUpdate
+from app.schemas.hr.project.read import ProjectDetailOut, ProjectOut, ProjectRoleOut
+from app.schemas.pagination import PaginatedResponse
+from app.schemas.skill import SkillTinyOut
+from ._base import HRProjectBaseService
+
+
+class HRProjectService(HRProjectBaseService):
+    """Handles core Project CRUD operations and high-level listings."""
+
+    async def create_project(
+        self, payload: ProjectCreate, requester: Claims
+    ) -> ProjectOut:
+        lead = await self._get_collaborator_or_404(payload.lead_id)
+
+        project = Project(
+            name=payload.name,
+            description=payload.description,
+            start_date=payload.start_date,
+            end_date=payload.end_date,
+            lead_id=lead.id,
+            created_by_id=requester.user_id,
+            status=ProjectStatus.ACTIVE,
+        )
+        self.db.add(project)
+        await self.db.commit()
+        await self.db.refresh(project)
+
+        project_orm = await self._load_project_with_lead(project.id)
+
+        return ProjectOut(
+            id=project_orm.id,
+            name=project_orm.name,
+            description=project_orm.description,
+            start_date=project_orm.start_date,
+            end_date=project_orm.end_date,
+            status=project_orm.status,
+            lead=self._collaborator_tiny(project_orm.lead),
+            roles_count=0,
+            fulfilled_count=0,
+            created_at=project_orm.created_at,
+        )
+
+    async def list_projects(
+        self,
+        params: Params,
+        search: str | None = None,
+    ) -> PaginatedResponse[ProjectOut]:
+        base_filter = Project.status != ProjectStatus.ARCHIVED
+
+        if search:
+            pattern = f"%{search}%"
+            base_filter = base_filter & Project.name.ilike(pattern)
+
+        stmt = (
+            select(Project)
+            .options(
+                joinedload(Project.lead).joinedload(Collaborator.user),
+                joinedload(Project.lead).joinedload(Collaborator.current_position),
+            )
+            .where(base_filter)
+            .order_by(Project.created_at.desc())
+        )
+
+        # 1. Fetch raw page using explicit kwargs to satisfy Pyright
+        raw_page = await paginate(self.db, query=stmt, params=params)
+
+        # 2. Batch process counts to avoid N+1 queries
+        project_ids = [p.id for p in raw_page.items]
+        counts_map = {}
+
+        if project_ids:
+            counts_stmt = (
+                select(
+                    ProjectRole.project_id,
+                    func.sum(
+                        case(
+                            (ProjectRole.status != ProjectNeedStatus.CANCELLED, 1),
+                            else_=0,
+                        )
+                    ).label("roles_count"),
+                    func.sum(
+                        case(
+                            (ProjectRole.status == ProjectNeedStatus.FULFILLED, 1),
+                            else_=0,
+                        )
+                    ).label("fulfilled_count"),
+                )
+                .where(ProjectRole.project_id.in_(project_ids))
+                .group_by(ProjectRole.project_id)
+            )
+            result = await self.db.execute(counts_stmt)
+            for row in result.all():
+                counts_map[row.project_id] = {
+                    "roles": row.roles_count or 0,
+                    "fulfilled": row.fulfilled_count or 0,
+                }
+
+        # 3. Construct the list of strict Pydantic schemas
+        items = []
+        for proj in raw_page.items:
+            counts = counts_map.get(proj.id, {"roles": 0, "fulfilled": 0})
+            items.append(
+                ProjectOut(
+                    id=proj.id,
+                    name=proj.name,
+                    description=proj.description,
+                    start_date=proj.start_date,
+                    end_date=proj.end_date,
+                    status=proj.status,
+                    lead=self._collaborator_tiny(proj.lead),
+                    roles_count=counts["roles"],
+                    fulfilled_count=counts["fulfilled"],
+                    created_at=proj.created_at,
+                )
+            )
+
+        # 4. Return the boundary-safe generic representation
+        return PaginatedResponse[ProjectOut](
+            items=items,
+            total=raw_page.total,
+            page=raw_page.page,
+            size=raw_page.size,
+            pages=raw_page.pages,
+        )
+
+    async def get_project_detail(self, project_id: uuid.UUID) -> ProjectDetailOut:
+        project = await self._load_project_with_lead(project_id)
+        roles = await self._load_roles_for_project(project_id)
+
+        return ProjectDetailOut(
+            id=project.id,
+            name=project.name,
+            description=project.description,
+            start_date=project.start_date,
+            end_date=project.end_date,
+            status=project.status,
+            lead=self._collaborator_tiny(project.lead),
+            roles=roles,
+            created_at=project.created_at,
+        )
+
+    async def update_project(
+        self, project_id: uuid.UUID, payload: ProjectUpdate
+    ) -> ProjectDetailOut:
+        project = await self._load_project_with_lead(project_id)
+
+        if payload.name is not None:
+            project.name = payload.name
+        if payload.description is not None:
+            project.description = payload.description
+        if payload.start_date is not None:
+            project.start_date = payload.start_date
+        if payload.end_date is not None:
+            project.end_date = payload.end_date
+        if payload.status is not None:
+            project.status = payload.status
+        if payload.lead_id is not None:
+            await self._get_collaborator_or_404(payload.lead_id)
+            project.lead_id = payload.lead_id
+
+        await self.db.commit()
+        return await self.get_project_detail(project_id)
+
+    async def archive_project(self, project_id: uuid.UUID) -> None:
+        project = await self._load_project_with_lead(project_id)
+        project.status = ProjectStatus.ARCHIVED
+        await self.db.commit()
+
+    # --- Private Project Data Loaders ---
+
+    async def _load_project_with_lead(self, project_id: uuid.UUID) -> Project:
+        stmt = (
+            select(Project)
+            .options(
+                joinedload(Project.lead).joinedload(Collaborator.user),
+                joinedload(Project.lead).joinedload(Collaborator.current_position),
+            )
+            .where(Project.id == project_id)
+        )
+        result = await self.db.execute(stmt)
+        project = result.scalar_one_or_none()
+        if not project:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND, detail="Project not found"
+            )
+        return project
+
+    async def _load_roles_for_project(
+        self, project_id: uuid.UUID
+    ) -> list[ProjectRoleOut]:
+        stmt = (
+            select(ProjectRole)
+            .options(
+                selectinload(ProjectRole.required_skills).joinedload(
+                    ProjectNeedSkill.skill
+                ),
+                selectinload(ProjectRole.assignments)
+                .joinedload(ProjectAssignment.collaborator)
+                .joinedload(Collaborator.user),
+                selectinload(ProjectRole.assignments)
+                .joinedload(ProjectAssignment.collaborator)
+                .joinedload(Collaborator.current_position),
+            )
+            .where(
+                ProjectRole.project_id == project_id,
+                ProjectRole.status != ProjectNeedStatus.CANCELLED,
+            )
+            .order_by(ProjectRole.created_at.desc())
+        )
+        result = await self.db.execute(stmt)
+        roles = result.scalars().unique().all()
+
+        items = []
+        for role in roles:
+            app_count_stmt = (
+                select(func.count())
+                .select_from(ProjectApplication)
+                .where(
+                    ProjectApplication.project_role_id == role.id,
+                    ProjectApplication.status == ApplicationStatus.PENDING,
+                )
+            )
+            app_count = (await self.db.execute(app_count_stmt)).scalar_one()
+
+            assigned = None
+            if role.assignments:
+                assigned = self._collaborator_tiny(role.assignments[0].collaborator)
+
+            items.append(
+                ProjectRoleOut(
+                    id=role.id,
+                    title=role.title,
+                    description=role.description,
+                    skills=[
+                        SkillTinyOut(
+                            id=ns.skill.id, name=ns.skill.name, slug=ns.skill.slug
+                        )
+                        for ns in role.required_skills
+                    ],
+                    status=role.status,
+                    is_published=role.is_published,
+                    hours_per_week=role.hours_per_week,
+                    start_date=role.start_date,
+                    end_date=role.end_date,
+                    assigned_collaborator=assigned,
+                    applications_count=app_count,
+                )
+            )
+        return items

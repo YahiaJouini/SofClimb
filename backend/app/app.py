@@ -11,7 +11,7 @@ from fastapi_pagination import add_pagination
 from sqlalchemy.exc import IntegrityError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from app.api.routers.router import api_router
+from app.api.routers.routers import api_router
 from app.schemas.response import ResponseSchema
 from app.core.config import settings
 from app.api.middleware.security_headers import SecurityHeadersMiddleware
