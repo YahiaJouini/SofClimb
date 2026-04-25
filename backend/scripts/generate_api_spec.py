@@ -12,8 +12,10 @@ except ImportError:
 
 
 def generate():
-    # Paths relative to backend/scripts
-    output_path = os.path.join(os.getcwd(), "../..", "API_SPEC.md")
+    # Use absolute path resolving to the project root
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    project_root = os.path.dirname(os.path.dirname(current_dir)) # Gets /home/yahia/projects/sofclimb
+    output_path = os.path.join(project_root, "API_SPEC.md")
 
     # 2. Extract schema directly from the app instance (No server needed)
     data = app.openapi()
