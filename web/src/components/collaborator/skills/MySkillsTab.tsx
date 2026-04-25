@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Inbox, AlertCircle, Trash2, Settings2 } from "lucide-react"
-import { toast } from "sonner"
+import { toast } from "react-hot-toast"
 
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import {

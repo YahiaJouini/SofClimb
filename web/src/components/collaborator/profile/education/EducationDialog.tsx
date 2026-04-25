@@ -1,7 +1,7 @@
 import { useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { toast } from "sonner"
+import { toast } from "react-hot-toast"
 import { GraduationCap, Building2 } from "lucide-react"
 
 import { Form, FormField } from "@/components/ui/form"

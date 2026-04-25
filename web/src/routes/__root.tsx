@@ -1,6 +1,6 @@
 // routes/__root.tsx
 import { Logo } from "@/components/global/Logo"
-import { Toaster } from "@/components/ui/sonner"
+import { Toaster } from "react-hot-toast"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { initAuth } from "@/lib/initAuth"
 import QueryProvider from "@/lib/queryClient"
@@ -13,7 +13,6 @@ export const Route = createRootRoute({
       await initAuth()
     }
   },
-  // to trigger the pending state while beforeLoad is resolving.
   loader: () => {},
   pendingComponent: () => (
     <div className="bg-background flex min-h-screen w-full items-center justify-center">
@@ -27,22 +26,28 @@ export const Route = createRootRoute({
       </TooltipProvider>
       <Toaster
         position="top-center"
-        richColors
-        expand
-        closeButton
-        visibleToasts={5}
-        duration={4000}
-        gap={8}
+        gutter={12}
         toastOptions={{
-          classNames: {
-            toast:
-              "group toast group-[.toaster]:bg-background group-[.toaster]:text-foreground group-[.toaster]:border-border group-[.toaster]:shadow-lg",
-            description: "group-[.toast]:text-muted-foreground text-sm",
-            actionButton:
-              "group-[.toast]:bg-primary group-[.toast]:text-primary-foreground",
-            cancelButton:
-              "group-[.toast]:bg-muted group-[.toast]:text-muted-foreground",
-            error: "group-[.toaster]:!text-destructive",
+          duration: 4000,
+          className:
+            "bg-card/90 backdrop-blur-xl border border-border/60 text-foreground shadow-2xl rounded-xl p-4 text-base font-medium antialiased max-w-md",
+          success: {
+            iconTheme: {
+              primary: "#10b981",
+              secondary: "#ffffff",
+            },
+          },
+          error: {
+            iconTheme: {
+              primary: "#f43f5e",
+              secondary: "#ffffff",
+            },
+          },
+          loading: {
+            iconTheme: {
+              primary: "#f59e0b",
+              secondary: "rgba(245, 158, 11, 0.2)",
+            },
           },
         }}
       />
