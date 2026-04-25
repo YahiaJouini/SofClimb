@@ -102,12 +102,13 @@
 
 ---
 
-## GET `/api/v1/category/{category_slug}/skills`
-**Summary:** Get Skills By Category
+## GET `/api/v1/skills`
+**Summary:** Get Skills
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
-| category_slug | path | string | True |
+| search | query | any | False |
+| categoryId | query | any | False |
 | page | query | integer | False |
 | size | query | integer | False |
 
@@ -117,23 +118,37 @@
 
 ---
 
-## GET `/api/v1/skill`
-**Summary:** Get Skills
+## GET `/api/v1/skills/collaborator/browse`
+**Summary:** Get Collaborator Browse
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| search | query | any | False |
+| categoryId | query | any | False |
+| page | query | integer | False |
+| size | query | integer | False |
 
 **Responses:**
 - `200`: Successful Response
+- `422`: Validation Error
 
 ---
 
-## GET `/api/v1/collaborator/skills/`
+## GET `/api/v1/collaborator/skills`
 **Summary:** Get My Skills
 
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| page | query | integer | False |
+| size | query | integer | False |
+
 **Responses:**
 - `200`: Successful Response
+- `422`: Validation Error
 
 ---
 
-## POST `/api/v1/collaborator/skills/`
+## POST `/api/v1/collaborator/skills`
 **Summary:** Add Skills
 
 **Request Body (application/json):** `AddSkillsRequest`
@@ -144,7 +159,7 @@
 
 ---
 
-## DELETE `/api/v1/collaborator/skills/`
+## DELETE `/api/v1/collaborator/skills`
 **Summary:** Remove Skills
 
 **Request Body (application/json):** `RemoveSkillsRequest`
@@ -155,12 +170,12 @@
 
 ---
 
-## PATCH `/api/v1/collaborator/skills/{skill_slug}`
+## PATCH `/api/v1/collaborator/skills/{skill_id}`
 **Summary:** Update Skill Proficiency
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
-| skill_id | query | integer | True |
+| skill_id | path | integer | True |
 
 **Request Body (application/json):** `UpdateProficiencyRequest`
 
@@ -418,10 +433,25 @@
 
 ---
 
-## POST `/api/v1/admin/categories/`
-**Summary:** Create Category
+## POST `/api/v1/hr/projects/`
+**Summary:** Create Project
 
-**Request Body (application/json):** `CategoryCreate`
+**Request Body (application/json):** `ProjectCreate`
+
+**Responses:**
+- `201`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/hr/projects/`
+**Summary:** List Projects
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| search | query | any | False |
+| page | query | integer | False |
+| size | query | integer | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -429,7 +459,190 @@
 
 ---
 
-## PATCH `/api/v1/admin/categories/{category_id}`
+## GET `/api/v1/hr/projects/{project_id}`
+**Summary:** Get Project
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| project_id | path | string | True |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## PATCH `/api/v1/hr/projects/{project_id}`
+**Summary:** Update Project
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| project_id | path | string | True |
+
+**Request Body (application/json):** `ProjectUpdate`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## DELETE `/api/v1/hr/projects/{project_id}`
+**Summary:** Archive Project
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| project_id | path | string | True |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## POST `/api/v1/hr/projects/{project_id}/roles`
+**Summary:** Create Role
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| project_id | path | string | True |
+
+**Request Body (application/json):** `ProjectRoleCreate`
+
+**Responses:**
+- `201`: Successful Response
+- `422`: Validation Error
+
+---
+
+## PATCH `/api/v1/hr/projects/roles/{role_id}`
+**Summary:** Update Role
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| role_id | path | integer | True |
+
+**Request Body (application/json):** `ProjectRoleUpdate`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## DELETE `/api/v1/hr/projects/roles/{role_id}`
+**Summary:** Cancel Role
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| role_id | path | integer | True |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## PATCH `/api/v1/hr/projects/roles/{role_id}/publish`
+**Summary:** Toggle Publish
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| role_id | path | integer | True |
+
+**Request Body (application/json):** `PublishToggleRequest`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## POST `/api/v1/hr/projects/roles/{role_id}/assign`
+**Summary:** Direct Assign
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| role_id | path | integer | True |
+
+**Request Body (application/json):** `DirectAssignRequest`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/hr/projects/roles/{role_id}/applications`
+**Summary:** List Applications
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| role_id | path | integer | True |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## PATCH `/api/v1/hr/projects/applications/{application_id}/review`
+**Summary:** Review Application
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| application_id | path | integer | True |
+
+**Request Body (application/json):** `ApplicationReviewRequest`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/hr/collaborators`
+**Summary:** Search Collaborators
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| q | query | any | False |
+| page | query | integer | False |
+| size | query | integer | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/hr/categories`
+**Summary:** Get Categories
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| search | query | any | False |
+| page | query | integer | False |
+| size | query | integer | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## POST `/api/v1/hr/categories`
+**Summary:** Create Category
+
+**Request Body (application/json):** `CategoryCreate`
+
+**Responses:**
+- `201`: Successful Response
+- `422`: Validation Error
+
+---
+
+## PATCH `/api/v1/hr/categories/{category_id}`
 **Summary:** Update Category
 
 | Name | In | Type | Required |
@@ -444,51 +657,12 @@
 
 ---
 
-## DELETE `/api/v1/admin/categories/{category_id}`
+## DELETE `/api/v1/hr/categories/{category_id}`
 **Summary:** Delete Category
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | category_id | path | integer | True |
-
-**Responses:**
-- `200`: Successful Response
-- `422`: Validation Error
-
----
-
-## POST `/api/v1/hr-admin/skills/`
-**Summary:** Create Skill
-
-**Request Body (application/json):** `SkillCreate`
-
-**Responses:**
-- `200`: Successful Response
-- `422`: Validation Error
-
----
-
-## PATCH `/api/v1/hr-admin/skills/{skill_id}`
-**Summary:** Update Skill
-
-| Name | In | Type | Required |
-| --- | --- | --- | --- |
-| skill_id | path | integer | True |
-
-**Request Body (application/json):** `SkillUpdate`
-
-**Responses:**
-- `200`: Successful Response
-- `422`: Validation Error
-
----
-
-## DELETE `/api/v1/hr-admin/skills/{skill_slug}`
-**Summary:** Delete Skill
-
-| Name | In | Type | Required |
-| --- | --- | --- | --- |
-| skill_id | query | integer | True |
 
 **Responses:**
 - `200`: Successful Response
