@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
 import { useNavigate } from "@tanstack/react-router"
-import { toast } from "sonner"
+import { toast } from "react-hot-toast"
 import axios from "axios"
 
 export function UserMenu() {

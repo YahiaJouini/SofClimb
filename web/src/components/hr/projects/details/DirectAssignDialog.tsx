@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import { toast } from "sonner"
+import { toast } from "react-hot-toast"
 import { BaseDialog } from "@/components/global/BaseDialog"
 import { CollaboratorSearch } from "../CollaboratorSearch"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
@@ -27,19 +27,24 @@ export function DirectAssignDialog({
   }, [open])
 
   const handleSubmit = async () => {
-    if (!selected) return
+    if (!selected || loading) return
     setLoading(true)
 
-    toast.promise(onAssign(selected.id), {
-      loading: "Assigning collaborator...",
-      success: () => {
-        onOpenChange(false)
-        return "Collaborator assigned successfully!"
-      },
-      error: (err) =>
-        err?.response?.data?.message ?? "Failed to assign collaborator.",
-      finally: () => setLoading(false),
-    })
+    setLoading(true)
+    try {
+      await toast.promise(onAssign(selected.id), {
+        loading: "Assigning collaborator...",
+        success: "Collaborator assigned successfully!",
+        error: (err) =>
+          err?.response?.data?.message ?? "Failed to assign collaborator.",
+      })
+
+      onOpenChange(false)
+    } catch (err) {
+      console.error("Assignment failed:", err)
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (

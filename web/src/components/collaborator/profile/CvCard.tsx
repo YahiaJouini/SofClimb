@@ -10,7 +10,7 @@ import {
   useUpdateCvPrivacy,
 } from "@/hooks/query/collaborator/useCollaborator"
 import { getFileUrl } from "@/lib/file-url"
-import { toast } from "sonner"
+import { toast } from "react-hot-toast"
 import type { Collaborator } from "@/types/collaborator"
 
 type CvCardProps = {

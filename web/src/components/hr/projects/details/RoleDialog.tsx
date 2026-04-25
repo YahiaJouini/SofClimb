@@ -3,7 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useQuery } from "@tanstack/react-query"
 import { X, Briefcase } from "lucide-react"
 
-import { toast } from "sonner"
+import { toast } from "react-hot-toast"
 import { BaseDialog } from "@/components/global/BaseDialog"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
 import { Badge } from "@/components/ui/badge"

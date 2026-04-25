@@ -1,7 +1,6 @@
 import { useState } from "react"
-import { toast } from "sonner"
 import { Loader2 } from "lucide-react"
-
+import toast from "react-hot-toast"
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -42,22 +41,26 @@ export function ConfirmDialog({
 
   const handleConfirm = async () => {
     setLoading(true)
+    try {
+      await toast.promise(onConfirm(), {
+        loading: `Processing ${resourceName}...`,
+        success: () =>
+          successMessage ?? `${resourceName} processed successfully.`,
+        error: (err) => {
+          return (
+            errorMessage ??
+            err?.response?.data?.message ??
+            `Failed to process ${resourceName}.`
+          )
+        },
+      })
 
-    toast.promise(onConfirm(), {
-      loading: `Processing ${resourceName}...`,
-      success: () => {
-        onOpenChange(false)
-        return successMessage ?? `${resourceName} processed successfully.`
-      },
-      error: (err) => {
-        return (
-          errorMessage ??
-          err?.response?.data?.message ??
-          `Failed to process ${resourceName}.`
-        )
-      },
-      finally: () => setLoading(false),
-    })
+      onOpenChange(false)
+    } catch (error) {
+      console.error("ConfirmDialog Error:", error)
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
