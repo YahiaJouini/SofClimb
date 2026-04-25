@@ -1,21 +1,25 @@
+from __future__ import annotations
+
 from uuid import UUID
 
-from sqlalchemy import select, delete
+from fastapi_pagination import Page, Params
+from fastapi_pagination.ext.sqlalchemy import paginate
+from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import selectinload
+from sqlalchemy.orm import joinedload, selectinload
+
 from app.core.exceptions import (
-    SkillNotFoundException,
     SkillAlreadyAssignedException,
+    SkillNotFoundException,
 )
-from app.database.models.category import Category
 from app.database.models.collaborator import CollaboratorSkill
 from app.database.models.skill import Skill
-from app.schemas.collaborator.skills import (
+from app.schemas.collaborator.skill import (
     AddSkillsRequest,
     CategoryOut,
+    CollaboratorSkillOut,
     RemoveSkillsRequest,
     UpdateProficiencyRequest,
-    UserSkillOut,
 )
 
 
@@ -23,44 +27,39 @@ class CollaboratorSkillsService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    async def get_skills(self, user_id: UUID) -> list[UserSkillOut]:
+    async def get_skills(
+        self, user_id: UUID, params: Params
+    ) -> Page[CollaboratorSkillOut]:
         stmt = (
-            select(
-                Skill.id,
-                Skill.slug.label("skill_slug"),
-                Skill.name.label("skill_name"),
-                Category.id.label("category_id"),
-                Category.name.label("category_name"),
-                Category.slug.label("category_slug"),
-                CollaboratorSkill.proficiency_level,
-            )
-            .select_from(CollaboratorSkill)
-            .join(Skill, CollaboratorSkill.skill_id == Skill.id)
-            .join(Category, Skill.category_id == Category.id)
+            select(CollaboratorSkill)
+            .options(joinedload(CollaboratorSkill.skill).joinedload(Skill.category))
             .where(CollaboratorSkill.collaborator_id == user_id)
         )
 
-        result = await self.db.execute(stmt)
-        rows = result.all()
+        paginated = await paginate(self.db, stmt, params=params)
 
-        return [
-            UserSkillOut(
-                id=row.id,
-                slug=row.skill_slug,
-                name=row.skill_name,
-                category=CategoryOut(
-                    id=row.category_id,
-                    name=row.category_name,
-                    slug=row.category_slug,
-                ),
-                proficiency_level=row.proficiency_level,
+        items = []
+        for cs in paginated.items:
+            items.append(
+                CollaboratorSkillOut(
+                    id=cs.skill.id,
+                    slug=cs.skill.slug,
+                    name=cs.skill.name,
+                    category=CategoryOut(
+                        id=cs.skill.category.id,
+                        name=cs.skill.category.name,
+                        slug=cs.skill.category.slug,
+                    ),
+                    proficiency_level=cs.proficiency_level,
+                )
             )
-            for row in rows
-        ]
+
+        paginated.items = items
+        return paginated
 
     async def add_skills(
         self, user_id: UUID, payload: AddSkillsRequest
-    ) -> list[UserSkillOut]:
+    ) -> list[CollaboratorSkillOut]:
         skills_payload = payload.skills
         skill_ids = [s.skill_id for s in skills_payload]
 
@@ -101,12 +100,37 @@ class CollaboratorSkillsService:
         self.db.add_all(new_entries)
         await self.db.commit()
 
-        return await self.get_skills(user_id)
+        stmt = (
+            select(CollaboratorSkill)
+            .options(joinedload(CollaboratorSkill.skill).joinedload(Skill.category))
+            .where(
+                CollaboratorSkill.collaborator_id == user_id,
+                CollaboratorSkill.skill_id.in_(skill_ids),
+            )
+        )
+        result = await self.db.execute(stmt)
+        added_cs = result.scalars().all()
+
+        out = []
+        for cs in added_cs:
+            out.append(
+                CollaboratorSkillOut(
+                    id=cs.skill.id,
+                    slug=cs.skill.slug,
+                    name=cs.skill.name,
+                    category=CategoryOut(
+                        id=cs.skill.category.id,
+                        name=cs.skill.category.name,
+                        slug=cs.skill.category.slug,
+                    ),
+                    proficiency_level=cs.proficiency_level,
+                )
+            )
+        return out
 
     async def update_proficiency(
         self, user_id: UUID, skill_id: int, payload: UpdateProficiencyRequest
-    ) -> UserSkillOut:
-        # 1. Eager load the skill and category so you actually have the data
+    ) -> CollaboratorSkillOut:
         stmt = (
             select(CollaboratorSkill)
             .options(selectinload(CollaboratorSkill.skill).selectinload(Skill.category))
@@ -124,7 +148,8 @@ class CollaboratorSkillsService:
 
         cs.proficiency_level = payload.proficiency_level
         await self.db.commit()
-        return UserSkillOut(
+
+        return CollaboratorSkillOut(
             id=cs.skill.id,
             slug=cs.skill.slug,
             name=cs.skill.name,

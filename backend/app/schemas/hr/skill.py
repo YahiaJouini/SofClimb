@@ -1,5 +1,9 @@
-from pydantic import BaseModel, Field, field_validator
+from datetime import datetime
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Optional
+
+from app.schemas.category import CategoryTinyOut
+from app.schemas.user import UserTinyOut
 
 
 class SkillBase(BaseModel):
@@ -27,3 +31,16 @@ class SkillUpdate(BaseModel):
     @classmethod
     def trim_name(cls, v: str) -> Optional[str]:
         return v.strip() if v else v
+
+
+class HRSkillOut(BaseModel):
+    id: int
+    name: str
+    slug: str
+    category: CategoryTinyOut | None
+    created_at: datetime
+    updated_at: datetime | None
+    created_by: UserTinyOut | None
+    updated_by: UserTinyOut | None
+
+    model_config = ConfigDict(from_attributes=True)

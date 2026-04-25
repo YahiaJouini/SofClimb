@@ -3,14 +3,13 @@ from fastapi import APIRouter, Depends
 from app.api.dependencies.auth import require_auth
 
 from .auth import router as auth_router
-from .upload import router as upload_router
-from .user import router as user_router
+from .uploads import router as upload_router
+from .users import router as user_router
 from .collaborator import router as collaborator_router
 from .admin import router as admin_router
 from .hr import router as hr_router
-from .hr_admin import hr_admin_router
-from .category import router as category_router
-from .skill import router as skill_router
+from .categories import router as category_router
+from .skills import router as skill_router
 
 api_router = APIRouter()
 
@@ -31,4 +30,3 @@ api_router.include_router(general_auth_router)
 api_router.include_router(collaborator_router)
 api_router.include_router(admin_router)
 api_router.include_router(hr_router)
-api_router.include_router(hr_admin_router)

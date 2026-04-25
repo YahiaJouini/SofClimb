@@ -14,3 +14,9 @@ dependencies = [
     "pyjwt>=2.12.1",
     "sqlalchemy[asyncio]>=2.0.48",
 ]
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.409",
+    "ruff>=0.15.12",
+]

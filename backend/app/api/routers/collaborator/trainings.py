@@ -6,13 +6,19 @@ from app.api.dependencies.auth import require_auth
 from app.database.database import get_session
 from app.schemas.auth import Claims
 from app.schemas.response import ResponseSchema
-from app.schemas.collaborator.training import TrainingCreate, TrainingUpdate, TrainingOut
-from app.services.collaborator.trainings_service import TrainingService
+from app.schemas.collaborator.training import (
+    TrainingCreate,
+    TrainingUpdate,
+    TrainingOut,
+)
+from app.services.collaborator.trainings import TrainingService
 
 router = APIRouter()
 
+
 async def get_service(db: AsyncSession = Depends(get_session)) -> TrainingService:
     return TrainingService(db)
+
 
 @router.get("", response_model=ResponseSchema[list[TrainingOut]])
 async def get_all(
@@ -20,16 +26,25 @@ async def get_all(
     service: TrainingService = Depends(get_service),
 ):
     items = await service.get_all(claims.user_id)
-    return ResponseSchema(data=[TrainingOut.model_validate(item) for item in items], message="Trainings retrieved")
+    return ResponseSchema(
+        data=[TrainingOut.model_validate(item) for item in items],
+        message="Trainings retrieved",
+    )
 
-@router.post("", response_model=ResponseSchema[TrainingOut], status_code=status.HTTP_201_CREATED)
+
+@router.post(
+    "", response_model=ResponseSchema[TrainingOut], status_code=status.HTTP_201_CREATED
+)
 async def add_one(
     payload: TrainingCreate,
     claims: Claims = Depends(require_auth()),
     service: TrainingService = Depends(get_service),
 ):
     item = await service.add_one(claims.user_id, payload)
-    return ResponseSchema(data=TrainingOut.model_validate(item), message="Training added")
+    return ResponseSchema(
+        data=TrainingOut.model_validate(item), message="Training added"
+    )
+
 
 @router.patch("/{trn_id}", response_model=ResponseSchema[TrainingOut])
 async def update_one(
@@ -39,7 +54,10 @@ async def update_one(
     service: TrainingService = Depends(get_service),
 ):
     item = await service.update_one(claims.user_id, trn_id, payload)
-    return ResponseSchema(data=TrainingOut.model_validate(item), message="Training updated")
+    return ResponseSchema(
+        data=TrainingOut.model_validate(item), message="Training updated"
+    )
+
 
 @router.delete("/{trn_id}", response_model=ResponseSchema)
 async def delete_one(

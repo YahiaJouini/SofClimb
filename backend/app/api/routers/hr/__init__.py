@@ -1,20 +1,19 @@
 from fastapi import APIRouter, Depends
 from app.api.dependencies.auth import require_auth
+from app.api.routers.hr import categories
 from app.database.models.enum import SystemRole
-
 from .project import router as project_router
-from .collaborator_directory import router as collaborator_directory_router
+from .collaborators import router as collaborator_router
 
 router = APIRouter(
-    dependencies=[Depends(require_auth([SystemRole.HR, SystemRole.ADMIN]))],
+    dependencies=[Depends(require_auth(SystemRole.HR))],
     prefix="/hr",
 )
 
+router.include_router(project_router)
 router.include_router(
-    project_router, prefix="/projects", tags=["HR Projects"]
-)
-router.include_router(
-    collaborator_directory_router,
+    collaborator_router,
     prefix="/collaborators",
     tags=["HR Collaborator Directory"],
 )
+router.include_router(categories.router, prefix="/categories", tags=["Categories"])

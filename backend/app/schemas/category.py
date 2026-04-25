@@ -22,5 +22,10 @@ class CategoryOut(CategoryBase):
     model_config = ConfigDict(from_attributes=True)
 
 
+class CategoryTinyOut(CategoryBase):
+    id: int
+    model_config = ConfigDict(from_attributes=True)
+
+
 class CategoryTreeOut(CategoryOut):
     subcategories: List["CategoryTreeOut"] = []
