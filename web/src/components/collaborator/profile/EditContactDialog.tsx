@@ -16,20 +16,16 @@ import {
 } from "@/schema/contact-info"
 import { cleanEmptyStrings } from "@/lib/helpers"
 import type { Collaborator, UpdateContactInfo } from "@/types/collaborator"
+import type { BaseDialogProps, UpdateMode } from "@/types/dialog"
 
-type EditContactDialogProps = {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  defaultValues: Collaborator
-  onUpdate: (data: UpdateContactInfo) => Promise<unknown>
-}
+type Props = UpdateMode<UpdateContactInfo, Collaborator> & BaseDialogProps
 
 export function EditContactDialog({
   open,
   onOpenChange,
   defaultValues,
   onUpdate,
-}: EditContactDialogProps) {
+}: Props) {
   const form = useForm<ContactInfoSchemaType>({
     mode: "onSubmit",
     resolver: zodResolver(ContactInfoSchema),

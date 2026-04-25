@@ -25,20 +25,18 @@ import {
   type RoleType,
   ROLE_INITIAL_VALUES,
 } from "@/schema/hr/project"
-import type { DialogModeProps } from "@/types/dialog"
-import type { ProjectRoleCreate } from "@/types/hr/project"
+import type { BaseDialogProps, DialogModeProps } from "@/types/dialog"
+import type { ProjectRoleCreate, ProjectRoleUpdate } from "@/types/hr/project"
 import { useForm } from "react-hook-form"
 import type { SkillTiny } from "@/types/skill"
 
-type RoleDialogProps = DialogModeProps<
+type Props = DialogModeProps<
   ProjectRoleCreate,
-  ProjectRoleCreate & { skills?: SkillTiny[] }
-> & {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-}
+  ProjectRoleUpdate & { skills?: SkillTiny[] }
+> &
+  BaseDialogProps
 
-export function RoleDialog(props: RoleDialogProps) {
+export function RoleDialog(props: Props) {
   const { open, onOpenChange, mode, defaultValues } = props
   const isUpdate = mode === "update"
 
