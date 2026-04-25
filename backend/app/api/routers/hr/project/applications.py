@@ -1,0 +1,47 @@
+from fastapi import APIRouter, Depends
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.api.dependencies.auth import require_auth
+from app.database.database import get_session
+from app.database.models.enum import SystemRole
+from app.schemas.auth import Claims
+from app.schemas.hr.project.crud import ApplicationReviewRequest
+from app.schemas.hr.project.read import ApplicationOut
+from app.schemas.response import ResponseSchema
+from app.services.hr.project import HRApplicationService
+
+router = APIRouter(tags=["HR Applications"])
+
+
+async def get_application_service(
+    db: AsyncSession = Depends(get_session),
+) -> HRApplicationService:
+    return HRApplicationService(db)
+
+
+@router.get(
+    "/roles/{role_id}/applications",
+    response_model=ResponseSchema[list[ApplicationOut]],
+)
+async def list_applications(
+    role_id: int,
+    service: HRApplicationService = Depends(get_application_service),
+):
+    applications = await service.list_applications(role_id)
+    return ResponseSchema(
+        data=applications, message="Applications retrieved successfully"
+    )
+
+
+@router.patch(
+    "/applications/{application_id}/review",
+    response_model=ResponseSchema[ApplicationOut],
+)
+async def review_application(
+    application_id: int,
+    payload: ApplicationReviewRequest,
+    claims: Claims = Depends(require_auth(SystemRole.HR)),
+    service: HRApplicationService = Depends(get_application_service),
+):
+    result = await service.review_application(application_id, payload, claims)
+    return ResponseSchema(data=result, message="Application reviewed successfully")

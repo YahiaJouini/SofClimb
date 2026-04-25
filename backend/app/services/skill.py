@@ -1,69 +1,85 @@
+from __future__ import annotations
+
+from typing import Any
 from uuid import UUID
 
-from fastapi_pagination import Page, Params
+from fastapi_pagination import Params
 from fastapi_pagination.ext.sqlalchemy import paginate
-from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
-from sqlalchemy.orm import joinedload
+from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.database.models.skill import Skill
-from app.database.models.user import User
 from app.database.models.collaborator import CollaboratorSkill
-from app.schemas.collaborator.skills import UserSkillOut
+from app.database.models.skill import Skill
+from app.schemas.pagination import PaginatedResponse
 from app.schemas.skill import SkillOut
-from app.database.models.enum import SystemRole
+
 
 class SkillService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    async def get_skills(self, params: Params, categoryId: int | None = None) -> Page[SkillOut]:
-        query = select(Skill).options(joinedload(Skill.created_by), joinedload(Skill.updated_by))
-        if categoryId:
-            from app.database.models.category import Category
-            query = query.join(Skill.category).where(Category.id == categoryId)
-        return await paginate(self.db, query, params=params)
+    async def get_skills(
+        self, params: Params, search: str | None = None, category_id: int | None = None
+    ) -> PaginatedResponse[SkillOut]:
 
-    async def get_collaborator(self, user_id: UUID) -> dict[str, list[UserSkillOut]]:
-        query = (
-            select(CollaboratorSkill)
-            .options(joinedload(CollaboratorSkill.skill).joinedload(Skill.category))
-            .where(CollaboratorSkill.collaborator_id == user_id)
+        query = select(Skill)
+
+        if search:
+            query = query.where(Skill.name.ilike(f"%{search}%"))
+        if category_id:
+            query = query.where(Skill.category_id == category_id)
+
+        query = query.order_by(Skill.name.asc())
+
+        raw_page = await paginate(self.db, query=query, params=params)
+
+        return self._map_to_strict_page(raw_page)
+
+    async def get_for_collaborator_browse(
+        self,
+        user_id: UUID,
+        params: Params,
+        search: str | None = None,
+        category_id: int | None = None,
+    ) -> PaginatedResponse[SkillOut]:
+        query = select(Skill).where(
+            ~Skill.collaborators.any(CollaboratorSkill.collaborator_id == user_id)
         )
-        result = await self.db.execute(query)
-        collaborator_skills = result.scalars().all()
 
-        grouped: dict[str, list[UserSkillOut]] = {}
-        for cs in collaborator_skills:
-            cat_name = cs.skill.category.name
-            if cat_name not in grouped:
-                grouped[cat_name] = []
-            
-            grouped[cat_name].append(
-                UserSkillOut(
-                    id=cs.skill.id,
-                    slug=cs.skill.slug,
-                    name=cs.skill.name,
-                    category=cat_name,
-                    proficiency_level=cs.proficiency_level,
+        if search:
+            query = query.where(Skill.name.ilike(f"%{search}%"))
+
+        if category_id:
+            query = query.where(Skill.category_id == category_id)
+
+        query = query.order_by(Skill.name.asc())
+
+        raw_page = await paginate(self.db, query=query, params=params)
+        return self._map_to_strict_page(raw_page)
+
+    # ------------------------------------------------------------------
+    # Private mappers
+    # ------------------------------------------------------------------
+
+    def _map_to_strict_page(self, raw_page: Any) -> PaginatedResponse[SkillOut]:
+        """Maps dynamic ORM pagination into a strict Pydantic generic."""
+        items = []
+        for skill in raw_page.items:
+            items.append(
+                SkillOut(
+                    id=skill.id,
+                    slug=skill.slug,
+                    name=skill.name,
+                    category_id=skill.category_id,
+                    created_at=skill.created_at,
                 )
             )
 
-        return grouped
-
-    async def get_for_collaborator_browse(
-        self, user_id: UUID, params: Params, categoryId: int | None = None
-    ) -> Page[SkillOut]:
-        query = select(Skill).options(joinedload(Skill.created_by), joinedload(Skill.updated_by)).where(
-            ~Skill.collaborators.any(CollaboratorSkill.collaborator_id == user_id)
+        # Pyright sees this perfectly because PaginatedResponse is statically defined.
+        return PaginatedResponse[SkillOut](
+            items=items,
+            total=raw_page.total,
+            page=raw_page.page,
+            size=raw_page.size,
+            pages=raw_page.pages,
         )
-        if categoryId:
-            from app.database.models.category import Category
-            query = query.join(Skill.category).where(Category.id == categoryId)
-        
-        return await paginate(self.db, query, params=params)
-
-    async def get_hr_skills(self,params:Params) -> Page[SkillOut]:
-        query = select(Skill).options(joinedload(Skill.created_by), joinedload(Skill.updated_by)).join(Skill.created_by).where(User.system_role==SystemRole.HR)
-
-        return await paginate(self.db,query,params=params)

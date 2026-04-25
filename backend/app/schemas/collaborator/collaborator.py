@@ -5,7 +5,6 @@ from pydantic import BaseModel
 from app.database.models.enum import SystemRole, MobilityStatus
 
 
-
 class UpdateCvPrivacyRequest(BaseModel):
     is_cv_public: bool
 
@@ -64,3 +63,10 @@ class CollaboratorMeOut(BaseModel):
     city: str | None = None
     country: str | None = None
 
+
+class CollaboratorTinyOut(BaseModel):
+    id: uuid.UUID
+    email: str
+    first_name: str | None
+    last_name: str | None
+    image_url: str | None

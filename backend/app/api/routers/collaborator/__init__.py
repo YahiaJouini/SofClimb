@@ -1,14 +1,34 @@
+# app/api/routers/collaborator/__init__.py
+
 from fastapi import APIRouter, Depends
+
 from app.api.dependencies.auth import require_auth
 from app.database.models.enum import SystemRole
+from .skills import router as skills_router
+from .certifications import router as certification_router
+from .educations import router as education_router
+from .profiles import router as profile_router
+from .trainings import router as training_router
+from .work_experiences import router as work_experience_router
 
-from . import skills, certification, education, profile, training, work_experience
+router = APIRouter(
+    dependencies=[Depends(require_auth(SystemRole.COLLABORATOR))],
+    prefix="/collaborator",
+)
 
-router = APIRouter(dependencies=[Depends(require_auth(SystemRole.COLLABORATOR))], prefix="/collaborator")
-
-router.include_router(skills.router, prefix="/skills", tags=["Collaborator Skills"])
-router.include_router(certification.router, prefix="/certification", tags=["Collaborator Certification"])
-router.include_router(education.router, prefix="/education", tags=["Collaborator Education"])
-router.include_router(profile.router, prefix="/profile", tags=["Collaborator Profile"])
-router.include_router(training.router, prefix="/training", tags=["Collaborator Training"])
-router.include_router(work_experience.router, prefix="/work-experience", tags=["Collaborator Work Experience"])
+router.include_router(skills_router, prefix="/skills", tags=["Collaborator Skills"])
+router.include_router(
+    certification_router, prefix="/certification", tags=["Collaborator Certification"]
+)
+router.include_router(
+    education_router, prefix="/education", tags=["Collaborator Education"]
+)
+router.include_router(profile_router, prefix="/profile", tags=["Collaborator Profile"])
+router.include_router(
+    training_router, prefix="/training", tags=["Collaborator Training"]
+)
+router.include_router(
+    work_experience_router,
+    prefix="/work-experience",
+    tags=["Collaborator Work Experience"],
+)

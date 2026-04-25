@@ -1,7 +1,5 @@
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict
-from typing import Optional
-from .user import UserTinyOut
 
 
 class SkillOut(BaseModel):
@@ -10,7 +8,13 @@ class SkillOut(BaseModel):
     name: str
     category_id: int
     created_at: datetime
-    created_by: UserTinyOut
-    updated_by: Optional[UserTinyOut] = None
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class SkillTinyOut(BaseModel):
+    id: int
+    name: str
+    slug: str
 
     model_config = ConfigDict(from_attributes=True)

@@ -7,7 +7,7 @@ class CategoryOut(BaseModel):
     slug: str
 
 
-class UserSkillOut(BaseModel):
+class CollaboratorSkillOut(BaseModel):
     id: int
     slug: str
     name: str

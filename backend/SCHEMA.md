@@ -163,6 +163,7 @@
 | created_by_id | UUID | False | False | users.id |
 | updated_by_id | UUID | True | False | users.id |
 | created_at | TIMESTAMP | False | False |  |
+| updated_at | TIMESTAMP | False | False |  |
 | category_id | INTEGER | False | False | categories.id |
 
 ## trainings
