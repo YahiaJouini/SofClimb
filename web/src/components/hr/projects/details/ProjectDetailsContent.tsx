@@ -1,5 +1,5 @@
 import { ArrowLeft, Calendar } from "lucide-react"
-import { toast } from "sonner"
+import { toast } from "react-hot-toast"
 import { useNavigate } from "@tanstack/react-router"
 
 import { Button } from "@/components/ui/button"

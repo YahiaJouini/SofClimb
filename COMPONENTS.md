@@ -64,7 +64,6 @@ web/src/components/ui/popover.tsx
 web/src/components/ui/separator.tsx
 web/src/components/ui/sheet.tsx
 web/src/components/ui/sidebar.tsx
-web/src/components/ui/sonner.tsx
 web/src/components/ui/switch.tsx
 web/src/components/ui/tooltip.tsx
 web/src/components/ui/select.tsx

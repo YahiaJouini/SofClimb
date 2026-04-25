@@ -1,7 +1,7 @@
 import { useNavigate } from "@tanstack/react-router"
 import { Compass, Layers, Plus, Trash2 } from "lucide-react"
 import { useState } from "react"
-import { toast } from "sonner"
+import { toast } from "react-hot-toast"
 
 import { CategorizedResourceLayout } from "@/components/global/CategorizedResourceLayout"
 import CategorySidebar from "@/components/global/CategorySidebar"
