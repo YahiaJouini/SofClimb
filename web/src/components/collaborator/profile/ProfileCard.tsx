@@ -57,6 +57,7 @@ export function ProfileCard({ collaborator }: ProfileCardProps) {
       </Badge>
 
       <EditProfileDialog
+        mode="update"
         open={profileOpen}
         onOpenChange={setProfileOpen}
         defaultValues={collaborator}

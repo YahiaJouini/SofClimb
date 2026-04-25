@@ -213,9 +213,3 @@ input:-webkit-autofill {
   -webkit-box-shadow: 0 0 0px 1000px hsl(var(--background)) inset;
   -webkit-text-fill-color: hsl(var(--foreground));
 }
-
-[data-sonner-toast][data-type="loading"] {
-  background: hsl(var(--popover)) !important;
-  color: hsl(var(--popover-foreground)) !important;
-  border: 1px solid hsl(var(--border)) !important;
-}

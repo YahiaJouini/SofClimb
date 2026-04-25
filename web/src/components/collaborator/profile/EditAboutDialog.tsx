@@ -34,20 +34,17 @@ import type {
   UpdateCollaboratorProfile,
 } from "@/types/collaborator"
 import { MobilityStatus, MOBILITY_STATUS_LABELS } from "@/types/collaborator"
+import type { BaseDialogProps, UpdateMode } from "@/types/dialog"
 
-type EditAboutDialogProps = {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  defaultValues: Collaborator
-  onUpdate: (data: UpdateCollaboratorProfile) => Promise<unknown>
-}
+type Props = UpdateMode<UpdateCollaboratorProfile, Collaborator> &
+  BaseDialogProps
 
 export function EditAboutDialog({
   open,
   onOpenChange,
   defaultValues,
   onUpdate,
-}: EditAboutDialogProps) {
+}: Props) {
   const form = useForm<CollaboratorProfileSchemaType>({
     mode: "onSubmit",
     resolver: zodResolver(CollaboratorProfileSchema),

@@ -9,45 +9,39 @@ import { DialogFormActions } from "@/components/global/DialogFormActions"
 import { BaseDialog } from "@/components/global/BaseDialog"
 import { cleanEmptyStrings, generateSlug } from "@/lib/helpers"
 
-import { SkillSchema, type SkillFormValues } from "@/schema/skill"
 import type { SkillCreate, SkillUpdate } from "@/types/hr-admin/skill"
-import type { Skill } from "@/types/skill"
 import type { Category } from "@/types/category"
+import type { BaseDialogProps, CreateMode, UpdateMode } from "@/types/dialog"
+import type { Skill } from "@/types/skill"
+import { SkillCreateSchema, type SkillFormValues } from "@/schema/skill"
 
-type CreateMode = {
-  mode: "create"
-  activeCategoryId: Category["id"]
-  onCreate: (data: SkillCreate) => Promise<any>
-  onUpdate?: never
-  defaultValues?: undefined
-}
+type Props = BaseDialogProps &
+  (
+    | (CreateMode<SkillCreate> & { activeCategoryId: Category["id"] })
+    | UpdateMode<SkillUpdate, Skill>
+  )
 
-type UpdateMode = {
-  mode: "update"
-  onUpdate: (data: SkillUpdate) => Promise<any>
-  onCreate?: never
-  defaultValues: Skill
-}
+export function SkillDialog(props: Props) {
+  const { open, onOpenChange } = props
+  const isUpdate = props.mode === "update"
 
-type SkillDialogProps = (CreateMode | UpdateMode) & {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-}
+  let initialValues: SkillFormValues
+  if (props.mode === "update") {
+    initialValues = {
+      slug: props.defaultValues.slug ?? "",
+      name: props.defaultValues.name ?? "",
+      categoryId: props.defaultValues.categoryId ?? 0,
+    }
+  } else {
+    initialValues = {
+      slug: "",
+      name: "",
+      categoryId: props.activeCategoryId,
+    }
+  }
 
-export function SkillDialog(props: SkillDialogProps) {
-  const { open, onOpenChange, mode, defaultValues } = props
-  const isUpdate = mode === "update"
-
-  const initialValues: SkillFormValues = isUpdate
-    ? {
-        slug: defaultValues.slug,
-        name: defaultValues.name,
-        categoryId: defaultValues.categoryId,
-      }
-    : { slug: "", name: "", categoryId: props.activeCategoryId }
-
-  const form = useForm<SkillFormValues>({
-    resolver: zodResolver(SkillSchema),
+  const form = useForm({
+    resolver: zodResolver(SkillCreateSchema),
     defaultValues: initialValues,
   })
 

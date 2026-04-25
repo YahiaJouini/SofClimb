@@ -67,6 +67,7 @@ export function ContactCard({ collaborator }: ContactCardProps) {
       </div>
 
       <EditContactDialog
+        mode="update"
         open={contactOpen}
         onOpenChange={setContactOpen}
         defaultValues={collaborator}
