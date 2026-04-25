@@ -33,7 +33,7 @@ def get_column_type(column):
 
 
 def generate():
-    output_path = os.path.join(project_root, "SCHEMA.md")
+    output_path = os.path.join(project_root, "..", "SCHEMA.md")
 
     with open(output_path, "w") as f:
         f.write("# Sofclimb Database Schema\n\n")
