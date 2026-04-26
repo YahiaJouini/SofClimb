@@ -1,16 +1,16 @@
 import { useState, useEffect } from "react"
 import { toast } from "react-hot-toast"
 import { BaseDialog } from "@/components/global/BaseDialog"
-import { CollaboratorSearch } from "../CollaboratorSearch"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
 import { Label } from "@/components/ui/label"
-import type { CollaboratorTiny } from "@/types/collaborator"
+import type { Collaborator, CollaboratorTiny } from "@/types/collaborator"
+import { CollaboratorSelect } from "../CollaboratorSelect"
 
 type DirectAssignDialogProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
   roleTitle: string
-  onAssign: (collaboratorId: string) => Promise<any>
+  onAssign: (collaboratorId: Collaborator["id"]) => Promise<any>
 }
 
 export function DirectAssignDialog({
@@ -59,15 +59,16 @@ export function DirectAssignDialog({
           e.preventDefault()
           handleSubmit()
         }}
-        className="flex flex-1 flex-col gap-4"
+        className="flex flex-1 flex-col gap-6"
       >
-        <div className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-2">
           <Label className="text-sm font-medium">Select Collaborator</Label>
-          <CollaboratorSearch
-            onSelect={setSelected}
-            selectedCollaborator={selected}
-            onClear={() => setSelected(null)}
-          />
+          <CollaboratorSelect value={selected} onChange={setSelected} />
+          {!selected && !loading && (
+            <p className="text-muted-foreground text-[12px]">
+              Please choose a team member to proceed.
+            </p>
+          )}
         </div>
 
         <DialogFormActions
