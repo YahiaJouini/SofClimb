@@ -8,8 +8,12 @@ import { XCircle } from "lucide-react"
 
 const APPLICATION_STATUS_LABELS: Record<string, string> = {
   PENDING: "Pending",
+  REVIEWING: "Reviewing",
+  INTERVIEWING: "Interviewing",
+  OFFER_EXTENDED: "Offer Extended",
   ACCEPTED: "Accepted",
   REJECTED: "Rejected",
+  WITHDRAWN: "Withdrawn",
 }
 
 export function getApplicationColumns(
@@ -56,12 +60,19 @@ export function getApplicationColumns(
         const status = row.original.status
         return (
           <TableCell>
-            <Badge
-              variant={APPLICATION_STATUS_VARIANT[status] ?? "outline"}
-              className="text-xs font-semibold"
-            >
-              {APPLICATION_STATUS_LABELS[status] ?? status}
-            </Badge>
+            <div className="flex flex-col items-start gap-1">
+              <Badge
+                variant={APPLICATION_STATUS_VARIANT[status] ?? "outline"}
+                className="text-xs font-semibold"
+              >
+                {APPLICATION_STATUS_LABELS[status] ?? status}
+              </Badge>
+              {status === "REJECTED" && row.original.rejection_reason && (
+                <span className="text-[10px] text-destructive max-w-[150px] truncate" title={row.original.rejection_reason}>
+                  Reason: {row.original.rejection_reason.replace("_", " ")}
+                </span>
+              )}
+            </div>
           </TableCell>
         )
       },

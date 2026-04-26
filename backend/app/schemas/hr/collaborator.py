@@ -1,8 +1,27 @@
 from pydantic import ConfigDict
 
-from app.schemas.collaborator.collaborator import CollaboratorTinyOut as BaseOut
+from app.schemas.collaborator.collaborator import (
+    CollaboratorTinyOut as BaseOut,
+    CollaboratorMeOut,
+)
+from app.schemas.collaborator.skill import CollaboratorSkillOut
+from app.schemas.collaborator.work_experience import WorkExperienceOut
+from app.schemas.collaborator.education import EducationOut
+from app.schemas.collaborator.certification import CertificationOut
 
 
 class CollaboratorTinyOut(BaseOut):
     current_position_title: str | None = None
+    model_config = ConfigDict(from_attributes=True)
+
+
+class CollaboratorProfileOut(CollaboratorMeOut):
+    """Full profile returned to HR when clicking on a candidate in the staffing funnel."""
+    
+    current_position_title: str | None = None
+    skills: list[CollaboratorSkillOut] = []
+    work_experiences: list[WorkExperienceOut] = []
+    educations: list[EducationOut] = []
+    certifications: list[CertificationOut] = []
+
     model_config = ConfigDict(from_attributes=True)

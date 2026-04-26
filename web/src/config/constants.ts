@@ -34,9 +34,33 @@ export const APPLICATION_STATUS_VARIANT: Record<
   "default" | "secondary" | "destructive" | "outline"
 > = {
   PENDING: "outline",
+  REVIEWING: "secondary",
+  INTERVIEWING: "secondary",
+  OFFER_EXTENDED: "default",
   ACCEPTED: "default",
   REJECTED: "destructive",
+  WITHDRAWN: "outline",
 }
+
+export const APPLICATION_STATUS_LABELS: Record<string, string> = {
+  PENDING: "Pending",
+  REVIEWING: "Reviewing",
+  INTERVIEWING: "Interviewing",
+  OFFER_EXTENDED: "Offer Extended",
+  ACCEPTED: "Accepted",
+  REJECTED: "Rejected",
+  WITHDRAWN: "Withdrawn",
+}
+
+export const APPLICATION_STATUS_ORDER: string[] = [
+  "PENDING",
+  "REVIEWING",
+  "INTERVIEWING",
+  "OFFER_EXTENDED",
+  "ACCEPTED",
+  "REJECTED",
+  "WITHDRAWN",
+]
 
 export const PROFICIENCY_LEVELS: Record<number, string> = {
   1: "Beginner",

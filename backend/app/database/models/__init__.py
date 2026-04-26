@@ -4,7 +4,7 @@ from .skill import Skill
 from .category import Category
 from .project import Project, ProjectRole, ProjectNeedSkill
 from .collaborator import Collaborator, CollaboratorSkill, CollaboratorPosition, ProjectAssignment
-from .application import ProjectApplication
+from .application import ProjectApplication, ProjectApplicationHistory
 from .contact_info import ContactInformation
 from .work_experience import WorkExperience
 from .education import Education
@@ -22,6 +22,7 @@ __all__ = [
     "ProjectRole",
     "ProjectNeedSkill",
     "ProjectApplication",
+    "ProjectApplicationHistory",
     "Collaborator",
     "CollaboratorSkill",
     "CollaboratorPosition",
@@ -34,3 +35,4 @@ __all__ = [
     "OTP",
     "HR",
 ]
+

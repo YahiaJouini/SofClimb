@@ -27,6 +27,22 @@ class ProjectNeedStatus(str, enum.Enum):
 
 
 class ApplicationStatus(str, enum.Enum):
+    """Full staffing pipeline status for a project application."""
+
     PENDING = "PENDING"
+    REVIEWING = "REVIEWING"
+    INTERVIEWING = "INTERVIEWING"
+    OFFER_EXTENDED = "OFFER_EXTENDED"
     ACCEPTED = "ACCEPTED"
     REJECTED = "REJECTED"
+    WITHDRAWN = "WITHDRAWN"
+
+
+class RejectionCategory(str, enum.Enum):
+    """Categorized reason used when HR rejects an application."""
+
+    SKILL_MISMATCH = "SKILL_MISMATCH"
+    CAPACITY_ISSUE = "CAPACITY_ISSUE"
+    PROFILE_INCOMPLETE = "PROFILE_INCOMPLETE"
+    POSITION_FILLED = "POSITION_FILLED"
+    OTHER = "OTHER"

@@ -58,6 +58,22 @@ class ApplicationOut(BaseModel):
     status: ApplicationStatus
     applied_at: datetime
     reviewed_at: datetime | None
+    rejection_reason: str | None = None
+    internal_notes: str | None = None
+    role_title: str | None = None
+    role_id: int | None = None
+    project_name: str | None = None
+    project_id: uuid.UUID | None = None
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class ApplicationHistoryOut(BaseModel):
+    id: int
+    changed_by_id: uuid.UUID | None
+    changed_at: datetime
+    old_status: ApplicationStatus | None
+    new_status: ApplicationStatus
 
     model_config = ConfigDict(from_attributes=True)
 

@@ -1,11 +1,11 @@
 import { useNavigate } from "@tanstack/react-router"
-import { ArrowLeft, BarChart3 } from "lucide-react"
+import { Briefcase } from "lucide-react"
+import { PageHeader } from "@/components/global/PageHeader"
 import { toast } from "react-hot-toast"
 
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
-import { Button } from "@/components/ui/button"
 
-import { ApplicationsDrawer } from "./ApplicationsDrawer"
+import { ApplicationsDialog } from "./ApplicationsDialog"
 import { DirectAssignDialog } from "./DirectAssignDialog"
 import { ProjectDetailHeader } from "./ProjectDetailHeader"
 import { ProjectRolesList } from "./ProjectRolesList"
@@ -61,39 +61,12 @@ export function ProjectDetailsContent({ projectId }: Props) {
 
   return (
     <div className="h-content-area custom-scrollbar flex flex-col gap-6 overflow-y-auto p-6 pr-2">
-      {/* Back Button & Title Header */}
-      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-        <div className="flex items-center gap-4">
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={() =>
-              navigate({
-                to: "/hr/projects",
-                search: (prev: any) => ({ ...prev, page: 1 }),
-              })
-            }
-            className="hover:bg-muted h-10 w-10 rounded-xl"
-          >
-            <ArrowLeft className="h-4 w-4" />
-          </Button>
-          <div>
-            <h1 className="text-foreground line-clamp-1 text-2xl font-bold sm:text-3xl">
-              {project.name}
-            </h1>
-            <div className="text-muted-foreground mt-1 flex items-center gap-2 text-sm">
-              <div className="flex items-center gap-1.5">
-                <BarChart3 className="h-4 w-4" />
-                <span className="font-medium">
-                  {staffingPercentage}% Staffed
-                </span>
-              </div>
-              <span>•</span>
-              <span>{project.roles_count} Roles</span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <PageHeader
+        title={project.name}
+        showBack={true}
+        icon={Briefcase}
+        description={`${staffingPercentage}% Staffed • ${project.roles_count} Roles`}
+      />
 
       {/* Progress Bar */}
       {project.roles_count > 0 && (
@@ -208,7 +181,7 @@ export function ProjectDetailsContent({ projectId }: Props) {
       )}
 
       {ui.viewingAppsRole && (
-        <ApplicationsDrawer
+        <ApplicationsDialog
           open={!!ui.viewingAppsRole}
           onOpenChange={(open) => !open && ui.closeAll()}
           roleId={ui.viewingAppsRole.id}
