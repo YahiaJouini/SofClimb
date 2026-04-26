@@ -5,15 +5,15 @@ import { DataTable } from "@/components/ui/data-table"
 import { DataTableLoader } from "@/components/global/DataTableLoader"
 import { getColumns } from "./columns"
 
-import { useAdminCategories } from "@/hooks/query/admin/useAdminCategory"
-import type { AdminCategory } from "@/types/admin/category"
+import { useAdminCategories } from "@/hooks/query/admin/useHRCategory"
+import type { HRCategory } from "@/types/hr/category"
 import type { FiltersType } from "@/schema/filters"
 
 type Props = {
   params: FiltersType
   onPageChange: (page: number) => void
-  onEdit: (category: AdminCategory) => void
-  onDelete: (id: AdminCategory["id"]) => void
+  onEdit: (category: HRCategory) => void
+  onDelete: (id: HRCategory["id"]) => void
 }
 
 export function CategoriesContent({

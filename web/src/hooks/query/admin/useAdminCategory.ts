@@ -1,5 +1,5 @@
 import { useQuery, keepPreviousData } from "@tanstack/react-query"
-import { categoryKeys, getAdminCategories } from "@/api/admin/category"
+import { categoryKeys, getAdminCategories } from "@/api/hr/category"
 import type { FiltersType } from "@/schema/filters"
 
 export const useAdminCategories = (params: FiltersType) => {
