@@ -5,20 +5,27 @@ import type {
   AddSkillsPayload,
   UpdateProficiencyPayload,
 } from "@/types/collaborator/collaborator-skill"
-import type { ApiResponse, QueryKeyFactory } from "@/types/global"
+import type {
+  ApiResponse,
+  Paginated,
+  PaginationParams,
+  QueryKeyFactory,
+} from "@/types/global"
 
-export const collaboratorSkillKeys: QueryKeyFactory<string> = {
+export const collaboratorSkillKeys: QueryKeyFactory<number> = {
   all: ["collaborator-skills"] as const,
   list: (params?: unknown) =>
     [...collaboratorSkillKeys.all, "list", params] as const,
-  detail: (slug: string) =>
-    [...collaboratorSkillKeys.all, "detail", slug] as const,
+  detail: (skillId: number) =>
+    [...collaboratorSkillKeys.all, "detail", skillId] as const,
 }
 
-export const getMySkills = async (): Promise<CollaboratorSkill[]> => {
-  const { data } = await apiClient.get<ApiResponse<CollaboratorSkill[]>>(
-    "/collaborator/skills",
-  )
+export const getMySkills = async (
+  params?: PaginationParams,
+): Promise<Paginated<CollaboratorSkill>> => {
+  const { data } = await apiClient.get<
+    ApiResponse<Paginated<CollaboratorSkill>>
+  >("/collaborator/skills", { params })
   return extractData(data)
 }
 
@@ -33,18 +40,15 @@ export const addSkills = async (
 }
 
 export const updateProficiency = async ({
-  slug,
   skillId,
   payload,
 }: {
-  slug: string
   skillId: number
   payload: UpdateProficiencyPayload
 }): Promise<CollaboratorSkill> => {
   const { data } = await apiClient.patch<ApiResponse<CollaboratorSkill>>(
-    `/collaborator/skills${slug}`,
+    `/collaborator/skills/${skillId}`,
     payload,
-    { params: { skill_id: skillId } },
   )
   return extractData(data)
 }

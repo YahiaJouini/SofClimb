@@ -12,7 +12,6 @@ import {
   ListChecks,
   Settings,
   Layers,
-  ShieldCheck,
 } from "lucide-react"
 
 export type SidebarSection =
@@ -86,8 +85,14 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
     },
     {
       label: "Collaborators",
-      href: "/hr/collaborators",
+      href: "/hr/users",
       icon: Users,
+      section: "Workforce",
+    },
+    {
+      label: "Categories",
+      href: "/hr/categories",
+      icon: Layers,
       section: "Workforce",
     },
     {
@@ -127,42 +132,5 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
       section: "Account",
     },
   ],
-  ADMIN: [
-    {
-      label: "System Overview",
-      href: "/admin/overview",
-      icon: LayoutDashboard,
-      section: "Workspace",
-    },
-    {
-      label: "User Management",
-      href: "/admin/users",
-      icon: Users,
-      section: "System Governance",
-    },
-    {
-      label: "Role Audit",
-      href: "/admin/roles",
-      icon: ShieldCheck,
-      section: "System Governance",
-    },
-    {
-      label: "Category Management",
-      href: "/hr/categories",
-      icon: Layers,
-      section: "Master Data",
-    },
-    {
-      label: "Global Skills List",
-      href: "/admin/skills",
-      icon: ListChecks,
-      section: "Master Data",
-    },
-    {
-      label: "System Settings",
-      href: "/admin/settings",
-      icon: Settings,
-      section: "Account",
-    },
-  ],
+  ADMIN: [],
 }

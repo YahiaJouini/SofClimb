@@ -4,14 +4,14 @@ import { Plus } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
-import { useCategoryMutations } from "@/hooks/mutations/admin/useCategoryMutations"
+import { useCategoryMutations } from "@/hooks/mutations/hr/useCategoryMutations"
 import { filtersSchema } from "@/schema/filters"
 
 import { CategoriesContent } from "@/components/hr/categories/CategoriesContent"
 import { CategoryDialog } from "@/components/hr/categories/CategoryDialog"
 import type { HRCategory } from "@/types/hr/category"
 
-export const Route = createFileRoute("/_protected/_admin/hr/categories")({
+export const Route = createFileRoute("/_protected/_hr/hr/categories")({
   validateSearch: (search) => filtersSchema.parse(search),
   component: CategoriesPage,
 })

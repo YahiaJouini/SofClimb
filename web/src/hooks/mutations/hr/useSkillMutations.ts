@@ -3,11 +3,10 @@ import {
   createSkill,
   updateSkill,
   deleteSkill,
-  skillKeys,
+  hrSkillKeys,
 } from "@/api/hr/skill"
 import { categoryKeys } from "@/api/category"
 import type { SkillCreate, SkillUpdate } from "@/types/hr/skill"
-import type { Skill } from "@/types/skill"
 
 export const useCreateSkill = () => {
   const queryClient = useQueryClient()
@@ -15,8 +14,7 @@ export const useCreateSkill = () => {
   return useMutation({
     mutationFn: (payload: SkillCreate) => createSkill(payload),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: skillKeys.all })
-      // refresh category counts in sidebar
+      queryClient.invalidateQueries({ queryKey: hrSkillKeys.all })
       queryClient.invalidateQueries({ queryKey: categoryKeys.all })
     },
   })
@@ -26,11 +24,11 @@ export const useUpdateSkill = () => {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: ({ id, payload }: { id: Skill["id"]; payload: SkillUpdate }) =>
+    mutationFn: ({ id, payload }: { id: number; payload: SkillUpdate }) =>
       updateSkill(id, payload),
     onSuccess: (_, { id }) => {
-      queryClient.invalidateQueries({ queryKey: skillKeys.all })
-      queryClient.invalidateQueries({ queryKey: skillKeys.detail(id) })
+      queryClient.invalidateQueries({ queryKey: hrSkillKeys.all })
+      queryClient.invalidateQueries({ queryKey: hrSkillKeys.detail(id) })
     },
   })
 }
@@ -39,10 +37,9 @@ export const useDeleteSkill = () => {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: (id: Skill["id"]) => deleteSkill(id),
+    mutationFn: (id: number) => deleteSkill(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: skillKeys.all })
-      // decrement counts in sidebar
+      queryClient.invalidateQueries({ queryKey: hrSkillKeys.all })
       queryClient.invalidateQueries({ queryKey: categoryKeys.all })
     },
   })

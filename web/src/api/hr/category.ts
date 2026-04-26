@@ -1,4 +1,4 @@
-import apiClient, { authClient } from "@/lib/axios"
+import apiClient from "@/lib/axios"
 import { extractData } from "@/lib/helpers"
 import type { ApiResponse, Paginated, QueryKeyFactory } from "@/types/global"
 import type {
@@ -6,7 +6,6 @@ import type {
   CategoryUpdate,
   HRCategory,
 } from "@/types/hr/category"
-import type { Category } from "@/types/category"
 import type { FiltersType } from "@/schema/filters"
 
 export const categoryKeys: QueryKeyFactory<number> = {
@@ -15,7 +14,7 @@ export const categoryKeys: QueryKeyFactory<number> = {
   detail: (id: number) => [...categoryKeys.all, id],
 }
 
-export async function getCategories(
+export async function getHRCategories(
   params: FiltersType,
 ): Promise<Paginated<HRCategory>> {
   const { data } = await apiClient.get<ApiResponse<Paginated<HRCategory>>>(
@@ -29,8 +28,8 @@ export async function getCategories(
 
 export const createCategory = async (
   payload: CategoryCreate,
-): Promise<Category> => {
-  const { data } = await authClient.post<ApiResponse<Category>>(
+): Promise<HRCategory> => {
+  const { data } = await apiClient.post<ApiResponse<HRCategory>>(
     "/hr/categories",
     payload,
   )
@@ -40,8 +39,8 @@ export const createCategory = async (
 export const updateCategory = async (
   id: number,
   payload: CategoryUpdate,
-): Promise<Category> => {
-  const { data } = await apiClient.patch<ApiResponse<Category>>(
+): Promise<HRCategory> => {
+  const { data } = await apiClient.patch<ApiResponse<HRCategory>>(
     `/hr/categories/${id}`,
     payload,
   )
@@ -49,5 +48,5 @@ export const updateCategory = async (
 }
 
 export const deleteCategory = async (id: number): Promise<void> => {
-  await authClient.delete(`/hr/categories/${id}`)
+  await apiClient.delete(`/hr/categories/${id}`)
 }
