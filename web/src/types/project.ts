@@ -4,7 +4,21 @@ import type { SkillTiny } from "./skill"
 
 export type ProjectStatus = "ACTIVE" | "COMPLETED" | "ARCHIVED"
 export type ProjectRoleStatus = "DRAFT" | "OPEN" | "FULFILLED" | "CANCELLED"
-export type ApplicationStatus = "PENDING" | "ACCEPTED" | "REJECTED"
+export type ApplicationStatus =
+  | "PENDING"
+  | "REVIEWING"
+  | "INTERVIEWING"
+  | "OFFER_EXTENDED"
+  | "ACCEPTED"
+  | "REJECTED"
+  | "WITHDRAWN"
+
+export type RejectionCategory =
+  | "SKILL_MISMATCH"
+  | "CAPACITY_ISSUE"
+  | "PROFILE_INCOMPLETE"
+  | "POSITION_FILLED"
+  | "OTHER"
 
 type ProjectBase = {
   id: string
@@ -49,4 +63,10 @@ export type ProjectApplication = {
   status: ApplicationStatus
   applied_at: ISODateTimeString
   reviewed_at: ISODateTimeString | null
+  rejection_reason: string | null
+  internal_notes: string | null
+  role_title: string | null
+  role_id: number | null
+  project_name: string | null
+  project_id: string | null
 }

@@ -8,6 +8,7 @@ from sqlalchemy import (
     Enum,
     ForeignKey,
     Integer,
+    Text,
     func,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -47,6 +48,10 @@ class ProjectApplication(Base):
     reviewed_by_id: Mapped[Optional[uuid.UUID]] = mapped_column(
         UUID(as_uuid=True), ForeignKey("users.id"), nullable=True
     )
+    # Populated by HR when rejecting an application
+    rejection_reason: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    # Internal HR notes — not surfaced to the collaborator
+    internal_notes: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
 
     project_role: Mapped["ProjectRole"] = relationship(
         back_populates="applications", lazy="raise"
@@ -56,4 +61,40 @@ class ProjectApplication(Base):
     )
     reviewed_by: Mapped[Optional["User"]] = relationship(
         foreign_keys=[reviewed_by_id], lazy="raise"
+    )
+    history: Mapped[list["ProjectApplicationHistory"]] = relationship(
+        back_populates="application",
+        lazy="raise",
+        cascade="all, delete-orphan",
+    )
+
+
+class ProjectApplicationHistory(Base):
+    """Audit trail for every status transition on a ProjectApplication."""
+
+    __tablename__ = "project_application_history"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    application_id: Mapped[int] = mapped_column(
+        ForeignKey("project_applications.id", ondelete="CASCADE"), nullable=False
+    )
+    changed_by_id: Mapped[Optional[uuid.UUID]] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id"), nullable=True
+    )
+    changed_at: Mapped[datetime] = mapped_column(
+        TIMESTAMP(timezone=True), server_default=func.now()
+    )
+    # null for the initial PENDING creation record
+    old_status: Mapped[Optional[ApplicationStatus]] = mapped_column(
+        Enum(ApplicationStatus), nullable=True
+    )
+    new_status: Mapped[ApplicationStatus] = mapped_column(
+        Enum(ApplicationStatus), nullable=False
+    )
+
+    application: Mapped["ProjectApplication"] = relationship(
+        back_populates="history", lazy="raise"
+    )
+    changed_by: Mapped[Optional["User"]] = relationship(
+        foreign_keys=[changed_by_id], lazy="raise"
     )

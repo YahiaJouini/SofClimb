@@ -501,6 +501,42 @@
 
 ---
 
+## GET `/api/v1/hr/projects/applications`
+**Summary:** List All Applications
+
+**Responses:**
+- `200`: Successful Response
+
+---
+
+## GET `/api/v1/hr/projects/roles/{role_id}/applications`
+**Summary:** List Applications
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| role_id | path | integer | True |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## PATCH `/api/v1/hr/projects/applications/{application_id}/review`
+**Summary:** Review Application
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| application_id | path | integer | True |
+
+**Request Body (application/json):** `ApplicationReviewRequest`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
 ## POST `/api/v1/hr/projects/`
 **Summary:** Create Project
 
@@ -641,34 +677,6 @@
 
 ---
 
-## GET `/api/v1/hr/projects/roles/{role_id}/applications`
-**Summary:** List Applications
-
-| Name | In | Type | Required |
-| --- | --- | --- | --- |
-| role_id | path | integer | True |
-
-**Responses:**
-- `200`: Successful Response
-- `422`: Validation Error
-
----
-
-## PATCH `/api/v1/hr/projects/applications/{application_id}/review`
-**Summary:** Review Application
-
-| Name | In | Type | Required |
-| --- | --- | --- | --- |
-| application_id | path | integer | True |
-
-**Request Body (application/json):** `ApplicationReviewRequest`
-
-**Responses:**
-- `200`: Successful Response
-- `422`: Validation Error
-
----
-
 ## GET `/api/v1/hr/collaborators`
 **Summary:** Search Collaborators
 
@@ -677,6 +685,19 @@
 | q | query | any | False |
 | page | query | integer | False |
 | size | query | integer | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/hr/collaborators/{collaborator_id}`
+**Summary:** Get Collaborator Profile
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| collaborator_id | path | string | True |
 
 **Responses:**
 - `200`: Successful Response

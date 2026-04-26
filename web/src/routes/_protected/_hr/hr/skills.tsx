@@ -2,8 +2,10 @@ import { skillsFiltersSchema } from "@/schema/filters"
 import { createFileRoute } from "@tanstack/react-router"
 
 import { useNavigate } from "@tanstack/react-router"
-import { Layers, Plus } from "lucide-react"
+import { Award, Layers, Plus } from "lucide-react"
 import { useState } from "react"
+
+import { PageHeader } from "@/components/global/PageHeader"
 
 import { CategorizedResourceLayout } from "@/components/global/CategorizedResourceLayout"
 import CategorySidebar from "@/components/global/CategorySidebar"
@@ -51,7 +53,22 @@ function HRSkillsPage() {
     navigate({ to: ".", search: (prev: any) => ({ ...prev, ...patch }) })
   }
   return (
-    <>
+    <div className="h-content-area w-full flex flex-col gap-6 overflow-hidden">
+      <PageHeader
+        title="Skills Taxonomy"
+        description="Manage the master list of technical and soft skills for the platform."
+        icon={Award}
+        actions={
+          <Button
+            disabled={!search.categoryId || !activeCategoryId}
+            onClick={() => setDialogState({ mode: "create" })}
+            className="shadow-sm transition-all hover:shadow-md"
+          >
+            <Plus className="mr-2 h-4 w-4" />
+            Add Skill
+          </Button>
+        }
+      />
       <CategorizedResourceLayout
         sidebar={
           <CategorySidebar
@@ -63,19 +80,9 @@ function HRSkillsPage() {
           />
         }
         topbar={
-          <>
-            <span className="text-foreground flex-1 text-sm font-semibold tracking-tight">
-              Skills Management
-            </span>
-            <Button
-              disabled={!search.categoryId || !activeCategoryId}
-              onClick={() => setDialogState({ mode: "create" })}
-              className="shadow-sm transition-all hover:shadow-md"
-            >
-              <Plus className="mr-2 h-4 w-4" />
-              Add Skill
-            </Button>
-          </>
+          <span className="text-foreground text-sm font-semibold tracking-tight">
+            Skills in Category
+          </span>
         }
       >
         {search.categoryId ? (
@@ -139,6 +146,6 @@ function HRSkillsPage() {
         successMessage="Skill deleted!"
         onConfirm={() => deleteSkill(pendingDeleteId!)}
       />
-    </>
+    </div>
   )
 }

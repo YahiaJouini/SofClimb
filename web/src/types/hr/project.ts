@@ -32,8 +32,17 @@ export type DirectAssignPayload = {
   collaborator_id: string
 }
 
+export type ApplicationReviewStatus =
+  | "REVIEWING"
+  | "INTERVIEWING"
+  | "OFFER_EXTENDED"
+  | "ACCEPTED"
+  | "REJECTED"
+
 export type ApplicationReviewPayload = {
-  status: "ACCEPTED" | "REJECTED"
+  status: ApplicationReviewStatus
+  rejection_category?: string | null
+  internal_notes?: string | null
 }
 
 export type PublishTogglePayload = {

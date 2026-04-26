@@ -1,4 +1,5 @@
-import { AlertCircle, Inbox, Plus } from "lucide-react"
+import { Briefcase, AlertCircle, Inbox, Plus } from "lucide-react"
+import { PageHeader } from "@/components/global/PageHeader"
 import { useMemo, useState } from "react"
 
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
@@ -42,28 +43,22 @@ export function ProjectsContent({ search, onSearchChange }: Props) {
 
   return (
     <div className="h-content-area flex flex-col">
-      {/* Header */}
-      <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-center">
-        <div>
-          <h2 className="text-foreground text-2xl font-bold tracking-tight">
-            Strategy & Projects
-          </h2>
-          <p className="text-muted-foreground mt-1 text-sm">
-            Design organizational structures, manage lifecycles, and architect
-            precise roles for strategic initiatives.
-          </p>
-        </div>
-
-        {(!isEmpty || isLoading || isError) && (
-          <Button
-            onClick={() => setIsCreating(true)}
-            className="shrink-0 gap-2"
-          >
-            <Plus className="h-4 w-4" />
-            Create Project
-          </Button>
-        )}
-      </div>
+      <PageHeader
+        title="Strategy & Projects"
+        description="Design organizational structures, manage lifecycles, and architect precise roles for strategic initiatives."
+        icon={Briefcase}
+        actions={
+          (!isEmpty || isLoading || isError) && (
+            <Button
+              onClick={() => setIsCreating(true)}
+              className="shrink-0 gap-2"
+            >
+              <Plus className="h-4 w-4" />
+              Create Project
+            </Button>
+          )
+        }
+      />
 
       {/* Main Content Area */}
       <div className="border-border bg-card flex flex-1 flex-col overflow-hidden rounded-xl border shadow-sm">
@@ -82,7 +77,7 @@ export function ProjectsContent({ search, onSearchChange }: Props) {
             </p>
           </div>
         ) : (
-          <div className="flex-1 overflow-hidden p-4 sm:p-5">
+          <div className="flex-1 overflow-auto">
             {isEmpty ? (
               <EmptyState onCreate={() => setIsCreating(true)} />
             ) : (

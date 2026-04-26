@@ -8,7 +8,6 @@ import {
   FolderKanban,
   Users,
   Briefcase,
-  ClipboardList,
   ListChecks,
   Settings,
   Layers,
@@ -29,6 +28,7 @@ export type SidebarLink = {
   href: any // LinkProps["to"]
   icon: React.ComponentType<{ className?: string }>
   section: SidebarSection
+  children?: Omit<SidebarLink, "section" | "icon" | "children">[]
 }
 
 export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
@@ -114,9 +114,9 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
       section: "Staffing",
     },
     {
-      label: "Applications",
+      label: "Staffing Funnel",
       href: "/hr/applications",
-      icon: ClipboardList,
+      icon: Layers,
       section: "Staffing",
     },
     {

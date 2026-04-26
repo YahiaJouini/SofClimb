@@ -123,7 +123,9 @@ class CollaboratorApplicationService(CollaboratorProjectBaseService):
         application_id: int,
         claims: Claims,
     ) -> None:
-        """Withdraw a PENDING application (hard delete)."""
+        """Withdraw a pending/active application (soft delete -> WITHDRAWN)."""
+        from datetime import datetime, timezone
+        from app.database.models.application import ProjectApplicationHistory
 
         stmt = select(ProjectApplication).where(
             ProjectApplication.id == application_id,
@@ -143,13 +145,26 @@ class CollaboratorApplicationService(CollaboratorProjectBaseService):
                 detail="You can only withdraw your own applications",
             )
 
-        if application.status != ApplicationStatus.PENDING:
+        if application.status in (ApplicationStatus.ACCEPTED, ApplicationStatus.REJECTED, ApplicationStatus.WITHDRAWN):
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
-                detail="Only pending applications can be withdrawn",
+                detail="Only active applications can be withdrawn",
             )
 
-        await self.db.delete(application)
+        now = datetime.now(timezone.utc)
+        old_status = application.status
+
+        application.status = ApplicationStatus.WITHDRAWN
+        
+        history_record = ProjectApplicationHistory(
+            application_id=application.id,
+            changed_by_id=claims.user_id,
+            changed_at=now,
+            old_status=old_status,
+            new_status=ApplicationStatus.WITHDRAWN,
+        )
+        self.db.add(history_record)
+
         await self.db.commit()
 
     async def list_my_applications(
@@ -178,6 +193,7 @@ class CollaboratorApplicationService(CollaboratorProjectBaseService):
                 status=app.status,
                 applied_at=app.applied_at,
                 reviewed_at=app.reviewed_at,
+                rejection_reason=app.rejection_reason,
                 role_title=app.project_role.title,
                 role_id=app.project_role.id,
                 project_name=app.project_role.project.name,

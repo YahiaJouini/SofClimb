@@ -32,6 +32,8 @@ export type MarketplaceProject = {
   lead: CollaboratorTiny
   open_roles_count: number
   is_lead: boolean
+  total_skills_count: number
+  missing_skills: SkillTiny[]
   created_at: ISODateTimeString
 }
 
@@ -52,6 +54,7 @@ export type MyApplication = {
   status: ApplicationStatus
   applied_at: ISODateTimeString
   reviewed_at: ISODateTimeString | null
+  rejection_reason: string | null
   role_title: string
   role_id: number
   project_name: string

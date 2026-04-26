@@ -37,6 +37,7 @@ web/src/components/collaborator/projects/MarketplaceRoleCard.tsx
 web/src/components/collaborator/projects/MarketplaceDetailContent.tsx
 web/src/components/collaborator/projects/columns.tsx
 web/src/components/collaborator/projects/MyApplicationsContent.tsx
+web/src/components/collaborator/projects/MarketplaceQuickView.tsx
 web/src/components/global/ConfirmDialog.tsx
 web/src/components/global/DialogFormActions.tsx
 web/src/components/global/SubmitButton.tsx
@@ -55,6 +56,7 @@ web/src/components/global/UserMenu.tsx
 web/src/components/global/DataTableLoader.tsx
 web/src/components/global/CategoryBreadcrumb.tsx
 web/src/components/global/AsyncSearchSelect.tsx
+web/src/components/global/PageHeader.tsx
 web/src/components/svg/Loader.tsx
 web/src/components/ui/alert-dialog.tsx
 web/src/components/ui/avatar.tsx
@@ -86,6 +88,8 @@ web/src/components/ui/command.tsx
 web/src/components/ui/data-table.tsx
 web/src/components/ui/dropdown-menu.tsx
 web/src/components/ui/table.tsx
+web/src/components/ui/progress.tsx
+web/src/components/ui/card.tsx
 web/src/components/skeleton/CategorySidebarSkeleton.tsx
 web/src/components/skeleton/MySkillsSkeleton.tsx
 web/src/components/skeleton/ProfileSkeleton.tsx
@@ -93,14 +97,14 @@ web/src/components/skeleton/SkillGridSkeleton.tsx
 web/src/components/skeleton/TableSkeleton.tsx
 web/src/components/skeleton/MarketplaceProjectSkeleton.tsx
 web/src/components/hr/projects/ProjectDialog.tsx
-web/src/components/hr/projects/details/ApplicationReviewCard.tsx
-web/src/components/hr/projects/details/ApplicationsDrawer.tsx
 web/src/components/hr/projects/details/DirectAssignDialog.tsx
 web/src/components/hr/projects/details/ProjectDetailHeader.tsx
 web/src/components/hr/projects/details/ProjectDetailsContent.tsx
 web/src/components/hr/projects/details/ProjectRoleCard.tsx
 web/src/components/hr/projects/details/ProjectRolesList.tsx
 web/src/components/hr/projects/details/RoleDialog.tsx
+web/src/components/hr/projects/details/RejectionDialog.tsx
+web/src/components/hr/projects/details/ApplicationsDialog.tsx
 web/src/components/hr/projects/CollaboratorSelect.tsx
 web/src/components/hr/projects/ProjectsContent.tsx
 web/src/components/hr/projects/columns.tsx
@@ -110,3 +114,6 @@ web/src/components/hr/skills/columns.tsx
 web/src/components/hr/categories/CategoryDialog.tsx
 web/src/components/hr/categories/CategoriesContent.tsx
 web/src/components/hr/categories/columns.tsx
+web/src/components/hr/collaborators/CandidateProfileDialog.tsx
+web/src/components/hr/applications/StaffingFunnelContent.tsx
+web/src/components/hr/applications/columns.tsx

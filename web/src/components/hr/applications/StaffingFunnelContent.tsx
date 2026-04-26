@@ -1,0 +1,200 @@
+import { useState, useMemo } from "react"
+import { Filter, Inbox, Users } from "lucide-react"
+import { PageHeader } from "@/components/global/PageHeader"
+import { toast } from "react-hot-toast"
+
+import { useAllApplications } from "@/hooks/query/hr/useProjects"
+import { useReviewApplication } from "@/hooks/mutations/hr/useProjectMutations"
+import type { ApplicationStatus, ProjectApplication } from "@/types/project"
+import type { ApplicationReviewStatus } from "@/types/hr/project"
+import { APPLICATION_STATUS_LABELS, APPLICATION_STATUS_ORDER } from "@/config/constants"
+
+import { DataTable } from "@/components/ui/data-table"
+import { DataTableLoader } from "@/components/global/DataTableLoader"
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { CandidateProfileDialog } from "@/components/hr/collaborators/CandidateProfileDialog"
+import { RejectionDialog, type RejectionData } from "@/components/hr/projects/details/RejectionDialog"
+import { getApplicationColumns } from "./columns"
+
+// Helper to safely extract error messages
+const getErrorMessage = (err: unknown): string => {
+  if (err && typeof err === 'object' && 'response' in err) {
+    const response = (err as Record<string, any>).response
+    return response?.data?.message ?? "An unexpected error occurred"
+  }
+  if (err instanceof Error) return err.message
+  return "An unexpected error occurred"
+}
+
+export function StaffingFunnelContent() {
+  const { data: applications, isLoading } = useAllApplications()
+  
+  const [profileId, setProfileId] = useState<string | null>(null)
+  const [rejectionApp, setRejectionApp] = useState<ProjectApplication | null>(null)
+  const [statusFilters, setStatusFilters] = useState<Set<ApplicationStatus>>(
+    new Set(["PENDING", "REVIEWING", "INTERVIEWING", "OFFER_EXTENDED"])
+  )
+
+  const { mutateAsync: reviewApp, isPending } = useReviewApplication(0, "")
+
+  const handleStatusChange = async (app: ProjectApplication, newStatus: ApplicationReviewStatus) => {
+    if (newStatus === "REJECTED") {
+      setRejectionApp(app)
+      return
+    }
+
+    const toastId = toast.loading(`Updating status to ${APPLICATION_STATUS_LABELS[newStatus]}...`)
+    try {
+      await reviewApp({
+        applicationId: app.id,
+        payload: { status: newStatus },
+      })
+      toast.success(`Status updated successfully`, { id: toastId })
+    } catch (err: unknown) {
+      toast.error(getErrorMessage(err), { id: toastId })
+    }
+  }
+
+  const handleRejection = async (data: RejectionData) => {
+    if (!rejectionApp) return
+    const toastId = toast.loading("Rejecting application...")
+    try {
+      await reviewApp({
+        applicationId: rejectionApp.id,
+        payload: {
+          status: "REJECTED",
+          rejection_category: data.category,
+          internal_notes: data.notes,
+        },
+      })
+      toast.success("Application rejected", { id: toastId })
+      setRejectionApp(null)
+    } catch (err: unknown) {
+      toast.error(getErrorMessage(err), { id: toastId })
+    }
+  }
+
+  const filteredApplications = useMemo(() => {
+    if (!applications) return []
+    if (statusFilters.size === 0) return applications
+    return applications.filter(app => statusFilters.has(app.status))
+  }, [applications, statusFilters])
+
+  const columns = useMemo(() => getApplicationColumns({
+    onViewProfile: setProfileId,
+    onChangeStatus: handleStatusChange,
+  }), [handleStatusChange])
+
+  const toggleStatusFilter = (status: ApplicationStatus) => {
+    setStatusFilters(prev => {
+      const next = new Set(prev)
+      next.has(status) ? next.delete(status) : next.add(status)
+      return next
+    })
+  }
+
+  const clearFilters = () => setStatusFilters(new Set())
+
+  return (
+    <div className="h-content-area w-full flex flex-col gap-6 overflow-hidden">
+      <PageHeader
+        title="Staffing Funnel"
+        description="Bird's-eye view of all applications across all projects."
+        icon={Users}
+        actions={
+          <div className="flex items-center gap-2">
+            {statusFilters.size > 0 && (
+              <Button variant="ghost" size="sm" onClick={clearFilters} className="text-xs h-9">
+                Clear filters
+              </Button>
+            )}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" className="h-9 gap-2">
+                  <Filter className="h-4 w-4 text-muted-foreground" />
+                  <span>Filter Status</span>
+                  {statusFilters.size > 0 && (
+                    <span className="bg-primary text-primary-foreground ml-1 flex h-5 w-5 items-center justify-center rounded-full text-xs font-medium">
+                      {statusFilters.size}
+                    </span>
+                  )}
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuLabel>Pipeline Stages</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                {APPLICATION_STATUS_ORDER.map((status) => {
+                  const isSelected = statusFilters.has(status as ApplicationStatus)
+                  return (
+                    <DropdownMenuCheckboxItem
+                      key={status}
+                      checked={isSelected}
+                      onCheckedChange={() => toggleStatusFilter(status as ApplicationStatus)}
+                    >
+                      {APPLICATION_STATUS_LABELS[status]}
+                    </DropdownMenuCheckboxItem>
+                  )
+                })}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        }
+      />
+
+      {/* Table Container - flex-1 and min-h-0 define strict boundaries */}
+      <div className="flex-1 min-h-0 border-border bg-card flex flex-col overflow-hidden rounded-xl border shadow-sm">
+        {isLoading ? (
+          <div className="flex-1 overflow-hidden">
+            <DataTableLoader rowCount={14} />
+          </div>
+        ) : filteredApplications.length === 0 ? (
+          <div className="flex-1 flex flex-col items-center justify-center text-center py-12">
+            <div className="bg-muted mb-3 flex h-16 w-16 items-center justify-center rounded-full">
+              <Inbox className="text-muted-foreground h-8 w-8" />
+            </div>
+            <h3 className="text-lg font-semibold tracking-tight">No applications found</h3>
+            <p className="text-sm text-muted-foreground mt-1">
+              {statusFilters.size > 0 ? "No applications match the selected status filters." : "There are currently no applications in the system."}
+            </p>
+          </div>
+        ) : (
+          <div className="flex-1 overflow-auto">
+            <DataTable
+              columns={columns}
+              data={filteredApplications}
+              total={filteredApplications.length}
+              page={1}
+              pages={1}
+              onPageChange={() => {}}
+              searchColumn="project_name"
+              searchPlaceholder="Search by project name..."
+            />
+          </div>
+        )}
+      </div>
+
+      <CandidateProfileDialog
+        collaboratorId={profileId}
+        open={!!profileId}
+        onOpenChange={(open) => !open && setProfileId(null)}
+      />
+
+      {rejectionApp && (
+        <RejectionDialog
+          open={!!rejectionApp}
+          onOpenChange={(open) => !open && setRejectionApp(null)}
+          onConfirm={handleRejection}
+          isLoading={isPending}
+        />
+      )}
+    </div>
+  )
+}

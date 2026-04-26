@@ -7,11 +7,14 @@ import {
   directAssign,
   projectKeys,
   projectRoleKeys,
+  applicationKeys,
   reviewApplication,
   togglePublish,
   updateRole,
   updateProject,
 } from "@/api/hr/project"
+
+// Wait, I should just replace the `useReviewApplication` hook and add `applicationKeys` to the import.
 import type { UUID } from "@/types/global"
 import type {
   ApplicationReviewPayload,
@@ -159,6 +162,7 @@ export const useReviewApplication = (roleId: number, projectId: UUID) => {
       })
       qc.invalidateQueries({ queryKey: projectKeys.detail(projectId) })
       qc.invalidateQueries({ queryKey: projectKeys.all })
+      qc.invalidateQueries({ queryKey: applicationKeys.all })
     },
   })
 }
