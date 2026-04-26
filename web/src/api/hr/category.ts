@@ -4,22 +4,22 @@ import type { ApiResponse, Paginated, QueryKeyFactory } from "@/types/global"
 import type {
   CategoryCreate,
   CategoryUpdate,
-  AdminCategory,
-} from "@/types/admin/category"
+  HRCategory,
+} from "@/types/hr/category"
 import type { Category } from "@/types/category"
 import type { FiltersType } from "@/schema/filters"
 
 export const categoryKeys: QueryKeyFactory<number> = {
-  all: ["admin_categories"],
+  all: ["categories_management"],
   list: (params) => [...categoryKeys.all, "list", params ?? {}],
   detail: (id: number) => [...categoryKeys.all, id],
 }
 
-export async function getAdminCategories(
+export async function getCategories(
   params: FiltersType,
-): Promise<Paginated<AdminCategory>> {
-  const { data } = await apiClient.get<ApiResponse<Paginated<AdminCategory>>>(
-    "/admin/categories",
+): Promise<Paginated<HRCategory>> {
+  const { data } = await apiClient.get<ApiResponse<Paginated<HRCategory>>>(
+    "/hr/categories",
     {
       params,
     },
@@ -31,7 +31,7 @@ export const createCategory = async (
   payload: CategoryCreate,
 ): Promise<Category> => {
   const { data } = await authClient.post<ApiResponse<Category>>(
-    "/admin/categories",
+    "/hr/categories",
     payload,
   )
   return extractData(data)
@@ -42,12 +42,12 @@ export const updateCategory = async (
   payload: CategoryUpdate,
 ): Promise<Category> => {
   const { data } = await apiClient.patch<ApiResponse<Category>>(
-    `/admin/categories/${id}`,
+    `/hr/categories/${id}`,
     payload,
   )
   return extractData(data)
 }
 
 export const deleteCategory = async (id: number): Promise<void> => {
-  await authClient.delete(`/admin/categories/${id}`)
+  await authClient.delete(`/hr/categories/${id}`)
 }

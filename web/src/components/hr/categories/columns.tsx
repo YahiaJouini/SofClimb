@@ -10,12 +10,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import type { AdminCategory } from "@/types/admin/category"
+import type { HRCategory } from "@/types/hr/category"
 
 export const getColumns = (
-  onEdit: (category: AdminCategory) => void,
-  onDelete: (id: AdminCategory["id"]) => void,
-): ColumnDef<AdminCategory>[] => [
+  onEdit: (category: HRCategory) => void,
+  onDelete: (id: HRCategory["id"]) => void,
+): ColumnDef<HRCategory>[] => [
   {
     id: "select",
     header: ({ table }) => (

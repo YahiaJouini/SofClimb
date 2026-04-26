@@ -5,7 +5,7 @@ export type CategoryCreate = Pick<Category, "name"> &
 
 export type CategoryUpdate = Partial<CategoryCreate>
 
-export type AdminCategory = Pick<
+export type HRCategory = Pick<
   Category,
   "id" | "name" | "slug" | "parent_id" | "created_at"
 > & {

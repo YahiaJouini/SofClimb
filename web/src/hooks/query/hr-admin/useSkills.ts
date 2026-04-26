@@ -4,9 +4,9 @@ import {
   updateSkill,
   deleteSkill,
   skillKeys,
-} from "@/api/hr_admin/skill"
+} from "@/api/hr/skill"
 import { categoryKeys } from "@/api/category"
-import type { SkillCreate, SkillUpdate } from "@/types/hr-admin/skill"
+import type { SkillCreate, SkillUpdate } from "@/types/hr/skill"
 import type { Skill } from "@/types/skill"
 
 export const useCreateSkill = () => {
