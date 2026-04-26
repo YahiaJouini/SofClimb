@@ -35,7 +35,7 @@
 
 ---
 
-## Role 2: HR / Mobility Manager
+## Role 2: HR
 
 **Identity:**  
 - Combines HR and Resource/Staffing functions for simplicity.  
@@ -68,36 +68,7 @@
 - Approve or reject applications.  
 - Optional: approve internal promotions based on AI suggestions.  
 
----
-
-# Optional Roles – NOT IMPLEMENTED NOW (may be added later)
-
-## Optional Role 3: Project Manager / Mentor
-
-**Identity:**  
-- A collaborator with authority over a project team.  
-
-**Capabilities:**  
-
-### Team Oversight
-- View team members assigned to their project.  
-- Monitor progress and skill utilization.  
-
-### Project Role Definition
-- Suggest skills needed for project-specific roles.  
-- Can request collaborators for project roles (HR still approves).  
-
-### Mentorship & Feedback
-- Endorse skills or training for team members.  
-- Provide qualitative feedback for AI to factor in future recommendations.  
-
-**Notes:**  
-- Inherits all collaborator capabilities.  
-- Limited authority: cannot modify master skills table or job positions.  
-
----
-
-## Optional Role 4: System Admin / Org Admin
+## Role 3: System Admin
 
 **Identity:**  
 - For platform maintenance and governance.  
