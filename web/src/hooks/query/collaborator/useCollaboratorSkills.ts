@@ -8,11 +8,12 @@ import {
 } from "@/api/collaborator/skill"
 import { skillKeys } from "@/api/skill"
 import type { AddSkillsPayload } from "@/types/collaborator/collaborator-skill"
+import type { PaginationParams } from "@/types/global"
 
-export const useMySkills = () => {
+export const useMySkills = (params?: PaginationParams) => {
   return useQuery({
-    queryKey: collaboratorSkillKeys.list(),
-    queryFn: getMySkills,
+    queryKey: collaboratorSkillKeys.list(params ?? {}),
+    queryFn: () => getMySkills(params),
   })
 }
 

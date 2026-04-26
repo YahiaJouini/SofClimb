@@ -5,16 +5,16 @@ import { DataTable } from "@/components/ui/data-table"
 import { DataTableLoader } from "@/components/global/DataTableLoader"
 import { getColumns } from "./columns"
 
-import { useSkills } from "@/hooks/query/useSkill"
+import { useHRSkills } from "@/hooks/query/hr/useSkills"
 import { useAuthStore } from "@/store/auth"
 import type { SkillsFiltersType } from "@/schema/filters"
-import type { Skill } from "@/types/skill"
+import type { HRSkill } from "@/types/hr/skill"
 
 type Props = {
   params: SkillsFiltersType
   onPageChange: (page: number) => void
-  onEdit: (skill: Skill) => void
-  onDelete: (id: Skill["id"]) => void
+  onEdit: (skill: HRSkill) => void
+  onDelete: (id: HRSkill["id"]) => void
 }
 
 export function SkillsContent({
@@ -26,9 +26,8 @@ export function SkillsContent({
   const { size } = params
 
   const userRole = useAuthStore((s) => s.user?.system_role)
-  const isAdmin = userRole === "ADMIN"
 
-  const { data, isLoading, isError } = useSkills(params)
+  const { data, isLoading, isError } = useHRSkills(params)
 
   const columns = useMemo(
     () => getColumns(userRole, onEdit, onDelete),
@@ -77,7 +76,7 @@ export function SkillsContent({
         onPageChange={onPageChange}
         searchColumn="name"
         searchPlaceholder="Search skills..."
-        enableRowSelection={isAdmin}
+        enableRowSelection={false}
         initialColumnVisibility={{ updated_by: false }}
       />
     </div>

@@ -172,7 +172,11 @@ function CollaboratorSkillsPage() {
       >
         <div className="flex min-h-0 flex-1 flex-col p-4 md:p-6">
           {search.tab === "my-skills" ? (
-            <MySkillsTab />
+            <MySkillsTab
+              page={search.page}
+              size={search.size}
+              onPageChange={(page) => updateSearch({ page })}
+            />
           ) : search.categoryId ? (
             <div className="flex min-h-0 flex-1 flex-col gap-4">
               <CategoryBreadcrumb

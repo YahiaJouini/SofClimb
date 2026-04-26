@@ -13,13 +13,13 @@ import { Button } from "@/components/ui/button"
 import { SkillDialog } from "@/components/hr/skills/SkillDialog"
 import { SkillsContent } from "@/components/hr/skills/SkillsContent"
 import {
-    useCreateSkill,
-    useDeleteSkill,
-    useUpdateSkill,
-} from "@/hooks/query/hr-admin/useSkills"
+  useCreateSkill,
+  useDeleteSkill,
+  useUpdateSkill,
+} from "@/hooks/mutations/hr/useSkillMutations"
 import type { SkillsFiltersType } from "@/schema/filters"
 import type { Category } from "@/types/category"
-import type { Skill } from "@/types/skill"
+import type { HRSkill } from "@/types/hr/skill"
 
 export const Route = createFileRoute("/_protected/_hr/hr/skills")({
   validateSearch: (search) => skillsFiltersSchema.parse(search),
@@ -35,9 +35,9 @@ function HRSkillsPage() {
   >(null)
   const [dialogState, setDialogState] = useState<{
     mode: "create" | "edit" | null
-    skill?: Skill
+    skill?: HRSkill
   }>({ mode: null })
-  const [pendingDeleteId, setPendingDeleteId] = useState<Skill["id"] | null>(
+  const [pendingDeleteId, setPendingDeleteId] = useState<HRSkill["id"] | null>(
     null,
   )
 

@@ -22,16 +22,18 @@ import {
 export function Sidebar() {
   const { user } = useAuthStore()
   const location = useLocation()
+  const roleLinks = user ? (DASHBOARD_LINKS[user.system_role] ?? []) : []
+  const defaultHref = roleLinks[0]?.href ?? "/"
 
   const sections = useMemo(() => {
     if (!user) return new Map<SidebarSection, SidebarLink[]>()
     const map = new Map<SidebarSection, SidebarLink[]>()
-    for (const item of DASHBOARD_LINKS[user.system_role] || []) {
+    for (const item of roleLinks) {
       if (!map.has(item.section)) map.set(item.section, [])
       map.get(item.section)!.push(item)
     }
     return map
-  }, [user])
+  }, [roleLinks, user])
 
   if (!user) return null
 
@@ -45,10 +47,7 @@ export function Sidebar() {
               asChild
               className="hover:bg-transparent active:bg-transparent"
             >
-              <Link
-                to={DASHBOARD_LINKS[user.system_role][0].href}
-                className="flex items-center"
-              >
+              <Link to={defaultHref} className="flex items-center">
                 <Logo />
               </Link>
             </SidebarMenuButton>
@@ -57,35 +56,41 @@ export function Sidebar() {
       </SidebarHeader>
 
       <SidebarContent>
-        {Array.from(sections.entries()).map(([section, links]) => (
-          <SidebarGroup key={section}>
-            <SidebarGroupLabel className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
-              {section}
-            </SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu className="gap-2">
-                {links.map((item) => {
-                  const isActive = location.pathname === item.href
-                  return (
-                    <SidebarMenuItem key={item.href}>
-                      <SidebarMenuButton
-                        asChild
-                        isActive={isActive}
-                        tooltip={item.label}
-                        className="hover:bg-primary/10 hover:text-primary data-[active=true]:bg-primary/10 data-[active=true]:text-primary py-2 font-medium transition-colors"
-                      >
-                        <Link to={item.href}>
-                          <item.icon className="h-5 w-5 shrink-0" />
-                          <span className="text-sm">{item.label}</span>
-                        </Link>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                  )
-                })}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        ))}
+        {sections.size === 0 ? (
+          <div className="text-muted-foreground px-4 py-6 text-sm">
+            No modules are assigned to this role yet.
+          </div>
+        ) : (
+          Array.from(sections.entries()).map(([section, links]) => (
+            <SidebarGroup key={section}>
+              <SidebarGroupLabel className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
+                {section}
+              </SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu className="gap-2">
+                  {links.map((item) => {
+                    const isActive = location.pathname === item.href
+                    return (
+                      <SidebarMenuItem key={item.href}>
+                        <SidebarMenuButton
+                          asChild
+                          isActive={isActive}
+                          tooltip={item.label}
+                          className="hover:bg-primary/10 hover:text-primary data-[active=true]:bg-primary/10 data-[active=true]:text-primary py-2 font-medium transition-colors"
+                        >
+                          <Link to={item.href}>
+                            <item.icon className="h-5 w-5 shrink-0" />
+                            <span className="text-sm">{item.label}</span>
+                          </Link>
+                        </SidebarMenuButton>
+                      </SidebarMenuItem>
+                    )
+                  })}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          ))
+        )}
       </SidebarContent>
     </ShadcnSidebar>
   )
