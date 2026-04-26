@@ -154,7 +154,7 @@ export function EditAboutDialog({
                       defaultValue={field.value}
                     >
                       <FormControl>
-                        <SelectTrigger className="bg-input w-full py-2.5">
+                        <SelectTrigger className="w-full py-2.5">
                           <SelectValue placeholder="Select mobility status" />
                         </SelectTrigger>
                       </FormControl>

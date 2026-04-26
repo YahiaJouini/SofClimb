@@ -56,20 +56,25 @@ const DatePickerField = ({
         <FormControl>
           <Popover>
             <PopoverTrigger asChild>
-              <Button
-                type="button"
-                variant="outline"
-                disabled={disabled}
-                className={cn(
-                  "bg-input text-mainText w-full justify-start rounded-md px-3 py-2 text-[15px] font-normal transition-all outline-none",
-                  "disabled:cursor-not-allowed disabled:opacity-50",
-                  !selected && "text-muted-foreground",
-                  className,
-                )}
-              >
-                <CalendarIcon className="mr-2 h-5 w-5 shrink-0" />
-                {selected ? format(selected, "PPP") : placeholder}
-              </Button>
+              <div className="relative">
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={disabled}
+                  className={cn(
+                    "w-full justify-start font-normal transition-all outline-none pl-11",
+                    "disabled:cursor-not-allowed disabled:opacity-50",
+                    !selected && "text-muted-foreground",
+                    className,
+                  )}
+                  data-slot="input" // Treat as input for global styling
+                >
+                  {selected ? format(selected, "PPP") : placeholder}
+                </Button>
+                <div className="absolute top-1/2 left-3.5 -translate-y-1/2 flex items-center justify-center pointer-events-none">
+                  <CalendarIcon className="text-muted-foreground h-5 w-5 shrink-0 opacity-80" />
+                </div>
+              </div>
             </PopoverTrigger>
             <PopoverContent className="w-auto p-0" align="start">
               <Calendar
