@@ -1,29 +1,29 @@
-import { ArrowLeft, Calendar } from "lucide-react"
-import { toast } from "react-hot-toast"
 import { useNavigate } from "@tanstack/react-router"
+import { ArrowLeft, BarChart3 } from "lucide-react"
+import { toast } from "react-hot-toast"
 
-import { Button } from "@/components/ui/button"
-import { Skeleton } from "@/components/ui/skeleton"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
+import { Button } from "@/components/ui/button"
 
+import { ApplicationsDrawer } from "./ApplicationsDrawer"
+import { DirectAssignDialog } from "./DirectAssignDialog"
 import { ProjectDetailHeader } from "./ProjectDetailHeader"
 import { ProjectRolesList } from "./ProjectRolesList"
 import { RoleDialog } from "./RoleDialog"
-import { DirectAssignDialog } from "./DirectAssignDialog"
-import { ApplicationsDrawer } from "./ApplicationsDrawer"
 
-import { useProject } from "@/hooks/query/hr/useProjects"
+import Loader from "@/components/svg/Loader"
 import {
-  useCreateRole,
-  useUpdateRole,
-  useCancelRole,
-  useTogglePublish,
-  useDirectAssign,
-  useArchiveProject,
+    useArchiveProject,
+    useCancelRole,
+    useCreateRole,
+    useDirectAssign,
+    useTogglePublish,
+    useUpdateRole,
 } from "@/hooks/mutations/hr/useProjectMutations"
+import { useProject } from "@/hooks/query/hr/useProjects"
 import { useProjectUIStore } from "@/store/hr/useProjectUIStore"
-import type { Project} from "@/types/project"
 import type { ProjectRoleCreate } from "@/types/hr/project"
+import type { Project } from "@/types/project"
 
 type Props = {
   projectId: Project["id"]
@@ -44,24 +44,25 @@ export function ProjectDetailsContent({ projectId }: Props) {
 
   if (isLoading) {
     return (
-      <div className="flex flex-col gap-6 p-6">
-        <Skeleton className="h-8 w-48" />
-        <Skeleton className="h-32 w-full rounded-xl" />
-        <div className="grid gap-4 sm:grid-cols-2">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <Skeleton key={i} className="h-36 w-full rounded-lg" />
-          ))}
-        </div>
+      <div className="flex h-content-area w-full flex-col items-center justify-center">
+        <Loader/>
       </div>
     )
   }
 
   if (!project) return null
 
+  const fulfilledCount =
+    project.roles?.filter((r) => r.status === "FULFILLED").length ?? 0
+  const staffingPercentage =
+    project.roles_count > 0
+      ? Math.round((fulfilledCount / project.roles_count) * 100)
+      : 0
+
   return (
-    <div className="h-content-area custom-scrollbar flex flex-col gap-6 overflow-y-auto pr-2">
-      {/* Header and Back Button Aligned with the exact styling of parent page */}
-      <div className="mb-2 flex flex-col justify-between gap-4 md:flex-row md:items-center">
+    <div className="h-content-area custom-scrollbar flex flex-col gap-6 overflow-y-auto p-6 pr-2">
+      {/* Back Button & Title Header */}
+      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div className="flex items-center gap-4">
           <Button
             variant="outline"
@@ -72,38 +73,49 @@ export function ProjectDetailsContent({ projectId }: Props) {
                 search: (prev: any) => ({ ...prev, page: 1 }),
               })
             }
-            className="h-10 w-10 shrink-0 rounded-xl"
+            className="hover:bg-muted h-10 w-10 rounded-xl"
           >
             <ArrowLeft className="h-4 w-4" />
           </Button>
           <div>
-            <h2 className="text-foreground line-clamp-1 text-2xl font-bold tracking-tight">
+            <h1 className="text-foreground line-clamp-1 text-2xl font-bold sm:text-3xl">
               {project.name}
-            </h2>
+            </h1>
             <div className="text-muted-foreground mt-1 flex items-center gap-2 text-sm">
-              <span className="flex items-center gap-1.5">
-                <Calendar className="h-3.5 w-3.5" />
-                {new Date(project.start_date).toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                  year: "numeric",
-                })}
-              </span>
+              <div className="flex items-center gap-1.5">
+                <BarChart3 className="h-4 w-4" />
+                <span className="font-medium">
+                  {staffingPercentage}% Staffed
+                </span>
+              </div>
               <span>•</span>
-              <span>
-                {Math.round(
-                  (project.fulfilled_count / Math.max(1, project.roles_count)) *
-                    100,
-                )}
-                % Staffed
-              </span>
+              <span>{project.roles_count} Roles</span>
             </div>
           </div>
         </div>
-
-        {/* We can place additional project-level actions here if we want them aligned to the right side, but they remain in the card below for now */}
       </div>
 
+      {/* Progress Bar */}
+      {project.roles_count > 0 && (
+        <div className="space-y-2">
+          <div className="flex items-center justify-between text-sm">
+            <span className="text-foreground font-medium">
+              Staffing Progress
+            </span>
+            <span className="text-muted-foreground text-xs">
+              {fulfilledCount} of {project.roles_count} roles filled
+            </span>
+          </div>
+          <div className="bg-muted h-2 overflow-hidden rounded-full">
+            <div
+              className="from-primary to-primary/80 h-full bg-gradient-to-r transition-all duration-300"
+              style={{ width: `${staffingPercentage}%` }}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Main Content */}
       <ProjectDetailHeader
         project={project}
         onArchive={ui.openArchiveConfirm}
@@ -225,8 +237,6 @@ export function ProjectDetailsContent({ projectId }: Props) {
         confirmText="Archive Project"
         successMessage="Project archived successfully"
         onConfirm={async () => {
-          // Await the mutation, close UI, and trigger navigation.
-          // ConfirmDialog handles the toast and loading state during this await.
           await archiveProject(projectId)
           ui.closeAll()
           navigate({
