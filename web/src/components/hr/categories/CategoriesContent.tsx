@@ -5,7 +5,7 @@ import { DataTable } from "@/components/ui/data-table"
 import { DataTableLoader } from "@/components/global/DataTableLoader"
 import { getColumns } from "./columns"
 
-import { useAdminCategories } from "@/hooks/query/admin/useHRCategory"
+import { useHRCategories } from "@/hooks/query/hr/useCategories"
 import type { HRCategory } from "@/types/hr/category"
 import type { FiltersType } from "@/schema/filters"
 
@@ -22,7 +22,7 @@ export function CategoriesContent({
   onEdit,
   onDelete,
 }: Props) {
-  const { data, isLoading, isError } = useAdminCategories(params)
+  const { data, isLoading, isError } = useHRCategories(params)
 
   const columns = useMemo(
     () => getColumns(onEdit, onDelete),

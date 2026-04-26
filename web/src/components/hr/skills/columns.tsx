@@ -16,7 +16,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import type { Skill } from "@/types/skill"
+import type { HRSkill } from "@/types/hr/skill"
 import { TableCell } from "@/components/global/TableCell"
 import { UserAvatar } from "@/components/global/UserAvatar"
 import {
@@ -29,9 +29,9 @@ import type { SystemRole } from "@/types/user"
 
 export const getColumns = (
   userRole: SystemRole | undefined,
-  onEdit: (skill: Skill) => void,
-  onDelete: (id: Skill["id"]) => void,
-): ColumnDef<Skill>[] => [
+  onEdit: (skill: HRSkill) => void,
+  onDelete: (id: HRSkill["id"]) => void,
+): ColumnDef<HRSkill>[] => [
   {
     id: "select",
     header: ({ table }) => (
@@ -67,7 +67,7 @@ export const getColumns = (
     accessorKey: "name",
     header: "Skill Name",
     cell: ({ row }) => {
-      const isManagedByAdmin = row.original.created_by.system_role === "ADMIN"
+      const isManagedByAdmin = row.original.created_by?.system_role === "ADMIN"
       return (
         <TableCell className="text-foreground font-medium">
           <div className="flex items-center gap-2">
@@ -86,10 +86,12 @@ export const getColumns = (
     header: "Author",
     cell: ({ row }) => {
       const { created_by, updated_by } = row.original
-      const isAdmin = created_by.system_role === "ADMIN"
-      const authorName =
-        `${created_by.first_name || ""} ${created_by.last_name || ""}`.trim() ||
-        "Unknown User"
+      const isAdmin = created_by?.system_role === "ADMIN"
+      const authorName = created_by
+        ? `${created_by.first_name || ""} ${created_by.last_name || ""}`.trim() ||
+          "Unknown User"
+        : "Unknown User"
+      const creatorRole = created_by?.system_role ?? "UNKNOWN"
 
       return (
         <TableCell>
@@ -99,15 +101,15 @@ export const getColumns = (
                 <TooltipTrigger asChild>
                   <div className="h-9 w-9">
                     <UserAvatar
-                      imageUrl={created_by.image_url}
-                      firstName={created_by.first_name}
-                      lastName={created_by.last_name}
+                      imageUrl={created_by?.image_url}
+                      firstName={created_by?.first_name}
+                      lastName={created_by?.last_name}
                     />
                   </div>
                 </TooltipTrigger>
                 <TooltipContent>
                   <p>
-                    Created by {authorName} ({created_by.system_role})
+                    Created by {authorName} ({creatorRole})
                   </p>
                   {updated_by && (
                     <p className="text-muted-foreground mt-1 text-xs">
@@ -135,7 +137,7 @@ export const getColumns = (
                 ) : (
                   <User className="h-2.5 w-2.5" />
                 )}
-                {created_by.system_role}
+                {creatorRole}
               </span>
             </div>
           </div>
@@ -219,7 +221,7 @@ export const getColumns = (
     cell: ({ row }) => {
       const skill = row.original
       const isRestricted =
-        userRole === "HR" && skill.created_by.system_role === "ADMIN"
+        userRole === "HR" && skill.created_by?.system_role === "ADMIN"
 
       return (
         <div className="text-right">

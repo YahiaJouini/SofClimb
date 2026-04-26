@@ -1,8 +1,9 @@
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import { Inbox, AlertCircle, Trash2, Settings2 } from "lucide-react"
 import { toast } from "react-hot-toast"
 
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
+import Pagination from "@/components/global/Pagination"
 import {
   useMySkills,
   useRemoveSkills,
@@ -75,34 +76,64 @@ function OwnedSkillPill({
         )}
       </SkillPillBase>
 
-<ConfirmDialog
-  open={deleteOpen}
-  onOpenChange={setDeleteOpen}
-  resourceName={skill.name}
-  title={`Remove "${skill.name}"?`}
-  description="This will permanently delete this skill and its proficiency from your profile."
-  confirmText="Remove Skill"
-  successMessage="Skill removed successfully"
-  onConfirm={() => removeSkills({ skill_ids: [id] })}
-/>
+      <ConfirmDialog
+        open={deleteOpen}
+        onOpenChange={setDeleteOpen}
+        resourceName={skill.name}
+        title={`Remove "${skill.name}"?`}
+        description="This will permanently delete this skill and its proficiency from your profile."
+        confirmText="Remove Skill"
+        successMessage="Skill removed successfully"
+        onConfirm={() => removeSkills({ skill_ids: [id] })}
+      />
     </>
   )
 }
 
-export function MySkillsTab() {
-  const { data: skills, isLoading, isError } = useMySkills()
+type Props = {
+  page: number
+  size: number
+  onPageChange: (page: number) => void
+}
+
+export function MySkillsTab({ page, size, onPageChange }: Props) {
+  const { data: skillsPage, isLoading, isError } = useMySkills({ page, size })
+  const skills = skillsPage?.items ?? []
   const [editingSkill, setEditingSkill] = useState<CollaboratorSkill | null>(
     null,
   )
   const { mutateAsync: updateProficiency, isPending: isUpdating } =
     useUpdateProficiency()
 
+  const groupedSkills = useMemo(() => {
+    const groups = new Map<
+      number,
+      {
+        category: CollaboratorSkill["category"]
+        items: CollaboratorSkill[]
+      }
+    >()
+
+    for (const skill of skills) {
+      const existing = groups.get(skill.category.id)
+      if (existing) {
+        existing.items.push(skill)
+      } else {
+        groups.set(skill.category.id, {
+          category: skill.category,
+          items: [skill],
+        })
+      }
+    }
+
+    return Array.from(groups.values())
+  }, [skills])
+
   const handleUpdateProficiency = async (level: number | null) => {
     if (!editingSkill || level === null) return
     const toastId = toast.loading("Updating proficiency...")
     try {
       await updateProficiency({
-        slug: editingSkill.slug,
         skillId: editingSkill.id,
         payload: { proficiency_level: level },
       })
@@ -127,7 +158,7 @@ export function MySkillsTab() {
     )
   }
 
-  if (!skills || Object.keys(skills).length === 0) {
+  if (skills.length === 0) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-3">
         <div className="bg-muted flex h-12 w-12 items-center justify-center rounded-full">
@@ -146,12 +177,12 @@ export function MySkillsTab() {
 
   return (
     <>
-      <div className="mb-16">
+      <div className="mb-8">
         <div className="space-y-6">
-          {skills.map((skill) => (
-            <div key={skill.category.id}>
+          {groupedSkills.map((group) => (
+            <div key={group.category.id}>
               <h3 className="text-muted-foreground mb-3 pl-1 text-xs font-semibold tracking-wider uppercase">
-                {skill.category.name}
+                {group.category.name}
               </h3>
               <div
                 className="grid gap-3"
@@ -159,16 +190,30 @@ export function MySkillsTab() {
                   gridTemplateColumns: "repeat(auto-fill, minmax(14rem, 1fr))",
                 }}
               >
-                <OwnedSkillPill
-                  key={skill.slug}
-                  skill={skill}
-                  onEdit={() => setEditingSkill(skill)}
-                />
+                {group.items.map((skill) => (
+                  <OwnedSkillPill
+                    key={skill.id}
+                    skill={skill}
+                    onEdit={() => setEditingSkill(skill)}
+                  />
+                ))}
               </div>
             </div>
           ))}
         </div>
       </div>
+
+      {(skillsPage?.pages ?? 0) > 1 && (
+        <div className="border-border mt-auto border-t pt-3">
+          <Pagination
+            page={skillsPage?.page ?? page}
+            pages={skillsPage?.pages ?? 1}
+            hasNextPage={(skillsPage?.page ?? page) < (skillsPage?.pages ?? 1)}
+            hasPrevPage={(skillsPage?.page ?? page) > 1}
+            onPageChange={onPageChange}
+          />
+        </div>
+      )}
 
       <ProficiencyDrawer
         open={editingSkill !== null}

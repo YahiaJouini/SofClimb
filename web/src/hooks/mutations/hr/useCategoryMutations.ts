@@ -5,7 +5,7 @@ import {
   createCategory,
   updateCategory,
   deleteCategory,
-  categoryKeys as HRCategoryKeys,
+  categoryKeys as hrCategoryKeys,
 } from "@/api/hr/category"
 import { categoryKeys as globalCategoryKeys } from "@/api/category"
 
@@ -13,7 +13,7 @@ export const useCategoryMutations = () => {
   const queryClient = useQueryClient()
 
   const invalidate = () => {
-    queryClient.invalidateQueries({ queryKey: HRCategoryKeys.all })
+    queryClient.invalidateQueries({ queryKey: hrCategoryKeys.all })
     queryClient.invalidateQueries({ queryKey: globalCategoryKeys.all })
   }
 

@@ -9,16 +9,15 @@ import { DialogFormActions } from "@/components/global/DialogFormActions"
 import { BaseDialog } from "@/components/global/BaseDialog"
 import { cleanEmptyStrings, generateSlug } from "@/lib/helpers"
 
-import type { SkillCreate, SkillUpdate } from "@/types/hr/skill"
+import type { HRSkill, SkillCreate, SkillUpdate } from "@/types/hr/skill"
 import type { Category } from "@/types/category"
 import type { BaseDialogProps, CreateMode, UpdateMode } from "@/types/dialog"
-import type { Skill } from "@/types/skill"
 import { SkillCreateSchema, type SkillFormValues } from "@/schema/skill"
 
 type Props = BaseDialogProps &
   (
     | (CreateMode<SkillCreate> & { activeCategoryId: Category["id"] })
-    | UpdateMode<SkillUpdate, Skill>
+    | UpdateMode<SkillUpdate, HRSkill>
   )
 
 export function SkillDialog(props: Props) {
@@ -30,13 +29,13 @@ export function SkillDialog(props: Props) {
     initialValues = {
       slug: props.defaultValues.slug ?? "",
       name: props.defaultValues.name ?? "",
-      categoryId: props.defaultValues.categoryId ?? 0,
+      category_id: props.defaultValues.category?.id ?? 0,
     }
   } else {
     initialValues = {
       slug: "",
       name: "",
-      categoryId: props.activeCategoryId,
+      category_id: props.activeCategoryId,
     }
   }
 
@@ -138,12 +137,12 @@ export function SkillDialog(props: Props) {
               <div className="text-muted-foreground flex items-center gap-2">
                 <Hash className="h-4 w-4" />
                 <span className="text-[10px] font-bold tracking-widest uppercase">
-                  Target Category ID: {form.getValues("categoryId")}
+                  Target Category ID: {form.getValues("category_id")}
                 </span>
               </div>
             </div>
 
-            <input type="hidden" {...form.register("categoryId")} />
+            <input type="hidden" {...form.register("category_id")} />
           </div>
 
           <DialogFormActions

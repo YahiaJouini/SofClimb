@@ -6,7 +6,7 @@ export const SkillCreateSchema = z.object({
     .string()
     .min(2, "Slug is required")
     .regex(/^[a-z0-9-]+$/, "Invalid slug format"),
-  categoryId: z.number().int().positive("Category is required"),
+  category_id: z.number().int().positive("Category is required"),
 })
 
 export const SkillUpdatePartialSchema = SkillCreateSchema.partial()
