@@ -39,7 +39,7 @@ function CategoriesPage() {
   }
 
   return (
-    <div className="h-content-area w-full flex flex-col gap-6 overflow-hidden">
+    <div className="h-content-area w-full flex flex-col overflow-hidden">
       <PageHeader
         title="Categories Management"
         description="Organize skills and roles into logical taxonomic groups."
