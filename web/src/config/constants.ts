@@ -29,6 +29,15 @@ export const ROLE_STATUS_VARIANT: Record<
   CANCELLED: "destructive",
 }
 
+export const APPLICATION_STATUS_VARIANT: Record<
+  string,
+  "default" | "secondary" | "destructive" | "outline"
+> = {
+  PENDING: "outline",
+  ACCEPTED: "default",
+  REJECTED: "destructive",
+}
+
 export const PROFICIENCY_LEVELS: Record<number, string> = {
   1: "Beginner",
   2: "Elementary",

@@ -1,0 +1,59 @@
+import type { CollaboratorTiny } from "./collaborator"
+import type { ISODateString, ISODateTimeString } from "../global"
+import type { SkillTiny } from "../skill"
+import type {
+  ApplicationStatus,
+  ProjectStatus,
+} from "../project"
+
+// ---------------------------------------------------------------------------
+// Marketplace
+// ---------------------------------------------------------------------------
+
+export type MarketplaceRole = {
+  id: number
+  title: string
+  description: string | null
+  skills: SkillTiny[]
+  hours_per_week: number
+  start_date: ISODateString
+  end_date: ISODateString | null
+  match_count: number
+  has_applied: boolean
+}
+
+export type MarketplaceProject = {
+  id: string
+  name: string
+  description: string | null
+  start_date: ISODateString
+  end_date: ISODateString | null
+  status: ProjectStatus
+  lead: CollaboratorTiny
+  open_roles_count: number
+  is_lead: boolean
+  created_at: ISODateTimeString
+}
+
+export type MarketplaceProjectDetail = Omit<
+  MarketplaceProject,
+  "open_roles_count"
+> & {
+  roles: MarketplaceRole[]
+  remaining_capacity: number
+}
+
+// ---------------------------------------------------------------------------
+// My Applications
+// ---------------------------------------------------------------------------
+
+export type MyApplication = {
+  id: number
+  status: ApplicationStatus
+  applied_at: ISODateTimeString
+  reviewed_at: ISODateTimeString | null
+  role_title: string
+  role_id: number
+  project_name: string
+  project_id: string
+}

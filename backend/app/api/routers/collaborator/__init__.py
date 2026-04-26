@@ -10,6 +10,8 @@ from .educations import router as education_router
 from .profiles import router as profile_router
 from .trainings import router as training_router
 from .work_experiences import router as work_experience_router
+from .marketplace import router as marketplace_router
+from .applications import router as applications_router
 
 router = APIRouter(
     dependencies=[Depends(require_auth(SystemRole.COLLABORATOR))],
@@ -31,4 +33,16 @@ router.include_router(
     work_experience_router,
     prefix="/work-experience",
     tags=["Collaborator Work Experience"],
+)
+
+# --- Project Marketplace & Applications ---
+router.include_router(
+    applications_router,
+    prefix="/projects",
+    tags=["Collaborator Applications"],
+)
+router.include_router(
+    marketplace_router,
+    prefix="/projects",
+    tags=["Collaborator Marketplace"],
 )
