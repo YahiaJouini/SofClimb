@@ -3,15 +3,15 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { Plus } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { CategoriesContent } from "@/components/admin/categories/CategoriesContent"
-import { CategoryDialog } from "@/components/admin/categories/CategoryDialog"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import { useCategoryMutations } from "@/hooks/mutations/admin/useCategoryMutations"
 import { filtersSchema } from "@/schema/filters"
 
-import type { AdminCategory } from "@/types/admin/category"
+import { CategoriesContent } from "@/components/hr/categories/CategoriesContent"
+import { CategoryDialog } from "@/components/hr/categories/CategoryDialog"
+import type { HRCategory } from "@/types/hr/category"
 
-export const Route = createFileRoute("/_protected/_admin/admin/categories")({
+export const Route = createFileRoute("/_protected/_admin/hr/categories")({
   validateSearch: (search) => filtersSchema.parse(search),
   component: CategoriesPage,
 })
@@ -22,10 +22,10 @@ function CategoriesPage() {
 
   const [dialogState, setDialogState] = useState<{
     mode: "create" | "edit" | null
-    category?: AdminCategory
+    category?: HRCategory
   }>({ mode: null })
   const [pendingDeleteId, setPendingDeleteId] = useState<
-    AdminCategory["id"] | null
+    HRCategory["id"] | null
   >(null)
 
   const { create, update, remove } = useCategoryMutations()

@@ -31,7 +31,6 @@ web/src/components/collaborator/skills/ProficiencyDrawer.tsx
 web/src/components/collaborator/skills/SelectionChipBar.tsx
 web/src/components/collaborator/skills/SkillPill.tsx
 web/src/components/collaborator/skills/SkillPillBase.tsx
-web/src/components/collaborator/skills/SkillsView.tsx
 web/src/components/global/ConfirmDialog.tsx
 web/src/components/global/DialogFormActions.tsx
 web/src/components/global/SubmitButton.tsx
@@ -77,18 +76,11 @@ web/src/components/ui/tabs.tsx
 web/src/components/ui/data-table.tsx
 web/src/components/ui/skeleton.tsx
 web/src/components/ui/breadcrumb.tsx
-web/src/components/hr-admin/skills/SkillDialog.tsx
-web/src/components/hr-admin/skills/SkillsContent.tsx
-web/src/components/hr-admin/skills/SkillsManagementView.tsx
-web/src/components/hr-admin/skills/columns.tsx
 web/src/components/skeleton/CategorySidebarSkeleton.tsx
 web/src/components/skeleton/MySkillsSkeleton.tsx
 web/src/components/skeleton/ProfileSkeleton.tsx
 web/src/components/skeleton/SkillGridSkeleton.tsx
 web/src/components/skeleton/TableSkeleton.tsx
-web/src/components/admin/categories/CategoriesContent.tsx
-web/src/components/admin/categories/CategoryDialog.tsx
-web/src/components/admin/categories/columns.tsx
 web/src/components/hr/projects/CollaboratorSearch.tsx
 web/src/components/hr/projects/columns.tsx
 web/src/components/hr/projects/ProjectDialog.tsx
@@ -101,3 +93,9 @@ web/src/components/hr/projects/details/ProjectRolesList.tsx
 web/src/components/hr/projects/details/ProjectDetailsContent.tsx
 web/src/components/hr/projects/details/RoleDialog.tsx
 web/src/components/hr/projects/ProjectsContent.tsx
+web/src/components/hr/skills/SkillDialog.tsx
+web/src/components/hr/skills/SkillsContent.tsx
+web/src/components/hr/skills/columns.tsx
+web/src/components/hr/categories/CategoriesContent.tsx
+web/src/components/hr/categories/CategoryDialog.tsx
+web/src/components/hr/categories/columns.tsx

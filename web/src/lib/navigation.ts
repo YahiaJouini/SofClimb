@@ -148,7 +148,7 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
     },
     {
       label: "Category Management",
-      href: "/admin/categories",
+      href: "/hr/categories",
       icon: Layers,
       section: "Master Data",
     },

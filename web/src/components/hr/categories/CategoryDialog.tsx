@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "react-hot-toast"
-import { Sparkles, Pencil, Hash, Link } from "lucide-react"
+import { Layers, Pencil, Link } from "lucide-react"
 
 import { Form, FormField } from "@/components/ui/form"
 import InputField from "@/components/global/InputField"
@@ -9,48 +9,39 @@ import { DialogFormActions } from "@/components/global/DialogFormActions"
 import { BaseDialog } from "@/components/global/BaseDialog"
 import { cleanEmptyStrings, generateSlug } from "@/lib/helpers"
 
-import type { SkillCreate, SkillUpdate } from "@/types/hr-admin/skill"
+import {
+  categorySchema,
+  type CategoryCreateSchema,
+} from "@/schema/admin/category"
+import type { CategoryCreate, CategoryUpdate } from "@/types/hr/category"
+import type { ActionDialogProps } from "@/types/dialog"
 import type { Category } from "@/types/category"
-import type { BaseDialogProps, CreateMode, UpdateMode } from "@/types/dialog"
-import type { Skill } from "@/types/skill"
-import { SkillCreateSchema, type SkillFormValues } from "@/schema/skill"
 
-type Props = BaseDialogProps &
-  (
-    | (CreateMode<SkillCreate> & { activeCategoryId: Category["id"] })
-    | UpdateMode<SkillUpdate, Skill>
-  )
+export function CategoryDialog(
+  props: ActionDialogProps<CategoryCreate, CategoryUpdate, Category>,
+) {
+  const { open, onOpenChange, mode, defaultValues } = props
+  const isUpdate = mode === "update"
 
-export function SkillDialog(props: Props) {
-  const { open, onOpenChange } = props
-  const isUpdate = props.mode === "update"
+  const initialValues: CategoryCreateSchema = isUpdate
+    ? {
+        slug: defaultValues.slug ?? "",
+        name: defaultValues.name ?? "",
+        parent_id: defaultValues.parent_id,
+      }
+    : { slug: "", name: "", parent_id: null }
 
-  let initialValues: SkillFormValues
-  if (props.mode === "update") {
-    initialValues = {
-      slug: props.defaultValues.slug ?? "",
-      name: props.defaultValues.name ?? "",
-      categoryId: props.defaultValues.categoryId ?? 0,
-    }
-  } else {
-    initialValues = {
-      slug: "",
-      name: "",
-      categoryId: props.activeCategoryId,
-    }
-  }
-
-  const form = useForm({
-    resolver: zodResolver(SkillCreateSchema),
+  const form = useForm<CategoryCreateSchema>({
+    resolver: zodResolver(categorySchema),
     defaultValues: initialValues,
   })
 
-  const handleSubmit = async (values: SkillFormValues) => {
+  const handleSubmit = async (values: CategoryCreateSchema) => {
     const toastId = toast.loading(
-      isUpdate ? "Updating skill…" : "Creating skill…",
+      isUpdate ? "Updating category…" : "Creating category…",
     )
     try {
-      const payload = cleanEmptyStrings(values)
+      const payload = cleanEmptyStrings(values) as CategoryCreate
 
       if (props.mode === "update") {
         await props.onUpdate(payload)
@@ -58,7 +49,7 @@ export function SkillDialog(props: Props) {
         await props.onCreate(payload)
       }
 
-      toast.success(isUpdate ? "Skill updated!" : "Skill created!", {
+      toast.success(isUpdate ? "Category updated!" : "Category created!", {
         id: toastId,
       })
       onOpenChange(false)
@@ -73,11 +64,11 @@ export function SkillDialog(props: Props) {
     <BaseDialog
       open={open}
       onOpenChange={onOpenChange}
-      title={isUpdate ? "Update Skill" : "Add New Skill"}
+      title={isUpdate ? "Update Category" : "Add New Category"}
       description={
         isUpdate
-          ? "Edit the attributes of this skill."
-          : "Define a new skill for this category."
+          ? "Edit the attributes of this category."
+          : "Define a new taxonomy category."
       }
     >
       <Form {...form}>
@@ -92,13 +83,14 @@ export function SkillDialog(props: Props) {
               render={({ field, fieldState }) => (
                 <InputField
                   {...field}
-                  label="Skill Name"
-                  placeholder="e.g. Distributed Systems Tracing"
+                  value={field.value || ""}
+                  label="Category Name"
+                  placeholder="e.g. Software Engineering"
                   icon={
                     isUpdate ? (
                       <Pencil className="h-5 w-5" />
                     ) : (
-                      <Sparkles className="h-5 w-5" />
+                      <Layers className="h-5 w-5" />
                     )
                   }
                   hasError={!!fieldState.error}
@@ -121,8 +113,9 @@ export function SkillDialog(props: Props) {
               render={({ field, fieldState }) => (
                 <InputField
                   {...field}
+                  value={field.value ?? ""}
                   label="URL Slug"
-                  placeholder="e.g. distributed-systems-tracing"
+                  placeholder="e.g. software-engineering"
                   icon={<Link className="h-5 w-5" />}
                   hasError={!!fieldState.error}
                   disabled={isUpdate}
@@ -133,21 +126,10 @@ export function SkillDialog(props: Props) {
                 />
               )}
             />
-
-            <div className="bg-muted/30 rounded-lg border border-dashed p-3">
-              <div className="text-muted-foreground flex items-center gap-2">
-                <Hash className="h-4 w-4" />
-                <span className="text-[10px] font-bold tracking-widest uppercase">
-                  Target Category ID: {form.getValues("categoryId")}
-                </span>
-              </div>
-            </div>
-
-            <input type="hidden" {...form.register("categoryId")} />
           </div>
 
           <DialogFormActions
-            submitText={isUpdate ? "Save Changes" : "Create Skill"}
+            submitText={isUpdate ? "Save Changes" : "Create Category"}
             disabled={form.formState.isSubmitting}
             loading={form.formState.isSubmitting}
             onCancel={() => onOpenChange(false)}

@@ -5,5 +5,5 @@ export const Route = createFileRoute("/unauthorized")({
 })
 
 function RouteComponent() {
-  return <div>Unauthorized</div>
+  return <div className="flex-center h-screen w-full">Unauthorized</div>
 }

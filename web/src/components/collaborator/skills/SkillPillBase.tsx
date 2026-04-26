@@ -38,7 +38,7 @@ export function SkillPillBase({
         onClick && "cursor-pointer",
         isSelected
           ? selectedVariant === "primary"
-            ? "border-primary bg-primary/[0.03] ring-primary/20 shadow-sm ring-1"
+            ? "border-primary bg-primary/3 ring-primary/20 shadow-sm ring-1"
             : "border-destructive/60 bg-destructive/5 ring-destructive/20 shadow-sm ring-1"
           : "border-border/60 bg-card hover:border-primary/30 hover:bg-muted/40 hover:shadow-sm",
       )}
