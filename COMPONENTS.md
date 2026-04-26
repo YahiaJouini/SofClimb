@@ -48,6 +48,7 @@ web/src/components/global/UserAvatar.tsx
 web/src/components/global/UserMenu.tsx
 web/src/components/global/DataTableLoader.tsx
 web/src/components/global/CategoryBreadcrumb.tsx
+web/src/components/global/AsyncSearchSelect.tsx
 web/src/components/svg/Loader.tsx
 web/src/components/ui/alert-dialog.tsx
 web/src/components/ui/avatar.tsx
@@ -76,12 +77,14 @@ web/src/components/ui/tabs.tsx
 web/src/components/ui/data-table.tsx
 web/src/components/ui/skeleton.tsx
 web/src/components/ui/breadcrumb.tsx
+web/src/components/ui/textarea.tsx
+web/src/components/ui/input-group.tsx
+web/src/components/ui/command.tsx
 web/src/components/skeleton/CategorySidebarSkeleton.tsx
 web/src/components/skeleton/MySkillsSkeleton.tsx
 web/src/components/skeleton/ProfileSkeleton.tsx
 web/src/components/skeleton/SkillGridSkeleton.tsx
 web/src/components/skeleton/TableSkeleton.tsx
-web/src/components/hr/projects/CollaboratorSearch.tsx
 web/src/components/hr/projects/columns.tsx
 web/src/components/hr/projects/ProjectDialog.tsx
 web/src/components/hr/projects/details/ApplicationReviewCard.tsx
@@ -93,6 +96,7 @@ web/src/components/hr/projects/details/ProjectRolesList.tsx
 web/src/components/hr/projects/details/ProjectDetailsContent.tsx
 web/src/components/hr/projects/details/RoleDialog.tsx
 web/src/components/hr/projects/ProjectsContent.tsx
+web/src/components/hr/projects/CollaboratorSelect.tsx
 web/src/components/hr/skills/SkillDialog.tsx
 web/src/components/hr/skills/SkillsContent.tsx
 web/src/components/hr/skills/columns.tsx
