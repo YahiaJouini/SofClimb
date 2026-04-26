@@ -759,3 +759,69 @@
 
 ---
 
+## GET `/api/v1/hr/skills`
+**Summary:** List Skills
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| search | query | any | False |
+| category_id | query | any | False |
+| page | query | integer | False |
+| size | query | integer | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## POST `/api/v1/hr/skills`
+**Summary:** Create Skill
+
+**Request Body (application/json):** `SkillCreate`
+
+**Responses:**
+- `201`: Successful Response
+- `422`: Validation Error
+
+---
+
+## PATCH `/api/v1/hr/skills/{skill_id}`
+**Summary:** Update Skill
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| skill_id | path | integer | True |
+
+**Request Body (application/json):** `SkillUpdate`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## DELETE `/api/v1/hr/skills/{skill_id}`
+**Summary:** Delete Skill
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| skill_id | path | integer | True |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## POST `/api/v1/hr/skills/bulk-delete`
+**Summary:** Delete Multiple Skills
+
+**Request Body (application/json):** `DeleteMultipleSkillsRequest`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
