@@ -1,10 +1,12 @@
 import { useQuery } from "@tanstack/react-query"
 import {
   getApplications,
+  getAllApplications,
   getProject,
   getProjects,
   projectKeys,
   projectRoleKeys,
+  applicationKeys,
 } from "@/api/hr/project"
 import type { UUID } from "@/types/global"
 
@@ -32,5 +34,12 @@ export const useRoleApplications = (roleId: number) => {
     queryKey: projectRoleKeys.applications(roleId),
     queryFn: () => getApplications(roleId),
     enabled: !!roleId,
+  })
+}
+
+export const useAllApplications = () => {
+  return useQuery({
+    queryKey: applicationKeys.list(),
+    queryFn: () => getAllApplications(),
   })
 }

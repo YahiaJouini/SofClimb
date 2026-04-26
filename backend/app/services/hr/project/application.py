@@ -18,13 +18,50 @@ from ._base import HRProjectBaseService
 class HRApplicationService(HRProjectBaseService):
     """Handles the lifecycle of applications submitted against project roles."""
 
+    async def list_all_applications(self) -> list[ApplicationOut]:
+        from app.database.models.project import ProjectRole
+        stmt = (
+            select(ProjectApplication)
+            .options(
+                joinedload(ProjectApplication.project_role).joinedload(ProjectRole.project),
+                joinedload(ProjectApplication.collaborator).joinedload(
+                    Collaborator.user
+                ),
+                joinedload(ProjectApplication.collaborator).joinedload(
+                    Collaborator.current_position
+                ),
+            )
+            .order_by(ProjectApplication.applied_at.desc())
+        )
+        result = await self.db.execute(stmt)
+        applications = result.scalars().unique().all()
+
+        return [
+            ApplicationOut(
+                id=app.id,
+                collaborator=self._collaborator_tiny(app.collaborator),
+                status=app.status,
+                applied_at=app.applied_at,
+                reviewed_at=app.reviewed_at,
+                rejection_reason=app.rejection_reason,
+                internal_notes=app.internal_notes,
+                role_title=app.project_role.title,
+                role_id=app.project_role.id,
+                project_name=app.project_role.project.name,
+                project_id=app.project_role.project.id,
+            )
+            for app in applications
+        ]
+
     async def list_applications(self, role_id: int) -> list[ApplicationOut]:
+        from app.database.models.project import ProjectRole
         # Verifies role exists via the base service method
         await self._get_role_or_404(role_id)
 
         stmt = (
             select(ProjectApplication)
             .options(
+                joinedload(ProjectApplication.project_role).joinedload(ProjectRole.project),
                 joinedload(ProjectApplication.collaborator).joinedload(
                     Collaborator.user
                 ),
@@ -45,6 +82,12 @@ class HRApplicationService(HRProjectBaseService):
                 status=app.status,
                 applied_at=app.applied_at,
                 reviewed_at=app.reviewed_at,
+                rejection_reason=app.rejection_reason,
+                internal_notes=app.internal_notes,
+                role_title=app.project_role.title,
+                role_id=app.project_role.id,
+                project_name=app.project_role.project.name,
+                project_id=app.project_role.project.id,
             )
             for app in applications
         ]
@@ -55,6 +98,9 @@ class HRApplicationService(HRProjectBaseService):
         payload: ApplicationReviewRequest,
         requester: Claims,
     ) -> ApplicationOut:
+        from sqlalchemy import func
+        from app.database.models.application import ProjectApplicationHistory
+        
         stmt = (
             select(ProjectApplication)
             .options(
@@ -77,27 +123,51 @@ class HRApplicationService(HRProjectBaseService):
                 detail="Application not found",
             )
 
-        if application.status != ApplicationStatus.PENDING:
+        if application.status in (ApplicationStatus.ACCEPTED, ApplicationStatus.REJECTED, ApplicationStatus.WITHDRAWN):
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
-                detail="Application has already been reviewed",
+                detail=f"Application is already in a terminal state: {application.status.value}",
             )
 
         now = datetime.now(timezone.utc)
+        old_status = application.status
+        role = application.project_role
 
-        if payload.status == "ACCEPTED":
-            role = application.project_role
+        if role.status == ProjectNeedStatus.FULFILLED:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="This role is already fulfilled",
+            )
 
-            if role.status == ProjectNeedStatus.FULFILLED:
+        # Handle the state transition
+        application.status = payload.status
+        application.reviewed_at = now
+        application.reviewed_by_id = requester.user_id
+
+        if payload.status == ApplicationStatus.ACCEPTED:
+            # Capacity guard
+            capacity_stmt = (
+                select(func.coalesce(func.sum(ProjectRole.hours_per_week), 0))
+                .select_from(ProjectAssignment)
+                .join(ProjectRole, ProjectAssignment.project_role_id == ProjectRole.id)
+                .where(
+                    ProjectAssignment.collaborator_id == application.collaborator_id,
+                    ProjectRole.status == ProjectNeedStatus.FULFILLED,
+                )
+            )
+            current_hours = int((await self.db.execute(capacity_stmt)).scalar_one())
+            
+            if current_hours + role.hours_per_week > 40:
+                remaining = max(0, 40 - current_hours)
                 raise HTTPException(
                     status_code=status.HTTP_409_CONFLICT,
-                    detail="This role is already fulfilled",
+                    detail=(
+                        f"Insufficient capacity. Collaborator has {remaining}h/week available "
+                        f"but this role requires {role.hours_per_week}h/week."
+                    ),
                 )
 
-            application.status = ApplicationStatus.ACCEPTED
-            application.reviewed_at = now
-            application.reviewed_by_id = requester.user_id
-
+            # Assign to role
             assignment = ProjectAssignment(
                 collaborator_id=application.collaborator_id,
                 project_role_id=role.id,
@@ -108,22 +178,47 @@ class HRApplicationService(HRProjectBaseService):
             role.status = ProjectNeedStatus.FULFILLED
             role.is_published = False
 
-            # Auto-reject pending applications
+            # Auto-reject other pending/in-progress applications
             other_apps_stmt = select(ProjectApplication).where(
                 ProjectApplication.project_role_id == role.id,
                 ProjectApplication.id != application_id,
-                ProjectApplication.status == ApplicationStatus.PENDING,
+                ProjectApplication.status.in_([
+                    ApplicationStatus.PENDING,
+                    ApplicationStatus.REVIEWING,
+                    ApplicationStatus.INTERVIEWING,
+                    ApplicationStatus.OFFER_EXTENDED
+                ]),
             )
             other_result = await self.db.execute(other_apps_stmt)
             for other_app in other_result.scalars().all():
+                history_record = ProjectApplicationHistory(
+                    application_id=other_app.id,
+                    changed_by_id=requester.user_id,
+                    changed_at=now,
+                    old_status=other_app.status,
+                    new_status=ApplicationStatus.REJECTED,
+                )
+                self.db.add(history_record)
+
                 other_app.status = ApplicationStatus.REJECTED
                 other_app.reviewed_at = now
                 other_app.reviewed_by_id = requester.user_id
+                other_app.rejection_reason = "POSITION_FILLED"
+                other_app.internal_notes = "Auto-rejected because the role was filled by another candidate."
 
-        else:
-            application.status = ApplicationStatus.REJECTED
-            application.reviewed_at = now
-            application.reviewed_by_id = requester.user_id
+        elif payload.status == ApplicationStatus.REJECTED:
+            application.rejection_reason = payload.rejection_category.value if payload.rejection_category else None
+            application.internal_notes = payload.internal_notes
+
+        # Create history record for the primary application
+        history_record = ProjectApplicationHistory(
+            application_id=application.id,
+            changed_by_id=requester.user_id,
+            changed_at=now,
+            old_status=old_status,
+            new_status=application.status,
+        )
+        self.db.add(history_record)
 
         await self.db.commit()
 
@@ -133,4 +228,6 @@ class HRApplicationService(HRProjectBaseService):
             status=application.status,
             applied_at=application.applied_at,
             reviewed_at=application.reviewed_at,
+            rejection_reason=application.rejection_reason,
+            internal_notes=application.internal_notes,
         )

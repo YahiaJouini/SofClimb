@@ -1,6 +1,8 @@
 import { useState } from "react"
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
-import { Plus } from "lucide-react"
+import { Grid2X2, Plus } from "lucide-react"
+
+import { PageHeader } from "@/components/global/PageHeader"
 
 import { Button } from "@/components/ui/button"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
@@ -37,22 +39,24 @@ function CategoriesPage() {
   }
 
   return (
-    <>
-      <div className="h-content-area border-border bg-card flex w-full overflow-hidden rounded-xl border shadow-sm">
-        <div className="flex flex-1 flex-col overflow-hidden">
-          <div className="border-border flex h-14 shrink-0 items-center border-b px-5">
-            <span className="text-foreground flex-1 text-sm font-semibold tracking-tight">
-              Categories Management
-            </span>
-            <Button
-              onClick={() => setDialogState({ mode: "create" })}
-              className="shadow-sm transition-all hover:shadow-md"
-            >
-              <Plus className="mr-2 h-4 w-4" />
-              Add Category
-            </Button>
-          </div>
+    <div className="h-content-area w-full flex flex-col gap-6 overflow-hidden">
+      <PageHeader
+        title="Categories Management"
+        description="Organize skills and roles into logical taxonomic groups."
+        icon={Grid2X2}
+        actions={
+          <Button
+            onClick={() => setDialogState({ mode: "create" })}
+            className="shadow-sm transition-all hover:shadow-md"
+          >
+            <Plus className="mr-2 h-4 w-4" />
+            Add Category
+          </Button>
+        }
+      />
 
+      <div className="flex-1 min-h-0 border-border bg-card flex w-full overflow-hidden rounded-xl border shadow-sm">
+        <div className="flex flex-1 flex-col overflow-hidden">
           <CategoriesContent
             params={search}
             onPageChange={(page) => updateSearch({ page })}
@@ -98,6 +102,6 @@ function CategoriesPage() {
         successMessage="Category deleted"
         onConfirm={() => remove.mutateAsync(pendingDeleteId!)}
       />
-    </>
+    </div>
   )
 }

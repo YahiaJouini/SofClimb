@@ -43,6 +43,8 @@ class MarketplaceProjectOut(BaseModel):
     lead: CollaboratorTinyOut
     open_roles_count: int
     is_lead: bool  # whether the current collaborator is the project lead
+    total_skills_count: int
+    missing_skills: list[SkillTinyOut]
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
@@ -78,6 +80,7 @@ class MyApplicationOut(BaseModel):
     status: ApplicationStatus
     applied_at: datetime
     reviewed_at: datetime | None
+    rejection_reason: str | None = None
     role_title: str
     role_id: int
     project_name: str

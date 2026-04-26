@@ -8,7 +8,9 @@ from pydantic import BaseModel, Field
 
 
 from app.database.models.enum import (
+    ApplicationStatus,
     ProjectStatus,
+    RejectionCategory,
 )
 
 
@@ -56,4 +58,26 @@ class DirectAssignRequest(BaseModel):
 
 
 class ApplicationReviewRequest(BaseModel):
-    status: Literal["ACCEPTED", "REJECTED"]
+    """
+    HR action to transition an application through the staffing pipeline.
+
+    - REVIEWING / INTERVIEWING / OFFER_EXTENDED: intermediate states, no assignment.
+    - ACCEPTED: triggers capacity check and creates a ProjectAssignment.
+    - REJECTED: requires rejection_category; optional internal_notes.
+    - WITHDRAWN must be triggered by the collaborator, not HR.
+    """
+
+    status: Literal[
+        "REVIEWING",
+        "INTERVIEWING",
+        "OFFER_EXTENDED",
+        "ACCEPTED",
+        "REJECTED",
+    ]
+    rejection_category: RejectionCategory | None = None
+    rejection_notes: str | None = None
+    internal_notes: str | None = None
+
+    def model_post_init(self, __context: object) -> None:
+        if self.status == "REJECTED" and self.rejection_category is None:
+            raise ValueError("rejection_category is required when status is REJECTED")

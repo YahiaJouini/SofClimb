@@ -99,6 +99,16 @@
 | description | TEXT | True | False |  |
 | created_at | TIMESTAMP | False | False |  |
 
+## project_application_history
+| Column | Type | Nullable | PK | FK |
+| --- | --- | --- | --- | --- |
+| id | INTEGER | False | True |  |
+| application_id | INTEGER | False | False | project_applications.id |
+| changed_by_id | UUID | True | False | users.id |
+| changed_at | TIMESTAMP | False | False |  |
+| old_status | Enum(ApplicationStatus) | True | False |  |
+| new_status | Enum(ApplicationStatus) | False | False |  |
+
 ## project_applications
 | Column | Type | Nullable | PK | FK |
 | --- | --- | --- | --- | --- |
@@ -109,6 +119,8 @@
 | applied_at | TIMESTAMP | False | False |  |
 | reviewed_at | TIMESTAMP | True | False |  |
 | reviewed_by_id | UUID | True | False | users.id |
+| rejection_reason | TEXT | True | False |  |
+| internal_notes | TEXT | True | False |  |
 
 ## project_assignments
 | Column | Type | Nullable | PK | FK |
@@ -211,7 +223,7 @@
 Reference these values for all status-based logic and frontend selects.
 
 ### ApplicationStatus
-`PENDING`, `ACCEPTED`, `REJECTED`
+`PENDING`, `REVIEWING`, `INTERVIEWING`, `OFFER_EXTENDED`, `ACCEPTED`, `REJECTED`, `WITHDRAWN`
 
 ### MobilityStatus
 `NO_STATUS`, `NOT_OPEN`, `OPEN`
@@ -221,6 +233,9 @@ Reference these values for all status-based logic and frontend selects.
 
 ### ProjectStatus
 `ACTIVE`, `COMPLETED`, `ARCHIVED`
+
+### RejectionCategory
+`SKILL_MISMATCH`, `CAPACITY_ISSUE`, `PROFILE_INCOMPLETE`, `POSITION_FILLED`, `OTHER`
 
 ### SystemRole
 `COLLABORATOR`, `HR`, `ADMIN`

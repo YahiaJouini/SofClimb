@@ -20,6 +20,18 @@ async def get_application_service(
 
 
 @router.get(
+    "/applications",
+    response_model=ResponseSchema[list[ApplicationOut]],
+)
+async def list_all_applications(
+    service: HRApplicationService = Depends(get_application_service),
+):
+    applications = await service.list_all_applications()
+    return ResponseSchema(
+        data=applications, message="All applications retrieved successfully"
+    )
+
+@router.get(
     "/roles/{role_id}/applications",
     response_model=ResponseSchema[list[ApplicationOut]],
 )

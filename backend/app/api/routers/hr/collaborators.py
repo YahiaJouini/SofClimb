@@ -27,3 +27,16 @@ async def search_collaborators(
     return ResponseSchema(
         data=collaborators, message="Collaborators retrieved successfully"
     )
+
+import uuid
+from app.schemas.hr.collaborator import CollaboratorProfileOut
+
+@router.get("/{collaborator_id}", response_model=ResponseSchema[CollaboratorProfileOut])
+async def get_collaborator_profile(
+    collaborator_id: uuid.UUID,
+    service: CollaboratorService = Depends(get_service),
+):
+    profile = await service.get_collaborator_profile(collaborator_id)
+    return ResponseSchema(
+        data=profile, message="Collaborator profile retrieved successfully"
+    )

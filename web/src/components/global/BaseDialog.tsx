@@ -40,7 +40,7 @@ export function BaseDialog({
             </DialogDescription>
           )}
         </DialogHeader>
-        <div className="flex min-h-0 flex-1 flex-col overflow-hidden px-5 pt-3 pb-5">
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 pt-3 pb-5">
           {children}
         </div>
       </DialogContent>
