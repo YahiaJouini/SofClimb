@@ -13,7 +13,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { ApplicationReviewCard } from "./ApplicationReviewCard"
 import { useRoleApplications } from "@/hooks/query/hr/useProjects"
 import { useReviewApplication } from "@/hooks/mutations/hr/useProjectMutations"
-import type { Project } from "@/types/hr/project"
+import type { Project } from "@/types/project"
 
 type ApplicationsDrawerProps = {
   open: boolean

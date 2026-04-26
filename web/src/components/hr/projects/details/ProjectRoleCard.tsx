@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { UserAvatar } from "@/components/global/UserAvatar"
 import { ROLE_STATUS_VARIANT } from "@/config/constants"
-import type { ProjectRole } from "@/types/hr/project"
+import type { ProjectRole } from "@/types/project"
 
 const STATUS_CONFIG: Record<
   ProjectRole["status"],

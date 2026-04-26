@@ -1,5 +1,5 @@
 import { create } from "zustand"
-import type { ProjectRole } from "@/types/hr/project"
+import type { ProjectRole } from "@/types/project"
 
 type ProjectUIState = {
   // Modal visibility

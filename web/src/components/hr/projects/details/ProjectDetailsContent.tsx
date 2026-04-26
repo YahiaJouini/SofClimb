@@ -22,7 +22,8 @@ import {
   useArchiveProject,
 } from "@/hooks/mutations/hr/useProjectMutations"
 import { useProjectUIStore } from "@/store/hr/useProjectUIStore"
-import type { Project, ProjectRoleCreate } from "@/types/hr/project"
+import type { Project} from "@/types/project"
+import type { ProjectRoleCreate } from "@/types/hr/project"
 
 type Props = {
   projectId: Project["id"]

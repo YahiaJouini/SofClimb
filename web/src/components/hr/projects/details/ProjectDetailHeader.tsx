@@ -4,7 +4,7 @@ import { UserAvatar } from "@/components/global/UserAvatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { STATUS_VARIANT } from "@/config/constants"
-import type { ProjectDetail } from "@/types/hr/project"
+import type { ProjectDetail } from "@/types/project"
 
 type Props = {
   project: ProjectDetail

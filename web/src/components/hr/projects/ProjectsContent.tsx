@@ -14,7 +14,7 @@ import {
   useUpdateProject,
 } from "@/hooks/mutations/hr/useProjectMutations"
 import { useProjects } from "@/hooks/query/hr/useProjects"
-import type { Project } from "@/types/hr/project"
+import type { Project } from "@/types/project"
 import type { FiltersType } from "@/schema/filters"
 
 type Props = {
