@@ -54,7 +54,7 @@ export function AsyncSearchSelect<T>({
           role="combobox"
           aria-expanded={open}
           className={cn(
-            "bg-background h-11 w-full justify-between px-3",
+            "w-full justify-between",
             className,
           )}
         >
@@ -73,10 +73,10 @@ export function AsyncSearchSelect<T>({
         align="start"
       >
         <Command shouldFilter={false}>
-          <div className="flex items-center border-b px-3">
-            <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
+          <div className="relative border-b">
+            <Search className="text-muted-foreground absolute top-1/2 left-3.5 size-4 -translate-y-1/2 opacity-50" />
             <input
-              className="placeholder:text-muted-foreground flex h-11 w-full rounded-md bg-transparent py-3 text-sm outline-none disabled:cursor-not-allowed disabled:opacity-50"
+              className="async-search-input placeholder:text-muted-foreground w-full bg-transparent outline-none disabled:cursor-not-allowed disabled:opacity-50 pl-11"
               placeholder="Type to search..."
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}

@@ -253,7 +253,7 @@ export function RoleDialog(props: Props) {
                           value={skillSearch}
                           onChange={(e) => setSkillSearch(e.target.value)}
                           placeholder="Search skills from taxonomy…"
-                          className="bg-input text-foreground w-full rounded-md px-3 py-2 text-sm outline-none placeholder:text-sm"
+                          className="text-foreground w-full rounded-md px-3 py-2 text-sm outline-none placeholder:text-sm"
                         />
                         {skillSearch.length >= 1 &&
                           filteredSkills.length > 0 && (
