@@ -1,7 +1,7 @@
 import { UserAvatar } from "@/components/global/UserAvatar"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import type { ProjectApplication } from "@/types/hr/project"
+import type { ProjectApplication } from "@/types/project"
 
 type ApplicationReviewCardProps = {
   application: ProjectApplication
