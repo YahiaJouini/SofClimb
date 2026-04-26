@@ -5,6 +5,8 @@ from app.database.models.enum import SystemRole
 from .project import router as project_router
 from .collaborators import router as collaborator_router
 
+from .skills import router as skills_router
+
 router = APIRouter(
     dependencies=[Depends(require_auth(SystemRole.HR))],
     prefix="/hr",
@@ -17,3 +19,4 @@ router.include_router(
     tags=["HR Collaborator Directory"],
 )
 router.include_router(categories.router, prefix="/categories", tags=["Categories"])
+router.include_router(skills_router, prefix="/skills", tags=["HR Skills Management"])

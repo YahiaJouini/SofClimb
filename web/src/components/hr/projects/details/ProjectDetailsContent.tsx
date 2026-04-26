@@ -60,7 +60,7 @@ export function ProjectDetailsContent({ projectId }: Props) {
       : 0
 
   return (
-    <div className="h-content-area custom-scrollbar flex flex-col gap-6 overflow-y-auto p-6 pr-2">
+    <div className="h-content-area custom-scrollbar flex flex-col overflow-y-auto p-6 pr-2">
       <PageHeader
         title={project.name}
         showBack={true}
@@ -68,68 +68,70 @@ export function ProjectDetailsContent({ projectId }: Props) {
         description={`${staffingPercentage}% Staffed • ${project.roles_count} Roles`}
       />
 
-      {/* Progress Bar */}
-      {project.roles_count > 0 && (
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-foreground font-medium">
-              Staffing Progress
-            </span>
-            <span className="text-muted-foreground text-xs">
-              {fulfilledCount} of {project.roles_count} roles filled
-            </span>
+      <div className="flex flex-col gap-6">
+        {/* Progress Bar */}
+        {project.roles_count > 0 && (
+          <div className="space-y-2">
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-foreground font-medium">
+                Staffing Progress
+              </span>
+              <span className="text-muted-foreground text-xs">
+                {fulfilledCount} of {project.roles_count} roles filled
+              </span>
+            </div>
+            <div className="bg-muted h-2 overflow-hidden rounded-full">
+              <div
+                className="from-primary to-primary/80 h-full bg-gradient-to-r transition-all duration-300"
+                style={{ width: `${staffingPercentage}%` }}
+              />
+            </div>
           </div>
-          <div className="bg-muted h-2 overflow-hidden rounded-full">
-            <div
-              className="from-primary to-primary/80 h-full bg-gradient-to-r transition-all duration-300"
-              style={{ width: `${staffingPercentage}%` }}
-            />
-          </div>
-        </div>
-      )}
+        )}
 
-      {/* Main Content */}
-      <ProjectDetailHeader
-        project={project}
-        onArchive={ui.openArchiveConfirm}
-      />
+        {/* Main Content */}
+        <ProjectDetailHeader
+          project={project}
+          onArchive={ui.openArchiveConfirm}
+        />
 
-      <ProjectRolesList
-        project={project}
-        onAddRole={ui.openCreateRole}
-        onAssignRole={ui.openAssignRole}
-        onPublishRole={async (role) => {
-          const toastId = toast.loading("Publishing…")
-          try {
-            await togglePublish({
-              roleId: role.id,
-              payload: { is_published: true },
-            })
-            toast.success("Role published to marketplace!", { id: toastId })
-          } catch (err: any) {
-            toast.error(err?.response?.data?.message ?? "Failed to publish", {
-              id: toastId,
-            })
-          }
-        }}
-        onUnpublishRole={async (role) => {
-          const toastId = toast.loading("Unpublishing…")
-          try {
-            await togglePublish({
-              roleId: role.id,
-              payload: { is_published: false },
-            })
-            toast.success("Role unpublished", { id: toastId })
-          } catch (err: any) {
-            toast.error(err?.response?.data?.message ?? "Failed to unpublish", {
-              id: toastId,
-            })
-          }
-        }}
-        onViewApplications={ui.openApplications}
-        onEditRole={ui.openEditRole}
-        onCancelRole={ui.openCancelConfirm}
-      />
+        <ProjectRolesList
+          project={project}
+          onAddRole={ui.openCreateRole}
+          onAssignRole={ui.openAssignRole}
+          onPublishRole={async (role) => {
+            const toastId = toast.loading("Publishing…")
+            try {
+              await togglePublish({
+                roleId: role.id,
+                payload: { is_published: true },
+              })
+              toast.success("Role published to marketplace!", { id: toastId })
+            } catch (err: any) {
+              toast.error(err?.response?.data?.message ?? "Failed to publish", {
+                id: toastId,
+              })
+            }
+          }}
+          onUnpublishRole={async (role) => {
+            const toastId = toast.loading("Unpublishing…")
+            try {
+              await togglePublish({
+                roleId: role.id,
+                payload: { is_published: false },
+              })
+              toast.success("Role unpublished", { id: toastId })
+            } catch (err: any) {
+              toast.error(err?.response?.data?.message ?? "Failed to unpublish", {
+                id: toastId,
+              })
+            }
+          }}
+          onViewApplications={ui.openApplications}
+          onEditRole={ui.openEditRole}
+          onCancelRole={ui.openCancelConfirm}
+        />
+      </div>
 
       {/* Modals and Drawers */}
       {ui.showRoleDialog && (
