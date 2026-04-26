@@ -1,0 +1,86 @@
+from __future__ import annotations
+
+import uuid
+from datetime import date, datetime
+
+from pydantic import BaseModel, ConfigDict
+
+from app.database.models.enum import ApplicationStatus, ProjectStatus
+from app.schemas.hr.collaborator import CollaboratorTinyOut
+from app.schemas.skill import SkillTinyOut
+
+
+# ---------------------------------------------------------------------------
+# Marketplace (browse) schemas
+# ---------------------------------------------------------------------------
+
+
+class MarketplaceRoleOut(BaseModel):
+    """A single open role visible in the collaborator marketplace."""
+
+    id: int
+    title: str
+    description: str | None
+    skills: list[SkillTinyOut]
+    hours_per_week: int
+    start_date: date
+    end_date: date | None
+    match_count: int  # skills the collaborator already has
+    has_applied: bool  # whether the collaborator has a pending application
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class MarketplaceProjectOut(BaseModel):
+    """Summary card for marketplace project listing."""
+
+    id: uuid.UUID
+    name: str
+    description: str | None
+    start_date: date
+    end_date: date | None
+    status: ProjectStatus
+    lead: CollaboratorTinyOut
+    open_roles_count: int
+    is_lead: bool  # whether the current collaborator is the project lead
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class MarketplaceProjectDetailOut(BaseModel):
+    """Full project detail for marketplace view."""
+
+    id: uuid.UUID
+    name: str
+    description: str | None
+    start_date: date
+    end_date: date | None
+    status: ProjectStatus
+    lead: CollaboratorTinyOut
+    roles: list[MarketplaceRoleOut]
+    is_lead: bool
+    remaining_capacity: int  # hours/week the collaborator still has available
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+# ---------------------------------------------------------------------------
+# My Applications schemas
+# ---------------------------------------------------------------------------
+
+
+class MyApplicationOut(BaseModel):
+    """A collaborator's own application with role and project context."""
+
+    id: int
+    status: ApplicationStatus
+    applied_at: datetime
+    reviewed_at: datetime | None
+    role_title: str
+    role_id: int
+    project_name: str
+    project_id: uuid.UUID
+
+    model_config = ConfigDict(from_attributes=True)

@@ -25,9 +25,12 @@ import { Route as ProtectedHrHrProjectsRouteImport } from './routes/_protected/_
 import { Route as ProtectedHrHrOverviewRouteImport } from './routes/_protected/_hr/hr/overview'
 import { Route as ProtectedHrHrCategoriesRouteImport } from './routes/_protected/_hr/hr/categories'
 import { Route as ProtectedCollaboratorCollaboratorSkillsRouteImport } from './routes/_protected/_collaborator/collaborator/skills'
+import { Route as ProtectedCollaboratorCollaboratorProjectsRouteImport } from './routes/_protected/_collaborator/collaborator/projects'
 import { Route as ProtectedCollaboratorCollaboratorProfileRouteImport } from './routes/_protected/_collaborator/collaborator/profile'
 import { Route as ProtectedCollaboratorCollaboratorOverviewRouteImport } from './routes/_protected/_collaborator/collaborator/overview'
+import { Route as ProtectedCollaboratorCollaboratorProjectsApplicationsRouteImport } from './routes/_protected/_collaborator/collaborator/projects.applications'
 import { Route as ProtectedHrHrProjectsDetailsProjectIdRouteImport } from './routes/_protected/_hr/hr/projects.details.$projectId'
+import { Route as ProtectedCollaboratorCollaboratorProjectsDetailProjectIdRouteImport } from './routes/_protected/_collaborator/collaborator/projects.detail.$projectId'
 
 const UnauthorizedRoute = UnauthorizedRouteImport.update({
   id: '/unauthorized',
@@ -106,6 +109,12 @@ const ProtectedCollaboratorCollaboratorSkillsRoute =
     path: '/collaborator/skills',
     getParentRoute: () => ProtectedCollaboratorRoute,
   } as any)
+const ProtectedCollaboratorCollaboratorProjectsRoute =
+  ProtectedCollaboratorCollaboratorProjectsRouteImport.update({
+    id: '/collaborator/projects',
+    path: '/collaborator/projects',
+    getParentRoute: () => ProtectedCollaboratorRoute,
+  } as any)
 const ProtectedCollaboratorCollaboratorProfileRoute =
   ProtectedCollaboratorCollaboratorProfileRouteImport.update({
     id: '/collaborator/profile',
@@ -118,11 +127,23 @@ const ProtectedCollaboratorCollaboratorOverviewRoute =
     path: '/collaborator/overview',
     getParentRoute: () => ProtectedCollaboratorRoute,
   } as any)
+const ProtectedCollaboratorCollaboratorProjectsApplicationsRoute =
+  ProtectedCollaboratorCollaboratorProjectsApplicationsRouteImport.update({
+    id: '/applications',
+    path: '/applications',
+    getParentRoute: () => ProtectedCollaboratorCollaboratorProjectsRoute,
+  } as any)
 const ProtectedHrHrProjectsDetailsProjectIdRoute =
   ProtectedHrHrProjectsDetailsProjectIdRouteImport.update({
     id: '/details/$projectId',
     path: '/details/$projectId',
     getParentRoute: () => ProtectedHrHrProjectsRoute,
+  } as any)
+const ProtectedCollaboratorCollaboratorProjectsDetailProjectIdRoute =
+  ProtectedCollaboratorCollaboratorProjectsDetailProjectIdRouteImport.update({
+    id: '/detail/$projectId',
+    path: '/detail/$projectId',
+    getParentRoute: () => ProtectedCollaboratorCollaboratorProjectsRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -132,6 +153,7 @@ export interface FileRoutesByFullPath {
   '/sign-in': typeof AuthSignInRoute
   '/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
   '/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
+  '/collaborator/projects': typeof ProtectedCollaboratorCollaboratorProjectsRouteWithChildren
   '/collaborator/skills': typeof ProtectedCollaboratorCollaboratorSkillsRoute
   '/hr/categories': typeof ProtectedHrHrCategoriesRoute
   '/hr/overview': typeof ProtectedHrHrOverviewRoute
@@ -139,6 +161,8 @@ export interface FileRoutesByFullPath {
   '/hr/skills': typeof ProtectedHrHrSkillsRoute
   '/hr/users': typeof ProtectedHrHrUsersRoute
   '/admin/': typeof ProtectedAdminAdminIndexRoute
+  '/collaborator/projects/applications': typeof ProtectedCollaboratorCollaboratorProjectsApplicationsRoute
+  '/collaborator/projects/detail/$projectId': typeof ProtectedCollaboratorCollaboratorProjectsDetailProjectIdRoute
   '/hr/projects/details/$projectId': typeof ProtectedHrHrProjectsDetailsProjectIdRoute
 }
 export interface FileRoutesByTo {
@@ -148,6 +172,7 @@ export interface FileRoutesByTo {
   '/sign-in': typeof AuthSignInRoute
   '/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
   '/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
+  '/collaborator/projects': typeof ProtectedCollaboratorCollaboratorProjectsRouteWithChildren
   '/collaborator/skills': typeof ProtectedCollaboratorCollaboratorSkillsRoute
   '/hr/categories': typeof ProtectedHrHrCategoriesRoute
   '/hr/overview': typeof ProtectedHrHrOverviewRoute
@@ -155,6 +180,8 @@ export interface FileRoutesByTo {
   '/hr/skills': typeof ProtectedHrHrSkillsRoute
   '/hr/users': typeof ProtectedHrHrUsersRoute
   '/admin': typeof ProtectedAdminAdminIndexRoute
+  '/collaborator/projects/applications': typeof ProtectedCollaboratorCollaboratorProjectsApplicationsRoute
+  '/collaborator/projects/detail/$projectId': typeof ProtectedCollaboratorCollaboratorProjectsDetailProjectIdRoute
   '/hr/projects/details/$projectId': typeof ProtectedHrHrProjectsDetailsProjectIdRoute
 }
 export interface FileRoutesById {
@@ -170,6 +197,7 @@ export interface FileRoutesById {
   '/_protected/_hr': typeof ProtectedHrRouteWithChildren
   '/_protected/_collaborator/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
   '/_protected/_collaborator/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
+  '/_protected/_collaborator/collaborator/projects': typeof ProtectedCollaboratorCollaboratorProjectsRouteWithChildren
   '/_protected/_collaborator/collaborator/skills': typeof ProtectedCollaboratorCollaboratorSkillsRoute
   '/_protected/_hr/hr/categories': typeof ProtectedHrHrCategoriesRoute
   '/_protected/_hr/hr/overview': typeof ProtectedHrHrOverviewRoute
@@ -177,6 +205,8 @@ export interface FileRoutesById {
   '/_protected/_hr/hr/skills': typeof ProtectedHrHrSkillsRoute
   '/_protected/_hr/hr/users': typeof ProtectedHrHrUsersRoute
   '/_protected/_admin/admin/': typeof ProtectedAdminAdminIndexRoute
+  '/_protected/_collaborator/collaborator/projects/applications': typeof ProtectedCollaboratorCollaboratorProjectsApplicationsRoute
+  '/_protected/_collaborator/collaborator/projects/detail/$projectId': typeof ProtectedCollaboratorCollaboratorProjectsDetailProjectIdRoute
   '/_protected/_hr/hr/projects/details/$projectId': typeof ProtectedHrHrProjectsDetailsProjectIdRoute
 }
 export interface FileRouteTypes {
@@ -188,6 +218,7 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/collaborator/overview'
     | '/collaborator/profile'
+    | '/collaborator/projects'
     | '/collaborator/skills'
     | '/hr/categories'
     | '/hr/overview'
@@ -195,6 +226,8 @@ export interface FileRouteTypes {
     | '/hr/skills'
     | '/hr/users'
     | '/admin/'
+    | '/collaborator/projects/applications'
+    | '/collaborator/projects/detail/$projectId'
     | '/hr/projects/details/$projectId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -204,6 +237,7 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/collaborator/overview'
     | '/collaborator/profile'
+    | '/collaborator/projects'
     | '/collaborator/skills'
     | '/hr/categories'
     | '/hr/overview'
@@ -211,6 +245,8 @@ export interface FileRouteTypes {
     | '/hr/skills'
     | '/hr/users'
     | '/admin'
+    | '/collaborator/projects/applications'
+    | '/collaborator/projects/detail/$projectId'
     | '/hr/projects/details/$projectId'
   id:
     | '__root__'
@@ -225,6 +261,7 @@ export interface FileRouteTypes {
     | '/_protected/_hr'
     | '/_protected/_collaborator/collaborator/overview'
     | '/_protected/_collaborator/collaborator/profile'
+    | '/_protected/_collaborator/collaborator/projects'
     | '/_protected/_collaborator/collaborator/skills'
     | '/_protected/_hr/hr/categories'
     | '/_protected/_hr/hr/overview'
@@ -232,6 +269,8 @@ export interface FileRouteTypes {
     | '/_protected/_hr/hr/skills'
     | '/_protected/_hr/hr/users'
     | '/_protected/_admin/admin/'
+    | '/_protected/_collaborator/collaborator/projects/applications'
+    | '/_protected/_collaborator/collaborator/projects/detail/$projectId'
     | '/_protected/_hr/hr/projects/details/$projectId'
   fileRoutesById: FileRoutesById
 }
@@ -356,6 +395,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedCollaboratorCollaboratorSkillsRouteImport
       parentRoute: typeof ProtectedCollaboratorRoute
     }
+    '/_protected/_collaborator/collaborator/projects': {
+      id: '/_protected/_collaborator/collaborator/projects'
+      path: '/collaborator/projects'
+      fullPath: '/collaborator/projects'
+      preLoaderRoute: typeof ProtectedCollaboratorCollaboratorProjectsRouteImport
+      parentRoute: typeof ProtectedCollaboratorRoute
+    }
     '/_protected/_collaborator/collaborator/profile': {
       id: '/_protected/_collaborator/collaborator/profile'
       path: '/collaborator/profile'
@@ -370,12 +416,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedCollaboratorCollaboratorOverviewRouteImport
       parentRoute: typeof ProtectedCollaboratorRoute
     }
+    '/_protected/_collaborator/collaborator/projects/applications': {
+      id: '/_protected/_collaborator/collaborator/projects/applications'
+      path: '/applications'
+      fullPath: '/collaborator/projects/applications'
+      preLoaderRoute: typeof ProtectedCollaboratorCollaboratorProjectsApplicationsRouteImport
+      parentRoute: typeof ProtectedCollaboratorCollaboratorProjectsRoute
+    }
     '/_protected/_hr/hr/projects/details/$projectId': {
       id: '/_protected/_hr/hr/projects/details/$projectId'
       path: '/details/$projectId'
       fullPath: '/hr/projects/details/$projectId'
       preLoaderRoute: typeof ProtectedHrHrProjectsDetailsProjectIdRouteImport
       parentRoute: typeof ProtectedHrHrProjectsRoute
+    }
+    '/_protected/_collaborator/collaborator/projects/detail/$projectId': {
+      id: '/_protected/_collaborator/collaborator/projects/detail/$projectId'
+      path: '/detail/$projectId'
+      fullPath: '/collaborator/projects/detail/$projectId'
+      preLoaderRoute: typeof ProtectedCollaboratorCollaboratorProjectsDetailProjectIdRouteImport
+      parentRoute: typeof ProtectedCollaboratorCollaboratorProjectsRoute
     }
   }
 }
@@ -404,9 +464,28 @@ const ProtectedAdminRouteWithChildren = ProtectedAdminRoute._addFileChildren(
   ProtectedAdminRouteChildren,
 )
 
+interface ProtectedCollaboratorCollaboratorProjectsRouteChildren {
+  ProtectedCollaboratorCollaboratorProjectsApplicationsRoute: typeof ProtectedCollaboratorCollaboratorProjectsApplicationsRoute
+  ProtectedCollaboratorCollaboratorProjectsDetailProjectIdRoute: typeof ProtectedCollaboratorCollaboratorProjectsDetailProjectIdRoute
+}
+
+const ProtectedCollaboratorCollaboratorProjectsRouteChildren: ProtectedCollaboratorCollaboratorProjectsRouteChildren =
+  {
+    ProtectedCollaboratorCollaboratorProjectsApplicationsRoute:
+      ProtectedCollaboratorCollaboratorProjectsApplicationsRoute,
+    ProtectedCollaboratorCollaboratorProjectsDetailProjectIdRoute:
+      ProtectedCollaboratorCollaboratorProjectsDetailProjectIdRoute,
+  }
+
+const ProtectedCollaboratorCollaboratorProjectsRouteWithChildren =
+  ProtectedCollaboratorCollaboratorProjectsRoute._addFileChildren(
+    ProtectedCollaboratorCollaboratorProjectsRouteChildren,
+  )
+
 interface ProtectedCollaboratorRouteChildren {
   ProtectedCollaboratorCollaboratorOverviewRoute: typeof ProtectedCollaboratorCollaboratorOverviewRoute
   ProtectedCollaboratorCollaboratorProfileRoute: typeof ProtectedCollaboratorCollaboratorProfileRoute
+  ProtectedCollaboratorCollaboratorProjectsRoute: typeof ProtectedCollaboratorCollaboratorProjectsRouteWithChildren
   ProtectedCollaboratorCollaboratorSkillsRoute: typeof ProtectedCollaboratorCollaboratorSkillsRoute
 }
 
@@ -415,6 +494,8 @@ const ProtectedCollaboratorRouteChildren: ProtectedCollaboratorRouteChildren = {
     ProtectedCollaboratorCollaboratorOverviewRoute,
   ProtectedCollaboratorCollaboratorProfileRoute:
     ProtectedCollaboratorCollaboratorProfileRoute,
+  ProtectedCollaboratorCollaboratorProjectsRoute:
+    ProtectedCollaboratorCollaboratorProjectsRouteWithChildren,
   ProtectedCollaboratorCollaboratorSkillsRoute:
     ProtectedCollaboratorCollaboratorSkillsRoute,
 }
