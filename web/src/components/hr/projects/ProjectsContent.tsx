@@ -23,18 +23,15 @@ type Props = {
 }
 
 export function ProjectsContent({ search, onSearchChange }: Props) {
-  // --- State ---
   const [isCreating, setIsCreating] = useState(false)
   const [editingProject, setEditingProject] = useState<Project | null>(null)
   const [archiveId, setArchiveId] = useState<Project["id"] | null>(null)
 
-  // --- Queries & Mutations ---
   const { data, isLoading, isError } = useProjects(search)
   const { mutateAsync: createProject } = useCreateProject()
   const { mutateAsync: updateProject } = useUpdateProject()
   const { mutateAsync: archiveProject } = useArchiveProject()
 
-  // --- Handlers ---
   const columns = useMemo(
     () => getProjectColumns(setEditingProject, setArchiveId),
     [],

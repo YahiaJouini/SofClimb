@@ -6,7 +6,6 @@ import { Briefcase } from "lucide-react"
 
 import { BaseDialog } from "@/components/global/BaseDialog"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
-import { CollaboratorSearch } from "./CollaboratorSearch"
 import InputField from "@/components/global/InputField"
 import DatePickerField from "@/components/global/DatePickerField"
 import { FormSectionDivider } from "@/components/global/FormSectionDivider"
@@ -24,21 +23,20 @@ import {
   type ProjectType,
   PROJECT_INITIAL_VALUES,
 } from "@/schema/hr/project"
-import type { DialogModeProps } from "@/types/dialog"
+import type { ActionDialogProps } from "@/types/dialog"
 import type { ProjectCreate, ProjectUpdate } from "@/types/hr/project"
 import type { CollaboratorTiny } from "@/types/collaborator"
+import type { Project } from "@/types/project"
+import { CollaboratorSelect } from "./CollaboratorSelect"
 
-type Props = DialogModeProps<ProjectCreate, ProjectUpdate> & {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-}
-
-export function ProjectDialog(props: Props) {
+export function ProjectDialog(
+  props: ActionDialogProps<ProjectCreate, ProjectUpdate, Project>,
+) {
   const { open, onOpenChange, mode, defaultValues } = props
   const isUpdate = mode === "update"
 
   const [selectedLead, setSelectedLead] = useState<CollaboratorTiny | null>(
-    null,
+    isUpdate ? defaultValues.lead : null,
   )
 
   const form = useForm<ProjectType>({
@@ -47,11 +45,11 @@ export function ProjectDialog(props: Props) {
     defaultValues:
       isUpdate && defaultValues
         ? {
-            name: defaultValues.name ?? "",
+            name: defaultValues.name,
             description: defaultValues.description ?? "",
             start_date: defaultValues.start_date ?? "",
             end_date: defaultValues.end_date ?? "",
-            lead_id: defaultValues.lead_id ?? "",
+            lead_id: defaultValues.lead.id,
           }
         : PROJECT_INITIAL_VALUES,
   })
@@ -165,21 +163,15 @@ export function ProjectDialog(props: Props) {
               <FormField
                 control={form.control}
                 name="lead_id"
-                render={() => (
+                render={({ field }) => (
                   <FormItem className="flex flex-col gap-1.5 space-y-0">
                     <FormLabel>Project Lead *</FormLabel>
                     <FormControl>
-                      <CollaboratorSearch
-                        onSelect={(collab) => {
+                      <CollaboratorSelect
+                        value={selectedLead}
+                        onChange={(collab) => {
                           setSelectedLead(collab)
-                          form.setValue("lead_id", collab.id, {
-                            shouldValidate: true,
-                          })
-                        }}
-                        selectedCollaborator={selectedLead}
-                        onClear={() => {
-                          setSelectedLead(null)
-                          form.setValue("lead_id", "", { shouldValidate: true })
+                          field.onChange(collab?.id ?? "")
                         }}
                       />
                     </FormControl>

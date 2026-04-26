@@ -1,13 +1,20 @@
 import { apiClient } from "@/lib/axios"
 import { extractData } from "@/lib/helpers"
-import type { CollaboratorTiny } from "@/types/collaborator"
 import type {
   ApiResponse,
   Paginated,
   QueryKeyFactory,
   UUID,
 } from "@/types/global"
-import type { ApplicationReviewPayload, DirectAssignPayload, ProjectCreate, ProjectRoleCreate, ProjectRoleUpdate, ProjectUpdate, PublishTogglePayload } from "@/types/hr/project"
+import type {
+  ApplicationReviewPayload,
+  DirectAssignPayload,
+  ProjectCreate,
+  ProjectRoleCreate,
+  ProjectRoleUpdate,
+  ProjectUpdate,
+  PublishTogglePayload,
+} from "@/types/hr/project"
 import type {
   Project,
   ProjectApplication,
@@ -150,19 +157,5 @@ export const reviewApplication = async (
     `/hr/projects/applications/${applicationId}/review`,
     payload,
   )
-  return extractData(data)
-}
-
-// ---------------------------------------------------------------------------
-// Collaborator directory search
-// ---------------------------------------------------------------------------
-export const searchCollaborators = async (params: {
-  q?: string
-  page?: number
-  size?: number
-}): Promise<Paginated<CollaboratorTiny>> => {
-  const { data } = await apiClient.get<
-    ApiResponse<Paginated<CollaboratorTiny>>
-  >("/hr/collaborators", { params })
   return extractData(data)
 }
