@@ -1,7 +1,7 @@
 import { Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ProjectRoleCard } from "./ProjectRoleCard"
-import type { ProjectDetail, ProjectRole } from "@/types/hr/project"
+import type { ProjectDetail, ProjectRole } from "@/types/project"
 
 type Props = {
   project: ProjectDetail

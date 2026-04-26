@@ -7,19 +7,13 @@ import type {
   QueryKeyFactory,
   UUID,
 } from "@/types/global"
+import type { ApplicationReviewPayload, DirectAssignPayload, ProjectCreate, ProjectRoleCreate, ProjectRoleUpdate, ProjectUpdate, PublishTogglePayload } from "@/types/hr/project"
 import type {
-  ApplicationReviewPayload,
-  DirectAssignPayload,
   Project,
   ProjectApplication,
-  ProjectCreate,
   ProjectDetail,
   ProjectRole,
-  ProjectRoleCreate,
-  ProjectRoleUpdate,
-  ProjectUpdate,
-  PublishTogglePayload,
-} from "@/types/hr/project"
+} from "@/types/project"
 
 // ---------------------------------------------------------------------------
 // Query keys

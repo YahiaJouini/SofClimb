@@ -22,7 +22,7 @@ import {
 import { UserAvatar } from "@/components/global/UserAvatar"
 import { TableCell } from "@/components/global/TableCell"
 import { STATUS_VARIANT } from "@/config/constants"
-import type { Project } from "@/types/hr/project"
+import type { Project } from "@/types/project"
 
 export const getProjectColumns = (
   onEdit: (project: Project) => void,
