@@ -1,0 +1,15 @@
+import { useQuery } from "@tanstack/react-query"
+import {
+  getMyApplications,
+  myApplicationKeys,
+} from "@/api/collaborator/project"
+
+export const useMyApplications = (params: {
+  page?: number
+  size?: number
+}) => {
+  return useQuery({
+    queryKey: myApplicationKeys.list(params),
+    queryFn: () => getMyApplications(params),
+  })
+}

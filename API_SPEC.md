@@ -433,6 +433,74 @@
 
 ---
 
+## POST `/api/v1/collaborator/projects/roles/{role_id}/apply`
+**Summary:** Apply To Role
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| role_id | path | integer | True |
+
+**Responses:**
+- `201`: Successful Response
+- `422`: Validation Error
+
+---
+
+## DELETE `/api/v1/collaborator/projects/applications/{application_id}`
+**Summary:** Withdraw Application
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| application_id | path | integer | True |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/collaborator/projects/applications`
+**Summary:** List My Applications
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| page | query | integer | False |
+| size | query | integer | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/collaborator/projects`
+**Summary:** Browse Projects
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| search | query | any | False |
+| page | query | integer | False |
+| size | query | integer | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/collaborator/projects/{project_id}`
+**Summary:** Get Project Detail
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| project_id | path | string | True |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
 ## POST `/api/v1/hr/projects/`
 **Summary:** Create Project
 
