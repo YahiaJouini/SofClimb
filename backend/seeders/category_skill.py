@@ -29,13 +29,12 @@ try:
         generate_bulk_skill_names,
         generate_slug,
         get_realistic_taxonomy,
+        ADMIN_UUID,
+        HR_UUID,
     )
 except ImportError as e:
     print(f"CRITICAL: Import failure.\n{e}")
     sys.exit(1)
-
-admin_uuid = uuid.UUID("11111111-1111-1111-1111-111111111111")
-hr_uuid = uuid.UUID("22222222-2222-2222-2222-222222222222")
 
 
 async def seed_database() -> None:
@@ -58,11 +57,11 @@ async def seed_database() -> None:
             # 1. Ensure admin & HR seed users exist
             # ──────────────────────────────────────────────────────────
             print("Ensuring seed users exist...")
-            result = await session.execute(select(User).where(User.id == admin_uuid))
+            result = await session.execute(select(User).where(User.id == ADMIN_UUID))
             if not result.scalar_one_or_none():
                 session.add(
                     User(
-                        id=admin_uuid,
+                        id=ADMIN_UUID,
                         first_name="Admin",
                         last_name="System",
                         email="admin@sofrecom.com",
@@ -72,11 +71,11 @@ async def seed_database() -> None:
                     )
                 )
 
-            result = await session.execute(select(User).where(User.id == hr_uuid))
+            result = await session.execute(select(User).where(User.id == HR_UUID))
             if not result.scalar_one_or_none():
                 session.add(
                     User(
-                        id=hr_uuid,
+                        id=HR_UUID,
                         first_name="HR",
                         last_name="Manager",
                         email="hr@sofrecom.com",
@@ -111,7 +110,7 @@ async def seed_database() -> None:
                             name=skill_name,
                             slug=generate_slug(skill_name),
                             category_id=cat.id,
-                            created_by_id=admin_uuid,
+                            created_by_id=ADMIN_UUID,
                         )
                     )
 
@@ -160,7 +159,7 @@ async def seed_database() -> None:
                         name=name,
                         slug=f"{generate_slug(name)}-{i}",
                         category_id=cat.id,
-                        created_by_id=random.choice([admin_uuid, hr_uuid]),
+                        created_by_id=random.choice([ADMIN_UUID, HR_UUID]),
                     )
                 )
 
