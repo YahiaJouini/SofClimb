@@ -14,9 +14,9 @@ To eliminate token waste and prevent context hallucination, you MUST prioritize 
 - **Core Logic:** Every system action revolves around calculating the **"delta" (gap)** between current Profiles and target Job Positions/Missions. Optimize all algorithms around this gap analysis.
 
 ## 2. Platform Roles & Business Context
-- **Role 1: Collaborator:** Profile & skill management, AI-driven CV parsing, and career path recommendations. Goal: Autonomy and internal visibility.
-- **Role 2: HR / Mobility Manager:** Master Skill governance, definition of Job Positions and Missions. Goal: AI-assisted, data-driven staffing and organizational efficiency.
-- **Role 3: System Admin:** Platform governance, global taxonomy (Category) overrides, and access control.
+- **Role 1: Collaborator:** The talent supply. Every system user responsible for profile and skill management. They leverage the platform for fractional work (gigs) and internal mobility, allowing for upskilling and career evolution without leaving their primary job position. They manage their weekly capacity across multiple assignments.
+- **Role 2: HR / Mobility Manager:** The business and taxonomy owner. Responsible for governing the master skill list (canonical taxonomy), creating projects, and defining specific project needs (headcounts). They manage the staffing lifecycle by either direct-assigning talent or publishing needs to the marketplace for collaborator application and review.
+- **Role 3: System Admin:** The infrastructure owner. Responsible for platform governance, manual/CSV user provisioning, and assigning/revoking elevated roles (HR/Admin). They manage global settings, departments, and authentication flows, ensuring the technical integrity of the platform.
 
 ## 3. Tech Stack (STRICT)
 - **Backend:** Python (FastAPI, SQLAlchemy 2.0+, Pydantic v2, PostgreSQL).
