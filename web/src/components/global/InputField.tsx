@@ -44,14 +44,14 @@ const InputField = ({ type = "text", ...props }: InputFieldProps) => {
           disabled={disabled} // ← forwarded
           onChange={(e) => props.onChange(e.target.value)}
           className={cn(
-            "bg-input text-mainText w-full rounded-md px-5 py-2.5 text-[15px] transition-all outline-none placeholder:text-sm focus:bg-none focus:pl-5.5 focus:ring-0",
+            "text-foreground w-full rounded-md px-4 py-2 text-[15px] transition-all outline-none placeholder:text-sm",
             "disabled:cursor-not-allowed disabled:opacity-50",
             props.className,
-            props.icon && "pl-10 focus:pl-10.5",
+            props.icon && "pl-11", // Standardized padding for icons
           )}
         />
         {props.icon && (
-          <div className="absolute top-1/2 left-2.5 -translate-y-1/2">
+          <div className="absolute top-1/2 left-3.5 -translate-y-1/2 flex items-center justify-center pointer-events-none">
             {props.icon}
           </div>
         )}

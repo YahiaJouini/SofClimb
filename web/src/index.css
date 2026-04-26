@@ -6,7 +6,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.5rem;
   --topbar-height: 3.5rem;
   --main-padding: 1.5rem;
 
@@ -35,9 +35,9 @@
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 0 0% 98%;
 
-  /* Borders: Hardened from 90% to 82% for visibility */
-  --border: 240 5% 82%;
-  --input: 240 5% 82%;
+  /* Borders: Hardened for visibility */
+  --border: 240 5% 75%;
+  --input: 240 5% 75%;
   --ring: 240 5.9% 10%;
 
   --chart-1: 240 5.9% 10%;
@@ -88,9 +88,9 @@
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 0 0% 98%;
 
-  /* Borders: Hardened from 15.9% to 26% for visibility against background */
-  --border: 240 5% 26%;
-  --input: 240 5% 26%;
+  /* Borders: Hardened for visibility against background */
+  --border: 240 5% 35%;
+  --input: 240 5% 35%;
   --ring: 240 4.9% 83.9%;
 
   --chart-1: 0 0% 98%;
@@ -179,6 +179,77 @@
   }
   button {
     @apply cursor-pointer;
+  }
+
+  /* 1. Global Field Styles (Borders, Placeholders, No Rings) */
+  input, 
+  select, 
+  textarea,
+  [data-slot="input"],
+  [data-slot="input-group"],
+  [data-slot="input-otp-slot"],
+  [data-slot="select-trigger"],
+  [data-slot="textarea"],
+  [data-slot="command-input"] {
+    @apply bg-[hsl(var(--inputBg))] border-[hsl(var(--border))] text-[hsl(var(--foreground))] rounded-[var(--radius)];
+    border: 1px solid hsl(var(--border)) !important;
+    transition: border-color 0.2s ease-in-out;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  /* No Rings or Outlines Ever */
+  input:focus, 
+  select:focus, 
+  textarea:focus,
+  *:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  input::placeholder,
+  textarea::placeholder,
+  [data-placeholder] {
+    color: hsl(var(--muted-foreground)) !important;
+    opacity: 0.9 !important; /* Stronger placeholder */
+  }
+
+  /* Standardized Icon Tone */
+  .input-icon,
+  [data-slot="select-trigger"] svg,
+  [data-slot="command-input-wrapper"] svg,
+  .relative > svg {
+    color: hsl(var(--muted-foreground)) !important;
+    opacity: 0.8;
+  }
+
+  /* 2. Targeted Sizing for Forms and Dialogs - Matching InputField.tsx */
+  form input:not(.solo-input),
+  form select:not(.solo-input),
+  form textarea:not(.solo-input),
+  [role="dialog"] input:not(.solo-input),
+  [role="dialog"] select:not(.solo-input),
+  [role="dialog"] textarea:not(.solo-input),
+  [data-slot="input-group"]:not(.solo-input),
+  [role="combobox"]:not(.solo-input),
+  .form-field input:not(.solo-input),
+  .form-field select:not(.solo-input),
+  .form-field textarea:not(.solo-input),
+  .async-search-input {
+    @apply px-4 py-2 text-[15px];
+    min-height: 2.5rem !important;
+    height: auto !important;
+  }
+
+  /* Focus States - Border Only */
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [data-slot="input"]:focus-visible,
+  [data-slot="input-group"]:focus-within,
+  [data-slot="select-trigger"]:focus-visible,
+  [data-slot="textarea"]:focus-visible {
+    border-color: hsl(var(--foreground)) !important; /* Stronger focus border */
   }
 }
 
