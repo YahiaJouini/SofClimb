@@ -10,8 +10,6 @@
     --topbar-height: 3.5rem;
     --main-padding: 1.5rem;
 
-    /* ─── Light Theme — Clean White with Orange Accent ─────────────────── */
-
     --background: 0 0% 100%;
     --foreground: 0 0% 9%;
 
@@ -21,7 +19,6 @@
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 9%;
 
-    /* Bootstrap Orange #fd7e14 */
     --primary: 27 98% 54%;
     --primary-foreground: 0 0% 100%;
 
@@ -43,15 +40,12 @@
     --warning: 38 92% 50%;
     --warning-foreground: 0 0% 9%;
 
-    /* Crisp Light Borders */
     --border: 0 0% 85%;
     --input: 0 0% 85%;
 
-    /* Orange focus ring — buttons, interactive UI only */
     --ring: 27 98% 54%;
 
-    /* ── Input-specific focus ring: clean neutral gray ── */
-    --input-ring: 0 0% 55%;
+    --input-ring: 0 0% 45%;
     --input-ring-alpha: 0.25;
 
     --chart-1: 27 98% 54%;
@@ -71,8 +65,6 @@
 }
 
 .dark {
-    /* ─── Dark Theme — Industrial Black & Orange ────────────────────────── */
-
     --background: 0 0% 4%;
     --foreground: 0 0% 98%;
 
@@ -82,7 +74,6 @@
     --popover: 0 0% 7%;
     --popover-foreground: 0 0% 98%;
 
-    /* Bootstrap Orange — black text on orange for max contrast */
     --primary: 27 98% 54%;
     --primary-foreground: 0 0% 0%;
 
@@ -104,15 +95,12 @@
     --warning: 38 90% 48%;
     --warning-foreground: 0 0% 9%;
 
-    /* Harsh, visible dark gray borders */
     --border: 0 0% 20%;
     --input: 0 0% 20%;
 
-    /* Orange glow focus ring — buttons, interactive UI only */
     --ring: 27 98% 54%;
 
-    /* ── Input-specific focus ring: softer gray for dark surfaces ── */
-    --input-ring: 0 0% 55%;
+    --input-ring: 0 0% 60%;
     --input-ring-alpha: 0.2;
 
     --chart-1: 27 98% 54%;
@@ -136,6 +124,7 @@
     --radius-md: calc(var(--radius) - 2px);
     --radius-lg: var(--radius);
     --radius-xl: calc(var(--radius) + 4px);
+
     --color-background: hsl(var(--background));
     --color-foreground: hsl(var(--foreground));
     --color-card: hsl(var(--card));
@@ -160,19 +149,9 @@
     --color-input: hsl(var(--input));
     --color-ring: hsl(var(--ring));
 
-    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-    --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-
     --spacing-topbar: var(--topbar-height);
     --spacing-main-pad: var(--main-padding);
 }
-
-/* ─────────────────────────────────────────────────────────────────────────────
-   BASE LAYER
-   ───────────────────────────────────────────────────────────────────────────── */
 
 @layer base {
     * {
@@ -187,7 +166,6 @@
         @apply cursor-pointer;
     }
 
-    /* Prevent browser autofill from overriding the theme */
     input:-webkit-autofill,
     input:-webkit-autofill:hover,
     input:-webkit-autofill:focus,
@@ -199,10 +177,6 @@
         transition: background-color 5000s ease-in-out 0s;
     }
 }
-
-/* ─────────────────────────────────────────────────────────────────────────────
-   UTILITIES
-   ───────────────────────────────────────────────────────────────────────────── */
 
 @layer utilities {
     .text-balance {
@@ -238,82 +212,67 @@
     }
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   FORM COMPONENTS
-   Smart field states: default → focus → filled → error → success → disabled → readonly
-   Inputs intentionally use a neutral gray ring — NOT the brand orange.
-   ───────────────────────────────────────────────────────────────────────────── */
-
 @layer components {
-
-    /* ── Base control ────────────────────────────────────────────────────── */
     .form-control {
-        @apply flex w-full rounded-[var(--radius)] border border-input bg-background;
-        @apply px-3 py-2 text-sm text-foreground shadow-sm;
+        @apply flex w-full rounded-(--radius) border border-input bg-background;
+        @apply px-3 py-2 text-sm text-foreground;
         @apply transition-all duration-150 ease-in-out;
-        @apply placeholder:text-muted-foreground/70;
 
-        /* Gray focus ring — never orange on inputs */
+        /* darker placeholder */
+        @apply placeholder:text-muted-foreground/85;
+
+        /* clean focus */
         @apply focus-visible:outline-none;
         @apply focus-visible:border-[hsl(var(--input-ring))];
         @apply focus-visible:ring-2 focus-visible:ring-[hsl(var(--input-ring))]/25;
 
-        /* Hover: slightly darken border before focus */
-        @apply hover:border-[hsl(var(--input-ring))]/60;
+        /* stronger hover */
+        @apply hover:border-[hsl(var(--input-ring))];
     }
 
-    /* ── Textarea specific ───────────────────────────────────────────────── */
     textarea.form-control {
-        @apply min-h-[6rem] resize-y leading-relaxed;
+        @apply min-h-24 resize-y leading-relaxed;
     }
 
-    /* ── Select specific ─────────────────────────────────────────────────── */
     select.form-control {
         @apply cursor-pointer appearance-none bg-no-repeat pr-8;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
         background-position: right 0.65rem center;
     }
 
-    /* ── Filled / has-value: slightly stronger border ────────────────────── */
     .form-control:not(:placeholder-shown):not(:focus-visible):not([disabled]) {
-        @apply border-[hsl(var(--input-ring))]/50;
+        @apply border-[hsl(var(--input-ring))]/70;
     }
 
-    /* ── Error state ─────────────────────────────────────────────────────── */
     .form-control-error {
         @apply border-destructive/70;
         @apply hover:border-destructive;
         @apply focus-visible:border-destructive focus-visible:ring-2 focus-visible:ring-destructive/20;
     }
 
-    /* ── Success state ───────────────────────────────────────────────────── */
     .form-control-success {
         @apply border-[hsl(var(--success))]/70;
-        @apply hover:border-[hsl(var(--success))];
-        @apply focus-visible:border-[hsl(var(--success))] focus-visible:ring-2 focus-visible:ring-[hsl(var(--success))]/20;
+        @apply hover:border-success;
+        @apply focus-visible:border-success focus-visible:ring-2 focus-visible:ring-[hsl(var(--success))]/20;
     }
 
-    /* ── Warning state ───────────────────────────────────────────────────── */
     .form-control-warning {
         @apply border-[hsl(var(--warning))]/70;
-        @apply hover:border-[hsl(var(--warning))];
-        @apply focus-visible:border-[hsl(var(--warning))] focus-visible:ring-2 focus-visible:ring-[hsl(var(--warning))]/20;
+        @apply hover:border-warning;
+        @apply focus-visible:border-warning focus-visible:ring-2 focus-visible:ring-[hsl(var(--warning))]/20;
     }
 
-    /* ── Disabled: muted, no pointer ─────────────────────────────────────── */
     .form-control:disabled,
     .form-control[disabled] {
         @apply cursor-not-allowed opacity-50 bg-muted hover:border-input;
         @apply focus-visible:ring-0 focus-visible:border-input;
     }
 
-    /* ── Read-only: visible but non-interactive ──────────────────────────── */
     .form-control:read-only:not([disabled]) {
         @apply bg-muted/50 cursor-default text-muted-foreground;
         @apply hover:border-input focus-visible:ring-0 focus-visible:border-input;
     }
 
-    /* ── Input group: icon prefix / suffix ───────────────────────────────── */
     .form-control-group {
         @apply relative flex items-center w-full;
     }
@@ -337,7 +296,6 @@
         @apply right-0;
     }
 
-    /* Shift input padding when prefix/suffix is present */
     .form-control-group:has(.form-control-group-prefix) .form-control {
         @apply pl-9;
     }
@@ -346,7 +304,6 @@
         @apply pr-9;
     }
 
-    /* Clickable suffix (e.g. show/hide password, clear button) */
     .form-control-group-suffix-btn {
         @apply pointer-events-auto cursor-pointer;
         @apply text-muted-foreground hover:text-foreground transition-colors duration-150;
