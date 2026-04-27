@@ -5,6 +5,7 @@ import type {
   ApplicationStatus,
   ProjectStatus,
 } from "../project"
+import type { SystemRole } from "../user"
 
 // ---------------------------------------------------------------------------
 // Marketplace
@@ -45,6 +46,14 @@ export type MarketplaceProjectDetail = Omit<
   remaining_capacity: number
 }
 
+export type Reviewer = {
+  id: string
+  first_name: string | null
+  last_name: string | null
+  image_url: string | null
+  system_role: SystemRole
+}
+
 // ---------------------------------------------------------------------------
 // My Applications
 // ---------------------------------------------------------------------------
@@ -59,4 +68,5 @@ export type MyApplication = {
   role_id: number
   project_name: string
   project_id: string
+  reviewed_by: Reviewer | null
 }

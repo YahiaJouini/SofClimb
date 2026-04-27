@@ -5,8 +5,7 @@ import { toast } from "react-hot-toast"
 
 import { useAllApplications } from "@/hooks/query/hr/useProjects"
 import { useReviewApplication } from "@/hooks/mutations/hr/useProjectMutations"
-import type { ApplicationStatus, ProjectApplication } from "@/types/project"
-import type { ApplicationReviewStatus } from "@/types/hr/project"
+import type { ApplicationReviewStatus, ApplicationStatus, ProjectApplication } from "@/types/project"
 import { APPLICATION_STATUS_LABELS, APPLICATION_STATUS_ORDER } from "@/config/constants"
 
 import { DataTable } from "@/components/ui/data-table"
@@ -51,7 +50,7 @@ export function StaffingFunnelContent() {
       return
     }
 
-    const toastId = toast.loading(`Updating status to ${APPLICATION_STATUS_LABELS[newStatus]}...`)
+    const toastId = toast.loading(`Updating status to ${APPLICATION_STATUS_LABELS[newStatus as ApplicationStatus]}...`)
     try {
       await reviewApp({
         applicationId: app.id,

@@ -1,6 +1,6 @@
 import type { ColumnDef } from "@tanstack/react-table"
 import { format } from "date-fns"
-import { MoreHorizontal, User } from "lucide-react"
+import { MoreHorizontal, User, UserSearch, CalendarDays, Send, Ban, UserCheck } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -116,41 +116,61 @@ export function getApplicationColumns({
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-56">
-                  <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                  <DropdownMenuItem onClick={() => onViewProfile(app.collaborator.id)}>
-                    <User className="mr-2 h-4 w-4" />
-                    View Profile
+                  <DropdownMenuLabel className="text-muted-foreground px-2 py-1.5 text-[10px] font-bold tracking-widest uppercase">
+                    Staffing Actions
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem 
+                    onClick={() => onViewProfile(app.collaborator.id)}
+                    className="flex cursor-pointer items-center py-2"
+                  >
+                    <User className="text-muted-foreground mr-2.5 h-4 w-4" />
+                    <span className="text-sm font-medium">View Candidate Profile</span>
                   </DropdownMenuItem>
 
                   {status !== "ACCEPTED" && status !== "REJECTED" && status !== "WITHDRAWN" && (
                     <>
                       <DropdownMenuSeparator />
                       {status === "PENDING" && (
-                        <DropdownMenuItem onClick={() => onChangeStatus(app, "REVIEWING")}>
-                          Move to Reviewing
+                        <DropdownMenuItem 
+                          onClick={() => onChangeStatus(app, "REVIEWING")}
+                          className="flex cursor-pointer items-center py-2"
+                        >
+                          <UserSearch className="text-muted-foreground mr-2.5 h-4 w-4" />
+                          <span className="text-sm font-medium">Move to Reviewing</span>
                         </DropdownMenuItem>
                       )}
                       {(status === "PENDING" || status === "REVIEWING") && (
-                        <DropdownMenuItem onClick={() => onChangeStatus(app, "INTERVIEWING")}>
-                          Move to Interviewing
+                        <DropdownMenuItem 
+                          onClick={() => onChangeStatus(app, "INTERVIEWING")}
+                          className="flex cursor-pointer items-center py-2"
+                        >
+                          <CalendarDays className="text-muted-foreground mr-2.5 h-4 w-4" />
+                          <span className="text-sm font-medium">Move to Interviewing</span>
                         </DropdownMenuItem>
                       )}
                       {(status === "INTERVIEWING" || status === "REVIEWING") && (
-                        <DropdownMenuItem onClick={() => onChangeStatus(app, "OFFER_EXTENDED")}>
-                          Extend Offer
+                        <DropdownMenuItem 
+                          onClick={() => onChangeStatus(app, "OFFER_EXTENDED")}
+                          className="flex cursor-pointer items-center py-2"
+                        >
+                          <Send className="text-muted-foreground mr-2.5 h-4 w-4" />
+                          <span className="text-sm font-medium">Extend Offer</span>
                         </DropdownMenuItem>
                       )}
                       <DropdownMenuItem 
-                        className="text-green-600"
+                        className="text-green-600 focus:bg-green-50 focus:text-green-700 flex cursor-pointer items-center py-2"
                         onClick={() => onChangeStatus(app, "ACCEPTED")}
                       >
-                        Accept Candidate
+                        <UserCheck className="mr-2.5 h-4 w-4" />
+                        <span className="text-sm font-medium">Accept Candidate</span>
                       </DropdownMenuItem>
                       <DropdownMenuItem 
-                        className="text-destructive"
+                        className="text-destructive focus:bg-destructive/10 focus:text-destructive flex cursor-pointer items-center py-2"
                         onClick={() => onChangeStatus(app, "REJECTED")}
                       >
-                        Reject Candidate
+                        <Ban className="mr-2.5 h-4 w-4" />
+                        <span className="text-sm font-medium">Reject Candidate</span>
                       </DropdownMenuItem>
                     </>
                   )}
