@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict
 from app.database.models.enum import ApplicationStatus, ProjectStatus
 from app.schemas.hr.collaborator import CollaboratorTinyOut
 from app.schemas.skill import SkillTinyOut
+from app.database.models.enum import SystemRole
 
 
 # ---------------------------------------------------------------------------
@@ -68,6 +69,17 @@ class MarketplaceProjectDetailOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+class ReviewerOut(BaseModel):
+    """Tiny summary of the HR manager who reviewed the application."""
+    id: uuid.UUID
+    first_name: str | None
+    last_name: str | None
+    image_url: str | None
+    system_role: SystemRole
+
+    model_config = ConfigDict(from_attributes=True)
+
+
 # ---------------------------------------------------------------------------
 # My Applications schemas
 # ---------------------------------------------------------------------------
@@ -85,5 +97,6 @@ class MyApplicationOut(BaseModel):
     role_id: int
     project_name: str
     project_id: uuid.UUID
+    reviewed_by: ReviewerOut | None = None
 
     model_config = ConfigDict(from_attributes=True)

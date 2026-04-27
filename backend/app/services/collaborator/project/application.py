@@ -116,6 +116,7 @@ class CollaboratorApplicationService(CollaboratorProjectBaseService):
             role_id=role.id,
             project_name=project.name,
             project_id=project.id,
+            reviewed_by=None,
         )
 
     async def withdraw_application(
@@ -180,6 +181,7 @@ class CollaboratorApplicationService(CollaboratorProjectBaseService):
                 joinedload(ProjectApplication.project_role).joinedload(
                     ProjectRole.project
                 ),
+                joinedload(ProjectApplication.reviewed_by),
             )
             .where(ProjectApplication.collaborator_id == claims.user_id)
             .order_by(ProjectApplication.applied_at.desc())
@@ -198,6 +200,7 @@ class CollaboratorApplicationService(CollaboratorProjectBaseService):
                 role_id=app.project_role.id,
                 project_name=app.project_role.project.name,
                 project_id=app.project_role.project.id,
+                reviewed_by=app.reviewed_by,
             )
             for app in raw_page.items
         ]

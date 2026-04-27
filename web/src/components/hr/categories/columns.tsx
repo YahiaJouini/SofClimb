@@ -7,6 +7,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
@@ -138,18 +139,25 @@ export const getColumns = (
                 <MoreHorizontal className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-36">
-              <DropdownMenuItem onClick={() => onEdit(category)}>
-                <Pencil className="mr-2 h-3.5 w-3.5" />
-                Edit
+            <DropdownMenuContent align="end" className="w-48">
+              <DropdownMenuLabel className="text-muted-foreground px-2 py-1.5 text-[10px] font-bold tracking-widest uppercase">
+                Category Management
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem 
+                onClick={() => onEdit(category)}
+                className="flex cursor-pointer items-center py-2"
+              >
+                <Pencil className="text-muted-foreground mr-2.5 h-4 w-4" />
+                <span className="text-sm font-medium">Edit Category</span>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 onClick={() => onDelete(category.id)}
-                className="text-destructive focus:bg-destructive/10 focus:text-destructive"
+                className="text-destructive focus:bg-destructive/10 focus:text-destructive flex cursor-pointer items-center py-2"
               >
-                <Trash2 className="mr-2 h-3.5 w-3.5" />
-                Delete
+                <Trash2 className="mr-2.5 h-4 w-4" />
+                <span className="text-sm font-medium">Delete Category</span>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
