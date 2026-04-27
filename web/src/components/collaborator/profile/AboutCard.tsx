@@ -67,7 +67,7 @@ export function AboutCard({ collaborator }: AboutCardProps) {
         <div className="flex items-center gap-3 pt-1">
           <UserCheck className="text-muted-foreground h-4 w-4 shrink-0" />
           <div className="flex items-center gap-2">
-            <div className="h-6 w-6">
+            <div className="h-9 w-9">
               <UserAvatar
                 imageUrl={collaborator.manager.image_url}
                 firstName={collaborator.manager.first_name}

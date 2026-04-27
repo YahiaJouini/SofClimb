@@ -13,6 +13,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
@@ -236,27 +237,34 @@ export const getColumns = (
                 <MoreHorizontal className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-36">
+            <DropdownMenuContent align="end" className="w-48">
+              <DropdownMenuLabel className="text-muted-foreground px-2 py-1.5 text-[10px] font-bold tracking-widest uppercase">
+                Skill Management
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator />
               <DropdownMenuItem
                 disabled={isRestricted}
                 onClick={() => onEdit(skill)}
+                className="flex cursor-pointer items-center py-2"
               >
-                <Pencil className="mr-2 h-3.5 w-3.5" />
-                Edit
+                <Pencil className="text-muted-foreground mr-2.5 h-4 w-4" />
+                <span className="text-sm font-medium">Edit Skill</span>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 disabled={isRestricted}
                 onClick={() => onDelete(skill.id)}
-                className="text-destructive focus:bg-destructive/10 focus:text-destructive"
+                className="text-destructive focus:bg-destructive/10 focus:text-destructive flex cursor-pointer items-center py-2"
               >
-                <Trash2 className="mr-2 h-3.5 w-3.5" />
-                Delete
+                <Trash2 className="mr-2.5 h-4 w-4" />
+                <span className="text-sm font-medium">Delete Skill</span>
               </DropdownMenuItem>
               {isRestricted && (
-                <p className="text-muted-foreground px-2 py-1.5 text-[10px] italic">
-                  Admin-owned skill
-                </p>
+                <div className="bg-muted/50 mt-1 px-2 py-1.5 rounded-sm">
+                  <p className="text-muted-foreground text-[10px] italic leading-tight">
+                    Admin-owned: Edit restricted
+                  </p>
+                </div>
               )}
             </DropdownMenuContent>
           </DropdownMenu>

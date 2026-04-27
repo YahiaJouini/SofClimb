@@ -1,15 +1,14 @@
 import { useMemo, useState } from "react"
-import { useNavigate } from "@tanstack/react-router"
-import { AlertCircle, ArrowLeft, ClipboardList } from "lucide-react"
+import { AlertCircle, ClipboardList } from "lucide-react"
 
-import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import { DataTableLoader } from "@/components/global/DataTableLoader"
-import { Button } from "@/components/ui/button"
 import { DataTable } from "@/components/ui/data-table"
 import { getApplicationColumns } from "./columns"
 import { useMyApplications } from "@/hooks/query/collaborator/useMyApplications"
 import { useWithdrawApplication } from "@/hooks/mutations/collaborator/useApplicationMutations"
+import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import type { MyApplication } from "@/types/collaborator/project"
+import { ApplicationDetailsDialog } from "./ApplicationDetailsDialog"
 
 type Props = {
   search: { page: number; size: number }
@@ -17,15 +16,16 @@ type Props = {
 }
 
 export function MyApplicationsContent({ search, onPageChange }: Props) {
-  const navigate = useNavigate()
   const [withdrawTarget, setWithdrawTarget] =
+    useState<MyApplication | null>(null)
+  const [detailsTarget, setDetailsTarget] = 
     useState<MyApplication | null>(null)
 
   const { data, isLoading, isError } = useMyApplications(search)
   const { mutateAsync: withdrawApplication } = useWithdrawApplication()
 
   const columns = useMemo(
-    () => getApplicationColumns(setWithdrawTarget),
+    () => getApplicationColumns(setDetailsTarget, setWithdrawTarget),
     [],
   )
 
@@ -35,29 +35,14 @@ export function MyApplicationsContent({ search, onPageChange }: Props) {
   return (
     <div className="h-content-area flex flex-col">
       {/* Header */}
-      <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-center">
-        <div className="flex items-center gap-4">
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={() =>
-              navigate({
-                to: "/collaborator/projects",
-                search: (prev: any) => ({ ...prev, page: 1 }),
-              })
-            }
-            className="hover:bg-muted h-10 w-10 rounded-xl"
-          >
-            <ArrowLeft className="h-4 w-4" />
-          </Button>
-          <div>
-            <h2 className="text-foreground text-2xl font-bold tracking-tight">
-              My Applications
-            </h2>
-            <p className="text-muted-foreground mt-1 text-sm">
-              Track the status of your project applications.
-            </p>
-          </div>
+      <div className="mb-6">
+        <div>
+          <h2 className="text-foreground text-2xl font-bold tracking-tight">
+            My Applications
+          </h2>
+          <p className="text-muted-foreground mt-1 text-sm">
+            Track the status of your project applications and view feedback.
+          </p>
         </div>
       </div>
 
@@ -112,6 +97,12 @@ export function MyApplicationsContent({ search, onPageChange }: Props) {
           if (!withdrawTarget) return
           await withdrawApplication(withdrawTarget.id)
         }}
+      />
+
+      <ApplicationDetailsDialog 
+        application={detailsTarget}
+        open={!!detailsTarget}
+        onOpenChange={(open) => !open && setDetailsTarget(null)}
       />
     </div>
   )

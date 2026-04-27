@@ -4,7 +4,15 @@ import { Button } from "@/components/ui/button"
 import { TableCell } from "@/components/global/TableCell"
 import { APPLICATION_STATUS_VARIANT } from "@/config/constants"
 import type { MyApplication } from "@/types/collaborator/project"
-import { XCircle } from "lucide-react"
+import { Eye, MoreHorizontal, XCircle } from "lucide-react"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 const APPLICATION_STATUS_LABELS: Record<string, string> = {
   PENDING: "Pending",
@@ -17,6 +25,7 @@ const APPLICATION_STATUS_LABELS: Record<string, string> = {
 }
 
 export function getApplicationColumns(
+  onViewDetails: (application: MyApplication) => void,
   onWithdraw: (application: MyApplication) => void,
 ): ColumnDef<MyApplication>[] {
   return [
@@ -103,21 +112,53 @@ export function getApplicationColumns(
     },
     {
       id: "actions",
-      header: "",
+      header: () => <div className="text-right pr-4">Actions</div>,
       cell: ({ row }) => {
-        if (row.original.status !== "PENDING") return null
+        const app = row.original
+        const isWithdrawEnabled = app.status === "PENDING"
+        
         return (
-          <TableCell>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => onWithdraw(row.original)}
-              className="text-destructive hover:text-destructive hover:bg-destructive/10 gap-1.5 text-xs"
-            >
-              <XCircle className="h-3.5 w-3.5" />
-              Withdraw
-            </Button>
-          </TableCell>
+          <div className="flex justify-end pr-2">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="hover:bg-muted h-8 w-8 transition-colors"
+                >
+                  <MoreHorizontal className="text-muted-foreground h-4 w-4" />
+                  <span className="sr-only">Open menu</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48">
+                <DropdownMenuLabel className="text-muted-foreground px-2 py-1.5 text-[10px] font-bold tracking-widest uppercase">
+                  Application
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                
+                <DropdownMenuItem 
+                  className="flex cursor-pointer items-center py-2"
+                  onClick={() => onViewDetails(app)}
+                >
+                  <Eye className="text-muted-foreground mr-2.5 h-4 w-4" />
+                  <span className="text-sm font-medium">View Details</span>
+                </DropdownMenuItem>
+
+                {isWithdrawEnabled && (
+                  <>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem
+                      className="text-destructive focus:bg-destructive/10 focus:text-destructive flex cursor-pointer items-center py-2"
+                      onClick={() => onWithdraw(app)}
+                    >
+                      <XCircle className="mr-2.5 h-4 w-4" />
+                      <span className="text-sm font-medium">Withdraw</span>
+                    </DropdownMenuItem>
+                  </>
+                )}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
         )
       },
     },

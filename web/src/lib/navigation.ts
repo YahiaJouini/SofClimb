@@ -11,6 +11,7 @@ import {
   ListChecks,
   Settings,
   Layers,
+  ClipboardList,
 } from "lucide-react"
 
 export type SidebarSection =
@@ -67,6 +68,12 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
       label: "Projects",
       href: "/collaborator/projects",
       icon: FolderKanban,
+      section: "AI & Projects",
+    },
+    {
+      label: "My Applications",
+      href: "/collaborator/projects/applications",
+      icon: ClipboardList,
       section: "AI & Projects",
     },
     {

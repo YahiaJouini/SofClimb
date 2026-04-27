@@ -75,7 +75,6 @@ class ApplicationReviewRequest(BaseModel):
         "REJECTED",
     ]
     rejection_category: RejectionCategory | None = None
-    rejection_notes: str | None = None
     internal_notes: str | None = None
 
     def model_post_init(self, __context: object) -> None:
