@@ -54,7 +54,7 @@ export function ProficiencyDrawer({
       onOpenChange={(isOpen) => !isOpen && onClose()}
       direction="bottom"
     >
-      <DrawerContent className="mx-auto flex w-full flex-col rounded-t-3xl pb-6 md:max-w-md">
+      <DrawerContent className="border-border mx-auto flex w-full flex-col rounded-t-3xl border pb-6 md:max-w-md">
         <DrawerHeader className="px-6 pt-6 text-left">
           <DrawerTitle className="text-xl">{skillName ?? "Skill"}</DrawerTitle>
           <DrawerDescription>{description}</DrawerDescription>

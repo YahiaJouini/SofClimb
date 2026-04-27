@@ -1,10 +1,7 @@
 import type { CollaboratorTiny } from "./collaborator"
 import type { ISODateString, ISODateTimeString } from "../global"
 import type { SkillTiny } from "../skill"
-import type {
-  ApplicationStatus,
-  ProjectStatus,
-} from "../project"
+import type { ApplicationStatus, ProjectStatus } from "../project"
 import type { SystemRole } from "../user"
 
 // ---------------------------------------------------------------------------

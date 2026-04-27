@@ -5,8 +5,15 @@ import { toast } from "react-hot-toast"
 
 import { useAllApplications } from "@/hooks/query/hr/useProjects"
 import { useReviewApplication } from "@/hooks/mutations/hr/useProjectMutations"
-import type { ApplicationReviewStatus, ApplicationStatus, ProjectApplication } from "@/types/project"
-import { APPLICATION_STATUS_LABELS, APPLICATION_STATUS_ORDER } from "@/config/constants"
+import type {
+  ApplicationReviewStatus,
+  ApplicationStatus,
+  ProjectApplication,
+} from "@/types/project"
+import {
+  APPLICATION_STATUS_LABELS,
+  APPLICATION_STATUS_ORDER,
+} from "@/config/constants"
 
 import { DataTable } from "@/components/ui/data-table"
 import { DataTableLoader } from "@/components/global/DataTableLoader"
@@ -20,12 +27,15 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { CandidateProfileDialog } from "@/components/hr/collaborators/CandidateProfileDialog"
-import { RejectionDialog, type RejectionData } from "@/components/hr/projects/details/RejectionDialog"
+import {
+  RejectionDialog,
+  type RejectionData,
+} from "@/components/hr/projects/details/RejectionDialog"
 import { getApplicationColumns } from "./columns"
 
 // Helper to safely extract error messages
 const getErrorMessage = (err: unknown): string => {
-  if (err && typeof err === 'object' && 'response' in err) {
+  if (err && typeof err === "object" && "response" in err) {
     const response = (err as Record<string, any>).response
     return response?.data?.message ?? "An unexpected error occurred"
   }
@@ -35,22 +45,29 @@ const getErrorMessage = (err: unknown): string => {
 
 export function StaffingFunnelContent() {
   const { data: applications, isLoading } = useAllApplications()
-  
+
   const [profileId, setProfileId] = useState<string | null>(null)
-  const [rejectionApp, setRejectionApp] = useState<ProjectApplication | null>(null)
+  const [rejectionApp, setRejectionApp] = useState<ProjectApplication | null>(
+    null,
+  )
   const [statusFilters, setStatusFilters] = useState<Set<ApplicationStatus>>(
-    new Set(["PENDING", "REVIEWING", "INTERVIEWING", "OFFER_EXTENDED"])
+    new Set(["PENDING", "REVIEWING", "INTERVIEWING", "OFFER_EXTENDED"]),
   )
 
   const { mutateAsync: reviewApp, isPending } = useReviewApplication(0, "")
 
-  const handleStatusChange = async (app: ProjectApplication, newStatus: ApplicationReviewStatus) => {
+  const handleStatusChange = async (
+    app: ProjectApplication,
+    newStatus: ApplicationReviewStatus,
+  ) => {
     if (newStatus === "REJECTED") {
       setRejectionApp(app)
       return
     }
 
-    const toastId = toast.loading(`Updating status to ${APPLICATION_STATUS_LABELS[newStatus as ApplicationStatus]}...`)
+    const toastId = toast.loading(
+      `Updating status to ${APPLICATION_STATUS_LABELS[newStatus as ApplicationStatus]}...`,
+    )
     try {
       await reviewApp({
         applicationId: app.id,
@@ -84,16 +101,20 @@ export function StaffingFunnelContent() {
   const filteredApplications = useMemo(() => {
     if (!applications) return []
     if (statusFilters.size === 0) return applications
-    return applications.filter(app => statusFilters.has(app.status))
+    return applications.filter((app) => statusFilters.has(app.status))
   }, [applications, statusFilters])
 
-  const columns = useMemo(() => getApplicationColumns({
-    onViewProfile: setProfileId,
-    onChangeStatus: handleStatusChange,
-  }), [handleStatusChange])
+  const columns = useMemo(
+    () =>
+      getApplicationColumns({
+        onViewProfile: setProfileId,
+        onChangeStatus: handleStatusChange,
+      }),
+    [handleStatusChange],
+  )
 
   const toggleStatusFilter = (status: ApplicationStatus) => {
-    setStatusFilters(prev => {
+    setStatusFilters((prev) => {
       const next = new Set(prev)
       next.has(status) ? next.delete(status) : next.add(status)
       return next
@@ -103,7 +124,7 @@ export function StaffingFunnelContent() {
   const clearFilters = () => setStatusFilters(new Set())
 
   return (
-    <div className="h-content-area w-full flex flex-col overflow-hidden">
+    <div className="h-content-area flex w-full flex-col overflow-hidden">
       <PageHeader
         title="Staffing Funnel"
         description="Bird's-eye view of all applications across all projects."
@@ -111,14 +132,19 @@ export function StaffingFunnelContent() {
         actions={
           <div className="flex items-center gap-2">
             {statusFilters.size > 0 && (
-              <Button variant="ghost" size="sm" onClick={clearFilters} className="text-xs h-9">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={clearFilters}
+                className="h-9 text-xs"
+              >
                 Clear filters
               </Button>
             )}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" className="h-9 gap-2">
-                  <Filter className="h-4 w-4 text-muted-foreground" />
+                  <Filter className="text-muted-foreground h-4 w-4" />
                   <span>Filter Status</span>
                   {statusFilters.size > 0 && (
                     <span className="bg-primary text-primary-foreground ml-1 flex h-5 w-5 items-center justify-center rounded-full text-xs font-medium">
@@ -131,12 +157,16 @@ export function StaffingFunnelContent() {
                 <DropdownMenuLabel>Pipeline Stages</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 {APPLICATION_STATUS_ORDER.map((status) => {
-                  const isSelected = statusFilters.has(status as ApplicationStatus)
+                  const isSelected = statusFilters.has(
+                    status as ApplicationStatus,
+                  )
                   return (
                     <DropdownMenuCheckboxItem
                       key={status}
                       checked={isSelected}
-                      onCheckedChange={() => toggleStatusFilter(status as ApplicationStatus)}
+                      onCheckedChange={() =>
+                        toggleStatusFilter(status as ApplicationStatus)
+                      }
                     >
                       {APPLICATION_STATUS_LABELS[status]}
                     </DropdownMenuCheckboxItem>
@@ -149,19 +179,23 @@ export function StaffingFunnelContent() {
       />
 
       {/* Table Container - flex-1 and min-h-0 define strict boundaries */}
-      <div className="flex-1 min-h-0 border-border bg-card flex flex-col overflow-hidden rounded-xl border shadow-sm">
+      <div className="border-border bg-card flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border shadow-sm">
         {isLoading ? (
           <div className="flex-1 overflow-hidden">
             <DataTableLoader rowCount={14} />
           </div>
         ) : filteredApplications.length === 0 ? (
-          <div className="flex-1 flex flex-col items-center justify-center text-center py-12">
+          <div className="flex flex-1 flex-col items-center justify-center py-12 text-center">
             <div className="bg-muted mb-3 flex h-16 w-16 items-center justify-center rounded-full">
               <Inbox className="text-muted-foreground h-8 w-8" />
             </div>
-            <h3 className="text-lg font-semibold tracking-tight">No applications found</h3>
-            <p className="text-sm text-muted-foreground mt-1">
-              {statusFilters.size > 0 ? "No applications match the selected status filters." : "There are currently no applications in the system."}
+            <h3 className="text-lg font-semibold tracking-tight">
+              No applications found
+            </h3>
+            <p className="text-muted-foreground mt-1 text-sm">
+              {statusFilters.size > 0
+                ? "No applications match the selected status filters."
+                : "There are currently no applications in the system."}
             </p>
           </div>
         ) : (

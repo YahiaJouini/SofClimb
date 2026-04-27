@@ -28,7 +28,7 @@ export function BaseDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         className={cn(
-          "flex max-h-[85vh] flex-col overflow-hidden p-0 sm:max-w-125",
+          "border-border flex max-h-[85vh] flex-col overflow-hidden border p-0 sm:max-w-125",
           className,
         )}
       >
@@ -40,7 +40,7 @@ export function BaseDialog({
             </DialogDescription>
           )}
         </DialogHeader>
-        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 pt-3 pb-5">
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 pb-5">
           {children}
         </div>
       </DialogContent>

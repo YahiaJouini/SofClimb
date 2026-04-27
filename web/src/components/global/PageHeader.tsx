@@ -35,7 +35,7 @@ export function PageHeader({
           )}
           <div className="flex items-center gap-3">
             {Icon && (
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <div className="bg-primary/10 text-primary flex h-10 w-10 items-center justify-center rounded-xl">
                 <Icon className="h-6 w-6" />
               </div>
             )}

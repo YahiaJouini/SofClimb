@@ -4,10 +4,7 @@ import {
   myApplicationKeys,
 } from "@/api/collaborator/project"
 
-export const useMyApplications = (params: {
-  page?: number
-  size?: number
-}) => {
+export const useMyApplications = (params: { page?: number; size?: number }) => {
   return useQuery({
     queryKey: myApplicationKeys.list(params),
     queryFn: () => getMyApplications(params),

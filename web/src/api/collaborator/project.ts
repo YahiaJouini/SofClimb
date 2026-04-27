@@ -17,8 +17,7 @@ import type {
 // ---------------------------------------------------------------------------
 export const marketplaceKeys: QueryKeyFactory = {
   all: ["marketplace-projects"] as const,
-  list: (params?: unknown) =>
-    [...marketplaceKeys.all, "list", params] as const,
+  list: (params?: unknown) => [...marketplaceKeys.all, "list", params] as const,
   detail: (id: UUID) => [...marketplaceKeys.all, "detail", id] as const,
 }
 
@@ -45,18 +44,16 @@ export const getMarketplaceProjects = async (params: {
 export const getMarketplaceProject = async (
   id: UUID,
 ): Promise<MarketplaceProjectDetail> => {
-  const { data } = await apiClient.get<
-    ApiResponse<MarketplaceProjectDetail>
-  >(`/collaborator/projects/${id}`)
+  const { data } = await apiClient.get<ApiResponse<MarketplaceProjectDetail>>(
+    `/collaborator/projects/${id}`,
+  )
   return extractData(data)
 }
 
 // ---------------------------------------------------------------------------
 // Applications
 // ---------------------------------------------------------------------------
-export const applyToRole = async (
-  roleId: number,
-): Promise<MyApplication> => {
+export const applyToRole = async (roleId: number): Promise<MyApplication> => {
   const { data } = await apiClient.post<ApiResponse<MyApplication>>(
     `/collaborator/projects/roles/${roleId}/apply`,
   )
@@ -66,17 +63,16 @@ export const applyToRole = async (
 export const withdrawApplication = async (
   applicationId: number,
 ): Promise<void> => {
-  await apiClient.delete(
-    `/collaborator/projects/applications/${applicationId}`,
-  )
+  await apiClient.delete(`/collaborator/projects/applications/${applicationId}`)
 }
 
 export const getMyApplications = async (params: {
   page?: number
   size?: number
 }): Promise<Paginated<MyApplication>> => {
-  const { data } = await apiClient.get<
-    ApiResponse<Paginated<MyApplication>>
-  >("/collaborator/projects/applications", { params })
+  const { data } = await apiClient.get<ApiResponse<Paginated<MyApplication>>>(
+    "/collaborator/projects/applications",
+    { params },
+  )
   return extractData(data)
 }

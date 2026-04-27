@@ -5,7 +5,6 @@ export const Route = createFileRoute("/")({
 })
 
 function Index() {
-
   return (
     <div className="p-2">
       <h1 className="text-2xl font-bold">Home</h1>

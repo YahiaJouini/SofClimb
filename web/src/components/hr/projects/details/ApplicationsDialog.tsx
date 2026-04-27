@@ -7,37 +7,37 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { BaseDialog } from "@/components/global/BaseDialog"
 import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuLabel,
-    DropdownMenuSeparator,
-    DropdownMenuTrigger,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
-    Table,
-    TableBody,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
 } from "@/components/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useReviewApplication } from "@/hooks/mutations/hr/useProjectMutations"
 import { useRoleApplications } from "@/hooks/query/hr/useProjects"
 import type {
-    ApplicationReviewStatus,
-    ApplicationStatus,
-    Project,
-    ProjectApplication,
+  ApplicationReviewStatus,
+  ApplicationStatus,
+  Project,
+  ProjectApplication,
 } from "@/types/project"
 import { format } from "date-fns"
 import { RejectionDialog, type RejectionData } from "./RejectionDialog"
 
 import {
-    APPLICATION_STATUS_LABELS,
-    APPLICATION_STATUS_ORDER,
+  APPLICATION_STATUS_LABELS,
+  APPLICATION_STATUS_ORDER,
 } from "@/config/constants"
 import type { Collaborator } from "@/types/collaborator"
 
@@ -130,8 +130,8 @@ export function ApplicationsDialog({
   }, [applications])
 
   return (
-    <BaseDialog 
-      open={open} 
+    <BaseDialog
+      open={open}
       onOpenChange={onOpenChange}
       title="Applications"
       description={`Reviewing applicants for "${roleTitle}"`}
@@ -148,11 +148,7 @@ export function ApplicationsDialog({
           <Tabs defaultValue="PENDING" className="w-full">
             <TabsList className="mb-4 flex w-full justify-start overflow-x-auto">
               {APPLICATION_STATUS_ORDER.map((status) => (
-                <TabsTrigger
-                  key={status}
-                  value={status}
-                  className="flex gap-2"
-                >
+                <TabsTrigger key={status} value={status} className="flex gap-2">
                   {APPLICATION_STATUS_LABELS[status]}
                   <Badge
                     variant="secondary"
@@ -205,10 +201,7 @@ export function ApplicationsDialog({
                           <TableCell>
                             <DropdownMenu>
                               <DropdownMenuTrigger asChild>
-                                <Button
-                                  variant="ghost"
-                                  className="h-8 w-8 p-0"
-                                >
+                                <Button variant="ghost" className="h-8 w-8 p-0">
                                   <span className="sr-only">Open menu</span>
                                   <MoreHorizontal className="h-4 w-4" />
                                 </Button>
@@ -232,10 +225,7 @@ export function ApplicationsDialog({
                                       {status === "PENDING" && (
                                         <DropdownMenuItem
                                           onClick={() =>
-                                            handleStatusChange(
-                                              app,
-                                              "REVIEWING",
-                                            )
+                                            handleStatusChange(app, "REVIEWING")
                                           }
                                         >
                                           Move to Reviewing
@@ -301,9 +291,7 @@ export function ApplicationsDialog({
             <div className="bg-muted mb-3 flex h-12 w-12 items-center justify-center rounded-full">
               <Inbox className="text-muted-foreground h-6 w-6" />
             </div>
-            <p className="text-muted-foreground text-sm">
-              No applications yet
-            </p>
+            <p className="text-muted-foreground text-sm">No applications yet</p>
           </div>
         )}
       </div>

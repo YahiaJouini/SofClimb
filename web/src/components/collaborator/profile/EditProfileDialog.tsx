@@ -99,10 +99,12 @@ export function EditProfileDialog({
     >
       <Form {...form}>
         <form
-          onSubmit={form.handleSubmit(handleSubmit)}
-          className="flex max-h-full flex-col overflow-hidden"
+          onSubmit={form.handleSubmit(handleSubmit, () => {
+            toast.error("Please fill the form correctly", {})
+          })}
+          className="flex max-h-full flex-col "
         >
-          <div className="flex-1 overflow-x-hidden overflow-y-auto pr-2 pb-2">
+          <div className="flex-1">
             <div className="flex flex-col gap-4">
               {/* Avatar Upload — hover overlay */}
               <div className="flex justify-center">

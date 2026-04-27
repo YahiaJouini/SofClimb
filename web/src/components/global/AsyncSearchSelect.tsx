@@ -53,10 +53,7 @@ export function AsyncSearchSelect<T>({
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className={cn(
-            "w-full justify-between",
-            className,
-          )}
+          className={cn("w-full justify-between", className)}
         >
           <div className="flex items-center gap-2 truncate">
             {value ? (
@@ -76,7 +73,7 @@ export function AsyncSearchSelect<T>({
           <div className="relative border-b">
             <Search className="text-muted-foreground absolute top-1/2 left-3.5 size-4 -translate-y-1/2 opacity-50" />
             <input
-              className="async-search-input placeholder:text-muted-foreground w-full bg-transparent outline-none disabled:cursor-not-allowed disabled:opacity-50 pl-11"
+              className="async-search-input placeholder:text-muted-foreground w-full bg-transparent pl-11 outline-none disabled:cursor-not-allowed disabled:opacity-50"
               placeholder="Type to search..."
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}

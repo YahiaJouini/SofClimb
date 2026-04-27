@@ -77,7 +77,10 @@ export function getApplicationColumns(
                 {APPLICATION_STATUS_LABELS[status] ?? status}
               </Badge>
               {status === "REJECTED" && row.original.rejection_reason && (
-                <span className="text-[10px] text-destructive max-w-[150px] truncate" title={row.original.rejection_reason}>
+                <span
+                  className="text-destructive max-w-[150px] truncate text-[10px]"
+                  title={row.original.rejection_reason}
+                >
                   Reason: {row.original.rejection_reason.replace("_", " ")}
                 </span>
               )}
@@ -93,14 +96,11 @@ export function getApplicationColumns(
         <TableCell>
           {row.original.reviewed_at ? (
             <span className="text-muted-foreground">
-              {new Date(row.original.reviewed_at).toLocaleDateString(
-                "en-US",
-                {
-                  month: "short",
-                  day: "numeric",
-                  year: "numeric",
-                },
-              )}
+              {new Date(row.original.reviewed_at).toLocaleDateString("en-US", {
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+              })}
             </span>
           ) : (
             <span className="text-muted-foreground/60 text-xs italic">
@@ -112,11 +112,11 @@ export function getApplicationColumns(
     },
     {
       id: "actions",
-      header: () => <div className="text-right pr-4">Actions</div>,
+      header: () => <div className="pr-4 text-right">Actions</div>,
       cell: ({ row }) => {
         const app = row.original
         const isWithdrawEnabled = app.status === "PENDING"
-        
+
         return (
           <div className="flex justify-end pr-2">
             <DropdownMenu>
@@ -135,8 +135,8 @@ export function getApplicationColumns(
                   Application
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                
-                <DropdownMenuItem 
+
+                <DropdownMenuItem
                   className="flex cursor-pointer items-center py-2"
                   onClick={() => onViewDetails(app)}
                 >

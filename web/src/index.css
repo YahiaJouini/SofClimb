@@ -6,113 +6,129 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-    --radius: 0.5rem;
+    --radius: 0.4rem;
     --topbar-height: 3.5rem;
     --main-padding: 1.5rem;
 
-    /* Modern Monochrome - Light */
+    /* ─── Light Theme — Clean White with Orange Accent ─────────────────── */
+
     --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
+    --foreground: 0 0% 9%;
 
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
+    --card-foreground: 0 0% 9%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
+    --popover-foreground: 0 0% 9%;
 
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
+    /* Bootstrap Orange #fd7e14 */
+    --primary: 27 98% 54%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 9%;
 
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
 
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 9%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    /* Borders: Hardened for visibility */
-    --border: 240 5% 75%;
-    --input: 240 5% 75%;
-    --ring: 240 5.9% 10%;
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
 
-    --chart-1: 240 5.9% 10%;
-    --chart-2: 240 3.8% 46.1%;
-    --chart-3: 221 83% 53%;
-    --chart-4: 240 5% 64.9%;
-    --chart-5: 240 5.9% 90%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 9%;
+
+    /* Crisp Light Borders */
+    --border: 0 0% 85%;
+    --input: 0 0% 85%;
+
+    /* Orange focus ring — buttons, interactive UI only */
+    --ring: 27 98% 54%;
+
+    /* ── Input-specific focus ring: clean neutral gray ── */
+    --input-ring: 0 0% 55%;
+    --input-ring-alpha: 0.25;
+
+    --chart-1: 27 98% 54%;
+    --chart-2: 0 0% 30%;
+    --chart-3: 0 0% 50%;
+    --chart-4: 0 0% 70%;
+    --chart-5: 0 0% 90%;
 
     --sidebar: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 88%;
-    --sidebar-ring: 240 5.9% 10%;
-
-    --mainBg: 0 0% 100%;
-    --lightBg: 240 4.8% 95.9%;
-    --theme: 240 5.9% 10%;
-    --mainText: 240 10% 3.9%;
-    --inputBg: 0 0% 100%;
+    --sidebar-foreground: 0 0% 20%;
+    --sidebar-primary: 27 98% 54%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 94%;
+    --sidebar-accent-foreground: 0 0% 9%;
+    --sidebar-border: 0 0% 88%;
+    --sidebar-ring: 27 98% 54%;
 }
 
 .dark {
-    /* Industrial Dark */
-    --background: 240 10% 3.9%;
+    /* ─── Dark Theme — Industrial Black & Orange ────────────────────────── */
+
+    --background: 0 0% 4%;
     --foreground: 0 0% 98%;
 
-    --card: 240 10% 3.9%;
+    --card: 0 0% 7%;
     --card-foreground: 0 0% 98%;
 
-    --popover: 240 10% 3.9%;
+    --popover: 0 0% 7%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
+    /* Bootstrap Orange — black text on orange for max contrast */
+    --primary: 27 98% 54%;
+    --primary-foreground: 0 0% 0%;
 
-    --secondary: 240 3.7% 15.9%;
+    --secondary: 0 0% 12%;
     --secondary-foreground: 0 0% 98%;
 
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 60%;
 
-    --accent: 240 3.7% 15.9%;
+    --accent: 0 0% 12%;
     --accent-foreground: 0 0% 98%;
 
-    --destructive: 0 62.8% 30.6%;
+    --destructive: 0 70% 45%;
     --destructive-foreground: 0 0% 98%;
 
-    /* Borders: Hardened for visibility against background */
-    --border: 240 5% 35%;
-    --input: 240 5% 35%;
-    --ring: 240 4.9% 83.9%;
+    --success: 142 60% 40%;
+    --success-foreground: 0 0% 98%;
 
-    --chart-1: 0 0% 98%;
-    --chart-2: 240 5% 64.9%;
-    --chart-3: 217 91% 60%;
-    --chart-4: 240 3.7% 15.9%;
-    --chart-5: 240 3.8% 46.1%;
+    --warning: 38 90% 48%;
+    --warning-foreground: 0 0% 9%;
 
-    --sidebar: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 0 0% 98%;
-    --sidebar-primary-foreground: 240 5.9% 10%;
-    --sidebar-accent: 240 3.7% 15.9%;
+    /* Harsh, visible dark gray borders */
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+
+    /* Orange glow focus ring — buttons, interactive UI only */
+    --ring: 27 98% 54%;
+
+    /* ── Input-specific focus ring: softer gray for dark surfaces ── */
+    --input-ring: 0 0% 55%;
+    --input-ring-alpha: 0.2;
+
+    --chart-1: 27 98% 54%;
+    --chart-2: 0 0% 65%;
+    --chart-3: 0 0% 45%;
+    --chart-4: 0 0% 25%;
+    --chart-5: 0 0% 15%;
+
+    --sidebar: 0 0% 6%;
+    --sidebar-foreground: 0 0% 85%;
+    --sidebar-primary: 27 98% 54%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 0 0% 12%;
     --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 240 5% 22%;
-    --sidebar-ring: 240 4.9% 83.9%;
-
-    --mainBg: 240 10% 3.9%;
-    --lightBg: 240 5.9% 10%;
-    --theme: 0 0% 98%;
-    --mainText: 0 0% 98%;
-    --inputBg: 240 3.7% 15.9%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 27 98% 54%;
 }
 
 @theme inline {
@@ -136,39 +152,27 @@
     --color-accent-foreground: hsl(var(--accent-foreground));
     --color-destructive: hsl(var(--destructive));
     --color-destructive-foreground: hsl(var(--destructive-foreground));
+    --color-success: hsl(var(--success));
+    --color-success-foreground: hsl(var(--success-foreground));
+    --color-warning: hsl(var(--warning));
+    --color-warning-foreground: hsl(var(--warning-foreground));
     --color-border: hsl(var(--border));
     --color-input: hsl(var(--input));
     --color-ring: hsl(var(--ring));
-    --color-chart-1: hsl(var(--chart-1));
-    --color-chart-2: hsl(var(--chart-2));
-    --color-chart-3: hsl(var(--chart-3));
-    --color-chart-4: hsl(var(--chart-4));
-    --color-chart-5: hsl(var(--chart-5));
-    --color-sidebar: hsl(var(--sidebar));
-    --color-sidebar-foreground: hsl(var(--sidebar-foreground));
-    --color-sidebar-primary: hsl(var(--sidebar-primary));
-    --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
-    --color-sidebar-accent: hsl(var(--sidebar-accent));
-    --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
-    --color-sidebar-border: hsl(var(--sidebar-border));
-    --color-sidebar-ring: hsl(var(--sidebar-ring));
-    --color-mainBg: hsl(var(--mainBg));
-    --color-lightBg: hsl(var(--lightBg));
-    --color-theme: hsl(var(--theme));
-    --color-mainText: hsl(var(--mainText));
-    --color-inputBg: hsl(var(--inputBg));
 
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
     --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-    --shadow-lg:
-        0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-    --shadow-xl:
-        0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
 
     --spacing-topbar: var(--topbar-height);
     --spacing-main-pad: var(--main-padding);
 }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   BASE LAYER
+   ───────────────────────────────────────────────────────────────────────────── */
 
 @layer base {
     * {
@@ -183,78 +187,22 @@
         @apply cursor-pointer;
     }
 
-    /* 1. Global Field Styles (Borders, Placeholders, No Rings) */
-    input,
-    select,
-    textarea,
-    [data-slot="input"],
-    [data-slot="input-group"],
-    [data-slot="select-trigger"],
-    [data-slot="textarea"],
-    [data-slot="command-input"] {
-        @apply bg-[hsl(var(--inputBg))] border-[hsl(var(--border))] text-[hsl(var(--foreground))] rounded-[var(--radius)];
-        border: 1px solid hsl(var(--border));
-        transition: border-color 0.2s ease-in-out;
-        outline: none !important;
-        box-shadow: none !important;
-    }
-
-    /* No Rings or Outlines Ever */
-    input:focus,
-    select:focus,
-    textarea:focus,
-    *:focus-visible {
-        outline: none !important;
-        box-shadow: none !important;
-    }
-
-    input::placeholder,
-    textarea::placeholder,
-    [data-placeholder] {
-        color: hsl(var(--muted-foreground)) !important;
-        opacity: 0.9 !important;
-        /* Stronger placeholder */
-    }
-
-    /* Standardized Icon Tone */
-    .input-icon,
-    [data-slot="select-trigger"] svg,
-    [data-slot="command-input-wrapper"] svg,
-    .relative>svg {
-        color: hsl(var(--muted-foreground)) !important;
-        opacity: 0.8;
-    }
-
-    /* 2. Targeted Sizing for Forms and Dialogs - Matching InputField.tsx */
-    form input:not(.solo-input),
-    form select:not(.solo-input),
-    form textarea:not(.solo-input),
-    [role="dialog"] input:not(.solo-input),
-    [role="dialog"] select:not(.solo-input),
-    [role="dialog"] textarea:not(.solo-input),
-    [data-slot="input-group"]:not(.solo-input),
-    [role="combobox"]:not(.solo-input),
-    .form-field input:not(.solo-input),
-    .form-field select:not(.solo-input),
-    .form-field textarea:not(.solo-input),
-    .async-search-input {
-        @apply px-4 py-2 text-[15px];
-        min-height: 2.5rem !important;
-        height: auto !important;
-    }
-
-    /* Focus States - Border Only */
-    input:focus-visible,
-    select:focus-visible,
-    textarea:focus-visible,
-    [data-slot="input"]:focus-visible,
-    [data-slot="input-group"]:focus-within,
-    [data-slot="select-trigger"]:focus-visible,
-    [data-slot="textarea"]:focus-visible {
-        border-color: hsl(var(--foreground)) !important;
-        /* Stronger focus border */
+    /* Prevent browser autofill from overriding the theme */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    textarea:-webkit-autofill,
+    select:-webkit-autofill {
+        -webkit-box-shadow: 0 0 0px 1000px hsl(var(--background)) inset;
+        -webkit-text-fill-color: hsl(var(--foreground));
+        caret-color: hsl(var(--foreground));
+        transition: background-color 5000s ease-in-out 0s;
     }
 }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   UTILITIES
+   ───────────────────────────────────────────────────────────────────────────── */
 
 @layer utilities {
     .text-balance {
@@ -290,7 +238,117 @@
     }
 }
 
-input:-webkit-autofill {
-    -webkit-box-shadow: 0 0 0px 1000px hsl(var(--background)) inset;
-    -webkit-text-fill-color: hsl(var(--foreground));
+/* ─────────────────────────────────────────────────────────────────────────────
+   FORM COMPONENTS
+   Smart field states: default → focus → filled → error → success → disabled → readonly
+   Inputs intentionally use a neutral gray ring — NOT the brand orange.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+@layer components {
+
+    /* ── Base control ────────────────────────────────────────────────────── */
+    .form-control {
+        @apply flex w-full rounded-[var(--radius)] border border-input bg-background;
+        @apply px-3 py-2 text-sm text-foreground shadow-sm;
+        @apply transition-all duration-150 ease-in-out;
+        @apply placeholder:text-muted-foreground/70;
+
+        /* Gray focus ring — never orange on inputs */
+        @apply focus-visible:outline-none;
+        @apply focus-visible:border-[hsl(var(--input-ring))];
+        @apply focus-visible:ring-2 focus-visible:ring-[hsl(var(--input-ring))]/25;
+
+        /* Hover: slightly darken border before focus */
+        @apply hover:border-[hsl(var(--input-ring))]/60;
+    }
+
+    /* ── Textarea specific ───────────────────────────────────────────────── */
+    textarea.form-control {
+        @apply min-h-[6rem] resize-y leading-relaxed;
+    }
+
+    /* ── Select specific ─────────────────────────────────────────────────── */
+    select.form-control {
+        @apply cursor-pointer appearance-none bg-no-repeat pr-8;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+        background-position: right 0.65rem center;
+    }
+
+    /* ── Filled / has-value: slightly stronger border ────────────────────── */
+    .form-control:not(:placeholder-shown):not(:focus-visible):not([disabled]) {
+        @apply border-[hsl(var(--input-ring))]/50;
+    }
+
+    /* ── Error state ─────────────────────────────────────────────────────── */
+    .form-control-error {
+        @apply border-destructive/70;
+        @apply hover:border-destructive;
+        @apply focus-visible:border-destructive focus-visible:ring-2 focus-visible:ring-destructive/20;
+    }
+
+    /* ── Success state ───────────────────────────────────────────────────── */
+    .form-control-success {
+        @apply border-[hsl(var(--success))]/70;
+        @apply hover:border-[hsl(var(--success))];
+        @apply focus-visible:border-[hsl(var(--success))] focus-visible:ring-2 focus-visible:ring-[hsl(var(--success))]/20;
+    }
+
+    /* ── Warning state ───────────────────────────────────────────────────── */
+    .form-control-warning {
+        @apply border-[hsl(var(--warning))]/70;
+        @apply hover:border-[hsl(var(--warning))];
+        @apply focus-visible:border-[hsl(var(--warning))] focus-visible:ring-2 focus-visible:ring-[hsl(var(--warning))]/20;
+    }
+
+    /* ── Disabled: muted, no pointer ─────────────────────────────────────── */
+    .form-control:disabled,
+    .form-control[disabled] {
+        @apply cursor-not-allowed opacity-50 bg-muted hover:border-input;
+        @apply focus-visible:ring-0 focus-visible:border-input;
+    }
+
+    /* ── Read-only: visible but non-interactive ──────────────────────────── */
+    .form-control:read-only:not([disabled]) {
+        @apply bg-muted/50 cursor-default text-muted-foreground;
+        @apply hover:border-input focus-visible:ring-0 focus-visible:border-input;
+    }
+
+    /* ── Input group: icon prefix / suffix ───────────────────────────────── */
+    .form-control-group {
+        @apply relative flex items-center w-full;
+    }
+
+    .form-control-group .form-control {
+        @apply w-full;
+    }
+
+    .form-control-group-prefix,
+    .form-control-group-suffix {
+        @apply absolute flex items-center justify-center;
+        @apply text-muted-foreground pointer-events-none select-none;
+        @apply h-full px-3 text-sm;
+    }
+
+    .form-control-group-prefix {
+        @apply left-0;
+    }
+
+    .form-control-group-suffix {
+        @apply right-0;
+    }
+
+    /* Shift input padding when prefix/suffix is present */
+    .form-control-group:has(.form-control-group-prefix) .form-control {
+        @apply pl-9;
+    }
+
+    .form-control-group:has(.form-control-group-suffix) .form-control {
+        @apply pr-9;
+    }
+
+    /* Clickable suffix (e.g. show/hide password, clear button) */
+    .form-control-group-suffix-btn {
+        @apply pointer-events-auto cursor-pointer;
+        @apply text-muted-foreground hover:text-foreground transition-colors duration-150;
+    }
 }
