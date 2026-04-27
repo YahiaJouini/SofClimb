@@ -10,7 +10,7 @@ import { useMarketplaceProjects } from "@/hooks/query/collaborator/useMarketplac
 import { useDebounce } from "@/hooks/use-debounce"
 import type { FiltersType } from "@/schema/filters"
 import { useState, useEffect } from "react"
-import { MarketplaceQuickView } from "./MarketplaceQuickView"
+import { MarketplaceQuickViewDialog } from "./MarketplaceQuickViewDialog"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 
@@ -167,7 +167,7 @@ export function MarketplaceContent({ search, onSearchChange }: Props) {
         </div>
       </div>
 
-      <MarketplaceQuickView 
+      <MarketplaceQuickViewDialog 
         projectId={previewProjectId} 
         open={!!previewProjectId} 
         onOpenChange={(open) => !open && setPreviewProjectId(null)} 

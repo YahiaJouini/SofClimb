@@ -13,12 +13,12 @@ import { RoleDialog } from "./RoleDialog"
 
 import Loader from "@/components/svg/Loader"
 import {
-    useArchiveProject,
-    useCancelRole,
-    useCreateRole,
-    useDirectAssign,
-    useTogglePublish,
-    useUpdateRole,
+  useArchiveProject,
+  useCancelRole,
+  useCreateRole,
+  useDirectAssign,
+  useTogglePublish,
+  useUpdateRole,
 } from "@/hooks/mutations/hr/useProjectMutations"
 import { useProject } from "@/hooks/query/hr/useProjects"
 import { useProjectUIStore } from "@/store/hr/useProjectUIStore"
@@ -44,8 +44,8 @@ export function ProjectDetailsContent({ projectId }: Props) {
 
   if (isLoading) {
     return (
-      <div className="flex h-content-area w-full flex-col items-center justify-center">
-        <Loader/>
+      <div className="h-content-area flex w-full flex-col items-center justify-center">
+        <Loader />
       </div>
     )
   }
@@ -82,7 +82,7 @@ export function ProjectDetailsContent({ projectId }: Props) {
             </div>
             <div className="bg-muted h-2 overflow-hidden rounded-full">
               <div
-                className="from-primary to-primary/80 h-full bg-gradient-to-r transition-all duration-300"
+                className="from-primary to-primary/80 h-full bg-linear-to-r transition-all duration-300"
                 style={{ width: `${staffingPercentage}%` }}
               />
             </div>
@@ -122,9 +122,12 @@ export function ProjectDetailsContent({ projectId }: Props) {
               })
               toast.success("Role unpublished", { id: toastId })
             } catch (err: any) {
-              toast.error(err?.response?.data?.message ?? "Failed to unpublish", {
-                id: toastId,
-              })
+              toast.error(
+                err?.response?.data?.message ?? "Failed to unpublish",
+                {
+                  id: toastId,
+                },
+              )
             }
           }}
           onViewApplications={ui.openApplications}
