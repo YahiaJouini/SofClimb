@@ -61,7 +61,7 @@ const DatePickerField = ({
               disabled={disabled}
               aria-invalid={hasError}
               className={cn(
-                "form-control relative flex items-center justify-start pl-9 text-left font-normal",
+                "form-control relative flex items-center justify-start pl-9 text-left font-normal cursor-pointer",
                 !selected && "text-muted-foreground",
                 className,
               )}
