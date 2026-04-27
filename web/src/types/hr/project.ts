@@ -1,4 +1,4 @@
-import type { Project, ProjectRole } from "../project"
+import type { ApplicationReviewStatus, Project, ProjectRole } from "../project"
 
 export type ProjectCreate = Pick<Project, "name" | "start_date"> &
   Partial<Pick<Project, "description" | "end_date">> & {
@@ -32,12 +32,6 @@ export type DirectAssignPayload = {
   collaborator_id: string
 }
 
-export type ApplicationReviewStatus =
-  | "REVIEWING"
-  | "INTERVIEWING"
-  | "OFFER_EXTENDED"
-  | "ACCEPTED"
-  | "REJECTED"
 
 export type ApplicationReviewPayload = {
   status: ApplicationReviewStatus

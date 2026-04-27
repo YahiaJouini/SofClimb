@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import {
   Select,
@@ -11,14 +11,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { BaseDialog } from "@/components/global/BaseDialog"
 import type { RejectionCategory } from "@/types/project"
-
-const REJECTION_CATEGORIES: { value: RejectionCategory; label: string }[] = [
-  { value: "SKILL_MISMATCH", label: "Skill Mismatch" },
-  { value: "CAPACITY_ISSUE", label: "Capacity Issue" },
-  { value: "PROFILE_INCOMPLETE", label: "Profile Incomplete" },
-  { value: "POSITION_FILLED", label: "Position Filled" },
-  { value: "OTHER", label: "Other" },
-]
+import { REJECTION_CATEGORIES } from "@/config/constants"
 
 export type RejectionData = {
   category: RejectionCategory
@@ -38,8 +31,17 @@ export function RejectionDialog({
   onConfirm,
   isLoading,
 }: RejectionDialogProps) {
-  const [category, setCategory] = useState<RejectionCategory | "">("")
+  const [category, setCategory] = useState<RejectionCategory>(
+    REJECTION_CATEGORIES[0].value,
+  )
   const [notes, setNotes] = useState<string>("")
+
+  useEffect(() => {
+    if (!open) {
+      setCategory(REJECTION_CATEGORIES[0].value)
+      setNotes("")
+    }
+  }, [open])
 
   const handleConfirm = () => {
     if (category) {
@@ -48,22 +50,23 @@ export function RejectionDialog({
   }
 
   return (
-    <BaseDialog 
-      open={open} 
+    <BaseDialog
+      open={open}
       onOpenChange={onOpenChange}
       title="Reject Application"
       description="Please provide a reason for rejecting this candidate. The category will be visible to the candidate, while internal notes are for HR only."
     >
-      <div className="grid gap-6 py-4">
+      <div className="flex flex-col gap-5 py-2">
         <div className="space-y-2">
-          <Label htmlFor="category" className="text-xs font-bold uppercase tracking-tight text-muted-foreground">
-            Reason Category *
+          <Label htmlFor="category">
+            Reason Category <span className="text-destructive">*</span>
           </Label>
-          <Select 
-            value={category} 
+          <Select
+            value={category}
             onValueChange={(val) => setCategory(val as RejectionCategory)}
+            disabled={isLoading}
           >
-            <SelectTrigger id="category" className="h-11 w-full">
+            <SelectTrigger id="category" className="w-full">
               <SelectValue placeholder="Select a reason category" />
             </SelectTrigger>
             <SelectContent>
@@ -74,24 +77,25 @@ export function RejectionDialog({
               ))}
             </SelectContent>
           </Select>
-          <p className="text-[11px] text-muted-foreground italic">
-            This category will be visible to the candidate in their dashboard.
+          <p className="text-muted-foreground text-sm">
+            Visible to the candidate in their dashboard.
           </p>
         </div>
+
         <div className="space-y-2">
-          <Label htmlFor="notes" className="text-xs font-bold uppercase tracking-tight text-muted-foreground">
-            Internal Notes (Optional)
-          </Label>
+          <Label htmlFor="notes">Internal Notes</Label>
           <Textarea
             id="notes"
             placeholder="Add any internal remarks for other HR managers..."
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            className="min-h-32 resize-none p-3 focus:ring-1"
+            disabled={isLoading}
+            className="min-h-30 resize-none"
           />
         </div>
       </div>
-      <div className="flex items-center justify-end gap-2 pt-4 border-t">
+
+      <div className="flex items-center justify-end gap-3 border-t pt-6">
         <Button
           variant="outline"
           onClick={() => onOpenChange(false)}

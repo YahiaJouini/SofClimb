@@ -1,42 +1,51 @@
-import { useState, useMemo } from "react"
+import { Inbox, MoreHorizontal, User } from "lucide-react"
+import { useMemo, useState } from "react"
 import { toast } from "react-hot-toast"
-import { Inbox, User, MoreHorizontal } from "lucide-react"
 
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from "@/components/ui/dialog"
-import { Skeleton } from "@/components/ui/skeleton"
-import { useRoleApplications } from "@/hooks/query/hr/useProjects"
-import { useReviewApplication } from "@/hooks/mutations/hr/useProjectMutations"
-import type { Project, ProjectApplication, ApplicationStatus } from "@/types/project"
 import { CandidateProfileDialog } from "@/components/hr/collaborators/CandidateProfileDialog"
-import { RejectionDialog, type RejectionData } from "./RejectionDialog"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table"
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+} from "@/components/ui/dialog"
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { Skeleton } from "@/components/ui/skeleton"
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from "@/components/ui/table"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { useReviewApplication } from "@/hooks/mutations/hr/useProjectMutations"
+import { useRoleApplications } from "@/hooks/query/hr/useProjects"
+import type {
+    ApplicationReviewStatus,
+    ApplicationStatus,
+    Project,
+    ProjectApplication,
+} from "@/types/project"
 import { format } from "date-fns"
+import { RejectionDialog, type RejectionData } from "./RejectionDialog"
 
-import { APPLICATION_STATUS_LABELS, APPLICATION_STATUS_ORDER } from "@/config/constants"
+import {
+    APPLICATION_STATUS_LABELS,
+    APPLICATION_STATUS_ORDER,
+} from "@/config/constants"
+import type { Collaborator } from "@/types/collaborator"
 
 type ApplicationsDialogProps = {
   open: boolean
@@ -59,24 +68,33 @@ export function ApplicationsDialog({
     projectId,
   )
 
-  const [profileId, setProfileId] = useState<string | null>(null)
-  const [rejectionApp, setRejectionApp] = useState<ProjectApplication | null>(null)
+  const [profileId, setProfileId] = useState<Collaborator["id"] | null>(null)
+  const [rejectionApp, setRejectionApp] = useState<ProjectApplication | null>(
+    null,
+  )
 
-  const handleStatusChange = async (app: ProjectApplication, newStatus: ApplicationStatus) => {
+  const handleStatusChange = async (
+    app: ProjectApplication,
+    newStatus: ApplicationReviewStatus,
+  ) => {
     if (newStatus === "REJECTED") {
       setRejectionApp(app)
       return
     }
 
-    const toastId = toast.loading(`Updating status to ${APPLICATION_STATUS_LABELS[newStatus]}...`)
+    const toastId = toast.loading(
+      `Updating status to ${APPLICATION_STATUS_LABELS[newStatus]}...`,
+    )
     try {
       await reviewApp({
         applicationId: app.id,
-        payload: { status: newStatus as any },
+        payload: { status: newStatus },
       })
       toast.success(`Status updated successfully`, { id: toastId })
     } catch (err: any) {
-      toast.error(err?.response?.data?.message ?? "Failed to update status", { id: toastId })
+      toast.error(err?.response?.data?.message ?? "Failed to update status", {
+        id: toastId,
+      })
     }
   }
 
@@ -88,14 +106,16 @@ export function ApplicationsDialog({
         applicationId: rejectionApp.id,
         payload: {
           status: "REJECTED",
-          rejection_category: data.category as any,
+          rejection_category: data.category,
           internal_notes: data.notes,
         },
       })
       toast.success("Application rejected", { id: toastId })
       setRejectionApp(null)
     } catch (err: any) {
-      toast.error(err?.response?.data?.message ?? "Failed to reject", { id: toastId })
+      toast.error(err?.response?.data?.message ?? "Failed to reject", {
+        id: toastId,
+      })
     }
   }
 
@@ -104,7 +124,7 @@ export function ApplicationsDialog({
     APPLICATION_STATUS_ORDER.forEach((status) => {
       acc[status as ApplicationStatus] = []
     })
-    
+
     if (applications) {
       applications.forEach((app) => {
         if (acc[app.status]) {
@@ -117,7 +137,7 @@ export function ApplicationsDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex w-full flex-col sm:max-w-4xl h-[80vh] overflow-y-auto">
+      <DialogContent className="flex h-[80vh] w-full flex-col overflow-y-auto sm:max-w-4xl">
         <DialogHeader>
           <DialogTitle>Applications</DialogTitle>
           <DialogDescription>
@@ -125,9 +145,9 @@ export function ApplicationsDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="flex-1 py-4 w-full">
+        <div className="w-full flex-1 py-4">
           {isLoading ? (
-            <div className="flex flex-col gap-3 w-full">
+            <div className="flex w-full flex-col gap-3">
               {Array.from({ length: 3 }).map((_, i) => (
                 <Skeleton key={i} className="h-20 w-full rounded-lg" />
               ))}
@@ -136,9 +156,16 @@ export function ApplicationsDialog({
             <Tabs defaultValue="PENDING" className="w-full">
               <TabsList className="mb-4 flex w-full justify-start overflow-x-auto">
                 {APPLICATION_STATUS_ORDER.map((status) => (
-                  <TabsTrigger key={status} value={status} className="flex gap-2">
+                  <TabsTrigger
+                    key={status}
+                    value={status}
+                    className="flex gap-2"
+                  >
                     {APPLICATION_STATUS_LABELS[status]}
-                    <Badge variant="secondary" className="ml-1 rounded-full px-2 py-0.5 text-xs">
+                    <Badge
+                      variant="secondary"
+                      className="ml-1 rounded-full px-2 py-0.5 text-xs"
+                    >
                       {grouped[status as ApplicationStatus]?.length ?? 0}
                     </Badge>
                   </TabsTrigger>
@@ -158,7 +185,10 @@ export function ApplicationsDialog({
                     <TableBody>
                       {grouped[status as ApplicationStatus]?.length === 0 ? (
                         <TableRow>
-                          <TableCell colSpan={3} className="h-24 text-center text-muted-foreground">
+                          <TableCell
+                            colSpan={3}
+                            className="text-muted-foreground h-24 text-center"
+                          >
                             No applications in this stage.
                           </TableCell>
                         </TableRow>
@@ -168,10 +198,12 @@ export function ApplicationsDialog({
                             <TableCell>
                               <div className="flex flex-col">
                                 <span className="font-medium">
-                                  {app.collaborator.first_name} {app.collaborator.last_name}
+                                  {app.collaborator.first_name}{" "}
+                                  {app.collaborator.last_name}
                                 </span>
-                                <span className="text-xs text-muted-foreground">
-                                  {app.collaborator.current_position_title ?? "No current position"}
+                                <span className="text-muted-foreground text-xs">
+                                  {app.collaborator.current_position_title ??
+                                    "No current position"}
                                 </span>
                               </div>
                             </TableCell>
@@ -181,50 +213,86 @@ export function ApplicationsDialog({
                             <TableCell>
                               <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
-                                  <Button variant="ghost" className="h-8 w-8 p-0">
+                                  <Button
+                                    variant="ghost"
+                                    className="h-8 w-8 p-0"
+                                  >
                                     <span className="sr-only">Open menu</span>
                                     <MoreHorizontal className="h-4 w-4" />
                                   </Button>
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent align="end">
                                   <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                                  <DropdownMenuItem onClick={() => setProfileId(app.collaborator.id)}>
+                                  <DropdownMenuItem
+                                    onClick={() =>
+                                      setProfileId(app.collaborator.id)
+                                    }
+                                  >
                                     <User className="mr-2 h-4 w-4" />
                                     View Candidate Profile
                                   </DropdownMenuItem>
-                                  
-                                  {status !== "ACCEPTED" && status !== "REJECTED" && status !== "WITHDRAWN" && (
-                                    <>
-                                      <DropdownMenuSeparator />
-                                      {status === "PENDING" && (
-                                        <DropdownMenuItem onClick={() => handleStatusChange(app, "REVIEWING")}>
-                                          Move to Reviewing
+
+                                  {status !== "ACCEPTED" &&
+                                    status !== "REJECTED" &&
+                                    status !== "WITHDRAWN" && (
+                                      <>
+                                        <DropdownMenuSeparator />
+                                        {status === "PENDING" && (
+                                          <DropdownMenuItem
+                                            onClick={() =>
+                                              handleStatusChange(
+                                                app,
+                                                "REVIEWING",
+                                              )
+                                            }
+                                          >
+                                            Move to Reviewing
+                                          </DropdownMenuItem>
+                                        )}
+                                        {(status === "PENDING" ||
+                                          status === "REVIEWING") && (
+                                          <DropdownMenuItem
+                                            onClick={() =>
+                                              handleStatusChange(
+                                                app,
+                                                "INTERVIEWING",
+                                              )
+                                            }
+                                          >
+                                            Move to Interviewing
+                                          </DropdownMenuItem>
+                                        )}
+                                        {(status === "INTERVIEWING" ||
+                                          status === "REVIEWING") && (
+                                          <DropdownMenuItem
+                                            onClick={() =>
+                                              handleStatusChange(
+                                                app,
+                                                "OFFER_EXTENDED",
+                                              )
+                                            }
+                                          >
+                                            Extend Offer
+                                          </DropdownMenuItem>
+                                        )}
+                                        <DropdownMenuItem
+                                          className="text-green-600"
+                                          onClick={() =>
+                                            handleStatusChange(app, "ACCEPTED")
+                                          }
+                                        >
+                                          Accept Candidate
                                         </DropdownMenuItem>
-                                      )}
-                                      {(status === "PENDING" || status === "REVIEWING") && (
-                                        <DropdownMenuItem onClick={() => handleStatusChange(app, "INTERVIEWING")}>
-                                          Move to Interviewing
+                                        <DropdownMenuItem
+                                          className="text-destructive"
+                                          onClick={() =>
+                                            handleStatusChange(app, "REJECTED")
+                                          }
+                                        >
+                                          Reject Candidate
                                         </DropdownMenuItem>
-                                      )}
-                                      {(status === "INTERVIEWING" || status === "REVIEWING") && (
-                                        <DropdownMenuItem onClick={() => handleStatusChange(app, "OFFER_EXTENDED")}>
-                                          Extend Offer
-                                        </DropdownMenuItem>
-                                      )}
-                                      <DropdownMenuItem 
-                                        className="text-green-600"
-                                        onClick={() => handleStatusChange(app, "ACCEPTED")}
-                                      >
-                                        Accept Candidate
-                                      </DropdownMenuItem>
-                                      <DropdownMenuItem 
-                                        className="text-destructive"
-                                        onClick={() => handleStatusChange(app, "REJECTED")}
-                                      >
-                                        Reject Candidate
-                                      </DropdownMenuItem>
-                                    </>
-                                  )}
+                                      </>
+                                    )}
                                 </DropdownMenuContent>
                               </DropdownMenu>
                             </TableCell>

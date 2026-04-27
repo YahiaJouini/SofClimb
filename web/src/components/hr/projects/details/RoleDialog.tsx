@@ -131,9 +131,9 @@ export function RoleDialog(props: Props) {
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(handleSubmit)}
-          className="flex max-h-[80vh] flex-col overflow-hidden"
+          className="flex flex-col"
         >
-          <div className="flex-1 overflow-x-hidden overflow-y-auto pr-2 pb-2">
+          <div className="flex-1">
             <div className="flex flex-col gap-4">
               <FormField
                 control={form.control}
