@@ -15,6 +15,7 @@ from app.database.models.enum import (
     ProjectStatus,
 )
 from app.database.models.project import Project, ProjectNeedSkill, ProjectRole
+from app.database.models.skill import Skill
 from app.schemas.auth import Claims
 from app.schemas.collaborator.project.read import (
     MarketplaceProjectDetailOut,
@@ -69,11 +70,13 @@ class CollaboratorMarketplaceService(CollaboratorProjectBaseService):
 
         raw_page = await paginate(self.db, query=stmt, params=params)
 
-        # Batch count open roles per project
+        # Batch count open roles and required skills per project
         project_ids = [p.id for p in raw_page.items]
         open_counts: dict[uuid.UUID, int] = {}
+        project_skills: dict[uuid.UUID, list[SkillTinyOut]] = {}
 
         if project_ids:
+            # 1. Count open roles
             counts_stmt = (
                 select(
                     ProjectRole.project_id,
@@ -86,25 +89,66 @@ class CollaboratorMarketplaceService(CollaboratorProjectBaseService):
                 )
                 .group_by(ProjectRole.project_id)
             )
-            result = await self.db.execute(counts_stmt)
-            for row in result.all():
+            counts_result = await self.db.execute(counts_stmt)
+            for row in counts_result.all():
                 open_counts[row.project_id] = row.open_count
 
-        items = [
-            MarketplaceProjectOut(
-                id=proj.id,
-                name=proj.name,
-                description=proj.description,
-                start_date=proj.start_date,
-                end_date=proj.end_date,
-                status=proj.status,
-                lead=self._collaborator_tiny(proj.lead),
-                open_roles_count=open_counts.get(proj.id, 0),
-                is_lead=(proj.lead_id == claims.user_id),
-                created_at=proj.created_at,
+            # 2. Get required skills for all open roles across these projects
+            skills_stmt = (
+                select(
+                    ProjectRole.project_id,
+                    Skill.id,
+                    Skill.name,
+                    Skill.slug,
+                )
+                .join(
+                    ProjectNeedSkill, ProjectRole.id == ProjectNeedSkill.project_role_id
+                )
+                .join(Skill, ProjectNeedSkill.skill_id == Skill.id)
+                .where(
+                    ProjectRole.project_id.in_(project_ids),
+                    ProjectRole.status == ProjectNeedStatus.OPEN,
+                    ProjectRole.is_published.is_(True),
+                )
             )
-            for proj in raw_page.items
-        ]
+            skills_result = await self.db.execute(skills_stmt)
+            for row in skills_result.all():
+                if row.project_id not in project_skills:
+                    project_skills[row.project_id] = []
+                # Unique skills per project
+                if not any(s.id == row.id for s in project_skills[row.project_id]):
+                    project_skills[row.project_id].append(
+                        SkillTinyOut(id=row.id, name=row.name, slug=row.slug)
+                    )
+
+        # Get collaborator's skills to compute gap
+        collab_skills_stmt = select(CollaboratorSkill.skill_id).where(
+            CollaboratorSkill.collaborator_id == claims.user_id
+        )
+        collab_skills_result = await self.db.execute(collab_skills_stmt)
+        collab_skill_ids: set[int] = {row[0] for row in collab_skills_result.all()}
+
+        items = []
+        for proj in raw_page.items:
+            all_req_skills = project_skills.get(proj.id, [])
+            items.append(
+                MarketplaceProjectOut(
+                    id=proj.id,
+                    name=proj.name,
+                    description=proj.description,
+                    start_date=proj.start_date,
+                    end_date=proj.end_date,
+                    status=proj.status,
+                    lead=self._collaborator_tiny(proj.lead),
+                    open_roles_count=open_counts.get(proj.id, 0),
+                    is_lead=(proj.lead_id == claims.user_id),
+                    total_skills_count=len(all_req_skills),
+                    missing_skills=[
+                        s for s in all_req_skills if s.id not in collab_skill_ids
+                    ],
+                    created_at=proj.created_at,
+                )
+            )
 
         return PaginatedResponse[MarketplaceProjectOut](
             items=items,

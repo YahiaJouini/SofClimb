@@ -1,3 +1,7 @@
+import type {
+  ApplicationStatus,
+  RejectionCategory,
+} from "@/types/project"
 import type { SystemRole } from "@/types/user"
 
 export const SYSTEM_ROLES: Record<SystemRole, string> = {
@@ -42,7 +46,7 @@ export const APPLICATION_STATUS_VARIANT: Record<
   WITHDRAWN: "outline",
 }
 
-export const APPLICATION_STATUS_LABELS: Record<string, string> = {
+export const APPLICATION_STATUS_LABELS: Record<ApplicationStatus, string> = {
   PENDING: "Pending",
   REVIEWING: "Reviewing",
   INTERVIEWING: "Interviewing",
@@ -52,7 +56,7 @@ export const APPLICATION_STATUS_LABELS: Record<string, string> = {
   WITHDRAWN: "Withdrawn",
 }
 
-export const APPLICATION_STATUS_ORDER: string[] = [
+export const APPLICATION_STATUS_ORDER: ApplicationStatus[] = [
   "PENDING",
   "REVIEWING",
   "INTERVIEWING",
@@ -69,3 +73,14 @@ export const PROFICIENCY_LEVELS: Record<number, string> = {
   4: "Advanced",
   5: "Expert",
 }
+
+export const REJECTION_CATEGORIES: {
+  value: RejectionCategory
+  label: string
+}[] = [
+  { value: "SKILL_MISMATCH", label: "Skill Mismatch" },
+  { value: "CAPACITY_ISSUE", label: "Capacity Issue" },
+  { value: "PROFILE_INCOMPLETE", label: "Profile Incomplete" },
+  { value: "POSITION_FILLED", label: "Position Filled" },
+  { value: "OTHER", label: "Other" },
+]

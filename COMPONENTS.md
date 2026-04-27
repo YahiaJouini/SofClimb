@@ -37,7 +37,7 @@ web/src/components/collaborator/projects/MarketplaceRoleCard.tsx
 web/src/components/collaborator/projects/MarketplaceDetailContent.tsx
 web/src/components/collaborator/projects/columns.tsx
 web/src/components/collaborator/projects/MyApplicationsContent.tsx
-web/src/components/collaborator/projects/MarketplaceQuickView.tsx
+web/src/components/collaborator/projects/MarketplaceQuickViewDialog.tsx
 web/src/components/global/ConfirmDialog.tsx
 web/src/components/global/DialogFormActions.tsx
 web/src/components/global/SubmitButton.tsx

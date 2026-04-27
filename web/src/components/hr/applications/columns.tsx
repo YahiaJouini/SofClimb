@@ -16,7 +16,7 @@ import { TableCell } from "@/components/global/TableCell"
 import { UserAvatar } from "@/components/global/UserAvatar"
 import { APPLICATION_STATUS_LABELS, APPLICATION_STATUS_VARIANT } from "@/config/constants"
 import type { ProjectApplication } from "@/types/project"
-import type { ApplicationReviewStatus } from "@/types/hr/project"
+import type { ApplicationReviewStatus } from "@/types/project"
 
 export function getApplicationColumns({
   onViewProfile,

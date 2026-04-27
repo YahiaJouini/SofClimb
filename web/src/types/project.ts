@@ -20,6 +20,13 @@ export type RejectionCategory =
   | "POSITION_FILLED"
   | "OTHER"
 
+export type ApplicationReviewStatus =
+  | "REVIEWING"
+  | "INTERVIEWING"
+  | "OFFER_EXTENDED"
+  | "ACCEPTED"
+  | "REJECTED"
+
 type ProjectBase = {
   id: string
   name: string
