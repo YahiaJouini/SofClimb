@@ -1,6 +1,14 @@
 import type { ColumnDef } from "@tanstack/react-table"
 import { format } from "date-fns"
-import { MoreHorizontal, User, UserSearch, CalendarDays, Send, Ban, UserCheck } from "lucide-react"
+import {
+  MoreHorizontal,
+  User,
+  UserSearch,
+  CalendarDays,
+  Send,
+  Ban,
+  UserCheck,
+} from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -14,7 +22,10 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { TableCell } from "@/components/global/TableCell"
 import { UserAvatar } from "@/components/global/UserAvatar"
-import { APPLICATION_STATUS_LABELS, APPLICATION_STATUS_VARIANT } from "@/config/constants"
+import {
+  APPLICATION_STATUS_LABELS,
+  APPLICATION_STATUS_VARIANT,
+} from "@/config/constants"
 import type { ProjectApplication } from "@/types/project"
 import type { ApplicationReviewStatus } from "@/types/project"
 
@@ -23,7 +34,10 @@ export function getApplicationColumns({
   onChangeStatus,
 }: {
   onViewProfile: (collaboratorId: string) => void
-  onChangeStatus: (app: ProjectApplication, newStatus: ApplicationReviewStatus) => void
+  onChangeStatus: (
+    app: ProjectApplication,
+    newStatus: ApplicationReviewStatus,
+  ) => void
 }): ColumnDef<ProjectApplication>[] {
   return [
     {
@@ -34,17 +48,17 @@ export function getApplicationColumns({
         return (
           <TableCell>
             <div className="flex items-center gap-3">
-              <UserAvatar 
-                imageUrl={collab.image_url} 
-                firstName={collab.first_name} 
-                lastName={collab.last_name} 
+              <UserAvatar
+                imageUrl={collab.image_url}
+                firstName={collab.first_name}
+                lastName={collab.last_name}
                 className="h-8 w-8"
               />
               <div className="flex flex-col">
                 <span className="font-medium">
                   {collab.first_name} {collab.last_name}
                 </span>
-                <span className="text-xs text-muted-foreground">
+                <span className="text-muted-foreground text-xs">
                   {collab.current_position_title ?? "No position"}
                 </span>
               </div>
@@ -60,7 +74,7 @@ export function getApplicationColumns({
         <TableCell>
           <div className="flex flex-col">
             <span className="font-medium">{row.original.role_title}</span>
-            <span className="text-xs text-muted-foreground">
+            <span className="text-muted-foreground text-xs">
               {row.original.project_name}
             </span>
           </div>
@@ -90,7 +104,7 @@ export function getApplicationColumns({
           <TableCell>
             <Badge
               variant={APPLICATION_STATUS_VARIANT[status] ?? "outline"}
-              className="text-[10px] font-semibold whitespace-nowrap uppercase tracking-wider"
+              className="text-[10px] font-semibold tracking-wider whitespace-nowrap uppercase"
             >
               {APPLICATION_STATUS_LABELS[status] ?? status}
             </Badge>
@@ -120,60 +134,77 @@ export function getApplicationColumns({
                     Staffing Actions
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem 
+                  <DropdownMenuItem
                     onClick={() => onViewProfile(app.collaborator.id)}
                     className="flex cursor-pointer items-center py-2"
                   >
                     <User className="text-muted-foreground mr-2.5 h-4 w-4" />
-                    <span className="text-sm font-medium">View Candidate Profile</span>
+                    <span className="text-sm font-medium">
+                      View Candidate Profile
+                    </span>
                   </DropdownMenuItem>
 
-                  {status !== "ACCEPTED" && status !== "REJECTED" && status !== "WITHDRAWN" && (
-                    <>
-                      <DropdownMenuSeparator />
-                      {status === "PENDING" && (
-                        <DropdownMenuItem 
-                          onClick={() => onChangeStatus(app, "REVIEWING")}
-                          className="flex cursor-pointer items-center py-2"
+                  {status !== "ACCEPTED" &&
+                    status !== "REJECTED" &&
+                    status !== "WITHDRAWN" && (
+                      <>
+                        <DropdownMenuSeparator />
+                        {status === "PENDING" && (
+                          <DropdownMenuItem
+                            onClick={() => onChangeStatus(app, "REVIEWING")}
+                            className="flex cursor-pointer items-center py-2"
+                          >
+                            <UserSearch className="text-muted-foreground mr-2.5 h-4 w-4" />
+                            <span className="text-sm font-medium">
+                              Move to Reviewing
+                            </span>
+                          </DropdownMenuItem>
+                        )}
+                        {(status === "PENDING" || status === "REVIEWING") && (
+                          <DropdownMenuItem
+                            onClick={() => onChangeStatus(app, "INTERVIEWING")}
+                            className="flex cursor-pointer items-center py-2"
+                          >
+                            <CalendarDays className="text-muted-foreground mr-2.5 h-4 w-4" />
+                            <span className="text-sm font-medium">
+                              Move to Interviewing
+                            </span>
+                          </DropdownMenuItem>
+                        )}
+                        {(status === "INTERVIEWING" ||
+                          status === "REVIEWING") && (
+                          <DropdownMenuItem
+                            onClick={() =>
+                              onChangeStatus(app, "OFFER_EXTENDED")
+                            }
+                            className="flex cursor-pointer items-center py-2"
+                          >
+                            <Send className="text-muted-foreground mr-2.5 h-4 w-4" />
+                            <span className="text-sm font-medium">
+                              Extend Offer
+                            </span>
+                          </DropdownMenuItem>
+                        )}
+                        <DropdownMenuItem
+                          className="flex cursor-pointer items-center py-2 text-green-600 focus:bg-green-50 focus:text-green-700"
+                          onClick={() => onChangeStatus(app, "ACCEPTED")}
                         >
-                          <UserSearch className="text-muted-foreground mr-2.5 h-4 w-4" />
-                          <span className="text-sm font-medium">Move to Reviewing</span>
+                          <UserCheck className="mr-2.5 h-4 w-4" />
+                          <span className="text-sm font-medium">
+                            Accept Candidate
+                          </span>
                         </DropdownMenuItem>
-                      )}
-                      {(status === "PENDING" || status === "REVIEWING") && (
-                        <DropdownMenuItem 
-                          onClick={() => onChangeStatus(app, "INTERVIEWING")}
-                          className="flex cursor-pointer items-center py-2"
+                        <DropdownMenuItem
+                          className="text-destructive focus:bg-destructive/10 focus:text-destructive flex cursor-pointer items-center py-2"
+                          onClick={() => onChangeStatus(app, "REJECTED")}
                         >
-                          <CalendarDays className="text-muted-foreground mr-2.5 h-4 w-4" />
-                          <span className="text-sm font-medium">Move to Interviewing</span>
+                          <Ban className="mr-2.5 h-4 w-4" />
+                          <span className="text-sm font-medium">
+                            Reject Candidate
+                          </span>
                         </DropdownMenuItem>
-                      )}
-                      {(status === "INTERVIEWING" || status === "REVIEWING") && (
-                        <DropdownMenuItem 
-                          onClick={() => onChangeStatus(app, "OFFER_EXTENDED")}
-                          className="flex cursor-pointer items-center py-2"
-                        >
-                          <Send className="text-muted-foreground mr-2.5 h-4 w-4" />
-                          <span className="text-sm font-medium">Extend Offer</span>
-                        </DropdownMenuItem>
-                      )}
-                      <DropdownMenuItem 
-                        className="text-green-600 focus:bg-green-50 focus:text-green-700 flex cursor-pointer items-center py-2"
-                        onClick={() => onChangeStatus(app, "ACCEPTED")}
-                      >
-                        <UserCheck className="mr-2.5 h-4 w-4" />
-                        <span className="text-sm font-medium">Accept Candidate</span>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem 
-                        className="text-destructive focus:bg-destructive/10 focus:text-destructive flex cursor-pointer items-center py-2"
-                        onClick={() => onChangeStatus(app, "REJECTED")}
-                      >
-                        <Ban className="mr-2.5 h-4 w-4" />
-                        <span className="text-sm font-medium">Reject Candidate</span>
-                      </DropdownMenuItem>
-                    </>
-                  )}
+                      </>
+                    )}
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>

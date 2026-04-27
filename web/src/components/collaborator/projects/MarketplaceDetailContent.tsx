@@ -29,7 +29,7 @@ export function MarketplaceDetailContent({ projectId }: Props) {
 
   if (isLoading) {
     return (
-      <div className="flex h-content-area w-full flex-col items-center justify-center">
+      <div className="h-content-area flex w-full flex-col items-center justify-center">
         <Loader />
       </div>
     )
@@ -57,8 +57,8 @@ export function MarketplaceDetailContent({ projectId }: Props) {
       toast.success("Application submitted!", { id: toastId })
     } catch (err: unknown) {
       const message =
-        (err as { response?: { data?: { message?: string } } })?.response
-          ?.data?.message ?? "Failed to apply"
+        (err as { response?: { data?: { message?: string } } })?.response?.data
+          ?.message ?? "Failed to apply"
       toast.error(message, { id: toastId })
     }
   }
@@ -130,7 +130,7 @@ export function MarketplaceDetailContent({ projectId }: Props) {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full ring-2 ring-border">
+            <div className="ring-border h-10 w-10 shrink-0 overflow-hidden rounded-full ring-2">
               <UserAvatar
                 imageUrl={project.lead.image_url}
                 firstName={project.lead.first_name}

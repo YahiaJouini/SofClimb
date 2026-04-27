@@ -1,10 +1,10 @@
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import { ProfileSectionSkeleton } from "@/components/skeleton/ProfileSkeleton"
 import {
-    useCreateEducation,
-    useDeleteEducation,
-    useEducation,
-    useUpdateEducation,
+  useCreateEducation,
+  useDeleteEducation,
+  useEducation,
+  useUpdateEducation,
 } from "@/hooks/query/collaborator/useEducation"
 import type { Education } from "@/types/collaborator"
 import { useMemo, useState } from "react"

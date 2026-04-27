@@ -1,10 +1,10 @@
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import { ProfileSectionSkeleton } from "@/components/skeleton/ProfileSkeleton"
 import {
-    useCertifications,
-    useCreateCertification,
-    useDeleteCertification,
-    useUpdateCertification,
+  useCertifications,
+  useCreateCertification,
+  useDeleteCertification,
+  useUpdateCertification,
 } from "@/hooks/query/collaborator/useCertification"
 import type { Certification } from "@/types/collaborator"
 import { useMemo, useState } from "react"

@@ -21,9 +21,6 @@ function ApplicationsRoute() {
   }
 
   return (
-    <MyApplicationsContent
-      search={search}
-      onPageChange={handlePageChange}
-    />
+    <MyApplicationsContent search={search} onPageChange={handlePageChange} />
   )
 }

@@ -16,10 +16,10 @@ type Props = {
 }
 
 export function MyApplicationsContent({ search, onPageChange }: Props) {
-  const [withdrawTarget, setWithdrawTarget] =
-    useState<MyApplication | null>(null)
-  const [detailsTarget, setDetailsTarget] = 
-    useState<MyApplication | null>(null)
+  const [withdrawTarget, setWithdrawTarget] = useState<MyApplication | null>(
+    null,
+  )
+  const [detailsTarget, setDetailsTarget] = useState<MyApplication | null>(null)
 
   const { data, isLoading, isError } = useMyApplications(search)
   const { mutateAsync: withdrawApplication } = useWithdrawApplication()
@@ -99,7 +99,7 @@ export function MyApplicationsContent({ search, onPageChange }: Props) {
         }}
       />
 
-      <ApplicationDetailsDialog 
+      <ApplicationDetailsDialog
         application={detailsTarget}
         open={!!detailsTarget}
         onOpenChange={(open) => !open && setDetailsTarget(null)}
@@ -118,8 +118,8 @@ function EmptyState() {
         No applications yet
       </h3>
       <p className="text-muted-foreground mt-1 mb-6 max-w-sm text-sm leading-relaxed">
-        Browse the marketplace and apply to projects that match your skills
-        and interests.
+        Browse the marketplace and apply to projects that match your skills and
+        interests.
       </p>
     </div>
   )

@@ -130,7 +130,9 @@ export function RoleDialog(props: Props) {
     >
       <Form {...form}>
         <form
-          onSubmit={form.handleSubmit(handleSubmit)}
+          onSubmit={form.handleSubmit(handleSubmit, () => {
+            toast.error("Please fill the form correctly", {})
+          })}
           className="flex flex-col"
         >
           <div className="flex-1">

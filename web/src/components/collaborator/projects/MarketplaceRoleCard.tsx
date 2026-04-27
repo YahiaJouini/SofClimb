@@ -21,9 +21,7 @@ export function MarketplaceRoleCard({
 }: Props) {
   const [showConfirm, setShowConfirm] = useState(false)
   const canApply =
-    !isLead &&
-    !role.has_applied &&
-    remainingCapacity >= role.hours_per_week
+    !isLead && !role.has_applied && remainingCapacity >= role.hours_per_week
 
   const insufficientCapacity =
     !isLead && !role.has_applied && remainingCapacity < role.hours_per_week

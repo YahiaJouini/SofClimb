@@ -31,5 +31,7 @@ function ProjectsRoute() {
     return <Outlet />
   }
 
-  return <MarketplaceContent search={search} onSearchChange={handleSearchChange} />
+  return (
+    <MarketplaceContent search={search} onSearchChange={handleSearchChange} />
+  )
 }

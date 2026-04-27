@@ -260,8 +260,8 @@ export const getColumns = (
                 <span className="text-sm font-medium">Delete Skill</span>
               </DropdownMenuItem>
               {isRestricted && (
-                <div className="bg-muted/50 mt-1 px-2 py-1.5 rounded-sm">
-                  <p className="text-muted-foreground text-[10px] italic leading-tight">
+                <div className="bg-muted/50 mt-1 rounded-sm px-2 py-1.5">
+                  <p className="text-muted-foreground text-[10px] leading-tight italic">
                     Admin-owned: Edit restricted
                   </p>
                 </div>

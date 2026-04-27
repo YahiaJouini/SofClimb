@@ -80,17 +80,8 @@ function CollaboratorSkillsPage() {
   const handleBulkRemove = async () => {
     const ids = Object.values(selectedSkillsObj).map((s) => s.id)
     if (ids.length === 0) return
-
-    const toastId = toast.loading(`Removing ${ids.length} skills...`)
-    try {
-      await removeSkills({ skill_ids: ids })
-      toast.success("Skills removed successfully!", { id: toastId })
-      clearSkills()
-    } catch (err: unknown) {
-      const message =
-        err instanceof Error ? err.message : "Failed to remove skills."
-      toast.error(message, { id: toastId })
-    }
+    await removeSkills({ skill_ids: ids })
+    clearSkills()
   }
   return (
     <>
@@ -149,14 +140,12 @@ function CollaboratorSkillsPage() {
                 <div className="flex items-center gap-2">
                   <Button
                     variant="ghost"
-                    size="sm"
                     onClick={() => clearSkills()}
                     disabled={isRemoving}
                   >
                     Clear All
                   </Button>
                   <Button
-                    size="sm"
                     variant="destructive"
                     onClick={() => setDeleteOpen(true)}
                     disabled={isRemoving}

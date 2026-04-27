@@ -162,7 +162,7 @@ export default function CategorySidebar({
                 <div className="border-border/50 mb-2 border-b pb-2">
                   <SidebarItem
                     item={currentParent}
-                    label={`All ${currentParent.name}`}
+                    label={currentParent.name}
                     isSelected={selectedId === currentParent.id}
                     isActiveParent={false}
                     displayCount={currentParent.skill_count ?? 0}

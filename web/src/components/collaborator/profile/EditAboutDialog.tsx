@@ -102,10 +102,12 @@ export function EditAboutDialog({
     >
       <Form {...form}>
         <form
-          onSubmit={form.handleSubmit(handleSubmit)}
-          className="flex max-h-full flex-col overflow-hidden"
+          onSubmit={form.handleSubmit(handleSubmit, () => {
+            toast.error("Please fill the form correctly", {})
+          })}
+          className="flex max-h-full flex-col"
         >
-          <div className="flex-1 overflow-x-hidden overflow-y-auto pr-2 pb-2">
+          <div className="flex-1">
             <div className="flex flex-col gap-4">
               <FormField
                 control={form.control}
@@ -154,11 +156,11 @@ export function EditAboutDialog({
                       defaultValue={field.value}
                     >
                       <FormControl>
-                        <SelectTrigger className="w-full py-2.5">
+                        <SelectTrigger className="w-full py-2">
                           <SelectValue placeholder="Select mobility status" />
                         </SelectTrigger>
                       </FormControl>
-                      <SelectContent className="w-full">
+                      <SelectContent className="border-border w-full border">
                         {Object.values(MobilityStatus).map((status) => (
                           <SelectItem key={status} value={status}>
                             {MOBILITY_STATUS_LABELS[status]}

@@ -1,7 +1,4 @@
-import type {
-  ApplicationStatus,
-  RejectionCategory,
-} from "@/types/project"
+import type { ApplicationStatus, RejectionCategory } from "@/types/project"
 import type { SystemRole } from "@/types/user"
 
 export const SYSTEM_ROLES: Record<SystemRole, string> = {
