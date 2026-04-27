@@ -1,19 +1,18 @@
-import { format } from "date-fns"
-import { Calendar as CalendarIcon } from "lucide-react"
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover"
 import {
   FormControl,
   FormItem,
   FormLabel,
   FormMessage,
 } from "@/components/ui/form"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+import { cn } from "@/lib/utils"
+import { format } from "date-fns"
+import { Calendar as CalendarIcon } from "lucide-react"
 
 type DatePickerFieldProps = {
   value: string // ISO string — keeps schema/types consistent
@@ -46,54 +45,49 @@ const DatePickerField = ({
   }
 
   return (
-    <div className="relative flex w-full flex-col gap-0.5">
-      <FormItem>
-        {label && (
-          <FormLabel className="text-sm font-medium text-inherit!">
-            {label}
-          </FormLabel>
-        )}
-        <FormControl>
-          <Popover>
-            <PopoverTrigger asChild>
-              <div className="relative">
-                <Button
-                  type="button"
-                  variant="outline"
-                  disabled={disabled}
-                  className={cn(
-                    "w-full justify-start font-normal transition-all outline-none pl-11",
-                    "disabled:cursor-not-allowed disabled:opacity-50",
-                    !selected && "text-muted-foreground",
-                    className,
-                  )}
-                  data-slot="input" // Treat as input for global styling
-                >
-                  {selected ? format(selected, "PPP") : placeholder}
-                </Button>
-                <div className="absolute top-1/2 left-3.5 -translate-y-1/2 flex items-center justify-center pointer-events-none">
-                  <CalendarIcon className="text-muted-foreground h-5 w-5 shrink-0 opacity-80" />
-                </div>
+    <FormItem className="flex w-full flex-col gap-1.5 space-y-0">
+      {label && (
+        // CSS :has([aria-invalid="true"]) automatically colours this red — no conditional needed
+        <FormLabel className="text-sm font-medium">
+          {label}
+        </FormLabel>
+      )}
+
+      <FormControl>
+        <Popover>
+          <PopoverTrigger asChild>
+            <button
+              type="button"
+              disabled={disabled}
+              aria-invalid={hasError}
+              className={cn(
+                "form-control relative flex items-center justify-start pl-9 text-left font-normal",
+                !selected && "text-muted-foreground",
+                className,
+              )}
+            >
+              <div className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 flex -translate-y-1/2 items-center justify-center [&>svg]:size-4">
+                <CalendarIcon />
               </div>
-            </PopoverTrigger>
-            <PopoverContent className="w-auto p-0" align="start">
-              <Calendar
-                mode="single"
-                selected={selected}
-                onSelect={handleSelect}
-                disabled={disabledDates}
-                initialFocus
-              />
-            </PopoverContent>
-          </Popover>
-        </FormControl>
-        {hasError && (
-          <FormMessage className="absolute top-0 right-0 text-[13px] text-red-400">
-            This field has an error
-          </FormMessage>
-        )}
-      </FormItem>
-    </div>
+              {selected ? format(selected, "PPP") : placeholder}
+            </button>
+          </PopoverTrigger>
+
+          <PopoverContent className="w-auto p-0" align="start">
+            <Calendar
+              mode="single"
+              selected={selected}
+              onSelect={handleSelect}
+              disabled={disabledDates}
+              initialFocus
+            />
+          </PopoverContent>
+        </Popover>
+      </FormControl>
+
+      {/* Normal document flow — was incorrectly absolute-positioned before */}
+      {hasError && <FormMessage />}
+    </FormItem>
   )
 }
 

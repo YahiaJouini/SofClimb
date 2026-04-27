@@ -29,13 +29,18 @@ export function MarketplaceContent({ search, onSearchChange }: Props) {
   }, [debouncedSearch])
 
   const { data, isLoading, isError } = useMarketplaceProjects(search)
-  
+
   // Filter for >80% skill fit
   const projects = (data?.items ?? []).filter((p) => {
     if (!highFitOnly) return true
-    const fitScore = p.total_skills_count > 0 
-      ? Math.round(((p.total_skills_count - p.missing_skills.length) / p.total_skills_count) * 100)
-      : 100
+    const fitScore =
+      p.total_skills_count > 0
+        ? Math.round(
+            ((p.total_skills_count - p.missing_skills.length) /
+              p.total_skills_count) *
+              100,
+          )
+        : 100
     return fitScore >= 80
   })
 
@@ -52,8 +57,8 @@ export function MarketplaceContent({ search, onSearchChange }: Props) {
             Project Marketplace
           </h2>
           <p className="text-muted-foreground mt-1 text-sm">
-            Discover open roles that match your skills. Apply to projects
-            and grow your career.
+            Discover open roles that match your skills. Apply to projects and
+            grow your career.
           </p>
         </div>
 
@@ -72,13 +77,13 @@ export function MarketplaceContent({ search, onSearchChange }: Props) {
       {/* Main Content with Sidebar */}
       <div className="flex flex-1 gap-6 overflow-hidden">
         {/* Faceted Search Sidebar */}
-        <div className="w-64 shrink-0 flex flex-col gap-6 border-r pr-6 overflow-y-auto">
+        <div className="flex w-64 shrink-0 flex-col gap-6 overflow-y-auto border-r pr-6">
           <div>
-            <h3 className="font-semibold mb-4 flex items-center gap-2">
+            <h3 className="mb-4 flex items-center gap-2 font-semibold">
               <Filter className="h-4 w-4" />
               Filters
             </h3>
-            
+
             <div className="flex flex-col gap-4">
               <div className="flex flex-col gap-2">
                 <Label>Search Keywords</Label>
@@ -93,14 +98,17 @@ export function MarketplaceContent({ search, onSearchChange }: Props) {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-3 pt-4 border-t">
+              <div className="flex flex-col gap-3 border-t pt-4">
                 <Label className="text-sm font-semibold">Match Quality</Label>
                 <div className="flex items-center justify-between">
-                  <Label htmlFor="high-fit" className="text-sm font-normal cursor-pointer">
+                  <Label
+                    htmlFor="high-fit"
+                    className="cursor-pointer text-sm font-normal"
+                  >
                     High Fit Score (&ge;80%)
                   </Label>
-                  <Switch 
-                    id="high-fit" 
+                  <Switch
+                    id="high-fit"
                     checked={highFitOnly}
                     onCheckedChange={setHighFitOnly}
                   />
@@ -167,10 +175,10 @@ export function MarketplaceContent({ search, onSearchChange }: Props) {
         </div>
       </div>
 
-      <MarketplaceQuickViewDialog 
-        projectId={previewProjectId} 
-        open={!!previewProjectId} 
-        onOpenChange={(open) => !open && setPreviewProjectId(null)} 
+      <MarketplaceQuickViewDialog
+        projectId={previewProjectId}
+        open={!!previewProjectId}
+        onOpenChange={(open) => !open && setPreviewProjectId(null)}
       />
     </div>
   )
@@ -186,8 +194,8 @@ function EmptyState() {
         No open projects right now
       </h3>
       <p className="text-muted-foreground mt-1 max-w-sm text-sm leading-relaxed">
-        New opportunities are posted regularly. Check back soon or update
-        your skills to get matched automatically.
+        New opportunities are posted regularly. Check back soon or update your
+        skills to get matched automatically.
       </p>
     </div>
   )

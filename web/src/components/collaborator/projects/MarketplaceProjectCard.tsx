@@ -27,9 +27,14 @@ export function MarketplaceProjectCard({ project, onClick }: Props) {
   })()
 
   // Calculate skill fit
-  const fitScore = project.total_skills_count > 0 
-    ? Math.round(((project.total_skills_count - project.missing_skills.length) / project.total_skills_count) * 100)
-    : 100
+  const fitScore =
+    project.total_skills_count > 0
+      ? Math.round(
+          ((project.total_skills_count - project.missing_skills.length) /
+            project.total_skills_count) *
+            100,
+        )
+      : 100
 
   const handleClick = () => {
     if (onClick) {
@@ -64,7 +69,10 @@ export function MarketplaceProjectCard({ project, onClick }: Props) {
             </div>
           )}
         </div>
-        <Badge variant="default" className="shrink-0 gap-1 text-xs font-semibold">
+        <Badge
+          variant="default"
+          className="shrink-0 gap-1 text-xs font-semibold"
+        >
           <Users className="h-3 w-3" />
           {project.open_roles_count} open
         </Badge>
@@ -80,21 +88,25 @@ export function MarketplaceProjectCard({ project, onClick }: Props) {
       {/* Skill Fit */}
       <div className="mb-4 flex flex-col gap-2">
         <div className="flex items-center justify-between text-xs">
-          <span className="font-medium text-muted-foreground">Skill Fit</span>
-          <span className="font-semibold text-foreground">{fitScore}%</span>
+          <span className="text-muted-foreground font-medium">Skill Fit</span>
+          <span className="text-foreground font-semibold">{fitScore}%</span>
         </div>
         <Progress value={fitScore} className="h-1.5" />
-        
+
         {/* Missing Skills */}
         {project.missing_skills && project.missing_skills.length > 0 && (
           <div className="mt-2 flex flex-wrap gap-1">
             {project.missing_skills.slice(0, 3).map((skill) => (
-              <Badge key={skill.id} variant="secondary" className="text-[10px] px-1.5 py-0">
+              <Badge
+                key={skill.id}
+                variant="secondary"
+                className="px-1.5 py-0 text-[10px]"
+              >
                 {skill.name} (Missing)
               </Badge>
             ))}
             {project.missing_skills.length > 3 && (
-              <Badge variant="secondary" className="text-[10px] px-1.5 py-0">
+              <Badge variant="secondary" className="px-1.5 py-0 text-[10px]">
                 +{project.missing_skills.length - 3} more
               </Badge>
             )}

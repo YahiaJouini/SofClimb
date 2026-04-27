@@ -1,10 +1,10 @@
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import { ProfileSectionSkeleton } from "@/components/skeleton/ProfileSkeleton"
 import {
-    useCreateExperience,
-    useDeleteExperience,
-    useExperiences,
-    useUpdateExperience,
+  useCreateExperience,
+  useDeleteExperience,
+  useExperiences,
+  useUpdateExperience,
 } from "@/hooks/query/collaborator/useExperience"
 import type { Experience } from "@/types/collaborator"
 import { useMemo, useState } from "react"

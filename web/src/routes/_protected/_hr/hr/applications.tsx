@@ -6,7 +6,5 @@ export const Route = createFileRoute("/_protected/_hr/hr/applications")({
 })
 
 function StaffingFunnelRoute() {
-  return (
-      <StaffingFunnelContent />
-  )
+  return <StaffingFunnelContent />
 }

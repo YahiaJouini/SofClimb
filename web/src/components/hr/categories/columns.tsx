@@ -144,7 +144,7 @@ export const getColumns = (
                 Category Management
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem 
+              <DropdownMenuItem
                 onClick={() => onEdit(category)}
                 className="flex cursor-pointer items-center py-2"
               >

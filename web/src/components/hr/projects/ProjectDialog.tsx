@@ -91,7 +91,9 @@ export function ProjectDialog(
     >
       <Form {...form}>
         <form
-          onSubmit={form.handleSubmit(handleSubmit)}
+          onSubmit={form.handleSubmit(handleSubmit, () => {
+            toast.error("Please fill the form correctly", {})
+          })}
           className="flex max-h-[80vh] flex-col overflow-hidden"
         >
           <div className="flex-1 overflow-x-hidden overflow-y-auto pr-2 pb-2">

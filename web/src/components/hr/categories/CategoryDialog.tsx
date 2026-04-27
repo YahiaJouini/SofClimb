@@ -73,7 +73,9 @@ export function CategoryDialog(
     >
       <Form {...form}>
         <form
-          onSubmit={form.handleSubmit(handleSubmit)}
+          onSubmit={form.handleSubmit(handleSubmit, () => {
+            toast.error("Please fill the form correctly", {})
+          })}
           className="flex flex-col overflow-hidden"
         >
           <div className="flex-1 space-y-4 pb-4">

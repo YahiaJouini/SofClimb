@@ -32,7 +32,6 @@ export type DirectAssignPayload = {
   collaborator_id: string
 }
 
-
 export type ApplicationReviewPayload = {
   status: ApplicationReviewStatus
   rejection_category?: string | null
