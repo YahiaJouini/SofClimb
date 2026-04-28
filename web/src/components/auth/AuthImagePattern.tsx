@@ -6,20 +6,20 @@ const AuthImagePattern = ({
   subtitle?: string
 }) => {
   return (
-    <div className="bg-base-200 hidden items-center justify-center p-12 md:flex">
+    <div className="bg-sidebar hidden items-center justify-center md:flex">
       <div className="max-w-sm text-center 2xl:max-w-md">
         <div className="mb-8 grid grid-cols-3 gap-3">
           {[...Array(9)].map((_, i) => (
             <div
               key={i}
-              className={`bg-theme/25 aspect-square rounded-2xl ${
+              className={`bg-primary/20 aspect-square rounded-2xl ${
                 i % 2 === 0 ? "animate-pulse" : ""
               }`}
             />
           ))}
         </div>
-        <h2 className="mb-4 text-2xl font-bold">{title}</h2>
-        <p className="text-base-content/60">{subtitle}</p>
+        <h2 className="mb-4 text-2xl font-bold text-foreground">{title}</h2>
+        <p className="text-muted-foreground">{subtitle}</p>
       </div>
     </div>
   )
