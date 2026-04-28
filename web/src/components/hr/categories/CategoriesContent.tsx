@@ -62,7 +62,6 @@ export function CategoriesContent({
     )
 
   return (
-    <div className="flex-1 overflow-hidden">
       <DataTable
         columns={columns}
         data={data.items}
@@ -75,6 +74,5 @@ export function CategoriesContent({
         searchPlaceholder="Search categories..."
         enableRowSelection={true}
       />
-    </div>
   )
 }

@@ -39,7 +39,7 @@ function CategoriesPage() {
   }
 
   return (
-    <div className="h-content-area flex w-full flex-col overflow-hidden">
+    <div className="h-content-area flex w-full flex-col">
       <PageHeader
         title="Categories Management"
         description="Organize skills and roles into logical taxonomic groups."
@@ -55,16 +55,12 @@ function CategoriesPage() {
         }
       />
 
-      <div className="border-border bg-card flex min-h-0 w-full flex-1 overflow-hidden rounded-xl border shadow-sm">
-        <div className="flex flex-1 flex-col overflow-hidden">
           <CategoriesContent
             params={search}
             onPageChange={(page) => updateSearch({ page })}
             onEdit={(category) => setDialogState({ mode: "edit", category })}
             onDelete={(id) => setPendingDeleteId(id)}
           />
-        </div>
-      </div>
 
       {dialogState.mode === "create" && (
         <CategoryDialog
