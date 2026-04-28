@@ -29,7 +29,7 @@ export const Route = createFileRoute("/_protected")({
           <Sidebar />
 
           {/* Content area */}
-          <div className="flex flex-1 flex-col">
+          <div className="flex flex-1 flex-col min-w-0">
             {/* Header */}
             <header className="h-topbar bg-background/80 sticky top-0 z-40 flex items-center justify-between border-b px-4 backdrop-blur-md">
               <div className="flex items-center gap-4">
