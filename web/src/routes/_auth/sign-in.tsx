@@ -50,10 +50,10 @@ function SignIn() {
             onSubmit={requestForm.handleSubmit(onRequestSubmit)}
             className="flex w-full flex-col gap-5"
           >
-            <Header
-              title="Welcome to Sofclimb"
-              subtitle="Enter your corporate email to get a verification code."
-            />
+<Header
+  title="Welcome to Sofclimb"
+  subtitle="Enter your corporate email to receive a secure verification code and access your talent mobility space."
+/>
             <FormField
               control={requestForm.control}
               name="email"

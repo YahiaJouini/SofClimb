@@ -77,7 +77,7 @@ const Verification = ({ email }: Props) => {
   }
 
   return (
-    <div className="flex w-full flex-col items-center gap-6">
+    <div className="flex w-full flex-col items-center gap-6 ">
       <div className="text-center">
         <h2 className="text-xl font-semibold">Verification Required</h2>
         <p className="text-muted-foreground mt-2 text-sm">
@@ -119,8 +119,8 @@ const Verification = ({ email }: Props) => {
         />
       </div>
 
-      <div className="bg-secondary flex w-full items-start gap-2 rounded-md p-3 text-sm">
-        <AlertCircle className="mt-0.5 h-[18px] w-[18px] flex-shrink-0 text-amber-500" />
+      <div className="bg-white flex w-full items-start gap-2 rounded-md p-3 text-sm">
+        <AlertCircle className="mt-0.5 h-4.5 w-4.5 shrink-0 text-primary" />
         <p>
           Please check your spam or junk folder if you don't see the
           verification email in your inbox.
