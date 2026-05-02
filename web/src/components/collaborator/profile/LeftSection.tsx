@@ -12,8 +12,8 @@ export function LeftSection() {
 
   if (isError || !collaborator)
     return (
-      <div className="flex w-[30%] flex-col gap-4 border-r pr-6 text-sm text-red-500">
-        Something went wrong
+      <div className="flex w-[30%] flex-col gap-4 border-r pr-6 text-sm font-medium text-destructive">
+        Failed to load profile.
       </div>
     )
 
