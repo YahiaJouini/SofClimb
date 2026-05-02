@@ -6,30 +6,37 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-    --radius: 0.4rem;
-    --topbar-height: 3.5rem;
-    --main-padding: 1.5rem;
+    /* --- Layout & Scaling --- */
+    --radius: 0.75rem; 
+    --topbar-height: 4rem;
+    --main-padding: 2rem;
 
-    --background: 0 0% 100%;
-    --foreground: 0 0% 9%;
+    /* --- Light Mode Elevation (High Contrast Protocol) --- */
+    --background: 210 20% 94%;       /* Mist Base: Deep enough for white cards to pop */
+    --foreground: 224 71% 4%;        /* Deep Charcoal text */
 
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 9%;
+    --sidebar: 210 16% 97%;          /* Mid-shelf shelf */
+    --sidebar-foreground: 224 71% 4%;
+    --sidebar-border: 220 13% 88%;
+    
+    --card: 0 0% 100%;               /* Top shelf (Pure White) */
+    --card-foreground: 224 71% 4%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 9%;
+    --popover-foreground: 224 71% 4%;
 
-    --primary: 27 98% 54%;
+    /* Brand - Orange Group Identity */
+    --primary: 24 100% 50%; 
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 9%;
+    --secondary: 220 14% 95%;        /* Recessed areas (Inputs / Toggle tracks) */
+    --secondary-foreground: 224 71% 4%;
 
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 45%;
+    --muted: 220 14% 95%;
+    --muted-foreground: 220 8% 40%;
 
-    --accent: 0 0% 96%;
-    --accent-foreground: 0 0% 9%;
+    --accent: 220 14% 95%;
+    --accent-foreground: 224 71% 4%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
@@ -38,93 +45,79 @@
     --success-foreground: 0 0% 100%;
 
     --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 9%;
+    --warning-foreground: 224 71% 4%;
 
-    --border: 0 0% 85%;
-    --input: 0 0% 85%;
+    /* --- Precision Borders & Rings --- */
+    --border: 220 13% 89%;           
+    --input: 220 13% 89%;
+    --ring: 24 100% 50%;             /* Buttons keep brand accent */
+    
+    /* Premium Input System: Charcoal Smoke */
+    --input-ring: 224 71% 4%;        
+    --input-ring-alpha: 0.08;        
 
-    --ring: 27 98% 54%;
-
-    --input-ring: 0 0% 45%;
-    --input-ring-alpha: 0.25;
-
-    --chart-1: 27 98% 54%;
-    --chart-2: 0 0% 30%;
-    --chart-3: 0 0% 50%;
-    --chart-4: 0 0% 70%;
-    --chart-5: 0 0% 90%;
-
-    --sidebar: 0 0% 98%;
-    --sidebar-foreground: 0 0% 20%;
-    --sidebar-primary: 27 98% 54%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 0 0% 94%;
-    --sidebar-accent-foreground: 0 0% 9%;
-    --sidebar-border: 0 0% 88%;
-    --sidebar-ring: 27 98% 54%;
+    /* Charting - Enterprise Palette */
+    --chart-1: 24 100% 50%;
+    --chart-2: 221 83% 53%;
+    --chart-3: 142 71% 45%;
+    --chart-4: 47 95% 55%;
+    --chart-5: 262 83% 58%;
 }
 
 .dark {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 98%;
+    /* --- Dark Mode Elevation (OLED-Safe Pitch) --- */
+    --background: 224 71% 2%;        
+    --foreground: 210 20% 98%;
 
-    --card: 0 0% 7%;
-    --card-foreground: 0 0% 98%;
+    --sidebar: 224 71% 4%;           
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-border: 224 71% 10%;
 
-    --popover: 0 0% 7%;
-    --popover-foreground: 0 0% 98%;
+    --card: 224 71% 6%;              
+    --card-foreground: 210 20% 98%;
 
-    --primary: 27 98% 54%;
-    --primary-foreground: 0 0% 0%;
+    --popover: 224 71% 8%;
+    --popover-foreground: 210 20% 98%;
 
-    --secondary: 0 0% 12%;
-    --secondary-foreground: 0 0% 98%;
+    --primary: 24 100% 50%;
+    --primary-foreground: 0 0% 100%;
 
-    --muted: 0 0% 12%;
-    --muted-foreground: 0 0% 60%;
+    --secondary: 224 71% 10%;        
+    --secondary-foreground: 210 20% 98%;
 
-    --accent: 0 0% 12%;
-    --accent-foreground: 0 0% 98%;
+    --muted: 224 71% 10%;
+    --muted-foreground: 215 20% 60%;
 
-    --destructive: 0 70% 45%;
-    --destructive-foreground: 0 0% 98%;
+    --accent: 224 71% 10%;
+    --accent-foreground: 210 20% 98%;
 
-    --success: 142 60% 40%;
-    --success-foreground: 0 0% 98%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 20% 98%;
+
+    --success: 142 60% 30%;
+    --success-foreground: 210 20% 98%;
 
     --warning: 38 90% 48%;
-    --warning-foreground: 0 0% 9%;
+    --warning-foreground: 224 71% 2%;
 
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
+    --border: 224 71% 12%;
+    --input: 224 71% 12%;
+    --ring: 24 100% 50%;
 
-    --ring: 27 98% 54%;
-
-    --input-ring: 0 0% 60%;
-    --input-ring-alpha: 0.2;
-
-    --chart-1: 27 98% 54%;
-    --chart-2: 0 0% 65%;
-    --chart-3: 0 0% 45%;
-    --chart-4: 0 0% 25%;
-    --chart-5: 0 0% 15%;
-
-    --sidebar: 0 0% 6%;
-    --sidebar-foreground: 0 0% 85%;
-    --sidebar-primary: 27 98% 54%;
-    --sidebar-primary-foreground: 0 0% 0%;
-    --sidebar-accent: 0 0% 12%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 0 0% 15%;
-    --sidebar-ring: 27 98% 54%;
+    --input-ring: 210 20% 98%;       
+    --input-ring-alpha: 0.15;
 }
 
 @theme inline {
+    /* Radius Scaling - Nested Logic */
+    --radius-xs: calc(var(--radius) - 6px);
     --radius-sm: calc(var(--radius) - 4px);
     --radius-md: calc(var(--radius) - 2px);
     --radius-lg: var(--radius);
     --radius-xl: calc(var(--radius) + 4px);
+    --radius-2xl: calc(var(--radius) + 8px);
 
+    /* Direct HSL Mapping */
     --color-background: hsl(var(--background));
     --color-foreground: hsl(var(--foreground));
     --color-card: hsl(var(--card));
@@ -148,9 +141,20 @@
     --color-border: hsl(var(--border));
     --color-input: hsl(var(--input));
     --color-ring: hsl(var(--ring));
+    --color-sidebar: hsl(var(--sidebar));
+    --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+    --color-sidebar-border: hsl(var(--sidebar-border));
 
+    /* Spacing Overrides */
     --spacing-topbar: var(--topbar-height);
     --spacing-main-pad: var(--main-padding);
+    
+    /* Shadows - Layered Depth */
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -2px rgba(0,0,0,0.02);
+    --shadow-premium: 0 1px 3px rgba(0,0,0,0.05), 0 10px 20px -5px rgba(0,0,0,0.04);
+    --shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
 
 @layer base {
@@ -159,7 +163,7 @@
     }
 
     body {
-        @apply bg-background text-foreground antialiased;
+        @apply bg-background text-foreground antialiased font-sans;
     }
 
     button {
@@ -179,55 +183,35 @@
 }
 
 @layer utilities {
-    .text-balance {
-        text-wrap: balance;
-    }
+    .text-balance { text-wrap: balance; }
+    .flex-center { @apply flex items-center justify-center; }
+    .wrapper { @apply mx-auto w-[95%] md:w-[90%] 2xl:w-[80%]; }
+    .vertical-align { @apply flex items-center gap-3; }
 
-    .flex-center {
-        @apply flex items-center justify-center;
-    }
-
-    .wrapper {
-        @apply mx-auto w-[95%] md:w-[90%] 2xl:w-[80%];
-    }
-
-    .vertical-align {
-        @apply flex items-center gap-3;
-    }
-
-    .h-screen-topbar {
-        height: calc(100dvh - var(--topbar-height));
-    }
-
-    .max-h-screen-topbar {
-        max-height: calc(100dvh - var(--topbar-height));
-    }
-
-    .pt-topbar {
-        padding-top: var(--topbar-height);
-    }
-
-    .h-content-area {
-        height: calc(100dvh - var(--topbar-height) - (var(--main-padding) * 2));
-    }
+    .h-screen-topbar { height: calc(100dvh - var(--topbar-height)); }
+    .max-h-screen-topbar { max-height: calc(100dvh - var(--topbar-height)); }
+    .pt-topbar { padding-top: var(--topbar-height); }
+    .h-content-area { height: calc(100dvh - var(--topbar-height) - (var(--main-padding) * 2)); }
 }
 
 @layer components {
+    /* --- Refined Premium Form Control (Recessed Logic) --- */
     .form-control {
-        @apply flex w-full rounded-(--radius) border border-input bg-background;
-        @apply px-3 py-2 text-sm text-foreground;
-        @apply transition-all duration-150 ease-in-out;
+        @apply flex w-full rounded-(--radius-md) border border-input bg-secondary/40;
+        @apply px-4 py-2.5 text-sm text-foreground;
+        @apply transition-all duration-200 ease-out;
 
-        /* darker placeholder */
-        @apply placeholder:text-muted-foreground/85;
+        /* Deep Gray Placeholder */
+        @apply placeholder:text-muted-foreground/60;
 
-        /* clean focus */
+        /* "Linear" Charcoal Focus Protocol */
         @apply focus-visible:outline-none;
         @apply focus-visible:border-[hsl(var(--input-ring))];
-        @apply focus-visible:ring-2 focus-visible:ring-[hsl(var(--input-ring))]/25;
+        @apply focus-visible:ring-4 focus-visible:ring-[hsl(var(--input-ring))]/[var(--input-ring-alpha)];
+        @apply focus-visible:bg-card; /* Pop to white on focus */
 
-        /* stronger hover */
-        @apply hover:border-[hsl(var(--input-ring))];
+        /* Subtle Hover */
+        @apply hover:border-[hsl(var(--input-ring))]/40;
     }
 
     textarea.form-control {
@@ -240,72 +224,38 @@
         background-position: right 0.65rem center;
     }
 
-    .form-control:not(:placeholder-shown):not(:focus-visible):not([disabled]) {
-        @apply border-[hsl(var(--input-ring))]/70;
-    }
-
+    /* --- Status Overrides --- */
     .form-control-error {
-        @apply border-destructive/70;
+        @apply border-destructive/70 bg-destructive/5;
         @apply hover:border-destructive;
-        @apply focus-visible:border-destructive focus-visible:ring-2 focus-visible:ring-destructive/20;
+        @apply focus-visible:border-destructive focus-visible:ring-destructive/10;
     }
 
     .form-control-success {
-        @apply border-[hsl(var(--success))]/70;
+        @apply border-success/70 bg-success/5;
         @apply hover:border-success;
-        @apply focus-visible:border-success focus-visible:ring-2 focus-visible:ring-[hsl(var(--success))]/20;
+        @apply focus-visible:border-success focus-visible:ring-success/10;
     }
 
-    .form-control-warning {
-        @apply border-[hsl(var(--warning))]/70;
-        @apply hover:border-warning;
-        @apply focus-visible:border-warning focus-visible:ring-2 focus-visible:ring-[hsl(var(--warning))]/20;
+    /* --- Card & Sidebar Surfaces --- */
+    .main-card {
+        @apply bg-card border border-border shadow-premium rounded-(--radius-lg) p-6;
     }
 
-    .form-control:disabled,
-    .form-control[disabled] {
-        @apply cursor-not-allowed opacity-50 bg-muted hover:border-input;
-        @apply focus-visible:ring-0 focus-visible:border-input;
+    .sidebar-link-active {
+        @apply bg-white dark:bg-white/10 shadow-sm border border-border rounded-md text-primary font-medium;
     }
 
-    .form-control:read-only:not([disabled]) {
-        @apply bg-muted/50 cursor-default text-muted-foreground;
-        @apply hover:border-input focus-visible:ring-0 focus-visible:border-input;
-    }
-
-    .form-control-group {
-        @apply relative flex items-center w-full;
-    }
-
-    .form-control-group .form-control {
-        @apply w-full;
-    }
-
+    /* --- Control Groups --- */
+    .form-control-group { @apply relative flex items-center w-full; }
     .form-control-group-prefix,
     .form-control-group-suffix {
         @apply absolute flex items-center justify-center;
         @apply text-muted-foreground pointer-events-none select-none;
         @apply h-full px-3 text-sm;
     }
-
-    .form-control-group-prefix {
-        @apply left-0;
-    }
-
-    .form-control-group-suffix {
-        @apply right-0;
-    }
-
-    .form-control-group:has(.form-control-group-prefix) .form-control {
-        @apply pl-9;
-    }
-
-    .form-control-group:has(.form-control-group-suffix) .form-control {
-        @apply pr-9;
-    }
-
-    .form-control-group-suffix-btn {
-        @apply pointer-events-auto cursor-pointer;
-        @apply text-muted-foreground hover:text-foreground transition-colors duration-150;
-    }
+    .form-control-group-prefix { @apply left-0; }
+    .form-control-group-suffix { @apply right-0; }
+    .form-control-group:has(.form-control-group-prefix) .form-control { @apply pl-10; }
+    .form-control-group:has(.form-control-group-suffix) .form-control { @apply pr-10; }
 }
