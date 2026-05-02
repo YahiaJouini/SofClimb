@@ -1,4 +1,4 @@
-import { Inbox, MoreHorizontal, User } from "lucide-react"
+import { ArchiveBook, More, User } from "iconsax-react"
 import { useMemo, useState } from "react"
 import { toast } from "react-hot-toast"
 
@@ -202,7 +202,7 @@ export function ApplicationsDialog({
                               <DropdownMenuTrigger asChild>
                                 <Button variant="ghost" className="h-8 w-8 p-0">
                                   <span className="sr-only">Open menu</span>
-                                  <MoreHorizontal className="h-4 w-4" />
+                                  <More size="16" variant="Outline" color="currentColor" />
                                 </Button>
                               </DropdownMenuTrigger>
                               <DropdownMenuContent align="end">
@@ -212,7 +212,7 @@ export function ApplicationsDialog({
                                     setProfileId(app.collaborator.id)
                                   }
                                 >
-                                  <User className="mr-2 h-4 w-4" />
+                                  <User size="16" variant="Outline" color="currentColor" className="mr-2" />
                                   View Candidate Profile
                                 </DropdownMenuItem>
 
@@ -288,7 +288,7 @@ export function ApplicationsDialog({
         ) : (
           <div className="flex flex-col items-center justify-center py-16 text-center">
             <div className="bg-muted mb-3 flex h-12 w-12 items-center justify-center rounded-full">
-              <Inbox className="text-muted-foreground h-6 w-6" />
+              <ArchiveBook size="24" variant="Outline" color="currentColor" className="text-muted-foreground" />
             </div>
             <p className="text-muted-foreground text-sm">No applications yet</p>
           </div>

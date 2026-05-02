@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "react-hot-toast"
-import { Sparkles, Pencil, Hash, Link } from "lucide-react"
+import { MagicStar, Edit2, Hashtag, Link } from "iconsax-react"
 
 import { Form, FormField } from "@/components/ui/form"
 import InputField from "@/components/global/InputField"
@@ -19,6 +19,8 @@ type Props = BaseDialogProps &
     | (CreateMode<SkillCreate> & { activeCategoryId: Category["id"] })
     | UpdateMode<SkillUpdate, HRSkill>
   )
+
+const FORM_ID = "skill-form"
 
 export function SkillDialog(props: Props) {
   const { open, onOpenChange } = props
@@ -78,15 +80,25 @@ export function SkillDialog(props: Props) {
           ? "Edit the attributes of this skill."
           : "Define a new skill for this category."
       }
+      footer={
+        <DialogFormActions
+          formId={FORM_ID}
+          submitText={isUpdate ? "Save Changes" : "Create Skill"}
+          disabled={form.formState.isSubmitting}
+          loading={form.formState.isSubmitting}
+          onCancel={() => onOpenChange(false)}
+        />
+      }
     >
       <Form {...form}>
         <form
+          id={FORM_ID}
           onSubmit={form.handleSubmit(handleSubmit, () => {
             toast.error("Please fill the form correctly", {})
           })}
-          className="flex flex-col overflow-hidden"
+          className="flex flex-col gap-6"
         >
-          <div className="flex-1 space-y-4 pb-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <FormField
               control={form.control}
               name="name"
@@ -97,9 +109,9 @@ export function SkillDialog(props: Props) {
                   placeholder="e.g. Distributed Systems Tracing"
                   icon={
                     isUpdate ? (
-                      <Pencil className="h-5 w-5" />
+                      <Edit2 size="18" variant="Outline" color="currentColor" />
                     ) : (
-                      <Sparkles className="h-5 w-5" />
+                      <MagicStar size="18" variant="Outline" color="currentColor" />
                     )
                   }
                   hasError={!!fieldState.error}
@@ -124,7 +136,7 @@ export function SkillDialog(props: Props) {
                   {...field}
                   label="URL Slug"
                   placeholder="e.g. distributed-systems-tracing"
-                  icon={<Link className="h-5 w-5" />}
+                  icon={<Link size="18" variant="Outline" color="currentColor" />}
                   hasError={!!fieldState.error}
                   disabled={isUpdate}
                   onChange={(value) => {
@@ -134,25 +146,18 @@ export function SkillDialog(props: Props) {
                 />
               )}
             />
-
-            <div className="bg-muted/30 rounded-lg border border-dashed p-3">
-              <div className="text-muted-foreground flex items-center gap-2">
-                <Hash className="h-4 w-4" />
-                <span className="text-[10px] font-bold tracking-widest uppercase">
-                  Target Category ID: {form.getValues("category_id")}
-                </span>
-              </div>
-            </div>
-
-            <input type="hidden" {...form.register("category_id")} />
           </div>
 
-          <DialogFormActions
-            submitText={isUpdate ? "Save Changes" : "Create Skill"}
-            disabled={form.formState.isSubmitting}
-            loading={form.formState.isSubmitting}
-            onCancel={() => onOpenChange(false)}
-          />
+          <div className="bg-muted/30 rounded-lg border border-dashed p-3">
+            <div className="text-muted-foreground flex items-center gap-2">
+              <Hashtag size="18" variant="Outline" color="currentColor" />
+              <span className="text-[10px] font-bold tracking-widest uppercase">
+                Target Category ID: {form.getValues("category_id")}
+              </span>
+            </div>
+          </div>
+
+          <input type="hidden" {...form.register("category_id")} />
         </form>
       </Form>
     </BaseDialog>

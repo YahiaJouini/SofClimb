@@ -2,13 +2,12 @@ import { useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "react-hot-toast"
-import { Phone, Linkedin, Github, MapPin, Building, Globe } from "lucide-react"
+import { Call, Link, Code, Location, Building, Global } from "iconsax-react"
 
 import { Form, FormField } from "@/components/ui/form"
 import InputField from "@/components/global/InputField"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
 import { BaseDialog } from "@/components/global/BaseDialog"
-import { FormSectionDivider } from "@/components/global/FormSectionDivider"
 
 import {
   ContactInfoSchema,
@@ -19,6 +18,8 @@ import type { Collaborator, UpdateContactInfo } from "@/types/collaborator"
 import type { BaseDialogProps, UpdateMode } from "@/types/dialog"
 
 type Props = UpdateMode<UpdateContactInfo, Collaborator> & BaseDialogProps
+
+const FORM_ID = "edit-contact-form"
 
 export function EditContactDialog({
   open,
@@ -50,7 +51,7 @@ export function EditContactDialog({
         country: defaultValues.country ?? "",
       })
     }
-  }, [open])
+  }, [open, defaultValues, form])
 
   const handleSubmit = async (values: ContactInfoSchemaType) => {
     const toastId = toast.loading("Updating contact info…")
@@ -60,7 +61,7 @@ export function EditContactDialog({
       toast.success("Contact info updated!", { id: toastId })
       onOpenChange(false)
     } catch (err: any) {
-      toast.error(err?.response.data.message ?? "Something went wrong.", {
+      toast.error(err?.response?.data?.message ?? "Something went wrong.", {
         id: toastId,
         duration: 6000,
       })
@@ -73,94 +74,83 @@ export function EditContactDialog({
       onOpenChange={onOpenChange}
       title="Edit Contact Info"
       description="Update your contact details and social links."
+      footer={
+        <DialogFormActions
+          formId={FORM_ID}
+          loading={form.formState.isSubmitting}
+          disabled={form.formState.isSubmitting}
+          onCancel={() => onOpenChange(false)}
+        />
+      }
     >
       <Form {...form}>
         <form
+          id={FORM_ID}
           onSubmit={form.handleSubmit(handleSubmit, () => {
-            toast.error("Please fill the form correctly", {})
+            toast.error("Please verify the highlighted fields.")
           })}
-          className="flex max-h-full flex-col"
+          className="flex flex-col gap-6"
         >
-          <div className="flex-1">
-            <div className="flex flex-col gap-4">
-              <FormField
-                control={form.control}
-                name="phone_number"
-                render={({ field, fieldState }) => (
-                  <InputField
-                    {...field}
-                    value={field.value ?? ""}
-                    label="Phone Number"
-                    placeholder="+1 234 567 890"
-                    icon={<Phone className="h-5 w-5" />}
-                    hasError={!!fieldState.error}
-                  />
-                )}
+          {/* 1. Primary Contact */}
+          <FormField
+            control={form.control}
+            name="phone_number"
+            render={({ field, fieldState }) => (
+              <InputField
+                {...field}
+                value={field.value ?? ""}
+                label="Phone Number"
+                placeholder="+1 234 567 890"
+                icon={<Call size="18" variant="Outline" color="currentColor" />}
+                hasError={!!fieldState.error}
               />
+            )}
+          />
 
-              <FormField
-                control={form.control}
-                name="linkedin_url"
-                render={({ field, fieldState }) => (
-                  <InputField
-                    {...field}
-                    value={field.value ?? ""}
-                    label="LinkedIn URL"
-                    placeholder="https://linkedin.com/in/username"
-                    icon={<Linkedin className="h-5 w-5" />}
-                    hasError={!!fieldState.error}
-                  />
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="github_url"
-                render={({ field, fieldState }) => (
-                  <InputField
-                    {...field}
-                    value={field.value ?? ""}
-                    label="GitHub URL"
-                    placeholder="https://github.com/username"
-                    icon={<Github className="h-5 w-5" />}
-                    hasError={!!fieldState.error}
-                  />
-                )}
-              />
-
-              <FormSectionDivider title="Location Details" />
-
-              <div className="grid grid-cols-2 gap-4">
-                <FormField
-                  control={form.control}
-                  name="street"
-                  render={({ field, fieldState }) => (
-                    <InputField
-                      {...field}
-                      value={field.value ?? ""}
-                      label="Street"
-                      placeholder="123 Main St"
-                      icon={<MapPin className="h-5 w-5" />}
-                      hasError={!!fieldState.error}
+          {/* 2. Physical Address Block */}
+          <div className="flex flex-col gap-4">
+            <FormField
+              control={form.control}
+              name="street"
+              render={({ field, fieldState }) => (
+                <InputField
+                  {...field}
+                  value={field.value ?? ""}
+                  label="Street Address"
+                  placeholder="123 Main St"
+                  icon={
+                    <Location
+                      size="18"
+                      variant="Outline"
+                      color="currentColor"
                     />
-                  )}
+                  }
+                  hasError={!!fieldState.error}
                 />
+              )}
+            />
 
-                <FormField
-                  control={form.control}
-                  name="city"
-                  render={({ field, fieldState }) => (
-                    <InputField
-                      {...field}
-                      value={field.value ?? ""}
-                      label="City"
-                      placeholder="New York"
-                      icon={<Building className="h-5 w-5" />}
-                      hasError={!!fieldState.error}
-                    />
-                  )}
-                />
-              </div>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <FormField
+                control={form.control}
+                name="city"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    value={field.value ?? ""}
+                    label="City"
+                    placeholder="e.g. Tunis"
+                    icon={
+                      <Building
+                        size="18"
+                        variant="Outline"
+                        color="currentColor"
+                      />
+                    }
+                    hasError={!!fieldState.error}
+                  />
+                )}
+              />
 
               <FormField
                 control={form.control}
@@ -170,8 +160,14 @@ export function EditContactDialog({
                     {...field}
                     value={field.value ?? ""}
                     label="Country"
-                    placeholder="United States"
-                    icon={<Globe className="h-5 w-5" />}
+                    placeholder="e.g. Tunisia"
+                    icon={
+                      <Global
+                        size="18"
+                        variant="Outline"
+                        color="currentColor"
+                      />
+                    }
                     hasError={!!fieldState.error}
                   />
                 )}
@@ -179,11 +175,42 @@ export function EditContactDialog({
             </div>
           </div>
 
-          <DialogFormActions
-            loading={form.formState.isSubmitting}
-            disabled={form.formState.isSubmitting}
-            onCancel={() => onOpenChange(false)}
-          />
+          {/* 3. Digital Identity Block */}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <FormField
+              control={form.control}
+              name="linkedin_url"
+              render={({ field, fieldState }) => (
+                <InputField
+                  {...field}
+                  value={field.value ?? ""}
+                  label="LinkedIn URL"
+                  placeholder="https://linkedin.com/in/username"
+                  icon={
+                    <Link size="18" variant="Outline" color="currentColor" />
+                  }
+                  hasError={!!fieldState.error}
+                />
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="github_url"
+              render={({ field, fieldState }) => (
+                <InputField
+                  {...field}
+                  value={field.value ?? ""}
+                  label="GitHub URL"
+                  placeholder="https://github.com/username"
+                  icon={
+                    <Code size="18" variant="Outline" color="currentColor" />
+                  }
+                  hasError={!!fieldState.error}
+                />
+              )}
+            />
+          </div>
         </form>
       </Form>
     </BaseDialog>

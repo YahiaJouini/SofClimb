@@ -43,7 +43,7 @@ export const Route = createFileRoute("/_protected")({
             </header>
 
             {/* Page content */}
-            <main className="p-main-pad bg-card flex-1">
+            <main className="p-main-pad bg-background flex-1 overflow-y-auto">
               <Outlet />
             </main>
           </div>

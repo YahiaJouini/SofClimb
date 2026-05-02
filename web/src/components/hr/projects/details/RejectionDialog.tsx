@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react"
-import { Button } from "@/components/ui/button"
 import {
   Select,
   SelectContent,
@@ -10,6 +9,7 @@ import {
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { BaseDialog } from "@/components/global/BaseDialog"
+import { DialogFormActions } from "@/components/global/DialogFormActions"
 import type { RejectionCategory } from "@/types/project"
 import { REJECTION_CATEGORIES } from "@/config/constants"
 
@@ -31,6 +31,7 @@ export function RejectionDialog({
   onConfirm,
   isLoading,
 }: RejectionDialogProps) {
+  const FORM_ID = "rejection-form"
   const [category, setCategory] = useState<RejectionCategory>(
     REJECTION_CATEGORIES[0].value,
   )
@@ -43,7 +44,8 @@ export function RejectionDialog({
     }
   }, [open])
 
-  const handleConfirm = () => {
+  const handleConfirm = (e: React.FormEvent) => {
+    e.preventDefault()
     if (category) {
       onConfirm({ category, notes })
     }
@@ -55,8 +57,21 @@ export function RejectionDialog({
       onOpenChange={onOpenChange}
       title="Reject Application"
       description="Please provide a reason for rejecting this candidate. The category will be visible to the candidate, while internal notes are for HR only."
+      footer={
+        <DialogFormActions
+          formId={FORM_ID}
+          loading={isLoading}
+          disabled={!category || isLoading}
+          submitText="Confirm Rejection"
+          onCancel={() => onOpenChange(false)}
+        />
+      }
     >
-      <div className="flex flex-col gap-5 py-2">
+      <form
+        id={FORM_ID}
+        onSubmit={handleConfirm}
+        className="flex flex-col gap-6"
+      >
         <div className="space-y-2">
           <Label htmlFor="category">
             Reason Category <span className="text-destructive">*</span>
@@ -93,24 +108,7 @@ export function RejectionDialog({
             className="min-h-30 resize-none"
           />
         </div>
-      </div>
-
-      <div className="flex items-center justify-end gap-3 border-t pt-6">
-        <Button
-          variant="outline"
-          onClick={() => onOpenChange(false)}
-          disabled={isLoading}
-        >
-          Cancel
-        </Button>
-        <Button
-          variant="destructive"
-          onClick={handleConfirm}
-          disabled={!category || isLoading}
-        >
-          {isLoading ? "Rejecting..." : "Confirm Rejection"}
-        </Button>
-      </div>
+      </form>
     </BaseDialog>
   )
 }

@@ -1,6 +1,7 @@
 import { formatDate } from "@/lib/helpers"
 import type { Experience } from "@/types/collaborator"
 import ProfileItemCard from "../ProfileItemCard"
+import { Briefcase, Building, Calendar, Global, Location } from "iconsax-react"
 
 type Props = {
   experience: Experience
@@ -24,42 +25,65 @@ export default function ExperienceItem({
       onEdit={() => onEdit(experience)}
       onDelete={() => onDelete(experience)}
     >
-      <div className="flex items-start justify-between gap-4">
-        <h2 className="text-base leading-tight font-semibold tracking-wide text-zinc-900 uppercase">
-          {experience.role}
-        </h2>
+      <div className="flex items-start gap-4">
+        {/* Visual Anchor: Large prominent icon for the item */}
+        <div className="bg-secondary/80 text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl">
+          <Briefcase size="20" variant="Bold" color="currentColor" />
+        </div>
+
+        <div className="flex flex-1 flex-col gap-2.5">
+          {/* Header Area */}
+          <div className="flex flex-col">
+            <h2 className="text-foreground text-base font-bold tracking-tight">
+              {experience.role}
+            </h2>
+
+            {/* Meta-data Strip */}
+            <div className="text-muted-foreground mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium">
+              <div className="flex items-center gap-1.5">
+                <Building size="14" variant="Outline" color="currentColor" />
+                <span className="text-foreground/90">{experience.company}</span>
+              </div>
+
+              {experience.company_address && (
+                <div className="flex items-center gap-1.5">
+                  <Location size="14" variant="Outline" color="currentColor" />
+                  <span>{experience.company_address}</span>
+                </div>
+              )}
+
+              <div className="flex items-center gap-1.5">
+                <Calendar size="14" variant="Outline" color="currentColor" />
+                <span className="font-mono tracking-tight">
+                  {formatDate(experience.start_date)} — {endLabel}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Optional Links */}
+          {experience.company_website && (
+            <a
+              href={experience.company_website}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/link text-muted-foreground hover:text-primary flex w-fit items-center gap-1.5 text-xs font-medium transition-colors"
+            >
+              <Global size="14" variant="Outline" color="currentColor" />
+              <span className="underline-offset-4 group-hover/link:underline">
+                {experience.company_website.replace(/^https?:\/\//, "")}
+              </span>
+            </a>
+          )}
+
+          {/* Description */}
+          {experience.description && (
+            <p className="text-foreground/80 mt-1 text-sm leading-relaxed">
+              {experience.description}
+            </p>
+          )}
+        </div>
       </div>
-
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-        <span className="text-sm font-medium text-zinc-800">
-          {experience.company}
-        </span>
-        {experience.company_address && (
-          <span className="text-sm text-zinc-400">
-            {experience.company_address}
-          </span>
-        )}
-        <span className="ml-auto font-mono text-xs tracking-tight text-zinc-400">
-          {formatDate(experience.start_date)} — {endLabel}
-        </span>
-      </div>
-
-      {experience.company_website && (
-        <a
-          href={experience.company_website}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-fit text-xs text-zinc-400 underline underline-offset-2 hover:text-zinc-700"
-        >
-          {experience.company_website}
-        </a>
-      )}
-
-      {experience.description && (
-        <p className="text-sm leading-relaxed text-zinc-500">
-          {experience.description}
-        </p>
-      )}
     </ProfileItemCard>
   )
 }

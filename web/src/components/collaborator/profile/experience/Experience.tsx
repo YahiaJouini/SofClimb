@@ -6,19 +6,23 @@ import {
   useExperiences,
   useUpdateExperience,
 } from "@/hooks/query/collaborator/useExperience"
-import type { Experience } from "@/types/collaborator"
+import type { Experience as ExperienceType } from "@/types/collaborator"
 import { useMemo, useState } from "react"
 import ProfileSectionCard from "../ProfileSectionCard"
 import SectionHeader from "../SectionHeader"
 import StatBadge from "../StatBadge"
 import { ExperienceDialog } from "./ExperienceDialog"
 import ExperienceItem from "./ExperienceItem"
+import { Briefcase } from "iconsax-react"
 
 export default function Experience() {
   const { data: items, isLoading, isError } = useExperiences()
   const [createOpen, setCreateOpen] = useState(false)
-  const [selected, setSelected] = useState<Experience | null>(null)
-  const [deletingId, setDeletingId] = useState<Experience["id"] | null>(null)
+  const [selected, setSelected] = useState<ExperienceType | null>(null)
+  const [deletingId, setDeletingId] = useState<ExperienceType["id"] | null>(
+    null,
+  )
+
   const { mutateAsync: createExperience } = useCreateExperience()
   const { mutateAsync: updateExperience } = useUpdateExperience()
   const { mutateAsync: deleteExperience } = useDeleteExperience()
@@ -49,14 +53,20 @@ export default function Experience() {
   }
 
   if (isError || !items) {
-    return <div className="p-6 text-sm text-red-500">Something went wrong</div>
+    return (
+      <ProfileSectionCard>
+        <div className="text-destructive p-6 text-sm font-medium">
+          Failed to load experiences.
+        </div>
+      </ProfileSectionCard>
+    )
   }
 
   return (
     <ProfileSectionCard>
       {/* HEADER */}
-      <SectionHeader title="Work experiences" onAdd={() => setCreateOpen(true)}>
-        <StatBadge>{stats.count} work experiences</StatBadge>
+      <SectionHeader title="Work Experiences" onAdd={() => setCreateOpen(true)}>
+        <StatBadge>{stats.count} roles</StatBadge>
         <StatBadge>{stats.years} years</StatBadge>
         <StatBadge>{stats.companies} companies</StatBadge>
       </SectionHeader>
@@ -91,11 +101,16 @@ export default function Experience() {
 
       {/* LIST */}
       {items.length === 0 ? (
-        <div className="py-4 text-center text-sm text-zinc-500">
-          No work experiences yet.
+        <div className="flex flex-col items-center justify-center gap-3 py-12 text-center">
+          <div className="bg-secondary text-muted-foreground flex size-12 items-center justify-center rounded-full">
+            <Briefcase size="24" variant="Outline" color="currentColor" />
+          </div>
+          <p className="text-muted-foreground text-sm font-medium">
+            No work experiences documented yet.
+          </p>
         </div>
       ) : (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-6 pt-2">
           {items.map((exp) => (
             <ExperienceItem
               key={exp.id}

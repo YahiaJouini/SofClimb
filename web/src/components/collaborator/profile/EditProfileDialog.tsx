@@ -2,7 +2,7 @@ import { useState, useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "react-hot-toast"
-import { User, Type } from "lucide-react"
+import { User, TextalignJustifycenter } from "iconsax-react"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Switch } from "@/components/ui/switch"
@@ -11,7 +11,6 @@ import { Form, FormField } from "@/components/ui/form"
 import InputField from "@/components/global/InputField"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
 import { BaseDialog } from "@/components/global/BaseDialog"
-import { FormSectionDivider } from "@/components/global/FormSectionDivider"
 
 import { ProfileSchema, type ProfileSchemaType } from "@/schema/profile"
 import { uploadFile } from "@/lib/upload"
@@ -21,6 +20,8 @@ import type { UpdateUser } from "@/types/user"
 import type { BaseDialogProps, UpdateMode } from "@/types/dialog"
 
 type Props = UpdateMode<UpdateUser, Collaborator> & BaseDialogProps
+
+const FORM_ID = "edit-profile-form"
 
 export function EditProfileDialog({
   open,
@@ -96,111 +97,113 @@ export function EditProfileDialog({
       onOpenChange={onOpenChange}
       title="Edit Profile"
       description="Update your personal information."
+      className="lg:max-w-125"
+      footer={
+        <DialogFormActions
+          formId={FORM_ID}
+          loading={form.formState.isSubmitting}
+          disabled={form.formState.isSubmitting}
+          onCancel={() => onOpenChange(false)}
+        />
+      }
     >
       <Form {...form}>
         <form
+          id={FORM_ID}
           onSubmit={form.handleSubmit(handleSubmit, () => {
             toast.error("Please fill the form correctly", {})
           })}
-          className="flex max-h-full flex-col "
+          className="flex flex-col gap-6"
         >
-          <div className="flex-1">
-            <div className="flex flex-col gap-4">
-              {/* Avatar Upload — hover overlay */}
-              <div className="flex justify-center">
-                <div className="group relative h-24 w-24">
-                  <Avatar className="h-full w-full shrink-0">
-                    <AvatarImage
-                      src={
-                        previewImage ??
-                        getFileUrl(defaultValues.image_url) ??
-                        undefined
-                      }
-                      alt={defaultValues.first_name}
-                    />
-                    <AvatarFallback className="bg-primary/10 text-primary text-2xl font-medium">
-                      {initials}
-                    </AvatarFallback>
-                  </Avatar>
+          {/* Avatar Upload — hover overlay */}
+          <div className="flex justify-center">
+            <div className="group relative h-24 w-24">
+              <Avatar className="h-full w-full shrink-0">
+                <AvatarImage
+                  src={
+                    previewImage ??
+                    getFileUrl(defaultValues.image_url) ??
+                    undefined
+                  }
+                  alt={defaultValues.first_name}
+                />
+                <AvatarFallback className="bg-primary/10 text-primary text-2xl font-medium">
+                  {initials}
+                </AvatarFallback>
+              </Avatar>
 
-                  <div className="absolute inset-0 flex items-center justify-center rounded-full bg-black/50 opacity-0 transition-opacity group-hover:opacity-100">
-                    <label
-                      htmlFor="avatar-upload"
-                      className="bg-primary cursor-pointer rounded-md px-3 py-1 text-xs font-medium text-white"
-                    >
-                      Change
-                    </label>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={handleImageChange}
-                      id="avatar-upload"
-                      className="hidden"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <FormField
-                control={form.control}
-                name="first_name"
-                render={({ field, fieldState }) => (
-                  <InputField
-                    {...field}
-                    label="First Name"
-                    placeholder="John"
-                    icon={<User className="h-5 w-5" />}
-                    hasError={!!fieldState.error}
-                  />
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="last_name"
-                render={({ field, fieldState }) => (
-                  <InputField
-                    {...field}
-                    label="Last Name"
-                    placeholder="Doe"
-                    icon={<Type className="h-5 w-5" />}
-                    hasError={!!fieldState.error}
-                  />
-                )}
-              />
-
-              <FormSectionDivider
-                title="Privacy Settings"
-                description="Manage your profile visibility"
-              />
-
-              {/* Privacy Toggle */}
-              <div className="bg-muted/50 flex items-center justify-between rounded-md border p-3">
-                <div className="space-y-0.5">
-                  <Label
-                    htmlFor="privacy-toggle"
-                    className="text-sm font-medium"
-                  >
-                    Public Profile
-                  </Label>
-                  <p className="text-muted-foreground text-xs">
-                    Allow others to view your profile
-                  </p>
-                </div>
-                <Switch
-                  id="privacy-toggle"
-                  checked={isPublic}
-                  onCheckedChange={setIsPublic}
+              <div className="absolute inset-0 flex items-center justify-center rounded-full bg-black/50 opacity-0 transition-opacity group-hover:opacity-100">
+                <label
+                  htmlFor="avatar-upload"
+                  className="bg-primary cursor-pointer rounded-md px-3 py-1 text-xs font-medium text-white"
+                >
+                  Change
+                </label>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImageChange}
+                  id="avatar-upload"
+                  className="hidden"
                 />
               </div>
             </div>
           </div>
 
-          <DialogFormActions
-            loading={form.formState.isSubmitting}
-            disabled={form.formState.isSubmitting}
-            onCancel={() => onOpenChange(false)}
-          />
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <FormField
+              control={form.control}
+              name="first_name"
+              render={({ field, fieldState }) => (
+                <InputField
+                  {...field}
+                  label="First Name"
+                  placeholder="John"
+                  icon={
+                    <User size="18" variant="Outline" color="currentColor" />
+                  }
+                  hasError={!!fieldState.error}
+                />
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="last_name"
+              render={({ field, fieldState }) => (
+                <InputField
+                  {...field}
+                  label="Last Name"
+                  placeholder="Doe"
+                  icon={
+                    <TextalignJustifycenter
+                      size="18"
+                      variant="Outline"
+                      color="currentColor"
+                    />
+                  }
+                  hasError={!!fieldState.error}
+                />
+              )}
+            />
+          </div>
+
+          {/* Privacy Toggle */}
+          <div className="bg-muted/50 flex items-center justify-between rounded-md border p-3">
+            <div className="space-y-0.5">
+              <Label htmlFor="privacy-toggle" className="text-sm font-medium">
+                Public Profile
+              </Label>
+              <p className="text-muted-foreground text-xs">
+                Allow others to view your profile
+              </p>
+            </div>
+            <Switch
+              id="privacy-toggle"
+              checked={isPublic}
+              onCheckedChange={setIsPublic}
+            />
+          </div>
         </form>
       </Form>
     </BaseDialog>

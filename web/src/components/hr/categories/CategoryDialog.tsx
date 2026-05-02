@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "react-hot-toast"
-import { Layers, Pencil, Link } from "lucide-react"
+import { Layer, Edit2, Link } from "iconsax-react"
 
 import { Form, FormField } from "@/components/ui/form"
 import InputField from "@/components/global/InputField"
@@ -22,6 +22,8 @@ export function CategoryDialog(
 ) {
   const { open, onOpenChange, mode, defaultValues } = props
   const isUpdate = mode === "update"
+
+  const FORM_ID = "category-form"
 
   const initialValues: CategoryCreateSchema = isUpdate
     ? {
@@ -70,15 +72,25 @@ export function CategoryDialog(
           ? "Edit the attributes of this category."
           : "Define a new taxonomy category."
       }
+      footer={
+        <DialogFormActions
+          formId={FORM_ID}
+          submitText={isUpdate ? "Save Changes" : "Create Category"}
+          disabled={form.formState.isSubmitting}
+          loading={form.formState.isSubmitting}
+          onCancel={() => onOpenChange(false)}
+        />
+      }
     >
       <Form {...form}>
         <form
+          id={FORM_ID}
           onSubmit={form.handleSubmit(handleSubmit, () => {
             toast.error("Please fill the form correctly", {})
           })}
-          className="flex flex-col overflow-hidden"
+          className="flex flex-col gap-6"
         >
-          <div className="flex-1 space-y-4 pb-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <FormField
               control={form.control}
               name="name"
@@ -90,9 +102,9 @@ export function CategoryDialog(
                   placeholder="e.g. Software Engineering"
                   icon={
                     isUpdate ? (
-                      <Pencil className="h-5 w-5" />
+                      <Edit2 size="18" variant="Outline" color="currentColor" />
                     ) : (
-                      <Layers className="h-5 w-5" />
+                      <Layer size="18" variant="Outline" color="currentColor" />
                     )
                   }
                   hasError={!!fieldState.error}
@@ -118,7 +130,7 @@ export function CategoryDialog(
                   value={field.value ?? ""}
                   label="URL Slug"
                   placeholder="e.g. software-engineering"
-                  icon={<Link className="h-5 w-5" />}
+                  icon={<Link size="18" variant="Outline" color="currentColor" />}
                   hasError={!!fieldState.error}
                   disabled={isUpdate}
                   onChange={(value) => {
@@ -129,13 +141,6 @@ export function CategoryDialog(
               )}
             />
           </div>
-
-          <DialogFormActions
-            submitText={isUpdate ? "Save Changes" : "Create Category"}
-            disabled={form.formState.isSubmitting}
-            loading={form.formState.isSubmitting}
-            onCancel={() => onOpenChange(false)}
-          />
         </form>
       </Form>
     </BaseDialog>

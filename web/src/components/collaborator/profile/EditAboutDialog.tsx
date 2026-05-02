@@ -2,7 +2,7 @@ import { useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "react-hot-toast"
-import { Briefcase, FileText } from "lucide-react"
+import { Briefcase, DocumentText } from "iconsax-react"
 
 import {
   Form,
@@ -15,7 +15,6 @@ import {
 import InputField from "@/components/global/InputField"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
 import { BaseDialog } from "@/components/global/BaseDialog"
-import { FormSectionDivider } from "@/components/global/FormSectionDivider"
 import {
   Select,
   SelectContent,
@@ -38,6 +37,8 @@ import type { BaseDialogProps, UpdateMode } from "@/types/dialog"
 
 type Props = UpdateMode<UpdateCollaboratorProfile, Collaborator> &
   BaseDialogProps
+
+const FORM_ID = "edit-about-form"
 
 export function EditAboutDialog({
   open,
@@ -99,87 +100,89 @@ export function EditAboutDialog({
       onOpenChange={onOpenChange}
       title="Edit About"
       description="Update your bio and experience."
+      footer={
+        <DialogFormActions
+          formId={FORM_ID}
+          loading={form.formState.isSubmitting}
+          disabled={form.formState.isSubmitting}
+          onCancel={() => onOpenChange(false)}
+        />
+      }
     >
       <Form {...form}>
         <form
+          id={FORM_ID}
           onSubmit={form.handleSubmit(handleSubmit, () => {
             toast.error("Please fill the form correctly", {})
           })}
-          className="flex max-h-full flex-col"
+          className="flex flex-col gap-6"
         >
-          <div className="flex-1">
-            <div className="flex flex-col gap-4">
-              <FormField
-                control={form.control}
-                name="bio"
-                render={({ field, fieldState }) => (
-                  <InputField
-                    {...field}
-                    value={field.value ?? ""}
-                    label="Bio"
-                    placeholder="Tell us about yourself…"
-                    icon={<FileText className="h-5 w-5" />}
-                    hasError={!!fieldState.error}
-                  />
-                )}
+          {/* Bio */}
+          <FormField
+            control={form.control}
+            name="bio"
+            render={({ field, fieldState }) => (
+              <InputField
+                {...field}
+                value={field.value ?? ""}
+                label="Bio"
+                placeholder="Tell us about yourself…"
+                isTextArea
+                icon={<DocumentText size="18" variant="Outline" color="currentColor" />}
+                hasError={!!fieldState.error}
               />
-
-              <FormSectionDivider title="Professional Experience" />
-
-              <FormField
-                control={form.control}
-                name="years_of_experience"
-                render={({ field, fieldState }) => (
-                  <InputField
-                    {...field}
-                    value={String(field.value ?? "")}
-                    onChange={(val) => field.onChange(val === "" ? "" : val)}
-                    label="Years of Experience"
-                    placeholder="e.g. 5"
-                    icon={<Briefcase className="h-5 w-5" />}
-                    hasError={!!fieldState.error}
-                  />
-                )}
-              />
-
-              {/* Mobility Status Dropdown */}
-              <FormField
-                control={form.control}
-                name="mobility_status"
-                render={({ field }) => (
-                  <FormItem className="space-y-0.5">
-                    <FormLabel className="text-sm font-medium">
-                      Mobility Status
-                    </FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                    >
-                      <FormControl>
-                        <SelectTrigger className="w-full py-2">
-                          <SelectValue placeholder="Select mobility status" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent className="border-border w-full border">
-                        {Object.values(MobilityStatus).map((status) => (
-                          <SelectItem key={status} value={status}>
-                            {MOBILITY_STATUS_LABELS[status]}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
-          </div>
-
-          <DialogFormActions
-            loading={form.formState.isSubmitting}
-            disabled={form.formState.isSubmitting}
-            onCancel={() => onOpenChange(false)}
+            )}
           />
+
+          {/* Experience & Mobility Grid */}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <FormField
+              control={form.control}
+              name="years_of_experience"
+              render={({ field, fieldState }) => (
+                <InputField
+                  {...field}
+                  value={String(field.value ?? "")}
+                  onChange={(val) => field.onChange(val === "" ? "" : val)}
+                  label="Years of Experience"
+                  placeholder="e.g. 5"
+                  icon={<Briefcase size="18" variant="Outline" color="currentColor" />}
+                  hasError={!!fieldState.error}
+                />
+              )}
+            />
+
+            {/* Mobility Status Dropdown */}
+            <FormField
+              control={form.control}
+              name="mobility_status"
+              render={({ field }) => (
+                <FormItem className="space-y-0.5">
+                  <FormLabel className="text-sm font-medium">
+                    Mobility Status
+                  </FormLabel>
+                  <Select
+                    onValueChange={field.onChange}
+                    defaultValue={field.value}
+                  >
+                    <FormControl>
+                      <SelectTrigger className="w-full py-2">
+                        <SelectValue placeholder="Select mobility status" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent className="border-border w-full border">
+                      {Object.values(MobilityStatus).map((status) => (
+                        <SelectItem key={status} value={status}>
+                          {MOBILITY_STATUS_LABELS[status]}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
         </form>
       </Form>
     </BaseDialog>

@@ -19,6 +19,7 @@ export function DirectAssignDialog({
   roleTitle,
   onAssign,
 }: DirectAssignDialogProps) {
+  const FORM_ID = "direct-assign-form"
   const [selected, setSelected] = useState<CollaboratorTiny | null>(null)
   const [loading, setLoading] = useState(false)
 
@@ -53,13 +54,23 @@ export function DirectAssignDialog({
       onOpenChange={loading ? () => null : onOpenChange}
       title="Direct Assignment"
       description={`Assign a collaborator to "${roleTitle}". This will immediately fulfill the role.`}
+      footer={
+        <DialogFormActions
+          formId={FORM_ID}
+          loading={loading}
+          disabled={!selected || loading}
+          submitText="Assign"
+          onCancel={() => onOpenChange(false)}
+        />
+      }
     >
       <form
+        id={FORM_ID}
         onSubmit={(e) => {
           e.preventDefault()
           handleSubmit()
         }}
-        className="flex flex-1 flex-col gap-6"
+        className="flex flex-col gap-6"
       >
         <div className="flex flex-col gap-2">
           <Label className="text-sm font-medium">Select Collaborator</Label>
@@ -70,13 +81,6 @@ export function DirectAssignDialog({
             </p>
           )}
         </div>
-
-        <DialogFormActions
-          loading={loading}
-          disabled={!selected || loading}
-          submitText="Assign"
-          onCancel={() => onOpenChange(false)}
-        />
       </form>
     </BaseDialog>
   )

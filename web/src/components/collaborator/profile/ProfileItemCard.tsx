@@ -1,40 +1,46 @@
-import React from "react"
 import { Button } from "@/components/ui/button"
-import { Pencil, Trash2 } from "lucide-react"
-import ProfileSectionCard from "./ProfileSectionCard"
+import { Edit2, Trash } from "iconsax-react"
+import { cn } from "@/lib/utils"
 
 type Props = {
   onEdit: () => void
   onDelete: () => void
   children: React.ReactNode
+  className?: string
 }
 
-export default function ProfileItemCard({ onEdit, onDelete, children }: Props) {
+export default function ProfileItemCard({
+  onEdit,
+  onDelete,
+  children,
+  className,
+}: Props) {
   return (
-    <ProfileSectionCard className="group relative flex flex-col gap-3 border-zinc-200 bg-white transition-all hover:border-zinc-300 hover:shadow-md">
-      <div className="absolute top-5 right-5 flex items-center gap-2 opacity-0 transition-opacity group-hover:opacity-100">
-        <Button
-          onClick={onEdit}
-          variant="outline"
-          size="sm"
-          className="h-8 gap-1.5 text-zinc-600 shadow-none hover:bg-zinc-50"
-        >
-          <Pencil className="h-3.5 w-3.5" />
-          <span className="hidden sm:inline">Edit</span>
+    <div
+      className={cn(
+        "group border-border/50 hover:border-border hover:bg-secondary/40 relative flex flex-col rounded-xl border p-5 transition-colors",
+        className,
+      )}
+    >
+      <div className="absolute top-4 right-4 z-10 flex items-center gap-1.5 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
+        <Button onClick={onEdit} variant="ghost" aria-label="Edit item">
+          <Edit2 size="16" variant="Outline" color="currentColor" />
+          <span className="hidden text-xs font-medium sm:inline">Edit</span>
         </Button>
+
         <Button
           onClick={onDelete}
-          variant="outline"
-          size="sm"
-          className="h-8 gap-1.5 text-red-600 shadow-none hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+          variant="destructive"
+          aria-label="Delete item"
         >
-          <Trash2 className="h-3.5 w-3.5" />
-          <span className="hidden sm:inline">Delete</span>
+          <Trash size="16" variant="Outline" color="currentColor" />
+          <span className="hidden text-xs font-medium sm:inline">Delete</span>
         </Button>
       </div>
 
       {/* The rest of the content passed via children */}
-      {children}
-    </ProfileSectionCard>
+      {/* Adding a relative wrapper ensures text doesn't overflow under the absolute buttons */}
+      <div className="relative pr-24 sm:pr-40">{children}</div>
+    </div>
   )
 }
