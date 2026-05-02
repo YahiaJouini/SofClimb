@@ -13,6 +13,7 @@ import SectionHeader from "../SectionHeader"
 import StatBadge from "../StatBadge"
 import { EducationDialog } from "./EducationDialog"
 import EducationItem from "./EducationItem"
+import { Book } from "iconsax-react"
 
 export default function Education() {
   const { data: items, isLoading, isError } = useEducation()
@@ -41,7 +42,13 @@ export default function Education() {
   }
 
   if (isError || !items) {
-    return <div className="p-6 text-sm text-red-500">Something went wrong</div>
+    return (
+      <ProfileSectionCard>
+        <div className="text-destructive p-6 text-sm font-medium">
+          Failed to load education entries.
+        </div>
+      </ProfileSectionCard>
+    )
   }
 
   return (
@@ -82,19 +89,23 @@ export default function Education() {
 
       {/* LIST */}
       {items.length === 0 ? (
-        <div className="py-4 text-center text-sm text-zinc-500">
-          No education entries yet.
+        <div className="flex flex-col items-center justify-center gap-3 py-12 text-center">
+          <div className="bg-secondary text-muted-foreground flex size-12 items-center justify-center rounded-full">
+            <Book size="24" variant="Outline" color="currentColor" />
+          </div>
+          <p className="text-muted-foreground text-sm font-medium">
+            No education entries documented yet.
+          </p>
         </div>
       ) : (
-        <div className="divide-y divide-zinc-200">
+        <div className="flex flex-col gap-6 pt-2">
           {items.map((exp) => (
-            <div key={exp.id} className="py-5">
-              <EducationItem
-                education={exp}
-                onEdit={setSelected}
-                onDelete={(exp) => setDeletingId(exp.id)}
-              />
-            </div>
+            <EducationItem
+              key={exp.id}
+              education={exp}
+              onEdit={setSelected}
+              onDelete={(exp) => setDeletingId(exp.id)}
+            />
           ))}
         </div>
       )}
