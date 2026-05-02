@@ -4,7 +4,7 @@ import uuid
 
 from fastapi_pagination import Params
 from fastapi_pagination.ext.sqlalchemy import paginate
-from sqlalchemy import case, func, select
+from sqlalchemy import func, select
 from sqlalchemy.orm import joinedload, selectinload
 
 from app.database.models.application import ProjectApplication
@@ -49,9 +49,8 @@ class CollaboratorMarketplaceService(CollaboratorProjectBaseService):
             .subquery()
         )
 
-        base_filter = (
-            (Project.status == ProjectStatus.ACTIVE)
-            & (Project.id.in_(select(has_open_role.c.project_id)))
+        base_filter = (Project.status == ProjectStatus.ACTIVE) & (
+            Project.id.in_(select(has_open_role.c.project_id))
         )
 
         if search:
@@ -215,13 +214,10 @@ class CollaboratorMarketplaceService(CollaboratorProjectBaseService):
         role_ids = [r.id for r in roles]
         applied_role_ids: set[int] = set()
         if role_ids:
-            applied_stmt = (
-                select(ProjectApplication.project_role_id)
-                .where(
-                    ProjectApplication.collaborator_id == claims.user_id,
-                    ProjectApplication.project_role_id.in_(role_ids),
-                    ProjectApplication.status == ApplicationStatus.PENDING,
-                )
+            applied_stmt = select(ProjectApplication.project_role_id).where(
+                ProjectApplication.collaborator_id == claims.user_id,
+                ProjectApplication.project_role_id.in_(role_ids),
+                ProjectApplication.status == ApplicationStatus.PENDING,
             )
             applied_result = await self.db.execute(applied_stmt)
             applied_role_ids = {row[0] for row in applied_result.all()}

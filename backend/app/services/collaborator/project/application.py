@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import uuid
 
 from fastapi import HTTPException, status
 from fastapi_pagination import Params

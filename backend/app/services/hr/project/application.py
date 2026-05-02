@@ -9,6 +9,7 @@ from sqlalchemy.orm import joinedload
 from app.database.models.application import ProjectApplication
 from app.database.models.collaborator import Collaborator, ProjectAssignment
 from app.database.models.enum import ApplicationStatus, ProjectNeedStatus
+from app.database.models.project import ProjectRole
 from app.schemas.auth import Claims
 from app.schemas.hr.project.crud import ApplicationReviewRequest
 from app.schemas.hr.project.read import ApplicationOut
@@ -20,10 +21,13 @@ class HRApplicationService(HRProjectBaseService):
 
     async def list_all_applications(self) -> list[ApplicationOut]:
         from app.database.models.project import ProjectRole
+
         stmt = (
             select(ProjectApplication)
             .options(
-                joinedload(ProjectApplication.project_role).joinedload(ProjectRole.project),
+                joinedload(ProjectApplication.project_role).joinedload(
+                    ProjectRole.project
+                ),
                 joinedload(ProjectApplication.collaborator).joinedload(
                     Collaborator.user
                 ),
@@ -55,13 +59,16 @@ class HRApplicationService(HRProjectBaseService):
 
     async def list_applications(self, role_id: int) -> list[ApplicationOut]:
         from app.database.models.project import ProjectRole
+
         # Verifies role exists via the base service method
         await self._get_role_or_404(role_id)
 
         stmt = (
             select(ProjectApplication)
             .options(
-                joinedload(ProjectApplication.project_role).joinedload(ProjectRole.project),
+                joinedload(ProjectApplication.project_role).joinedload(
+                    ProjectRole.project
+                ),
                 joinedload(ProjectApplication.collaborator).joinedload(
                     Collaborator.user
                 ),
@@ -100,7 +107,7 @@ class HRApplicationService(HRProjectBaseService):
     ) -> ApplicationOut:
         from sqlalchemy import func
         from app.database.models.application import ProjectApplicationHistory
-        
+
         stmt = (
             select(ProjectApplication)
             .options(
@@ -123,7 +130,11 @@ class HRApplicationService(HRProjectBaseService):
                 detail="Application not found",
             )
 
-        if application.status in (ApplicationStatus.ACCEPTED, ApplicationStatus.REJECTED, ApplicationStatus.WITHDRAWN):
+        if application.status in (
+            ApplicationStatus.ACCEPTED,
+            ApplicationStatus.REJECTED,
+            ApplicationStatus.WITHDRAWN,
+        ):
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
                 detail=f"Application is already in a terminal state: {application.status.value}",
@@ -145,7 +156,6 @@ class HRApplicationService(HRProjectBaseService):
         application.reviewed_by_id = requester.user_id
 
         if payload.status == ApplicationStatus.ACCEPTED:
-            # Capacity guard
             capacity_stmt = (
                 select(func.coalesce(func.sum(ProjectRole.hours_per_week), 0))
                 .select_from(ProjectAssignment)
@@ -156,7 +166,7 @@ class HRApplicationService(HRProjectBaseService):
                 )
             )
             current_hours = int((await self.db.execute(capacity_stmt)).scalar_one())
-            
+
             if current_hours + role.hours_per_week > 40:
                 remaining = max(0, 40 - current_hours)
                 raise HTTPException(
@@ -182,12 +192,14 @@ class HRApplicationService(HRProjectBaseService):
             other_apps_stmt = select(ProjectApplication).where(
                 ProjectApplication.project_role_id == role.id,
                 ProjectApplication.id != application_id,
-                ProjectApplication.status.in_([
-                    ApplicationStatus.PENDING,
-                    ApplicationStatus.REVIEWING,
-                    ApplicationStatus.INTERVIEWING,
-                    ApplicationStatus.OFFER_EXTENDED
-                ]),
+                ProjectApplication.status.in_(
+                    [
+                        ApplicationStatus.PENDING,
+                        ApplicationStatus.REVIEWING,
+                        ApplicationStatus.INTERVIEWING,
+                        ApplicationStatus.OFFER_EXTENDED,
+                    ]
+                ),
             )
             other_result = await self.db.execute(other_apps_stmt)
             for other_app in other_result.scalars().all():
@@ -204,10 +216,14 @@ class HRApplicationService(HRProjectBaseService):
                 other_app.reviewed_at = now
                 other_app.reviewed_by_id = requester.user_id
                 other_app.rejection_reason = "POSITION_FILLED"
-                other_app.internal_notes = "Auto-rejected because the role was filled by another candidate."
+                other_app.internal_notes = (
+                    "Auto-rejected because the role was filled by another candidate."
+                )
 
         elif payload.status == ApplicationStatus.REJECTED:
-            application.rejection_reason = payload.rejection_category.value if payload.rejection_category else None
+            application.rejection_reason = (
+                payload.rejection_category.value if payload.rejection_category else None
+            )
             application.internal_notes = payload.internal_notes
 
         # Create history record for the primary application
