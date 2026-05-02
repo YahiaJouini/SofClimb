@@ -1,3 +1,4 @@
+import { useRef } from "react"
 import { BaseDialog } from "@/components/global/BaseDialog"
 import { useMarketplaceProject } from "@/hooks/query/collaborator/useMarketplace"
 import { useApplyToRole } from "@/hooks/mutations/collaborator/useApplicationMutations"
@@ -6,11 +7,11 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   Calendar,
-  Users,
-  ExternalLink,
-  ShieldCheck,
+  Profile2User,
+  ExportSquare,
+  ShieldTick,
   Briefcase,
-} from "lucide-react"
+} from "iconsax-react"
 import { Link } from "@tanstack/react-router"
 import type { UUID } from "@/types/global"
 import { MarketplaceRoleCard } from "./MarketplaceRoleCard"
@@ -29,6 +30,15 @@ export function MarketplaceQuickViewDialog({
 }: Props) {
   const { data: project, isLoading } = useMarketplaceProject(projectId!)
   const { mutateAsync: applyToRole } = useApplyToRole(projectId!)
+
+  // 1. Cache the project data to survive the exit animation
+  const cachedProject = useRef<typeof project>(null)
+  if (project) {
+    cachedProject.current = project
+  }
+
+  // 2. Fall back to the cache if the active project is suddenly undefined
+  const renderProject = project || cachedProject.current
 
   const handleApply = async (roleId: number) => {
     const toastId = toast.loading("Submitting application...")
@@ -51,6 +61,32 @@ export function MarketplaceQuickViewDialog({
       onOpenChange={onOpenChange}
       title="Project Overview"
       className="sm:max-w-4xl"
+      footer={
+        !isLoading &&
+        renderProject && (
+          <>
+            <Button variant="outline" onClick={() => onOpenChange(false)}>
+              Close Preview
+            </Button>
+            <Button asChild>
+              <Link
+                to="/collaborator/projects/detail/$projectId"
+                params={{ projectId: renderProject.id }}
+                search={{ page: 1, size: 14, search: null }}
+                onClick={() => onOpenChange(false)}
+              >
+                Full Project Dashboard{" "}
+                <ExportSquare
+                  size="16"
+                  variant="Bold"
+                  color="currentColor"
+                  className="ml-2"
+                />
+              </Link>
+            </Button>
+          </>
+        )
+      }
     >
       {isLoading ? (
         <div className="flex flex-col gap-6">
@@ -68,31 +104,35 @@ export function MarketplaceQuickViewDialog({
             <Skeleton className="h-24 w-full" />
           </div>
         </div>
-      ) : project ? (
+      ) : renderProject ? (
         <div className="flex flex-col gap-8">
           {/* Hero Section */}
           <div className="bg-muted/20 -mx-5 -mt-3 flex flex-col justify-between gap-6 border-b p-6 md:flex-row md:items-center">
             <div className="flex-1 space-y-3">
               <h2 className="text-foreground text-3xl font-bold tracking-tight">
-                {project.name}
+                {renderProject.name}
               </h2>
 
               <div className="text-muted-foreground flex flex-wrap items-center gap-4 text-sm">
                 <div className="flex items-center gap-1.5">
-                  <Calendar className="h-4 w-4" />
+                  <Calendar size="16" variant="Outline" color="currentColor" />
                   <span>
-                    {new Date(project.start_date).toLocaleDateString(
+                    {new Date(renderProject.start_date).toLocaleDateString(
                       undefined,
                       { month: "long", day: "numeric", year: "numeric" },
                     )}
-                    {project.end_date
-                      ? ` – ${new Date(project.end_date).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })}`
+                    {renderProject.end_date
+                      ? ` – ${new Date(renderProject.end_date).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })}`
                       : " (Ongoing)"}
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <Users className="h-4 w-4" />
-                  <span>{project.roles.length} Open Roles</span>
+                  <Profile2User
+                    size="16"
+                    variant="Outline"
+                    color="currentColor"
+                  />
+                  <span>{renderProject.roles.length} Open Roles</span>
                 </div>
               </div>
             </div>
@@ -100,9 +140,9 @@ export function MarketplaceQuickViewDialog({
             {/* Project Lead Card */}
             <div className="bg-background flex shrink-0 items-center gap-3 rounded-xl border p-3 px-4 shadow-sm">
               <UserAvatar
-                imageUrl={project.lead.image_url}
-                firstName={project.lead.first_name}
-                lastName={project.lead.last_name}
+                imageUrl={renderProject.lead.image_url}
+                firstName={renderProject.lead.first_name}
+                lastName={renderProject.lead.last_name}
                 className="border-primary/10 h-10 w-10 border-2"
               />
               <div className="flex flex-col">
@@ -110,7 +150,7 @@ export function MarketplaceQuickViewDialog({
                   Lead
                 </span>
                 <span className="text-sm font-semibold">
-                  {project.lead.first_name} {project.lead.last_name}
+                  {renderProject.lead.first_name} {renderProject.lead.last_name}
                 </span>
               </div>
             </div>
@@ -122,10 +162,12 @@ export function MarketplaceQuickViewDialog({
             <div className="space-y-6 md:col-span-1">
               <div>
                 <h4 className="text-muted-foreground mb-4 flex items-center gap-2 text-xs font-bold tracking-widest uppercase">
-                  <Briefcase className="h-3 w-3" /> Description
+                  <Briefcase size="12" variant="Outline" color="currentColor" />{" "}
+                  Description
                 </h4>
                 <p className="text-foreground/80 text-sm leading-relaxed">
-                  {project.description || "No project description provided."}
+                  {renderProject.description ||
+                    "No project description provided."}
                 </p>
               </div>
 
@@ -141,52 +183,41 @@ export function MarketplaceQuickViewDialog({
             <div className="space-y-6 md:col-span-2">
               <div className="flex items-center justify-between">
                 <h4 className="text-muted-foreground flex items-center gap-2 text-xs font-bold tracking-widest uppercase">
-                  <ShieldCheck className="h-3 w-3" /> Available Positions
+                  <ShieldTick
+                    size="12"
+                    variant="Outline"
+                    color="currentColor"
+                  />{" "}
+                  Available Positions
                 </h4>
                 <Badge variant="secondary" className="font-mono text-[10px]">
-                  {project.roles.length} TOTAL
+                  {renderProject.roles.length} TOTAL
                 </Badge>
               </div>
 
               <div className="flex flex-col gap-4">
-                {project.roles.map((role) => (
+                {renderProject.roles.map((role) => (
                   <MarketplaceRoleCard
                     key={role.id}
                     role={role}
-                    isLead={project.is_lead}
-                    remainingCapacity={project.remaining_capacity}
+                    isLead={renderProject.is_lead}
+                    remainingCapacity={renderProject.remaining_capacity}
                     onApply={handleApply}
                   />
                 ))}
               </div>
             </div>
           </div>
-
-          {/* Footer Actions */}
-          <div className="bg-muted/5 -mx-5 mt-4 -mb-5 flex flex-col gap-3 border-t px-5 py-4 pt-6 sm:flex-row">
-            <Button
-              variant="outline"
-              onClick={() => onOpenChange(false)}
-              className="flex-1"
-            >
-              Close Preview
-            </Button>
-            <Button asChild className="flex-1 shadow-md" variant="default">
-              <Link
-                to="/collaborator/projects/detail/$projectId"
-                params={{ projectId: project.id }}
-                search={{ page: 1, size: 14, search: null }}
-                onClick={() => onOpenChange(false)}
-              >
-                Full Project Dashboard <ExternalLink className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
         </div>
       ) : (
         <div className="flex flex-col items-center gap-4 py-12 text-center">
           <div className="bg-muted flex h-12 w-12 items-center justify-center rounded-full">
-            <Users className="text-muted-foreground h-6 w-6" />
+            <Profile2User
+              size="24"
+              variant="Outline"
+              color="currentColor"
+              className="text-muted-foreground"
+            />
           </div>
           <p className="text-muted-foreground font-medium">
             Project not found or no longer active.

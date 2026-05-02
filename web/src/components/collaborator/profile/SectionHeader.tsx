@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button"
-import { Plus } from "lucide-react"
+import { Add } from "iconsax-react"
 
 type Props = {
   title: string
@@ -9,21 +9,20 @@ type Props = {
 
 export default function SectionHeader({ title, onAdd, children }: Props) {
   return (
-    <div className="mb-5 flex items-center justify-between border-b pb-5">
-      <div>
-        <h2 className="text-foreground text-lg font-semibold">{title}</h2>
+    <div className="mb-6 flex flex-row items-start justify-between gap-4">
+      <div className="flex flex-col gap-2.5">
+        <h2 className="text-foreground text-lg font-bold tracking-tight">
+          {title}
+        </h2>
 
-        {children && <div className="mt-2 flex gap-2">{children}</div>}
+        {children && (
+          <div className="flex flex-wrap items-center gap-2">{children}</div>
+        )}
       </div>
 
-      <Button
-        variant="outline"
-        size="sm"
-        className="gap-1.5 rounded-md!"
-        onClick={onAdd}
-      >
-        <Plus size={14} />
-        Add
+      <Button variant="secondary" onClick={onAdd}>
+        <Add variant="Outline" color="currentColor" />
+        <span>Add New</span>
       </Button>
     </div>
   )

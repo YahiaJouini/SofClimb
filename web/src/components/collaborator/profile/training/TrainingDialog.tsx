@@ -2,7 +2,7 @@ import { useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "react-hot-toast"
-import { BookOpen, MapPin } from "lucide-react"
+import { Book, Location } from "iconsax-react"
 
 import { Form, FormField } from "@/components/ui/form"
 import InputField from "@/components/global/InputField"
@@ -21,8 +21,9 @@ import type {
 } from "@/types/collaborator"
 import { BaseDialog } from "@/components/global/BaseDialog"
 import DatePickerField from "@/components/global/DatePickerField"
-import { FormSectionDivider } from "@/components/global/FormSectionDivider"
 import type { ActionDialogProps } from "@/types/dialog"
+
+const FORM_ID = "training-form"
 
 export function TrainingDialog(
   props: ActionDialogProps<CreateTraining, UpdateTraining, Training>,
@@ -83,105 +84,104 @@ export function TrainingDialog(
           ? "Edit the details of your training."
           : "Fill in your training details."
       }
+      footer={
+        <DialogFormActions
+          formId={FORM_ID}
+          submitText={isUpdate ? "Save Changes" : "Add Training"}
+          disabled={form.formState.isSubmitting}
+          loading={form.formState.isSubmitting}
+          onCancel={() => onOpenChange(false)}
+        />
+      }
     >
       <Form {...form}>
         <form
+          id={FORM_ID}
           onSubmit={form.handleSubmit(handleSubmit, () => {
             toast.error("Please fill the form correctly", {})
           })}
-          className="flex max-h-full flex-col overflow-hidden"
+          className="flex flex-col gap-6"
         >
-          <div className="flex-1 overflow-x-hidden overflow-y-auto pr-2 pb-2">
-            <div className="flex flex-col gap-4">
-              {/* Title */}
-              <FormField
-                control={form.control}
-                name="title"
-                render={({ field, fieldState }) => (
-                  <InputField
-                    {...field}
-                    label="Title"
-                    placeholder="e.g. Advanced React Workshop"
-                    icon={<BookOpen className="h-5 w-5" />}
-                    hasError={!!fieldState.error}
-                  />
-                )}
-              />
-
-              {/* Location */}
-              <FormField
-                control={form.control}
-                name="location"
-                render={({ field, fieldState }) => (
-                  <InputField
-                    {...field}
-                    value={field.value ?? ""}
-                    label="Location"
-                    placeholder="e.g. Online, Paris, etc."
-                    icon={<MapPin className="h-5 w-5" />}
-                    hasError={!!fieldState.error}
-                  />
-                )}
-              />
-
-              <FormSectionDivider title="Duration & Details" />
-
-              {/* Start date / End date */}
-              <div className="grid grid-cols-2 gap-4">
-                <FormField
-                  control={form.control}
-                  name="start_date"
-                  render={({ field, fieldState }) => (
-                    <DatePickerField
-                      value={field.value}
-                      onChange={field.onChange}
-                      onBlur={field.onBlur}
-                      label="Start Date"
-                      hasError={!!fieldState.error}
-                    />
-                  )}
+          {/* Core Info Grid */}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <FormField
+              control={form.control}
+              name="title"
+              render={({ field, fieldState }) => (
+                <InputField
+                  {...field}
+                  label="Title"
+                  placeholder="e.g. Advanced React Workshop"
+                  icon={<Book size="18" variant="Outline" color="currentColor" />}
+                  hasError={!!fieldState.error}
                 />
-                <FormField
-                  control={form.control}
-                  name="end_date"
-                  render={({ field, fieldState }) => (
-                    <DatePickerField
-                      value={field.value ?? ""}
-                      onChange={field.onChange}
-                      onBlur={field.onBlur}
-                      label="End Date"
-                      hasError={!!fieldState.error}
-                      disabledDates={(date) => {
-                        const start = form.getValues("start_date")
-                        return start ? date < new Date(start) : false
-                      }}
-                    />
-                  )}
-                />
-              </div>
+              )}
+            />
 
-              {/* Description */}
-              <FormField
-                control={form.control}
-                name="description"
-                render={({ field, fieldState }) => (
-                  <InputField
-                    {...field}
-                    value={field.value ?? ""}
-                    label="Description"
-                    placeholder="Briefly describe the training…"
-                    hasError={!!fieldState.error}
-                  />
-                )}
-              />
-            </div>
+            <FormField
+              control={form.control}
+              name="location"
+              render={({ field, fieldState }) => (
+                <InputField
+                  {...field}
+                  value={field.value ?? ""}
+                  label="Location"
+                  placeholder="e.g. Online, Paris, etc."
+                  icon={<Location size="18" variant="Outline" color="currentColor" />}
+                  hasError={!!fieldState.error}
+                />
+              )}
+            />
           </div>
 
-          <DialogFormActions
-            submitText={isUpdate ? "Save Changes" : "Add Training"}
-            disabled={form.formState.isSubmitting}
-            loading={form.formState.isSubmitting}
-            onCancel={() => onOpenChange(false)}
+          {/* Start date / End date */}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <FormField
+              control={form.control}
+              name="start_date"
+              render={({ field, fieldState }) => (
+                <DatePickerField
+                  value={field.value}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  label="Start Date"
+                  hasError={!!fieldState.error}
+                />
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="end_date"
+              render={({ field, fieldState }) => (
+                <DatePickerField
+                  value={field.value ?? ""}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  label="End Date"
+                  hasError={!!fieldState.error}
+                  disabledDates={(date) => {
+                    const start = form.getValues("start_date")
+                    return start ? date < new Date(start) : false
+                  }}
+                />
+              )}
+            />
+          </div>
+
+          {/* Description */}
+          <FormField
+            control={form.control}
+            name="description"
+            render={({ field, fieldState }) => (
+              <InputField
+                {...field}
+                value={field.value ?? ""}
+                label="Description"
+                placeholder="Briefly describe the training…"
+                isTextArea
+                hasError={!!fieldState.error}
+              />
+            )}
           />
         </form>
       </Form>

@@ -7,13 +7,13 @@ import type { BaseDialogProps } from "@/types/dialog"
 import {
   Award,
   Briefcase,
-  Building2,
+  Building,
   Calendar,
-  Mail,
-  MapPin,
-  Phone,
+  Sms,
+  Location,
+  Call,
   User,
-} from "lucide-react"
+} from "iconsax-react"
 
 type Props = {
   collaboratorId: string | null
@@ -54,7 +54,7 @@ export function CandidateProfileDialog({
                 {profile.first_name} {profile.last_name}
               </h3>
               <div className="mt-1 flex items-center gap-2">
-                <Briefcase className="text-primary h-4 w-4 shrink-0" />
+                <Briefcase size="16" variant="Outline" color="currentColor" className="text-primary shrink-0" />
                 <span className="text-foreground/80 truncate text-sm font-medium sm:text-base">
                   {profile.current_position_title ?? "No current position"}
                 </span>
@@ -63,19 +63,19 @@ export function CandidateProfileDialog({
               <div className="text-muted-foreground mt-4 grid w-full grid-cols-1 gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
                 {profile.email && (
                   <div className="hover:text-foreground flex min-w-0 items-center justify-center gap-2 transition-colors sm:justify-start">
-                    <Mail className="text-primary/60 h-4 w-4 shrink-0" />
+                    <Sms size="16" variant="Outline" color="currentColor" className="text-primary/60 shrink-0" />
                     <span className="truncate">{profile.email}</span>
                   </div>
                 )}
                 {profile.phone_number && (
                   <div className="hover:text-foreground flex min-w-0 items-center justify-center gap-2 transition-colors sm:justify-start">
-                    <Phone className="text-primary/60 h-4 w-4 shrink-0" />
+                    <Call size="16" variant="Outline" color="currentColor" className="text-primary/60 shrink-0" />
                     <span className="truncate">{profile.phone_number}</span>
                   </div>
                 )}
                 {(profile.city || profile.country) && (
                   <div className="hover:text-foreground flex min-w-0 items-center justify-center gap-2 transition-colors sm:justify-start">
-                    <MapPin className="text-primary/60 h-4 w-4 shrink-0" />
+                    <Location size="16" variant="Outline" color="currentColor" className="text-primary/60 shrink-0" />
                     <span className="truncate">
                       {[profile.city, profile.country]
                         .filter(Boolean)
@@ -84,7 +84,7 @@ export function CandidateProfileDialog({
                   </div>
                 )}
                 <div className="hover:text-foreground flex min-w-0 items-center justify-center gap-2 transition-colors sm:justify-start">
-                  <Calendar className="text-primary/60 h-4 w-4 shrink-0" />
+                  <Calendar size="16" variant="Outline" color="currentColor" className="text-primary/60 shrink-0" />
                   <span className="truncate">
                     {profile.years_of_experience ?? 0} years experience
                   </span>
@@ -98,7 +98,7 @@ export function CandidateProfileDialog({
             {profile.bio && (
               <section>
                 <div className="mb-3 flex items-center gap-2">
-                  <User className="text-primary h-4 w-4 shrink-0" />
+                  <User size="16" variant="Outline" color="currentColor" className="text-primary shrink-0" />
                   <h4 className="text-foreground text-sm font-bold tracking-wider uppercase">
                     About Candidate
                   </h4>
@@ -115,7 +115,7 @@ export function CandidateProfileDialog({
             {profile.skills && profile.skills.length > 0 && (
               <section>
                 <div className="mb-3 flex items-center gap-2">
-                  <Award className="text-primary h-4 w-4 shrink-0" />
+                  <Award size="16" variant="Outline" color="currentColor" className="text-primary shrink-0" />
                   <h4 className="text-foreground text-sm font-bold tracking-wider uppercase">
                     Skills & Proficiency
                   </h4>
@@ -139,7 +139,7 @@ export function CandidateProfileDialog({
               profile.work_experiences.length > 0 && (
                 <section>
                   <div className="mb-4 flex items-center gap-2">
-                    <Briefcase className="text-primary h-4 w-4 shrink-0" />
+                    <Briefcase size="16" variant="Outline" color="currentColor" className="text-primary shrink-0" />
                     <h4 className="text-foreground text-sm font-bold tracking-wider uppercase">
                       Professional Experience
                     </h4>
@@ -151,7 +151,7 @@ export function CandidateProfileDialog({
                         className="relative flex gap-3 sm:gap-4"
                       >
                         <div className="bg-background border-primary z-10 flex h-9 w-9 flex-none items-center justify-center rounded-full border-2 shadow-sm">
-                          <Building2 className="text-primary h-4 w-4" />
+                          <Building size="16" variant="Outline" color="currentColor" className="text-primary" />
                         </div>
                         <div className="bg-muted/20 border-border/40 hover:border-primary/20 min-w-0 flex-1 rounded-xl border p-3 transition-all sm:p-4">
                           <div className="mb-2 flex flex-col justify-between gap-1 sm:flex-row sm:items-start sm:gap-2">
@@ -166,7 +166,7 @@ export function CandidateProfileDialog({
                             </Badge>
                           </div>
                           <p className="text-muted-foreground flex items-center gap-1.5 truncate text-sm">
-                            <Building2 className="h-3.5 w-3.5 shrink-0" />
+                            <Building size="14" variant="Outline" color="currentColor" className="shrink-0" />
                             <span className="truncate">{exp.company}</span>
                           </p>
                           {exp.description && (
@@ -184,7 +184,7 @@ export function CandidateProfileDialog({
         </div>
       ) : (
         <div className="text-muted-foreground py-12 text-center">
-          <User className="mx-auto mb-3 h-12 w-12 opacity-20" />
+          <User size="48" variant="Outline" color="currentColor" className="mx-auto mb-3 opacity-20" />
           <p>Candidate profile not found.</p>
         </div>
       )}

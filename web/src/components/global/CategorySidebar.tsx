@@ -116,7 +116,7 @@ export default function CategorySidebar({
   return (
     <div
       className={cn(
-        "bg-background flex h-full flex-col overflow-hidden transition-all duration-200",
+        "bg-sidebar flex h-full flex-col overflow-hidden transition-all duration-200",
         disabled &&
           "pointer-events-none opacity-50 grayscale-[0.5] select-none",
       )}
