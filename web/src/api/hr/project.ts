@@ -48,7 +48,7 @@ export const getProjects = async (params: {
   search?: string | null
 }): Promise<Paginated<Project>> => {
   const { data } = await apiClient.get<ApiResponse<Paginated<Project>>>(
-    "/hr/projects",
+    "/hr/projects/",
     { params },
   )
   return extractData(data)
