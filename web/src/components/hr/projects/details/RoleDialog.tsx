@@ -1,12 +1,10 @@
 import { useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useQuery } from "@tanstack/react-query"
-import { X, Briefcase } from "lucide-react"
+import { Briefcase } from "lucide-react"
 
 import { toast } from "react-hot-toast"
 import { BaseDialog } from "@/components/global/BaseDialog"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
-import { Badge } from "@/components/ui/badge"
 import InputField from "@/components/global/InputField"
 import DatePickerField from "@/components/global/DatePickerField"
 import { FormSectionDivider } from "@/components/global/FormSectionDivider"
@@ -18,7 +16,6 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form"
-import { getSkills } from "@/api/skill"
 import { cleanEmptyStrings } from "@/lib/helpers"
 import {
   RoleSchema,
@@ -29,6 +26,8 @@ import type { BaseDialogProps, DialogModeProps } from "@/types/dialog"
 import type { ProjectRoleCreate, ProjectRoleUpdate } from "@/types/hr/project"
 import { useForm } from "react-hook-form"
 import type { SkillTiny } from "@/types/skill"
+import { SkillMultiSelect } from "./SkillMultiSelect"
+import type z from "zod"
 
 type Props = DialogModeProps<
   ProjectRoleCreate,
@@ -40,10 +39,11 @@ export function RoleDialog(props: Props) {
   const { open, onOpenChange, mode, defaultValues } = props
   const isUpdate = mode === "update"
 
-  const [selectedSkills, setSelectedSkills] = useState<SkillTiny[]>([])
-  const [skillSearch, setSkillSearch] = useState("")
+  const [selectedSkills, setSelectedSkills] = useState<SkillTiny[]>(
+    isUpdate && defaultValues?.skills ? defaultValues.skills : [],
+  )
 
-  const form = useForm({
+  const form = useForm<z.input<typeof RoleSchema>, unknown, RoleType>({
     resolver: zodResolver(RoleSchema),
     mode: "onSubmit",
     defaultValues:
@@ -58,43 +58,6 @@ export function RoleDialog(props: Props) {
           }
         : ROLE_INITIAL_VALUES,
   })
-
-  // Fetch all skills for the skill picker
-  const { data: skillsData } = useQuery({
-    queryKey: ["all-skills-for-picker"],
-    queryFn: () =>
-      getSkills({ page: 1, size: 500, search: null, categoryId: null }),
-    staleTime: 60_000,
-  })
-
-  const allSkills = skillsData?.items ?? []
-
-  const filteredSkills = allSkills.filter(
-    (s) =>
-      s.name.toLowerCase().includes(skillSearch.toLowerCase()) &&
-      !selectedSkills.some((sel) => sel.id === s.id),
-  )
-
-  const addSkill = (skill: SkillTiny) => {
-    const newSkills = [...selectedSkills, skill]
-    setSelectedSkills(newSkills)
-    form.setValue(
-      "skill_ids",
-      newSkills.map((s) => s.id),
-      { shouldValidate: true },
-    )
-    setSkillSearch("")
-  }
-
-  const removeSkill = (skillId: number) => {
-    const newSkills = selectedSkills.filter((s) => s.id !== skillId)
-    setSelectedSkills(newSkills)
-    form.setValue(
-      "skill_ids",
-      newSkills.map((s) => s.id),
-      { shouldValidate: true },
-    )
-  }
 
   const handleSubmit = async (values: RoleType) => {
     const toastId = toast.loading(
@@ -218,63 +181,21 @@ export function RoleDialog(props: Props) {
 
               <FormSectionDivider title="Requirements" />
 
-              {/* Skill picker */}
               <FormField
                 control={form.control}
                 name="skill_ids"
-                render={() => (
+                render={({ field }) => (
                   <FormItem className="flex flex-col gap-1.5 space-y-0">
                     <FormLabel>Required Skills *</FormLabel>
-
-                    {/* Selected skills */}
-                    {selectedSkills.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {selectedSkills.map((skill) => (
-                          <Badge
-                            key={skill.id}
-                            variant="secondary"
-                            className="gap-1 pr-1"
-                          >
-                            {skill.name}
-                            <button
-                              type="button"
-                              onClick={() => removeSkill(skill.id)}
-                              className="hover:bg-muted rounded-full p-0.5 transition-colors"
-                            >
-                              <X className="h-3 w-3" />
-                            </button>
-                          </Badge>
-                        ))}
-                      </div>
-                    )}
-
                     <FormControl>
-                      <div className="relative">
-                        <input
-                          type="text"
-                          value={skillSearch}
-                          onChange={(e) => setSkillSearch(e.target.value)}
-                          placeholder="Search skills from taxonomy…"
-                          className="text-foreground w-full rounded-md px-3 py-2 text-sm outline-none placeholder:text-sm"
-                        />
-                        {skillSearch.length >= 1 &&
-                          filteredSkills.length > 0 && (
-                            <div className="bg-popover border-border absolute top-full z-50 mt-1 max-h-40 w-full overflow-y-auto rounded-lg border shadow-lg">
-                              {filteredSkills
-                                .slice(0, 15)
-                                .map((skill: SkillTiny) => (
-                                  <button
-                                    key={skill.id}
-                                    type="button"
-                                    onClick={() => addSkill(skill)}
-                                    className="hover:bg-accent text-foreground block w-full px-3 py-2 text-left text-sm transition-colors"
-                                  >
-                                    {skill.name}
-                                  </button>
-                                ))}
-                            </div>
-                          )}
-                      </div>
+                      <SkillMultiSelect
+                        values={selectedSkills}
+                        onChange={(newSkills) => {
+                          setSelectedSkills(newSkills)
+                          // Sync strictly typed number[] to react-hook-form
+                          field.onChange(newSkills.map((s) => s.id))
+                        }}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

@@ -79,7 +79,7 @@ export function AsyncSearchSelect<T>({
               onChange={(e) => onSearchChange(e.target.value)}
             />
           </div>
-          <CommandList>
+          <CommandList className="max-h-64 overflow-x-hidden overflow-y-auto">
             {isLoading && (
               <div className="flex items-center justify-center py-6">
                 <Loader2 className="text-muted-foreground h-5 w-5 animate-spin" />
