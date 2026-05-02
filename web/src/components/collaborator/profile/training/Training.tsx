@@ -13,6 +13,7 @@ import SectionHeader from "../SectionHeader"
 import StatBadge from "../StatBadge"
 import { TrainingDialog } from "./TrainingDialog"
 import TrainingItem from "./TrainingItem"
+import { Teacher } from "iconsax-react"
 
 export default function Training() {
   const { data: items, isLoading, isError } = useTrainings()
@@ -38,7 +39,13 @@ export default function Training() {
   }
 
   if (isError || !items) {
-    return <div className="p-6 text-sm text-red-500">Something went wrong</div>
+    return (
+      <ProfileSectionCard>
+        <div className="text-destructive p-6 text-sm font-medium">
+          Failed to load trainings.
+        </div>
+      </ProfileSectionCard>
+    )
   }
 
   return (
@@ -78,11 +85,16 @@ export default function Training() {
 
       {/* LIST */}
       {items.length === 0 ? (
-        <div className="py-4 text-center text-sm text-zinc-500">
-          No trainings yet.
+        <div className="flex flex-col items-center justify-center gap-3 py-12 text-center">
+          <div className="bg-secondary text-muted-foreground flex size-12 items-center justify-center rounded-full">
+            <Teacher size="24" variant="Outline" color="currentColor" />
+          </div>
+          <p className="text-muted-foreground text-sm font-medium">
+            No trainings documented yet.
+          </p>
         </div>
       ) : (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-6 pt-2">
           {items.map((exp) => (
             <TrainingItem
               key={exp.id}

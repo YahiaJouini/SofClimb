@@ -1,7 +1,7 @@
 import { useState, useRef } from "react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { FileText, Upload, Trash2, Globe, EyeOff } from "lucide-react"
+import { DocumentText, DocumentUpload, Trash, Global, EyeSlash } from "iconsax-react"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import ProfileSectionCard from "./ProfileSectionCard"
 import {
@@ -71,56 +71,61 @@ export function CvCard({ collaborator }: CvCardProps) {
     : null
 
   return (
-    <ProfileSectionCard className="space-y-3">
-      <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+    <ProfileSectionCard className="group relative flex flex-col space-y-5 p-6">
+      <h3 className="text-muted-foreground text-xs font-bold tracking-widest uppercase">
         CV / Resume
-      </p>
+      </h3>
 
       {hasCv ? (
-        <div className="flex items-center justify-between">
+        <div className="bg-muted/30 flex items-center justify-between rounded-xl border border-dashed p-4">
           <div className="flex items-center gap-3">
-            <FileText className="text-muted-foreground h-4 w-4 shrink-0" />
+            <div className="bg-primary/10 text-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-lg">
+              <DocumentText size="20" variant="Bold" color="currentColor" />
+            </div>
             <a
               href={getFileUrl(collaborator.cv_url)}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary text-sm font-medium underline underline-offset-2"
+              className="text-foreground hover:text-primary text-sm font-semibold transition-colors underline-offset-4 hover:underline"
             >
               {cvFilename}
             </a>
           </div>
 
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
             <Button
               variant="ghost"
               size="icon"
-              className="h-7 w-7"
+              className="hover:bg-primary/10 hover:text-primary h-8 w-8"
               onClick={() => fileRef.current?.click()}
               title="Replace CV"
             >
-              <Upload className="h-3.5 w-3.5" />
+              <DocumentUpload size="18" variant="Outline" color="currentColor" />
             </Button>
             <Button
               variant="ghost"
               size="icon"
-              className="text-destructive hover:text-destructive h-7 w-7"
+              className="text-destructive hover:bg-destructive/10 hover:text-destructive h-8 w-8"
               onClick={() => setDeleteOpen(true)}
               title="Remove CV"
             >
-              <Trash2 className="h-3.5 w-3.5" />
+              <Trash size="18" variant="Outline" color="currentColor" />
             </Button>
           </div>
         </div>
       ) : (
-        <div className="flex items-center justify-between">
-          <p className="text-muted-foreground text-sm italic">Not uploaded</p>
+        <div className="bg-muted/30 flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed py-8">
+          <div className="bg-secondary text-muted-foreground flex h-12 w-12 items-center justify-center rounded-full">
+            <DocumentText size="24" variant="Outline" color="currentColor" />
+          </div>
+          <p className="text-muted-foreground text-sm font-medium">Not uploaded</p>
           <Button
             variant="outline"
             size="sm"
-            className="gap-1.5"
+            className="mt-1 gap-2"
             onClick={() => fileRef.current?.click()}
           >
-            <Upload className="h-3.5 w-3.5" />
+            <DocumentUpload size="16" variant="Outline" color="currentColor" />
             Upload CV
           </Button>
         </div>
@@ -130,13 +135,13 @@ export function CvCard({ collaborator }: CvCardProps) {
       <div className="flex items-center justify-end">
         <Badge
           variant={collaborator.is_cv_public ? "default" : "secondary"}
-          className="cursor-pointer gap-1 text-xs"
+          className="cursor-pointer gap-1.5 px-3 py-1 text-xs font-semibold transition-all hover:opacity-80"
           onClick={handlePrivacyToggle}
         >
           {collaborator.is_cv_public ? (
-            <Globe className="h-3 w-3" />
+            <Global size="14" variant="Bold" color="currentColor" />
           ) : (
-            <EyeOff className="h-3 w-3" />
+            <EyeSlash size="14" variant="Bold" color="currentColor" />
           )}
           {collaborator.is_cv_public ? "Public" : "Private"}
         </Badge>

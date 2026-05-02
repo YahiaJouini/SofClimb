@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Briefcase, Pencil, ArrowRightLeft, UserCheck } from "lucide-react"
+import { Briefcase, Edit2, ArrowSwapHorizontal, UserTick } from "iconsax-react"
 import { EditAboutDialog } from "./EditAboutDialog"
 import ProfileSectionCard from "./ProfileSectionCard"
 import { useUpdateCollaboratorProfile } from "@/hooks/query/collaborator/useCollaborator"
@@ -17,73 +17,81 @@ export function AboutCard({ collaborator }: AboutCardProps) {
   const updateCollaboratorProfile = useUpdateCollaboratorProfile()
 
   return (
-    <ProfileSectionCard className="relative space-y-3">
+    <ProfileSectionCard className="group relative flex flex-col space-y-5 p-6">
       <Button
         variant="ghost"
         size="icon"
-        className="absolute top-3 right-3 h-7 w-7"
+        className="absolute top-4 right-4 h-8 w-8 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
         onClick={() => setAboutOpen(true)}
       >
-        <Pencil className="h-3.5 w-3.5" />
+        <Edit2 size="18" variant="Outline" color="currentColor" />
       </Button>
 
-      <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+      <h3 className="text-muted-foreground text-xs font-bold tracking-widest uppercase">
         About
-      </p>
+      </h3>
 
       {collaborator.bio ? (
-        <p className="text-foreground text-sm leading-relaxed">
+        <p className="text-foreground/90 text-sm leading-relaxed">
           {collaborator.bio}
         </p>
       ) : (
         <p className="text-muted-foreground text-sm italic">No bio yet</p>
       )}
 
-      {collaborator.years_of_experience != null && (
-        <div className="flex items-center gap-3 pt-1">
-          <Briefcase className="text-muted-foreground h-4 w-4 shrink-0" />
-          <div>
-            <p className="text-muted-foreground text-xs">Experience</p>
-            <p className="text-sm font-medium">
-              {collaborator.years_of_experience} years
-            </p>
-          </div>
-        </div>
-      )}
-
-      {collaborator.mobility_status && (
-        <div className="flex items-center gap-3 pt-1">
-          <ArrowRightLeft className="text-muted-foreground h-4 w-4 shrink-0" />
-          <div>
-            <p className="text-muted-foreground text-xs">Mobility</p>
-            <p className="text-sm font-medium">
-              {MOBILITY_STATUS_LABELS[collaborator.mobility_status]}
-            </p>
-          </div>
-        </div>
-      )}
-
-      {collaborator.manager && (
-        <div className="flex items-center gap-3 pt-1">
-          <UserCheck className="text-muted-foreground h-4 w-4 shrink-0" />
-          <div className="flex items-center gap-2">
-            <div className="h-9 w-9">
-              <UserAvatar
-                imageUrl={collaborator.manager.image_url}
-                firstName={collaborator.manager.first_name}
-                lastName={collaborator.manager.last_name}
-              />
+      <div className="flex flex-col gap-4 pt-2">
+        {collaborator.years_of_experience != null && (
+          <div className="flex items-center gap-3">
+            <div className="bg-primary/10 text-primary flex h-9 w-9 shrink-0 items-center justify-center rounded-lg">
+              <Briefcase size="18" variant="Outline" color="currentColor" />
             </div>
             <div>
-              <p className="text-muted-foreground text-xs">Manager</p>
-              <p className="text-sm font-medium">
-                {collaborator.manager.first_name || "New Manager"}{" "}
-                {collaborator.manager.last_name || ""}
+              <p className="text-muted-foreground text-xs font-medium">Experience</p>
+              <p className="text-foreground text-sm font-semibold">
+                {collaborator.years_of_experience} years
               </p>
             </div>
           </div>
-        </div>
-      )}
+        )}
+
+        {collaborator.mobility_status && (
+          <div className="flex items-center gap-3">
+            <div className="bg-primary/10 text-primary flex h-9 w-9 shrink-0 items-center justify-center rounded-lg">
+              <ArrowSwapHorizontal size="18" variant="Outline" color="currentColor" />
+            </div>
+            <div>
+              <p className="text-muted-foreground text-xs font-medium">Mobility</p>
+              <p className="text-foreground text-sm font-semibold">
+                {MOBILITY_STATUS_LABELS[collaborator.mobility_status]}
+              </p>
+            </div>
+          </div>
+        )}
+
+        {collaborator.manager && (
+          <div className="flex items-center gap-3">
+            <div className="bg-primary/10 text-primary flex h-9 w-9 shrink-0 items-center justify-center rounded-lg">
+              <UserTick size="18" variant="Outline" color="currentColor" />
+            </div>
+            <div>
+              <p className="text-muted-foreground text-xs font-medium">Manager</p>
+              <div className="mt-0.5 flex items-center gap-2">
+                <div className="h-5 w-5">
+                  <UserAvatar
+                    imageUrl={collaborator.manager.image_url}
+                    firstName={collaborator.manager.first_name}
+                    lastName={collaborator.manager.last_name}
+                  />
+                </div>
+                <p className="text-foreground text-sm font-semibold">
+                  {collaborator.manager.first_name || "New Manager"}{" "}
+                  {collaborator.manager.last_name || ""}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
 
       <EditAboutDialog
         mode="update"

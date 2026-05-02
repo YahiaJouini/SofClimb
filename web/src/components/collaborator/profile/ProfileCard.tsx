@@ -2,7 +2,7 @@ import { useState } from "react"
 import { UserAvatar } from "@/components/global/UserAvatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Eye, EyeOff, Pencil } from "lucide-react"
+import { Edit2, Eye, EyeSlash } from "iconsax-react"
 import ProfileSectionCard from "./ProfileSectionCard"
 import { EditProfileDialog } from "./EditProfileDialog"
 import { useUpdateUser } from "@/hooks/query/useUser"
@@ -17,17 +17,17 @@ export function ProfileCard({ collaborator }: ProfileCardProps) {
   const updateUser = useUpdateUser()
 
   return (
-    <ProfileSectionCard className="relative flex flex-col items-center gap-3">
+    <ProfileSectionCard className="group relative flex flex-col items-center gap-4 p-6">
       <Button
         variant="ghost"
         size="icon"
-        className="absolute top-3 right-3 h-7 w-7"
+        className="absolute top-4 right-4 h-8 w-8 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
         onClick={() => setProfileOpen(true)}
       >
-        <Pencil className="h-3.5 w-3.5" />
+        <Edit2 size="18" variant="Outline" color="currentColor" />
       </Button>
 
-      <div className="h-24 w-24">
+      <div className="h-28 w-28">
         <UserAvatar
           imageUrl={collaborator.image_url}
           firstName={collaborator.first_name}
@@ -35,23 +35,23 @@ export function ProfileCard({ collaborator }: ProfileCardProps) {
         />
       </div>
 
-      <div className="space-y-1 text-center">
-        <h3 className="text-lg font-semibold">
+      <div className="space-y-1.5 text-center">
+        <h3 className="text-xl font-bold tracking-tight">
           {collaborator.first_name} {collaborator.last_name}
         </h3>
-        <p className="text-muted-foreground text-sm capitalize">
+        <p className="text-muted-foreground text-sm font-medium capitalize tracking-wide">
           {collaborator.system_role.toLowerCase()}
         </p>
       </div>
 
       <Badge
         variant={collaborator.is_public ? "default" : "secondary"}
-        className="gap-1 text-xs"
+        className="gap-1.5 px-3 py-1 text-xs font-semibold"
       >
         {collaborator.is_public ? (
-          <Eye className="h-3 w-3" />
+          <Eye size="14" variant="Bold" color="currentColor" />
         ) : (
-          <EyeOff className="h-3 w-3" />
+          <EyeSlash size="14" variant="Bold" color="currentColor" />
         )}
         {collaborator.is_public ? "Public Profile" : "Private Profile"}
       </Badge>

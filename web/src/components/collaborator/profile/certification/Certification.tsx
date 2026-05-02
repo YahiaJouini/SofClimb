@@ -13,6 +13,7 @@ import SectionHeader from "../SectionHeader"
 import StatBadge from "../StatBadge"
 import { CertificationDialog } from "./CertificationDialog"
 import CertificationItem from "./CertificationItem"
+import { Award } from "iconsax-react"
 
 export default function Certification() {
   const { data: items, isLoading, isError } = useCertifications()
@@ -41,7 +42,13 @@ export default function Certification() {
   }
 
   if (isError || !items) {
-    return <div className="p-6 text-sm text-red-500">Something went wrong</div>
+    return (
+      <ProfileSectionCard>
+        <div className="text-destructive p-6 text-sm font-medium">
+          Failed to load certifications.
+        </div>
+      </ProfileSectionCard>
+    )
   }
 
   return (
@@ -82,11 +89,16 @@ export default function Certification() {
 
       {/* LIST */}
       {items.length === 0 ? (
-        <div className="py-4 text-center text-sm text-zinc-500">
-          No certifications yet.
+        <div className="flex flex-col items-center justify-center gap-3 py-12 text-center">
+          <div className="bg-secondary text-muted-foreground flex size-12 items-center justify-center rounded-full">
+            <Award size="24" variant="Outline" color="currentColor" />
+          </div>
+          <p className="text-muted-foreground text-sm font-medium">
+            No certifications documented yet.
+          </p>
         </div>
       ) : (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-6 pt-2">
           {items.map((exp) => (
             <CertificationItem
               key={exp.id}
