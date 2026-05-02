@@ -6,37 +6,29 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-    /* --- Layout & Scaling --- */
     --radius: 0.75rem; 
     --topbar-height: 4rem;
     --main-padding: 2rem;
-
-    /* --- Light Mode Elevation (High Contrast Protocol) --- */
-    --background: 210 20% 94%;       /* Mist Base: Deep enough for white cards to pop */
-    --foreground: 224 71% 4%;        /* Deep Charcoal text */
-
-    --sidebar: 210 16% 97%;          /* Mid-shelf shelf */
-    --sidebar-foreground: 224 71% 4%;
-    --sidebar-border: 220 13% 88%;
-    
-    --card: 0 0% 100%;               /* Top shelf (Pure White) */
-    --card-foreground: 224 71% 4%;
+    --background: 220 16% 96%; 
+    --foreground: 220 40% 10%; 
+    --sidebar: 220 16% 94%;          
+    --sidebar-foreground: 220 40% 10%;
+    --sidebar-border: 220 14% 88%;
+    --card: 0 0% 100%;               
+    --card-foreground: 220 40% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 224 71% 4%;
-
-    /* Brand - Orange Group Identity */
+    --popover-foreground: 220 40% 10%;
     --primary: 24 100% 50%; 
     --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 92%;        
+    --secondary-foreground: 220 40% 10%;
 
-    --secondary: 220 14% 95%;        /* Recessed areas (Inputs / Toggle tracks) */
-    --secondary-foreground: 224 71% 4%;
+    --muted: 220 14% 92%;
+    --muted-foreground: 220 10% 45%;
 
-    --muted: 220 14% 95%;
-    --muted-foreground: 220 8% 40%;
-
-    --accent: 220 14% 95%;
-    --accent-foreground: 224 71% 4%;
+    --accent: 220 14% 92%;
+    --accent-foreground: 220 40% 10%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
@@ -45,18 +37,15 @@
     --success-foreground: 0 0% 100%;
 
     --warning: 38 92% 50%;
-    --warning-foreground: 224 71% 4%;
+    --warning-foreground: 220 40% 10%;
 
-    /* --- Precision Borders & Rings --- */
-    --border: 220 13% 89%;           
-    --input: 220 13% 89%;
-    --ring: 24 100% 50%;             /* Buttons keep brand accent */
+    --border: 220 14% 86%;           
+    --input: 220 14% 86%;
+    --ring: 24 100% 50%;             
     
-    /* Premium Input System: Charcoal Smoke */
-    --input-ring: 224 71% 4%;        
-    --input-ring-alpha: 0.08;        
+    --input-ring: 220 40% 10%;        
+    --input-ring-alpha: 0.1;        
 
-    /* Charting - Enterprise Palette */
     --chart-1: 24 100% 50%;
     --chart-2: 221 83% 53%;
     --chart-3: 142 71% 45%;
@@ -65,51 +54,45 @@
 }
 
 .dark {
-    /* --- Dark Mode Elevation (OLED-Safe Pitch) --- */
-    --background: 224 71% 2%;        
+    --background: 0 0% 0%;        
     --foreground: 210 20% 98%;
 
-    --sidebar: 224 71% 4%;           
+    --sidebar: 220 10% 2%;           
     --sidebar-foreground: 210 20% 90%;
-    --sidebar-border: 224 71% 10%;
-
-    --card: 224 71% 6%;              
+    --sidebar-border: 220 10% 8%;
+    --card: 220 10% 4%;              
     --card-foreground: 210 20% 98%;
 
-    --popover: 224 71% 8%;
+    --popover: 220 10% 5%;
     --popover-foreground: 210 20% 98%;
 
     --primary: 24 100% 50%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 224 71% 10%;        
+    --secondary: 220 10% 8%;         
     --secondary-foreground: 210 20% 98%;
 
-    --muted: 224 71% 10%;
+    --muted: 220 10% 8%;
     --muted-foreground: 215 20% 60%;
 
-    --accent: 224 71% 10%;
+    --accent: 220 10% 8%;
     --accent-foreground: 210 20% 98%;
 
+    --border: 220 10% 12%; 
+    --input: 220 10% 12%;
     --destructive: 0 62% 30%;
     --destructive-foreground: 210 20% 98%;
-
     --success: 142 60% 30%;
     --success-foreground: 210 20% 98%;
-
     --warning: 38 90% 48%;
-    --warning-foreground: 224 71% 2%;
-
-    --border: 224 71% 12%;
-    --input: 224 71% 12%;
+    --warning-foreground: 0 0% 0%;
     --ring: 24 100% 50%;
-
     --input-ring: 210 20% 98%;       
     --input-ring-alpha: 0.15;
 }
 
 @theme inline {
-    /* Radius Scaling - Nested Logic */
+    /* Radius Scaling */
     --radius-xs: calc(var(--radius) - 6px);
     --radius-sm: calc(var(--radius) - 4px);
     --radius-md: calc(var(--radius) - 2px);
@@ -149,11 +132,12 @@
     --spacing-topbar: var(--topbar-height);
     --spacing-main-pad: var(--main-padding);
     
-    /* Shadows - Layered Depth */
-    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
-    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
-    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -2px rgba(0,0,0,0.02);
-    --shadow-premium: 0 1px 3px rgba(0,0,0,0.05), 0 10px 20px -5px rgba(0,0,0,0.04);
+    /* Shadows - Layered Depth (Ambient + Directional) */
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.04), 0 2px 4px -1px rgba(0,0,0,0.03);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.04), 0 4px 6px -2px rgba(0,0,0,0.02);
+    /* The magic premium shadow: sharp ambient base + very soft, wide spread */
+    --shadow-premium: 0 1px 2px rgba(0,0,0,0.03), 0 8px 16px -4px rgba(0,0,0,0.04);
     --shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
 
@@ -161,15 +145,13 @@
     * {
         @apply border-border outline-ring/50;
     }
-
     body {
         @apply bg-background text-foreground antialiased font-sans;
     }
-
     button {
-        @apply cursor-pointer;
+        @apply cursor-pointer transition-transform duration-100 active:scale-[0.98];
     }
-
+    /* Autofill overrides */
     input:-webkit-autofill,
     input:-webkit-autofill:hover,
     input:-webkit-autofill:focus,
@@ -195,23 +177,20 @@
 }
 
 @layer components {
-    /* --- Refined Premium Form Control (Recessed Logic) --- */
     .form-control {
-        @apply flex w-full rounded-(--radius-md) border border-input bg-secondary/40;
+        @apply flex w-full rounded-(--radius-sm) border border-input bg-secondary;
         @apply px-4 py-2.5 text-sm text-foreground;
         @apply transition-all duration-200 ease-out;
 
-        /* Deep Gray Placeholder */
         @apply placeholder:text-muted-foreground/60;
 
-        /* "Linear" Charcoal Focus Protocol */
+        /* Linear-style focus */
         @apply focus-visible:outline-none;
         @apply focus-visible:border-[hsl(var(--input-ring))];
         @apply focus-visible:ring-4 focus-visible:ring-[hsl(var(--input-ring))]/[var(--input-ring-alpha)];
-        @apply focus-visible:bg-card; /* Pop to white on focus */
+        @apply focus-visible:bg-card; /* Pops to white when actively typing */
 
-        /* Subtle Hover */
-        @apply hover:border-[hsl(var(--input-ring))]/40;
+        @apply hover:border-[hsl(var(--input-ring))]/30;
     }
 
     textarea.form-control {
@@ -226,13 +205,13 @@
 
     /* --- Status Overrides --- */
     .form-control-error {
-        @apply border-destructive/70 bg-destructive/5;
+        @apply border-destructive/50 bg-destructive/5;
         @apply hover:border-destructive;
         @apply focus-visible:border-destructive focus-visible:ring-destructive/10;
     }
 
     .form-control-success {
-        @apply border-success/70 bg-success/5;
+        @apply border-success/50 bg-success/5;
         @apply hover:border-success;
         @apply focus-visible:border-success focus-visible:ring-success/10;
     }
@@ -243,7 +222,7 @@
     }
 
     .sidebar-link-active {
-        @apply bg-white dark:bg-white/10 shadow-sm border border-border rounded-md text-primary font-medium;
+        @apply bg-card dark:bg-white/10 shadow-sm border border-border rounded-md text-primary font-medium;
     }
 
     /* --- Control Groups --- */

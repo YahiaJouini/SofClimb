@@ -2,12 +2,12 @@ import { format } from "date-fns"
 import {
   Calendar,
   User,
-  FileText,
-  CheckCircle2,
-  AlertCircle,
+  DocumentText,
+  TickCircle,
+  Danger,
   Clock,
-  ArrowRight,
-} from "lucide-react"
+  ArrowRight2,
+} from "iconsax-react"
 import { BaseDialog } from "@/components/global/BaseDialog"
 import { Badge } from "@/components/ui/badge"
 import { APPLICATION_STATUS_VARIANT } from "@/config/constants"
@@ -65,11 +65,11 @@ export function ApplicationDetailsDialog({
           </div>
           <div className="bg-background text-primary flex h-10 w-10 items-center justify-center rounded-full border shadow-sm">
             {isAccepted ? (
-              <CheckCircle2 className="h-6 w-6 text-green-500" />
+              <TickCircle size="24" variant="Bold" className="text-green-500" />
             ) : isRejected ? (
-              <AlertCircle className="text-destructive h-6 w-6" />
+              <Danger size="24" variant="Bold" className="text-destructive" />
             ) : (
-              <Clock className="h-6 w-6" />
+              <Clock size="24" variant="Outline" color="currentColor" />
             )}
           </div>
         </div>
@@ -77,7 +77,7 @@ export function ApplicationDetailsDialog({
         {/* Project & Role Info */}
         <section className="space-y-4">
           <div className="flex items-center gap-2">
-            <FileText className="text-primary h-4 w-4" />
+            <DocumentText size="16" variant="Outline" color="currentColor" className="text-primary" />
             <h4 className="text-foreground text-xs font-bold tracking-widest uppercase">
               Position Information
             </h4>
@@ -93,7 +93,7 @@ export function ApplicationDetailsDialog({
               </p>
             </div>
             <div className="text-muted-foreground flex items-center gap-2">
-              <ArrowRight className="h-3 w-3" />
+              <ArrowRight2 size="12" variant="Outline" color="currentColor" />
               <div>
                 <p className="text-muted-foreground mb-1 text-[10px] font-bold tracking-widest uppercase">
                   Role
@@ -109,7 +109,7 @@ export function ApplicationDetailsDialog({
         {/* Timeline */}
         <section className="space-y-4">
           <div className="flex items-center gap-2">
-            <Calendar className="text-primary h-4 w-4" />
+            <Calendar size="16" variant="Outline" color="currentColor" className="text-primary" />
             <h4 className="text-foreground text-xs font-bold tracking-widest uppercase">
               Application Timeline
             </h4>
@@ -137,7 +137,7 @@ export function ApplicationDetailsDialog({
         {isReviewed && (
           <section className="space-y-4 border-t pt-2">
             <div className="flex items-center gap-2">
-              <User className="text-primary h-4 w-4" />
+              <User size="16" variant="Outline" color="currentColor" className="text-primary" />
               <h4 className="text-foreground text-xs font-bold tracking-widest uppercase">
                 Review Feedback
               </h4>

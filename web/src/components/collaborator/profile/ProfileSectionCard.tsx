@@ -9,7 +9,7 @@ export default function ProfileSectionCard({
   return (
     <div
       className={cn(
-        "bg-card text-card-foreground rounded-md border p-6 shadow-sm",
+        "main-card text-card-foreground rounded-md border p-6 shadow-sm",
         className,
       )}
       {...props}

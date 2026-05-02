@@ -2,13 +2,12 @@ import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "react-hot-toast"
-import { Briefcase } from "lucide-react"
+import { Briefcase } from "iconsax-react"
 
 import { BaseDialog } from "@/components/global/BaseDialog"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
 import InputField from "@/components/global/InputField"
 import DatePickerField from "@/components/global/DatePickerField"
-import { FormSectionDivider } from "@/components/global/FormSectionDivider"
 import {
   Form,
   FormControl,
@@ -28,6 +27,8 @@ import type { ProjectCreate, ProjectUpdate } from "@/types/hr/project"
 import type { CollaboratorTiny } from "@/types/collaborator"
 import type { Project } from "@/types/project"
 import { CollaboratorSelect } from "./CollaboratorSelect"
+
+const FORM_ID = "project-form"
 
 export function ProjectDialog(
   props: ActionDialogProps<ProjectCreate, ProjectUpdate, Project>,
@@ -88,107 +89,107 @@ export function ProjectDialog(
           ? "Update project details."
           : "Define a new internal project and assign a project lead."
       }
+      footer={
+        <DialogFormActions
+          formId={FORM_ID}
+          submitText={isUpdate ? "Save Changes" : "Create Project"}
+          disabled={form.formState.isSubmitting}
+          loading={form.formState.isSubmitting}
+          onCancel={() => onOpenChange(false)}
+        />
+      }
     >
       <Form {...form}>
         <form
+          id={FORM_ID}
           onSubmit={form.handleSubmit(handleSubmit, () => {
             toast.error("Please fill the form correctly", {})
           })}
-          className="flex max-h-[80vh] flex-col overflow-hidden"
+          className="flex flex-col gap-6"
         >
-          <div className="flex-1 overflow-x-hidden overflow-y-auto pr-2 pb-2">
-            <div className="flex flex-col gap-4">
-              <FormField
-                control={form.control}
-                name="name"
-                render={({ field, fieldState }) => (
-                  <InputField
-                    {...field}
-                    label="Project Name"
-                    placeholder="e.g. Billing System Migration"
-                    icon={<Briefcase className="h-5 w-5" />}
-                    hasError={!!fieldState.error}
-                  />
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="description"
-                render={({ field, fieldState }) => (
-                  <InputField
-                    {...field}
-                    value={field.value ?? ""}
-                    label="Description"
-                    placeholder="Brief description of the project scope"
-                    hasError={!!fieldState.error}
-                  />
-                )}
-              />
-
-              <FormSectionDivider title="Duration & Lead" />
-
-              <div className="grid grid-cols-2 gap-4">
-                <FormField
-                  control={form.control}
-                  name="start_date"
-                  render={({ field, fieldState }) => (
-                    <DatePickerField
-                      value={field.value}
-                      onChange={field.onChange}
-                      onBlur={field.onBlur}
-                      label="Start Date"
-                      hasError={!!fieldState.error}
-                    />
-                  )}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <FormField
+              control={form.control}
+              name="name"
+              render={({ field, fieldState }) => (
+                <InputField
+                  {...field}
+                  label="Project Name"
+                  placeholder="e.g. Billing System Migration"
+                  icon={<Briefcase size="18" variant="Outline" color="currentColor" />}
+                  hasError={!!fieldState.error}
                 />
+              )}
+            />
 
-                <FormField
-                  control={form.control}
-                  name="end_date"
-                  render={({ field, fieldState }) => (
-                    <DatePickerField
-                      value={field.value ?? ""}
-                      onChange={field.onChange}
-                      onBlur={field.onBlur}
-                      label="End Date (Optional)"
-                      hasError={!!fieldState.error}
-                      disabledDates={(date) => {
-                        const start = form.getValues("start_date")
-                        return start ? date < new Date(start) : false
+            <FormField
+              control={form.control}
+              name="lead_id"
+              render={({ field }) => (
+                <FormItem className="flex flex-col gap-1.5 space-y-0">
+                  <FormLabel>Project Lead *</FormLabel>
+                  <FormControl>
+                    <CollaboratorSelect
+                      value={selectedLead}
+                      onChange={(collab) => {
+                        setSelectedLead(collab)
+                        field.onChange(collab?.id ?? "")
                       }}
                     />
-                  )}
-                />
-              </div>
-
-              <FormField
-                control={form.control}
-                name="lead_id"
-                render={({ field }) => (
-                  <FormItem className="flex flex-col gap-1.5 space-y-0">
-                    <FormLabel>Project Lead *</FormLabel>
-                    <FormControl>
-                      <CollaboratorSelect
-                        value={selectedLead}
-                        onChange={(collab) => {
-                          setSelectedLead(collab)
-                          field.onChange(collab?.id ?? "")
-                        }}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
           </div>
 
-          <DialogFormActions
-            submitText={isUpdate ? "Save Changes" : "Create Project"}
-            disabled={form.formState.isSubmitting}
-            loading={form.formState.isSubmitting}
-            onCancel={() => onOpenChange(false)}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <FormField
+              control={form.control}
+              name="start_date"
+              render={({ field, fieldState }) => (
+                <DatePickerField
+                  value={field.value}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  label="Start Date"
+                  hasError={!!fieldState.error}
+                />
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="end_date"
+              render={({ field, fieldState }) => (
+                <DatePickerField
+                  value={field.value ?? ""}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  label="End Date (Optional)"
+                  hasError={!!fieldState.error}
+                  disabledDates={(date) => {
+                    const start = form.getValues("start_date")
+                    return start ? date < new Date(start) : false
+                  }}
+                />
+              )}
+            />
+          </div>
+
+          <FormField
+            control={form.control}
+            name="description"
+            render={({ field, fieldState }) => (
+              <InputField
+                {...field}
+                value={field.value ?? ""}
+                label="Description"
+                placeholder="Brief description of the project scope"
+                isTextArea
+                hasError={!!fieldState.error}
+              />
+            )}
           />
         </form>
       </Form>
