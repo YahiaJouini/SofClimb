@@ -40,14 +40,13 @@ import {
   APPLICATION_STATUS_ORDER,
 } from "@/config/constants"
 import type { Collaborator } from "@/types/collaborator"
+import type { BaseDialogProps } from "@/types/dialog"
 
 type ApplicationsDialogProps = {
-  open: boolean
-  onOpenChange: (open: boolean) => void
   roleId: number
   roleTitle: string
   projectId: Project["id"]
-}
+} & BaseDialogProps
 
 export function ApplicationsDialog({
   open,

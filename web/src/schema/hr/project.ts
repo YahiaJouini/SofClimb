@@ -5,7 +5,7 @@ export const ProjectSchema = z.object({
   description: z.string().optional(),
   start_date: z.string().nonempty({ message: "Start date is required" }),
   end_date: z.string().optional(),
-  lead_id: z.string().uuid("A project lead is required"),
+  lead_id: z.uuid("A project lead is required"),
 })
 
 export type ProjectType = z.infer<typeof ProjectSchema>

@@ -22,7 +22,7 @@ async def get_project_service(
     return HRProjectService(db)
 
 
-@router.post("", response_model=ResponseSchema[ProjectOut], status_code=201)
+@router.post("/", response_model=ResponseSchema[ProjectOut], status_code=201)
 async def create_project(
     payload: ProjectCreate,
     claims: Claims = Depends(require_auth()),
@@ -32,7 +32,7 @@ async def create_project(
     return ResponseSchema(data=project, message="Project created successfully")
 
 
-@router.get("", response_model=ResponseSchema[PaginatedResponse[ProjectOut]])
+@router.get("/", response_model=ResponseSchema[PaginatedResponse[ProjectOut]])
 async def list_projects(
     params: Params = Depends(),
     search: str | None = Query(None),
