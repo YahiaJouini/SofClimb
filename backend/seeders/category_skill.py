@@ -12,8 +12,6 @@ if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
 try:
-    import uuid
-
     from sqlalchemy import delete
     from sqlalchemy.future import select
 

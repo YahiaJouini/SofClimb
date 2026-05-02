@@ -57,13 +57,8 @@ class SkillService:
         raw_page = await paginate(self.db, query=query, params=params)
         return self._map_to_strict_page(raw_page)
 
-    # ------------------------------------------------------------------
-    # Private mappers
-    # ------------------------------------------------------------------
-
     def _map_to_strict_page(self, raw_page: Any) -> PaginatedResponse[SkillOut]:
-        """Maps dynamic ORM pagination into a strict Pydantic generic."""
-        items = []
+        items: list[SkillOut] = []
         for skill in raw_page.items:
             items.append(
                 SkillOut(
@@ -75,7 +70,6 @@ class SkillService:
                 )
             )
 
-        # Pyright sees this perfectly because PaginatedResponse is statically defined.
         return PaginatedResponse[SkillOut](
             items=items,
             total=raw_page.total,
