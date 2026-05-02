@@ -1,16 +1,12 @@
 import { Separator } from "@/components/ui/separator"
 
-interface FormSectionDividerProps {
+type Props = {
   title?: string
   description?: string
   className?: string
 }
 
-export function FormSectionDivider({
-  title,
-  description,
-  className,
-}: FormSectionDividerProps) {
+export function FormSectionDivider({ title, description, className }: Props) {
   return (
     <div className={`flex flex-col gap-1.5 py-1 ${className || ""}`}>
       <Separator className="bg-border" />

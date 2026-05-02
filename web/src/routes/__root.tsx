@@ -22,7 +22,9 @@ export const Route = createRootRoute({
   component: () => (
     <QueryProvider>
       <TooltipProvider>
-        <Outlet />
+        <div className="bg-background min-h-screen w-full">
+          <Outlet />
+        </div>
       </TooltipProvider>
       <Toaster
         position="top-center"

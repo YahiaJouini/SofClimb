@@ -1,4 +1,4 @@
-import { Calendar } from "@/components/ui/calendar"
+import { Calendar as CalendarComponent } from "@/components/ui/calendar"
 import {
   FormControl,
   FormItem,
@@ -12,10 +12,10 @@ import {
 } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
 import { format } from "date-fns"
-import { Calendar as CalendarIcon } from "lucide-react"
+import { Calendar as CalendarIcon } from "iconsax-react"
 
 type DatePickerFieldProps = {
-  value: string // ISO string — keeps schema/types consistent
+  value: string
   onChange: (val: string) => void
   onBlur: () => void
   label?: string
@@ -47,8 +47,7 @@ const DatePickerField = ({
   return (
     <FormItem className="flex w-full flex-col gap-1.5 space-y-0">
       {label && (
-        // CSS :has([aria-invalid="true"]) automatically colours this red — no conditional needed
-        <FormLabel className="text-sm font-medium">
+        <FormLabel className="text-foreground text-sm font-medium">
           {label}
         </FormLabel>
       )}
@@ -61,20 +60,23 @@ const DatePickerField = ({
               disabled={disabled}
               aria-invalid={hasError}
               className={cn(
-                "form-control relative flex items-center justify-start pl-9 text-left font-normal cursor-pointer",
-                !selected && "text-muted-foreground",
+                "form-control relative flex cursor-pointer items-center justify-start pl-10 text-left font-normal",
+                hasError && "form-control-error",
+                !selected && "text-muted-foreground/60",
+                selected && "text-foreground",
                 className,
               )}
             >
-              <div className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 flex -translate-y-1/2 items-center justify-center [&>svg]:size-4">
-                <CalendarIcon />
+              <div className="text-muted-foreground pointer-events-none absolute top-1/2 left-3.5 flex -translate-y-1/2 items-center justify-center transition-colors [&>svg]:size-5">
+                <CalendarIcon variant="Outline" color="currentColor" />
               </div>
               {selected ? format(selected, "PPP") : placeholder}
             </button>
           </PopoverTrigger>
 
-          <PopoverContent className="w-auto p-0" align="start">
-            <Calendar
+          {/* Removed the inline width style. Restored w-auto so the calendar sets the size. */}
+          <PopoverContent align="start" className="w-auto p-0">
+            <CalendarComponent
               mode="single"
               selected={selected}
               onSelect={handleSelect}
@@ -85,10 +87,10 @@ const DatePickerField = ({
         </Popover>
       </FormControl>
 
-      {/* Normal document flow — was incorrectly absolute-positioned before */}
       {hasError && <FormMessage />}
     </FormItem>
   )
 }
 
 export default DatePickerField
+

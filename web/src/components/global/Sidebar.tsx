@@ -38,7 +38,7 @@ export function Sidebar() {
   if (!user) return null
 
   return (
-    <ShadcnSidebar collapsible="icon">
+    <ShadcnSidebar className="bg-sidebar" collapsible="icon">
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
