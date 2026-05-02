@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from typing import Any
+import uuid
 
 from fastapi_pagination import Params
 from fastapi_pagination.ext.sqlalchemy import paginate
@@ -8,13 +9,23 @@ from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import joinedload
 
+from fastapi import HTTPException, status
+from sqlalchemy.orm import selectinload
+from app.database.models.collaborator import CollaboratorSkill
+from app.schemas.collaborator.certification import CertificationOut
+from app.schemas.collaborator.collaborator import ManagerOut
+from app.schemas.collaborator.education import EducationOut
+from app.schemas.collaborator.work_experience import WorkExperienceOut
+from app.schemas.hr.collaborator import CollaboratorProfileOut
+from app.schemas.collaborator.skill import CollaboratorSkillOut, CategoryOut
+from app.database.models.skill import Skill
 from app.database.models.collaborator import Collaborator
 from app.database.models.user import User
 from app.schemas.hr.collaborator import CollaboratorTinyOut
 from app.schemas.pagination import PaginatedResponse
 
 
-class CollaboratorService:
+class CollaboratorManagementService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
@@ -26,11 +37,11 @@ class CollaboratorService:
         # Always join User since we need it for ordering and searching
         stmt = (
             select(Collaborator)
+            .join(Collaborator.user)
             .options(
                 joinedload(Collaborator.user),
                 joinedload(Collaborator.current_position),
             )
-            .join(Collaborator.user)
         )
 
         if query:
@@ -44,20 +55,13 @@ class CollaboratorService:
 
         stmt = stmt.order_by(User.first_name.asc())
 
-        # FIX: explicitly pass query=stmt to prevent Pyright overload issues
-        raw_page = await paginate(self.db, query=stmt, params=params)
+        raw_page = await paginate(self.db, stmt, params=params)
         return self._map_to_strict_page(raw_page)
 
     async def get_collaborator_profile(
         self,
         collaborator_id: uuid.UUID,
     ) -> CollaboratorProfileOut:
-        from fastapi import HTTPException, status
-        from sqlalchemy.orm import selectinload
-        from app.database.models.collaborator import CollaboratorSkill
-        from app.schemas.hr.collaborator import CollaboratorProfileOut
-        from app.schemas.collaborator.skill import CollaboratorSkillOut, CategoryOut
-        from app.database.models.skill import Skill
 
         stmt = (
             select(Collaborator)
@@ -67,7 +71,9 @@ class CollaboratorService:
                 joinedload(Collaborator.manager),
                 joinedload(Collaborator.contact_info),
                 selectinload(Collaborator.skills).joinedload(CollaboratorSkill.skill),
-                selectinload(Collaborator.skills).joinedload(CollaboratorSkill.skill).joinedload(Skill.category),
+                selectinload(Collaborator.skills)
+                .joinedload(CollaboratorSkill.skill)
+                .joinedload(Skill.category),
                 selectinload(Collaborator.work_experiences),
                 selectinload(Collaborator.educations),
                 selectinload(Collaborator.certifications),
@@ -84,33 +90,30 @@ class CollaboratorService:
             )
 
         user = collab.user
-        manager_out = None
-        if collab.manager:
-            manager_out = {
-                "first_name": collab.manager.first_name,
-                "last_name": collab.manager.last_name,
-                "image_url": collab.manager.image_url,
-            }
-
+        manager_out = ManagerOut.model_validate(collab.manager)
         contact_info = collab.contact_info
-        
-        # Manually map skills because of the nested structure
-        mapped_skills = []
-        for cs in collab.skills:
-            if not cs.skill: continue
-            mapped_skills.append(
-                CollaboratorSkillOut(
-                    id=cs.skill.id,
-                    slug=cs.skill.slug,
-                    name=cs.skill.name,
-                    category=CategoryOut(
-                        id=cs.skill.category.id,
-                        name=cs.skill.category.name,
-                        slug=cs.skill.category.slug,
-                    ),
-                    proficiency_level=cs.proficiency_level,
-                )
+
+        mapped_skills = [
+            CollaboratorSkillOut(
+                id=cs.skill.id,
+                slug=cs.skill.slug,
+                name=cs.skill.name,
+                category=CategoryOut.model_validate(cs.skill.category),
+                proficiency_level=cs.proficiency_level,
             )
+            for cs in collab.skills
+            if cs.skill
+        ]
+
+        experiences = [
+            WorkExperienceOut.model_validate(exp) for exp in collab.work_experiences
+        ]
+
+        educations = [EducationOut.model_validate(ed) for ed in collab.educations]
+
+        certifications = [
+            CertificationOut.model_validate(cert) for cert in collab.certifications
+        ]
 
         return CollaboratorProfileOut(
             id=collab.id,
@@ -132,11 +135,13 @@ class CollaboratorService:
             street=contact_info.street if contact_info else None,
             city=contact_info.city if contact_info else None,
             country=contact_info.country if contact_info else None,
-            current_position_title=collab.current_position.title if collab.current_position else None,
+            current_position_title=collab.current_position.title
+            if collab.current_position
+            else None,
             skills=mapped_skills,
-            work_experiences=collab.work_experiences,
-            educations=collab.educations,
-            certifications=collab.certifications,
+            work_experiences=experiences,
+            educations=educations,
+            certifications=certifications,
         )
 
     # ------------------------------------------------------------------
@@ -146,7 +151,7 @@ class CollaboratorService:
     def _map_to_strict_page(
         self, raw_page: Any
     ) -> PaginatedResponse[CollaboratorTinyOut]:
-        items = []
+        items: list[CollaboratorTinyOut] = []
         for collab in raw_page.items:
             user = collab.user
             position_title = (

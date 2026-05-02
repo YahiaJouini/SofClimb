@@ -68,15 +68,19 @@ class ApplicationReviewRequest(BaseModel):
     """
 
     status: Literal[
-        "REVIEWING",
-        "INTERVIEWING",
-        "OFFER_EXTENDED",
-        "ACCEPTED",
-        "REJECTED",
+        ApplicationStatus.REVIEWING,
+        ApplicationStatus.INTERVIEWING,
+        ApplicationStatus.OFFER_EXTENDED,
+        ApplicationStatus.ACCEPTED,
+        ApplicationStatus.REJECTED,
     ]
     rejection_category: RejectionCategory | None = None
     internal_notes: str | None = None
 
     def model_post_init(self, __context: object) -> None:
-        if self.status == "REJECTED" and self.rejection_category is None:
+        # Comparison must use the Enum member, not the raw string "REJECTED"
+        if (
+            self.status == ApplicationStatus.REJECTED
+            and self.rejection_category is None
+        ):
             raise ValueError("rejection_category is required when status is REJECTED")

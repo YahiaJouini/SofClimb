@@ -4,13 +4,6 @@ import sys
 import random
 from datetime import date, timedelta
 
-# ── sys.path setup MUST be before any app.* imports ──────────────────
-current_dir = os.path.dirname(os.path.abspath(__file__))  # Gets /backend/seeders
-project_root = os.path.dirname(current_dir)  # Gets /backend
-
-if project_root not in sys.path:
-    sys.path.insert(0, project_root)
-
 from sqlalchemy.future import select
 from faker import Faker
 
@@ -33,7 +26,16 @@ from seeders.seeder_data import (
     get_random_avatar,
 )
 
+# ── sys.path setup MUST be before any app.* imports ──────────────────
+current_dir = os.path.dirname(os.path.abspath(__file__))  # Gets /backend/seeders
+project_root = os.path.dirname(current_dir)  # Gets /backend
+
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
+
+
 fake = Faker()
+
 
 async def seed_users() -> None:
     async with SessionLocal() as session:
@@ -84,7 +86,9 @@ async def seed_users() -> None:
                 session.add(hr_user)
                 await session.flush()
             else:
-                print("HR User already exists (likely created by category_skill seeder).")
+                print(
+                    "HR User already exists (likely created by category_skill seeder)."
+                )
 
             # Check HR profile
             result_profile = await session.execute(select(HR).where(HR.id == HR_UUID))
@@ -103,18 +107,20 @@ async def seed_users() -> None:
             stmt = select(Skill).limit(50)
             result = await session.execute(stmt)
             available_skills = result.scalars().all()
-            
+
             for i, collab_id in enumerate(COLLABORATOR_UUIDS):
-                collab_email = f"collaborator{i+1}@sofrecom.com"
+                collab_email = f"collaborator{i + 1}@sofrecom.com"
                 result = await session.execute(select(User).where(User.id == collab_id))
                 existing_collab = result.scalar_one_or_none()
-                
+
                 if not existing_collab:
-                    print(f"Creating COLLABORATOR {i+1}...")
+                    print(f"Creating COLLABORATOR {i + 1}...")
                     is_male = random.choice([True, False])
-                    first_name = fake.first_name_male() if is_male else fake.first_name_female()
+                    first_name = (
+                        fake.first_name_male() if is_male else fake.first_name_female()
+                    )
                     last_name = fake.last_name()
-                    
+
                     collab_user = User(
                         id=collab_id,
                         first_name=first_name,
@@ -157,7 +163,14 @@ async def seed_users() -> None:
                     education = Education(
                         collaborator_id=collab_id,
                         institution=fake.company() + " University",
-                        degree="Master's in " + random.choice(["Computer Science", "Software Engineering", "Information Technology"]),
+                        degree="Master's in "
+                        + random.choice(
+                            [
+                                "Computer Science",
+                                "Software Engineering",
+                                "Information Technology",
+                            ]
+                        ),
                         start_date=date(2015, 9, 1),
                         end_date=date(2017, 6, 30),
                         is_current=False,
@@ -194,8 +207,16 @@ async def seed_users() -> None:
                     if random.random() > 0.3:
                         cert = Certification(
                             collaborator_id=collab_id,
-                            title=random.choice(["AWS Certified Solutions Architect", "GCP Professional Cloud Architect", "CKA: Certified Kubernetes Administrator"]),
-                            issuer=random.choice(["Amazon Web Services", "Google Cloud", "CNCF"]),
+                            title=random.choice(
+                                [
+                                    "AWS Certified Solutions Architect",
+                                    "GCP Professional Cloud Architect",
+                                    "CKA: Certified Kubernetes Administrator",
+                                ]
+                            ),
+                            issuer=random.choice(
+                                ["Amazon Web Services", "Google Cloud", "CNCF"]
+                            ),
                             issue_date=date(2022, 5, 15),
                             expiration_date=None,
                             credential_url=fake.url(),
@@ -222,8 +243,10 @@ async def seed_users() -> None:
                     # ---------------------------------------------------------
                     if available_skills:
                         num_skills = random.randint(5, 15)
-                        selected_skills = random.sample(available_skills, min(num_skills, len(available_skills)))
-                        
+                        selected_skills = random.sample(
+                            available_skills, min(num_skills, len(available_skills))
+                        )
+
                         collab_skills = []
                         for skill in selected_skills:
                             prof_level = random.randint(1, 5)
@@ -236,14 +259,16 @@ async def seed_users() -> None:
                             )
 
                         session.add_all(collab_skills)
-                        print(f"Assigned {len(collab_skills)} skills to Collaborator {i+1}.")
+                        print(
+                            f"Assigned {len(collab_skills)} skills to Collaborator {i + 1}."
+                        )
                     else:
                         print(
                             "No skills found in database. "
                             "Make sure to run category_skill seeder first!"
                         )
                 else:
-                    print(f"COLLABORATOR {i+1} already exists, skipping.")
+                    print(f"COLLABORATOR {i + 1} already exists, skipping.")
 
             # Commit transaction
             await session.commit()

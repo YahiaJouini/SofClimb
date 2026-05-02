@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends
 from fastapi_pagination import Params
 from sqlalchemy.ext.asyncio import AsyncSession
 

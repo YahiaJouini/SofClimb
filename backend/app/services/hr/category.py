@@ -15,7 +15,7 @@ from app.schemas.hr.category import CategoryCreate, CategoryOut, CategoryUpdate
 from app.schemas.pagination import PaginatedResponse
 
 
-class CategoryManagement:
+class CategoryManagementService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
@@ -41,7 +41,8 @@ class CategoryManagement:
                 detail="Parent category not found.",
             )
 
-    async def get_admin_categories(
+    # TODO! this needs to be changed! the ui ux on the frontned is terrible
+    async def get_categories(
         self, params: Params, search: str | None = None
     ) -> PaginatedResponse[CategoryOut]:
         ParentCategory = aliased(Category)
@@ -134,7 +135,7 @@ class CategoryManagement:
 
     def _map_to_strict_page(self, raw_page: Any) -> PaginatedResponse[CategoryOut]:
         """Maps dynamic SQLAlchemy Row pagination into a strict Pydantic generic."""
-        items = []
+        items: list[CategoryOut] = []
         for row in raw_page.items:
             items.append(
                 CategoryOut(

@@ -30,3 +30,5 @@ htmlcov/
 # Logs
 *.log
 log.txt
+
+app/test.py
