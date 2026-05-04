@@ -7,6 +7,8 @@ import {
 import { useAuthStore } from "@/store/auth"
 import { Sidebar } from "@/components/global/Sidebar"
 import { UserMenu } from "@/components/global/UserMenu"
+import { ThemeToggle } from "@/components/global/ThemeToggle"
+import { NotificationsDropdown } from "@/components/global/NotificationsDropdown"
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 
 export const Route = createFileRoute("/_protected")({
@@ -39,7 +41,11 @@ export const Route = createFileRoute("/_protected")({
                 </h1>
               </div>
 
-              <UserMenu />
+              <div className="flex items-center gap-2">
+                <ThemeToggle />
+                <NotificationsDropdown />
+                <UserMenu />
+              </div>
             </header>
 
             {/* Page content */}

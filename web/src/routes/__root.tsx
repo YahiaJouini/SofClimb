@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 import { initAuth } from "@/lib/initAuth"
 import QueryProvider from "@/lib/queryClient"
 import { useAuthStore } from "@/store/auth"
+import { ThemeProvider } from "@/components/theme-provider"
 import { createRootRoute, Outlet } from "@tanstack/react-router"
 
 export const Route = createRootRoute({
@@ -20,39 +21,46 @@ export const Route = createRootRoute({
     </div>
   ),
   component: () => (
-    <QueryProvider>
-      <TooltipProvider>
-        <div className="bg-background min-h-screen w-full">
-          <Outlet />
-        </div>
-      </TooltipProvider>
-      <Toaster
-        position="top-center"
-        gutter={12}
-        toastOptions={{
-          duration: 4000,
-          className:
-            "bg-card/90 backdrop-blur-xl border border-border/60 text-foreground shadow-2xl rounded-xl p-4 text-base font-medium antialiased max-w-md",
-          success: {
-            iconTheme: {
-              primary: "#10b981",
-              secondary: "#ffffff",
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="system"
+      enableSystem
+      disableTransitionOnChange
+    >
+      <QueryProvider>
+        <TooltipProvider>
+          <div className="bg-background min-h-screen w-full">
+            <Outlet />
+          </div>
+        </TooltipProvider>
+        <Toaster
+          position="top-center"
+          gutter={12}
+          toastOptions={{
+            duration: 4000,
+            className:
+              "bg-card/90 backdrop-blur-xl border border-border/60 text-foreground shadow-2xl rounded-xl p-4 text-base font-medium antialiased max-w-md",
+            success: {
+              iconTheme: {
+                primary: "#10b981",
+                secondary: "#ffffff",
+              },
             },
-          },
-          error: {
-            iconTheme: {
-              primary: "#f43f5e",
-              secondary: "#ffffff",
+            error: {
+              iconTheme: {
+                primary: "#f43f5e",
+                secondary: "#ffffff",
+              },
             },
-          },
-          loading: {
-            iconTheme: {
-              primary: "#f59e0b",
-              secondary: "rgba(245, 158, 11, 0.2)",
+            loading: {
+              iconTheme: {
+                primary: "#f59e0b",
+                secondary: "rgba(245, 158, 11, 0.2)",
+              },
             },
-          },
-        }}
-      />
-    </QueryProvider>
+          }}
+        />
+      </QueryProvider>
+    </ThemeProvider>
   ),
 })
