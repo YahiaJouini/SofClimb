@@ -33,7 +33,7 @@ export function MyApplicationsContent({ search, onPageChange }: Props) {
   const isEmpty = applications.length === 0
 
   return (
-    <div className="h-content-area flex flex-col">
+    <div className="min-h-content-area flex flex-col">
       {/* Header */}
       <div className="mb-6">
         <div>

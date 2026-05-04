@@ -29,7 +29,7 @@ export function MarketplaceDetailContent({ projectId }: Props) {
 
   if (isLoading) {
     return (
-      <div className="h-content-area flex w-full flex-col items-center justify-center">
+      <div className="min-h-content-area flex w-full flex-col items-center justify-center">
         <Loader />
       </div>
     )
@@ -64,7 +64,7 @@ export function MarketplaceDetailContent({ projectId }: Props) {
   }
 
   return (
-    <div className="h-content-area custom-scrollbar flex flex-col gap-6 overflow-y-auto p-6 pr-2">
+    <div className="min-h-content-area custom-scrollbar flex flex-col gap-6 p-6 pr-2">
       {/* Back + Title */}
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div className="flex items-center gap-4">

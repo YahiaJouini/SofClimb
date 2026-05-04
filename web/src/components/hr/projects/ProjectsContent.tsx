@@ -42,7 +42,7 @@ export function ProjectsContent({ search, onSearchChange }: Props) {
   const isEmpty = projects.length === 0 && !search.search
 
   return (
-    <div className="h-content-area flex flex-col">
+    <div className="min-h-content-area flex flex-col">
       <PageHeader
         title="Strategy & Projects"
         description="Design organizational structures, manage lifecycles, and architect precise roles for strategic initiatives."

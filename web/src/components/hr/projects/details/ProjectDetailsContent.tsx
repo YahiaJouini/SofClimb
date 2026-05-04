@@ -44,7 +44,7 @@ export function ProjectDetailsContent({ projectId }: Props) {
 
   if (isLoading) {
     return (
-      <div className="h-content-area flex w-full flex-col items-center justify-center">
+      <div className="min-h-content-area flex w-full flex-col items-center justify-center">
         <Loader />
       </div>
     )
@@ -60,7 +60,7 @@ export function ProjectDetailsContent({ projectId }: Props) {
       : 0
 
   return (
-    <div className="h-content-area custom-scrollbar flex flex-col overflow-y-auto p-6 pr-2">
+    <div className="min-h-content-area custom-scrollbar flex flex-col p-6 pr-2">
       <PageHeader
         title={project.name}
         showBack={true}

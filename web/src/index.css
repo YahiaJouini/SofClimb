@@ -6,22 +6,22 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-    --radius: 0.75rem; 
+    --radius: 0.75rem;
     --topbar-height: 4rem;
     --main-padding: 2rem;
-    --background: 220 16% 96%; 
-    --foreground: 220 40% 10%; 
-    --sidebar: 220 16% 94%;          
+    --background: 220 16% 98%;
+    --foreground: 220 40% 10%;
+    --sidebar: 220 16% 94%;
     --sidebar-foreground: 220 40% 10%;
     --sidebar-border: 220 14% 88%;
-    --card: 0 0% 100%;               
+    --card: 0 0% 100%;
     --card-foreground: 220 40% 10%;
 
     --popover: 0 0% 100%;
     --popover-foreground: 220 40% 10%;
-    --primary: 24 100% 50%; 
+    --primary: 24 100% 50%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 220 14% 92%;        
+    --secondary: 220 14% 92%;
     --secondary-foreground: 220 40% 10%;
 
     --muted: 220 14% 92%;
@@ -39,12 +39,12 @@
     --warning: 38 92% 50%;
     --warning-foreground: 220 40% 10%;
 
-    --border: 220 14% 86%;           
+    --border: 220 14% 86%;
     --input: 220 14% 86%;
-    --ring: 24 100% 50%;             
-    
-    --input-ring: 220 40% 10%;        
-    --input-ring-alpha: 0.1;        
+    --ring: 24 100% 50%;
+
+    --input-ring: 220 40% 10%;
+    --input-ring-alpha: 0.1;
 
     --chart-1: 24 100% 50%;
     --chart-2: 221 83% 53%;
@@ -54,13 +54,13 @@
 }
 
 .dark {
-    --background: 0 0% 0%;        
+    --background: 0 0% 0%;
     --foreground: 210 20% 98%;
 
-    --sidebar: 220 10% 2%;           
+    --sidebar: 220 10% 2%;
     --sidebar-foreground: 210 20% 90%;
     --sidebar-border: 220 10% 8%;
-    --card: 220 10% 4%;              
+    --card: 220 10% 4%;
     --card-foreground: 210 20% 98%;
 
     --popover: 220 10% 5%;
@@ -69,7 +69,7 @@
     --primary: 24 100% 50%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 10% 8%;         
+    --secondary: 220 10% 8%;
     --secondary-foreground: 210 20% 98%;
 
     --muted: 220 10% 8%;
@@ -78,7 +78,7 @@
     --accent: 220 10% 8%;
     --accent-foreground: 210 20% 98%;
 
-    --border: 220 10% 12%; 
+    --border: 220 10% 12%;
     --input: 220 10% 12%;
     --destructive: 0 62% 30%;
     --destructive-foreground: 210 20% 98%;
@@ -87,7 +87,7 @@
     --warning: 38 90% 48%;
     --warning-foreground: 0 0% 0%;
     --ring: 24 100% 50%;
-    --input-ring: 210 20% 98%;       
+    --input-ring: 210 20% 98%;
     --input-ring-alpha: 0.15;
 }
 
@@ -131,13 +131,13 @@
     /* Spacing Overrides */
     --spacing-topbar: var(--topbar-height);
     --spacing-main-pad: var(--main-padding);
-    
+
     /* Shadows - Layered Depth (Ambient + Directional) */
-    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
-    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.04), 0 2px 4px -1px rgba(0,0,0,0.03);
-    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.04), 0 4px 6px -2px rgba(0,0,0,0.02);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
     /* The magic premium shadow: sharp ambient base + very soft, wide spread */
-    --shadow-premium: 0 1px 2px rgba(0,0,0,0.03), 0 8px 16px -4px rgba(0,0,0,0.04);
+    --shadow-premium: 0 1px 2px rgba(0, 0, 0, 0.03), 0 8px 16px -4px rgba(0, 0, 0, 0.04);
     --shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
 
@@ -145,12 +145,19 @@
     * {
         @apply border-border outline-ring/50;
     }
+
     body {
         @apply bg-background text-foreground antialiased font-sans;
     }
+
     button {
         @apply cursor-pointer transition-transform duration-100 active:scale-[0.98];
     }
+
+    button:not([class]) {
+        @apply inline-flex items-center justify-center rounded-(--radius-md) bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm hover:opacity-90;
+    }
+
     /* Autofill overrides */
     input:-webkit-autofill,
     input:-webkit-autofill:hover,
@@ -164,16 +171,42 @@
     }
 }
 
-@layer utilities {
-    .text-balance { text-wrap: balance; }
-    .flex-center { @apply flex items-center justify-center; }
-    .wrapper { @apply mx-auto w-[95%] md:w-[90%] 2xl:w-[80%]; }
-    .vertical-align { @apply flex items-center gap-3; }
+```</Button>@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
 
-    .h-screen-topbar { height: calc(100dvh - var(--topbar-height)); }
-    .max-h-screen-topbar { max-height: calc(100dvh - var(--topbar-height)); }
-    .pt-topbar { padding-top: var(--topbar-height); }
-    .h-content-area { height: calc(100dvh - var(--topbar-height) - (var(--main-padding) * 2)); }
+    .flex-center {
+        @apply flex items-center justify-center;
+    }
+
+    .wrapper {
+        @apply mx-auto w-[95%] md:w-[90%] 2xl:w-[80%];
+    }
+
+    .vertical-align {
+        @apply flex items-center gap-3;
+    }
+
+    .h-screen-topbar {
+        height: calc(100dvh - var(--topbar-height));
+    }
+
+    .max-h-screen-topbar {
+        max-height: calc(100dvh - var(--topbar-height));
+    }
+
+    .pt-topbar {
+        padding-top: var(--topbar-height);
+    }
+
+    .h-content-area {
+        height: calc(100dvh - var(--topbar-height) - (var(--main-padding) * 2));
+    }
+
+    .min-h-content-area {
+        min-height: calc(100dvh - var(--topbar-height) - (var(--main-padding) * 2));
+    }
 }
 
 @layer components {
@@ -188,7 +221,8 @@
         @apply focus-visible:outline-none;
         @apply focus-visible:border-[hsl(var(--input-ring))];
         @apply focus-visible:ring-4 focus-visible:ring-[hsl(var(--input-ring))]/[var(--input-ring-alpha)];
-        @apply focus-visible:bg-card; /* Pops to white when actively typing */
+        @apply focus-visible:bg-card;
+        /* Pops to white when actively typing */
 
         @apply hover:border-[hsl(var(--input-ring))]/30;
     }
@@ -226,15 +260,30 @@
     }
 
     /* --- Control Groups --- */
-    .form-control-group { @apply relative flex items-center w-full; }
+    .form-control-group {
+        @apply relative flex items-center w-full;
+    }
+
     .form-control-group-prefix,
     .form-control-group-suffix {
         @apply absolute flex items-center justify-center;
         @apply text-muted-foreground pointer-events-none select-none;
         @apply h-full px-3 text-sm;
     }
-    .form-control-group-prefix { @apply left-0; }
-    .form-control-group-suffix { @apply right-0; }
-    .form-control-group:has(.form-control-group-prefix) .form-control { @apply pl-10; }
-    .form-control-group:has(.form-control-group-suffix) .form-control { @apply pr-10; }
+
+    .form-control-group-prefix {
+        @apply left-0;
+    }
+
+    .form-control-group-suffix {
+        @apply right-0;
+    }
+
+    .form-control-group:has(.form-control-group-prefix) .form-control {
+        @apply pl-10;
+    }
+
+    .form-control-group:has(.form-control-group-suffix) .form-control {
+        @apply pr-10;
+    }
 }
