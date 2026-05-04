@@ -54,39 +54,49 @@
 }
 
 .dark {
-    --background: 0 0% 0%;
+    /* Base layers */
+    --background: 220 14% 2%;
     --foreground: 210 20% 98%;
 
-    --sidebar: 220 10% 2%;
-    --sidebar-foreground: 210 20% 90%;
-    --sidebar-border: 220 10% 8%;
-    --card: 220 10% 4%;
-    --card-foreground: 210 20% 98%;
+    /* Sidebar */
+    --sidebar: 220 14% 8%;
+    --sidebar-foreground: 210 20% 98%;
+    --sidebar-border: 220 14% 30%;
+    /* Lighter by 10% */
 
-    --popover: 220 10% 5%;
+    /* Surfaces */
+    --card: 220 14% 12%;
+    --card-foreground: 210 20% 98%;
+    --popover: 220 14% 16%;
     --popover-foreground: 210 20% 98%;
 
-    --primary: 24 100% 50%;
+    /* Primary: Forced light text */
+    --primary: 24 90% 60%;
     --primary-foreground: 0 0% 100%;
+    /* Light text */
 
-    --secondary: 220 10% 8%;
+    /* Interactive */
+    --secondary: 220 14% 14%;
     --secondary-foreground: 210 20% 98%;
-
-    --muted: 220 10% 8%;
-    --muted-foreground: 215 20% 60%;
-
-    --accent: 220 10% 8%;
+    --muted: 220 14% 14%;
+    --muted-foreground: 220 14% 65%;
+    --accent: 220 14% 16%;
     --accent-foreground: 210 20% 98%;
 
-    --border: 220 10% 12%;
-    --input: 220 10% 12%;
-    --destructive: 0 62% 30%;
+    /* Structural boundaries: Lighter by 10% */
+    --border: 220 14% 32%;
+    --input: 220 14% 28%;
+
+    /* Status colors */
+    --destructive: 0 62% 45%;
     --destructive-foreground: 210 20% 98%;
-    --success: 142 60% 30%;
+    --success: 142 60% 40%;
     --success-foreground: 210 20% 98%;
-    --warning: 38 90% 48%;
-    --warning-foreground: 0 0% 0%;
-    --ring: 24 100% 50%;
+    --warning: 38 90% 55%;
+    --warning-foreground: 220 14% 2%;
+
+    /* Rings */
+    --ring: 24 90% 60%;
     --input-ring: 210 20% 98%;
     --input-ring-alpha: 0.15;
 }
@@ -155,7 +165,7 @@
     }
 
     button:not([class]) {
-        @apply inline-flex items-center justify-center rounded-(--radius-md) bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm hover:opacity-90;
+        @apply inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm hover:opacity-90;
     }
 
     /* Autofill overrides */
@@ -171,7 +181,7 @@
     }
 }
 
-```</Button>@layer utilities {
+@layer utilities {
     .text-balance {
         text-wrap: balance;
     }
@@ -211,7 +221,7 @@
 
 @layer components {
     .form-control {
-        @apply flex w-full rounded-(--radius-sm) border border-input bg-secondary;
+        @apply flex w-full rounded-sm border border-input bg-secondary;
         @apply px-4 py-2.5 text-sm text-foreground;
         @apply transition-all duration-200 ease-out;
 
@@ -220,7 +230,7 @@
         /* Linear-style focus */
         @apply focus-visible:outline-none;
         @apply focus-visible:border-[hsl(var(--input-ring))];
-        @apply focus-visible:ring-4 focus-visible:ring-[hsl(var(--input-ring))]/[var(--input-ring-alpha)];
+        @apply focus-visible:ring-4 focus-visible:ring-[hsl(var(--input-ring))]/(--input-ring-alpha);
         @apply focus-visible:bg-card;
         /* Pops to white when actively typing */
 
@@ -252,7 +262,7 @@
 
     /* --- Card & Sidebar Surfaces --- */
     .main-card {
-        @apply bg-card border border-border shadow-premium rounded-(--radius-lg) p-6;
+        @apply bg-card border border-border shadow-premium rounded-lg p-6;
     }
 
     .sidebar-link-active {

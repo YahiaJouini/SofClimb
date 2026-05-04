@@ -2,23 +2,14 @@ import { useState } from "react"
 import { LogOut, User as UserIcon } from "lucide-react"
 import { useAuthStore } from "@/store/auth"
 import { UserAvatar } from "@/components/global/UserAvatar"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
 import { useNavigate } from "@tanstack/react-router"
 import { toast } from "react-hot-toast"
 import axios from "axios"
+import { AnimatedDropdown } from "@/components/global/AnimatedDropdown"
 
 export function UserMenu() {
   const { user, logout } = useAuthStore()
-  const [open, setOpen] = useState(false)
   const navigate = useNavigate()
   const [isLoggingOut, setIsLoggingOut] = useState(false)
 
@@ -44,10 +35,11 @@ export function UserMenu() {
   }
 
   return (
-    <DropdownMenu open={open} onOpenChange={(o) => !isLoggingOut && setOpen(o)}>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-          <div className="h-8 w-8 shrink-0 overflow-hidden rounded-full">
+    <AnimatedDropdown
+      className="w-60"
+      trigger={
+        <Button variant="ghost" className="relative h-8 w-8 rounded-full pointer-events-none">
+          <div className="h-8 w-8 shrink-0 overflow-hidden rounded-full border border-border">
             <UserAvatar
               imageUrl={user.image_url}
               firstName={user.first_name}
@@ -55,35 +47,44 @@ export function UserMenu() {
             />
           </div>
         </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-56" align="end" forceMount>
-        <DropdownMenuLabel className="font-normal">
-          <div className="flex flex-col space-y-1">
-            <p className="text-sm leading-none font-medium">
+      }
+    >
+      {(close) => (
+        <div className="flex flex-col">
+          <div className="flex flex-col bg-muted/30 p-4 border-b border-border/50">
+            <p className="text-sm font-semibold leading-tight text-foreground truncate">
               {user.first_name} {user.last_name}
             </p>
-            <p className="text-muted-foreground text-xs leading-none capitalize">
+            <p className="text-xs leading-none capitalize text-muted-foreground mt-1.5 truncate">
               {formattedRole}
             </p>
           </div>
-        </DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup className="p-0!">
-          <DropdownMenuItem className="cursor-pointer">
-            <UserIcon className="mr-2 h-4 w-4" />
-            <span>Profile</span>
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem
-          onClick={handleLogout}
-          disabled={isLoggingOut}
-          className="text-destructive focus:bg-destructive/10 focus:text-destructive cursor-pointer disabled:pointer-events-none disabled:opacity-50"
-        >
-          <LogOut className="mr-2 h-4 w-4" />
-          <span>{isLoggingOut ? "Logging out…" : "Log out"}</span>
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+          
+          <div className="p-1.5 flex flex-col gap-0.5">
+            <button
+              onClick={() => {
+                close()
+                // Navigate to profile
+              }}
+              className="flex w-full cursor-pointer items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-muted"
+            >
+              <UserIcon className="h-4 w-4 text-muted-foreground" />
+              <span>Profile</span>
+            </button>
+            <button
+              onClick={() => {
+                handleLogout()
+                close()
+              }}
+              disabled={isLoggingOut}
+              className="flex w-full cursor-pointer items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium text-destructive transition-colors hover:bg-destructive/10 disabled:pointer-events-none disabled:opacity-50"
+            >
+              <LogOut className="h-4 w-4" />
+              <span>{isLoggingOut ? "Logging out…" : "Log out"}</span>
+            </button>
+          </div>
+        </div>
+      )}
+    </AnimatedDropdown>
   )
 }

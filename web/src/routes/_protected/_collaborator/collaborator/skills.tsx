@@ -74,7 +74,7 @@ function CollaboratorSkillsPage() {
           </div>
         }
       >
-        <div className="flex min-h-0 flex-1 flex-col p-4 md:p-6">
+        <div className="flex h-full flex-1 flex-col">
           {search.tab === "my-skills" ? (
             <MySkillsTab
               categoryId={search.categoryId}
