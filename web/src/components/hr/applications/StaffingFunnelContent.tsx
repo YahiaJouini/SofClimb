@@ -134,7 +134,7 @@ export function StaffingFunnelContent() {
             {statusFilters.size > 0 && (
               <Button
                 variant="ghost"
-                size="sm"
+
                 onClick={clearFilters}
                 className="h-9 text-xs"
               >
@@ -206,7 +206,7 @@ export function StaffingFunnelContent() {
               total={filteredApplications.length}
               page={1}
               pages={1}
-              onPageChange={() => {}}
+              onPageChange={() => { }}
               searchColumn="project_name"
               searchPlaceholder="Search by project name..."
             />

@@ -79,7 +79,7 @@ export function MarketplaceRoleCard({
                 </div>
               ) : (
                 <Button
-                  size="sm"
+
                   disabled={!canApply}
                   onClick={() => setShowConfirm(true)}
                   className="gap-1.5"
@@ -111,13 +111,12 @@ export function MarketplaceRoleCard({
                 Required Skills
               </span>
               <span
-                className={`text-xs font-semibold ${
-                  matchPercent === 100
+                className={`text-xs font-semibold ${matchPercent === 100
                     ? "text-green-600 dark:text-green-400"
                     : matchPercent >= 50
                       ? "text-amber-600 dark:text-amber-400"
                       : "text-muted-foreground"
-                }`}
+                  }`}
               >
                 {role.match_count}/{role.skills.length} matched
               </span>
@@ -126,13 +125,12 @@ export function MarketplaceRoleCard({
             {/* Match Progress Bar */}
             <div className="bg-muted mb-3 h-1.5 overflow-hidden rounded-full">
               <div
-                className={`h-full transition-all duration-300 ${
-                  matchPercent === 100
+                className={`h-full transition-all duration-300 ${matchPercent === 100
                     ? "bg-green-500"
                     : matchPercent >= 50
                       ? "bg-amber-500"
                       : "bg-muted-foreground/40"
-                }`}
+                  }`}
                 style={{ width: `${matchPercent}%` }}
               />
             </div>

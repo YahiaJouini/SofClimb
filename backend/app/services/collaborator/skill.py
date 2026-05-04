@@ -28,13 +28,16 @@ class CollaboratorSkillsService:
         self.db = db
 
     async def get_skills(
-        self, user_id: UUID, params: Params
+        self, user_id: UUID, params: Params, category_id: int | None = None
     ) -> Page[CollaboratorSkillOut]:
         stmt = (
             select(CollaboratorSkill)
             .options(joinedload(CollaboratorSkill.skill).joinedload(Skill.category))
             .where(CollaboratorSkill.collaborator_id == user_id)
         )
+        
+        if category_id is not None:
+            stmt = stmt.where(Skill.category_id == category_id)
 
         paginated = await paginate(self.db, stmt, params=params)
 

@@ -12,6 +12,7 @@ type CollaboratorSkillsState = {
   setProficiency: (id: number, proficiency: number | null) => void
   removeSkill: (id: number) => void
   clear: () => void
+  setMultipleSkills: (skills: { id: number; name: string }[], selected: boolean) => void
 }
 
 export const useCollaboratorSkillsStore = create<CollaboratorSkillsState>(
@@ -46,5 +47,22 @@ export const useCollaboratorSkillsStore = create<CollaboratorSkillsState>(
       }),
 
     clear: () => set({ selectedSkills: {} }),
+
+    setMultipleSkills: (skills, selected) =>
+      set((state) => {
+        const next = { ...state.selectedSkills }
+        if (selected) {
+          skills.forEach((s) => {
+            if (!next[s.id]) {
+              next[s.id] = { id: s.id, name: s.name, proficiency: null }
+            }
+          })
+        } else {
+          skills.forEach((s) => {
+            delete next[s.id]
+          })
+        }
+        return { selectedSkills: next }
+      }),
   }),
 )

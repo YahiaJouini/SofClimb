@@ -2,7 +2,7 @@ import { collaboratorSkillsFiltersSchema } from "@/schema/filters"
 import { createFileRoute } from "@tanstack/react-router"
 
 import { useNavigate } from "@tanstack/react-router"
-import { Compass, Layers, Plus, Trash2 } from "lucide-react"
+import { Discover, Layer, Add, Trash } from "iconsax-react"
 import { useState } from "react"
 import { toast } from "react-hot-toast"
 
@@ -90,7 +90,7 @@ function CollaboratorSkillsPage() {
           <CategorySidebar
             selectedId={search.categoryId}
             onSelect={(cat) => updateSearch({ categoryId: cat.id, page: 1 })}
-            disabled={search.tab === "my-skills"}
+            disabled={false}
           />
         }
         topbar={
@@ -101,7 +101,7 @@ function CollaboratorSkillsPage() {
                 onClick={() => handleTabChange("my-skills")}
                 className="gap-2"
               >
-                <Layers className="h-4 w-4" />
+                <Layer size="18" variant="Outline" color="currentColor" />
                 My Skills
               </Button>
               <Button
@@ -109,62 +109,21 @@ function CollaboratorSkillsPage() {
                 onClick={() => handleTabChange("browse")}
                 className="gap-2"
               >
-                <Compass className="h-4 w-4" />
+                <Discover size="18" variant="Outline" color="currentColor" />
                 Browse Library
               </Button>
             </div>
-
-            {search.tab === "browse" &&
-              Object.keys(selectedSkillsObj).length > 0 && (
-                <div className="flex items-center gap-2">
-                  <Button
-                    variant="ghost"
-                    onClick={() => clearSkills()}
-                    disabled={isAdding}
-                  >
-                    Clear All
-                  </Button>
-                  <Button
-                    onClick={handleBulkAdd}
-                    disabled={isAdding}
-                    className="gap-2"
-                  >
-                    <Plus className="h-4 w-4" />
-                    {isAdding ? "Adding..." : `Add Selected`}
-                  </Button>
-                </div>
-              )}
-
-            {search.tab === "my-skills" &&
-              Object.keys(selectedSkillsObj).length > 0 && (
-                <div className="flex items-center gap-2">
-                  <Button
-                    variant="ghost"
-                    onClick={() => clearSkills()}
-                    disabled={isRemoving}
-                  >
-                    Clear All
-                  </Button>
-                  <Button
-                    variant="destructive"
-                    onClick={() => setDeleteOpen(true)}
-                    disabled={isRemoving}
-                    className="gap-2"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                    {isRemoving ? "Removing..." : `Remove Selected`}
-                  </Button>
-                </div>
-              )}
           </div>
         }
       >
         <div className="flex min-h-0 flex-1 flex-col p-4 md:p-6">
           {search.tab === "my-skills" ? (
             <MySkillsTab
+              categoryId={search.categoryId}
               page={search.page}
               size={search.size}
               onPageChange={(page) => updateSearch({ page })}
+              onResetCategory={() => updateSearch({ categoryId: null, page: 1 })}
             />
           ) : search.categoryId ? (
             <div className="flex min-h-0 flex-1 flex-col gap-4">
@@ -179,8 +138,8 @@ function CollaboratorSkillsPage() {
             </div>
           ) : (
             <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
-              <div className="bg-muted mb-4 flex h-16 w-16 items-center justify-center rounded-xl border border-zinc-200 shadow-sm">
-                <Layers className="text-muted-foreground h-8 w-8" />
+              <div className="bg-secondary/60 mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-border shadow-sm text-muted-foreground/60">
+                <Layer size="32" variant="Bulk" color="currentColor" />
               </div>
               <h3 className="text-foreground text-lg font-semibold tracking-tight">
                 Select a Category
@@ -193,16 +152,6 @@ function CollaboratorSkillsPage() {
         </div>
       </CategorizedResourceLayout>
 
-      <ConfirmDialog
-        open={deleteOpen}
-        onOpenChange={setDeleteOpen}
-        resourceName={`${Object.keys(selectedSkillsObj).length} skills`}
-        title="Remove selected skills?"
-        description="This will permanently delete the selected skills and their proficiencies from your profile."
-        confirmText="Remove Skills"
-        successMessage="Skills removed successfully"
-        onConfirm={handleBulkRemove}
-      />
     </>
   )
 }
