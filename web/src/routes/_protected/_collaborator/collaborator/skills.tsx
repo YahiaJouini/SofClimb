@@ -2,9 +2,7 @@ import { collaboratorSkillsFiltersSchema } from "@/schema/filters"
 import { createFileRoute } from "@tanstack/react-router"
 
 import { useNavigate } from "@tanstack/react-router"
-import { Discover, Layer, Add, Trash } from "iconsax-react"
-import { useState } from "react"
-import { toast } from "react-hot-toast"
+import { Discover, Layer } from "iconsax-react"
 
 import { CategorizedResourceLayout } from "@/components/global/CategorizedResourceLayout"
 import CategorySidebar from "@/components/global/CategorySidebar"
@@ -13,11 +11,6 @@ import { Button } from "@/components/ui/button"
 import { BrowseGrid } from "@/components/collaborator/skills/BrowseGrid"
 import { MySkillsTab } from "@/components/collaborator/skills/MySkillsTab"
 import CategoryBreadcrumb from "@/components/global/CategoryBreadcrumb"
-import { ConfirmDialog } from "@/components/global/ConfirmDialog"
-import {
-  useAddSkills,
-  useRemoveSkills,
-} from "@/hooks/query/collaborator/useCollaboratorSkills"
 import type { CollaboratorSkillsFiltersType } from "@/schema/filters"
 import { useCollaboratorSkillsStore } from "@/store/useCollaboratorSkillsStore"
 export const Route = createFileRoute(
@@ -30,9 +23,6 @@ export const Route = createFileRoute(
 function CollaboratorSkillsPage() {
   const search = Route.useSearch()
   const navigate = useNavigate()
-  const [deleteOpen, setDeleteOpen] = useState(false)
-
-  const selectedSkillsObj = useCollaboratorSkillsStore((s) => s.selectedSkills)
   const clearSkills = useCollaboratorSkillsStore((s) => s.clear)
 
   const updateSearch = (patch: Partial<CollaboratorSkillsFiltersType>) => {
@@ -51,38 +41,6 @@ function CollaboratorSkillsPage() {
     })
   }
 
-  const { mutateAsync: addSkills, isPending: isAdding } = useAddSkills()
-  const { mutateAsync: removeSkills, isPending: isRemoving } = useRemoveSkills()
-
-  const handleBulkAdd = async () => {
-    const selectedItems = Object.values(selectedSkillsObj)
-    if (selectedItems.length === 0) return
-
-    const toastId = toast.loading("Adding skills...")
-    try {
-      const payload = selectedItems.map((s) => ({
-        skill_id: s.id,
-        proficiency_level: s.proficiency,
-      }))
-
-      await addSkills({ skills: payload })
-      toast.success(`${selectedItems.length} skill(s) added to your profile!`, {
-        id: toastId,
-      })
-      clearSkills()
-    } catch (err: unknown) {
-      const message =
-        err instanceof Error ? err.message : "Failed to add skills."
-      toast.error(message, { id: toastId })
-    }
-  }
-
-  const handleBulkRemove = async () => {
-    const ids = Object.values(selectedSkillsObj).map((s) => s.id)
-    if (ids.length === 0) return
-    await removeSkills({ skill_ids: ids })
-    clearSkills()
-  }
   return (
     <>
       <CategorizedResourceLayout
@@ -94,7 +52,7 @@ function CollaboratorSkillsPage() {
           />
         }
         topbar={
-          <div className="flex w-full items-center justify-between">
+          <div className="flex w-full items-center justify-between" >
             <div className="flex items-center gap-2">
               <Button
                 variant={search.tab === "my-skills" ? "default" : "ghost"}

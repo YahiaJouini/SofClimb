@@ -34,24 +34,34 @@ export function SkillPillBase({
           : undefined
       }
       className={cn(
-        "group relative flex items-center justify-between overflow-hidden rounded-xl border p-3 transition-all duration-200 select-none",
-        onClick && "cursor-pointer",
+        // Core Layout & Smooth Animations
+        "group relative flex items-center justify-between overflow-hidden rounded-xl p-3.5 select-none outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 transition-all duration-300 ease-out",
+        onClick && "cursor-pointer active:scale-[0.98]",
+        
+        // Solid Theme Inversion vs Soft Unselected Fill
         isSelected
           ? selectedVariant === "primary"
-            ? "border-primary bg-primary/3 ring-primary/20 shadow-sm ring-1"
-            : "border-destructive/60 bg-destructive/5 ring-destructive/20 shadow-sm ring-1"
-          : "border-border/60 bg-card hover:border-primary/30 hover:bg-muted/40 hover:shadow-sm",
+            ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
+            : "bg-destructive text-destructive-foreground shadow-md shadow-destructive/20"
+          : "bg-secondary/50 text-foreground hover:bg-secondary hover:shadow-sm"
       )}
     >
-      <div className="flex min-w-0 flex-1 flex-col justify-center gap-1">
-        <span className="text-foreground group-hover:text-primary text-left text-[14px] leading-tight font-semibold wrap-break-word transition-colors">
+      <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5">
+        {/* Softened font weight down from bold to medium */}
+        <span className="text-sm font-medium tracking-wide">
           {name}
         </span>
-        <div className="flex max-w-full items-center gap-2">{subtitle}</div>
+        {subtitle && (
+          <div className="flex max-w-full items-center gap-2">
+            {subtitle}
+          </div>
+        )}
       </div>
 
       {children && (
-        <div className="ml-3 flex shrink-0 items-center gap-2">{children}</div>
+        <div className="ml-4 flex shrink-0 items-center gap-2">
+          {children}
+        </div>
       )}
     </div>
   )

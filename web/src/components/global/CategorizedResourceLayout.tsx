@@ -18,7 +18,7 @@ export function CategorizedResourceLayout({
   return (
     <div
       className={cn(
-        "h-content-area border-border bg-card flex w-full overflow-hidden rounded-xl border shadow-sm",
+        "min-h-content-area border-border bg-card flex w-full rounded-xl border shadow-sm",
         className,
       )}
     >
@@ -35,7 +35,7 @@ export function CategorizedResourceLayout({
         </div>
 
         {/* Content — fills remaining space */}
-        <div className="flex flex-1 flex-col overflow-hidden">{children}</div>
+        <div className="flex flex-1 flex-col h-full">{children}</div>
 
         {/* Optional Footer (e.g. fixed pagination) */}
         {footer && (
