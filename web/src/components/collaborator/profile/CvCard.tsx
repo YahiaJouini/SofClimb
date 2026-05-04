@@ -121,7 +121,7 @@ export function CvCard({ collaborator }: CvCardProps) {
           <p className="text-muted-foreground text-sm font-medium">Not uploaded</p>
           <Button
             variant="outline"
-            size="sm"
+
             className="mt-1 gap-2"
             onClick={() => fileRef.current?.click()}
           >
