@@ -124,7 +124,7 @@ export function StaffingFunnelContent() {
   const clearFilters = () => setStatusFilters(new Set())
 
   return (
-    <div className="h-content-area flex w-full flex-col overflow-hidden">
+    <div className="min-h-content-area flex w-full flex-col overflow-hidden">
       <PageHeader
         title="Staffing Funnel"
         description="Bird's-eye view of all applications across all projects."

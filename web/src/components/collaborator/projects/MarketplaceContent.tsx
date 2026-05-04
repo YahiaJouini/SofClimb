@@ -49,7 +49,7 @@ export function MarketplaceContent({ search, onSearchChange }: Props) {
   const [previewProjectId, setPreviewProjectId] = useState<string | null>(null)
 
   return (
-    <div className="h-content-area flex flex-col">
+    <div className="min-h-content-area flex flex-col">
       {/* Header */}
       <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-center">
         <div>
