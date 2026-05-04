@@ -1,54 +1,54 @@
 import type {
-    ColumnDef,
-    ColumnFiltersState,
-    ExpandedState,
-    PaginationState,
-    RowSelectionState,
-    VisibilityState,
+  ColumnDef,
+  ColumnFiltersState,
+  ExpandedState,
+  PaginationState,
+  RowSelectionState,
+  VisibilityState,
 } from "@tanstack/react-table"
 import {
-    flexRender,
-    getCoreRowModel,
-    getExpandedRowModel,
-    getFilteredRowModel,
-    useReactTable,
+  flexRender,
+  getCoreRowModel,
+  getExpandedRowModel,
+  getFilteredRowModel,
+  useReactTable,
 } from "@tanstack/react-table"
-import { Download, Search, SlidersHorizontal } from "lucide-react"
+import { DocumentDownload, SearchNormal, Setting4 } from "iconsax-react"
 import { useMemo, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import {
-    DropdownMenu,
-    DropdownMenuCheckboxItem,
-    DropdownMenuContent,
-    DropdownMenuLabel,
-    DropdownMenuSeparator,
-    DropdownMenuTrigger,
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import {
-    Pagination,
-    PaginationContent,
-    PaginationEllipsis,
-    PaginationItem,
-    PaginationLink,
-    PaginationNext,
-    PaginationPrevious,
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
 } from "@/components/ui/pagination"
 import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
 } from "@/components/ui/select"
 import {
-    Table,
-    TableBody,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
 } from "@/components/ui/table"
 import { TABLE_PAGE_SIZE_OPTIONS } from "@/config/constants"
 import { buildPageNumbers } from "@/lib/pagination"
@@ -165,15 +165,15 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
   return (
     <div className="flex h-full flex-col">
       {/* ── Toolbar ─────────────────────────────────────────────────── */}
-      <div className="border-border flex shrink-0 items-center gap-3 border-b px-4 py-2.5">
+      <div className="flex shrink-0 items-center justify-between gap-4 px-1 py-4">
         {searchColumn && (
-          <div className="relative w-56">
-            <Search className="text-muted-foreground absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2" />
+          <div className="relative w-full max-w-md">
+            <SearchNormal size="18" variant="Outline" color="currentColor" className="text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
             <Input
               placeholder={searchPlaceholder}
               value={(table.getColumn(searchColumn)?.getFilterValue() as string) ?? ""}
               onChange={(e) => table.getColumn(searchColumn)?.setFilterValue(e.target.value)}
-              className="h-8 pl-8 text-sm"
+              className="h-10 pl-11 text-sm bg-background border-border shadow-sm w-full rounded-md"
             />
           </div>
         )}
@@ -181,15 +181,15 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
         <div className="ml-auto flex items-center gap-2">
           <span className="text-muted-foreground text-xs tabular-nums">{total} total</span>
 
-<Button variant="outline" size="sm" className="h-8 gap-2" onClick={handleExportCSV}>
-            <Download className="h-4 w-4" />
+          <Button variant="outline" size="sm" className="h-9 gap-2" onClick={handleExportCSV}>
+            <DocumentDownload size="16" variant="Outline" color="currentColor" />
             Export CSV
           </Button>
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm" className="h-8 gap-1.5 text-xs">
-                <SlidersHorizontal className="h-3.5 w-3.5" />
+              <Button variant="outline" size="sm" className="h-9 gap-2 text-xs">
+                <Setting4 size="16" variant="Outline" color="currentColor" />
                 Columns
               </Button>
             </DropdownMenuTrigger>
@@ -217,13 +217,13 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
       </div>
 
       {/* ── Table ───────────────────────────────────────────────────── */}
-      <div className="flex-1 overflow-auto">
+      <div className="flex-1 overflow-auto rounded-lg border border-border shadow-sm bg-card">
         <Table>
-          <TableHeader>
+          <TableHeader className="bg-slate-50 dark:bg-slate-900/40">
             {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id} className="hover:bg-transparent">
+              <TableRow key={headerGroup.id} className="hover:bg-transparent border-b border-border">
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id}>
+                  <TableHead key={header.id} className="h-12 font-semibold text-foreground text-sm">
                     {header.isPlaceholder
                       ? null
                       : flexRender(header.column.columnDef.header, header.getContext())}
@@ -238,6 +238,7 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
                 <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() ? "selected" : undefined}
+                  className="hover:bg-muted/50 transition-colors border-border [&[data-state=selected]]:bg-primary/5 [&[data-state=selected]]:border-primary/30"
                 >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id}>
@@ -259,13 +260,17 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
 
       {/* ── Server-side Pagination ───────────────────────────────────── */}
       {pages > 1 && (
-        <div className="border-border flex shrink-0 items-center justify-between border-t px-4 py-2.5">
+        <div className="flex shrink-0 items-center justify-between py-4">
           {/* Left: selection count, page info, size picker */}
           <div className="flex items-center gap-4">
-            <p className="text-muted-foreground text-xs tabular-nums">
+            <p className="text-muted-foreground text-sm">
               {hasSelection
                 ? `${selectedCount} of ${total} row(s) selected`
-                : `Page ${page} of ${pages}`}
+                : total === 1
+                  ? "Showing 1 entry"
+                  : (page - 1) * pageSize + 1 === Math.min(page * pageSize, total)
+                    ? `Showing ${(page - 1) * pageSize + 1} of ${total} entries`
+                    : `Showing ${(page - 1) * pageSize + 1}-${Math.min(page * pageSize, total)} of ${total} entries`}
             </p>
 
             {onPageSizeChange && (
@@ -341,11 +346,13 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
 
       {/* Single-page footer info (no pagination nav needed) */}
       {pages <= 1 && total > 0 && (
-        <div className="border-border flex shrink-0 items-center justify-between border-t px-4 py-2.5">
-          <p className="text-muted-foreground text-xs tabular-nums">
+        <div className="flex shrink-0 items-center justify-between py-4">
+          <p className="text-muted-foreground text-sm">
             {hasSelection
               ? `${selectedCount} of ${total} row(s) selected`
-              : `${total} row(s)`}
+              : total === 1
+                ? "Showing 1 entry"
+                : `Showing 1-${total} of ${total} entries`}
           </p>
 
           {onPageSizeChange && (

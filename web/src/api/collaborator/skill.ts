@@ -20,8 +20,12 @@ export const collaboratorSkillKeys: QueryKeyFactory<number> = {
     [...collaboratorSkillKeys.all, "detail", skillId] as const,
 }
 
+export type MySkillsParams = PaginationParams & {
+  category_id?: number | null
+}
+
 export const getMySkills = async (
-  params?: PaginationParams,
+  params?: MySkillsParams,
 ): Promise<Paginated<CollaboratorSkill>> => {
   const { data } = await apiClient.get<
     ApiResponse<Paginated<CollaboratorSkill>>

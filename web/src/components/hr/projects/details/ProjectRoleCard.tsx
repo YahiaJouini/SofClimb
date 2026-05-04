@@ -91,7 +91,7 @@ export function ProjectRoleCard({
               <DropdownMenuTrigger asChild>
                 <Button
                   variant="ghost"
-                  size="sm"
+
                   className="text-muted-foreground hover:text-foreground hover:bg-muted h-8 w-8 shrink-0 p-0"
                 >
                   <MoreHorizontal className="h-4 w-4" />

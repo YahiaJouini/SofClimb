@@ -8,6 +8,10 @@ import { ProficiencyDrawer } from "./ProficiencyDrawer"
 import { useCollaboratorBrowse } from "@/hooks/query/useSkill"
 import { useCollaboratorSkillsStore } from "@/store/useCollaboratorSkillsStore"
 import { SelectionChipBar } from "./SelectionChipBar"
+import { Button } from "@/components/ui/button"
+import { Add } from "iconsax-react"
+import { toast } from "react-hot-toast"
+import { useAddSkills } from "@/hooks/query/collaborator/useCollaboratorSkills"
 
 import type { CollaboratorSkillsFiltersType } from "@/schema/filters"
 import type { Skill } from "@/types/skill"
@@ -24,8 +28,32 @@ export function BrowseGrid({ params, onPageChange }: Props) {
 
   const selectedSkills = useCollaboratorSkillsStore((s) => s.selectedSkills)
   const toggleSkill = useCollaboratorSkillsStore((s) => s.toggleSkill)
+  const clearSkills = useCollaboratorSkillsStore((s) => s.clear)
 
   const { data, isLoading, isError } = useCollaboratorBrowse(params)
+  const { mutateAsync: addSkills, isPending: isAdding } = useAddSkills()
+
+  const handleBulkAdd = async () => {
+    const selectedItems = Object.values(selectedSkills)
+    if (selectedItems.length === 0) return
+
+    const toastId = toast.loading("Adding skills...")
+    try {
+      const payload = selectedItems.map((s) => ({
+        skill_id: s.id,
+        proficiency_level: s.proficiency,
+      }))
+
+      await addSkills({ skills: payload })
+      toast.success(`${selectedItems.length} skill(s) added to your profile!`, {
+        id: toastId,
+      })
+      clearSkills()
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Failed to add skills."
+      toast.error(message, { id: toastId })
+    }
+  }
 
   if (isLoading) {
     return <SkillGridSkeleton />
@@ -90,8 +118,25 @@ export function BrowseGrid({ params, onPageChange }: Props) {
       {/* Footer Wrapper - mt-auto forces it to the bottom */}
       <div className="mt-auto flex shrink-0 flex-col">
         {Object.keys(selectedSkills).length > 0 && (
-          <div className="border-border bg-card/95 border-t px-5 py-2.5 backdrop-blur-sm">
+          <div className="border-border bg-card/95 flex items-center justify-between border-t px-5 py-2.5 backdrop-blur-sm gap-4">
             <SelectionChipBar />
+            <div className="flex shrink-0 items-center gap-2">
+              <Button
+                variant="ghost"
+                onClick={() => clearSkills()}
+                disabled={isAdding}
+              >
+                Clear All
+              </Button>
+              <Button
+                onClick={handleBulkAdd}
+                disabled={isAdding}
+                className="gap-2"
+              >
+                <Add size="18" variant="Outline" color="currentColor" />
+                {isAdding ? "Adding..." : `Add Selected`}
+              </Button>
+            </div>
           </div>
         )}
 
