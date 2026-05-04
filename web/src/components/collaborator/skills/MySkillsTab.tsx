@@ -118,7 +118,7 @@ export function MySkillsTab({ categoryId, page, size, onPageChange, onResetCateg
               <Button variant="ghost" size="sm" onClick={() => clearSkills()} disabled={isRemoving} className="h-9">
                 Clear Selection
               </Button>
-              <Button variant="destructive" size="sm" onClick={() => setBulkDeleteOpen(true)} disabled={isRemoving} className="h-9 gap-2 rounded-lg">
+              <Button variant="destructive" onClick={() => setBulkDeleteOpen(true)} disabled={isRemoving}>
                 <Trash size="16" variant="Outline" color="currentColor" />
                 Remove Selected
               </Button>

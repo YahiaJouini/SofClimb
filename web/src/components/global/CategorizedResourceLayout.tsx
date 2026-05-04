@@ -35,7 +35,7 @@ export function CategorizedResourceLayout({
         </div>
 
         {/* Content — fills remaining space */}
-        <div className="flex flex-1 flex-col h-full">{children}</div>
+        <div className="flex flex-1 flex-col h-full p-4">{children}</div>
 
         {/* Optional Footer (e.g. fixed pagination) */}
         {footer && (
