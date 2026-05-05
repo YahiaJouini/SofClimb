@@ -4,12 +4,17 @@ import { useAuthStore } from "@/store/auth"
 
 export const Route = createFileRoute("/_auth")({
   component: Layout,
-  beforeLoad: () => {
+  beforeLoad: ({ location }) => {
     const { accessToken, user } = useAuthStore.getState()
     if (accessToken) {
-      if (user?.system_role === "COLLABORATOR") return redirect({to:"/collaborator/overview"})
-      if (user?.system_role === "HR") return redirect({to:"/hr/overview"})
-      if (user?.system_role === "ADMIN") return redirect({to:"/hr/overview"})
+      if (user?.is_onboarded) {
+        if (user?.system_role === "COLLABORATOR")
+          throw redirect({ to: "/collaborator/overview" })
+        if (user?.system_role === "HR" || user?.system_role === "ADMIN")
+          throw redirect({ to: "/hr/overview" })
+      } else if (location.pathname !== "/onboarding") {
+        throw redirect({ to: "/onboarding" })
+      }
     }
   },
 })

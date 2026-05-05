@@ -36,7 +36,7 @@ function SignIn() {
       toast.success("Code sent! Check your inbox.", { id: toastId })
     } catch (err) {
       const message = axios.isAxiosError(err)
-        ? (err.response?.data?.detail ?? "An error occurred.")
+        ? (err.response?.data?.message ?? "An error occurred.")
         : "An unexpected error occurred."
       toast.error(message, { id: toastId, duration: 6000 })
     }
@@ -50,10 +50,10 @@ function SignIn() {
             onSubmit={requestForm.handleSubmit(onRequestSubmit)}
             className="flex w-full flex-col gap-5"
           >
-<Header
-  title="Welcome to Sofclimb"
-  subtitle="Enter your corporate email to receive a secure verification code and access your talent mobility space."
-/>
+            <Header
+              title="Welcome to Sofclimb"
+              subtitle="Enter your corporate email to receive a secure verification code and access your talent mobility space."
+            />
             <FormField
               control={requestForm.control}
               name="email"

@@ -9,6 +9,12 @@ const QueryProvider = ({ children }: { children: React.ReactNode }) => {
           queries: {
             staleTime: 1000 * 60 * 5,
             gcTime: 1000 * 60 * 5,
+            retry: (failureCount, error: any) => {
+              if (error?.response?.status === 401) {
+                return false
+              }
+              return failureCount < 3
+            },
           },
         },
       }),
