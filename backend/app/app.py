@@ -63,7 +63,7 @@ async def artificial_delay_middleware(
     request: Request, call_next: Callable[[Request], Awaitable[Response]]
 ) -> Response:
     # TODO: Remove this middleware after verifying frontend loading state
-    delay = random.uniform(0.5, 2.0)  # 500ms to 2000ms
+    delay = random.uniform(0.3, 1.0)  # 300ms to 1000ms
     await asyncio.sleep(delay)
     return await call_next(request)
 

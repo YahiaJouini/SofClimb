@@ -1,5 +1,5 @@
 import { useMemo } from "react"
-import { AlertCircle, Inbox } from "lucide-react"
+import { InfoCircle, ArchiveBook } from "iconsax-react"
 
 import { DataTable } from "@/components/ui/data-table"
 import { DataTableLoader } from "@/components/global/DataTableLoader"
@@ -47,7 +47,7 @@ export function TrainingCatalogContent({
   if (isError)
     return (
       <div className="text-destructive flex flex-1 flex-col items-center justify-center gap-2">
-        <AlertCircle className="h-6 w-6" />
+        <InfoCircle size="24" variant="Outline" color="currentColor" />
         <span className="text-sm font-medium">
           Failed to load training catalog.
         </span>
@@ -57,8 +57,12 @@ export function TrainingCatalogContent({
   if (!data?.items || data.items.length === 0)
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-3">
-        <div className="bg-muted flex h-12 w-12 items-center justify-center rounded-full">
-          <Inbox className="text-muted-foreground h-6 w-6" />
+        <div className="bg-muted flex h-14 w-14 items-center justify-center rounded-2xl">
+          <ArchiveBook
+            size="28"
+            variant="Outline"
+            className="text-muted-foreground"
+          />
         </div>
         <div className="text-center">
           <p className="text-foreground text-sm font-semibold">

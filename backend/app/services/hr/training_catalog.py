@@ -342,6 +342,7 @@ class TrainingCatalogManagementService:
 
         # Single atomic commit — if any skill upsert fails, entire approval rolls back
         await self.db.commit()
+        await self.db.refresh(enrollment)
 
         # Reload for response
         result = await self.db.execute(

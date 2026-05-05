@@ -69,7 +69,10 @@ export function Sidebar() {
               <SidebarGroupContent>
                 <SidebarMenu className="gap-2">
                   {links.map((item) => {
-                    const isActive = location.pathname === item.href
+                    const isActive =
+                      item.href === location.pathname ||
+                      (item.href !== defaultHref &&
+                        location.pathname.startsWith(item.href))
                     return (
                       <SidebarMenuItem key={item.href}>
                         <SidebarMenuButton
@@ -79,7 +82,7 @@ export function Sidebar() {
                           className="hover:bg-primary/10 hover:text-primary data-[active=true]:bg-primary/10 data-[active=true]:text-primary py-2 font-medium transition-colors"
                         >
                           <Link to={item.href}>
-                            <item.icon className="h-5 w-5 shrink-0" />
+                            <item.icon className="h-5 w-5 shrink-0" color="currentColor" />
                             <span className="text-sm">{item.label}</span>
                           </Link>
                         </SidebarMenuButton>

@@ -1,5 +1,12 @@
 import type { ColumnDef } from "@tanstack/react-table"
-import { TickCircle, CloseCircle, DocumentDownload } from "iconsax-react"
+import {
+  TickCircle,
+  CloseCircle,
+  Eye,
+  Teacher,
+  Calendar,
+  UserOctagon,
+} from "iconsax-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -10,22 +17,35 @@ import {
 import { formatDate } from "@/lib/helpers"
 import type { EnrollmentOut } from "@/types/hr/training-catalog"
 
+const STATUS_DOT_COLORS: Record<string, string> = {
+  ENROLLED: "bg-muted-foreground",
+  PENDING_VERIFICATION: "bg-warning",
+  APPROVED: "bg-success",
+  REJECTED: "bg-destructive",
+}
+
 export function getVerificationColumns(
   onApprove: (enrollment: EnrollmentOut) => void,
   onReject: (enrollment: EnrollmentOut) => void,
+  onViewCertificate?: (url: string) => void,
 ): ColumnDef<EnrollmentOut>[] {
   return [
     {
       id: "collaborator",
-      header: "Collaborator",
+      header: () => (
+        <div className="flex items-center gap-1.5">
+          <UserOctagon size="14" variant="Outline" color="currentColor" />
+          <span>Collaborator</span>
+        </div>
+      ),
       cell: ({ row }) => {
         const c = row.original.collaborator
         const name = [c.first_name, c.last_name].filter(Boolean).join(" ")
+        const initials = `${(c.first_name?.[0] ?? "").toUpperCase()}${(c.last_name?.[0] ?? "").toUpperCase()}`
         return (
           <div className="flex items-center gap-3">
             <div className="bg-primary/10 text-primary flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold">
-              {(c.first_name?.[0] ?? "").toUpperCase()}
-              {(c.last_name?.[0] ?? "").toUpperCase()}
+              {initials}
             </div>
             <span className="text-foreground text-sm font-medium">
               {name || "Unknown"}
@@ -36,7 +56,12 @@ export function getVerificationColumns(
     },
     {
       id: "training",
-      header: "Training",
+      header: () => (
+        <div className="flex items-center gap-1.5">
+          <Teacher size="14" variant="Outline" color="currentColor" />
+          <span>Training</span>
+        </div>
+      ),
       cell: ({ row }) => {
         const t = row.original.training
         return (
@@ -56,14 +81,25 @@ export function getVerificationColumns(
       header: "Skills to Grant",
       cell: ({ row }) => {
         const skills = row.original.skills_granted
-        if (!skills.length) return <span className="text-muted-foreground text-xs">—</span>
+        if (!skills.length)
+          return (
+            <span className="text-muted-foreground text-xs">—</span>
+          )
         return (
           <div className="flex flex-wrap gap-1">
-            {skills.map((s) => (
+            {skills.slice(0, 3).map((s) => (
               <Badge key={s.skill_id} variant="secondary" className="text-xs">
-                {s.skill_name} → Lv.{s.proficiency_granted}
+                {s.skill_name}{" "}
+                <span className="text-primary ml-0.5 font-semibold">
+                  Lv.{s.proficiency_granted}
+                </span>
               </Badge>
             ))}
+            {skills.length > 3 && (
+              <Badge variant="secondary" className="text-xs">
+                +{skills.length - 3}
+              </Badge>
+            )}
           </div>
         )
       },
@@ -71,37 +107,51 @@ export function getVerificationColumns(
     {
       accessorKey: "status",
       header: "Status",
-      cell: ({ row }) => (
-        <Badge
-          variant={ENROLLMENT_STATUS_VARIANT[row.original.status]}
-          className="text-xs"
-        >
-          {ENROLLMENT_STATUS_LABELS[row.original.status]}
-        </Badge>
-      ),
+      cell: ({ row }) => {
+        const status = row.original.status
+        return (
+          <div className="flex items-center gap-2">
+            <span
+              className={`h-2 w-2 shrink-0 rounded-full ${STATUS_DOT_COLORS[status] ?? "bg-muted-foreground"}`}
+            />
+            <Badge
+              variant={ENROLLMENT_STATUS_VARIANT[status]}
+              className="text-xs"
+            >
+              {ENROLLMENT_STATUS_LABELS[status]}
+            </Badge>
+          </div>
+        )
+      },
     },
     {
       id: "certificate",
       header: "Certificate",
       cell: ({ row }) => {
         const url = row.original.proof_artifact_url
-        if (!url) return <span className="text-muted-foreground text-xs">—</span>
+        if (!url)
+          return <span className="text-muted-foreground text-xs">—</span>
         return (
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary inline-flex items-center gap-1.5 text-xs font-medium hover:underline"
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-primary h-8 gap-1.5 text-xs"
+            onClick={() => onViewCertificate?.(url)}
           >
-            <DocumentDownload size="14" variant="Outline" color="currentColor" />
-            View PDF
-          </a>
+            <Eye size="14" variant="Outline" color="currentColor" />
+            View
+          </Button>
         )
       },
     },
     {
       accessorKey: "completed_at",
-      header: "Submitted",
+      header: () => (
+        <div className="flex items-center gap-1.5">
+          <Calendar size="14" variant="Outline" color="currentColor" />
+          <span>Submitted</span>
+        </div>
+      ),
       cell: ({ row }) => (
         <span className="text-muted-foreground text-sm">
           {row.original.completed_at
@@ -120,7 +170,7 @@ export function getVerificationColumns(
             <Button
               variant="ghost"
               size="sm"
-              className="text-success h-8 gap-1.5 text-xs"
+              className="text-success h-8 gap-1.5 text-xs font-medium"
               onClick={() => onApprove(row.original)}
             >
               <TickCircle size="14" variant="Bold" color="currentColor" />
@@ -129,7 +179,7 @@ export function getVerificationColumns(
             <Button
               variant="ghost"
               size="sm"
-              className="text-destructive h-8 gap-1.5 text-xs"
+              className="text-destructive h-8 gap-1.5 text-xs font-medium"
               onClick={() => onReject(row.original)}
             >
               <CloseCircle size="14" variant="Bold" color="currentColor" />

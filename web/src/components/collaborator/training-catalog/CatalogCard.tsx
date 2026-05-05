@@ -1,4 +1,4 @@
-import { ExternalLink, GraduationCap, Globe, Building2 } from "lucide-react"
+import { ExportSquare, Teacher, Global, Building } from "iconsax-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -22,7 +22,7 @@ export function CatalogCard({ item, onEnroll, enrolling }: Props) {
     : null
 
   const TypeIcon =
-    item.training_type === "INTERNAL" ? Building2 : Globe
+    item.training_type === "INTERNAL" ? Building : Global
 
   return (
     <div className="main-card group flex flex-col gap-4 transition-shadow hover:shadow-lg">
@@ -30,7 +30,7 @@ export function CatalogCard({ item, onEnroll, enrolling }: Props) {
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
           <div className="bg-primary/10 text-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
-            <GraduationCap className="h-5 w-5" />
+            <Teacher size="20" variant="Outline" color="currentColor" />
           </div>
           <div className="flex flex-col gap-0.5">
             <h3 className="text-foreground text-sm font-semibold leading-tight">
@@ -48,7 +48,7 @@ export function CatalogCard({ item, onEnroll, enrolling }: Props) {
           variant={item.training_type === "INTERNAL" ? "default" : "secondary"}
           className="shrink-0 gap-1 text-xs"
         >
-          <TypeIcon className="h-3 w-3" />
+          <TypeIcon size="12" variant="Outline" color="currentColor" />
           {TRAINING_TYPE_LABELS[item.training_type]}
         </Badge>
       </div>
@@ -87,7 +87,7 @@ export function CatalogCard({ item, onEnroll, enrolling }: Props) {
             rel="noopener noreferrer"
             className="text-primary inline-flex items-center gap-1 text-xs font-medium hover:underline"
           >
-            <ExternalLink className="h-3 w-3" />
+            <ExportSquare size="12" variant="Outline" color="currentColor" />
             Open Platform
           </a>
         ) : (
@@ -112,7 +112,7 @@ export function CatalogCard({ item, onEnroll, enrolling }: Props) {
             onClick={() => onEnroll(item.id)}
             disabled={enrolling}
           >
-            <GraduationCap className="h-3.5 w-3.5" />
+            <Teacher size="14" variant="Outline" color="currentColor" />
             Enroll
           </Button>
         )}
