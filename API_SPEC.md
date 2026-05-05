@@ -139,6 +139,7 @@
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
+| category_id | query | any | False |
 | page | query | integer | False |
 | size | query | integer | False |
 
@@ -501,6 +502,80 @@
 
 ---
 
+## GET `/api/v1/collaborator/training-catalog`
+**Summary:** Browse Catalog
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| search | query | any | False |
+| category_id | query | any | False |
+| skill_id | query | any | False |
+| training_type | query | any | False |
+| page | query | integer | False |
+| size | query | integer | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## POST `/api/v1/collaborator/training-catalog/{catalog_id}/enroll`
+**Summary:** Enroll
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| catalog_id | path | string | True |
+
+**Responses:**
+- `201`: Successful Response
+- `422`: Validation Error
+
+---
+
+## PATCH `/api/v1/collaborator/training-catalog/enrollments/{enrollment_id}/submit`
+**Summary:** Submit Completion
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| enrollment_id | path | string | True |
+
+**Request Body (application/json):** `EnrollmentSubmitRequest`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/collaborator/training-catalog/enrollments`
+**Summary:** List My Enrollments
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| status | query | any | False |
+| page | query | integer | False |
+| size | query | integer | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## DELETE `/api/v1/collaborator/training-catalog/enrollments/{enrollment_id}`
+**Summary:** Cancel Enrollment
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| enrollment_id | path | string | True |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
 ## GET `/api/v1/hr/projects/applications`
 **Summary:** List All Applications
 
@@ -818,6 +893,92 @@
 **Summary:** Delete Multiple Skills
 
 **Request Body (application/json):** `DeleteMultipleSkillsRequest`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/hr/training-catalog`
+**Summary:** List Catalog
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| search | query | any | False |
+| category_id | query | any | False |
+| training_type | query | any | False |
+| page | query | integer | False |
+| size | query | integer | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## POST `/api/v1/hr/training-catalog`
+**Summary:** Create Catalog
+
+**Request Body (application/json):** `TrainingCatalogCreate`
+
+**Responses:**
+- `201`: Successful Response
+- `422`: Validation Error
+
+---
+
+## PATCH `/api/v1/hr/training-catalog/{catalog_id}`
+**Summary:** Update Catalog
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| catalog_id | path | string | True |
+
+**Request Body (application/json):** `TrainingCatalogUpdate`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## DELETE `/api/v1/hr/training-catalog/{catalog_id}`
+**Summary:** Delete Catalog
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| catalog_id | path | string | True |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/hr/training-catalog/verifications`
+**Summary:** List Verifications
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| status | query | any | False |
+| page | query | integer | False |
+| size | query | integer | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## PATCH `/api/v1/hr/training-catalog/verifications/{enrollment_id}`
+**Summary:** Review Enrollment
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| enrollment_id | path | string | True |
+
+**Request Body (application/json):** `EnrollmentReviewRequest`
 
 **Responses:**
 - `200`: Successful Response
