@@ -118,7 +118,7 @@ export default function CategorySidebar({
       className={cn(
         "bg-sidebar flex h-full flex-col overflow-hidden transition-all duration-200",
         disabled &&
-          "pointer-events-none opacity-50 grayscale-[0.5] select-none",
+        "pointer-events-none opacity-50 grayscale-[0.5] select-none",
       )}
     >
       <div className="border-border bg-background z-10 flex h-14 shrink-0 items-center border-b px-4">
@@ -225,7 +225,7 @@ function SidebarItem({
       className={cn(
         "group flex w-full items-center justify-between gap-2 rounded-md px-3 py-2 text-sm transition-colors outline-none",
         isSelected
-          ? "bg-primary/10 text-primary font-semibold shadow-[inset_3px_0_0_0_hsl(var(--primary))]"
+          ? "bg-primary/10 text-primary font-semibold"
           : isActiveParent
             ? "bg-accent/50 text-foreground font-medium"
             : "text-muted-foreground hover:bg-muted hover:text-foreground",

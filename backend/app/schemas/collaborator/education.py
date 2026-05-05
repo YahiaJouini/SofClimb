@@ -1,6 +1,7 @@
 import uuid
 from datetime import date
 from pydantic import BaseModel, ConfigDict
+from app.schemas.attachment import AttachmentCreate, AttachmentOut
 
 class EducationCreate(BaseModel):
     degree: str
@@ -9,8 +10,7 @@ class EducationCreate(BaseModel):
     end_date: date | None = None
     is_current: bool = False
     description: str | None = None
-    reference_url: str | None = None
-    document_url: str | None = None
+    attachments: list[AttachmentCreate] | None = None
 
 class EducationUpdate(BaseModel):
     degree: str | None = None
@@ -19,8 +19,7 @@ class EducationUpdate(BaseModel):
     end_date: date | None = None
     is_current: bool | None = None
     description: str | None = None
-    reference_url: str | None = None
-    document_url: str | None = None
+    attachments: list[AttachmentCreate] | None = None
 
 class EducationOut(BaseModel):
     id: uuid.UUID
@@ -31,7 +30,6 @@ class EducationOut(BaseModel):
     end_date: date | None
     is_current: bool
     description: str | None
-    reference_url: str | None
-    document_url: str | None
+    attachments: list[AttachmentOut]
 
     model_config = ConfigDict(from_attributes=True)

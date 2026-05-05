@@ -4,7 +4,6 @@ import {
   Trash,
   Link1,
   Teacher,
-  Eye,
   RefreshCircle,
   Calendar,
 } from "iconsax-react"
@@ -30,7 +29,6 @@ export function getEnrollmentColumns(
   onSubmit: (enrollment: MyEnrollment) => void,
   onCancel: (enrollment: MyEnrollment) => void,
   onResubmit: (enrollment: MyEnrollment) => void,
-  onViewCertificate?: (url: string) => void,
 ): ColumnDef<MyEnrollment>[] {
   return [
     {
@@ -121,22 +119,16 @@ export function getEnrollmentColumns(
       ),
     },
     {
-      id: "certificate",
-      header: "Certificate",
+      id: "attachments",
+      header: "Attachments",
       cell: ({ row }) => {
-        const url = row.original.proof_artifact_url
-        if (!url)
+        const attachments = row.original.attachments
+        if (!attachments || attachments.length === 0)
           return <span className="text-muted-foreground text-xs">—</span>
         return (
-          <Button
-            variant="ghost"
-            size="sm"
-            className="text-primary h-8 gap-1.5 text-xs"
-            onClick={() => onViewCertificate?.(url)}
-          >
-            <Eye size="14" variant="Outline" color="currentColor" />
-            View
-          </Button>
+          <div className="flex flex-col gap-1">
+            <span className="text-xs font-medium text-foreground">{attachments.length} attached</span>
+          </div>
         )
       },
     },

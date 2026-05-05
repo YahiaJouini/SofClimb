@@ -4,11 +4,12 @@ import uuid
 from datetime import datetime
 from typing import Optional
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict
 
 from app.database.models.enum import EnrollmentStatus, TrainingType
 from app.schemas.category import CategoryTinyOut
 from app.schemas.hr.training_catalog import TrainingCatalogSkillOut
+from app.schemas.attachment import AttachmentCreate, AttachmentOut
 
 
 # ── Catalog browse schemas ───────────────────────────────────
@@ -35,7 +36,7 @@ class CatalogBrowseItem(BaseModel):
 class EnrollmentSubmitRequest(BaseModel):
     """Collaborator submits completion with certificate URL."""
 
-    proof_artifact_url: str = Field(..., min_length=1, max_length=500)
+    attachments: list[AttachmentCreate]
 
 
 # ── Enrollment response schemas ──────────────────────────────
@@ -61,7 +62,7 @@ class MyEnrollmentOut(BaseModel):
     id: uuid.UUID
     training: MyEnrollmentTrainingOut
     status: EnrollmentStatus
-    proof_artifact_url: Optional[str]
+    attachments: list[AttachmentOut]
     rejection_reason: Optional[str]
     enrolled_at: datetime
     completed_at: Optional[datetime]

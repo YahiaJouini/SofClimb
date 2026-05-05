@@ -1,8 +1,7 @@
-import { useMemo, useState } from "react"
+import { useMemo } from "react"
 import { InfoCircle, ArchiveBook } from "iconsax-react"
 
 import { DataTable } from "@/components/ui/data-table"
-import { MediaViewer } from "@/components/global/MediaViewer"
 import { getVerificationColumns } from "./columns"
 
 import { usePendingVerifications } from "@/hooks/query/hr/useTrainingCatalog"
@@ -32,13 +31,8 @@ export function VerificationsContent({
     status: params.status,
   })
 
-  const [viewingCertUrl, setViewingCertUrl] = useState<string | null>(null)
-
   const columns = useMemo(
-    () =>
-      getVerificationColumns(onApprove, onReject, (url) =>
-        setViewingCertUrl(url),
-      ),
+    () => getVerificationColumns(onApprove, onReject),
     [onApprove, onReject],
   )
 
@@ -89,14 +83,6 @@ export function VerificationsContent({
         />
       </div>
 
-      {viewingCertUrl && (
-        <MediaViewer
-          open
-          onOpenChange={(open) => !open && setViewingCertUrl(null)}
-          url={viewingCertUrl}
-          title="Submitted Certificate"
-        />
-      )}
     </>
   )
 }

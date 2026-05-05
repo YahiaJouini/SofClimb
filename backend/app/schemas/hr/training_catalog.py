@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.database.models.enum import EnrollmentStatus, TrainingType
 from app.schemas.category import CategoryTinyOut
 from app.schemas.user import UserTinyOut
+from app.schemas.attachment import AttachmentOut
 
 
 # ── Skill mapping schemas ────────────────────────────────────
@@ -112,7 +113,7 @@ class EnrollmentOut(BaseModel):
     training: EnrollmentTrainingOut
     collaborator: EnrollmentCollaboratorOut
     status: EnrollmentStatus
-    proof_artifact_url: Optional[str]
+    attachments: list[AttachmentOut]
     rejection_reason: Optional[str]
     enrolled_at: datetime
     completed_at: Optional[datetime]

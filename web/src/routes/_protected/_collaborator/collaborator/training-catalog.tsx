@@ -178,10 +178,10 @@ function CollaboratorTrainingCatalogPage() {
           onOpenChange={(open) => !open && setSubmitTarget(null)}
           enrollment={submitTarget.enrollment}
           mode={submitTarget.mode}
-          onSubmit={async (enrollmentId, proofUrl) => {
+          onSubmit={async (enrollmentId, attachments) => {
             await submitCompletion({
               enrollmentId,
-              payload: { proof_artifact_url: proofUrl },
+              payload: { attachments },
             })
           }}
         />

@@ -3,6 +3,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.exceptions import ResourceNotFoundException
 from app.database.models.work_experience import WorkExperience
+from app.database.models.attachment import Attachment
 from app.schemas.collaborator.work_experience import (
     WorkExperienceCreate,
     WorkExperienceUpdate,
@@ -22,7 +23,13 @@ class WorkExperienceService:
     async def add_one(
         self, user_id: UUID, data: WorkExperienceCreate
     ) -> WorkExperience:
-        new_experience = WorkExperience(collaborator_id=user_id, **data.model_dump())
+        data_dict = data.model_dump()
+        attachments_data = data_dict.pop("attachments", []) or []
+        
+        new_experience = WorkExperience(collaborator_id=user_id, **data_dict)
+        for att in attachments_data:
+            new_experience.attachments.append(Attachment(**att))
+            
         self.db.add(new_experience)
         await self.db.commit()
         await self.db.refresh(new_experience)
@@ -40,7 +47,12 @@ class WorkExperienceService:
         if not experience:
             raise ResourceNotFoundException(detail="Work experience not found")
 
-        for key, value in data.model_dump(exclude_unset=True).items():
+        data_dict = data.model_dump(exclude_unset=True)
+        if "attachments" in data_dict:
+            attachments_data = data_dict.pop("attachments")
+            experience.attachments = [Attachment(**att) for att in attachments_data] if attachments_data else []
+
+        for key, value in data_dict.items():
             setattr(experience, key, value)
 
         await self.db.commit()

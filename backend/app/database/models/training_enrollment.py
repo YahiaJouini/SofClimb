@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Optional
 from sqlalchemy import (
     Enum,
     ForeignKey,
-    String,
     Text,
     TIMESTAMP,
     UUID,
@@ -21,6 +20,7 @@ if TYPE_CHECKING:
     from .collaborator import Collaborator
     from .training_catalog import TrainingCatalog
     from .user import User
+    from .attachment import Attachment
 
 
 class TrainingEnrollment(Base):
@@ -57,9 +57,6 @@ class TrainingEnrollment(Base):
         default=EnrollmentStatus.ENROLLED,
         server_default=EnrollmentStatus.ENROLLED.value,
     )
-    proof_artifact_url: Mapped[Optional[str]] = mapped_column(
-        String(500), nullable=True
-    )
     rejection_reason: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     reviewed_by_id: Mapped[Optional[uuid.UUID]] = mapped_column(
         UUID(as_uuid=True), ForeignKey("users.id"), nullable=True
@@ -81,4 +78,7 @@ class TrainingEnrollment(Base):
     collaborator: Mapped["Collaborator"] = relationship(lazy="raise")
     reviewed_by: Mapped[Optional["User"]] = relationship(
         foreign_keys=[reviewed_by_id], lazy="raise"
+    )
+    attachments: Mapped[list["Attachment"]] = relationship(
+        back_populates="training_enrollment", cascade="all, delete-orphan", lazy="selectin"
     )

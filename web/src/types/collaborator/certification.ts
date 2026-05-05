@@ -1,4 +1,5 @@
 import type { ISODateString, UUID } from "../global"
+import type { AttachmentOut, AttachmentCreate } from "../attachment"
 
 type CertificationRequired = {
   title: string
@@ -8,8 +9,7 @@ type CertificationRequired = {
 
 type CertificationOptional = {
   expiration_date?: ISODateString
-  credential_url?: string
-  document_url?: string
+  attachments?: AttachmentOut[]
 }
 
 type CertificationFields = CertificationRequired & CertificationOptional
@@ -19,5 +19,5 @@ export type Certification = CertificationFields & {
   collaborator_id: UUID
 }
 
-export type CreateCertification = CertificationRequired & CertificationOptional
+export type CreateCertification = CertificationRequired & Omit<CertificationOptional, "attachments"> & { attachments?: AttachmentCreate[] }
 export type UpdateCertification = Partial<CreateCertification>
