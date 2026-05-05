@@ -1,0 +1,103 @@
+import apiClient from "@/lib/axios"
+import { extractData } from "@/lib/helpers"
+import type {
+  EnrollmentOut,
+  EnrollmentReviewPayload,
+  TrainingCatalogCreate,
+  TrainingCatalogItem,
+  TrainingCatalogUpdate,
+} from "@/types/hr/training-catalog"
+import type {
+  ApiResponse,
+  Paginated,
+  PaginationParams,
+  QueryKeyFactory,
+  UUID,
+} from "@/types/global"
+
+export const hrTrainingCatalogKeys: QueryKeyFactory = {
+  all: ["hr-training-catalog"] as const,
+  list: (params?: unknown) =>
+    [...hrTrainingCatalogKeys.all, "list", params] as const,
+  detail: (id: UUID) =>
+    [...hrTrainingCatalogKeys.all, "detail", id] as const,
+}
+
+export const hrVerificationKeys: QueryKeyFactory = {
+  all: ["hr-verifications"] as const,
+  list: (params?: unknown) =>
+    [...hrVerificationKeys.all, "list", params] as const,
+  detail: (id: UUID) =>
+    [...hrVerificationKeys.all, "detail", id] as const,
+}
+
+// ── Catalog params ────────────────────────────────────────
+
+export type TrainingCatalogParams = PaginationParams & {
+  search?: string | null
+  category_id?: number | null
+  training_type?: string | null
+}
+
+export type VerificationParams = PaginationParams & {
+  status?: string | null
+}
+
+// ── Catalog CRUD ──────────────────────────────────────────
+
+export const getTrainingCatalog = async (
+  params: TrainingCatalogParams,
+): Promise<Paginated<TrainingCatalogItem>> => {
+  const { data } = await apiClient.get<
+    ApiResponse<Paginated<TrainingCatalogItem>>
+  >("/hr/training-catalog", { params })
+  return extractData(data)
+}
+
+export const createTrainingCatalog = async (
+  payload: TrainingCatalogCreate,
+): Promise<TrainingCatalogItem> => {
+  const { data } = await apiClient.post<ApiResponse<TrainingCatalogItem>>(
+    "/hr/training-catalog",
+    payload,
+  )
+  return extractData(data)
+}
+
+export const updateTrainingCatalog = async (
+  id: UUID,
+  payload: TrainingCatalogUpdate,
+): Promise<TrainingCatalogItem> => {
+  const { data } = await apiClient.patch<ApiResponse<TrainingCatalogItem>>(
+    `/hr/training-catalog/${id}`,
+    payload,
+  )
+  return extractData(data)
+}
+
+export const deleteTrainingCatalog = async (id: UUID): Promise<void> => {
+  await apiClient.delete(`/hr/training-catalog/${id}`)
+}
+
+// ── Verification ──────────────────────────────────────────
+
+export const getVerifications = async (
+  params: VerificationParams,
+): Promise<Paginated<EnrollmentOut>> => {
+  const { data } = await apiClient.get<ApiResponse<Paginated<EnrollmentOut>>>(
+    "/hr/training-catalog/verifications",
+    { params },
+  )
+  return extractData(data)
+}
+
+export const reviewEnrollment = async (
+  enrollmentId: UUID,
+  payload: EnrollmentReviewPayload,
+): Promise<EnrollmentOut> => {
+  const { data } = await apiClient.patch<ApiResponse<EnrollmentOut>>(
+    `/hr/training-catalog/verifications/${enrollmentId}`,
+    payload,
+  )
+  return extractData(data)
+}

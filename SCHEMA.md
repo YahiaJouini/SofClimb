@@ -178,6 +178,42 @@
 | updated_at | TIMESTAMP | False | False |  |
 | category_id | INTEGER | False | False | categories.id |
 
+## training_catalog
+| Column | Type | Nullable | PK | FK |
+| --- | --- | --- | --- | --- |
+| id | UUID | False | True |  |
+| title | VARCHAR(255) | False | False |  |
+| description | TEXT | True | False |  |
+| url | VARCHAR(500) | True | False |  |
+| training_type | Enum(TrainingType) | False | False |  |
+| category_id | INTEGER | False | False | categories.id |
+| is_published | BOOLEAN | False | False |  |
+| created_by_id | UUID | False | False | users.id |
+| created_at | TIMESTAMP | False | False |  |
+| updated_at | TIMESTAMP | False | False |  |
+
+## training_catalog_skills
+| Column | Type | Nullable | PK | FK |
+| --- | --- | --- | --- | --- |
+| id | INTEGER | False | True |  |
+| training_catalog_id | UUID | False | False | training_catalog.id |
+| skill_id | INTEGER | False | False | skills.id |
+| proficiency_granted | INTEGER | False | False |  |
+
+## training_enrollments
+| Column | Type | Nullable | PK | FK |
+| --- | --- | --- | --- | --- |
+| id | UUID | False | True |  |
+| training_catalog_id | UUID | False | False | training_catalog.id |
+| collaborator_id | UUID | False | False | collaborators.id |
+| status | Enum(EnrollmentStatus) | False | False |  |
+| proof_artifact_url | VARCHAR(500) | True | False |  |
+| rejection_reason | TEXT | True | False |  |
+| reviewed_by_id | UUID | True | False | users.id |
+| enrolled_at | TIMESTAMP | False | False |  |
+| completed_at | TIMESTAMP | True | False |  |
+| reviewed_at | TIMESTAMP | True | False |  |
+
 ## trainings
 | Column | Type | Nullable | PK | FK |
 | --- | --- | --- | --- | --- |
@@ -225,6 +261,9 @@ Reference these values for all status-based logic and frontend selects.
 ### ApplicationStatus
 `PENDING`, `REVIEWING`, `INTERVIEWING`, `OFFER_EXTENDED`, `ACCEPTED`, `REJECTED`, `WITHDRAWN`
 
+### EnrollmentStatus
+`ENROLLED`, `PENDING_VERIFICATION`, `APPROVED`, `REJECTED`
+
 ### MobilityStatus
 `NO_STATUS`, `NOT_OPEN`, `OPEN`
 
@@ -239,4 +278,7 @@ Reference these values for all status-based logic and frontend selects.
 
 ### SystemRole
 `COLLABORATOR`, `HR`, `ADMIN`
+
+### TrainingType
+`INTERNAL`, `EXTERNAL`
 

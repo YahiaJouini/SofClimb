@@ -60,3 +60,24 @@ class ResourceNotFoundException(HTTPException):
     def __init__(self, detail="Resource not found"):
         super().__init__(status_code=status.HTTP_404_NOT_FOUND, detail=detail)
 
+
+class TrainingCatalogNotFoundException(HTTPException):
+    def __init__(self, detail="Training catalog item not found"):
+        super().__init__(status_code=status.HTTP_404_NOT_FOUND, detail=detail)
+
+
+class EnrollmentNotFoundException(HTTPException):
+    def __init__(self, detail="Enrollment not found"):
+        super().__init__(status_code=status.HTTP_404_NOT_FOUND, detail=detail)
+
+
+class AlreadyEnrolledException(HTTPException):
+    def __init__(self, detail="Already enrolled in this training"):
+        super().__init__(status_code=status.HTTP_409_CONFLICT, detail=detail)
+
+
+class InvalidEnrollmentStateException(HTTPException):
+    def __init__(self, detail="Invalid enrollment state transition"):
+        super().__init__(status_code=status.HTTP_400_BAD_REQUEST, detail=detail)
+
+

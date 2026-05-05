@@ -12,6 +12,8 @@ import {
   Settings,
   Layers,
   ClipboardList,
+  GraduationCap,
+  ShieldCheck,
 } from "lucide-react"
 
 export type SidebarSection =
@@ -77,6 +79,12 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
       section: "AI & Projects",
     },
     {
+      label: "Training Catalog",
+      href: "/collaborator/training-catalog",
+      icon: GraduationCap,
+      section: "Profile",
+    },
+    {
       label: "Settings",
       href: "/collaborator/settings",
       icon: Settings,
@@ -130,6 +138,18 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
       label: "AI Recommendations",
       href: "/hr/ai-recommendations",
       icon: Lightbulb,
+      section: "Staffing",
+    },
+    {
+      label: "Training Catalog",
+      href: "/hr/training-catalog",
+      icon: GraduationCap,
+      section: "Workforce",
+    },
+    {
+      label: "Verifications",
+      href: "/hr/verifications",
+      icon: ShieldCheck,
       section: "Staffing",
     },
     {
