@@ -15,6 +15,7 @@ import {
 } from "@tanstack/react-table"
 import { DocumentDownload, SearchNormal, Setting4 } from "iconsax-react"
 import { useMemo, useState } from "react"
+import { cn } from "@/lib/utils"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -70,6 +71,8 @@ export interface DataTableProps<TData extends { id: string | number }, TValue = 
   exportFilename?: string
   toolbarSlot?: React.ReactNode
   emptyState?: React.ReactNode
+  isLoading?: boolean
+  containerClassName?: string
 }
 
 export function DataTable<TData extends { id: string | number }, TValue = unknown>({
@@ -88,6 +91,8 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
   exportFilename = "export.csv",
   toolbarSlot,
   emptyState,
+  isLoading,
+  containerClassName,
 }: DataTableProps<TData, TValue>) {
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(
@@ -169,8 +174,8 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
   return (
     <div className="flex h-full flex-col">
       {/* ── Toolbar ─────────────────────────────────────────────────── */}
-      <div className="flex shrink-0 items-center justify-between gap-4 px-1 py-4">
-        <div className="flex items-center gap-3">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-4 px-1 py-4">
+        <div className="flex flex-wrap items-center gap-3">
           {searchColumn && (
             <div className="relative w-full max-w-md">
               <SearchNormal size="18" variant="Outline" color="currentColor" className="text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -185,7 +190,7 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
           {toolbarSlot}
         </div>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex flex-wrap items-center gap-2">
           <span className="text-muted-foreground text-xs tabular-nums">{total} total</span>
 
           <Button variant="outline" size="sm" className="h-9 gap-2" onClick={handleExportCSV}>
@@ -224,7 +229,7 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
       </div>
 
       {/* ── Table ───────────────────────────────────────────────────── */}
-      <div className="flex-1 overflow-auto rounded-lg border border-border shadow-sm bg-card">
+      <div className={cn("flex-1 overflow-auto", containerClassName)}>
         <Table>
           <TableHeader className="bg-slate-50 dark:bg-slate-900/40">
             {table.getHeaderGroups().map((headerGroup) => (
@@ -240,7 +245,17 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
             ))}
           </TableHeader>
           <TableBody>
-            {table.getRowModel().rows?.length ? (
+            {isLoading ? (
+              Array.from({ length: 5 }).map((_, i) => (
+                <TableRow key={`skeleton-${i}`} className="border-border">
+                  {activeColumns.map((col) => (
+                    <TableCell key={`skeleton-${i}-${col.id}`} className="py-4 px-4">
+                      <div className="h-4 w-full animate-pulse rounded-md bg-muted/60" />
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))
+            ) : table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row) => (
                 <TableRow
                   key={row.id}
@@ -248,7 +263,7 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
                   className="hover:bg-muted/50 transition-colors border-border cursor-pointer [&[data-state=selected]]:bg-primary/5 [&[data-state=selected]]:border-primary/30"
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id} className="py-3 px-4 align-middle">
+                    <TableCell key={cell.id} className="py-1 px-4 align-middle">
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
                   ))}

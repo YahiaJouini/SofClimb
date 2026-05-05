@@ -72,7 +72,7 @@ export function Sidebar() {
                     const isActive =
                       item.href === location.pathname ||
                       (item.href !== defaultHref &&
-                        location.pathname.startsWith(item.href))
+                        location.pathname.startsWith(item.href + "/"))
                     return (
                       <SidebarMenuItem key={item.href}>
                         <SidebarMenuButton

@@ -10,6 +10,7 @@ import {
 } from "iconsax-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { SkillPillList } from "@/components/global/SkillPillList"
 import {
   ENROLLMENT_STATUS_LABELS,
   ENROLLMENT_STATUS_VARIANT,
@@ -82,28 +83,7 @@ export function getEnrollmentColumns(
       id: "skills",
       header: "Skills",
       cell: ({ row }) => {
-        const skills = row.original.training.skills
-        if (!skills.length)
-          return (
-            <span className="text-muted-foreground text-xs">No skills</span>
-          )
-        return (
-          <div className="flex flex-wrap gap-1">
-            {skills.slice(0, 3).map((s) => (
-              <Badge key={s.skill_id} variant="outline" className="text-xs">
-                {s.skill_name}{" "}
-                <span className="text-primary ml-0.5 font-semibold">
-                  Lv.{s.proficiency_granted}
-                </span>
-              </Badge>
-            ))}
-            {skills.length > 3 && (
-              <Badge variant="outline" className="text-xs">
-                +{skills.length - 3}
-              </Badge>
-            )}
-          </div>
-        )
+        return <SkillPillList skills={row.original.training.skills} />
       },
     },
     {
