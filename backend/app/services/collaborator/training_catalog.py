@@ -287,7 +287,15 @@ class CollaboratorTrainingCatalogService:
             pages=raw_page.pages,
         )
 
-    # ── Cancel enrollment ────────────────────────────────────
+    # ── Cancel / Unenroll ──────────────────────────────────────
+
+    _DELETABLE_STATES = frozenset(
+        {
+            EnrollmentStatus.ENROLLED,
+            EnrollmentStatus.PENDING_VERIFICATION,
+            EnrollmentStatus.REJECTED,
+        }
+    )
 
     async def cancel_enrollment(self, user_id: UUID, enrollment_id: UUID) -> None:
         result = await self.db.execute(
@@ -301,9 +309,10 @@ class CollaboratorTrainingCatalogService:
         if not enrollment:
             raise EnrollmentNotFoundException()
 
-        if enrollment.status != EnrollmentStatus.ENROLLED:
+        if enrollment.status not in self._DELETABLE_STATES:
             raise InvalidEnrollmentStateException(
-                detail="Can only cancel enrollments in 'ENROLLED' state"
+                detail=f"Cannot unenroll from state '{enrollment.status.value}'. "
+                f"Only {', '.join(s.value for s in self._DELETABLE_STATES)} enrollments can be removed."
             )
 
         await self.db.delete(enrollment)

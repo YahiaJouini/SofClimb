@@ -68,6 +68,8 @@ export interface DataTableProps<TData extends { id: string | number }, TValue = 
   enableRowSelection?: boolean
   initialColumnVisibility?: VisibilityState
   exportFilename?: string
+  toolbarSlot?: React.ReactNode
+  emptyState?: React.ReactNode
 }
 
 export function DataTable<TData extends { id: string | number }, TValue = unknown>({
@@ -84,6 +86,8 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
   enableRowSelection = true,
   initialColumnVisibility,
   exportFilename = "export.csv",
+  toolbarSlot,
+  emptyState,
 }: DataTableProps<TData, TValue>) {
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(
@@ -166,17 +170,20 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
     <div className="flex h-full flex-col">
       {/* ── Toolbar ─────────────────────────────────────────────────── */}
       <div className="flex shrink-0 items-center justify-between gap-4 px-1 py-4">
-        {searchColumn && (
-          <div className="relative w-full max-w-md">
-            <SearchNormal size="18" variant="Outline" color="currentColor" className="text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <Input
-              placeholder={searchPlaceholder}
-              value={(table.getColumn(searchColumn)?.getFilterValue() as string) ?? ""}
-              onChange={(e) => table.getColumn(searchColumn)?.setFilterValue(e.target.value)}
-              className="h-10 pl-11 text-sm bg-background border-border shadow-sm w-full rounded-md"
-            />
-          </div>
-        )}
+        <div className="flex items-center gap-3">
+          {searchColumn && (
+            <div className="relative w-full max-w-md">
+              <SearchNormal size="18" variant="Outline" color="currentColor" className="text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Input
+                placeholder={searchPlaceholder}
+                value={(table.getColumn(searchColumn)?.getFilterValue() as string) ?? ""}
+                onChange={(e) => table.getColumn(searchColumn)?.setFilterValue(e.target.value)}
+                className="h-10 pl-11 text-sm bg-background border-border shadow-sm w-full rounded-md"
+              />
+            </div>
+          )}
+          {toolbarSlot}
+        </div>
 
         <div className="ml-auto flex items-center gap-2">
           <span className="text-muted-foreground text-xs tabular-nums">{total} total</span>
@@ -223,7 +230,7 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id} className="hover:bg-transparent border-b border-border">
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id} className="h-12 font-semibold text-foreground text-sm">
+                  <TableHead key={header.id} className="h-12 px-4 font-semibold text-foreground text-sm">
                     {header.isPlaceholder
                       ? null
                       : flexRender(header.column.columnDef.header, header.getContext())}
@@ -238,10 +245,10 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
                 <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() ? "selected" : undefined}
-                  className="hover:bg-muted/50 transition-colors border-border [&[data-state=selected]]:bg-primary/5 [&[data-state=selected]]:border-primary/30"
+                  className="hover:bg-muted/50 transition-colors border-border cursor-pointer [&[data-state=selected]]:bg-primary/5 [&[data-state=selected]]:border-primary/30"
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
+                    <TableCell key={cell.id} className="py-3 px-4 align-middle">
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
                   ))}
@@ -249,8 +256,10 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
               ))
             ) : (
               <TableRow>
-                <TableCell colSpan={activeColumns.length} className="h-24 text-center text-muted-foreground">
-                  No results.
+                <TableCell colSpan={activeColumns.length} className="h-48 text-center">
+                  {emptyState || (
+                    <span className="text-muted-foreground">No results.</span>
+                  )}
                 </TableCell>
               </TableRow>
             )}

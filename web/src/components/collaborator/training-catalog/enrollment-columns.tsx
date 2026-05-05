@@ -177,32 +177,23 @@ export function getEnrollmentColumns(
       header: "",
       cell: ({ row }) => {
         const status = row.original.status
+        if (status === "APPROVED") return null
         return (
           <div className="flex items-center justify-end gap-1">
             {status === "ENROLLED" && (
-              <>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="text-primary h-8 gap-1.5 text-xs"
-                  onClick={() => onSubmit(row.original)}
-                >
-                  <DocumentUpload
-                    size="14"
-                    variant="Outline"
-                    color="currentColor"
-                  />
-                  Submit Certificate
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="text-destructive h-8 w-8"
-                  onClick={() => onCancel(row.original)}
-                >
-                  <Trash size="14" variant="Outline" color="currentColor" />
-                </Button>
-              </>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-primary h-8 gap-1.5 text-xs"
+                onClick={() => onSubmit(row.original)}
+              >
+                <DocumentUpload
+                  size="14"
+                  variant="Outline"
+                  color="currentColor"
+                />
+                Submit Certificate
+              </Button>
             )}
             {(status === "PENDING_VERIFICATION" || status === "REJECTED") && (
               <Button
@@ -216,9 +207,18 @@ export function getEnrollmentColumns(
                   variant="Outline"
                   color="currentColor"
                 />
-                {status === "REJECTED" ? "Re-submit" : "Re-upload"}
+                {status === "REJECTED" ? "Re-submit" : "Edit Submission"}
               </Button>
             )}
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-destructive h-8 w-8"
+              onClick={() => onCancel(row.original)}
+              title="Unenroll"
+            >
+              <Trash size="14" variant="Outline" color="currentColor" />
+            </Button>
           </div>
         )
       },

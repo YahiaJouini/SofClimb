@@ -33,7 +33,7 @@ function HRTrainingCatalogPage() {
 
   const [activeCategoryId, setActiveCategoryId] = useState<
     Category["id"] | null
-  >(null)
+  >(search.categoryId ?? null)
   const [dialogState, setDialogState] = useState<{
     mode: "create" | "edit" | null
     item?: TrainingCatalogItem
@@ -99,6 +99,7 @@ function HRTrainingCatalogPage() {
               <Teacher
                 size="32"
                 variant="Outline"
+                color="currentColor"
                 className="text-muted-foreground"
               />
             </div>

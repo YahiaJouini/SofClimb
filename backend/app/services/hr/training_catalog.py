@@ -285,14 +285,23 @@ class TrainingCatalogManagementService:
         if not enrollment:
             raise EnrollmentNotFoundException()
 
-        if enrollment.status != EnrollmentStatus.PENDING_VERIFICATION:
+        _REVIEWABLE_STATES = frozenset(
+            {EnrollmentStatus.PENDING_VERIFICATION, EnrollmentStatus.APPROVED}
+        )
+
+        if enrollment.status not in _REVIEWABLE_STATES:
             raise InvalidEnrollmentStateException(
-                detail=f"Cannot review enrollment in state '{enrollment.status.value}'. Expected 'PENDING_VERIFICATION'."
+                detail=f"Cannot review enrollment in state '{enrollment.status.value}'. "
+                f"Expected one of: {', '.join(s.value for s in _REVIEWABLE_STATES)}."
             )
 
         now = datetime.now(timezone.utc)
 
         if payload.action == "APPROVE":
+            if enrollment.status == EnrollmentStatus.APPROVED:
+                raise InvalidEnrollmentStateException(
+                    detail="Enrollment is already approved."
+                )
             enrollment.status = EnrollmentStatus.APPROVED
             enrollment.reviewed_by_id = requester.user_id
             enrollment.reviewed_at = now
@@ -335,6 +344,32 @@ class TrainingCatalogManagementService:
                     status_code=status.HTTP_400_BAD_REQUEST,
                     detail="rejection_reason is required when rejecting",
                 )
+
+            # ── Skill rollback if revoking an APPROVED enrollment ──
+            if enrollment.status == EnrollmentStatus.APPROVED:
+                collaborator_id = enrollment.collaborator_id
+                training_skills = enrollment.training_catalog.skills
+
+                if training_skills:
+                    granted_skill_ids = [ts.skill_id for ts in training_skills]
+                    existing_result = await self.db.execute(
+                        select(CollaboratorSkill).where(
+                            CollaboratorSkill.collaborator_id == collaborator_id,
+                            CollaboratorSkill.skill_id.in_(granted_skill_ids),
+                        )
+                    )
+                    existing_skills = {
+                        cs.skill_id: cs
+                        for cs in existing_result.scalars().all()
+                    }
+
+                    for ts in training_skills:
+                        existing = existing_skills.get(ts.skill_id)
+                        if existing is not None:
+                            if existing.proficiency_level == ts.proficiency_granted:
+                                # This skill was granted by this training — remove it entirely
+                                await self.db.delete(existing)
+
             enrollment.status = EnrollmentStatus.REJECTED
             enrollment.rejection_reason = payload.rejection_reason
             enrollment.reviewed_by_id = requester.user_id
