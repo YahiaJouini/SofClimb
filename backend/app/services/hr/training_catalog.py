@@ -23,6 +23,9 @@ from app.database.models.skill import Skill
 from app.database.models.training_catalog import TrainingCatalog, TrainingCatalogSkill
 from app.database.models.training_enrollment import TrainingEnrollment
 from app.schemas.auth import Claims
+from app.services.notification import NotificationService
+from app.schemas.notification import NotificationCreate
+from app.database.models.enum import NotificationType
 from app.schemas.category import CategoryTinyOut
 from app.schemas.hr.training_catalog import (
     EnrollmentCollaboratorOut,
@@ -378,6 +381,23 @@ class TrainingCatalogManagementService:
         # Single atomic commit — if any skill upsert fails, entire approval rolls back
         await self.db.commit()
         await self.db.refresh(enrollment)
+
+        # Dispatch Notification
+        title = "Training Approved" if payload.action == "APPROVE" else "Training Rejected"
+        message = f"Your enrollment for '{enrollment.training_catalog.title}' was {payload.action.lower()}."
+        notif_type = NotificationType.SUCCESS if payload.action == "APPROVE" else NotificationType.ERROR
+        
+        await NotificationService.create_notification(
+            self.db,
+            NotificationCreate(
+                user_id=enrollment.collaborator_id,
+                title=title,
+                message=message,
+                type=notif_type,
+                reference_url="/training-catalog",
+            )
+        )
+        await self.db.commit()
 
         # Reload for response
         result = await self.db.execute(

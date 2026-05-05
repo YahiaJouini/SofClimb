@@ -83,6 +83,18 @@
 | id | UUID | False | True | users.id |
 | department | VARCHAR(255) | True | False |  |
 
+## notifications
+| Column | Type | Nullable | PK | FK |
+| --- | --- | --- | --- | --- |
+| id | INTEGER | False | True |  |
+| user_id | UUID | False | False | users.id |
+| title | VARCHAR(255) | False | False |  |
+| message | VARCHAR(1000) | False | False |  |
+| type | Enum(NotificationType) | False | False |  |
+| is_read | BOOLEAN | False | False |  |
+| reference_url | VARCHAR(500) | True | False |  |
+| created_at | TIMESTAMP | False | False |  |
+
 ## otps
 | Column | Type | Nullable | PK | FK |
 | --- | --- | --- | --- | --- |
@@ -266,6 +278,9 @@ Reference these values for all status-based logic and frontend selects.
 
 ### MobilityStatus
 `NO_STATUS`, `NOT_OPEN`, `OPEN`
+
+### NotificationType
+`INFO`, `SUCCESS`, `WARNING`, `ERROR`, `ACTION_REQUIRED`
 
 ### ProjectNeedStatus
 `DRAFT`, `OPEN`, `FULFILLED`, `CANCELLED`
