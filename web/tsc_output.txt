@@ -1,0 +1,5 @@
+src/api/notification.ts(1,10): error TS2614: Module '"@/lib/axios"' has no exported member 'axiosInstance'. Did you mean to use 'import axiosInstance from "@/lib/axios"' instead?
+src/contexts/NotificationContext.tsx(7,3): error TS1484: 'ReactNode' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
+src/routes/_protected/notifications.tsx(7,16): error TS6133: 'TabsContent' is declared but its value is never read.
+src/routes/_protected/notifications.tsx(147,21): error TS2322: Type '{ pageCount: number; pageIndex: number; onPageChange: (pageIndex: number) => void; }' is not assignable to type 'IntrinsicAttributes & Props'.
+  Property 'pageCount' does not exist on type 'IntrinsicAttributes & Props'.

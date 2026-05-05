@@ -134,6 +134,49 @@
 
 ---
 
+## GET `/api/v1/notifications/dropdown`
+**Summary:** Get Dropdown Notifications
+
+**Responses:**
+- `200`: Successful Response
+
+---
+
+## GET `/api/v1/notifications`
+**Summary:** Get Notifications
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| limit | query | integer | False |
+| offset | query | integer | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## PATCH `/api/v1/notifications/read-all`
+**Summary:** Mark All As Read
+
+**Responses:**
+- `200`: Successful Response
+
+---
+
+## PATCH `/api/v1/notifications/{notification_id}/read`
+**Summary:** Mark As Read
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| notification_id | path | integer | True |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
 ## GET `/api/v1/collaborator/skills`
 **Summary:** Get My Skills
 

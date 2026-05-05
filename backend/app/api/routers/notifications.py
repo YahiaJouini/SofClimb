@@ -1,0 +1,76 @@
+from fastapi import APIRouter, Depends, WebSocket, WebSocketDisconnect
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.database.database import get_session as get_db
+from app.api.dependencies.auth import require_auth
+from app.schemas.auth import Claims
+from app.schemas.response import ResponseSchema
+from app.services.notification import NotificationService, manager
+from app.schemas.notification import NotificationResponse, NotificationDropdownResponse
+
+router = APIRouter()
+
+
+@router.websocket("/ws")
+async def websocket_endpoint(websocket: WebSocket):
+    user_id = await manager.connect(websocket)
+    if user_id is None:
+        return
+
+    try:
+        while True:
+            # We don't expect the client to send ongoing messages other than auth right now,
+            # but we need to keep the connection open and listen for disconnections.
+            # E.g., receiving ping/pong or a graceful close.
+            await websocket.receive_text()
+    except WebSocketDisconnect:
+        manager.disconnect(websocket, user_id)
+    except Exception:
+        manager.disconnect(websocket, user_id)
+
+
+@router.get("/dropdown", response_model=ResponseSchema[NotificationDropdownResponse])
+async def get_dropdown_notifications(
+    db: AsyncSession = Depends(get_db),
+    claims: Claims = Depends(require_auth()),
+):
+    payload = await NotificationService.get_dropdown_payload(db, claims.user_id)
+    return ResponseSchema(success=True, data=payload)
+
+
+@router.get("", response_model=ResponseSchema[list[NotificationResponse]])
+async def get_notifications(
+    limit: int = 50,
+    offset: int = 0,
+    db: AsyncSession = Depends(get_db),
+    claims: Claims = Depends(require_auth()),
+):
+    notifications = await NotificationService.get_user_notifications(
+        db, claims.user_id, limit, offset
+    )
+    return ResponseSchema(
+        success=True,
+        data=[NotificationResponse.model_validate(n) for n in notifications],
+    )
+
+
+@router.patch("/read-all", response_model=ResponseSchema[int])
+async def mark_all_as_read(
+    db: AsyncSession = Depends(get_db),
+    claims: Claims = Depends(require_auth()),
+):
+    count = await NotificationService.mark_all_as_read(db, claims.user_id)
+    await db.commit()
+    return ResponseSchema(success=True, data=count)
+
+
+@router.patch("/{notification_id}/read", response_model=ResponseSchema[bool])
+async def mark_as_read(
+    notification_id: int,
+    db: AsyncSession = Depends(get_db),
+    claims: Claims = Depends(require_auth()),
+):
+    success = await NotificationService.mark_as_read(db, notification_id, claims.user_id)
+    if success:
+        await db.commit()
+    return ResponseSchema(success=True, data=success)

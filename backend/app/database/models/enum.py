@@ -65,3 +65,13 @@ class EnrollmentStatus(str, enum.Enum):
     PENDING_VERIFICATION = "PENDING_VERIFICATION"
     APPROVED = "APPROVED"
     REJECTED = "REJECTED"
+
+
+class NotificationType(str, enum.Enum):
+    """Categorization of system notifications for visual hierarchy."""
+
+    INFO = "INFO"
+    SUCCESS = "SUCCESS"
+    WARNING = "WARNING"
+    ERROR = "ERROR"
+    ACTION_REQUIRED = "ACTION_REQUIRED"
