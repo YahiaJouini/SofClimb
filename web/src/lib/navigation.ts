@@ -61,7 +61,7 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
     },
     {
       label: "My CV",
-      href: "/collaborator/cv",
+      href: "/under-construction",
       icon: DocumentText,
       section: "Profile",
     },
@@ -73,7 +73,7 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
     },
     {
       label: "AI Insights",
-      href: "/collaborator/ai-insights",
+      href: "/under-construction",
       icon: Lamp,
       section: "AI & Projects",
     },
@@ -91,7 +91,7 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
     },
     {
       label: "Settings",
-      href: "/collaborator/settings",
+      href: "/under-construction",
       icon: Setting2,
       section: "Account",
     },
@@ -153,13 +153,13 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
     },
     {
       label: "AI Recommendations",
-      href: "/hr/ai-recommendations",
+      href: "/under-construction",
       icon: Lamp,
       section: "Staffing",
     },
     {
       label: "Settings",
-      href: "/hr/settings",
+      href: "/under-construction",
       icon: Setting2,
       section: "Account",
     },

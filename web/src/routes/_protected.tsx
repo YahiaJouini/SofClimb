@@ -10,6 +10,7 @@ import { UserMenu } from "@/components/global/UserMenu"
 import { ThemeToggle } from "@/components/global/ThemeToggle"
 import { NotificationsDropdown } from "@/components/global/NotificationsDropdown"
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
+import { NotificationProvider } from "@/contexts/NotificationContext"
 
 export const Route = createFileRoute("/_protected")({
   beforeLoad: () => {
@@ -25,36 +26,38 @@ export const Route = createFileRoute("/_protected")({
     const formattedTitle = lastSegment.replace(/-/g, " ")
 
     return (
-      <SidebarProvider>
-        <div className="flex min-h-screen w-full">
-          {/* Sidebar */}
-          <Sidebar />
+      <NotificationProvider>
+        <SidebarProvider>
+          <div className="flex min-h-screen w-full">
+            {/* Sidebar */}
+            <Sidebar />
 
-          {/* Content area */}
-          <div className="flex min-w-0 flex-1 flex-col">
-            {/* Header */}
-            <header className="h-topbar bg-sidebar sticky top-0 z-40 flex items-center justify-between border-b px-4 backdrop-blur-md">
-              <div className="flex items-center gap-4">
-                <SidebarTrigger className="text-muted-foreground hover:bg-primary/10 hover:text-primary" />
-                <h1 className="text-lg font-semibold tracking-tight capitalize">
-                  {formattedTitle}
-                </h1>
-              </div>
+            {/* Content area */}
+            <div className="flex min-w-0 flex-1 flex-col">
+              {/* Header */}
+              <header className="h-topbar bg-sidebar sticky top-0 z-40 flex items-center justify-between border-b px-4 backdrop-blur-md">
+                <div className="flex items-center gap-4">
+                  <SidebarTrigger className="text-muted-foreground hover:bg-primary/10 hover:text-primary" />
+                  <h1 className="text-lg font-semibold tracking-tight capitalize">
+                    {formattedTitle}
+                  </h1>
+                </div>
 
-              <div className="flex items-center gap-2">
-                <ThemeToggle />
-                <NotificationsDropdown />
-                <UserMenu />
-              </div>
-            </header>
+                <div className="flex items-center gap-2">
+                  <ThemeToggle />
+                  <NotificationsDropdown />
+                  <UserMenu />
+                </div>
+              </header>
 
-            {/* Page content */}
-            <main className="p-main-pad bg-background flex-1 overflow-y-auto">
-              <Outlet />
-            </main>
+              {/* Page content */}
+              <main className="p-main-pad bg-background flex-1 overflow-y-auto">
+                <Outlet />
+              </main>
+            </div>
           </div>
-        </div>
-      </SidebarProvider>
+        </SidebarProvider>
+      </NotificationProvider>
     )
   },
 })

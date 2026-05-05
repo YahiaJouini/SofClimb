@@ -10,6 +10,7 @@ from .admin import router as admin_router
 from .hr import router as hr_router
 from .categories import router as category_router
 from .skills import router as skill_router
+from .notifications import router as notifications_router
 
 api_router = APIRouter()
 
@@ -24,6 +25,9 @@ general_auth_router.include_router(
     category_router, prefix="/category", tags=["Categories"]
 )
 general_auth_router.include_router(skill_router, prefix="/skills", tags=["Skills"])
+general_auth_router.include_router(
+    notifications_router, prefix="/notifications", tags=["Notifications"]
+)
 
 # Mount RBAC routes
 api_router.include_router(general_auth_router)

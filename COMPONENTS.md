@@ -68,6 +68,9 @@ web/src/components/global/CategorizedResourceLayout.tsx
 web/src/components/global/NotificationsDropdown.tsx
 web/src/components/global/ThemeToggle.tsx
 web/src/components/global/UserMenu.tsx
+web/src/components/global/MediaViewer.tsx
+web/src/components/global/SkillPillList.tsx
+web/src/components/global/UnderConstruction.tsx
 web/src/components/hr/applications/columns.tsx
 web/src/components/hr/applications/StaffingFunnelContent.tsx
 web/src/components/hr/categories/CategoriesContent.tsx

@@ -1,13 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute } from '@tanstack/react-router'
 
-export const Route = createFileRoute("/")({
-  component: Index,
+export const Route = createFileRoute('/')({
+  component: RouteComponent,
 })
 
-function Index() {
-  return (
-    <div className="p-2">
-      <h1 className="text-2xl font-bold">Home</h1>
-    </div>
-  )
+function RouteComponent() {
+  return <div>Hello "/"!</div>
 }
