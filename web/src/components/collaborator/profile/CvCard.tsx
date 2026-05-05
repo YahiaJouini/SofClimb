@@ -3,13 +3,13 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { DocumentText, DocumentUpload, Trash, Global, EyeSlash } from "iconsax-react"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
+import { MediaViewer } from "@/components/global/MediaViewer"
 import ProfileSectionCard from "./ProfileSectionCard"
 import {
   useUploadCv,
   useDeleteCv,
   useUpdateCvPrivacy,
 } from "@/hooks/query/collaborator/useCollaborator"
-import { getFileUrl } from "@/lib/file-url"
 import { toast } from "react-hot-toast"
 import type { Collaborator } from "@/types/collaborator"
 
@@ -19,6 +19,7 @@ type CvCardProps = {
 
 export function CvCard({ collaborator }: CvCardProps) {
   const [deleteOpen, setDeleteOpen] = useState(false)
+  const [viewingCv, setViewingCv] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
 
   const uploadCv = useUploadCv()
@@ -82,14 +83,12 @@ export function CvCard({ collaborator }: CvCardProps) {
             <div className="bg-primary/10 text-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-lg">
               <DocumentText size="20" variant="Bold" color="currentColor" />
             </div>
-            <a
-              href={getFileUrl(collaborator.cv_url)}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              onClick={() => setViewingCv(true)}
               className="text-foreground hover:text-primary text-sm font-semibold transition-colors underline-offset-4 hover:underline"
             >
               {cvFilename}
-            </a>
+            </button>
           </div>
 
           <div className="flex items-center gap-1 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
@@ -167,6 +166,15 @@ export function CvCard({ collaborator }: CvCardProps) {
         confirmText="Remove"
         successMessage="CV removed successfully."
       />
+
+      {collaborator.cv_url && (
+        <MediaViewer
+          open={viewingCv}
+          onOpenChange={setViewingCv}
+          url={collaborator.cv_url}
+          title={cvFilename || "CV / Resume"}
+        />
+      )}
     </ProfileSectionCard>
   )
 }

@@ -7,6 +7,13 @@ import { CategorizedResourceLayout } from "@/components/global/CategorizedResour
 import CategorySidebar from "@/components/global/CategorySidebar"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import { Button } from "@/components/ui/button"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 
 import { CatalogBrowseContent } from "@/components/collaborator/training-catalog/CatalogBrowseContent"
 import { MyEnrollmentsContent } from "@/components/collaborator/training-catalog/MyEnrollmentsContent"
@@ -112,29 +119,24 @@ function CollaboratorTrainingCatalogPage() {
                 setSubmitTarget({ enrollment, mode: "resubmit" })
               }
               toolbarSlot={
-                <div className="flex items-center gap-1.5">
-                  {ENROLLMENT_STATUS_FILTERS.map((f) => {
-                    const isActive =
-                      f.value === null
-                        ? !search.status || search.status === null
-                        : search.status === f.value
-                    return (
-                      <button
-                        key={f.value ?? "all"}
-                        type="button"
-                        onClick={() =>
-                          updateSearch({ status: f.value, page: 1 })
-                        }
-                        className={`inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
-                          isActive
-                            ? "border-primary/20 bg-primary/10 text-primary"
-                            : "border-border bg-secondary text-muted-foreground hover:bg-muted"
-                        }`}
-                      >
-                        {f.label}
-                      </button>
-                    )
-                  })}
+                <div className="flex w-40">
+                  <Select
+                    value={search.status ?? "ALL"}
+                    onValueChange={(val) =>
+                      updateSearch({ status: val === "ALL" ? null : val, page: 1 })
+                    }
+                  >
+                    <SelectTrigger className="w-full bg-background" size="sm">
+                      <SelectValue placeholder="All Statuses" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {ENROLLMENT_STATUS_FILTERS.map((f) => (
+                        <SelectItem key={f.value ?? "ALL"} value={f.value ?? "ALL"}>
+                          {f.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
               }
             />

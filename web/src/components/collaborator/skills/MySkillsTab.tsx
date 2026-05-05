@@ -5,7 +5,6 @@ import { toast } from "react-hot-toast"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import CategoryBreadcrumb from "@/components/global/CategoryBreadcrumb"
 import { DataTable } from "@/components/ui/data-table"
-import { DataTableLoader } from "@/components/global/DataTableLoader"
 import {
   useMySkills,
   useRemoveSkills,
@@ -128,26 +127,10 @@ export function MySkillsTab({ categoryId, page, size, onPageChange, onResetCateg
       </div>
 
       <div className="flex-1 overflow-hidden">
-        {isLoading ? (
-          <DataTableLoader rowCount={size} />
-        ) : isError ? (
+        {isError ? (
           <div className="text-destructive flex h-full flex-col items-center justify-center gap-2">
             <InfoCircle size="24" variant="Bulk" color="currentColor" />
             <span className="text-sm font-medium">Failed to load your skills.</span>
-          </div>
-        ) : skills.length === 0 ? (
-          <div className="flex h-full flex-col items-center justify-center gap-3">
-            <div className="bg-secondary/60 flex h-16 w-16 items-center justify-center rounded-2xl border border-border shadow-sm text-muted-foreground/60">
-              <ArchiveMinus size="32" variant="Bulk" color="currentColor" />
-            </div>
-            <div className="text-center">
-              <p className="text-foreground text-base font-semibold">No skills found</p>
-              <p className="text-muted-foreground mt-1 max-w-sm text-sm">
-                {categoryId 
-                  ? "You haven't added any skills in this category yet."
-                  : "Head to the \"Browse & Add\" tab to start building your skill profile."}
-              </p>
-            </div>
           </div>
         ) : (
           <DataTable
@@ -161,6 +144,22 @@ export function MySkillsTab({ categoryId, page, size, onPageChange, onResetCateg
             searchColumn="name"
             searchPlaceholder="Search your skills..."
             enableRowSelection={true}
+            isLoading={isLoading}
+            emptyState={
+              <div className="flex h-full flex-col items-center justify-center gap-3">
+                <div className="bg-secondary/60 flex h-16 w-16 items-center justify-center rounded-2xl border border-border shadow-sm text-muted-foreground/60">
+                  <ArchiveMinus size="32" variant="Bulk" color="currentColor" />
+                </div>
+                <div className="text-center">
+                  <p className="text-foreground text-base font-semibold">No skills found</p>
+                  <p className="text-muted-foreground mt-1 max-w-sm text-sm">
+                    {categoryId 
+                      ? "You haven't added any skills in this category yet."
+                      : "Head to the \"Browse & Add\" tab to start building your skill profile."}
+                  </p>
+                </div>
+              </div>
+            }
           />
         )}
       </div>

@@ -3,7 +3,6 @@ import { PageHeader } from "@/components/global/PageHeader"
 import { useMemo, useState } from "react"
 
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
-import { DataTableLoader } from "@/components/global/DataTableLoader"
 import { Button } from "@/components/ui/button"
 import { DataTable } from "@/components/ui/data-table"
 import { getProjectColumns } from "./columns"
@@ -62,11 +61,7 @@ export function ProjectsContent({ search, onSearchChange }: Props) {
 
       {/* Main Content Area */}
       <div className="border-border bg-card flex flex-1 flex-col overflow-hidden rounded-xl border shadow-sm">
-        {isLoading ? (
-          <div className="flex flex-1 overflow-hidden">
-            <DataTableLoader rowCount={search.size} />
-          </div>
-        ) : isError ? (
+        {isError ? (
           <div className="flex h-105 flex-col items-center justify-center gap-3">
             <div className="bg-destructive/10 rounded-full p-3">
               <AlertCircle className="text-destructive h-6 w-6" />
@@ -78,21 +73,19 @@ export function ProjectsContent({ search, onSearchChange }: Props) {
           </div>
         ) : (
           <div className="flex-1 overflow-auto">
-            {isEmpty ? (
-              <EmptyState onCreate={() => setIsCreating(true)} />
-            ) : (
-              <DataTable
-                columns={columns}
-                data={projects}
-                total={data?.total ?? 0}
-                page={search.page}
-                pageSize={search.size}
-                pages={data?.pages ?? 0}
-                onPageChange={(page) => onSearchChange({ page })}
-                searchColumn="name"
-                searchPlaceholder="Search projects..."
-              />
-            )}
+            <DataTable
+              columns={columns}
+              data={projects}
+              total={data?.total ?? 0}
+              page={search.page}
+              pageSize={search.size}
+              pages={data?.pages ?? 0}
+              onPageChange={(page) => onSearchChange({ page })}
+              searchColumn="name"
+              searchPlaceholder="Search projects..."
+              isLoading={isLoading}
+              emptyState={<EmptyState onCreate={() => setIsCreating(true)} />}
+            />
           </div>
         )}
       </div>

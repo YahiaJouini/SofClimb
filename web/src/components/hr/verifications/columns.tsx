@@ -9,6 +9,7 @@ import {
 } from "iconsax-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { SkillPillList } from "@/components/global/SkillPillList"
 import {
   ENROLLMENT_STATUS_LABELS,
   ENROLLMENT_STATUS_VARIANT,
@@ -69,10 +70,19 @@ export function getVerificationColumns(
             <span className="text-foreground text-sm font-medium">
               {t.title}
             </span>
-            <Badge variant="outline" className="w-fit text-xs">
-              {TRAINING_TYPE_LABELS[t.training_type]}
-            </Badge>
           </div>
+        )
+      },
+    },
+    {
+      id: "training_type",
+      header: "Type",
+      cell: ({ row }) => {
+        const t = row.original.training
+        return (
+          <Badge variant={t.training_type === "INTERNAL" ? "default" : "secondary"} className="w-fit text-xs">
+            {TRAINING_TYPE_LABELS[t.training_type]}
+          </Badge>
         )
       },
     },
@@ -80,28 +90,7 @@ export function getVerificationColumns(
       id: "skills_granted",
       header: "Skills to Grant",
       cell: ({ row }) => {
-        const skills = row.original.skills_granted
-        if (!skills.length)
-          return (
-            <span className="text-muted-foreground text-xs">—</span>
-          )
-        return (
-          <div className="flex flex-wrap gap-1">
-            {skills.slice(0, 3).map((s) => (
-              <Badge key={s.skill_id} variant="secondary" className="text-xs">
-                {s.skill_name}{" "}
-                <span className="text-primary ml-0.5 font-semibold">
-                  Lv.{s.proficiency_granted}
-                </span>
-              </Badge>
-            ))}
-            {skills.length > 3 && (
-              <Badge variant="secondary" className="text-xs">
-                +{skills.length - 3}
-              </Badge>
-            )}
-          </div>
-        )
+        return <SkillPillList skills={row.original.skills_granted} />
       },
     },
     {
