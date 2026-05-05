@@ -2,7 +2,6 @@ import { useMemo, useState } from "react"
 import { InfoCircle, ArchiveBook } from "iconsax-react"
 
 import { DataTable } from "@/components/ui/data-table"
-import { DataTableLoader } from "@/components/global/DataTableLoader"
 import { MediaViewer } from "@/components/global/MediaViewer"
 import { getVerificationColumns } from "./columns"
 
@@ -43,13 +42,6 @@ export function VerificationsContent({
     [onApprove, onReject],
   )
 
-  if (isLoading)
-    return (
-      <div className="flex-1 overflow-hidden">
-        <DataTableLoader rowCount={params.size} />
-      </div>
-    )
-
   if (isError)
     return (
       <div className="text-destructive flex flex-1 flex-col items-center justify-center gap-2">
@@ -70,6 +62,7 @@ export function VerificationsContent({
           page={data?.page || 1}
           pageSize={data?.size || params.size}
           pages={data?.pages || 1}
+          isLoading={isLoading}
           onPageChange={onPageChange}
           enableRowSelection={false}
           toolbarSlot={toolbarSlot}

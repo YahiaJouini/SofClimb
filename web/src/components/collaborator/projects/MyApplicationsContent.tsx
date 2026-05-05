@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react"
 import { AlertCircle, ClipboardList } from "lucide-react"
 
-import { DataTableLoader } from "@/components/global/DataTableLoader"
+
 import { DataTable } from "@/components/ui/data-table"
 import { getApplicationColumns } from "./columns"
 import { useMyApplications } from "@/hooks/query/collaborator/useMyApplications"
@@ -30,7 +30,6 @@ export function MyApplicationsContent({ search, onPageChange }: Props) {
   )
 
   const applications = data?.items ?? []
-  const isEmpty = applications.length === 0
 
   return (
     <div className="min-h-content-area flex flex-col">
@@ -48,11 +47,7 @@ export function MyApplicationsContent({ search, onPageChange }: Props) {
 
       {/* Main Content Area */}
       <div className="border-border bg-card flex flex-1 flex-col overflow-hidden rounded-xl border shadow-sm">
-        {isLoading ? (
-          <div className="flex flex-1 overflow-hidden">
-            <DataTableLoader rowCount={search.size} />
-          </div>
-        ) : isError ? (
+        {isError ? (
           <div className="flex h-105 flex-col items-center justify-center gap-3">
             <div className="bg-destructive/10 rounded-full p-3">
               <AlertCircle className="text-destructive h-6 w-6" />
@@ -65,22 +60,20 @@ export function MyApplicationsContent({ search, onPageChange }: Props) {
             </p>
           </div>
         ) : (
-          <div className="flex-1 overflow-hidden p-4 sm:p-5">
-            {isEmpty ? (
-              <EmptyState />
-            ) : (
-              <DataTable
-                columns={columns}
-                data={applications}
-                total={data?.total ?? 0}
-                page={search.page}
-                pageSize={search.size}
-                pages={data?.pages ?? 0}
-                onPageChange={onPageChange}
-                searchColumn="project_name"
-                searchPlaceholder="Search applications..."
-              />
-            )}
+          <div className="flex-1 overflow-auto p-4 sm:p-5">
+            <DataTable
+              columns={columns}
+              data={applications}
+              total={data?.total ?? 0}
+              page={search.page}
+              pageSize={search.size}
+              pages={data?.pages ?? 0}
+              onPageChange={onPageChange}
+              searchColumn="project_name"
+              searchPlaceholder="Search applications..."
+              isLoading={isLoading}
+              emptyState={<EmptyState />}
+            />
           </div>
         )}
       </div>

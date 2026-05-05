@@ -1,10 +1,13 @@
+import React from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "react-hot-toast"
 import { DocumentUpload, Warning2, RefreshCircle } from "iconsax-react"
 
 import { BaseDialog } from "@/components/global/BaseDialog"
+import { MediaViewer } from "@/components/global/MediaViewer"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
+import { Button } from "@/components/ui/button"
 import {
   Form,
   FormField,
@@ -33,6 +36,7 @@ export function SubmitCompletionDialog({
   onSubmit,
 }: Props) {
   const isResubmit = mode === "resubmit"
+  const [viewingCertUrl, setViewingCertUrl] = React.useState<string | null>(null)
 
   const form = useForm<SubmitCompletionFormValues>({
     resolver: zodResolver(SubmitCompletionSchema),
@@ -65,6 +69,7 @@ export function SubmitCompletionDialog({
   }
 
   return (
+    <>
     <BaseDialog
       open={open}
       onOpenChange={onOpenChange}
@@ -109,6 +114,30 @@ export function SubmitCompletionDialog({
                   {enrollment.rejection_reason}
                 </p>
               </div>
+            </div>
+          )}
+
+          {/* Current File Display */}
+          {isResubmit && enrollment.proof_artifact_url && (
+            <div className="flex items-center justify-between rounded-lg border border-border p-3">
+              <div className="flex items-center gap-2">
+                <DocumentUpload size="18" variant="Outline" color="currentColor" className="text-primary" />
+                <div className="flex flex-col">
+                  <span className="text-foreground text-sm font-medium">Current Certificate</span>
+                  <span className="text-muted-foreground text-xs line-clamp-1">
+                    {enrollment.proof_artifact_url.split("/").pop()}
+                  </span>
+                </div>
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                type="button"
+                className="h-7 text-xs px-2"
+                onClick={() => setViewingCertUrl(enrollment.proof_artifact_url)}
+              >
+                View
+              </Button>
             </div>
           )}
 
@@ -185,5 +214,15 @@ export function SubmitCompletionDialog({
         </form>
       </Form>
     </BaseDialog>
+
+    {viewingCertUrl && (
+      <MediaViewer
+        open={true}
+        onOpenChange={(open) => !open && setViewingCertUrl(null)}
+        url={viewingCertUrl}
+        title="Current Certificate"
+      />
+    )}
+    </>
   )
 }

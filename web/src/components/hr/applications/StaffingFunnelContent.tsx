@@ -16,7 +16,6 @@ import {
 } from "@/config/constants"
 
 import { DataTable } from "@/components/ui/data-table"
-import { DataTableLoader } from "@/components/global/DataTableLoader"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -129,89 +128,84 @@ export function StaffingFunnelContent() {
         title="Staffing Funnel"
         description="Bird's-eye view of all applications across all projects."
         icon={Users}
-        actions={
-          <div className="flex items-center gap-2">
-            {statusFilters.size > 0 && (
-              <Button
-                variant="ghost"
-
-                onClick={clearFilters}
-                className="h-9 text-xs"
-              >
-                Clear filters
-              </Button>
-            )}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="outline" className="h-9 gap-2">
-                  <Filter className="text-muted-foreground h-4 w-4" />
-                  <span>Filter Status</span>
-                  {statusFilters.size > 0 && (
-                    <span className="bg-primary text-primary-foreground ml-1 flex h-5 w-5 items-center justify-center rounded-full text-xs font-medium">
-                      {statusFilters.size}
-                    </span>
-                  )}
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuLabel>Pipeline Stages</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                {APPLICATION_STATUS_ORDER.map((status) => {
-                  const isSelected = statusFilters.has(
-                    status as ApplicationStatus,
-                  )
-                  return (
-                    <DropdownMenuCheckboxItem
-                      key={status}
-                      checked={isSelected}
-                      onCheckedChange={() =>
-                        toggleStatusFilter(status as ApplicationStatus)
-                      }
-                    >
-                      {APPLICATION_STATUS_LABELS[status]}
-                    </DropdownMenuCheckboxItem>
-                  )
-                })}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-        }
       />
 
-      {/* Table Container - flex-1 and min-h-0 define strict boundaries */}
+      {/* Table Container */}
       <div className="border-border bg-card flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border shadow-sm">
-        {isLoading ? (
-          <div className="flex-1 overflow-hidden">
-            <DataTableLoader rowCount={14} />
-          </div>
-        ) : filteredApplications.length === 0 ? (
-          <div className="flex flex-1 flex-col items-center justify-center py-12 text-center">
-            <div className="bg-muted mb-3 flex h-16 w-16 items-center justify-center rounded-full">
-              <Inbox className="text-muted-foreground h-8 w-8" />
-            </div>
-            <h3 className="text-lg font-semibold tracking-tight">
-              No applications found
-            </h3>
-            <p className="text-muted-foreground mt-1 text-sm">
-              {statusFilters.size > 0
-                ? "No applications match the selected status filters."
-                : "There are currently no applications in the system."}
-            </p>
-          </div>
-        ) : (
-          <div className="flex-1 overflow-auto">
-            <DataTable
-              columns={columns}
-              data={filteredApplications}
-              total={filteredApplications.length}
-              page={1}
-              pages={1}
-              onPageChange={() => { }}
-              searchColumn="project_name"
-              searchPlaceholder="Search by project name..."
-            />
-          </div>
-        )}
+        <div className="flex-1 overflow-auto">
+          <DataTable
+            columns={columns}
+            data={filteredApplications}
+            total={filteredApplications.length}
+            page={1}
+            pages={1}
+            onPageChange={() => { }}
+            searchColumn="project_name"
+            searchPlaceholder="Search by project name..."
+            isLoading={isLoading}
+            emptyState={
+              <div className="flex flex-1 flex-col items-center justify-center py-12 text-center">
+                <div className="bg-muted mb-3 flex h-16 w-16 items-center justify-center rounded-full">
+                  <Inbox className="text-muted-foreground h-8 w-8" />
+                </div>
+                <h3 className="text-lg font-semibold tracking-tight">
+                  No applications found
+                </h3>
+                <p className="text-muted-foreground mt-1 text-sm">
+                  {statusFilters.size > 0
+                    ? "No applications match the selected status filters."
+                    : "There are currently no applications in the system."}
+                </p>
+              </div>
+            }
+            toolbarSlot={
+              <div className="flex items-center gap-2">
+                {statusFilters.size > 0 && (
+                  <Button
+                    variant="ghost"
+                    onClick={clearFilters}
+                    className="h-9 text-xs"
+                  >
+                    Clear filters
+                  </Button>
+                )}
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="outline" className="h-9 gap-2 text-sm">
+                      <Filter className="text-muted-foreground h-4 w-4" />
+                      <span>Filter Status</span>
+                      {statusFilters.size > 0 && (
+                        <span className="bg-primary text-primary-foreground ml-1 flex h-5 w-5 items-center justify-center rounded-full text-xs font-medium">
+                          {statusFilters.size}
+                        </span>
+                      )}
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-56">
+                    <DropdownMenuLabel>Pipeline Stages</DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    {APPLICATION_STATUS_ORDER.map((status) => {
+                      const isSelected = statusFilters.has(
+                        status as ApplicationStatus,
+                      )
+                      return (
+                        <DropdownMenuCheckboxItem
+                          key={status}
+                          checked={isSelected}
+                          onCheckedChange={() =>
+                            toggleStatusFilter(status as ApplicationStatus)
+                          }
+                        >
+                          {APPLICATION_STATUS_LABELS[status]}
+                        </DropdownMenuCheckboxItem>
+                      )
+                    })}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
+            }
+          />
+        </div>
       </div>
 
       <CandidateProfileDialog

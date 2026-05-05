@@ -2,7 +2,6 @@ import { useMemo } from "react"
 import { InfoCircle, ArchiveBook } from "iconsax-react"
 
 import { DataTable } from "@/components/ui/data-table"
-import { DataTableLoader } from "@/components/global/DataTableLoader"
 import { getTrainingCatalogColumns } from "./columns"
 
 import { useTrainingCatalog } from "@/hooks/query/hr/useTrainingCatalog"
@@ -22,8 +21,6 @@ export function TrainingCatalogContent({
   onEdit,
   onDelete,
 }: Props) {
-  const { size } = params
-
   const { data, isLoading, isError } = useTrainingCatalog({
     page: params.page,
     size: params.size,
@@ -36,13 +33,6 @@ export function TrainingCatalogContent({
     () => getTrainingCatalogColumns(onEdit, onDelete),
     [onEdit, onDelete],
   )
-
-  if (isLoading)
-    return (
-      <div className="flex-1 overflow-hidden">
-        <DataTableLoader rowCount={size} />
-      </div>
-    )
 
   if (isError)
     return (
@@ -63,6 +53,7 @@ export function TrainingCatalogContent({
         page={data?.page || 1}
         pageSize={data?.size || params.size}
         pages={data?.pages || 1}
+        isLoading={isLoading}
         onPageChange={onPageChange}
         searchColumn="title"
         searchPlaceholder="Search trainings..."

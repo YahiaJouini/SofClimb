@@ -2,7 +2,6 @@ import { useMemo } from "react"
 import { AlertCircle, Inbox } from "lucide-react"
 
 import { DataTable } from "@/components/ui/data-table"
-import { DataTableLoader } from "@/components/global/DataTableLoader"
 import { getColumns } from "./columns"
 
 import { useHRCategories } from "@/hooks/query/hr/useCategories"
@@ -29,13 +28,6 @@ export function CategoriesContent({
     [onEdit, onDelete],
   )
 
-  if (isLoading)
-    return (
-      <div className="flex-1 overflow-hidden">
-        <DataTableLoader rowCount={params.size} />
-      </div>
-    )
-
   if (isError)
     return (
       <div className="text-destructive flex flex-1 flex-col items-center justify-center gap-2">
@@ -44,35 +36,36 @@ export function CategoriesContent({
       </div>
     )
 
-  if (!data?.items || data.items.length === 0)
-    return (
-      <div className="flex flex-1 flex-col items-center justify-center gap-3">
-        <div className="bg-muted flex h-12 w-12 items-center justify-center rounded-full">
-          <Inbox className="text-muted-foreground h-6 w-6" />
-        </div>
-        <div className="text-center">
-          <p className="text-foreground text-sm font-semibold">
-            No categories yet
-          </p>
-          <p className="text-muted-foreground mt-0.5 text-xs">
-            Add the first category.
-          </p>
-        </div>
-      </div>
-    )
-
   return (
+    <div className="flex-1 overflow-hidden">
       <DataTable
         columns={columns}
-        data={data.items}
-        total={data.total}
-        page={data.page}
-        pageSize={data.size}
-        pages={data.pages}
+        data={data?.items ?? []}
+        total={data?.total ?? 0}
+        page={data?.page ?? 1}
+        pageSize={data?.size ?? 10}
+        pages={data?.pages ?? 0}
         onPageChange={onPageChange}
         searchColumn="name"
         searchPlaceholder="Search categories..."
         enableRowSelection={true}
+        isLoading={isLoading}
+        emptyState={
+          <div className="flex flex-1 flex-col items-center justify-center gap-3">
+            <div className="bg-muted flex h-12 w-12 items-center justify-center rounded-full">
+              <Inbox className="text-muted-foreground h-6 w-6" />
+            </div>
+            <div className="text-center">
+              <p className="text-foreground text-sm font-semibold">
+                No categories yet
+              </p>
+              <p className="text-muted-foreground mt-0.5 text-xs">
+                Add the first category.
+              </p>
+            </div>
+          </div>
+        }
       />
+    </div>
   )
 }

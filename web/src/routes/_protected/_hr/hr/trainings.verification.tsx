@@ -4,6 +4,13 @@ import { useState } from "react"
 import { ShieldTick } from "iconsax-react"
 
 import { PageHeader } from "@/components/global/PageHeader"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { VerificationsContent } from "@/components/hr/verifications/VerificationsContent"
 import { VerificationReviewDialog } from "@/components/hr/verifications/VerificationReviewDialog"
 import { useReviewEnrollment } from "@/hooks/mutations/hr/useTrainingCatalogMutations"
@@ -41,27 +48,24 @@ function HRVerificationsPage() {
   }
 
   const statusFilterSlot = (
-    <div className="flex items-center gap-1.5">
-      {STATUS_FILTERS.map((f) => {
-        const isActive =
-          f.value === null
-            ? !search.status || search.status === null
-            : search.status === f.value
-        return (
-          <button
-            key={f.value ?? "pending"}
-            type="button"
-            onClick={() => updateSearch({ status: f.value, page: 1 })}
-            className={`inline-flex items-center rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
-              isActive
-                ? "border-primary/20 bg-primary/10 text-primary"
-                : "border-border bg-secondary text-muted-foreground hover:bg-muted"
-            }`}
-          >
-            {f.label}
-          </button>
-        )
-      })}
+    <div className="flex w-40">
+      <Select
+        value={search.status ?? "PENDING"}
+        onValueChange={(val) =>
+          updateSearch({ status: val === "PENDING" ? null : val, page: 1 })
+        }
+      >
+        <SelectTrigger className="w-full bg-background" size="sm">
+          <SelectValue placeholder="All Statuses" />
+        </SelectTrigger>
+        <SelectContent>
+          {STATUS_FILTERS.map((f) => (
+            <SelectItem key={f.value ?? "PENDING"} value={f.value ?? "PENDING"}>
+              {f.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     </div>
   )
 
@@ -73,7 +77,7 @@ function HRVerificationsPage() {
         icon={ShieldTick}
       />
 
-      <div className="main-card flex flex-1 flex-col">
+      <div className="flex flex-1 flex-col px-6 pb-6">
         <VerificationsContent
           params={search}
           onPageChange={(page) => updateSearch({ page })}

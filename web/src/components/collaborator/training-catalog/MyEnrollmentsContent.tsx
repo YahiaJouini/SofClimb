@@ -2,7 +2,6 @@ import { useMemo, useState } from "react"
 import { InfoCircle, ArchiveBook } from "iconsax-react"
 
 import { DataTable } from "@/components/ui/data-table"
-import { DataTableLoader } from "@/components/global/DataTableLoader"
 import { MediaViewer } from "@/components/global/MediaViewer"
 import { getEnrollmentColumns } from "./enrollment-columns"
 
@@ -46,8 +45,6 @@ export function MyEnrollmentsContent({
     [onSubmit, onCancel, onResubmit],
   )
 
-  if (isLoading) return <DataTableLoader rowCount={size} />
-
   if (isError)
     return (
       <div className="text-destructive flex flex-1 flex-col items-center justify-center gap-2">
@@ -68,6 +65,7 @@ export function MyEnrollmentsContent({
           page={data?.page || 1}
           pageSize={data?.size || size}
           pages={data?.pages || 1}
+          isLoading={isLoading}
           onPageChange={onPageChange}
           enableRowSelection={false}
           toolbarSlot={toolbarSlot}

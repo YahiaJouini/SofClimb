@@ -4,6 +4,7 @@ import { ExportSquare } from "iconsax-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { SkillPillList } from "@/components/global/SkillPillList"
 import {
   TRAINING_TYPE_LABELS
 } from "@/config/constants"
@@ -67,28 +68,7 @@ export function getTrainingCatalogColumns(
       id: "skills",
       header: "Skills Granted",
       cell: ({ row }) => {
-        const skills = row.original.skills
-        if (!skills.length)
-          return (
-            <span className="text-muted-foreground text-xs">No skills</span>
-          )
-        return (
-          <div className="flex flex-wrap gap-1">
-            {skills.slice(0, 3).map((s) => (
-              <Badge key={s.skill_id} variant="outline" className="text-xs">
-                {s.skill_name}{" "}
-                <span className="text-muted-foreground ml-0.5">
-                  Lv.{s.proficiency_granted}
-                </span>
-              </Badge>
-            ))}
-            {skills.length > 3 && (
-              <Badge variant="outline" className="text-xs">
-                +{skills.length - 3} more
-              </Badge>
-            )}
-          </div>
-        )
+        return <SkillPillList skills={row.original.skills} />
       },
     },
     {
