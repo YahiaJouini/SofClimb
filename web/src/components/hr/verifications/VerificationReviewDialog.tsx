@@ -1,20 +1,20 @@
-import { useEffect, useState } from "react"
-import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
+import { CloseCircle, TickCircle } from "iconsax-react"
+import { useEffect } from "react"
+import { useForm } from "react-hook-form"
 import { toast } from "react-hot-toast"
-import { TickCircle, CloseCircle, Eye } from "iconsax-react"
 
 import { BaseDialog } from "@/components/global/BaseDialog"
-import { MediaViewer } from "@/components/global/MediaViewer"
+import InputField from "@/components/global/InputField"
+import MediaAttachmentList from "@/components/global/MediaAttachmentList"
+import Loader from "@/components/svg/Loader"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Label } from "@/components/ui/label"
 import {
   Form,
   FormField,
 } from "@/components/ui/form"
-import InputField from "@/components/global/InputField"
-import Loader from "@/components/svg/Loader"
+import { Label } from "@/components/ui/label"
 import {
   PROFICIENCY_LEVELS,
   TRAINING_TYPE_LABELS,
@@ -48,8 +48,6 @@ export function VerificationReviewDialog({
   ]
     .filter(Boolean)
     .join(" ")
-
-  const [viewingCert, setViewingCert] = useState(false)
 
   const form = useForm<VerificationReviewFormValues>({
     resolver: zodResolver(VerificationReviewSchema),
@@ -161,35 +159,13 @@ export function VerificationReviewDialog({
               </Badge>
             </div>
 
-            {/* Certificate link */}
-            {enrollment.proof_artifact_url && (
-              <div className="flex items-center justify-between rounded-lg border border-border p-4">
-                <div className="flex items-center gap-3">
-                  <Eye
-                    size="20"
-                    variant="Outline"
-                    color="currentColor"
-                    className="text-primary"
-                  />
-                  <div className="flex flex-col">
-                    <span className="text-foreground text-sm font-medium">
-                      Certificate
-                    </span>
-                    <span className="text-muted-foreground text-xs">
-                      View the submitted certificate document
-                    </span>
-                  </div>
-                </div>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="h-8 gap-1.5 text-xs"
-                  type="button"
-                  onClick={() => setViewingCert(true)}
-                >
-                  <Eye size="14" variant="Outline" color="currentColor" />
-                  View
-                </Button>
+            {/* Attachments */}
+            {enrollment.attachments && enrollment.attachments.length > 0 && (
+              <div className="flex flex-col gap-2 rounded-lg border border-border p-4">
+                <h4 className="text-foreground text-sm font-semibold">
+                  Submitted Proof
+                </h4>
+                <MediaAttachmentList attachments={enrollment.attachments} />
               </div>
             )}
 
@@ -242,14 +218,6 @@ export function VerificationReviewDialog({
         </Form>
       </BaseDialog>
 
-      {enrollment.proof_artifact_url && (
-        <MediaViewer
-          open={viewingCert}
-          onOpenChange={setViewingCert}
-          url={enrollment.proof_artifact_url}
-          title={`Certificate — ${enrollment.training.title}`}
-        />
-      )}
     </>
   )
 }

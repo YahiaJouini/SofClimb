@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from typing import Any
 from uuid import UUID
 
 from fastapi_pagination import Params
@@ -20,6 +19,7 @@ from app.database.models.category import Category
 from app.database.models.enum import EnrollmentStatus
 from app.database.models.training_catalog import TrainingCatalog, TrainingCatalogSkill
 from app.database.models.training_enrollment import TrainingEnrollment
+from app.database.models.attachment import Attachment
 from app.schemas.category import CategoryTinyOut
 from app.schemas.collaborator.training_catalog import (
     CatalogBrowseItem,
@@ -212,10 +212,10 @@ class CollaboratorTrainingCatalogService:
         result = await self.db.execute(
             select(TrainingEnrollment)
             .options(
-                selectinload(TrainingEnrollment.training_catalog)
+                selectinload(TrainingEnrollment.attachments), selectinload(TrainingEnrollment.training_catalog)
                 .selectinload(TrainingCatalog.skills)
                 .joinedload(TrainingCatalogSkill.skill),
-                selectinload(TrainingEnrollment.training_catalog).joinedload(
+                selectinload(TrainingEnrollment.attachments), selectinload(TrainingEnrollment.training_catalog).joinedload(
                     TrainingCatalog.category
                 ),
             )
@@ -235,7 +235,11 @@ class CollaboratorTrainingCatalogService:
                 f"Expected one of: {', '.join(s.value for s in self._SUBMITTABLE_STATES)}."
             )
 
-        enrollment.proof_artifact_url = payload.proof_artifact_url
+        if payload.attachments:
+            # Replace existing attachments
+            enrollment.attachments = [Attachment(**att.model_dump()) for att in payload.attachments]
+        else:
+            enrollment.attachments = []
         enrollment.status = EnrollmentStatus.PENDING_VERIFICATION
         enrollment.completed_at = datetime.now(timezone.utc)
 
@@ -259,10 +263,10 @@ class CollaboratorTrainingCatalogService:
         query = (
             select(TrainingEnrollment)
             .options(
-                selectinload(TrainingEnrollment.training_catalog)
+                selectinload(TrainingEnrollment.attachments), selectinload(TrainingEnrollment.training_catalog)
                 .selectinload(TrainingCatalog.skills)
                 .joinedload(TrainingCatalogSkill.skill),
-                selectinload(TrainingEnrollment.training_catalog).joinedload(
+                selectinload(TrainingEnrollment.attachments), selectinload(TrainingEnrollment.training_catalog).joinedload(
                     TrainingCatalog.category
                 ),
             )
@@ -355,7 +359,7 @@ class CollaboratorTrainingCatalogService:
             id=enrollment.id,
             training=training_out,
             status=enrollment.status,
-            proof_artifact_url=enrollment.proof_artifact_url,
+            attachments=enrollment.attachments,
             rejection_reason=enrollment.rejection_reason,
             enrolled_at=enrollment.enrolled_at,
             completed_at=enrollment.completed_at,

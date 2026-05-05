@@ -1,3 +1,4 @@
+import type { AttachmentOut } from "../attachment"
 import type { Category } from "../category"
 import type { UUID, ISODateTimeString } from "../global"
 import type { UserTinyOut } from "../user"
@@ -61,7 +62,7 @@ export type EnrollmentOut = {
   training: EnrollmentTrainingOut
   collaborator: EnrollmentCollaboratorOut
   status: EnrollmentStatus
-  proof_artifact_url: string | null
+  attachments: AttachmentOut[]
   rejection_reason: string | null
   enrolled_at: ISODateTimeString
   completed_at: ISODateTimeString | null

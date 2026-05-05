@@ -3,6 +3,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.exceptions import ResourceNotFoundException
 from app.database.models.certification import Certification
+from app.database.models.attachment import Attachment
 from app.schemas.collaborator.certification import (
     CertificationCreate,
     CertificationUpdate,
@@ -20,7 +21,13 @@ class CertificationService:
         return list(result.scalars().all())
 
     async def add_one(self, user_id: UUID, data: CertificationCreate) -> Certification:
-        new_certification = Certification(collaborator_id=user_id, **data.model_dump())
+        data_dict = data.model_dump()
+        attachments_data = data_dict.pop("attachments", []) or []
+        
+        new_certification = Certification(collaborator_id=user_id, **data_dict)
+        for att in attachments_data:
+            new_certification.attachments.append(Attachment(**att))
+            
         self.db.add(new_certification)
         await self.db.commit()
         await self.db.refresh(new_certification)
@@ -38,7 +45,12 @@ class CertificationService:
         if not certification:
             raise ResourceNotFoundException(detail="Certification not found")
 
-        for key, value in data.model_dump(exclude_unset=True).items():
+        data_dict = data.model_dump(exclude_unset=True)
+        if "attachments" in data_dict:
+            attachments_data = data_dict.pop("attachments")
+            certification.attachments = [Attachment(**att) for att in attachments_data] if attachments_data else []
+
+        for key, value in data_dict.items():
             setattr(certification, key, value)
 
         await self.db.commit()

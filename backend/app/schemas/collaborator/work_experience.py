@@ -1,6 +1,7 @@
 import uuid
 from datetime import date
 from pydantic import BaseModel, ConfigDict
+from app.schemas.attachment import AttachmentCreate, AttachmentOut
 
 class WorkExperienceCreate(BaseModel):
     role: str
@@ -11,8 +12,7 @@ class WorkExperienceCreate(BaseModel):
     description: str | None = None
     company_address: str | None = None
     company_website: str | None = None
-    reference_url: str | None = None
-    document_url: str | None = None
+    attachments: list[AttachmentCreate] | None = None
 
 class WorkExperienceUpdate(BaseModel):
     role: str | None = None
@@ -23,8 +23,7 @@ class WorkExperienceUpdate(BaseModel):
     description: str | None = None
     company_address: str | None = None
     company_website: str | None = None
-    reference_url: str | None = None
-    document_url: str | None = None
+    attachments: list[AttachmentCreate] | None = None
 
 class WorkExperienceOut(BaseModel):
     id: uuid.UUID
@@ -37,7 +36,6 @@ class WorkExperienceOut(BaseModel):
     description: str | None
     company_address: str | None
     company_website: str | None
-    reference_url: str | None
-    document_url: str | None
+    attachments: list[AttachmentOut]
 
     model_config = ConfigDict(from_attributes=True)

@@ -1,8 +1,8 @@
-import { useEffect, useState, useRef } from "react"
+import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "react-hot-toast"
-import { Book, Building, InfoCircle, Link2, DocumentUpload } from "iconsax-react"
+import { Book, Building, InfoCircle } from "iconsax-react"
 
 import { Form, FormField } from "@/components/ui/form"
 import { Label } from "@/components/ui/label"
@@ -11,8 +11,9 @@ import { DialogFormActions } from "@/components/global/DialogFormActions"
 import { BaseDialog } from "@/components/global/BaseDialog"
 import { Checkbox } from "@/components/ui/checkbox"
 import DatePickerField from "@/components/global/DatePickerField"
-import { Button } from "@/components/ui/button"
-import { useUploadMedia } from "@/hooks/mutations/useUploadMutations"
+import MediaAttachmentManager from "@/components/global/MediaAttachmentManager"
+import { useAttachmentsUpload } from "@/hooks/useAttachmentsUpload"
+import type { PendingAttachment } from "@/types/attachment"
 
 import {
   EducationSchema,
@@ -35,58 +36,54 @@ export function EducationDialog(
   const { open, onOpenChange, mode, defaultValues } = props
   const isUpdate = mode === "update"
 
-  const [showLinkInput, setShowLinkInput] = useState(false)
-  const fileRef = useRef<HTMLInputElement>(null)
-  const uploadMedia = useUploadMedia()
+  const [pendingAttachments, setPendingAttachments] = useState<PendingAttachment[]>([])
+  const { processAttachments } = useAttachmentsUpload()
 
   const form = useForm<EducationType>({
     mode: "onSubmit",
     resolver: zodResolver(EducationSchema),
     defaultValues: isUpdate
       ? {
-          degree: defaultValues.degree,
-          institution: defaultValues.institution,
-          start_date: defaultValues.start_date,
-          end_date: defaultValues.end_date ?? "",
-          is_current: defaultValues.is_current ?? false,
-          description: defaultValues.description ?? "",
-          reference_url: defaultValues.reference_url ?? "",
-          document_url: defaultValues.document_url ?? "",
-        }
+        degree: defaultValues.degree,
+        institution: defaultValues.institution,
+        start_date: defaultValues.start_date,
+        end_date: defaultValues.end_date ?? "",
+        is_current: defaultValues.is_current ?? false,
+        description: defaultValues.description ?? "",
+      }
       : EDUCATION_INITIAL_VALUES,
   })
 
   const isCurrent = form.watch("is_current")
 
   useEffect(() => {
-    if (open) form.reset(isUpdate ? defaultValues : EDUCATION_INITIAL_VALUES)
+    if (open) {
+      form.reset(isUpdate ? defaultValues : EDUCATION_INITIAL_VALUES)
+      if (isUpdate && defaultValues.attachments) {
+        setPendingAttachments(
+          defaultValues.attachments.map((att) => ({ state: "EXISTING", data: att }))
+        )
+      } else {
+        setPendingAttachments([])
+      }
+    }
   }, [open, isUpdate, defaultValues, form])
 
   useEffect(() => {
     if (isCurrent) form.setValue("end_date", "")
   }, [isCurrent, form])
 
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (!file) return
 
-    const toastId = toast.loading("Uploading media...")
-    try {
-      const url = await uploadMedia.mutateAsync(file)
-      form.setValue("document_url", url)
-      toast.success("Media uploaded successfully!", { id: toastId })
-    } catch {
-      toast.error("Failed to upload media", { id: toastId })
-    }
-    if (fileRef.current) fileRef.current.value = ""
-  }
 
   const handleSubmit = async (values: EducationType) => {
     const toastId = toast.loading(
       isUpdate ? "Updating education…" : "Adding education…",
     )
     try {
-      const payload = cleanEmptyStrings(values)
+      // Process attachments first (uploads new files, maps existing/links)
+      const uploadedAttachments = await processAttachments(pendingAttachments)
+
+      const payload = { ...cleanEmptyStrings(values), attachments: uploadedAttachments }
 
       if (props.mode === "update") {
         await props.onUpdate(payload)
@@ -250,71 +247,10 @@ export function EducationDialog(
               </p>
             </div>
 
-            <div className="flex items-center gap-3">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="gap-2 h-9 text-xs"
-                onClick={() => setShowLinkInput(!showLinkInput)}
-              >
-                <Link2 size="16" variant="Outline" />
-                Add a link
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="gap-2 h-9 text-xs"
-                onClick={() => fileRef.current?.click()}
-                disabled={uploadMedia.isPending}
-              >
-                <DocumentUpload size="16" variant="Outline" />
-                {uploadMedia.isPending ? "Uploading..." : "Add a media"}
-              </Button>
-              <input
-                type="file"
-                ref={fileRef}
-                className="hidden"
-                accept="image/*,application/pdf"
-                onChange={handleFileUpload}
-              />
-            </div>
-
-            {showLinkInput && (
-              <FormField
-                control={form.control}
-                name="reference_url"
-                render={({ field, fieldState }) => (
-                  <InputField
-                    {...field}
-                    value={field.value ?? ""}
-                    label="Reference Link"
-                    placeholder="https://"
-                    type="url"
-                    icon={<Link2 size="18" variant="Outline" color="currentColor" />}
-                    hasError={!!fieldState.error}
-                  />
-                )}
-              />
-            )}
-
-            {form.watch("document_url") && (
-              <div className="flex items-center justify-between bg-muted/30 border border-dashed rounded-lg p-3">
-                <span className="text-sm text-muted-foreground truncate max-w-[250px]">
-                  {form.watch("document_url")?.split("/").pop()}
-                </span>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  className="text-destructive h-7 hover:bg-destructive/10 hover:text-destructive"
-                  onClick={() => form.setValue("document_url", "")}
-                >
-                  Remove media
-                </Button>
-              </div>
-            )}
+            <MediaAttachmentManager
+              value={pendingAttachments}
+              onChange={setPendingAttachments}
+            />
           </div>
         </form>
       </Form>

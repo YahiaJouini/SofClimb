@@ -1,4 +1,5 @@
 import type { ISODateString, UUID } from "../global"
+import type { AttachmentOut, AttachmentCreate } from "../attachment"
 
 type ExperienceRequired = {
   role: string
@@ -12,8 +13,7 @@ type ExperienceOptional = {
   description?: string
   company_address?: string
   company_website?: string
-  reference_url?: string
-  document_url?: string
+  attachments?: AttachmentOut[]
 }
 
 type ExperienceFields = ExperienceRequired & ExperienceOptional
@@ -23,5 +23,5 @@ export type Experience = ExperienceFields & {
   collaborator_id: UUID
 }
 
-export type CreateExperience = ExperienceRequired & ExperienceOptional
+export type CreateExperience = ExperienceRequired & Omit<ExperienceOptional, "attachments"> & { attachments?: AttachmentCreate[] }
 export type UpdateExperience = Partial<CreateExperience>

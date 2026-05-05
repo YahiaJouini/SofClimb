@@ -75,3 +75,9 @@ class NotificationType(str, enum.Enum):
     WARNING = "WARNING"
     ERROR = "ERROR"
     ACTION_REQUIRED = "ACTION_REQUIRED"
+
+class AttachmentType(str, enum.Enum):
+    """Categorization of media attachments."""
+
+    FILE = "FILE"
+    LINK = "LINK"
