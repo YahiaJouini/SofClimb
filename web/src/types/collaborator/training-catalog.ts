@@ -1,3 +1,4 @@
+import type { AttachmentOut, AttachmentCreate } from "../attachment"
 import type { Category } from "../category"
 import type { UUID, ISODateTimeString } from "../global"
 import type {
@@ -31,7 +32,7 @@ export type MyEnrollment = {
   id: UUID
   training: MyEnrollmentTraining
   status: EnrollmentStatus
-  proof_artifact_url: string | null
+  attachments: AttachmentOut[]
   rejection_reason: string | null
   enrolled_at: ISODateTimeString
   completed_at: ISODateTimeString | null
@@ -39,5 +40,5 @@ export type MyEnrollment = {
 }
 
 export type EnrollmentSubmitPayload = {
-  proof_artifact_url: string
+  attachments: AttachmentCreate[]
 }

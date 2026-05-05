@@ -9,9 +9,7 @@ from app.core.exceptions import InvalidCredentialsException, InvalidTokenExcepti
 from app.core.security import TokenType, generate_token, verify_token
 from app.core.config import settings
 from app.database.models.user import User
-from app.database.models.collaborator import Collaborator
 from app.database.models.otp import OTP
-from app.database.models.enum import SystemRole
 from app.schemas.auth import TokenPair
 
 

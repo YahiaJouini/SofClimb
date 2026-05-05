@@ -2,19 +2,14 @@ import React from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "react-hot-toast"
-import { DocumentUpload, Warning2, RefreshCircle } from "iconsax-react"
+import { Warning2 } from "iconsax-react"
 
 import { BaseDialog } from "@/components/global/BaseDialog"
-import { MediaViewer } from "@/components/global/MediaViewer"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
-import { Button } from "@/components/ui/button"
-import {
-  Form,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form"
+import { Form } from "@/components/ui/form"
+import MediaAttachmentManager from "@/components/global/MediaAttachmentManager"
+import { useAttachmentsUpload } from "@/hooks/useAttachmentsUpload"
+import type { PendingAttachment, AttachmentCreate } from "@/types/attachment"
 
 import { SubmitCompletionSchema, type SubmitCompletionFormValues } from "@/schema/training-catalog"
 import type { MyEnrollment } from "@/types/collaborator/training-catalog"
@@ -23,7 +18,7 @@ import type { BaseDialogProps } from "@/types/dialog"
 type Props = BaseDialogProps & {
   enrollment: MyEnrollment
   mode?: "submit" | "resubmit"
-  onSubmit: (enrollmentId: string, proofUrl: string) => Promise<unknown>
+  onSubmit: (enrollmentId: string, attachments: AttachmentCreate[]) => Promise<unknown>
 }
 
 const FORM_ID = "submit-completion-form"
@@ -36,24 +31,39 @@ export function SubmitCompletionDialog({
   onSubmit,
 }: Props) {
   const isResubmit = mode === "resubmit"
-  const [viewingCertUrl, setViewingCertUrl] = React.useState<string | null>(null)
+  const [pendingAttachments, setPendingAttachments] = React.useState<PendingAttachment[]>([])
+  const { processAttachments } = useAttachmentsUpload()
+
+  React.useEffect(() => {
+    if (open) {
+      if (enrollment.attachments && enrollment.attachments.length > 0) {
+        setPendingAttachments(
+          enrollment.attachments.map((att) => ({ state: "EXISTING" as const, data: att }))
+        )
+      } else {
+        setPendingAttachments([])
+      }
+    }
+  }, [open, enrollment])
 
   const form = useForm<SubmitCompletionFormValues>({
     resolver: zodResolver(SubmitCompletionSchema),
-    defaultValues: {
-      file: undefined,
-    },
+    defaultValues: {},
   })
 
-  const handleSubmit = async (values: SubmitCompletionFormValues) => {
+  const handleSubmit = async (_values: SubmitCompletionFormValues) => {
     const toastId = toast.loading(
       isResubmit ? "Re-submitting certificate…" : "Submitting certificate…",
     )
 
     try {
-      // TODO: Replace with actual file upload logic
-      const mockUrl = `/files/certificates/${Date.now()}_${(values.file as File).name}`
-      await onSubmit(enrollment.id, mockUrl)
+      if (pendingAttachments.length === 0) {
+        toast.error("Please add at least one media or link.", { id: toastId })
+        return
+      }
+
+      const uploadedAttachments = await processAttachments(pendingAttachments)
+      await onSubmit(enrollment.id, uploadedAttachments)
       toast.success(
         isResubmit
           ? "Certificate re-submitted for verification!"
@@ -61,15 +71,13 @@ export function SubmitCompletionDialog({
         { id: toastId },
       )
       onOpenChange(false)
-    } catch (err: any) {
-      toast.error(err?.response?.data?.message ?? "Submission failed.", {
-        id: toastId,
-      })
+    } catch (err: unknown) {
+      const message = (err as { response?: { data?: { message?: string } } })?.response?.data?.message
+      toast.error(message ?? "Submission failed.", { id: toastId })
     }
   }
 
   return (
-    <>
     <BaseDialog
       open={open}
       onOpenChange={onOpenChange}
@@ -92,9 +100,7 @@ export function SubmitCompletionDialog({
       <Form {...form}>
         <form
           id={FORM_ID}
-          onSubmit={form.handleSubmit(handleSubmit as any, () => {
-            toast.error("Please select a valid certificate file")
-          })}
+          onSubmit={form.handleSubmit(handleSubmit)}
           className="flex flex-col gap-5"
         >
           {/* Rejection reason banner (resubmit mode) */}
@@ -117,112 +123,12 @@ export function SubmitCompletionDialog({
             </div>
           )}
 
-          {/* Current File Display */}
-          {isResubmit && enrollment.proof_artifact_url && (
-            <div className="flex items-center justify-between rounded-lg border border-border p-3">
-              <div className="flex items-center gap-2">
-                <DocumentUpload size="18" variant="Outline" color="currentColor" className="text-primary" />
-                <div className="flex flex-col">
-                  <span className="text-foreground text-sm font-medium">Current Certificate</span>
-                  <span className="text-muted-foreground text-xs line-clamp-1">
-                    {enrollment.proof_artifact_url.split("/").pop()}
-                  </span>
-                </div>
-              </div>
-              <Button
-                variant="outline"
-                size="sm"
-                type="button"
-                className="h-7 text-xs px-2"
-                onClick={() => setViewingCertUrl(enrollment.proof_artifact_url)}
-              >
-                View
-              </Button>
-            </div>
-          )}
-
-          {/* File upload */}
-          <FormField
-            control={form.control as any}
-            name="file"
-            render={({ field, fieldState }) => (
-              <FormItem className="flex flex-col gap-1.5 space-y-0">
-                <FormLabel className="text-foreground text-sm font-medium">
-                  Certificate File
-                </FormLabel>
-                <div
-                  className={`flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed p-8 transition-colors ${
-                    fieldState.error
-                      ? "border-destructive/50 bg-destructive/5"
-                      : "border-border bg-secondary/50 hover:border-primary/30"
-                  }`}
-                >
-                  {isResubmit ? (
-                    <RefreshCircle
-                      size="32"
-                      variant="Outline"
-                      color="currentColor"
-                      className="text-muted-foreground"
-                    />
-                  ) : (
-                    <DocumentUpload
-                      size="32"
-                      variant="Outline"
-                      color="currentColor"
-                      className="text-muted-foreground"
-                    />
-                  )}
-                  <div className="text-center">
-                    <label
-                      htmlFor="cert-file"
-                      className="text-primary cursor-pointer text-sm font-medium hover:underline"
-                    >
-                      Choose a file
-                    </label>
-                    <p className="text-muted-foreground mt-0.5 text-xs">
-                      PDF, JPG, or PNG — max 5 MB
-                    </p>
-                  </div>
-                  <input
-                    id="cert-file"
-                    type="file"
-                    accept=".pdf,.jpg,.jpeg,.png,.webp"
-                    className="hidden"
-                    onChange={(e) => {
-                      const f = e.target.files?.[0]
-                      if (f) field.onChange(f)
-                    }}
-                  />
-                  {field.value instanceof File && (
-                    <div className="bg-muted flex items-center gap-2 rounded-md px-3 py-1.5">
-                      <DocumentUpload
-                        size="14"
-                        variant="Outline"
-                        color="currentColor"
-                        className="text-primary"
-                      />
-                      <span className="text-foreground text-xs font-medium">
-                        {field.value.name}
-                      </span>
-                    </div>
-                  )}
-                </div>
-                <FormMessage />
-              </FormItem>
-            )}
+          <MediaAttachmentManager
+            value={pendingAttachments}
+            onChange={setPendingAttachments}
           />
         </form>
       </Form>
     </BaseDialog>
-
-    {viewingCertUrl && (
-      <MediaViewer
-        open={true}
-        onOpenChange={(open) => !open && setViewingCertUrl(null)}
-        url={viewingCertUrl}
-        title="Current Certificate"
-      />
-    )}
-    </>
   )
 }

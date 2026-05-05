@@ -1,0 +1,37 @@
+src/components/collaborator/profile/certification/CertificationDialog.tsx(1,31): error TS6133: 'useRef' is declared but its value is never read.
+src/components/collaborator/profile/certification/CertificationDialog.tsx(10,1): error TS6133: 'Button' is declared but its value is never read.
+src/components/collaborator/profile/certification/CertificationDialog.tsx(61,37): error TS2339: Property 'attachments' does not exist on type 'Certification'.
+src/components/collaborator/profile/certification/CertificationDialog.tsx(63,25): error TS2339: Property 'attachments' does not exist on type 'Certification'.
+src/components/collaborator/profile/certification/CertificationDialog.tsx(63,42): error TS7006: Parameter 'att' implicitly has an 'any' type.
+src/components/collaborator/profile/certification/CertificationItem.tsx(1,1): error TS6133: 'useState' is declared but its value is never read.
+src/components/collaborator/profile/certification/CertificationItem.tsx(53,59): error TS2339: Property 'attachments' does not exist on type 'Certification'.
+src/components/collaborator/profile/education/EducationDialog.tsx(1,31): error TS6133: 'useRef' is declared but its value is never read.
+src/components/collaborator/profile/education/EducationDialog.tsx(14,1): error TS6133: 'Button' is declared but its value is never read.
+src/components/collaborator/profile/education/EducationDialog.tsx(63,37): error TS2339: Property 'attachments' does not exist on type 'Education'.
+src/components/collaborator/profile/education/EducationDialog.tsx(65,25): error TS2339: Property 'attachments' does not exist on type 'Education'.
+src/components/collaborator/profile/education/EducationDialog.tsx(65,42): error TS7006: Parameter 'att' implicitly has an 'any' type.
+src/components/collaborator/profile/education/EducationItem.tsx(1,1): error TS6133: 'useState' is declared but its value is never read.
+src/components/collaborator/profile/education/EducationItem.tsx(60,55): error TS2339: Property 'attachments' does not exist on type 'Education'.
+src/components/collaborator/profile/experience/ExperienceDialog.tsx(1,31): error TS6133: 'useRef' is declared but its value is never read.
+src/components/collaborator/profile/experience/ExperienceDialog.tsx(14,1): error TS6133: 'Button' is declared but its value is never read.
+src/components/collaborator/profile/experience/ExperienceDialog.tsx(65,37): error TS2339: Property 'attachments' does not exist on type 'Experience'.
+src/components/collaborator/profile/experience/ExperienceDialog.tsx(67,25): error TS2339: Property 'attachments' does not exist on type 'Experience'.
+src/components/collaborator/profile/experience/ExperienceDialog.tsx(67,42): error TS7006: Parameter 'att' implicitly has an 'any' type.
+src/components/collaborator/profile/experience/ExperienceItem.tsx(1,1): error TS6133: 'useState' is declared but its value is never read.
+src/components/collaborator/profile/experience/ExperienceItem.tsx(91,56): error TS2339: Property 'attachments' does not exist on type 'Experience'.
+src/components/collaborator/training-catalog/MyEnrollmentsContent.tsx(42,60): error TS2554: Expected 3 arguments, but got 4.
+src/components/collaborator/training-catalog/MyEnrollmentsContent.tsx(42,61): error TS7006: Parameter 'url' implicitly has an 'any' type.
+src/components/collaborator/training-catalog/SubmitCompletionDialog.tsx(8,1): error TS6133: 'MediaViewer' is declared but its value is never read.
+src/components/collaborator/training-catalog/SubmitCompletionDialog.tsx(10,1): error TS6133: 'Button' is declared but its value is never read.
+src/components/collaborator/training-catalog/SubmitCompletionDialog.tsx(57,31): error TS6133: 'values' is declared but its value is never read.
+src/components/collaborator/training-catalog/enrollment-columns.tsx(7,3): error TS6133: 'Eye' is declared but its value is never read.
+src/components/global/MediaAttachmentList.tsx(3,8): error TS2613: Module '"/home/yahia/projects/sofclimb/web/src/components/global/MediaViewer"' has no default export. Did you mean to use 'import { MediaViewer } from "/home/yahia/projects/sofclimb/web/src/components/global/MediaViewer"' instead?
+src/components/global/MediaAttachmentManager.tsx(131,16): error TS2741: Property 'hasError' is missing in type '{ label: string; placeholder: string; value: string; onChange: (e: string) => void; }' but required in type 'InputFieldProps'.
+src/components/global/MediaAttachmentManager.tsx(135,47): error TS2339: Property 'target' does not exist on type 'string'.
+src/components/global/MediaAttachmentManager.tsx(137,16): error TS2741: Property 'hasError' is missing in type '{ label: string; placeholder: string; value: string; onChange: (e: string) => void; }' but required in type 'InputFieldProps'.
+src/components/global/MediaAttachmentManager.tsx(141,49): error TS2339: Property 'target' does not exist on type 'string'.
+src/components/hr/verifications/VerificationReviewDialog.tsx(1,21): error TS6133: 'useState' is declared but its value is never read.
+src/components/hr/verifications/VerificationReviewDialog.tsx(5,35): error TS6133: 'Eye' is declared but its value is never read.
+src/components/hr/verifications/VerificationReviewDialog.tsx(52,6): error TS2339: Property 'join' does not exist on type 'string'.
+src/components/hr/verifications/VerificationsContent.tsx(1,19): error TS6133: 'useState' is declared but its value is never read.
+src/components/hr/verifications/columns.tsx(5,3): error TS6133: 'Eye' is declared but its value is never read.

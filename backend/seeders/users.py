@@ -9,15 +9,10 @@ from faker import Faker
 
 from app.database.database import SessionLocal
 from app.database.models.user import User
-from app.database.models.collaborator import Collaborator, CollaboratorSkill
+from app.database.models.collaborator import Collaborator
 from app.database.models.hr import HR
-from app.database.models.certification import Certification
-from app.database.models.training import Training
 from app.database.models.contact_info import ContactInformation
-from app.database.models.work_experience import WorkExperience
-from app.database.models.education import Education
 from app.database.models.enum import SystemRole, MobilityStatus
-from app.database.models.skill import Skill
 
 from seeders.seeder_data import (
     ADMIN_UUID,
@@ -100,14 +95,7 @@ async def seed_users() -> None:
             else:
                 print("HR Profile already exists, skipping.")
 
-            # ---------------------------------------------------------
-            # 3. Collaborator Users (Iterating over shared UUIDs)
-            # ---------------------------------------------------------
-            print("Fetching up to 50 skills to assign to collaborators...")
-            stmt = select(Skill).limit(50)
-            result = await session.execute(stmt)
-            available_skills = result.scalars().all()
-
+            # 3. Collaborators
             for i, collab_id in enumerate(COLLABORATOR_UUIDS):
                 collab_email = f"collaborator{i + 1}@sofrecom.com"
                 result = await session.execute(select(User).where(User.id == collab_id))
@@ -116,9 +104,7 @@ async def seed_users() -> None:
                 if not existing_collab:
                     print(f"Creating COLLABORATOR {i + 1}...")
                     is_male = random.choice([True, False])
-                    first_name = (
-                        fake.first_name_male() if is_male else fake.first_name_female()
-                    )
+                    first_name = (fake.first_name_male() if is_male else fake.first_name_female())
                     last_name = fake.last_name()
 
                     collab_user = User(
@@ -135,11 +121,10 @@ async def seed_users() -> None:
                     await session.flush()
 
                     # Collaborator profile
-                    years_exp = random.randint(1, 15)
                     collab_profile = Collaborator(
                         id=collab_id,
                         bio=fake.paragraph(nb_sentences=3),
-                        years_of_experience=years_exp,
+                        years_of_experience=random.randint(1, 15),
                         is_cv_public=True,
                         mobility_status=random.choice(list(MobilityStatus)),
                         manager_id=HR_UUID if random.random() > 0.5 else None,
@@ -158,115 +143,6 @@ async def seed_users() -> None:
                         country=fake.country(),
                     )
                     session.add(contact_info)
-
-                    # Education
-                    education = Education(
-                        collaborator_id=collab_id,
-                        institution=fake.company() + " University",
-                        degree="Master's in "
-                        + random.choice(
-                            [
-                                "Computer Science",
-                                "Software Engineering",
-                                "Information Technology",
-                            ]
-                        ),
-                        start_date=date(2015, 9, 1),
-                        end_date=date(2017, 6, 30),
-                        is_current=False,
-                        description=fake.sentence(),
-                    )
-                    session.add(education)
-
-                    # Work Experience
-                    work_exp_1 = WorkExperience(
-                        collaborator_id=collab_id,
-                        role="Software Engineer",
-                        company=fake.company(),
-                        start_date=date(2018, 9, 1),
-                        end_date=date(2021, 5, 31),
-                        is_current=False,
-                        description=fake.paragraph(nb_sentences=2),
-                        company_address=fake.city(),
-                        company_website=fake.url(),
-                    )
-                    work_exp_2 = WorkExperience(
-                        collaborator_id=collab_id,
-                        role="Senior Full Stack Developer",
-                        company="Sofrecom",
-                        start_date=date(2021, 6, 1),
-                        end_date=None,
-                        is_current=True,
-                        description="Leading the development of enterprise internal tools.",
-                        company_address="Tunis",
-                        company_website="https://www.sofrecom.com",
-                    )
-                    session.add_all([work_exp_1, work_exp_2])
-
-                    # Certification
-                    if random.random() > 0.3:
-                        cert = Certification(
-                            collaborator_id=collab_id,
-                            title=random.choice(
-                                [
-                                    "AWS Certified Solutions Architect",
-                                    "GCP Professional Cloud Architect",
-                                    "CKA: Certified Kubernetes Administrator",
-                                ]
-                            ),
-                            issuer=random.choice(
-                                ["Amazon Web Services", "Google Cloud", "CNCF"]
-                            ),
-                            issue_date=date(2022, 5, 15),
-                            expiration_date=None,
-                            credential_url=fake.url(),
-                            document_url=None,
-                        )
-                        session.add(cert)
-
-                    # Training
-                    if random.random() > 0.5:
-                        training = Training(
-                            collaborator_id=collab_id,
-                            title=fake.catch_phrase(),
-                            location="Online",
-                            start_date=date.today() - timedelta(days=60),
-                            end_date=date.today() - timedelta(days=30),
-                            description=fake.sentence(),
-                        )
-                        session.add(training)
-
-                    await session.flush()
-
-                    # ---------------------------------------------------------
-                    # Seed Collaborator Skills from Database
-                    # ---------------------------------------------------------
-                    if available_skills:
-                        num_skills = random.randint(5, 15)
-                        selected_skills = random.sample(
-                            available_skills, min(num_skills, len(available_skills))
-                        )
-
-                        collab_skills = []
-                        for skill in selected_skills:
-                            prof_level = random.randint(1, 5)
-                            collab_skills.append(
-                                CollaboratorSkill(
-                                    collaborator_id=collab_id,
-                                    skill_id=skill.id,
-                                    proficiency_level=prof_level,
-                                )
-                            )
-
-                        session.add_all(collab_skills)
-                        print(
-                            f"Assigned {len(collab_skills)} skills to Collaborator {i + 1}."
-                        )
-                    else:
-                        print(
-                            "No skills found in database. "
-                            "Make sure to run category_skill seeder first!"
-                        )
                 else:
                     print(f"COLLABORATOR {i + 1} already exists, skipping.")
 

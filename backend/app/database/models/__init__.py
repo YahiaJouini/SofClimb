@@ -15,6 +15,7 @@ from .hr import HR
 from .training_catalog import TrainingCatalog, TrainingCatalogSkill
 from .training_enrollment import TrainingEnrollment
 from .notification import Notification
+from .attachment import Attachment
 
 __all__ = [
     "User",
@@ -41,4 +42,5 @@ __all__ = [
     "TrainingCatalogSkill",
     "TrainingEnrollment",
     "Notification",
+    "Attachment",
 ]

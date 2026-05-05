@@ -3,6 +3,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.exceptions import ResourceNotFoundException
 from app.database.models.education import Education
+from app.database.models.attachment import Attachment
 from app.schemas.collaborator.education import EducationCreate, EducationUpdate
 
 
@@ -17,7 +18,13 @@ class EducationService:
         return list(result.scalars().all())
 
     async def add_one(self, user_id: UUID, data: EducationCreate) -> Education:
-        new_education = Education(collaborator_id=user_id, **data.model_dump())
+        data_dict = data.model_dump()
+        attachments_data = data_dict.pop("attachments", []) or []
+        
+        new_education = Education(collaborator_id=user_id, **data_dict)
+        for att in attachments_data:
+            new_education.attachments.append(Attachment(**att))
+            
         self.db.add(new_education)
         await self.db.commit()
         await self.db.refresh(new_education)
@@ -35,7 +42,12 @@ class EducationService:
         if not education:
             raise ResourceNotFoundException(detail="Education not found")
 
-        for key, value in data.model_dump(exclude_unset=True).items():
+        data_dict = data.model_dump(exclude_unset=True)
+        if "attachments" in data_dict:
+            attachments_data = data_dict.pop("attachments")
+            education.attachments = [Attachment(**att) for att in attachments_data] if attachments_data else []
+
+        for key, value in data_dict.items():
             setattr(education, key, value)
 
         await self.db.commit()

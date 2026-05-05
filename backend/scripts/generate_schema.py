@@ -13,7 +13,7 @@ if project_root not in sys.path:
 try:
     from app.database.database import Base
 
-    import app.database.models  # pyright: ignore[reportUnusedImport]
+    import app.database.models  # noqa: F401 pyright: ignore[reportUnusedImport]
     from app.database.models import enum as project_enums
 except ImportError as e:
     print(f"CRITICAL: Import failure.\n{e}")

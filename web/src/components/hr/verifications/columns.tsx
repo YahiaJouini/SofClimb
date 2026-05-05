@@ -2,7 +2,6 @@ import type { ColumnDef } from "@tanstack/react-table"
 import {
   TickCircle,
   CloseCircle,
-  Eye,
   Teacher,
   Calendar,
   UserOctagon,
@@ -28,7 +27,6 @@ const STATUS_DOT_COLORS: Record<string, string> = {
 export function getVerificationColumns(
   onApprove: (enrollment: EnrollmentOut) => void,
   onReject: (enrollment: EnrollmentOut) => void,
-  onViewCertificate?: (url: string) => void,
 ): ColumnDef<EnrollmentOut>[] {
   return [
     {
@@ -114,22 +112,16 @@ export function getVerificationColumns(
       },
     },
     {
-      id: "certificate",
-      header: "Certificate",
+      id: "attachments",
+      header: "Attachments",
       cell: ({ row }) => {
-        const url = row.original.proof_artifact_url
-        if (!url)
+        const attachments = row.original.attachments
+        if (!attachments || attachments.length === 0)
           return <span className="text-muted-foreground text-xs">—</span>
         return (
-          <Button
-            variant="ghost"
-            size="sm"
-            className="text-primary h-8 gap-1.5 text-xs"
-            onClick={() => onViewCertificate?.(url)}
-          >
-            <Eye size="14" variant="Outline" color="currentColor" />
-            View
-          </Button>
+          <div className="flex flex-col gap-1">
+            <span className="text-xs font-medium text-foreground">{attachments.length} attached</span>
+          </div>
         )
       },
     },

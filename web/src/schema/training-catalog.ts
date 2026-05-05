@@ -35,11 +35,6 @@ export const VerificationReviewSchema = z
 
 export type VerificationReviewFormValues = z.infer<typeof VerificationReviewSchema>
 
-export const SubmitCompletionSchema = z.object({
-  file: z
-    .any()
-    .refine((file) => file instanceof File, "Certificate file is required")
-    .refine((file) => file && file.size <= 5 * 1024 * 1024, "File size must be less than 5MB"),
-})
+export const SubmitCompletionSchema = z.object({})
 
 export type SubmitCompletionFormValues = z.infer<typeof SubmitCompletionSchema>

@@ -1,8 +1,7 @@
-import { useMemo, useState } from "react"
+import { useMemo } from "react"
 import { InfoCircle, ArchiveBook } from "iconsax-react"
 
 import { DataTable } from "@/components/ui/data-table"
-import { MediaViewer } from "@/components/global/MediaViewer"
 import { getEnrollmentColumns } from "./enrollment-columns"
 
 import { useMyEnrollments } from "@/hooks/query/collaborator/useTrainingCatalog"
@@ -35,13 +34,8 @@ export function MyEnrollmentsContent({
     status,
   })
 
-  const [viewingCertUrl, setViewingCertUrl] = useState<string | null>(null)
-
   const columns = useMemo(
-    () =>
-      getEnrollmentColumns(onSubmit, onCancel, onResubmit, (url) =>
-        setViewingCertUrl(url),
-      ),
+    () => getEnrollmentColumns(onSubmit, onCancel, onResubmit),
     [onSubmit, onCancel, onResubmit],
   )
 
@@ -92,14 +86,6 @@ export function MyEnrollmentsContent({
         />
       </div>
 
-      {viewingCertUrl && (
-        <MediaViewer
-          open
-          onOpenChange={(open) => !open && setViewingCertUrl(null)}
-          url={viewingCertUrl}
-          title="My Certificate"
-        />
-      )}
     </>
   )
 }

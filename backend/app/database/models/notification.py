@@ -1,5 +1,5 @@
 from datetime import datetime
-from sqlalchemy import Column, String, Boolean, ForeignKey, Enum as SQLEnum, TIMESTAMP, func
+from sqlalchemy import String, Boolean, ForeignKey, Enum as SQLEnum, TIMESTAMP, func
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.dialects.postgresql import UUID
 

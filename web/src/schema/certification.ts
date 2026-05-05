@@ -5,14 +5,6 @@ export const CertificationSchema = z.object({
   issuer: z.string().nonempty({ message: "Issuer is required" }),
   issue_date: z.string().nonempty({ message: "Issue date is required" }),
   expiration_date: z.string().optional(),
-  credential_url: z
-    .url({ message: "Enter a valid URL" })
-    .optional()
-    .or(z.literal("")),
-  document_url: z
-    .url({ message: "Enter a valid URL" })
-    .optional()
-    .or(z.literal("")),
 })
 
 export type CertificationType = z.infer<typeof CertificationSchema>
@@ -22,6 +14,4 @@ export const CERTIFICATION_INITIAL_VALUES: CertificationType = {
   issuer: "",
   issue_date: "",
   expiration_date: "",
-  credential_url: "",
-  document_url: "",
 }
