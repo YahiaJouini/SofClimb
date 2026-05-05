@@ -31,11 +31,22 @@ class AuthService:
                 detail="Unauthorized: Internal Use Only",
             )
 
+        # Check if user exists
+        email_clean = email.lower()
+        usr_res = await self.db.execute(select(User).where(User.email == email_clean))
+        user = usr_res.scalar_one_or_none()
+
+        if not user:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="User not found. Please contact your administrator.",
+            )
+
         code = "".join(random.choices(string.digits, k=6))
 
         print(f"--- OTP CODE FOR {email}: {code} ---")
 
-        otp = OTP(email=email.lower(), code=code)
+        otp = OTP(email=email_clean, code=code)
         self.db.add(otp)
         await self.db.commit()
 
@@ -71,17 +82,8 @@ class AuthService:
         user = usr_res.scalar_one_or_none()
 
         if not user:
-            user = User(
-                email=email_clean,
-                system_role=SystemRole.COLLABORATOR,
-                is_onboarded=False,
-            )
-            self.db.add(user)
-            await self.db.flush()
-
-            self.db.add(Collaborator(id=user.id))
-            await self.db.commit()
-            await self.db.refresh(user)
+            # Should already be caught in request_otp, but safe-guard
+            raise InvalidCredentialsException(detail="User not found")
 
         await self.db.delete(latest_otp)
         await self.db.commit()
