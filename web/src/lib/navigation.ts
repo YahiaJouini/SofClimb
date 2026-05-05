@@ -1,27 +1,32 @@
 import type { SystemRole } from "@/types/user"
 import {
-  LayoutDashboard,
-  UserCircle,
-  Sparkles,
-  FileText,
-  Lightbulb,
-  FolderKanban,
-  Users,
+  Category2,
+  Chart21,
   Briefcase,
-  ListChecks,
-  Settings,
-  Layers,
-  ClipboardList,
-  GraduationCap,
-  ShieldCheck,
-} from "lucide-react"
+  FolderOpen,
+  Layer,
+  People,
+  Task,
+  Setting2,
+  Lamp,
+  ClipboardText,
+  Teacher,
+  ShieldTick,
+  ProfileCircle,
+  Magicpen,
+  DocumentText,
+} from "iconsax-react"
+
+import type { IconProps } from "iconsax-react"
 
 export type SidebarSection =
   | "Workspace"
   | "Profile"
+  | "Learning & Growth"
   | "AI & Projects"
   | "Account"
   | "Workforce"
+  | "Training & Development"
   | "Staffing"
   | "System Governance"
   | "Master Data"
@@ -29,7 +34,7 @@ export type SidebarSection =
 export type SidebarLink = {
   label: string
   href: any // LinkProps["to"]
-  icon: React.ComponentType<{ className?: string }>
+  icon: React.ComponentType<IconProps>
   section: SidebarSection
   children?: Omit<SidebarLink, "section" | "icon" | "children">[]
 }
@@ -39,55 +44,55 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
     {
       label: "Overview",
       href: "/collaborator/overview",
-      icon: LayoutDashboard,
+      icon: Chart21,
       section: "Workspace",
     },
     {
       label: "My Profile",
       href: "/collaborator/profile",
-      icon: UserCircle,
+      icon: ProfileCircle,
       section: "Profile",
     },
     {
       label: "My Skills",
       href: "/collaborator/skills",
-      icon: Sparkles,
+      icon: Magicpen,
       section: "Profile",
     },
     {
       label: "My CV",
       href: "/collaborator/cv",
-      icon: FileText,
+      icon: DocumentText,
       section: "Profile",
+    },
+    {
+      label: "Training Catalog",
+      href: "/collaborator/training-catalog",
+      icon: Teacher,
+      section: "Learning & Growth",
     },
     {
       label: "AI Insights",
       href: "/collaborator/ai-insights",
-      icon: Lightbulb,
+      icon: Lamp,
       section: "AI & Projects",
     },
     {
       label: "Projects",
       href: "/collaborator/projects",
-      icon: FolderKanban,
+      icon: FolderOpen,
       section: "AI & Projects",
     },
     {
       label: "My Applications",
       href: "/collaborator/projects/applications",
-      icon: ClipboardList,
+      icon: ClipboardText,
       section: "AI & Projects",
-    },
-    {
-      label: "Training Catalog",
-      href: "/collaborator/training-catalog",
-      icon: GraduationCap,
-      section: "Profile",
     },
     {
       label: "Settings",
       href: "/collaborator/settings",
-      icon: Settings,
+      icon: Setting2,
       section: "Account",
     },
   ],
@@ -95,25 +100,25 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
     {
       label: "Overview",
       href: "/hr/overview",
-      icon: LayoutDashboard,
+      icon: Chart21,
       section: "Workspace",
     },
     {
       label: "Collaborators",
       href: "/hr/users",
-      icon: Users,
+      icon: People,
       section: "Workforce",
     },
     {
       label: "Categories",
       href: "/hr/categories",
-      icon: Layers,
+      icon: Category2,
       section: "Workforce",
     },
     {
       label: "Skills Repository",
       href: "/hr/skills",
-      icon: ListChecks,
+      icon: Task,
       section: "Workforce",
     },
     {
@@ -123,39 +128,39 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
       section: "Workforce",
     },
     {
+      label: "Training Catalog",
+      href: "/hr/training-catalog",
+      icon: Teacher,
+      section: "Training & Development",
+    },
+    {
+      label: "Verify Completions",
+      href: "/hr/trainings/verification",
+      icon: ShieldTick,
+      section: "Training & Development",
+    },
+    {
       label: "Projects",
       href: "/hr/projects",
-      icon: FolderKanban,
+      icon: FolderOpen,
       section: "Staffing",
     },
     {
       label: "Staffing Funnel",
       href: "/hr/applications",
-      icon: Layers,
+      icon: Layer,
       section: "Staffing",
     },
     {
       label: "AI Recommendations",
       href: "/hr/ai-recommendations",
-      icon: Lightbulb,
-      section: "Staffing",
-    },
-    {
-      label: "Training Catalog",
-      href: "/hr/training-catalog",
-      icon: GraduationCap,
-      section: "Workforce",
-    },
-    {
-      label: "Verifications",
-      href: "/hr/verifications",
-      icon: ShieldCheck,
+      icon: Lamp,
       section: "Staffing",
     },
     {
       label: "Settings",
       href: "/hr/settings",
-      icon: Settings,
+      icon: Setting2,
       section: "Account",
     },
   ],

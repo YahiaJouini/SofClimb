@@ -1,6 +1,6 @@
 import { catalogBrowseFiltersSchema } from "@/schema/filters"
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
-import { GraduationCap, ClipboardList } from "lucide-react"
+import { Teacher, ClipboardText } from "iconsax-react"
 import { useState } from "react"
 
 import { CategorizedResourceLayout } from "@/components/global/CategorizedResourceLayout"
@@ -26,11 +26,25 @@ export const Route = createFileRoute(
   component: CollaboratorTrainingCatalogPage,
 })
 
+const ENROLLMENT_STATUS_FILTERS: Array<{
+  value: string | null
+  label: string
+}> = [
+  { value: null, label: "All" },
+  { value: "ENROLLED", label: "Enrolled" },
+  { value: "PENDING_VERIFICATION", label: "Pending" },
+  { value: "APPROVED", label: "Approved" },
+  { value: "REJECTED", label: "Rejected" },
+]
+
 function CollaboratorTrainingCatalogPage() {
   const search = Route.useSearch()
   const navigate = useNavigate()
 
-  const [submitTarget, setSubmitTarget] = useState<MyEnrollment | null>(null)
+  const [submitTarget, setSubmitTarget] = useState<{
+    enrollment: MyEnrollment
+    mode: "submit" | "resubmit"
+  } | null>(null)
   const [cancelTarget, setCancelTarget] = useState<MyEnrollment | null>(null)
 
   const { mutateAsync: submitCompletion } = useSubmitCompletion()
@@ -62,7 +76,11 @@ function CollaboratorTrainingCatalogPage() {
                 onClick={() => handleTabChange("browse")}
                 className="gap-2"
               >
-                <GraduationCap className="h-4 w-4" />
+                <Teacher
+                  size="16"
+                  variant="Outline"
+                  color="currentColor"
+                />
                 Browse Catalog
               </Button>
               <Button
@@ -70,10 +88,42 @@ function CollaboratorTrainingCatalogPage() {
                 onClick={() => handleTabChange("enrollments")}
                 className="gap-2"
               >
-                <ClipboardList className="h-4 w-4" />
+                <ClipboardText
+                  size="16"
+                  variant="Outline"
+                  color="currentColor"
+                />
                 My Enrollments
               </Button>
             </div>
+
+            {/* Status filter for enrollments tab */}
+            {search.tab === "enrollments" && (
+              <div className="flex items-center gap-1.5">
+                {ENROLLMENT_STATUS_FILTERS.map((f) => {
+                  const isActive =
+                    f.value === null
+                      ? !search.status || search.status === null
+                      : search.status === f.value
+                  return (
+                    <button
+                      key={f.value ?? "all"}
+                      type="button"
+                      onClick={() =>
+                        updateSearch({ status: f.value, page: 1 })
+                      }
+                      className={`inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+                        isActive
+                          ? "border-primary/20 bg-primary/10 text-primary"
+                          : "border-border bg-secondary text-muted-foreground hover:bg-muted"
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  )
+                })}
+              </div>
+            )}
           </div>
         }
       >
@@ -84,8 +134,13 @@ function CollaboratorTrainingCatalogPage() {
               size={search.size}
               status={search.status}
               onPageChange={(page) => updateSearch({ page })}
-              onSubmit={(enrollment) => setSubmitTarget(enrollment)}
+              onSubmit={(enrollment) =>
+                setSubmitTarget({ enrollment, mode: "submit" })
+              }
               onCancel={(enrollment) => setCancelTarget(enrollment)}
+              onResubmit={(enrollment) =>
+                setSubmitTarget({ enrollment, mode: "resubmit" })
+              }
             />
           ) : search.categoryId ? (
             <CatalogBrowseContent
@@ -99,7 +154,11 @@ function CollaboratorTrainingCatalogPage() {
           ) : (
             <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
               <div className="bg-secondary/60 mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-border shadow-sm text-muted-foreground/60">
-                <GraduationCap className="h-8 w-8" />
+                <Teacher
+                  size="32"
+                  variant="Outline"
+                  color="currentColor"
+                />
               </div>
               <h3 className="text-foreground text-lg font-semibold tracking-tight">
                 Select a Category
@@ -113,13 +172,14 @@ function CollaboratorTrainingCatalogPage() {
         </div>
       </CategorizedResourceLayout>
 
-      {/* Submit Completion Dialog */}
+      {/* Submit / Re-submit Completion Dialog */}
       {submitTarget && (
         <SubmitCompletionDialog
-          key={submitTarget.id}
+          key={`${submitTarget.mode}-${submitTarget.enrollment.id}`}
           open
           onOpenChange={(open) => !open && setSubmitTarget(null)}
-          enrollment={submitTarget}
+          enrollment={submitTarget.enrollment}
+          mode={submitTarget.mode}
           onSubmit={async (enrollmentId, proofUrl) => {
             await submitCompletion({
               enrollmentId,

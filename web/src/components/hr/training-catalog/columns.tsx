@@ -1,6 +1,6 @@
 import type { ColumnDef } from "@tanstack/react-table"
 import { Edit2, Trash } from "iconsax-react"
-import { ExternalLink } from "lucide-react"
+import { ExportSquare } from "iconsax-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -32,7 +32,7 @@ export function getTrainingCatalogColumns(
                 rel="noopener noreferrer"
                 className="text-primary inline-flex items-center gap-1 text-xs hover:underline"
               >
-                <ExternalLink className="h-3 w-3" />
+                <ExportSquare size="12" variant="Outline" color="currentColor" />
                 Open link
               </a>
             )}
