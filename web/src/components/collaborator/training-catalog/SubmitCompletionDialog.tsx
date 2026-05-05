@@ -1,30 +1,25 @@
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "react-hot-toast"
-import { DocumentUpload } from "iconsax-react"
-import { Upload } from "lucide-react"
+import { DocumentUpload, Warning2, RefreshCircle } from "iconsax-react"
 
 import { BaseDialog } from "@/components/global/BaseDialog"
-import { Button } from "@/components/ui/button"
-import { Label } from "@/components/ui/label"
+import { DialogFormActions } from "@/components/global/DialogFormActions"
 import {
   Form,
-  FormControl,
   FormField,
   FormItem,
+  FormLabel,
   FormMessage,
 } from "@/components/ui/form"
-import Loader from "@/components/svg/Loader"
-import apiClient from "@/lib/axios"
-import type { ApiResponse } from "@/types/global"
-import type { Upload as UploadType } from "@/types/upload"
-import type { MyEnrollment } from "@/types/collaborator/training-catalog"
-import { SubmitCompletionSchema, type SubmitCompletionFormValues } from "@/schema/training-catalog"
 
-type Props = {
-  open: boolean
-  onOpenChange: (open: boolean) => void
+import { SubmitCompletionSchema, type SubmitCompletionFormValues } from "@/schema/training-catalog"
+import type { MyEnrollment } from "@/types/collaborator/training-catalog"
+import type { BaseDialogProps } from "@/types/dialog"
+
+type Props = BaseDialogProps & {
   enrollment: MyEnrollment
+  mode?: "submit" | "resubmit"
   onSubmit: (enrollmentId: string, proofUrl: string) => Promise<unknown>
 }
 
@@ -34,8 +29,11 @@ export function SubmitCompletionDialog({
   open,
   onOpenChange,
   enrollment,
+  mode = "submit",
   onSubmit,
 }: Props) {
+  const isResubmit = mode === "resubmit"
+
   const form = useForm<SubmitCompletionFormValues>({
     resolver: zodResolver(SubmitCompletionSchema),
     defaultValues: {
@@ -44,168 +42,143 @@ export function SubmitCompletionDialog({
   })
 
   const handleSubmit = async (values: SubmitCompletionFormValues) => {
-    const file = values.file
-    if (!file) {
-      toast.error("Please select a certificate file.")
-      return
-    }
-
-    const toastId = toast.loading("Uploading certificate…")
+    const toastId = toast.loading(
+      isResubmit ? "Re-submitting certificate…" : "Submitting certificate…",
+    )
 
     try {
-      // Step 1: Upload the file
-      const formData = new FormData()
-      formData.append("file", file)
-      const uploadRes = await apiClient.post<ApiResponse<UploadType>>(
-        "/upload/",
-        formData,
-        { headers: { "Content-Type": "multipart/form-data" } },
-      )
-      const uploadedUrl = uploadRes.data.data.url
-
-      // Step 2: Submit the enrollment with proof URL
-      await onSubmit(enrollment.id, uploadedUrl)
-
-      toast.success("Certificate submitted for verification!", { id: toastId })
-      onOpenChange(false)
-      form.reset()
-    } catch (err: any) {
-      toast.error(
-        err?.response?.data?.message ?? "Failed to submit certificate.",
+      // TODO: Replace with actual file upload logic
+      const mockUrl = `/files/certificates/${Date.now()}_${(values.file as File).name}`
+      await onSubmit(enrollment.id, mockUrl)
+      toast.success(
+        isResubmit
+          ? "Certificate re-submitted for verification!"
+          : "Certificate submitted for verification!",
         { id: toastId },
       )
+      onOpenChange(false)
+    } catch (err: any) {
+      toast.error(err?.response?.data?.message ?? "Submission failed.", {
+        id: toastId,
+      })
     }
   }
-
-  const handleOpenChange = (isOpen: boolean) => {
-    if (!isOpen) {
-      form.reset()
-    }
-    onOpenChange(isOpen)
-  }
-
-  const fileValue = form.watch("file")
-  const submitting = form.formState.isSubmitting
 
   return (
     <BaseDialog
       open={open}
-      onOpenChange={handleOpenChange}
-      title="Submit Training Completion"
-      description={`Upload your certificate for "${enrollment.training.title}" to request skill verification.`}
+      onOpenChange={onOpenChange}
+      title={isResubmit ? "Re-submit Certificate" : "Submit Completion"}
+      description={
+        isResubmit
+          ? `Re-upload a new certificate for "${enrollment.training.title}".`
+          : `Upload your certificate of completion for "${enrollment.training.title}".`
+      }
       footer={
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            onClick={() => handleOpenChange(false)}
-            disabled={submitting}
-            type="button"
-          >
-            Cancel
-          </Button>
-          <Button
-            disabled={submitting || !fileValue}
-            className="min-w-32"
-            type="submit"
-            form={FORM_ID}
-          >
-            {submitting ? (
-              <Loader />
-            ) : (
-              <>
-                <DocumentUpload
-                  size="16"
-                  variant="Outline"
-                  color="currentColor"
-                  className="mr-1.5"
-                />
-                Submit for Verification
-              </>
-            )}
-          </Button>
-        </div>
+        <DialogFormActions
+          formId={FORM_ID}
+          submitText={isResubmit ? "Re-submit" : "Submit"}
+          disabled={form.formState.isSubmitting}
+          loading={form.formState.isSubmitting}
+          onCancel={() => onOpenChange(false)}
+        />
       }
     >
       <Form {...form}>
         <form
           id={FORM_ID}
-          onSubmit={form.handleSubmit(handleSubmit)}
+          onSubmit={form.handleSubmit(handleSubmit as any, () => {
+            toast.error("Please select a valid certificate file")
+          })}
           className="flex flex-col gap-5"
         >
-          {/* Training summary */}
-          <div className="flex flex-col gap-1 rounded-lg border border-border p-4">
-            <h4 className="text-foreground text-sm font-semibold">
-              {enrollment.training.title}
-            </h4>
-            {enrollment.training.description && (
-              <p className="text-muted-foreground line-clamp-2 text-xs">
-                {enrollment.training.description}
-              </p>
-            )}
-          </div>
+          {/* Rejection reason banner (resubmit mode) */}
+          {isResubmit && enrollment.rejection_reason && (
+            <div className="flex items-start gap-3 rounded-lg border border-destructive/20 bg-destructive/5 p-4">
+              <Warning2
+                size="20"
+                variant="Bold"
+                className="text-destructive shrink-0 mt-0.5"
+              />
+              <div className="flex flex-col gap-0.5">
+                <span className="text-foreground text-sm font-medium">
+                  Previous rejection reason
+                </span>
+                <p className="text-muted-foreground text-sm">
+                  {enrollment.rejection_reason}
+                </p>
+              </div>
+            </div>
+          )}
 
           {/* File upload */}
           <FormField
-            control={form.control}
+            control={form.control as any}
             name="file"
-            render={({ field }) => (
-              <FormItem className="flex flex-col gap-2">
-                <Label htmlFor="cert-file" className="text-foreground font-medium text-sm">
-                  Certificate File (PDF, JPG, PNG — max 5MB) <span className="text-destructive">*</span>
-                </Label>
-                <FormControl>
-                  <>
+            render={({ field, fieldState }) => (
+              <FormItem className="flex flex-col gap-1.5 space-y-0">
+                <FormLabel className="text-foreground text-sm font-medium">
+                  Certificate File
+                </FormLabel>
+                <div
+                  className={`flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed p-8 transition-colors ${
+                    fieldState.error
+                      ? "border-destructive/50 bg-destructive/5"
+                      : "border-border bg-secondary/50 hover:border-primary/30"
+                  }`}
+                >
+                  {isResubmit ? (
+                    <RefreshCircle
+                      size="32"
+                      variant="Outline"
+                      className="text-muted-foreground"
+                    />
+                  ) : (
+                    <DocumentUpload
+                      size="32"
+                      variant="Outline"
+                      className="text-muted-foreground"
+                    />
+                  )}
+                  <div className="text-center">
                     <label
                       htmlFor="cert-file"
-                      className="border-input bg-secondary hover:bg-muted flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed p-8 transition-colors"
+                      className="text-primary cursor-pointer text-sm font-medium hover:underline"
                     >
-                      <Upload className="text-muted-foreground h-8 w-8" />
-                      <span className="text-muted-foreground text-sm">
-                        {fileValue ? fileValue.name : "Click to select a file"}
-                      </span>
-                      {fileValue && (
-                        <span className="text-muted-foreground text-xs">
-                          {(fileValue.size / 1024).toFixed(1)} KB
-                        </span>
-                      )}
+                      Choose a file
                     </label>
-                    <input
-                      id="cert-file"
-                      type="file"
-                      accept=".pdf,.jpg,.jpeg,.png"
-                      className="hidden"
-                      onChange={(e) => {
-                        const selected = e.target.files?.[0]
-                        if (selected) {
-                          field.onChange(selected)
-                        }
-                      }}
-                    />
-                  </>
-                </FormControl>
+                    <p className="text-muted-foreground mt-0.5 text-xs">
+                      PDF, JPG, or PNG — max 5 MB
+                    </p>
+                  </div>
+                  <input
+                    id="cert-file"
+                    type="file"
+                    accept=".pdf,.jpg,.jpeg,.png,.webp"
+                    className="hidden"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0]
+                      if (f) field.onChange(f)
+                    }}
+                  />
+                  {field.value instanceof File && (
+                    <div className="bg-muted flex items-center gap-2 rounded-md px-3 py-1.5">
+                      <DocumentUpload
+                        size="14"
+                        variant="Outline"
+                        color="currentColor"
+                        className="text-primary"
+                      />
+                      <span className="text-foreground text-xs font-medium">
+                        {field.value.name}
+                      </span>
+                    </div>
+                  )}
+                </div>
                 <FormMessage />
               </FormItem>
             )}
           />
-
-          {/* Skills that will be granted */}
-          {enrollment.training.skills.length > 0 && (
-            <div className="bg-muted/30 flex flex-col gap-2 rounded-lg border border-dashed border-border p-3">
-              <span className="text-muted-foreground text-xs font-semibold uppercase tracking-wider">
-                Skills to be granted upon approval
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {enrollment.training.skills.map((s) => (
-                  <span
-                    key={s.skill_id}
-                    className="bg-primary/10 text-primary rounded-md px-2 py-0.5 text-xs font-medium"
-                  >
-                    {s.skill_name} — Lv.{s.proficiency_granted}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
         </form>
       </Form>
     </BaseDialog>

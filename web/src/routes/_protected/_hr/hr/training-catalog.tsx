@@ -1,6 +1,6 @@
 import { trainingCatalogFiltersSchema } from "@/schema/filters"
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
-import { GraduationCap, Plus } from "lucide-react"
+import { Teacher, Add } from "iconsax-react"
 import { useState } from "react"
 
 import { CategorizedResourceLayout } from "@/components/global/CategorizedResourceLayout"
@@ -57,14 +57,14 @@ function HRTrainingCatalogPage() {
       <PageHeader
         title="Training Catalog"
         description="Manage the catalog of available trainings and their skill mappings."
-        icon={GraduationCap}
+        icon={Teacher}
         actions={
           <Button
             disabled={!search.categoryId || !activeCategoryId}
             onClick={() => setDialogState({ mode: "create" })}
             className="shadow-sm transition-all hover:shadow-md"
           >
-            <Plus className="mr-2 h-4 w-4" />
+            <Add size="16" variant="Outline" color="currentColor" className="mr-2" />
             Add Training
           </Button>
         }
@@ -96,7 +96,11 @@ function HRTrainingCatalogPage() {
         ) : (
           <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
             <div className="bg-muted mb-4 flex h-16 w-16 items-center justify-center rounded-full">
-              <GraduationCap className="text-muted-foreground h-8 w-8" />
+              <Teacher
+                size="32"
+                variant="Outline"
+                className="text-muted-foreground"
+              />
             </div>
             <h3 className="text-foreground text-lg font-semibold tracking-tight">
               No Category Selected

@@ -66,13 +66,15 @@ export const useReviewEnrollment = () => {
       enrollmentId: UUID
       payload: EnrollmentReviewPayload
     }) => reviewEnrollment(enrollmentId, payload),
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: hrVerificationKeys.all,
-      })
-      queryClient.invalidateQueries({
-        queryKey: hrTrainingCatalogKeys.all,
-      })
+    onSettled: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: hrVerificationKeys.all,
+        }),
+        queryClient.invalidateQueries({
+          queryKey: hrTrainingCatalogKeys.all,
+        }),
+      ])
     },
   })
 }

@@ -1,11 +1,11 @@
 import { useNavigate } from "@tanstack/react-router"
-import { ChevronLeft, type LucideIcon } from "lucide-react"
+import { ChevronLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 interface PageHeaderProps {
   title: string
   description?: string
-  icon?: LucideIcon
+  icon?: React.ComponentType<{ className?: string; size?: number | string }>
   showBack?: boolean
   actions?: React.ReactNode
 }

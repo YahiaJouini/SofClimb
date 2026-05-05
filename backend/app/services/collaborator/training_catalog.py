@@ -195,6 +195,14 @@ class CollaboratorTrainingCatalogService:
 
     # ── Submit completion ────────────────────────────────────
 
+    _SUBMITTABLE_STATES = frozenset(
+        {
+            EnrollmentStatus.ENROLLED,
+            EnrollmentStatus.PENDING_VERIFICATION,
+            EnrollmentStatus.REJECTED,
+        }
+    )
+
     async def submit_completion(
         self,
         user_id: UUID,
@@ -221,14 +229,20 @@ class CollaboratorTrainingCatalogService:
         if not enrollment:
             raise EnrollmentNotFoundException()
 
-        if enrollment.status != EnrollmentStatus.ENROLLED:
+        if enrollment.status not in self._SUBMITTABLE_STATES:
             raise InvalidEnrollmentStateException(
-                detail=f"Cannot submit completion from state '{enrollment.status.value}'. Expected 'ENROLLED'."
+                detail=f"Cannot submit completion from state '{enrollment.status.value}'. "
+                f"Expected one of: {', '.join(s.value for s in self._SUBMITTABLE_STATES)}."
             )
 
         enrollment.proof_artifact_url = payload.proof_artifact_url
         enrollment.status = EnrollmentStatus.PENDING_VERIFICATION
         enrollment.completed_at = datetime.now(timezone.utc)
+
+        # Clear previous review data on re-submission
+        enrollment.rejection_reason = None
+        enrollment.reviewed_at = None
+        enrollment.reviewed_by_id = None
 
         await self.db.commit()
 

@@ -1,5 +1,13 @@
 import type { ColumnDef } from "@tanstack/react-table"
-import { DocumentUpload, Trash, Link } from "iconsax-react"
+import {
+  DocumentUpload,
+  Trash,
+  Link1,
+  Teacher,
+  Eye,
+  RefreshCircle,
+  Calendar,
+} from "iconsax-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -10,14 +18,28 @@ import {
 import { formatDate } from "@/lib/helpers"
 import type { MyEnrollment } from "@/types/collaborator/training-catalog"
 
+const STATUS_DOT_COLORS: Record<string, string> = {
+  ENROLLED: "bg-muted-foreground",
+  PENDING_VERIFICATION: "bg-warning",
+  APPROVED: "bg-success",
+  REJECTED: "bg-destructive",
+}
+
 export function getEnrollmentColumns(
   onSubmit: (enrollment: MyEnrollment) => void,
   onCancel: (enrollment: MyEnrollment) => void,
+  onResubmit: (enrollment: MyEnrollment) => void,
+  onViewCertificate?: (url: string) => void,
 ): ColumnDef<MyEnrollment>[] {
   return [
     {
       id: "training",
-      header: "Training",
+      header: () => (
+        <div className="flex items-center gap-1.5">
+          <Teacher size="14" variant="Outline" color="currentColor" />
+          <span>Training</span>
+        </div>
+      ),
       cell: ({ row }) => {
         const t = row.original.training
         return (
@@ -32,7 +54,7 @@ export function getEnrollmentColumns(
                 rel="noopener noreferrer"
                 className="text-primary inline-flex items-center gap-1 text-xs hover:underline"
               >
-                <Link size="12" variant="Outline" color="currentColor" />
+                <Link1 size="12" variant="Outline" color="currentColor" />
                 Open link
               </a>
             )}
@@ -69,7 +91,10 @@ export function getEnrollmentColumns(
           <div className="flex flex-wrap gap-1">
             {skills.slice(0, 3).map((s) => (
               <Badge key={s.skill_id} variant="outline" className="text-xs">
-                {s.skill_name} Lv.{s.proficiency_granted}
+                {s.skill_name}{" "}
+                <span className="text-primary ml-0.5 font-semibold">
+                  Lv.{s.proficiency_granted}
+                </span>
               </Badge>
             ))}
             {skills.length > 3 && (
@@ -84,23 +109,56 @@ export function getEnrollmentColumns(
     {
       accessorKey: "status",
       header: "Status",
-      cell: ({ row }) => (
-        <Badge
-          variant={ENROLLMENT_STATUS_VARIANT[row.original.status]}
-          className="text-xs"
-        >
-          {ENROLLMENT_STATUS_LABELS[row.original.status]}
-        </Badge>
-      ),
+      cell: ({ row }) => {
+        const status = row.original.status
+        return (
+          <div className="flex items-center gap-2">
+            <span
+              className={`h-2 w-2 shrink-0 rounded-full ${STATUS_DOT_COLORS[status] ?? "bg-muted-foreground"}`}
+            />
+            <Badge
+              variant={ENROLLMENT_STATUS_VARIANT[status]}
+              className="text-xs"
+            >
+              {ENROLLMENT_STATUS_LABELS[status]}
+            </Badge>
+          </div>
+        )
+      },
     },
     {
       accessorKey: "enrolled_at",
-      header: "Enrolled",
+      header: () => (
+        <div className="flex items-center gap-1.5">
+          <Calendar size="14" variant="Outline" color="currentColor" />
+          <span>Enrolled</span>
+        </div>
+      ),
       cell: ({ row }) => (
         <span className="text-muted-foreground text-sm">
           {formatDate(row.original.enrolled_at)}
         </span>
       ),
+    },
+    {
+      id: "certificate",
+      header: "Certificate",
+      cell: ({ row }) => {
+        const url = row.original.proof_artifact_url
+        if (!url)
+          return <span className="text-muted-foreground text-xs">—</span>
+        return (
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-primary h-8 gap-1.5 text-xs"
+            onClick={() => onViewCertificate?.(url)}
+          >
+            <Eye size="14" variant="Outline" color="currentColor" />
+            View
+          </Button>
+        )
+      },
     },
     {
       id: "rejection",
@@ -145,6 +203,21 @@ export function getEnrollmentColumns(
                   <Trash size="14" variant="Outline" color="currentColor" />
                 </Button>
               </>
+            )}
+            {(status === "PENDING_VERIFICATION" || status === "REJECTED") && (
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-primary h-8 gap-1.5 text-xs"
+                onClick={() => onResubmit(row.original)}
+              >
+                <RefreshCircle
+                  size="14"
+                  variant="Outline"
+                  color="currentColor"
+                />
+                {status === "REJECTED" ? "Re-submit" : "Re-upload"}
+              </Button>
             )}
           </div>
         )
