@@ -168,6 +168,7 @@ export function VerificationReviewDialog({
                   <Eye
                     size="20"
                     variant="Outline"
+                    color="currentColor"
                     className="text-primary"
                   />
                   <div className="flex flex-col">

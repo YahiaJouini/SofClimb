@@ -98,6 +98,7 @@ export function SubmitCompletionDialog({
               <Warning2
                 size="20"
                 variant="Bold"
+                color="currentColor"
                 className="text-destructive shrink-0 mt-0.5"
               />
               <div className="flex flex-col gap-0.5">
@@ -131,12 +132,14 @@ export function SubmitCompletionDialog({
                     <RefreshCircle
                       size="32"
                       variant="Outline"
+                      color="currentColor"
                       className="text-muted-foreground"
                     />
                   ) : (
                     <DocumentUpload
                       size="32"
                       variant="Outline"
+                      color="currentColor"
                       className="text-muted-foreground"
                     />
                   )}

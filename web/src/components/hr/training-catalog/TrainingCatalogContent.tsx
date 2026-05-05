@@ -54,40 +54,40 @@ export function TrainingCatalogContent({
       </div>
     )
 
-  if (!data?.items || data.items.length === 0)
-    return (
-      <div className="flex flex-1 flex-col items-center justify-center gap-3">
-        <div className="bg-muted flex h-14 w-14 items-center justify-center rounded-2xl">
-          <ArchiveBook
-            size="28"
-            variant="Outline"
-            className="text-muted-foreground"
-          />
-        </div>
-        <div className="text-center">
-          <p className="text-foreground text-sm font-semibold">
-            No training items yet
-          </p>
-          <p className="text-muted-foreground mt-0.5 text-xs">
-            Create the first training item for this category.
-          </p>
-        </div>
-      </div>
-    )
-
   return (
     <div className="flex-1 overflow-hidden">
       <DataTable
         columns={columns}
-        data={data.items}
-        total={data.total}
-        page={data.page}
-        pageSize={data.size}
-        pages={data.pages}
+        data={data?.items || []}
+        total={data?.total || 0}
+        page={data?.page || 1}
+        pageSize={data?.size || params.size}
+        pages={data?.pages || 1}
         onPageChange={onPageChange}
         searchColumn="title"
         searchPlaceholder="Search trainings..."
         enableRowSelection={false}
+        emptyState={
+          <div className="flex flex-col items-center justify-center py-6 gap-3">
+            <div className="bg-muted flex h-14 w-14 items-center justify-center rounded-2xl">
+              <ArchiveBook
+                size="28"
+                variant="Outline"
+                color="currentColor"
+                className="text-muted-foreground"
+              />
+            </div>
+            <div className="text-center">
+              <p className="text-foreground text-sm font-semibold">
+                No trainings found
+              </p>
+              <p className="text-muted-foreground mt-0.5 max-w-60 text-xs mx-auto">
+                Try adjusting your search or filters to find what you're looking
+                for.
+              </p>
+            </div>
+          </div>
+        }
       />
     </div>
   )

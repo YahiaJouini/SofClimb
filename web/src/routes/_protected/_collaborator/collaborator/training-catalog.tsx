@@ -69,61 +69,31 @@ function CollaboratorTrainingCatalogPage() {
           />
         }
         topbar={
-          <div className="flex w-full items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Button
-                variant={search.tab === "browse" ? "default" : "ghost"}
-                onClick={() => handleTabChange("browse")}
-                className="gap-2"
-              >
-                <Teacher
-                  size="16"
-                  variant="Outline"
-                  color="currentColor"
-                />
-                Browse Catalog
-              </Button>
-              <Button
-                variant={search.tab === "enrollments" ? "default" : "ghost"}
-                onClick={() => handleTabChange("enrollments")}
-                className="gap-2"
-              >
-                <ClipboardText
-                  size="16"
-                  variant="Outline"
-                  color="currentColor"
-                />
-                My Enrollments
-              </Button>
-            </div>
-
-            {/* Status filter for enrollments tab */}
-            {search.tab === "enrollments" && (
-              <div className="flex items-center gap-1.5">
-                {ENROLLMENT_STATUS_FILTERS.map((f) => {
-                  const isActive =
-                    f.value === null
-                      ? !search.status || search.status === null
-                      : search.status === f.value
-                  return (
-                    <button
-                      key={f.value ?? "all"}
-                      type="button"
-                      onClick={() =>
-                        updateSearch({ status: f.value, page: 1 })
-                      }
-                      className={`inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
-                        isActive
-                          ? "border-primary/20 bg-primary/10 text-primary"
-                          : "border-border bg-secondary text-muted-foreground hover:bg-muted"
-                      }`}
-                    >
-                      {f.label}
-                    </button>
-                  )
-                })}
-              </div>
-            )}
+          <div className="flex w-full items-center gap-2">
+            <Button
+              variant={search.tab === "browse" ? "default" : "ghost"}
+              onClick={() => handleTabChange("browse")}
+              className="gap-2"
+            >
+              <Teacher
+                size="16"
+                variant="Outline"
+                color="currentColor"
+              />
+              Browse Catalog
+            </Button>
+            <Button
+              variant={search.tab === "enrollments" ? "default" : "ghost"}
+              onClick={() => handleTabChange("enrollments")}
+              className="gap-2"
+            >
+              <ClipboardText
+                size="16"
+                variant="Outline"
+                color="currentColor"
+              />
+              My Enrollments
+            </Button>
           </div>
         }
       >
@@ -140,6 +110,32 @@ function CollaboratorTrainingCatalogPage() {
               onCancel={(enrollment) => setCancelTarget(enrollment)}
               onResubmit={(enrollment) =>
                 setSubmitTarget({ enrollment, mode: "resubmit" })
+              }
+              toolbarSlot={
+                <div className="flex items-center gap-1.5">
+                  {ENROLLMENT_STATUS_FILTERS.map((f) => {
+                    const isActive =
+                      f.value === null
+                        ? !search.status || search.status === null
+                        : search.status === f.value
+                    return (
+                      <button
+                        key={f.value ?? "all"}
+                        type="button"
+                        onClick={() =>
+                          updateSearch({ status: f.value, page: 1 })
+                        }
+                        className={`inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+                          isActive
+                            ? "border-primary/20 bg-primary/10 text-primary"
+                            : "border-border bg-secondary text-muted-foreground hover:bg-muted"
+                        }`}
+                      >
+                        {f.label}
+                      </button>
+                    )
+                  })}
+                </div>
               }
             />
           ) : search.categoryId ? (
@@ -194,10 +190,10 @@ function CollaboratorTrainingCatalogPage() {
         open={cancelTarget !== null}
         onOpenChange={(open) => !open && setCancelTarget(null)}
         resourceName="Enrollment"
-        title="Cancel enrollment?"
-        description="This will remove your enrollment from this training. You can re-enroll later."
-        confirmText="Cancel Enrollment"
-        successMessage="Enrollment cancelled!"
+        title="Unenroll from training?"
+        description="This will permanently remove this enrollment record. If a certificate was submitted, it will be discarded. You can re-enroll later."
+        confirmText="Unenroll"
+        successMessage="Enrollment removed!"
         onConfirm={() => cancelEnrollment(cancelTarget!.id)}
       />
     </div>
