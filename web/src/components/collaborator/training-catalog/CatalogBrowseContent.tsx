@@ -76,6 +76,7 @@ export function CatalogBrowseContent({
           <ArchiveBook
             size="28"
             variant="Outline"
+            color="currentColor"
             className="text-muted-foreground"
           />
         </div>

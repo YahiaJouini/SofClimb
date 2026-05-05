@@ -164,29 +164,47 @@ export function getVerificationColumns(
       id: "actions",
       header: "",
       cell: ({ row }) => {
-        if (row.original.status !== "PENDING_VERIFICATION") return null
-        return (
-          <div className="flex items-center justify-end gap-1">
-            <Button
-              variant="ghost"
-              size="sm"
-              className="text-success h-8 gap-1.5 text-xs font-medium"
-              onClick={() => onApprove(row.original)}
-            >
-              <TickCircle size="14" variant="Bold" color="currentColor" />
-              Approve
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="text-destructive h-8 gap-1.5 text-xs font-medium"
-              onClick={() => onReject(row.original)}
-            >
-              <CloseCircle size="14" variant="Bold" color="currentColor" />
-              Reject
-            </Button>
-          </div>
-        )
+        const status = row.original.status
+        if (status === "PENDING_VERIFICATION") {
+          return (
+            <div className="flex items-center justify-end gap-1">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-success h-8 gap-1.5 text-xs font-medium"
+                onClick={() => onApprove(row.original)}
+              >
+                <TickCircle size="14" variant="Bold" color="currentColor" />
+                Approve
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-destructive h-8 gap-1.5 text-xs font-medium"
+                onClick={() => onReject(row.original)}
+              >
+                <CloseCircle size="14" variant="Bold" color="currentColor" />
+                Reject
+              </Button>
+            </div>
+          )
+        }
+        if (status === "APPROVED") {
+          return (
+            <div className="flex items-center justify-end">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-destructive h-8 gap-1.5 text-xs font-medium"
+                onClick={() => onReject(row.original)}
+              >
+                <CloseCircle size="14" variant="Bold" color="currentColor" />
+                Revoke
+              </Button>
+            </div>
+          )
+        }
+        return null
       },
     },
   ]

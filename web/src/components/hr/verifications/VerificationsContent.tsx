@@ -16,6 +16,7 @@ type Props = {
   onApprove: (enrollment: EnrollmentOut) => void
   onReject: (enrollment: EnrollmentOut) => void
   isReviewing?: boolean
+  toolbarSlot?: React.ReactNode
 }
 
 export function VerificationsContent({
@@ -24,6 +25,7 @@ export function VerificationsContent({
   onApprove,
   onReject,
   isReviewing: _isReviewing,
+  toolbarSlot,
 }: Props) {
   const { data, isLoading, isError } = usePendingVerifications({
     page: params.page,
@@ -58,39 +60,39 @@ export function VerificationsContent({
       </div>
     )
 
-  if (!data?.items || data.items.length === 0)
-    return (
-      <div className="flex flex-1 flex-col items-center justify-center gap-3">
-        <div className="bg-muted flex h-14 w-14 items-center justify-center rounded-2xl">
-          <ArchiveBook
-            size="28"
-            variant="Outline"
-            className="text-muted-foreground"
-          />
-        </div>
-        <div className="text-center">
-          <p className="text-foreground text-sm font-semibold">
-            No verifications to review
-          </p>
-          <p className="text-muted-foreground mt-0.5 max-w-60 text-xs">
-            All training submissions matching this filter have been processed.
-          </p>
-        </div>
-      </div>
-    )
-
   return (
     <>
       <div className="flex-1 overflow-hidden">
         <DataTable
           columns={columns}
-          data={data.items}
-          total={data.total}
-          page={data.page}
-          pageSize={data.size}
-          pages={data.pages}
+          data={data?.items || []}
+          total={data?.total || 0}
+          page={data?.page || 1}
+          pageSize={data?.size || params.size}
+          pages={data?.pages || 1}
           onPageChange={onPageChange}
           enableRowSelection={false}
+          toolbarSlot={toolbarSlot}
+          emptyState={
+            <div className="flex flex-col items-center justify-center py-6 gap-3">
+              <div className="bg-muted flex h-14 w-14 items-center justify-center rounded-2xl">
+                <ArchiveBook
+                  size="28"
+                  variant="Outline"
+                  color="currentColor"
+                  className="text-muted-foreground"
+                />
+              </div>
+              <div className="text-center">
+                <p className="text-foreground text-sm font-semibold">
+                  No verifications to review
+                </p>
+                <p className="text-muted-foreground mt-0.5 max-w-60 text-xs mx-auto">
+                  All training submissions matching this filter have been processed.
+                </p>
+              </div>
+            </div>
+          }
         />
       </div>
 

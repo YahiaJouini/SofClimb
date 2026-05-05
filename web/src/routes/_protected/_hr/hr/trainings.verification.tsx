@@ -40,6 +40,31 @@ function HRVerificationsPage() {
     navigate({ to: ".", search: (prev: any) => ({ ...prev, ...patch }) })
   }
 
+  const statusFilterSlot = (
+    <div className="flex items-center gap-1.5">
+      {STATUS_FILTERS.map((f) => {
+        const isActive =
+          f.value === null
+            ? !search.status || search.status === null
+            : search.status === f.value
+        return (
+          <button
+            key={f.value ?? "pending"}
+            type="button"
+            onClick={() => updateSearch({ status: f.value, page: 1 })}
+            className={`inline-flex items-center rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
+              isActive
+                ? "border-primary/20 bg-primary/10 text-primary"
+                : "border-border bg-secondary text-muted-foreground hover:bg-muted"
+            }`}
+          >
+            {f.label}
+          </button>
+        )
+      })}
+    </div>
+  )
+
   return (
     <div className="min-h-content-area flex w-full flex-col overflow-hidden">
       <PageHeader
@@ -48,31 +73,7 @@ function HRVerificationsPage() {
         icon={ShieldTick}
       />
 
-      <div className="main-card flex flex-1 flex-col gap-4">
-        {/* ── Status filter bar ──────────────────────────── */}
-        <div className="flex items-center gap-2">
-          {STATUS_FILTERS.map((f) => {
-            const isActive =
-              f.value === null
-                ? !search.status || search.status === null
-                : search.status === f.value
-            return (
-              <button
-                key={f.value ?? "pending"}
-                type="button"
-                onClick={() => updateSearch({ status: f.value, page: 1 })}
-                className={`inline-flex items-center rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
-                  isActive
-                    ? "border-primary/20 bg-primary/10 text-primary"
-                    : "border-border bg-secondary text-muted-foreground hover:bg-muted"
-                }`}
-              >
-                {f.label}
-              </button>
-            )
-          })}
-        </div>
-
+      <div className="main-card flex flex-1 flex-col">
         <VerificationsContent
           params={search}
           onPageChange={(page) => updateSearch({ page })}
@@ -83,6 +84,7 @@ function HRVerificationsPage() {
             setReviewState({ enrollment, mode: "reject" })
           }
           isReviewing={isReviewing}
+          toolbarSlot={statusFilterSlot}
         />
       </div>
 
