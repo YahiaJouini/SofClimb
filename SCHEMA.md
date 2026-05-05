@@ -2,6 +2,21 @@
 
 > **System Note:** This is the canonical source of truth for the database architecture.
 
+## attachments
+| Column | Type | Nullable | PK | FK |
+| --- | --- | --- | --- | --- |
+| id | UUID | False | True |  |
+| type | Enum(AttachmentType) | False | False |  |
+| url | VARCHAR(500) | False | False |  |
+| title | VARCHAR(255) | True | False |  |
+| file_name | VARCHAR(255) | True | False |  |
+| file_size | INTEGER | True | False |  |
+| mime_type | VARCHAR(100) | True | False |  |
+| education_id | UUID | True | False | educations.id |
+| certification_id | UUID | True | False | certifications.id |
+| experience_id | UUID | True | False | work_experiences.id |
+| training_enrollment_id | UUID | True | False | training_enrollments.id |
+
 ## categories
 | Column | Type | Nullable | PK | FK |
 | --- | --- | --- | --- | --- |
@@ -20,8 +35,6 @@
 | issuer | VARCHAR(255) | False | False |  |
 | issue_date | DATE | False | False |  |
 | expiration_date | DATE | True | False |  |
-| credential_url | VARCHAR(255) | True | False |  |
-| document_url | VARCHAR(255) | True | False |  |
 
 ## collaborator_positions
 | Column | Type | Nullable | PK | FK |
@@ -219,7 +232,6 @@
 | training_catalog_id | UUID | False | False | training_catalog.id |
 | collaborator_id | UUID | False | False | collaborators.id |
 | status | Enum(EnrollmentStatus) | False | False |  |
-| proof_artifact_url | VARCHAR(500) | True | False |  |
 | rejection_reason | TEXT | True | False |  |
 | reviewed_by_id | UUID | True | False | users.id |
 | enrolled_at | TIMESTAMP | False | False |  |
@@ -272,6 +284,9 @@ Reference these values for all status-based logic and frontend selects.
 
 ### ApplicationStatus
 `PENDING`, `REVIEWING`, `INTERVIEWING`, `OFFER_EXTENDED`, `ACCEPTED`, `REJECTED`, `WITHDRAWN`
+
+### AttachmentType
+`FILE`, `LINK`
 
 ### EnrollmentStatus
 `ENROLLED`, `PENDING_VERIFICATION`, `APPROVED`, `REJECTED`
