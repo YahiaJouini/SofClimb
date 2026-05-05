@@ -12,6 +12,8 @@ from .training import Training
 from .certification import Certification
 from .otp import OTP
 from .hr import HR
+from .training_catalog import TrainingCatalog, TrainingCatalogSkill
+from .training_enrollment import TrainingEnrollment
 
 __all__ = [
     "User",
@@ -34,5 +36,7 @@ __all__ = [
     "Certification",
     "OTP",
     "HR",
+    "TrainingCatalog",
+    "TrainingCatalogSkill",
+    "TrainingEnrollment",
 ]
-

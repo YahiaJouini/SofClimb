@@ -46,3 +46,22 @@ class RejectionCategory(str, enum.Enum):
     PROFILE_INCOMPLETE = "PROFILE_INCOMPLETE"
     POSITION_FILLED = "POSITION_FILLED"
     OTHER = "OTHER"
+
+
+class TrainingType(str, enum.Enum):
+    """Distinguishes between internal company trainings and external platform courses."""
+
+    INTERNAL = "INTERNAL"
+    EXTERNAL = "EXTERNAL"
+
+
+class EnrollmentStatus(str, enum.Enum):
+    """State machine for training enrollment lifecycle.
+
+    ENROLLED → PENDING_VERIFICATION → APPROVED | REJECTED
+    """
+
+    ENROLLED = "ENROLLED"
+    PENDING_VERIFICATION = "PENDING_VERIFICATION"
+    APPROVED = "APPROVED"
+    REJECTED = "REJECTED"

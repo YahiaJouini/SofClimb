@@ -39,3 +39,37 @@ export const collaboratorSkillsFiltersSchema = skillsFiltersSchema.extend({
 export type CollaboratorSkillsFiltersType = z.infer<
   typeof collaboratorSkillsFiltersSchema
 >
+
+export const trainingCatalogFiltersSchema = filtersSchema.extend({
+  categoryId: z.coerce.number().min(1).nullable().default(null),
+  training_type: z.string().nullable().default(null),
+})
+
+export type TrainingCatalogFiltersType = z.infer<
+  typeof trainingCatalogFiltersSchema
+>
+
+export const catalogBrowseFiltersSchema = paginationSchema.extend({
+  search: z.coerce.string().nullable().default(null),
+  categoryId: z.coerce.number().min(1).nullable().default(null),
+  skill_id: z.coerce.number().min(1).nullable().default(null),
+  training_type: z.string().nullable().default(null),
+  tab: z
+    .enum(["browse", "enrollments"])
+    .catch("browse")
+    .default("browse"),
+  status: z.string().nullable().default(null),
+})
+
+export type CatalogBrowseFiltersType = z.infer<
+  typeof catalogBrowseFiltersSchema
+>
+
+export const verificationFiltersSchema = paginationSchema.extend({
+  status: z.string().nullable().default(null),
+})
+
+export type VerificationFiltersType = z.infer<
+  typeof verificationFiltersSchema
+>
+

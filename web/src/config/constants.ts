@@ -1,5 +1,9 @@
 import type { ApplicationStatus, RejectionCategory } from "@/types/project"
 import type { SystemRole } from "@/types/user"
+import type {
+  TrainingType,
+  EnrollmentStatus,
+} from "@/types/hr/training-catalog"
 
 export const SYSTEM_ROLES: Record<SystemRole, string> = {
   HR: "Human Resources",
@@ -82,3 +86,26 @@ export const REJECTION_CATEGORIES: {
   { value: "POSITION_FILLED", label: "Position Filled" },
   { value: "OTHER", label: "Other" },
 ]
+
+export const TRAINING_TYPE_LABELS: Record<TrainingType, string> = {
+  INTERNAL: "Internal",
+  EXTERNAL: "External",
+}
+
+export const ENROLLMENT_STATUS_LABELS: Record<EnrollmentStatus, string> = {
+  ENROLLED: "Enrolled",
+  PENDING_VERIFICATION: "Pending Verification",
+  APPROVED: "Approved",
+  REJECTED: "Rejected",
+}
+
+export const ENROLLMENT_STATUS_VARIANT: Record<
+  EnrollmentStatus,
+  "default" | "secondary" | "destructive" | "outline"
+> = {
+  ENROLLED: "outline",
+  PENDING_VERIFICATION: "secondary",
+  APPROVED: "default",
+  REJECTED: "destructive",
+}
+

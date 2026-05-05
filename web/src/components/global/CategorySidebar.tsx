@@ -225,7 +225,7 @@ function SidebarItem({
       className={cn(
         "group flex w-full items-center justify-between gap-2 rounded-md px-3 py-2 text-sm transition-colors outline-none",
         isSelected
-          ? "bg-accent text-accent-foreground font-semibold"
+          ? "bg-primary/10 text-primary font-semibold shadow-[inset_3px_0_0_0_hsl(var(--primary))]"
           : isActiveParent
             ? "bg-accent/50 text-foreground font-medium"
             : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -233,9 +233,9 @@ function SidebarItem({
     >
       <div className="flex min-w-0 flex-1 items-center gap-3">
         {isLeaf ? (
-          <Hash className="h-4 w-4 shrink-0 opacity-40" />
+          <Hash className={cn("h-4 w-4 shrink-0", isSelected ? "opacity-100 text-primary" : "opacity-40")} />
         ) : (
-          <Folder className="h-4 w-4 shrink-0 opacity-50" />
+          <Folder className={cn("h-4 w-4 shrink-0", isSelected ? "opacity-100 text-primary" : "opacity-50")} />
         )}
         <span className="truncate">{label}</span>
       </div>
