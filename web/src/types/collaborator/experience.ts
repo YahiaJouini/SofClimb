@@ -12,6 +12,8 @@ type ExperienceOptional = {
   description?: string
   company_address?: string
   company_website?: string
+  reference_url?: string
+  document_url?: string
 }
 
 type ExperienceFields = ExperienceRequired & ExperienceOptional

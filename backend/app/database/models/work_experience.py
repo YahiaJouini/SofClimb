@@ -36,6 +36,8 @@ class WorkExperience(Base):
     description: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     company_address: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     company_website: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    reference_url: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    document_url: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
 
     collaborator: Mapped["Collaborator"] = relationship(
         back_populates="work_experiences", lazy="raise"

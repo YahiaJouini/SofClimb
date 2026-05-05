@@ -1,8 +1,8 @@
-import { useEffect } from "react"
+import { useEffect, useState, useRef } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "react-hot-toast"
-import { Briefcase, Building, Global, Location } from "iconsax-react"
+import { Briefcase, Building, Global, Location, InfoCircle, Link2, DocumentUpload } from "iconsax-react"
 
 import { Form, FormField } from "@/components/ui/form"
 import { Label } from "@/components/ui/label"
@@ -11,6 +11,7 @@ import { DialogFormActions } from "@/components/global/DialogFormActions"
 import { BaseDialog } from "@/components/global/BaseDialog"
 import { Checkbox } from "@/components/ui/checkbox"
 import DatePickerField from "@/components/global/DatePickerField"
+import { Button } from "@/components/ui/button"
 
 import {
   ExperienceSchema,
@@ -24,6 +25,7 @@ import type {
   UpdateExperience,
 } from "@/types/collaborator"
 import type { ActionDialogProps } from "@/types/dialog"
+import { useUploadMedia } from "@/hooks/mutations/useUploadMutations"
 
 const FORM_ID = "experience-form"
 
@@ -32,6 +34,10 @@ export function ExperienceDialog(
 ) {
   const { open, onOpenChange, mode, defaultValues } = props
   const isUpdate = mode === "update"
+
+  const [showLinkInput, setShowLinkInput] = useState(false)
+  const fileRef = useRef<HTMLInputElement>(null)
+  const uploadMedia = useUploadMedia()
 
   const form = useForm<ExperienceType>({
     mode: "onSubmit",
@@ -59,6 +65,21 @@ export function ExperienceDialog(
   useEffect(() => {
     if (isCurrent) form.setValue("end_date", "")
   }, [isCurrent, form])
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    const toastId = toast.loading("Uploading media...")
+    try {
+      const url = await uploadMedia.mutateAsync(file)
+      form.setValue("document_url", url)
+      toast.success("Media uploaded successfully!", { id: toastId })
+    } catch {
+      toast.error("Failed to upload media", { id: toastId })
+    }
+    if (fileRef.current) fileRef.current.value = ""
+  }
 
   const handleSubmit = async (values: ExperienceType) => {
     const toastId = toast.loading(
@@ -263,6 +284,82 @@ export function ExperienceDialog(
                 />
               )}
             />
+          </div>
+
+          {/* Media & Links section */}
+          <div className="flex flex-col gap-4 mt-2">
+            <div className="bg-blue-50/50 text-blue-800 flex items-start gap-3 rounded-lg border border-blue-100 p-3 text-xs leading-relaxed dark:bg-blue-950/20 dark:text-blue-300 dark:border-blue-900/50">
+              <InfoCircle size="16" variant="Bold" className="shrink-0 mt-0.5" />
+              <p>
+                It is strictly forbidden to upload confidential documents/videos in order to display them on the space dedicated to uploading media.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="gap-2 h-9 text-xs"
+                onClick={() => setShowLinkInput(!showLinkInput)}
+              >
+                <Link2 size="16" variant="Outline" />
+                Add a link
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="gap-2 h-9 text-xs"
+                onClick={() => fileRef.current?.click()}
+                disabled={uploadMedia.isPending}
+              >
+                <DocumentUpload size="16" variant="Outline" />
+                {uploadMedia.isPending ? "Uploading..." : "Add a media"}
+              </Button>
+              <input
+                type="file"
+                ref={fileRef}
+                className="hidden"
+                accept="image/*,application/pdf"
+                onChange={handleFileUpload}
+              />
+            </div>
+
+            {showLinkInput && (
+              <FormField
+                control={form.control}
+                name="reference_url"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    value={field.value ?? ""}
+                    label="Reference Link"
+                    placeholder="https://"
+                    type="url"
+                    icon={<Link2 size="18" variant="Outline" color="currentColor" />}
+                    hasError={!!fieldState.error}
+                  />
+                )}
+              />
+            )}
+
+            {form.watch("document_url") && (
+              <div className="flex items-center justify-between bg-muted/30 border border-dashed rounded-lg p-3">
+                <span className="text-sm text-muted-foreground truncate max-w-[250px]">
+                  {form.watch("document_url")?.split("/").pop()}
+                </span>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  className="text-destructive h-7 hover:bg-destructive/10 hover:text-destructive"
+                  onClick={() => form.setValue("document_url", "")}
+                >
+                  Remove media
+                </Button>
+              </div>
+            )}
           </div>
         </form>
       </Form>

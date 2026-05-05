@@ -12,6 +12,8 @@ export const ExperienceSchema = z.object({
     .url({ message: "Enter a valid URL" })
     .optional()
     .or(z.literal("")),
+  reference_url: z.url({ message: "Enter a valid URL" }).optional().or(z.literal("")),
+  document_url: z.url({ message: "Enter a valid URL" }).optional().or(z.literal("")),
 })
 
 export type ExperienceType = z.infer<typeof ExperienceSchema>
@@ -25,4 +27,6 @@ export const INITIAL_VALUES: ExperienceType = {
   description: "",
   company_address: "",
   company_website: "",
+  reference_url: "",
+  document_url: "",
 }
