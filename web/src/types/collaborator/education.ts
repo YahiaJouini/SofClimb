@@ -10,6 +10,8 @@ type EducationOptional = {
   end_date?: ISODateString
   is_current?: boolean
   description?: string
+  reference_url?: string
+  document_url?: string
 }
 
 type EducationFields = EducationRequired & EducationOptional

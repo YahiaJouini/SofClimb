@@ -1,7 +1,9 @@
+import { useState } from "react"
 import { formatDate } from "@/lib/helpers"
 import type { Certification } from "@/types/collaborator"
 import ProfileItemCard from "../ProfileItemCard"
-import { Award, Verify, Calendar, Global } from "iconsax-react"
+import { Award, Verify, Calendar, Global, DocumentText } from "iconsax-react"
+import { MediaViewer } from "@/components/global/MediaViewer"
 
 type Props = {
   certification: Certification
@@ -14,6 +16,8 @@ export default function CertificationItem({
   onEdit,
   onDelete,
 }: Props) {
+  const [viewingMedia, setViewingMedia] = useState(false)
+
   return (
     <ProfileItemCard
       onEdit={() => onEdit(certification)}
@@ -47,6 +51,7 @@ export default function CertificationItem({
             </div>
           </div>
 
+          {/* Credential Link */}
           {certification.credential_url && (
             <a
               href={certification.credential_url}
@@ -60,8 +65,32 @@ export default function CertificationItem({
               </span>
             </a>
           )}
+
+          {/* Media Thumbnail */}
+          {certification.document_url && (
+            <div className="mt-2">
+              <button
+                type="button"
+                onClick={() => setViewingMedia(true)}
+                className="group flex flex-col items-center justify-center gap-2 rounded-lg border bg-muted/30 p-4 transition-colors hover:bg-muted/50 w-32 h-24"
+              >
+                <DocumentText size="24" className="text-muted-foreground group-hover:text-primary transition-colors" variant="Bulk" />
+                <span className="text-xs font-medium text-muted-foreground group-hover:text-primary line-clamp-1 break-all px-2">
+                  {certification.document_url.split("/").pop()}
+                </span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
+      {certification.document_url && (
+        <MediaViewer
+          open={viewingMedia}
+          onOpenChange={setViewingMedia}
+          url={certification.document_url}
+          title={certification.document_url.split("/").pop() || "Media"}
+        />
+      )}
     </ProfileItemCard>
   )
 }
