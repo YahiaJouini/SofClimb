@@ -1,7 +1,9 @@
+import { useState } from "react"
 import { formatDate } from "@/lib/helpers"
 import type { Education } from "@/types/collaborator"
 import ProfileItemCard from "../ProfileItemCard"
-import { Book, Building, Calendar } from "iconsax-react"
+import { Book, Building, Calendar, Link2, DocumentText } from "iconsax-react"
+import { MediaViewer } from "@/components/global/MediaViewer"
 
 type Props = {
   education: Education
@@ -10,6 +12,8 @@ type Props = {
 }
 
 export default function EducationItem({ education, onEdit, onDelete }: Props) {
+  const [viewingMedia, setViewingMedia] = useState(false)
+
   const endLabel = education.is_current
     ? "Present"
     : education.end_date
@@ -47,13 +51,53 @@ export default function EducationItem({ education, onEdit, onDelete }: Props) {
             </div>
           </div>
 
+          {/* Optional Link */}
+          {education.reference_url && (
+            <a
+              href={education.reference_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/link text-muted-foreground hover:text-primary flex w-fit items-center gap-1.5 text-xs font-medium transition-colors"
+            >
+              <Link2 size="14" variant="Outline" color="currentColor" />
+              <span className="underline-offset-4 group-hover/link:underline">
+                Link
+              </span>
+            </a>
+          )}
+
+          {/* Description */}
           {education.description && (
             <p className="text-foreground/80 mt-1 text-sm leading-relaxed">
               {education.description}
             </p>
           )}
+
+          {/* Media Thumbnail */}
+          {education.document_url && (
+            <div className="mt-2">
+              <button
+                type="button"
+                onClick={() => setViewingMedia(true)}
+                className="group flex flex-col items-center justify-center gap-2 rounded-lg border bg-muted/30 p-4 transition-colors hover:bg-muted/50 w-32 h-24"
+              >
+                <DocumentText size="24" className="text-muted-foreground group-hover:text-primary transition-colors" variant="Bulk" />
+                <span className="text-xs font-medium text-muted-foreground group-hover:text-primary line-clamp-1 break-all px-2">
+                  {education.document_url.split("/").pop()}
+                </span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
+      {education.document_url && (
+        <MediaViewer
+          open={viewingMedia}
+          onOpenChange={setViewingMedia}
+          url={education.document_url}
+          title={education.document_url.split("/").pop() || "Media"}
+        />
+      )}
     </ProfileItemCard>
   )
 }

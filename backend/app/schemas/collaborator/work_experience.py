@@ -11,6 +11,8 @@ class WorkExperienceCreate(BaseModel):
     description: str | None = None
     company_address: str | None = None
     company_website: str | None = None
+    reference_url: str | None = None
+    document_url: str | None = None
 
 class WorkExperienceUpdate(BaseModel):
     role: str | None = None
@@ -21,6 +23,8 @@ class WorkExperienceUpdate(BaseModel):
     description: str | None = None
     company_address: str | None = None
     company_website: str | None = None
+    reference_url: str | None = None
+    document_url: str | None = None
 
 class WorkExperienceOut(BaseModel):
     id: uuid.UUID
@@ -33,5 +37,7 @@ class WorkExperienceOut(BaseModel):
     description: str | None
     company_address: str | None
     company_website: str | None
+    reference_url: str | None
+    document_url: str | None
 
     model_config = ConfigDict(from_attributes=True)
