@@ -1,7 +1,8 @@
+import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "react-hot-toast"
-import { Link1, Information, Teacher, Add } from "iconsax-react"
+import { Link1, Information, Teacher } from "iconsax-react"
 import { X } from "lucide-react"
 
 import { BaseDialog } from "@/components/global/BaseDialog"
@@ -25,7 +26,6 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 
-import { useHRSkills } from "@/hooks/query/hr/useSkills"
 import { PROFICIENCY_LEVELS, TRAINING_TYPE_LABELS } from "@/config/constants"
 import { TrainingCatalogCreateSchema, type TrainingCatalogFormValues } from "@/schema/training-catalog"
 import type {
@@ -35,6 +35,12 @@ import type {
   TrainingType,
 } from "@/types/hr/training-catalog"
 import type { BaseDialogProps } from "@/types/dialog"
+import CategorySidebar from "@/components/global/CategorySidebar"
+import { AsyncSearchSelect } from "@/components/global/AsyncSearchSelect"
+import type { Skill } from "@/types/skill"
+import { useDebounce } from "@/hooks/use-debounce"
+import { useQuery } from "@tanstack/react-query"
+import { getSkillsCascadingSearch, skillKeys } from "@/api/skill"
 
 type CreateProps = BaseDialogProps & {
   mode: "create"
@@ -60,6 +66,10 @@ export function TrainingCatalogDialog(props: Props) {
     ? (props.defaultValues.category?.id ?? 0)
     : props.activeCategoryId
 
+  const [skillCategoryId, setSkillCategoryId] = useState<number | null>(categoryId || null)
+  const [skillQuery, setSkillQuery] = useState("")
+  const debouncedSkillQuery = useDebounce(skillQuery, 300)
+
   const form = useForm<TrainingCatalogFormValues>({
     resolver: zodResolver(TrainingCatalogCreateSchema) as any,
     defaultValues: {
@@ -82,23 +92,35 @@ export function TrainingCatalogDialog(props: Props) {
   // Watch skills to render the list correctly
   const selectedSkills = form.watch("skills")
 
-  const { data: skillsData } = useHRSkills({
-    page: 1,
-    size: 100,
-    search: null,
-    categoryId,
+  const trimmedSkillQuery = debouncedSkillQuery.trim()
+  const shouldFetchSkills = trimmedSkillQuery.length > 0 && skillCategoryId !== null
+
+  const { data: skillsData, isLoading: isSkillsLoading } = useQuery({
+    queryKey: skillKeys.list({
+      cascading: true,
+      parentCategoryId: skillCategoryId,
+      search: trimmedSkillQuery,
+      page: 1,
+      size: 100,
+    }),
+    queryFn: () =>
+      getSkillsCascadingSearch({
+        parentCategoryId: skillCategoryId as number,
+        search: trimmedSkillQuery,
+        page: 1,
+        size: 100,
+      }),
+    enabled: shouldFetchSkills,
   })
 
   const availableSkills = (skillsData?.items ?? []).filter(
     (s) => !selectedSkills.some((sel) => sel.skill_id === s.id),
   )
 
-  const addSkill = (skillIdStr: string) => {
-    const skillId = Number(skillIdStr)
-    const skill = skillsData?.items.find((s) => s.id === skillId)
-    if (!skill) return
-
+  const addSkill = (skill: Skill) => {
     const currentSkills = form.getValues("skills")
+    if (currentSkills.some((s) => s.skill_id === skill.id)) return
+
     form.setValue("skills", [
       ...currentSkills,
       {
@@ -107,6 +129,8 @@ export function TrainingCatalogDialog(props: Props) {
         proficiency_granted: 1,
       },
     ], { shouldValidate: true, shouldDirty: true })
+
+    setSkillQuery("")
   }
 
   const removeSkill = (skillId: number) => {
@@ -193,133 +217,155 @@ export function TrainingCatalogDialog(props: Props) {
           onSubmit={form.handleSubmit(handleSubmit as any, () => {
             toast.error("Please fill the form correctly", {})
           })}
-          className="flex flex-col gap-6"
+          className="flex min-h-0 flex-1 gap-6"
         >
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <FormField
-              control={form.control as any}
-              name="title"
-              render={({ field, fieldState }) => (
-                <InputField
-                  {...field}
-                  label="Title"
-                  placeholder="e.g. Advanced React Patterns"
-                  icon={<Teacher size="18" variant="Outline" color="currentColor" />}
-                  hasError={!!fieldState.error}
-                />
-              )}
-            />
-
-            <FormField
-              control={form.control as any}
-              name="url"
-              render={({ field, fieldState }) => (
-                <InputField
-                  {...field}
-                  label="URL (optional)"
-                  value={field.value ?? ""}
-                  placeholder="https://udemy.com/..."
-                  icon={<Link1 size="18" variant="Outline" color="currentColor" />}
-                  hasError={!!fieldState.error}
-                />
-              )}
+          <div className="min-h-0 w-72 shrink-0">
+            <CategorySidebar
+              selectedId={skillCategoryId}
+              onSelect={(cat) => setSkillCategoryId(cat.id)}
             />
           </div>
 
-          <FormField
-            control={form.control as any}
-            name="description"
-            render={({ field, fieldState }) => (
-              <InputField
-                {...field}
-                value={field.value ?? ""}
-                label="Description"
-                placeholder="Brief overview of this training..."
-                isTextArea
-                rows={3}
-                hasError={!!fieldState.error}
+          <div className="flex min-h-0 flex-1 flex-col gap-6">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <FormField
+                control={form.control as any}
+                name="title"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    label="Title"
+                    placeholder="e.g. Advanced React Patterns"
+                    icon={
+                      <Teacher size="18" variant="Outline" color="currentColor" />
+                    }
+                    hasError={!!fieldState.error}
+                  />
+                )}
               />
-            )}
-          />
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <FormField
-              control={form.control as any}
-              name="training_type"
-              render={({ field }) => (
-                <FormItem className="flex w-full flex-col gap-1.5 space-y-0">
-                  <FormLabel className="text-foreground text-sm font-medium">Training Type</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl>
-                      <SelectTrigger className="form-control h-10 w-full px-3">
-                        <SelectValue placeholder="Select type" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      {Object.entries(TRAINING_TYPE_LABELS).map(([key, label]) => (
-                        <SelectItem key={key} value={key}>
-                          {label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control as any}
-              name="is_published"
-              render={({ field }) => (
-                <FormItem className="flex w-full flex-col gap-1.5 space-y-0">
-                  <FormLabel className="text-foreground text-sm font-medium">Visibility</FormLabel>
-                  <Select
-                    onValueChange={(val) => field.onChange(val === "published")}
-                    defaultValue={field.value ? "published" : "draft"}
-                  >
-                    <FormControl>
-                      <SelectTrigger className="form-control h-10 w-full px-3">
-                        <SelectValue placeholder="Select visibility" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      <SelectItem value="draft">Draft</SelectItem>
-                      <SelectItem value="published">Published</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-          </div>
-
-          {/* ── Skill Mappings ───────────────────────────────── */}
-          <div className="flex flex-col gap-3">
-            <div className="flex items-center justify-between">
-              <Label className="text-foreground text-sm font-medium">Skills Granted on Completion</Label>
-              <span className="text-muted-foreground text-xs">
-                {selectedSkills.length} skill(s) mapped
-              </span>
+              <FormField
+                control={form.control as any}
+                name="url"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    label="URL (optional)"
+                    value={field.value ?? ""}
+                    placeholder="https://udemy.com/..."
+                    icon={
+                      <Link1 size="18" variant="Outline" color="currentColor" />
+                    }
+                    hasError={!!fieldState.error}
+                  />
+                )}
+              />
             </div>
 
-            {availableSkills.length > 0 && (
-              <Select onValueChange={addSkill} value="">
-                <SelectTrigger className="form-control h-10 w-full px-3 text-sm">
-                  <div className="text-muted-foreground flex items-center gap-2">
-                    <Add size="18" variant="Outline" color="currentColor" />
-                    <span>Add a skill...</span>
-                  </div>
-                </SelectTrigger>
-                <SelectContent>
-                  {availableSkills.map((s) => (
-                    <SelectItem key={s.id} value={String(s.id)}>
-                      {s.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            )}
+            <FormField
+              control={form.control as any}
+              name="description"
+              render={({ field, fieldState }) => (
+                <InputField
+                  {...field}
+                  value={field.value ?? ""}
+                  label="Description"
+                  placeholder="Brief overview of this training..."
+                  isTextArea
+                  rows={3}
+                  hasError={!!fieldState.error}
+                />
+              )}
+            />
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <FormField
+                control={form.control as any}
+                name="training_type"
+                render={({ field }) => (
+                  <FormItem className="flex w-full flex-col gap-1.5 space-y-0">
+                    <FormLabel className="text-foreground text-sm font-medium">
+                      Training Type
+                    </FormLabel>
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                    >
+                      <FormControl>
+                        <SelectTrigger className="form-control h-10 w-full px-3">
+                          <SelectValue placeholder="Select type" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {Object.entries(TRAINING_TYPE_LABELS).map(
+                          ([key, label]) => (
+                            <SelectItem key={key} value={key}>
+                              {label}
+                            </SelectItem>
+                          ),
+                        )}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control as any}
+                name="is_published"
+                render={({ field }) => (
+                  <FormItem className="flex w-full flex-col gap-1.5 space-y-0">
+                    <FormLabel className="text-foreground text-sm font-medium">
+                      Visibility
+                    </FormLabel>
+                    <Select
+                      onValueChange={(val) =>
+                        field.onChange(val === "published")
+                      }
+                      defaultValue={field.value ? "published" : "draft"}
+                    >
+                      <FormControl>
+                        <SelectTrigger className="form-control h-10 w-full px-3">
+                          <SelectValue placeholder="Select visibility" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="draft">Draft</SelectItem>
+                        <SelectItem value="published">Published</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            {/* ── Skill Mappings ───────────────────────────────── */}
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center justify-between">
+                <Label className="text-foreground text-sm font-medium">
+                  Skills Granted on Completion
+                </Label>
+                <span className="text-muted-foreground text-xs">
+                  {selectedSkills.length} skill(s) mapped
+                </span>
+              </div>
+
+              <AsyncSearchSelect<Skill>
+                value={null}
+                onSelect={(skill) => {
+                  if (skill) addSkill(skill)
+                }}
+                items={availableSkills}
+                isLoading={isSkillsLoading}
+                searchQuery={skillQuery}
+                onSearchChange={setSkillQuery}
+                getOptionValue={(s) => String(s.id)}
+                placeholder="Search skills to add…"
+                renderSelected={() => null}
+                renderItem={(s) => <span className="text-sm">{s.name}</span>}
+              />
 
             {selectedSkills.length > 0 && (
               <div className="flex flex-col gap-2 rounded-lg border border-dashed p-3">
@@ -372,6 +418,7 @@ export function TrainingCatalogDialog(props: Props) {
                 </span>
               </div>
             )}
+          </div>
           </div>
         </form>
       </Form>

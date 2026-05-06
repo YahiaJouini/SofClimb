@@ -1,26 +1,43 @@
 import { useState } from "react"
 import { useDebounce } from "@/hooks/use-debounce"
 import { AsyncSearchMultiSelect } from "@/components/global/AsyncSearchMultiSelect"
-import { useSkills } from "@/hooks/query/useSkill"
+import { useQuery } from "@tanstack/react-query"
+import { getSkillsCascadingSearch, skillKeys } from "@/api/skill"
 import type { SkillTiny } from "@/types/skill"
 
 interface SkillMultiSelectProps {
   values?: SkillTiny[]
   onChange: (vals: SkillTiny[]) => void
+  parentCategoryId?: number | null
 }
 
 export function SkillMultiSelect({
   values = [],
   onChange,
+  parentCategoryId = null,
 }: SkillMultiSelectProps) {
   const [query, setQuery] = useState("")
   const debouncedQuery = useDebounce(query, 300)
 
-  const { data, isLoading } = useSkills({
-    size: 100,
-    page: 1,
-    search: debouncedQuery,
-    categoryId: null,
+  const trimmed = debouncedQuery.trim()
+  const shouldFetch = trimmed.length > 0 && parentCategoryId !== null
+
+  const { data, isLoading } = useQuery({
+    queryKey: skillKeys.list({
+      cascading: true,
+      parentCategoryId,
+      search: trimmed,
+      page: 1,
+      size: 100,
+    }),
+    queryFn: () =>
+      getSkillsCascadingSearch({
+        parentCategoryId: parentCategoryId as number,
+        search: trimmed,
+        page: 1,
+        size: 100,
+      }),
+    enabled: shouldFetch,
   })
 
   return (

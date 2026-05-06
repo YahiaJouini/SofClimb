@@ -28,3 +28,16 @@ export async function getCollaboratorBrowse(
   )
   return extractData(res.data)
 }
+
+export async function getSkillsCascadingSearch(params: {
+  parentCategoryId: number
+  search?: string | null
+  page?: number
+  size?: number
+}): Promise<Paginated<Skill>> {
+  const { data } = await apiClient.get<ApiResponse<Paginated<Skill>>>(
+    "/skills/cascading-search",
+    { params },
+  )
+  return extractData(data)
+}

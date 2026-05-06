@@ -33,6 +33,24 @@ async def get_skills(
 
 
 @router.get(
+    "/cascading-search",
+    response_model=ResponseSchema[PaginatedResponse[SkillOut]],
+)
+async def get_skills_cascading_search(
+    params: Params = Depends(),
+    search: str | None = Query(None),
+    parent_category_id: int = Query(..., alias="parentCategoryId"),
+    service: SkillService = Depends(get_skill_service),
+):
+    skills = await service.get_skills_cascading_category(
+        params=params,
+        search=search,
+        parent_category_id=parent_category_id,
+    )
+    return ResponseSchema(data=skills, message="Skills retrieved successfully")
+
+
+@router.get(
     "/collaborator/browse", response_model=ResponseSchema[PaginatedResponse[SkillOut]]
 )
 async def get_collaborator_browse(

@@ -6,9 +6,12 @@ export const useCollaborators = (params: {
   page?: number
   size?: number
 }) => {
+  const q = params.q?.trim() ?? ""
+
   return useQuery({
-    queryKey: collaboratorKeys.list(params),
-    queryFn: () => getCollaborators(params),
+    queryKey: collaboratorKeys.list({ ...params, q }),
+    queryFn: () => getCollaborators({ ...params, q }),
     placeholderData: keepPreviousData,
+    enabled: q.length > 0,
   })
 }

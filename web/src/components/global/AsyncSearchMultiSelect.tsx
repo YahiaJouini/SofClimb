@@ -43,6 +43,7 @@ export function AsyncSearchMultiSelect<T>({
   className,
 }: AsyncSearchMultiSelectProps<T>) {
   const [open, setOpen] = React.useState(false)
+  const hasQuery = searchQuery.trim().length > 0
 
   const handleSelect = (item: T) => {
     const optionValue = getOptionValue(item)
@@ -107,7 +108,13 @@ export function AsyncSearchMultiSelect<T>({
                 <Loader2 className="text-muted-foreground h-5 w-5 animate-spin" />
               </div>
             )}
-            {!isLoading && items?.length === 0 && (
+            {!isLoading && !hasQuery && (
+              <div className="text-muted-foreground flex flex-col items-center justify-center gap-2 px-4 py-10 text-center text-sm">
+                <Search className="size-5 opacity-60" />
+                <span>Search to see results.</span>
+              </div>
+            )}
+            {!isLoading && hasQuery && items?.length === 0 && (
               <CommandEmpty>{emptyMessage}</CommandEmpty>
             )}
             <CommandGroup>
