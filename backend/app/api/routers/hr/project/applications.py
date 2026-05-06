@@ -1,9 +1,10 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 from sqlalchemy.ext.asyncio import AsyncSession
+import uuid
 
 from app.api.dependencies.auth import require_auth
 from app.database.database import get_session
-from app.database.models.enum import SystemRole
+from app.database.models.enum import ApplicationStatus, SystemRole
 from app.schemas.auth import Claims
 from app.schemas.hr.project.crud import ApplicationReviewRequest
 from app.schemas.hr.project.read import ApplicationOut
@@ -24,9 +25,18 @@ async def get_application_service(
     response_model=ResponseSchema[list[ApplicationOut]],
 )
 async def list_all_applications(
+    statuses: list[ApplicationStatus] | None = Query(None, alias="status"),
+    project_id: uuid.UUID | None = Query(None, alias="projectId"),
+    role_id: int | None = Query(None, alias="roleId"),
+    q: str | None = Query(None),
     service: HRApplicationService = Depends(get_application_service),
 ):
-    applications = await service.list_all_applications()
+    applications = await service.list_all_applications(
+        statuses=statuses,
+        project_id=str(project_id) if project_id else None,
+        role_id=role_id,
+        q=q,
+    )
     return ResponseSchema(
         data=applications, message="All applications retrieved successfully"
     )

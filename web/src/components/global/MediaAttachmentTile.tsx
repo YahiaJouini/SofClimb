@@ -36,7 +36,7 @@ export function MediaAttachmentTile({
       title={label}
       onClick={onClick}
       className={cn(
-        "border-border bg-muted/10 hover:bg-muted/20 group relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-lg border transition-colors",
+        "border-border bg-muted/10 hover:bg-muted/20 group/media-tile relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-lg border transition-colors",
         !isInteractive && "cursor-default hover:bg-muted/10",
       )}
     >
@@ -52,24 +52,26 @@ export function MediaAttachmentTile({
         </div>
       )}
 
-      {(isInteractive || onRemove) && (
-        <div className="bg-foreground/60 text-background absolute inset-0 flex items-center justify-center opacity-0 transition-opacity group-hover:opacity-100">
-          <div className="flex items-center gap-2">
-            {isInteractive && <Maximize2 className="h-4 w-4" />}
-            {onRemove && (
-              <span
-                className="text-xs font-semibold underline underline-offset-2"
-                onClick={(e) => {
-                  e.preventDefault()
-                  e.stopPropagation()
-                  onRemove()
-                }}
-              >
-                Remove
-              </span>
-            )}
+      {isInteractive && (
+        <div className="absolute top-1 right-1 opacity-0 transition-opacity group-hover/media-tile:opacity-100">
+          <div className="bg-background/85 text-foreground ring-border flex h-7 w-7 items-center justify-center rounded-md shadow-sm ring-1 backdrop-blur-sm">
+            <Maximize2 className="h-4 w-4" />
           </div>
         </div>
+      )}
+
+      {onRemove && (
+        <button
+          type="button"
+          className="bg-background/85 text-muted-foreground ring-border absolute bottom-1 right-1 inline-flex h-7 items-center justify-center rounded-md px-2 text-xs font-semibold opacity-0 shadow-sm ring-1 backdrop-blur-sm transition-opacity hover:text-foreground group-hover/media-tile:opacity-100"
+          onClick={(e) => {
+            e.preventDefault()
+            e.stopPropagation()
+            onRemove()
+          }}
+        >
+          Remove
+        </button>
       )}
     </button>
   )

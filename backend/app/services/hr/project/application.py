@@ -3,13 +3,15 @@ from __future__ import annotations
 from datetime import datetime, timezone
 
 from fastapi import HTTPException, status
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import joinedload
 
 from app.database.models.application import ProjectApplication
 from app.database.models.collaborator import Collaborator, ProjectAssignment
 from app.database.models.enum import ApplicationStatus, ProjectNeedStatus
 from app.database.models.project import ProjectRole
+from app.database.models.project import Project
+from app.database.models.user import User
 from app.schemas.auth import Claims
 from app.schemas.hr.project.crud import ApplicationReviewRequest
 from app.schemas.hr.project.read import ApplicationOut
@@ -19,11 +21,20 @@ from ._base import HRProjectBaseService
 class HRApplicationService(HRProjectBaseService):
     """Handles the lifecycle of applications submitted against project roles."""
 
-    async def list_all_applications(self) -> list[ApplicationOut]:
-        from app.database.models.project import ProjectRole
-
+    async def list_all_applications(
+        self,
+        *,
+        statuses: list[ApplicationStatus] | None = None,
+        project_id: str | None = None,
+        role_id: int | None = None,
+        q: str | None = None,
+    ) -> list[ApplicationOut]:
         stmt = (
             select(ProjectApplication)
+            .join(ProjectApplication.project_role)
+            .join(ProjectRole.project)
+            .join(ProjectApplication.collaborator)
+            .join(Collaborator.user)
             .options(
                 joinedload(ProjectApplication.project_role).joinedload(
                     ProjectRole.project
@@ -35,8 +46,30 @@ class HRApplicationService(HRProjectBaseService):
                     Collaborator.current_position
                 ),
             )
-            .order_by(ProjectApplication.applied_at.desc())
         )
+
+        if statuses and len(statuses) > 0:
+            stmt = stmt.where(ProjectApplication.status.in_(statuses))
+
+        if project_id:
+            stmt = stmt.where(Project.id == project_id)
+
+        if role_id:
+            stmt = stmt.where(ProjectRole.id == role_id)
+
+        if q:
+            pattern = f"%{q}%"
+            stmt = stmt.where(
+                or_(
+                    User.first_name.ilike(pattern),
+                    User.last_name.ilike(pattern),
+                    User.email.ilike(pattern),
+                    Project.name.ilike(pattern),
+                    ProjectRole.title.ilike(pattern),
+                )
+            )
+
+        stmt = stmt.order_by(ProjectApplication.applied_at.desc())
         result = await self.db.execute(stmt)
         applications = result.scalars().unique().all()
 

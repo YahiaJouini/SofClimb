@@ -9,18 +9,20 @@ interface SkillMultiSelectProps {
   values?: SkillTiny[]
   onChange: (vals: SkillTiny[]) => void
   parentCategoryId?: number | null
+  disabled?: boolean
 }
 
 export function SkillMultiSelect({
   values = [],
   onChange,
   parentCategoryId = null,
+  disabled = false,
 }: SkillMultiSelectProps) {
   const [query, setQuery] = useState("")
   const debouncedQuery = useDebounce(query, 300)
 
   const trimmed = debouncedQuery.trim()
-  const shouldFetch = trimmed.length > 0 && parentCategoryId !== null
+  const shouldFetch = !disabled && trimmed.length > 0 && parentCategoryId !== null
 
   const { data, isLoading } = useQuery({
     queryKey: skillKeys.list({
@@ -49,8 +51,9 @@ export function SkillMultiSelect({
       searchQuery={query}
       onSearchChange={setQuery}
       getOptionValue={(item) => item.id.toString()}
-      placeholder="Select skills..."
+      placeholder={disabled ? "Pick a category first…" : "Select skills..."}
       renderItem={(item) => <span className="text-sm">{item.name}</span>}
+      disabled={disabled}
     />
   )
 }
