@@ -9,5 +9,6 @@ export function getFileUrl(
 ): string | undefined {
   if (!path) return undefined
   if (path.startsWith("http")) return path
+  if (path.startsWith("blob:") || path.startsWith("data:")) return path
   return `${ENV.BACKEND_URL}${path}`
 }

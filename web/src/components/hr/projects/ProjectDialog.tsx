@@ -134,6 +134,7 @@ export function ProjectDialog(
                       onChange={(collab) => {
                         setSelectedLead(collab)
                         field.onChange(collab?.id ?? "")
+                        form.trigger("lead_id")
                       }}
                     />
                   </FormControl>

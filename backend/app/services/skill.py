@@ -9,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.models.collaborator import CollaboratorSkill
+from app.database.models.category import Category
 from app.database.models.skill import Skill
 from app.schemas.pagination import PaginatedResponse
 from app.schemas.skill import SkillOut
@@ -33,6 +34,35 @@ class SkillService:
 
         raw_page = await paginate(self.db, query=query, params=params)
 
+        return self._map_to_strict_page(raw_page)
+
+    async def get_skills_cascading_category(
+        self,
+        params: Params,
+        search: str | None,
+        parent_category_id: int,
+    ) -> PaginatedResponse[SkillOut]:
+        """
+        Search for skills under a category and *all* of its nested children.
+        """
+        category_tree_cte = (
+            select(Category.id).where(Category.id == parent_category_id).cte(
+                name="category_tree", recursive=True
+            )
+        )
+        category_tree_cte = category_tree_cte.union_all(
+            select(Category.id).where(Category.parent_id == category_tree_cte.c.id)
+        )
+
+        query = select(Skill).where(
+            Skill.category_id.in_(select(category_tree_cte.c.id))
+        )
+
+        if search:
+            query = query.where(Skill.name.ilike(f"%{search}%"))
+
+        query = query.order_by(Skill.name.asc())
+        raw_page = await paginate(self.db, query=query, params=params)
         return self._map_to_strict_page(raw_page)
 
     async def get_for_collaborator_browse(
