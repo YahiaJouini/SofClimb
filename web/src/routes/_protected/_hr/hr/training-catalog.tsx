@@ -1,7 +1,10 @@
 import { trainingCatalogFiltersSchema } from "@/schema/filters"
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { Teacher, Add } from "iconsax-react"
-import { useState } from "react"
+import { useMemo, useState } from "react"
+
+import { findPathToNode } from "@/lib/category"
+import { useCategories } from "@/hooks/query/useCategory"
 
 import { CategorizedResourceLayout } from "@/components/global/CategorizedResourceLayout"
 import CategorySidebar from "@/components/global/CategorySidebar"
@@ -43,6 +46,14 @@ function HRTrainingCatalogPage() {
   const { mutateAsync: createCatalog } = useCreateTrainingCatalog()
   const { mutateAsync: updateCatalog } = useUpdateTrainingCatalog()
   const { mutateAsync: deleteCatalog } = useDeleteTrainingCatalog()
+
+  const { data: categoryTree } = useCategories({ count: true })
+  const activeCategoryLabel = useMemo(() => {
+    if (!search.categoryId || !categoryTree?.length) return undefined
+    const path = findPathToNode(categoryTree, search.categoryId)
+    const node = path?.[path.length - 1]
+    return node?.name
+  }, [categoryTree, search.categoryId])
 
   const closeDialog = () => setDialogState({ mode: null })
 
@@ -93,6 +104,8 @@ function HRTrainingCatalogPage() {
           <TrainingCatalogContent
             params={search}
             onPageChange={(page) => updateSearch({ page })}
+            onPageSizeChange={(size) => updateSearch({ size, page: 1 })}
+            onSearchChange={(value) => updateSearch({ search: value, page: 1 })}
             onEdit={(item) => setDialogState({ mode: "edit", item })}
             onDelete={(id) => setPendingDeleteId(id)}
           />
@@ -124,6 +137,7 @@ function HRTrainingCatalogPage() {
           open
           onOpenChange={(open) => !open && closeDialog()}
           activeCategoryId={activeCategoryId}
+          activeCategoryLabel={activeCategoryLabel}
           onCreate={async (payload) => {
             await createCatalog(payload)
             closeDialog()

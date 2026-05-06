@@ -28,16 +28,24 @@ class CollaboratorSkillsService:
         self.db = db
 
     async def get_skills(
-        self, user_id: UUID, params: Params, category_id: int | None = None
+        self,
+        user_id: UUID,
+        params: Params,
+        category_id: int | None = None,
+        search: str | None = None,
     ) -> Page[CollaboratorSkillOut]:
         stmt = (
             select(CollaboratorSkill)
             .options(joinedload(CollaboratorSkill.skill).joinedload(Skill.category))
+            .join(CollaboratorSkill.skill)
             .where(CollaboratorSkill.collaborator_id == user_id)
         )
         
         if category_id is not None:
             stmt = stmt.where(Skill.category_id == category_id)
+
+        if search:
+            stmt = stmt.where(Skill.name.ilike(f"%{search}%"))
 
         paginated = await paginate(self.db, stmt, params=params)
 

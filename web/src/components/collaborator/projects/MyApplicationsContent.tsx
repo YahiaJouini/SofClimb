@@ -3,6 +3,7 @@ import { AlertCircle, ClipboardList } from "lucide-react"
 
 
 import { DataTable } from "@/components/ui/data-table"
+import { TableSearchInput } from "@/components/global/TableSearchInput"
 import { getApplicationColumns } from "./columns"
 import { useMyApplications } from "@/hooks/query/collaborator/useMyApplications"
 import { useWithdrawApplication } from "@/hooks/mutations/collaborator/useApplicationMutations"
@@ -11,11 +12,18 @@ import type { MyApplication } from "@/types/collaborator/project"
 import { ApplicationDetailsDialog } from "./ApplicationDetailsDialog"
 
 type Props = {
-  search: { page: number; size: number }
+  search: { page: number; size: number; search: string | null }
   onPageChange: (page: number) => void
+  onPageSizeChange: (size: number) => void
+  onSearchChange: (search: string | null) => void
 }
 
-export function MyApplicationsContent({ search, onPageChange }: Props) {
+export function MyApplicationsContent({
+  search,
+  onPageChange,
+  onPageSizeChange,
+  onSearchChange,
+}: Props) {
   const [withdrawTarget, setWithdrawTarget] = useState<MyApplication | null>(
     null,
   )
@@ -69,9 +77,15 @@ export function MyApplicationsContent({ search, onPageChange }: Props) {
               pageSize={search.size}
               pages={data?.pages ?? 0}
               onPageChange={onPageChange}
-              searchColumn="project_name"
-              searchPlaceholder="Search applications..."
+              onPageSizeChange={onPageSizeChange}
               isLoading={isLoading}
+              toolbarSlot={
+                <TableSearchInput
+                  value={search.search}
+                  onSearchChange={onSearchChange}
+                  placeholder="Search applications..."
+                />
+              }
               emptyState={<EmptyState />}
             />
           </div>

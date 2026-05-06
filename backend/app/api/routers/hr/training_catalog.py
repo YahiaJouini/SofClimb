@@ -85,10 +85,11 @@ async def delete_catalog(
 async def list_verifications(
     params: Params = Depends(),
     status: str | None = Query(None),
+    search: str | None = Query(None),
     service: TrainingCatalogManagementService = Depends(get_service),
 ):
     result = await service.list_pending_verifications(
-        params=params, status_filter=status
+        params=params, status_filter=status, search=search
     )
     return ResponseSchema(data=result, message="Verifications retrieved")
 

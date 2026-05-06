@@ -5,6 +5,7 @@ import { toast } from "react-hot-toast"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import CategoryBreadcrumb from "@/components/global/CategoryBreadcrumb"
 import { DataTable } from "@/components/ui/data-table"
+import { TableSearchInput } from "@/components/global/TableSearchInput"
 import {
   useMySkills,
   useRemoveSkills,
@@ -20,15 +21,28 @@ type Props = {
   categoryId?: number | null
   page: number
   size: number
+  search: string | null
   onPageChange: (page: number) => void
+  onPageSizeChange: (size: number) => void
+  onSearchChange: (search: string | null) => void
   onResetCategory?: () => void
 }
 
-export function MySkillsTab({ categoryId, page, size, onPageChange, onResetCategory }: Props) {
+export function MySkillsTab({
+  categoryId,
+  page,
+  size,
+  search,
+  onPageChange,
+  onPageSizeChange,
+  onSearchChange,
+  onResetCategory,
+}: Props) {
   const { data: skillsPage, isLoading, isError } = useMySkills({
     page,
     size,
     category_id: categoryId,
+    search,
   })
 
   const skills = skillsPage?.items ?? []
@@ -141,10 +155,16 @@ export function MySkillsTab({ categoryId, page, size, onPageChange, onResetCateg
             pageSize={skillsPage?.size ?? size}
             pages={skillsPage?.pages ?? 0}
             onPageChange={onPageChange}
-            searchColumn="name"
-            searchPlaceholder="Search your skills..."
+            onPageSizeChange={onPageSizeChange}
             enableRowSelection={true}
             isLoading={isLoading}
+            toolbarSlot={
+              <TableSearchInput
+                value={search}
+                onSearchChange={onSearchChange}
+                placeholder="Search your skills..."
+              />
+            }
             emptyState={
               <div className="flex h-full flex-col items-center justify-center gap-3">
                 <div className="bg-secondary/60 flex h-16 w-16 items-center justify-center rounded-2xl border border-border shadow-sm text-muted-foreground/60">

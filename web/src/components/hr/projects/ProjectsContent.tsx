@@ -5,6 +5,7 @@ import { useMemo, useState } from "react"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import { Button } from "@/components/ui/button"
 import { DataTable } from "@/components/ui/data-table"
+import { TableSearchInput } from "@/components/global/TableSearchInput"
 import { getProjectColumns } from "./columns"
 import { ProjectDialog } from "./ProjectDialog"
 
@@ -81,9 +82,17 @@ export function ProjectsContent({ search, onSearchChange }: Props) {
               pageSize={search.size}
               pages={data?.pages ?? 0}
               onPageChange={(page) => onSearchChange({ page })}
-              searchColumn="name"
-              searchPlaceholder="Search projects..."
+              onPageSizeChange={(size) => onSearchChange({ size, page: 1 })}
               isLoading={isLoading}
+              toolbarSlot={
+                <TableSearchInput
+                  value={search.search}
+                  onSearchChange={(value) =>
+                    onSearchChange({ search: value, page: 1 })
+                  }
+                  placeholder="Search projects..."
+                />
+              }
               emptyState={<EmptyState onCreate={() => setIsCreating(true)} />}
             />
           </div>

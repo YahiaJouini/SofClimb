@@ -151,9 +151,18 @@ export const getAllApplications = async (params?: {
   roleId?: number
   q?: string
 }): Promise<ProjectApplication[]> => {
+  const query = new URLSearchParams()
+
+  if (params?.projectId) query.append("projectId", params.projectId)
+  if (params?.roleId) query.append("roleId", String(params.roleId))
+  if (params?.q) query.append("q", params.q)
+  for (const status of params?.status ?? []) {
+    query.append("status", status)
+  }
+
   const { data } = await apiClient.get<ApiResponse<ProjectApplication[]>>(
     "/hr/projects/applications",
-    { params },
+    { params: query },
   )
   return extractData(data)
 }

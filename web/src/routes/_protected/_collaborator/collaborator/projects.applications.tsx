@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { paginationSchema } from "@/schema/filters"
+import { filtersSchema } from "@/schema/filters"
 import { MyApplicationsContent } from "@/components/collaborator/projects/MyApplicationsContent"
 
 export const Route = createFileRoute(
   "/_protected/_collaborator/collaborator/projects/applications",
 )({
-  validateSearch: (search) => paginationSchema.parse(search),
+  validateSearch: (search) => filtersSchema.parse(search),
   component: ApplicationsRoute,
 })
 
@@ -21,6 +21,21 @@ function ApplicationsRoute() {
   }
 
   return (
-    <MyApplicationsContent search={search} onPageChange={handlePageChange} />
+    <MyApplicationsContent
+      search={search}
+      onPageChange={handlePageChange}
+      onPageSizeChange={(size) =>
+        navigate({
+          search: (prev) => ({ ...prev, size, page: 1 }),
+          replace: true,
+        })
+      }
+      onSearchChange={(value) =>
+        navigate({
+          search: (prev) => ({ ...prev, search: value, page: 1 }),
+          replace: true,
+        })
+      }
+    />
   )
 }

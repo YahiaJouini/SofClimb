@@ -40,6 +40,7 @@ export type CatalogBrowseParams = PaginationParams & {
 
 export type MyEnrollmentParams = PaginationParams & {
   status?: string | null
+  search?: string | null
 }
 
 // ── Browse catalog ────────────────────────────────────────
@@ -85,9 +86,15 @@ export const submitCompletion = async ({
 export const getMyEnrollments = async (
   params: MyEnrollmentParams,
 ): Promise<Paginated<MyEnrollment>> => {
+  const queryParams = {
+    page: params.page,
+    size: params.size,
+    status: params.status,
+    q: params.search ?? undefined,
+  }
   const { data } = await apiClient.get<ApiResponse<Paginated<MyEnrollment>>>(
     "/collaborator/training-catalog/enrollments",
-    { params },
+    { params: queryParams },
   )
   return extractData(data)
 }

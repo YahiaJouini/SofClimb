@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "react-hot-toast"
@@ -79,6 +79,25 @@ export function ProjectDialog(
     }
   }
 
+  useEffect(() => {
+    if (!open) return
+
+    if (isUpdate && defaultValues) {
+      form.reset({
+        name: defaultValues.name,
+        description: defaultValues.description ?? "",
+        start_date: defaultValues.start_date ?? "",
+        end_date: defaultValues.end_date ?? "",
+        lead_id: defaultValues.lead.id,
+      })
+      setSelectedLead(defaultValues.lead)
+      return
+    }
+
+    form.reset(PROJECT_INITIAL_VALUES)
+    setSelectedLead(null)
+  }, [open, isUpdate, defaultValues, form])
+
   return (
     <BaseDialog
       open={open}
@@ -125,7 +144,7 @@ export function ProjectDialog(
             <FormField
               control={form.control}
               name="lead_id"
-              render={({ field }) => (
+              render={() => (
                 <FormItem className="flex flex-col gap-1.5 space-y-0">
                   <FormLabel>Project Lead *</FormLabel>
                   <FormControl>
@@ -133,8 +152,11 @@ export function ProjectDialog(
                       value={selectedLead}
                       onChange={(collab) => {
                         setSelectedLead(collab)
-                        field.onChange(collab?.id ?? "")
-                        form.trigger("lead_id")
+                        form.setValue("lead_id", collab?.id ?? "", {
+                          shouldDirty: true,
+                          shouldTouch: true,
+                          shouldValidate: true,
+                        })
                       }}
                     />
                   </FormControl>
