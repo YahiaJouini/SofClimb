@@ -1,4 +1,4 @@
-from fastapi import Request
+from fastapi import Header
 
 from app.core.exceptions import (
     MissingTokenException,
@@ -18,8 +18,8 @@ def require_auth(allowed_roles: list[SystemRole] | SystemRole | None = None):
     else:
         authorized_roles = set(allowed_roles)
 
-    async def dependency(request: Request) -> Claims:
-        auth_header = request.headers.get("Authorization")
+    async def dependency(authorization: str | None = Header(default=None, alias="Authorization")) -> Claims:
+        auth_header = authorization
         if not auth_header:
             raise MissingTokenException()
 

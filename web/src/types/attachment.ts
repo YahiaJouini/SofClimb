@@ -20,7 +20,7 @@ export interface AttachmentCreate {
 }
 
 // Mixed form state used in the UI before submission
-export type PendingAttachment = 
+export type PendingAttachment =
   | { state: "EXISTING"; data: AttachmentOut }
   | { state: "NEW_LINK"; url: string; title: string }
   | { state: "NEW_FILE"; file: File; id: string } // Using id (e.g. crypto.randomUUID()) for unique React keys

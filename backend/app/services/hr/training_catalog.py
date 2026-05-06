@@ -39,6 +39,7 @@ from app.schemas.hr.training_catalog import (
 )
 from app.schemas.pagination import PaginatedResponse
 from app.schemas.user import UserTinyOut
+from app.schemas.attachment import AttachmentOut
 
 
 class TrainingCatalogManagementService:
@@ -233,6 +234,7 @@ class TrainingCatalogManagementService:
         query = (
             select(TrainingEnrollment)
             .options(
+                selectinload(TrainingEnrollment.attachments),
                 joinedload(TrainingEnrollment.training_catalog)
                 .selectinload(TrainingCatalog.skills)
                 .joinedload(TrainingCatalogSkill.skill),
@@ -272,6 +274,7 @@ class TrainingCatalogManagementService:
         result = await self.db.execute(
             select(TrainingEnrollment)
             .options(
+                selectinload(TrainingEnrollment.attachments),
                 selectinload(TrainingEnrollment.training_catalog)
                 .selectinload(TrainingCatalog.skills)
                 .joinedload(TrainingCatalogSkill.skill),
@@ -402,6 +405,7 @@ class TrainingCatalogManagementService:
         result = await self.db.execute(
             select(TrainingEnrollment)
             .options(
+                selectinload(TrainingEnrollment.attachments),
                 selectinload(TrainingEnrollment.training_catalog)
                 .selectinload(TrainingCatalog.skills)
                 .joinedload(TrainingCatalogSkill.skill),
@@ -489,12 +493,25 @@ class TrainingCatalogManagementService:
             for ts in training.skills
         ]
 
+        attachments_out = [
+            AttachmentOut(
+                id=a.id,
+                type=a.type,
+                url=a.url,
+                title=a.title,
+                file_name=a.file_name,
+                file_size=a.file_size,
+                mime_type=a.mime_type,
+            )
+            for a in enrollment.attachments
+        ]
+
         return EnrollmentOut(
             id=enrollment.id,
             training=training_out,
             collaborator=collaborator_out,
             status=enrollment.status,
-            proof_artifact_url=enrollment.proof_artifact_url,
+            attachments=attachments_out,
             rejection_reason=enrollment.rejection_reason,
             enrolled_at=enrollment.enrolled_at,
             completed_at=enrollment.completed_at,

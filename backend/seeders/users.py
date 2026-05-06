@@ -2,7 +2,6 @@ import asyncio
 import os
 import sys
 import random
-from datetime import date, timedelta
 
 from sqlalchemy.future import select
 from faker import Faker

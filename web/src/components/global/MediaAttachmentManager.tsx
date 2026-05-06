@@ -1,9 +1,15 @@
 import { useState, useRef } from "react"
-import { DocumentUpload, Link2, Trash, DocumentText, Image } from "iconsax-react"
+import {
+  DocumentUpload,
+  Link2,
+  Trash,
+  DocumentText,
+  Image,
+} from "iconsax-react"
 import { Button } from "@/components/ui/button"
 import type { PendingAttachment } from "@/types/attachment"
 
-interface MediaAttachmentManagerProps {
+type Props = {
   value?: PendingAttachment[] | null
   onChange: (value: PendingAttachment[]) => void
 }
@@ -11,7 +17,7 @@ interface MediaAttachmentManagerProps {
 export default function MediaAttachmentManager({
   value = [],
   onChange,
-}: MediaAttachmentManagerProps) {
+}: Props) {
   const currentAttachments = value || []
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -65,22 +71,38 @@ export default function MediaAttachmentManager({
             if (attachment.state === "EXISTING") {
               const isPdf = attachment.data.mime_type?.includes("pdf")
               icon = isPdf ? (
-                <DocumentText size="24" className="text-red-500" variant="Bold" />
+                <DocumentText
+                  size="24"
+                  className="text-red-500"
+                  variant="Bold"
+                />
               ) : attachment.data.type === "LINK" ? (
                 <Link2 size="24" className="text-blue-500" variant="Bold" />
               ) : (
                 <Image size="24" className="text-emerald-500" variant="Bold" />
               )
-              label = attachment.data.title || attachment.data.file_name || "Attachment"
-              sublabel = attachment.data.type === "LINK" ? attachment.data.url : "Uploaded File"
+              label =
+                attachment.data.title ||
+                attachment.data.file_name ||
+                "Attachment"
+              sublabel =
+                attachment.data.type === "LINK"
+                  ? attachment.data.url
+                  : "Uploaded File"
             } else if (attachment.state === "NEW_LINK") {
-              icon = <Link2 size="24" className="text-blue-500" variant="Bold" />
+              icon = (
+                <Link2 size="24" className="text-blue-500" variant="Bold" />
+              )
               label = attachment.title
               sublabel = attachment.url
             } else if (attachment.state === "NEW_FILE") {
               const isPdf = attachment.file.type.includes("pdf")
               icon = isPdf ? (
-                <DocumentText size="24" className="text-red-500" variant="Bold" />
+                <DocumentText
+                  size="24"
+                  className="text-red-500"
+                  variant="Bold"
+                />
               ) : (
                 <Image size="24" className="text-emerald-500" variant="Bold" />
               )
@@ -91,17 +113,17 @@ export default function MediaAttachmentManager({
             return (
               <div
                 key={index}
-                className="flex items-center justify-between rounded-lg border border-border bg-muted/20 p-3 transition-colors hover:bg-muted/40"
+                className="border-border bg-muted/20 hover:bg-muted/40 flex items-center justify-between rounded-lg border p-3 transition-colors"
               >
                 <div className="flex items-center gap-3 overflow-hidden">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-background shadow-sm">
+                  <div className="bg-background flex h-10 w-10 shrink-0 items-center justify-center rounded-md shadow-sm">
                     {icon}
                   </div>
                   <div className="flex flex-col overflow-hidden">
-                    <span className="truncate text-sm font-medium text-foreground">
+                    <span className="text-foreground truncate text-sm font-medium">
                       {label}
                     </span>
-                    <span className="truncate text-xs text-muted-foreground">
+                    <span className="text-muted-foreground truncate text-xs">
                       {sublabel}
                     </span>
                   </div>
@@ -110,7 +132,7 @@ export default function MediaAttachmentManager({
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="h-8 w-8 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                  className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive h-8 w-8"
                   onClick={() => handleRemove(index)}
                 >
                   <Trash size="16" />
@@ -124,16 +146,32 @@ export default function MediaAttachmentManager({
       {/* Controls */}
       <div className="flex flex-col gap-3">
         {isAddingLink ? (
-          <div className="flex flex-col gap-3 rounded-lg border border-border bg-muted/10 p-4">
+          <div className="border-border bg-muted/10 flex flex-col gap-3 rounded-lg border p-4">
             <h4 className="text-sm font-medium">Add External Link</h4>
             <div className="flex flex-col gap-2">
               <div className="flex flex-col gap-1.5">
-                <label className="text-foreground text-sm font-medium">URL</label>
-                <input type="url" className="form-control" placeholder="https://" value={linkUrl} onChange={(e) => setLinkUrl(e.target.value)} />
+                <label className="text-foreground text-sm font-medium">
+                  URL
+                </label>
+                <input
+                  type="url"
+                  className="form-control"
+                  placeholder="https://"
+                  value={linkUrl}
+                  onChange={(e) => setLinkUrl(e.target.value)}
+                />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-foreground text-sm font-medium">Display Title (Optional)</label>
-                <input type="text" className="form-control" placeholder="e.g. My Portfolio" value={linkTitle} onChange={(e) => setLinkTitle(e.target.value)} />
+                <label className="text-foreground text-sm font-medium">
+                  Display Title (Optional)
+                </label>
+                <input
+                  type="text"
+                  className="form-control"
+                  placeholder="e.g. My Portfolio"
+                  value={linkTitle}
+                  onChange={(e) => setLinkTitle(e.target.value)}
+                />
               </div>
             </div>
             <div className="flex justify-end gap-2">
@@ -160,19 +198,19 @@ export default function MediaAttachmentManager({
             <Button
               type="button"
               variant="outline"
-              className="flex-1 border-dashed bg-muted/20 hover:bg-muted/40"
+              className="bg-muted/20 hover:bg-muted/40 flex-1 border-dashed"
               onClick={() => fileInputRef.current?.click()}
             >
-              <DocumentUpload size="18" className="mr-2 text-primary" />
+              <DocumentUpload size="18" className="text-primary mr-2" />
               Upload Media
             </Button>
             <Button
               type="button"
               variant="outline"
-              className="flex-1 border-dashed bg-muted/20 hover:bg-muted/40"
+              className="bg-muted/20 hover:bg-muted/40 flex-1 border-dashed"
               onClick={() => setIsAddingLink(true)}
             >
-              <Link2 size="18" className="mr-2 text-primary" />
+              <Link2 size="18" className="text-primary mr-2" />
               Add Link
             </Button>
           </div>

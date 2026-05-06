@@ -3,13 +3,11 @@ import { useState } from "react"
 import { MediaViewer } from "@/components/global/MediaViewer"
 import type { AttachmentOut } from "@/types/attachment"
 
-interface MediaAttachmentListProps {
+type Props = {
   attachments?: AttachmentOut[] | null
 }
 
-export default function MediaAttachmentList({
-  attachments,
-}: MediaAttachmentListProps) {
+export default function MediaAttachmentList({ attachments }: Props) {
   const [selectedMediaUrl, setSelectedMediaUrl] = useState<string | null>(null)
 
   if (!attachments || attachments.length === 0) return null
@@ -21,14 +19,25 @@ export default function MediaAttachmentList({
         const isLink = attachment.type === "LINK"
 
         const icon = isPdf ? (
-          <DocumentText size="18" className="text-red-500 shrink-0" variant="Bold" />
+          <DocumentText
+            size="18"
+            className="shrink-0 text-red-500"
+            variant="Bold"
+          />
         ) : isLink ? (
-          <Link2 size="18" className="text-blue-500 shrink-0" variant="Bold" />
+          <Link2 size="18" className="shrink-0 text-blue-500" variant="Bold" />
         ) : (
-          <Image size="18" className="text-emerald-500 shrink-0" variant="Bold" />
+          <Image
+            size="18"
+            className="shrink-0 text-emerald-500"
+            variant="Bold"
+          />
         )
 
-        const label = attachment.title || attachment.file_name || (isLink ? "External Link" : "Attachment")
+        const label =
+          attachment.title ||
+          attachment.file_name ||
+          (isLink ? "External Link" : "Attachment")
 
         return (
           <div
@@ -40,10 +49,10 @@ export default function MediaAttachmentList({
                 setSelectedMediaUrl(attachment.url)
               }
             }}
-            className="flex max-w-[200px] cursor-pointer items-center gap-2 rounded-full border border-border bg-muted/20 px-3 py-1.5 transition-colors hover:bg-muted/40"
+            className="border-border bg-muted/20 hover:bg-muted/40 flex max-w-[200px] cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 transition-colors"
           >
             {icon}
-            <span className="truncate text-xs font-medium text-foreground">
+            <span className="text-foreground truncate text-xs font-medium">
               {label}
             </span>
           </div>
@@ -53,7 +62,9 @@ export default function MediaAttachmentList({
       {selectedMediaUrl && (
         <MediaViewer
           open={true}
-          onOpenChange={(open) => { if (!open) setSelectedMediaUrl(null) }}
+          onOpenChange={(open) => {
+            if (!open) setSelectedMediaUrl(null)
+          }}
           url={selectedMediaUrl}
         />
       )}
