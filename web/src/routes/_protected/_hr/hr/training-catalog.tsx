@@ -20,9 +20,7 @@ import type { TrainingCatalogFiltersType } from "@/schema/filters"
 import type { Category } from "@/types/category"
 import type { TrainingCatalogItem } from "@/types/hr/training-catalog"
 
-export const Route = createFileRoute(
-  "/_protected/_hr/hr/training-catalog",
-)({
+export const Route = createFileRoute("/_protected/_hr/hr/training-catalog")({
   validateSearch: (search) => trainingCatalogFiltersSchema.parse(search),
   component: HRTrainingCatalogPage,
 })
@@ -64,7 +62,12 @@ function HRTrainingCatalogPage() {
             onClick={() => setDialogState({ mode: "create" })}
             className="shadow-sm transition-all hover:shadow-md"
           >
-            <Add size="16" variant="Outline" color="currentColor" className="mr-2" />
+            <Add
+              size="16"
+              variant="Outline"
+              color="currentColor"
+              className="mr-2"
+            />
             Add Training
           </Button>
         }
