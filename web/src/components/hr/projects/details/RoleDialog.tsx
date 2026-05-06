@@ -111,7 +111,7 @@ export function RoleDialog(props: Props) {
           })}
           className="flex min-h-0 flex-1 gap-6"
         >
-          <div className="min-h-0 w-72 shrink-0">
+          <div className="bg-card border-border flex min-h-0 w-72 shrink-0 flex-col overflow-hidden rounded-xl border shadow-sm">
             <CategorySidebar
               selectedId={skillCategoryId}
               onSelect={(cat) => setSkillCategoryId(cat.id)}
@@ -210,6 +210,7 @@ export function RoleDialog(props: Props) {
                   <FormControl>
                     <SkillMultiSelect
                       parentCategoryId={skillCategoryId}
+                      disabled={skillCategoryId === null}
                       values={selectedSkills}
                       onChange={(newSkills) => {
                         setSelectedSkills(newSkills)

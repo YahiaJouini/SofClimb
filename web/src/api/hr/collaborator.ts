@@ -6,7 +6,7 @@ import type { CollaboratorProfile } from "@/types/hr/collaborator"
 
 export const collaboratorKeys: QueryKeyFactory<string> = {
   all: ["collaborators"],
-  list: () => [...collaboratorKeys.all, "list"],
+  list: (params) => [...collaboratorKeys.all, "list", params ?? {}],
   detail: (id) => [...collaboratorKeys.all, id, "detail"],
 }
 

@@ -1,9 +1,9 @@
-import { useState, useMemo } from "react"
+import { useMemo, useState } from "react"
 import { Filter, Inbox, Users } from "lucide-react"
 import { PageHeader } from "@/components/global/PageHeader"
 import { toast } from "react-hot-toast"
 
-import { useAllApplications } from "@/hooks/query/hr/useProjects"
+import { useAllApplicationsFiltered, useProjects } from "@/hooks/query/hr/useProjects"
 import { useReviewApplication } from "@/hooks/mutations/hr/useProjectMutations"
 import type {
   ApplicationReviewStatus,
@@ -17,6 +17,14 @@ import {
 
 import { DataTable } from "@/components/ui/data-table"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -43,7 +51,9 @@ const getErrorMessage = (err: unknown): string => {
 }
 
 export function StaffingFunnelContent() {
-  const { data: applications, isLoading } = useAllApplications()
+  const [projectId, setProjectId] = useState<string | null>(null)
+  const [roleId, setRoleId] = useState<number | null>(null)
+  const [q, setQ] = useState("")
 
   const [profileId, setProfileId] = useState<string | null>(null)
   const [rejectionApp, setRejectionApp] = useState<ProjectApplication | null>(
@@ -52,6 +62,24 @@ export function StaffingFunnelContent() {
   const [statusFilters, setStatusFilters] = useState<Set<ApplicationStatus>>(
     new Set(["PENDING", "REVIEWING", "INTERVIEWING", "OFFER_EXTENDED"]),
   )
+
+  const statusParam = useMemo(
+    () => (statusFilters.size > 0 ? Array.from(statusFilters) : undefined),
+    [statusFilters],
+  )
+
+  const { data: applications, isLoading } = useAllApplicationsFiltered({
+    status: statusParam,
+    projectId: projectId ?? undefined,
+    roleId: roleId ?? undefined,
+    q: q.trim() || undefined,
+  })
+
+  const { data: projectsPage } = useProjects({
+    page: 1,
+    size: 200,
+    search: null,
+  })
 
   const { mutateAsync: reviewApp, isPending } = useReviewApplication(0, "")
 
@@ -97,11 +125,16 @@ export function StaffingFunnelContent() {
     }
   }
 
-  const filteredApplications = useMemo(() => {
-    if (!applications) return []
-    if (statusFilters.size === 0) return applications
-    return applications.filter((app) => statusFilters.has(app.status))
-  }, [applications, statusFilters])
+  const rolesForSelectedProject = useMemo(() => {
+    if (!applications || !projectId) return []
+    const map = new Map<number, string>()
+    for (const app of applications) {
+      if (app.project_id === projectId && app.role_id && app.role_title) {
+        map.set(app.role_id, app.role_title)
+      }
+    }
+    return Array.from(map.entries()).map(([id, title]) => ({ id, title }))
+  }, [applications, projectId])
 
   const columns = useMemo(
     () =>
@@ -125,7 +158,7 @@ export function StaffingFunnelContent() {
   return (
     <div className="min-h-content-area flex w-full flex-col overflow-hidden">
       <PageHeader
-        title="Staffing Funnel"
+        title="Talent Pipeline"
         description="Bird's-eye view of all applications across all projects."
         icon={Users}
       />
@@ -135,8 +168,8 @@ export function StaffingFunnelContent() {
         <div className="flex-1 overflow-auto">
           <DataTable
             columns={columns}
-            data={filteredApplications}
-            total={filteredApplications.length}
+            data={applications ?? []}
+            total={applications?.length ?? 0}
             page={1}
             pages={1}
             onPageChange={() => { }}
@@ -160,6 +193,56 @@ export function StaffingFunnelContent() {
             }
             toolbarSlot={
               <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2">
+                  <Input
+                    value={q}
+                    onChange={(e) => setQ(e.target.value)}
+                    placeholder="Search candidate, project, role…"
+                    className="h-9 w-64"
+                  />
+
+                  <Select
+                    value={projectId ?? "all"}
+                    onValueChange={(val) => {
+                      const next = val === "all" ? null : val
+                      setProjectId(next)
+                      setRoleId(null)
+                    }}
+                  >
+                    <SelectTrigger className="h-9 w-56">
+                      <SelectValue placeholder="Project" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All projects</SelectItem>
+                      {(projectsPage?.items ?? []).map((p) => (
+                        <SelectItem key={p.id} value={p.id}>
+                          {p.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+
+                  <Select
+                    value={roleId ? String(roleId) : "all"}
+                    onValueChange={(val) =>
+                      setRoleId(val === "all" ? null : Number(val))
+                    }
+                    disabled={!projectId}
+                  >
+                    <SelectTrigger className="h-9 w-56">
+                      <SelectValue placeholder="Role" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All roles</SelectItem>
+                      {rolesForSelectedProject.map((r) => (
+                        <SelectItem key={r.id} value={String(r.id)}>
+                          {r.title}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
                 {statusFilters.size > 0 && (
                   <Button
                     variant="ghost"

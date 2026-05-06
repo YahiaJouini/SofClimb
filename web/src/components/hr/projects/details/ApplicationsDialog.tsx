@@ -3,6 +3,7 @@ import { useMemo, useState } from "react"
 import { toast } from "react-hot-toast"
 
 import { CandidateProfileDialog } from "@/components/hr/collaborators/CandidateProfileDialog"
+import { UserAvatar } from "@/components/global/UserAvatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { BaseDialog } from "@/components/global/BaseDialog"
@@ -15,14 +16,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Skeleton } from "@/components/ui/skeleton"
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useReviewApplication } from "@/hooks/mutations/hr/useProjectMutations"
 import { useRoleApplications } from "@/hooks/query/hr/useProjects"
@@ -161,127 +154,140 @@ export function ApplicationsDialog({
 
             {APPLICATION_STATUS_ORDER.map((status) => (
               <TabsContent key={status} value={status} className="mt-0">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Candidate</TableHead>
-                      <TableHead>Applied At</TableHead>
-                      <TableHead className="w-[100px]">Actions</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {grouped[status as ApplicationStatus]?.length === 0 ? (
-                      <TableRow>
-                        <TableCell
-                          colSpan={3}
-                          className="text-muted-foreground h-24 text-center"
-                        >
-                          No applications in this stage.
-                        </TableCell>
-                      </TableRow>
-                    ) : (
-                      grouped[status as ApplicationStatus]?.map((app) => (
-                        <TableRow key={app.id}>
-                          <TableCell>
-                            <div className="flex flex-col">
-                              <span className="font-medium">
-                                {app.collaborator.first_name}{" "}
-                                {app.collaborator.last_name}
-                              </span>
-                              <span className="text-muted-foreground text-xs">
-                                {app.collaborator.current_position_title ??
-                                  "No current position"}
-                              </span>
+                {grouped[status as ApplicationStatus]?.length === 0 ? (
+                  <div className="text-muted-foreground flex h-28 items-center justify-center rounded-lg border border-dashed text-sm">
+                    No applications in this stage.
+                  </div>
+                ) : (
+                  <div className="flex flex-col gap-3">
+                    {grouped[status as ApplicationStatus]?.map((app) => (
+                      <div
+                        key={app.id}
+                        className="bg-card border-border hover:bg-muted/30 flex items-center justify-between gap-4 rounded-xl border p-4 transition-colors"
+                      >
+                        <div className="flex min-w-0 items-center gap-3">
+                          <div className="h-10 w-10 shrink-0">
+                            <UserAvatar
+                              imageUrl={app.collaborator.image_url}
+                              firstName={app.collaborator.first_name}
+                              lastName={app.collaborator.last_name}
+                            />
+                          </div>
+                          <div className="min-w-0">
+                            <div className="text-sm font-semibold truncate">
+                              {app.collaborator.first_name}{" "}
+                              {app.collaborator.last_name}
                             </div>
-                          </TableCell>
-                          <TableCell className="text-muted-foreground">
-                            {format(new Date(app.applied_at), "PP")}
-                          </TableCell>
-                          <TableCell>
-                            <DropdownMenu>
-                              <DropdownMenuTrigger asChild>
-                                <Button variant="ghost" className="h-8 w-8 p-0">
-                                  <span className="sr-only">Open menu</span>
-                                  <More size="16" variant="Outline" color="currentColor" />
-                                </Button>
-                              </DropdownMenuTrigger>
-                              <DropdownMenuContent align="end">
-                                <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                                <DropdownMenuItem
-                                  onClick={() =>
-                                    setProfileId(app.collaborator.id)
-                                  }
-                                >
-                                  <User size="16" variant="Outline" color="currentColor" className="mr-2" />
-                                  View Candidate Profile
-                                </DropdownMenuItem>
+                            <div className="text-muted-foreground truncate text-xs">
+                              {app.collaborator.current_position_title ??
+                                "No current position"}
+                            </div>
+                          </div>
+                        </div>
 
-                                {status !== "ACCEPTED" &&
-                                  status !== "REJECTED" &&
-                                  status !== "WITHDRAWN" && (
-                                    <>
-                                      <DropdownMenuSeparator />
-                                      {status === "PENDING" && (
-                                        <DropdownMenuItem
-                                          onClick={() =>
-                                            handleStatusChange(app, "REVIEWING")
-                                          }
-                                        >
-                                          Move to Reviewing
-                                        </DropdownMenuItem>
-                                      )}
-                                      {(status === "PENDING" ||
-                                        status === "REVIEWING") && (
-                                        <DropdownMenuItem
-                                          onClick={() =>
-                                            handleStatusChange(
-                                              app,
-                                              "INTERVIEWING",
-                                            )
-                                          }
-                                        >
-                                          Move to Interviewing
-                                        </DropdownMenuItem>
-                                      )}
-                                      {(status === "INTERVIEWING" ||
-                                        status === "REVIEWING") && (
-                                        <DropdownMenuItem
-                                          onClick={() =>
-                                            handleStatusChange(
-                                              app,
-                                              "OFFER_EXTENDED",
-                                            )
-                                          }
-                                        >
-                                          Extend Offer
-                                        </DropdownMenuItem>
-                                      )}
+                        <div className="text-muted-foreground hidden shrink-0 text-sm md:block">
+                          {format(new Date(app.applied_at), "PP")}
+                        </div>
+
+                        <div className="flex shrink-0 items-center gap-2">
+                          <Button
+                            variant="outline"
+                            className="h-9"
+                            onClick={() => setProfileId(app.collaborator.id)}
+                          >
+                            View profile
+                          </Button>
+
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button variant="ghost" className="h-9 w-9 p-0">
+                                <span className="sr-only">Open actions</span>
+                                <More
+                                  size="16"
+                                  variant="Outline"
+                                  color="currentColor"
+                                />
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end" className="w-56">
+                              <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                              <DropdownMenuItem
+                                onClick={() => setProfileId(app.collaborator.id)}
+                              >
+                                <User
+                                  size="16"
+                                  variant="Outline"
+                                  color="currentColor"
+                                  className="mr-2"
+                                />
+                                View Candidate Profile
+                              </DropdownMenuItem>
+
+                              {status !== "ACCEPTED" &&
+                                status !== "REJECTED" &&
+                                status !== "WITHDRAWN" && (
+                                  <>
+                                    <DropdownMenuSeparator />
+                                    {status === "PENDING" && (
                                       <DropdownMenuItem
-                                        className="text-green-600"
                                         onClick={() =>
-                                          handleStatusChange(app, "ACCEPTED")
+                                          handleStatusChange(app, "REVIEWING")
                                         }
                                       >
-                                        Accept Candidate
+                                        Move to Reviewing
                                       </DropdownMenuItem>
+                                    )}
+                                    {(status === "PENDING" ||
+                                      status === "REVIEWING") && (
                                       <DropdownMenuItem
-                                        className="text-destructive"
                                         onClick={() =>
-                                          handleStatusChange(app, "REJECTED")
+                                          handleStatusChange(
+                                            app,
+                                            "INTERVIEWING",
+                                          )
                                         }
                                       >
-                                        Reject Candidate
+                                        Move to Interviewing
                                       </DropdownMenuItem>
-                                    </>
-                                  )}
-                              </DropdownMenuContent>
-                            </DropdownMenu>
-                          </TableCell>
-                        </TableRow>
-                      ))
-                    )}
-                  </TableBody>
-                </Table>
+                                    )}
+                                    {(status === "INTERVIEWING" ||
+                                      status === "REVIEWING") && (
+                                      <DropdownMenuItem
+                                        onClick={() =>
+                                          handleStatusChange(
+                                            app,
+                                            "OFFER_EXTENDED",
+                                          )
+                                        }
+                                      >
+                                        Extend Offer
+                                      </DropdownMenuItem>
+                                    )}
+                                    <DropdownMenuItem
+                                      className="text-green-600"
+                                      onClick={() =>
+                                        handleStatusChange(app, "ACCEPTED")
+                                      }
+                                    >
+                                      Accept Candidate
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem
+                                      className="text-destructive"
+                                      onClick={() =>
+                                        handleStatusChange(app, "REJECTED")
+                                      }
+                                    >
+                                      Reject Candidate
+                                    </DropdownMenuItem>
+                                  </>
+                                )}
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </TabsContent>
             ))}
           </Tabs>

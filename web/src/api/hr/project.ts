@@ -142,12 +142,18 @@ export const directAssign = async (
 // ---------------------------------------------------------------------------
 export const applicationKeys = {
   all: ["hr-applications"] as const,
-  list: () => [...applicationKeys.all, "list"] as const,
+  list: (params?: unknown) => [...applicationKeys.all, "list", params] as const,
 }
 
-export const getAllApplications = async (): Promise<ProjectApplication[]> => {
+export const getAllApplications = async (params?: {
+  status?: string[]
+  projectId?: string
+  roleId?: number
+  q?: string
+}): Promise<ProjectApplication[]> => {
   const { data } = await apiClient.get<ApiResponse<ProjectApplication[]>>(
     "/hr/projects/applications",
+    { params },
   )
   return extractData(data)
 }

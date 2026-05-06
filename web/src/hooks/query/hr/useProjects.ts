@@ -43,3 +43,15 @@ export const useAllApplications = () => {
     queryFn: () => getAllApplications(),
   })
 }
+
+export const useAllApplicationsFiltered = (params?: {
+  status?: string[]
+  projectId?: string
+  roleId?: number
+  q?: string
+}) => {
+  return useQuery({
+    queryKey: applicationKeys.list(params ?? {}),
+    queryFn: () => getAllApplications(params),
+  })
+}
