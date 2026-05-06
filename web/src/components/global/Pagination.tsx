@@ -52,7 +52,7 @@ export default function Pagination({
           </PaginationItem>
 
           {paginationNumbers.map((pageNumber, index) => (
-            <PaginationItem key={index}>
+            <PaginationItem key={`${pageNumber}-${index}`}>
               {pageNumber === "..." ? (
                 <PaginationEllipsis />
               ) : (

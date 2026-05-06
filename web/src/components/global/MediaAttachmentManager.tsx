@@ -1,13 +1,12 @@
-import { useState, useRef } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import {
   DocumentUpload,
   Link2,
-  Trash,
-  DocumentText,
-  Image,
 } from "iconsax-react"
 import { Button } from "@/components/ui/button"
 import type { PendingAttachment } from "@/types/attachment"
+import { MediaAttachmentTile } from "@/components/global/MediaAttachmentTile"
+import { MediaViewer } from "@/components/global/MediaViewer"
 
 type Props = {
   value?: PendingAttachment[] | null
@@ -20,10 +19,42 @@ export default function MediaAttachmentManager({
 }: Props) {
   const currentAttachments = value || []
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const previewUrlMapRef = useRef<Map<string, string>>(new Map())
 
   const [linkUrl, setLinkUrl] = useState("")
   const [linkTitle, setLinkTitle] = useState("")
   const [isAddingLink, setIsAddingLink] = useState(false)
+  const [selectedUrl, setSelectedUrl] = useState<string | null>(null)
+  const [selectedTitle, setSelectedTitle] = useState<string | undefined>(
+    undefined,
+  )
+
+  const existingBlobIds = useMemo(() => {
+    const ids = new Set<string>()
+    for (const a of currentAttachments) {
+      if (a.state === "NEW_FILE") ids.add(a.id)
+    }
+    return ids
+  }, [currentAttachments])
+
+  useEffect(() => {
+    // Revoke object URLs for removed attachments
+    for (const [id, url] of previewUrlMapRef.current.entries()) {
+      if (!existingBlobIds.has(id)) {
+        URL.revokeObjectURL(url)
+        previewUrlMapRef.current.delete(id)
+      }
+    }
+  }, [existingBlobIds])
+
+  useEffect(() => {
+    return () => {
+      for (const url of previewUrlMapRef.current.values()) {
+        URL.revokeObjectURL(url)
+      }
+      previewUrlMapRef.current.clear()
+    }
+  }, [])
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
@@ -62,82 +93,82 @@ export default function MediaAttachmentManager({
     <div className="flex flex-col gap-4">
       {/* List of Attachments */}
       {currentAttachments.length > 0 && (
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-wrap gap-2">
           {currentAttachments.map((attachment, index) => {
-            let icon = null
-            let label = ""
-            let sublabel = ""
+            const remove = () => handleRemove(index)
 
             if (attachment.state === "EXISTING") {
               const isPdf = attachment.data.mime_type?.includes("pdf")
-              icon = isPdf ? (
-                <DocumentText
-                  size="24"
-                  className="text-red-500"
-                  variant="Bold"
-                />
-              ) : attachment.data.type === "LINK" ? (
-                <Link2 size="24" className="text-blue-500" variant="Bold" />
-              ) : (
-                <Image size="24" className="text-emerald-500" variant="Bold" />
-              )
-              label =
+              const isImage = attachment.data.mime_type?.startsWith("image/")
+              const kind =
+                attachment.data.type === "LINK"
+                  ? "link"
+                  : isPdf
+                    ? "pdf"
+                    : isImage
+                      ? "image"
+                      : "file"
+
+              const label =
                 attachment.data.title ||
                 attachment.data.file_name ||
                 "Attachment"
-              sublabel =
-                attachment.data.type === "LINK"
-                  ? attachment.data.url
-                  : "Uploaded File"
-            } else if (attachment.state === "NEW_LINK") {
-              icon = (
-                <Link2 size="24" className="text-blue-500" variant="Bold" />
-              )
-              label = attachment.title
-              sublabel = attachment.url
-            } else if (attachment.state === "NEW_FILE") {
-              const isPdf = attachment.file.type.includes("pdf")
-              icon = isPdf ? (
-                <DocumentText
-                  size="24"
-                  className="text-red-500"
-                  variant="Bold"
+
+              return (
+                <MediaAttachmentTile
+                  key={attachment.data.id}
+                  label={label}
+                  kind={kind}
+                  previewUrl={kind === "image" ? attachment.data.url : null}
+                  onClick={() => {
+                    setSelectedTitle(label)
+                    setSelectedUrl(attachment.data.url)
+                  }}
+                  onRemove={remove}
                 />
-              ) : (
-                <Image size="24" className="text-emerald-500" variant="Bold" />
               )
-              label = attachment.file.name
-              sublabel = "Pending upload"
             }
 
+            if (attachment.state === "NEW_LINK") {
+              const label = attachment.title
+              return (
+                <MediaAttachmentTile
+                  key={`link-${attachment.url}-${index}`}
+                  label={label}
+                  kind="link"
+                  onClick={() => {
+                    setSelectedTitle(label)
+                    setSelectedUrl(attachment.url)
+                  }}
+                  onRemove={remove}
+                />
+              )
+            }
+
+            const blobId = attachment.id
+            let previewUrl = previewUrlMapRef.current.get(blobId)
+            if (!previewUrl) {
+              previewUrl = URL.createObjectURL(attachment.file)
+              previewUrlMapRef.current.set(blobId, previewUrl)
+            }
+
+            const isPdf = attachment.file.type.includes("pdf")
+            const isImage = attachment.file.type.startsWith("image/")
+            const kind = isPdf ? "pdf" : isImage ? "image" : "file"
+            const label = attachment.file.name
+
             return (
-              <div
-                key={index}
-                className="border-border bg-muted/20 hover:bg-muted/40 flex items-center justify-between rounded-lg border p-3 transition-colors"
-              >
-                <div className="flex items-center gap-3 overflow-hidden">
-                  <div className="bg-background flex h-10 w-10 shrink-0 items-center justify-center rounded-md shadow-sm">
-                    {icon}
-                  </div>
-                  <div className="flex flex-col overflow-hidden">
-                    <span className="text-foreground truncate text-sm font-medium">
-                      {label}
-                    </span>
-                    <span className="text-muted-foreground truncate text-xs">
-                      {sublabel}
-                    </span>
-                  </div>
-                </div>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive h-8 w-8"
-                  onClick={() => handleRemove(index)}
-                >
-                  <Trash size="16" />
-                </Button>
-              </div>
+              <MediaAttachmentTile
+                key={blobId}
+                label={label}
+                kind={kind}
+                previewUrl={kind === "image" ? previewUrl : null}
+                onClick={() => {
+                  setSelectedTitle(label)
+                  setSelectedUrl(previewUrl as string)
+                }}
+                onRemove={remove}
+              />
             )
           })}
         </div>
@@ -224,6 +255,20 @@ export default function MediaAttachmentManager({
           accept="image/*,application/pdf"
         />
       </div>
+
+      {selectedUrl && (
+        <MediaViewer
+          open={true}
+          onOpenChange={(open) => {
+            if (!open) {
+              setSelectedUrl(null)
+              setSelectedTitle(undefined)
+            }
+          }}
+          url={selectedUrl}
+          title={selectedTitle}
+        />
+      )}
     </div>
   )
 }

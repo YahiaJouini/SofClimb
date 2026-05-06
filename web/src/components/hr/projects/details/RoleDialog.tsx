@@ -27,6 +27,7 @@ import { useForm } from "react-hook-form"
 import type { SkillTiny } from "@/types/skill"
 import { SkillMultiSelect } from "./SkillMultiSelect"
 import type z from "zod"
+import CategorySidebar from "@/components/global/CategorySidebar"
 
 type Props = DialogModeProps<
   ProjectRoleCreate,
@@ -40,6 +41,7 @@ export function RoleDialog(props: Props) {
   const { open, onOpenChange, mode, defaultValues } = props
   const isUpdate = mode === "update"
 
+  const [skillCategoryId, setSkillCategoryId] = useState<number | null>(null)
   const [selectedSkills, setSelectedSkills] = useState<SkillTiny[]>(
     isUpdate && defaultValues?.skills ? defaultValues.skills : [],
   )
@@ -107,108 +109,119 @@ export function RoleDialog(props: Props) {
           onSubmit={form.handleSubmit(handleSubmit, () => {
             toast.error("Please fill the form correctly", {})
           })}
-          className="flex flex-col gap-6"
+          className="flex min-h-0 flex-1 gap-6"
         >
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <FormField
-              control={form.control}
-              name="title"
-              render={({ field, fieldState }) => (
-                <InputField
-                  {...field}
-                  label="Role Title"
-                  placeholder="e.g. React Developer, QA Tester"
-                  icon={<Briefcase size="18" variant="Outline" color="currentColor" />}
-                  hasError={!!fieldState.error}
-                />
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="hours_per_week"
-              render={({ field, fieldState }) => (
-                <InputField
-                  {...field}
-                  value={String(field.value)}
-                  type="number"
-                  label="Hours per Week (1-40)"
-                  placeholder="e.g. 10, 20, 40"
-                  hasError={!!fieldState.error}
-                />
-              )}
+          <div className="min-h-0 w-72 shrink-0">
+            <CategorySidebar
+              selectedId={skillCategoryId}
+              onSelect={(cat) => setSkillCategoryId(cat.id)}
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <FormField
-              control={form.control}
-              name="start_date"
-              render={({ field, fieldState }) => (
-                <DatePickerField
-                  value={field.value}
-                  onChange={field.onChange}
-                  onBlur={field.onBlur}
-                  label="Start Date"
-                  hasError={!!fieldState.error}
-                />
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="end_date"
-              render={({ field, fieldState }) => (
-                <DatePickerField
-                  value={field.value ?? ""}
-                  onChange={field.onChange}
-                  onBlur={field.onBlur}
-                  label="End Date (Optional)"
-                  hasError={!!fieldState.error}
-                  disabledDates={(date) => {
-                    const start = form.getValues("start_date")
-                    return start ? date < new Date(start) : false
-                  }}
-                />
-              )}
-            />
-          </div>
-
-          <FormField
-            control={form.control}
-            name="description"
-            render={({ field, fieldState }) => (
-              <InputField
-                {...field}
-                value={field.value ?? ""}
-                label="Description"
-                placeholder="What this role entails"
-                isTextArea
-                hasError={!!fieldState.error}
+          <div className="flex min-h-0 flex-1 flex-col gap-6">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <FormField
+                control={form.control}
+                name="title"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    label="Role Title"
+                    placeholder="e.g. React Developer, QA Tester"
+                    icon={
+                      <Briefcase size="18" variant="Outline" color="currentColor" />
+                    }
+                    hasError={!!fieldState.error}
+                  />
+                )}
               />
-            )}
-          />
 
-          <FormField
-            control={form.control}
-            name="skill_ids"
-            render={({ field }) => (
-              <FormItem className="flex flex-col gap-1.5 space-y-0">
-                <FormLabel>Required Skills *</FormLabel>
-                <FormControl>
-                  <SkillMultiSelect
-                    values={selectedSkills}
-                    onChange={(newSkills) => {
-                      setSelectedSkills(newSkills)
-                      // Sync strictly typed number[] to react-hook-form
-                      field.onChange(newSkills.map((s) => s.id))
+              <FormField
+                control={form.control}
+                name="hours_per_week"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    value={String(field.value)}
+                    type="number"
+                    label="Hours per Week (1-40)"
+                    placeholder="e.g. 10, 20, 40"
+                    hasError={!!fieldState.error}
+                  />
+                )}
+              />
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <FormField
+                control={form.control}
+                name="start_date"
+                render={({ field, fieldState }) => (
+                  <DatePickerField
+                    value={field.value}
+                    onChange={field.onChange}
+                    onBlur={field.onBlur}
+                    label="Start Date"
+                    hasError={!!fieldState.error}
+                  />
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="end_date"
+                render={({ field, fieldState }) => (
+                  <DatePickerField
+                    value={field.value ?? ""}
+                    onChange={field.onChange}
+                    onBlur={field.onBlur}
+                    label="End Date (Optional)"
+                    hasError={!!fieldState.error}
+                    disabledDates={(date) => {
+                      const start = form.getValues("start_date")
+                      return start ? date < new Date(start) : false
                     }}
                   />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+                )}
+              />
+            </div>
+
+            <FormField
+              control={form.control}
+              name="description"
+              render={({ field, fieldState }) => (
+                <InputField
+                  {...field}
+                  value={field.value ?? ""}
+                  label="Description"
+                  placeholder="What this role entails"
+                  isTextArea
+                  hasError={!!fieldState.error}
+                />
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="skill_ids"
+              render={({ field }) => (
+                <FormItem className="flex flex-col gap-1.5 space-y-0">
+                  <FormLabel>Required Skills *</FormLabel>
+                  <FormControl>
+                    <SkillMultiSelect
+                      parentCategoryId={skillCategoryId}
+                      values={selectedSkills}
+                      onChange={(newSkills) => {
+                        setSelectedSkills(newSkills)
+                        field.onChange(newSkills.map((s) => s.id))
+                      }}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
         </form>
       </Form>
     </BaseDialog>
