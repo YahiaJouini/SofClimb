@@ -5,7 +5,11 @@ import { Button } from "@/components/ui/button"
 interface PageHeaderProps {
   title: string
   description?: string
-  icon?: React.ComponentType<{ className?: string; size?: number | string }>
+  icon?: React.ComponentType<{
+    className?: string
+    size?: number | string
+    color?: string
+  }>
   showBack?: boolean
   actions?: React.ReactNode
 }
@@ -36,7 +40,7 @@ export function PageHeader({
           <div className="flex items-center gap-3">
             {Icon && (
               <div className="bg-primary/10 text-primary flex h-10 w-10 items-center justify-center rounded-xl">
-                <Icon className="h-6 w-6" />
+                <Icon className="h-6 w-6" color="currentColor" />
               </div>
             )}
             <div>
