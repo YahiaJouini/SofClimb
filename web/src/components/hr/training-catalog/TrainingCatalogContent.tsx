@@ -2,6 +2,7 @@ import { useMemo } from "react"
 import { InfoCircle, ArchiveBook } from "iconsax-react"
 
 import { DataTable } from "@/components/ui/data-table"
+import { TableSearchInput } from "@/components/global/TableSearchInput"
 import { getTrainingCatalogColumns } from "./columns"
 
 import { useTrainingCatalog } from "@/hooks/query/hr/useTrainingCatalog"
@@ -11,6 +12,8 @@ import type { TrainingCatalogItem } from "@/types/hr/training-catalog"
 type Props = {
   params: TrainingCatalogFiltersType
   onPageChange: (page: number) => void
+  onPageSizeChange: (size: number) => void
+  onSearchChange: (search: string | null) => void
   onEdit: (item: TrainingCatalogItem) => void
   onDelete: (id: TrainingCatalogItem["id"]) => void
 }
@@ -18,6 +21,8 @@ type Props = {
 export function TrainingCatalogContent({
   params,
   onPageChange,
+  onPageSizeChange,
+  onSearchChange,
   onEdit,
   onDelete,
 }: Props) {
@@ -55,9 +60,15 @@ export function TrainingCatalogContent({
         pages={data?.pages || 1}
         isLoading={isLoading}
         onPageChange={onPageChange}
-        searchColumn="title"
-        searchPlaceholder="Search trainings..."
+        onPageSizeChange={onPageSizeChange}
         enableRowSelection={false}
+        toolbarSlot={
+          <TableSearchInput
+            value={params.search}
+            onSearchChange={onSearchChange}
+            placeholder="Search trainings..."
+          />
+        }
         emptyState={
           <div className="flex flex-col items-center justify-center py-6 gap-3">
             <div className="bg-muted flex h-14 w-14 items-center justify-center rounded-2xl">

@@ -81,6 +81,8 @@ function HRVerificationsPage() {
         <VerificationsContent
           params={search}
           onPageChange={(page) => updateSearch({ page })}
+          onPageSizeChange={(size) => updateSearch({ size, page: 1 })}
+          onSearchChange={(value) => updateSearch({ search: value, page: 1 })}
           onApprove={(enrollment) =>
             setReviewState({ enrollment, mode: "approve" })
           }

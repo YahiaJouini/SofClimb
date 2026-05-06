@@ -93,11 +93,12 @@ async def submit_completion(
 async def list_my_enrollments(
     params: Params = Depends(),
     status: str | None = Query(None),
+    q: str | None = Query(None),
     claims: Claims = Depends(require_auth()),
     service: CollaboratorTrainingCatalogService = Depends(get_service),
 ):
     result = await service.list_my_enrollments(
-        user_id=claims.user_id, params=params, status_filter=status
+        user_id=claims.user_id, params=params, status_filter=status, q=q
     )
     return ResponseSchema(data=result, message="Enrollments retrieved")
 

@@ -89,6 +89,8 @@ function HRSkillsPage() {
           <SkillsContent
             params={search}
             onPageChange={(page) => updateSearch({ page })}
+            onPageSizeChange={(size) => updateSearch({ size, page: 1 })}
+            onSearchChange={(value) => updateSearch({ search: value, page: 1 })}
             onEdit={(skill) => setDialogState({ mode: "edit", skill })}
             onDelete={(id) => setPendingDeleteId(id)}
           />

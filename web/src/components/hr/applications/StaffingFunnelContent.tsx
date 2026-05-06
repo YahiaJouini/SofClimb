@@ -1,9 +1,10 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { Filter, Inbox, Users } from "lucide-react"
+import { useNavigate } from "@tanstack/react-router"
 import { PageHeader } from "@/components/global/PageHeader"
 import { toast } from "react-hot-toast"
 
-import { useAllApplicationsFiltered, useProjects } from "@/hooks/query/hr/useProjects"
+import { useAllApplicationsFiltered } from "@/hooks/query/hr/useProjects"
 import { useReviewApplication } from "@/hooks/mutations/hr/useProjectMutations"
 import type {
   ApplicationReviewStatus,
@@ -17,14 +18,7 @@ import {
 
 import { DataTable } from "@/components/ui/data-table"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
+import { TableSearchInput } from "@/components/global/TableSearchInput"
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -40,6 +34,12 @@ import {
 } from "@/components/hr/projects/details/RejectionDialog"
 import { getApplicationColumns } from "./columns"
 
+type StaffingFunnelContentProps = {
+  page: number
+  size: number
+  search: string | null
+}
+
 // Helper to safely extract error messages
 const getErrorMessage = (err: unknown): string => {
   if (err && typeof err === "object" && "response" in err) {
@@ -50,10 +50,12 @@ const getErrorMessage = (err: unknown): string => {
   return "An unexpected error occurred"
 }
 
-export function StaffingFunnelContent() {
-  const [projectId, setProjectId] = useState<string | null>(null)
-  const [roleId, setRoleId] = useState<number | null>(null)
-  const [q, setQ] = useState("")
+export function StaffingFunnelContent({
+  page,
+  size,
+  search,
+}: StaffingFunnelContentProps) {
+  const navigate = useNavigate()
 
   const [profileId, setProfileId] = useState<string | null>(null)
   const [rejectionApp, setRejectionApp] = useState<ProjectApplication | null>(
@@ -70,15 +72,7 @@ export function StaffingFunnelContent() {
 
   const { data: applications, isLoading } = useAllApplicationsFiltered({
     status: statusParam,
-    projectId: projectId ?? undefined,
-    roleId: roleId ?? undefined,
-    q: q.trim() || undefined,
-  })
-
-  const { data: projectsPage } = useProjects({
-    page: 1,
-    size: 200,
-    search: null,
+    q: search ?? undefined,
   })
 
   const { mutateAsync: reviewApp, isPending } = useReviewApplication(0, "")
@@ -125,17 +119,6 @@ export function StaffingFunnelContent() {
     }
   }
 
-  const rolesForSelectedProject = useMemo(() => {
-    if (!applications || !projectId) return []
-    const map = new Map<number, string>()
-    for (const app of applications) {
-      if (app.project_id === projectId && app.role_id && app.role_title) {
-        map.set(app.role_id, app.role_title)
-      }
-    }
-    return Array.from(map.entries()).map(([id, title]) => ({ id, title }))
-  }, [applications, projectId])
-
   const columns = useMemo(
     () =>
       getApplicationColumns({
@@ -154,6 +137,20 @@ export function StaffingFunnelContent() {
   }
 
   const clearFilters = () => setStatusFilters(new Set())
+  const pagedApplications = useMemo(() => {
+    const start = (page - 1) * size
+    return (applications ?? []).slice(start, start + size)
+  }, [applications, page, size])
+  const total = applications?.length ?? 0
+  const pages = Math.max(1, Math.ceil(total / size))
+
+  useEffect(() => {
+    if (page <= pages) return
+    navigate({
+      to: ".",
+      search: (prev) => ({ ...prev, page: 1 }),
+    })
+  }, [navigate, page, pages])
 
   return (
     <div className="min-h-content-area flex w-full flex-col overflow-hidden">
@@ -168,13 +165,23 @@ export function StaffingFunnelContent() {
         <div className="flex-1 overflow-auto">
           <DataTable
             columns={columns}
-            data={applications ?? []}
-            total={applications?.length ?? 0}
-            page={1}
-            pages={1}
-            onPageChange={() => { }}
-            searchColumn="project_name"
-            searchPlaceholder="Search by project name..."
+            data={pagedApplications}
+            total={total}
+            page={Math.min(page, pages)}
+            pageSize={size}
+            pages={pages}
+            onPageChange={(nextPage) =>
+              navigate({
+                to: ".",
+                search: (prev) => ({ ...prev, page: nextPage }),
+              })
+            }
+            onPageSizeChange={(nextSize) =>
+              navigate({
+                to: ".",
+                search: (prev) => ({ ...prev, page: 1, size: nextSize }),
+              })
+            }
             isLoading={isLoading}
             emptyState={
               <div className="flex flex-1 flex-col items-center justify-center py-12 text-center">
@@ -192,99 +199,64 @@ export function StaffingFunnelContent() {
               </div>
             }
             toolbarSlot={
-              <div className="flex items-center gap-2">
-                <div className="flex items-center gap-2">
-                  <Input
-                    value={q}
-                    onChange={(e) => setQ(e.target.value)}
-                    placeholder="Search candidate, project, role…"
-                    className="h-9 w-64"
-                  />
-
-                  <Select
-                    value={projectId ?? "all"}
-                    onValueChange={(val) => {
-                      const next = val === "all" ? null : val
-                      setProjectId(next)
-                      setRoleId(null)
-                    }}
-                  >
-                    <SelectTrigger className="h-9 w-56">
-                      <SelectValue placeholder="Project" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">All projects</SelectItem>
-                      {(projectsPage?.items ?? []).map((p) => (
-                        <SelectItem key={p.id} value={p.id}>
-                          {p.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-
-                  <Select
-                    value={roleId ? String(roleId) : "all"}
-                    onValueChange={(val) =>
-                      setRoleId(val === "all" ? null : Number(val))
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <TableSearchInput
+                    value={search}
+                    onSearchChange={(value) =>
+                      navigate({
+                        to: ".",
+                        search: (prev) => ({ ...prev, search: value, page: 1 }),
+                      })
                     }
-                    disabled={!projectId}
-                  >
-                    <SelectTrigger className="h-9 w-56">
-                      <SelectValue placeholder="Role" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">All roles</SelectItem>
-                      {rolesForSelectedProject.map((r) => (
-                        <SelectItem key={r.id} value={String(r.id)}>
-                          {r.title}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                    placeholder="Search candidate, project, role..."
+                    className="relative w-full max-w-md"
+                  />
                 </div>
-
-                {statusFilters.size > 0 && (
-                  <Button
-                    variant="ghost"
-                    onClick={clearFilters}
-                    className="h-9 text-xs"
-                  >
-                    Clear filters
-                  </Button>
-                )}
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="outline" className="h-9 gap-2 text-sm">
-                      <Filter className="text-muted-foreground h-4 w-4" />
-                      <span>Filter Status</span>
-                      {statusFilters.size > 0 && (
-                        <span className="bg-primary text-primary-foreground ml-1 flex h-5 w-5 items-center justify-center rounded-full text-xs font-medium">
-                          {statusFilters.size}
-                        </span>
-                      )}
+                <div className="flex items-center gap-2">
+                  {statusFilters.size > 0 && (
+                    <Button
+                      variant="ghost"
+                      onClick={clearFilters}
+                      className="h-9 text-xs"
+                    >
+                      Clear filters
                     </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-56">
-                    <DropdownMenuLabel>Pipeline Stages</DropdownMenuLabel>
-                    <DropdownMenuSeparator />
-                    {APPLICATION_STATUS_ORDER.map((status) => {
-                      const isSelected = statusFilters.has(
-                        status as ApplicationStatus,
-                      )
-                      return (
-                        <DropdownMenuCheckboxItem
-                          key={status}
-                          checked={isSelected}
-                          onCheckedChange={() =>
-                            toggleStatusFilter(status as ApplicationStatus)
-                          }
-                        >
-                          {APPLICATION_STATUS_LABELS[status]}
-                        </DropdownMenuCheckboxItem>
-                      )
-                    })}
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                  )}
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="outline" className="h-9 gap-2 text-sm">
+                        <Filter className="text-muted-foreground h-4 w-4" />
+                        <span>Pipeline stages</span>
+                        {statusFilters.size > 0 && (
+                          <span className="bg-primary text-primary-foreground ml-1 flex h-5 w-5 items-center justify-center rounded-full text-xs font-medium">
+                            {statusFilters.size}
+                          </span>
+                        )}
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-56">
+                      <DropdownMenuLabel>Select Stages</DropdownMenuLabel>
+                      <DropdownMenuSeparator />
+                      {APPLICATION_STATUS_ORDER.map((status) => {
+                        const isSelected = statusFilters.has(
+                          status as ApplicationStatus,
+                        )
+                        return (
+                          <DropdownMenuCheckboxItem
+                            key={status}
+                            checked={isSelected}
+                            onCheckedChange={() =>
+                              toggleStatusFilter(status as ApplicationStatus)
+                            }
+                          >
+                            {APPLICATION_STATUS_LABELS[status]}
+                          </DropdownMenuCheckboxItem>
+                        )
+                      })}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </div>
               </div>
             }
           />

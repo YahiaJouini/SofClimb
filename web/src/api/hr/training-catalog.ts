@@ -41,6 +41,7 @@ export type TrainingCatalogParams = PaginationParams & {
 
 export type VerificationParams = PaginationParams & {
   status?: string | null
+  search?: string | null
 }
 
 // ── Catalog CRUD ──────────────────────────────────────────

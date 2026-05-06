@@ -35,7 +35,6 @@ import type {
   TrainingType,
 } from "@/types/hr/training-catalog"
 import type { BaseDialogProps } from "@/types/dialog"
-import CategorySidebar from "@/components/global/CategorySidebar"
 import { AsyncSearchSelect } from "@/components/global/AsyncSearchSelect"
 import type { Skill } from "@/types/skill"
 import { useDebounce } from "@/hooks/use-debounce"
@@ -45,6 +44,8 @@ import { getSkillsCascadingSearch, skillKeys } from "@/api/skill"
 type CreateProps = BaseDialogProps & {
   mode: "create"
   activeCategoryId: number
+  /** Display name of the sidebar category — skills search is scoped to this branch. */
+  activeCategoryLabel?: string
   onCreate: (payload: TrainingCatalogCreate) => Promise<unknown>
 }
 
@@ -66,7 +67,11 @@ export function TrainingCatalogDialog(props: Props) {
     ? (props.defaultValues.category?.id ?? 0)
     : props.activeCategoryId
 
-  const [skillCategoryId, setSkillCategoryId] = useState<number | null>(categoryId || null)
+  const skillsParentCategoryId = categoryId
+  const skillsCategoryLabel = isUpdate
+    ? props.defaultValues.category?.name
+    : props.activeCategoryLabel
+
   const [skillQuery, setSkillQuery] = useState("")
   const debouncedSkillQuery = useDebounce(skillQuery, 300)
 
@@ -93,19 +98,20 @@ export function TrainingCatalogDialog(props: Props) {
   const selectedSkills = form.watch("skills")
 
   const trimmedSkillQuery = debouncedSkillQuery.trim()
-  const shouldFetchSkills = trimmedSkillQuery.length > 0 && skillCategoryId !== null
+  const shouldFetchSkills =
+    trimmedSkillQuery.length > 0 && skillsParentCategoryId > 0
 
   const { data: skillsData, isLoading: isSkillsLoading } = useQuery({
     queryKey: skillKeys.list({
       cascading: true,
-      parentCategoryId: skillCategoryId,
+      parentCategoryId: skillsParentCategoryId,
       search: trimmedSkillQuery,
       page: 1,
       size: 100,
     }),
     queryFn: () =>
       getSkillsCascadingSearch({
-        parentCategoryId: skillCategoryId as number,
+        parentCategoryId: skillsParentCategoryId,
         search: trimmedSkillQuery,
         page: 1,
         size: 100,
@@ -217,15 +223,8 @@ export function TrainingCatalogDialog(props: Props) {
           onSubmit={form.handleSubmit(handleSubmit as any, () => {
             toast.error("Please fill the form correctly", {})
           })}
-          className="flex min-h-0 flex-1 gap-6"
+          className="flex min-h-0 flex-1 flex-col gap-6"
         >
-          <div className="min-h-0 w-72 shrink-0">
-            <CategorySidebar
-              selectedId={skillCategoryId}
-              onSelect={(cat) => setSkillCategoryId(cat.id)}
-            />
-          </div>
-
           <div className="flex min-h-0 flex-1 flex-col gap-6">
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <FormField
@@ -352,6 +351,37 @@ export function TrainingCatalogDialog(props: Props) {
                 </span>
               </div>
 
+              <div className="bg-primary/5 border-primary/15 flex gap-3 rounded-lg border px-4 py-3">
+                <Information
+                  size="18"
+                  variant="Bold"
+                  color="currentColor"
+                  className="text-primary mt-0.5 shrink-0"
+                />
+                <div className="min-w-0 space-y-1">
+                  <p className="text-foreground text-sm font-medium">
+                    Skills are scoped to your selected category
+                  </p>
+                  <p className="text-muted-foreground text-xs leading-relaxed">
+                    {skillsCategoryLabel ? (
+                      <>
+                        Only skills under{" "}
+                        <span className="text-foreground font-medium">
+                          {skillsCategoryLabel}
+                        </span>{" "}
+                        (and its subcategories) can be mapped. This matches the
+                        category you selected in the page sidebar.
+                      </>
+                    ) : (
+                      <>
+                        Only skills under the current page category (and its
+                        subcategories) can be mapped.
+                      </>
+                    )}
+                  </p>
+                </div>
+              </div>
+
               <AsyncSearchSelect<Skill>
                 value={null}
                 onSelect={(skill) => {
@@ -418,7 +448,7 @@ export function TrainingCatalogDialog(props: Props) {
                 </span>
               </div>
             )}
-          </div>
+            </div>
           </div>
         </form>
       </Form>

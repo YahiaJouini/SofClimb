@@ -259,6 +259,7 @@ class CollaboratorTrainingCatalogService:
         user_id: UUID,
         params: Params,
         status_filter: str | None = None,
+        q: str | None = None,
     ) -> PaginatedResponse[MyEnrollmentOut]:
         query = (
             select(TrainingEnrollment)
@@ -276,6 +277,12 @@ class CollaboratorTrainingCatalogService:
 
         if status_filter:
             query = query.where(TrainingEnrollment.status == status_filter)
+
+        if q:
+            pattern = f"%{q}%"
+            query = query.join(TrainingEnrollment.training_catalog).where(
+                TrainingCatalog.title.ilike(pattern)
+            )
 
         raw_page = await paginate(self.db, query, params=params)
 

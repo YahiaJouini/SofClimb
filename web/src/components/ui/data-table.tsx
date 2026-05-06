@@ -1,6 +1,5 @@
 import type {
   ColumnDef,
-  ColumnFiltersState,
   ExpandedState,
   PaginationState,
   RowSelectionState,
@@ -10,10 +9,9 @@ import {
   flexRender,
   getCoreRowModel,
   getExpandedRowModel,
-  getFilteredRowModel,
   useReactTable,
 } from "@tanstack/react-table"
-import { DocumentDownload, SearchNormal, Setting4 } from "iconsax-react"
+import { DocumentDownload, Setting4 } from "iconsax-react"
 import { useMemo, useState } from "react"
 import { cn } from "@/lib/utils"
 
@@ -26,7 +24,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Input } from "@/components/ui/input"
 import {
   Pagination,
   PaginationContent,
@@ -84,8 +81,8 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
   pages,
   onPageChange,
   onPageSizeChange,
-  searchColumn,
-  searchPlaceholder = "Search...",
+  searchColumn: _searchColumn,
+  searchPlaceholder: _searchPlaceholder = "Search...",
   enableRowSelection = true,
   initialColumnVisibility,
   exportFilename = "export.csv",
@@ -94,7 +91,6 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
   isLoading,
   containerClassName,
 }: DataTableProps<TData, TValue>) {
-  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(
     initialColumnVisibility || {}
   )
@@ -117,21 +113,18 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
     getRowId: (row) => String(row.id),
     state: {
       pagination,
-      columnFilters,
       columnVisibility,
       rowSelection,
       expanded,
     },
     enableRowSelection,
     getCoreRowModel: getCoreRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
     getExpandedRowModel: getExpandedRowModel(),
     manualPagination: true,
     onPaginationChange: (updater) => {
       const next = typeof updater === "function" ? updater(pagination) : updater
       onPageChange(next.pageIndex + 1)
     },
-    onColumnFiltersChange: setColumnFilters,
     onColumnVisibilityChange: setColumnVisibility,
     onRowSelectionChange: setRowSelection,
     onExpandedChange: setExpanded,
@@ -176,17 +169,6 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
       {/* ── Toolbar ─────────────────────────────────────────────────── */}
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-4 px-1 py-4">
         <div className="flex flex-wrap items-center gap-3">
-          {searchColumn && (
-            <div className="relative w-full max-w-md">
-              <SearchNormal size="18" variant="Outline" color="currentColor" className="text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <Input
-                placeholder={searchPlaceholder}
-                value={(table.getColumn(searchColumn)?.getFilterValue() as string) ?? ""}
-                onChange={(e) => table.getColumn(searchColumn)?.setFilterValue(e.target.value)}
-                className="h-10 pl-11 text-sm bg-background border-border shadow-sm w-full rounded-md"
-              />
-            </div>
-          )}
           {toolbarSlot}
         </div>
 

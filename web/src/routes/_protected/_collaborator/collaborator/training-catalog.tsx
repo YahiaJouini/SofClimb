@@ -110,7 +110,10 @@ function CollaboratorTrainingCatalogPage() {
               page={search.page}
               size={search.size}
               status={search.status}
+              search={search.search}
               onPageChange={(page) => updateSearch({ page })}
+              onPageSizeChange={(size) => updateSearch({ size, page: 1 })}
+              onSearchChange={(value) => updateSearch({ search: value, page: 1 })}
               onSubmit={(enrollment) =>
                 setSubmitTarget({ enrollment, mode: "submit" })
               }

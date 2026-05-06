@@ -46,6 +46,7 @@ export function AsyncSearchSelect<T>({
 }: AsyncSearchSelectProps<T>) {
   const [open, setOpen] = React.useState(false)
   const hasQuery = searchQuery.trim().length > 0
+  const visibleItems = hasQuery ? (items ?? []) : []
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -80,7 +81,10 @@ export function AsyncSearchSelect<T>({
               onChange={(e) => onSearchChange(e.target.value)}
             />
           </div>
-          <CommandList className="max-h-64 overflow-x-hidden overflow-y-auto">
+          <CommandList
+            className="max-h-64 overflow-x-hidden overflow-y-auto"
+            onWheel={(event) => event.stopPropagation()}
+          >
             {isLoading && (
               <div className="flex items-center justify-center py-6">
                 <Loader2 className="text-muted-foreground h-5 w-5 animate-spin" />
@@ -92,11 +96,11 @@ export function AsyncSearchSelect<T>({
                 <span>Search to see results.</span>
               </div>
             )}
-            {!isLoading && hasQuery && items?.length === 0 && (
+            {!isLoading && hasQuery && visibleItems.length === 0 && (
               <CommandEmpty>{emptyMessage}</CommandEmpty>
             )}
             <CommandGroup>
-              {items?.map((item) => {
+              {visibleItems.map((item) => {
                 const optionValue = getOptionValue(item)
                 const isSelected = value
                   ? getOptionValue(value) === optionValue

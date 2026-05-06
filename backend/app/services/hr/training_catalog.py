@@ -7,7 +7,7 @@ from uuid import UUID
 from fastapi import HTTPException, status
 from fastapi_pagination import Params
 from fastapi_pagination.ext.sqlalchemy import paginate
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import joinedload, selectinload
 
@@ -22,6 +22,7 @@ from app.database.models.enum import EnrollmentStatus
 from app.database.models.skill import Skill
 from app.database.models.training_catalog import TrainingCatalog, TrainingCatalogSkill
 from app.database.models.training_enrollment import TrainingEnrollment
+from app.database.models.user import User
 from app.schemas.auth import Claims
 from app.services.notification import NotificationService
 from app.schemas.notification import NotificationCreate
@@ -230,6 +231,7 @@ class TrainingCatalogManagementService:
         self,
         params: Params,
         status_filter: str | None = None,
+        search: str | None = None,
     ) -> PaginatedResponse[EnrollmentOut]:
         query = (
             select(TrainingEnrollment)
@@ -254,6 +256,19 @@ class TrainingCatalogManagementService:
             # Default: show PENDING_VERIFICATION
             query = query.where(
                 TrainingEnrollment.status == EnrollmentStatus.PENDING_VERIFICATION
+            )
+
+        if search:
+            pattern = f"%{search}%"
+            query = query.join(TrainingEnrollment.training_catalog).join(
+                TrainingEnrollment.collaborator
+            ).join(User, Collaborator.id == User.id).where(
+                or_(
+                    TrainingCatalog.title.ilike(pattern),
+                    User.first_name.ilike(pattern),
+                    User.last_name.ilike(pattern),
+                    User.email.ilike(pattern),
+                )
             )
 
         raw_page = await paginate(self.db, query, params=params)

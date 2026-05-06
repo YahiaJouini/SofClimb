@@ -2,6 +2,7 @@ import { useMemo } from "react"
 import { AlertCircle, Inbox } from "lucide-react"
 
 import { DataTable } from "@/components/ui/data-table"
+import { TableSearchInput } from "@/components/global/TableSearchInput"
 import { getColumns } from "./columns"
 
 import { useHRSkills } from "@/hooks/query/hr/useSkills"
@@ -12,6 +13,8 @@ import type { HRSkill } from "@/types/hr/skill"
 type Props = {
   params: SkillsFiltersType
   onPageChange: (page: number) => void
+  onPageSizeChange: (size: number) => void
+  onSearchChange: (search: string | null) => void
   onEdit: (skill: HRSkill) => void
   onDelete: (id: HRSkill["id"]) => void
 }
@@ -19,6 +22,8 @@ type Props = {
 export function SkillsContent({
   params,
   onPageChange,
+  onPageSizeChange,
+  onSearchChange,
   onEdit,
   onDelete,
 }: Props) {
@@ -50,11 +55,17 @@ export function SkillsContent({
         pageSize={data?.size ?? 10}
         pages={data?.pages ?? 0}
         onPageChange={onPageChange}
-        searchColumn="name"
-        searchPlaceholder="Search skills..."
+        onPageSizeChange={onPageSizeChange}
         enableRowSelection={false}
         initialColumnVisibility={{ updated_by: false }}
         isLoading={isLoading}
+        toolbarSlot={
+          <TableSearchInput
+            value={params.search}
+            onSearchChange={onSearchChange}
+            placeholder="Search skills..."
+          />
+        }
         emptyState={
           <div className="flex flex-1 flex-col items-center justify-center gap-3">
             <div className="bg-muted flex h-12 w-12 items-center justify-center rounded-full">

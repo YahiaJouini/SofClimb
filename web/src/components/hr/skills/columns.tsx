@@ -4,8 +4,6 @@ import {
   Pencil,
   Trash2,
   Lock,
-  ShieldCheck,
-  User,
 } from "lucide-react"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Button } from "@/components/ui/button"
@@ -87,12 +85,10 @@ export const getColumns = (
     header: "Author",
     cell: ({ row }) => {
       const { created_by, updated_by } = row.original
-      const isAdmin = created_by?.system_role === "ADMIN"
       const authorName = created_by
         ? `${created_by.first_name || ""} ${created_by.last_name || ""}`.trim() ||
           "Unknown User"
         : "Unknown User"
-      const creatorRole = created_by?.system_role ?? "UNKNOWN"
 
       return (
         <TableCell>
@@ -109,9 +105,7 @@ export const getColumns = (
                   </div>
                 </TooltipTrigger>
                 <TooltipContent>
-                  <p>
-                    Created by {authorName} ({creatorRole})
-                  </p>
+                  <p>Created by {authorName}</p>
                   {updated_by && (
                     <p className="text-muted-foreground mt-1 text-xs">
                       Last updated by {updated_by.first_name}{" "}
@@ -125,20 +119,6 @@ export const getColumns = (
             <div className="flex flex-col gap-1">
               <span className="text-sm leading-none font-medium">
                 {authorName}
-              </span>
-              <span
-                className={`inline-flex w-fit items-center gap-1 rounded px-1.5 py-0 text-[10px] font-medium uppercase ring-1 ring-inset ${
-                  isAdmin
-                    ? "bg-blue-50 text-blue-700 ring-blue-600/20 dark:bg-blue-500/10 dark:text-blue-400 dark:ring-blue-500/20"
-                    : "bg-muted text-muted-foreground ring-border"
-                }`}
-              >
-                {isAdmin ? (
-                  <ShieldCheck className="h-2.5 w-2.5" />
-                ) : (
-                  <User className="h-2.5 w-2.5" />
-                )}
-                {creatorRole}
               </span>
             </div>
           </div>
@@ -159,7 +139,6 @@ export const getColumns = (
         )
       }
 
-      const isAdmin = updated_by.system_role === "ADMIN"
       const authorName =
         `${updated_by.first_name || ""} ${updated_by.last_name || ""}`.trim() ||
         "Unknown User"
@@ -177,20 +156,6 @@ export const getColumns = (
             <div className="flex flex-col gap-1">
               <span className="text-sm leading-none font-medium">
                 {authorName}
-              </span>
-              <span
-                className={`inline-flex w-fit items-center gap-1 rounded px-1.5 py-0 text-[10px] font-medium uppercase ring-1 ring-inset ${
-                  isAdmin
-                    ? "bg-blue-50 text-blue-700 ring-blue-600/20 dark:bg-blue-500/10 dark:text-blue-400 dark:ring-blue-500/20"
-                    : "bg-muted text-muted-foreground ring-border"
-                }`}
-              >
-                {isAdmin ? (
-                  <ShieldCheck className="h-2.5 w-2.5" />
-                ) : (
-                  <User className="h-2.5 w-2.5" />
-                )}
-                {updated_by.system_role}
               </span>
             </div>
           </div>
