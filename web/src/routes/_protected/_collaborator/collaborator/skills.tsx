@@ -80,7 +80,10 @@ function CollaboratorSkillsPage() {
               categoryId={search.categoryId}
               page={search.page}
               size={search.size}
+              search={search.search}
               onPageChange={(page) => updateSearch({ page })}
+              onPageSizeChange={(size) => updateSearch({ size, page: 1 })}
+              onSearchChange={(value) => updateSearch({ search: value, page: 1 })}
               onResetCategory={() => updateSearch({ categoryId: null, page: 1 })}
             />
           ) : search.categoryId ? (

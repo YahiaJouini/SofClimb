@@ -46,6 +46,7 @@ export function AsyncSearchMultiSelect<T>({
 }: AsyncSearchMultiSelectProps<T>) {
   const [open, setOpen] = React.useState(false)
   const hasQuery = searchQuery.trim().length > 0
+  const visibleItems = hasQuery ? (items ?? []) : []
 
   const handleSelect = (item: T) => {
     const optionValue = getOptionValue(item)
@@ -106,7 +107,10 @@ export function AsyncSearchMultiSelect<T>({
               disabled={disabled}
             />
           </div>
-          <CommandList className="max-h-64 overflow-x-hidden overflow-y-auto">
+          <CommandList
+            className="max-h-64 overflow-x-hidden overflow-y-auto"
+            onWheel={(event) => event.stopPropagation()}
+          >
             {isLoading && (
               <div className="flex items-center justify-center py-6">
                 <Loader2 className="text-muted-foreground h-5 w-5 animate-spin" />
@@ -118,11 +122,11 @@ export function AsyncSearchMultiSelect<T>({
                 <span>Search to see results.</span>
               </div>
             )}
-            {!isLoading && hasQuery && items?.length === 0 && (
+            {!isLoading && hasQuery && visibleItems.length === 0 && (
               <CommandEmpty>{emptyMessage}</CommandEmpty>
             )}
             <CommandGroup>
-              {items?.map((item) => {
+              {visibleItems.map((item) => {
                 const optionValue = getOptionValue(item)
                 const isSelected = values.some(
                   (v) => getOptionValue(v) === optionValue,

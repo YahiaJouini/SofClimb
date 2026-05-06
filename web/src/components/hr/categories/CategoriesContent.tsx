@@ -2,6 +2,7 @@ import { useMemo } from "react"
 import { AlertCircle, Inbox } from "lucide-react"
 
 import { DataTable } from "@/components/ui/data-table"
+import { TableSearchInput } from "@/components/global/TableSearchInput"
 import { getColumns } from "./columns"
 
 import { useHRCategories } from "@/hooks/query/hr/useCategories"
@@ -11,6 +12,8 @@ import type { FiltersType } from "@/schema/filters"
 type Props = {
   params: FiltersType
   onPageChange: (page: number) => void
+  onPageSizeChange: (size: number) => void
+  onSearchChange: (search: string | null) => void
   onEdit: (category: HRCategory) => void
   onDelete: (id: HRCategory["id"]) => void
 }
@@ -18,6 +21,8 @@ type Props = {
 export function CategoriesContent({
   params,
   onPageChange,
+  onPageSizeChange,
+  onSearchChange,
   onEdit,
   onDelete,
 }: Props) {
@@ -46,10 +51,16 @@ export function CategoriesContent({
         pageSize={data?.size ?? 10}
         pages={data?.pages ?? 0}
         onPageChange={onPageChange}
-        searchColumn="name"
-        searchPlaceholder="Search categories..."
+        onPageSizeChange={onPageSizeChange}
         enableRowSelection={true}
         isLoading={isLoading}
+        toolbarSlot={
+          <TableSearchInput
+            value={params.search}
+            onSearchChange={onSearchChange}
+            placeholder="Search categories..."
+          />
+        }
         emptyState={
           <div className="flex flex-1 flex-col items-center justify-center gap-3">
             <div className="bg-muted flex h-12 w-12 items-center justify-center rounded-full">

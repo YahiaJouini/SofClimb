@@ -2,6 +2,7 @@ import { useMemo } from "react"
 import { InfoCircle, ArchiveBook } from "iconsax-react"
 
 import { DataTable } from "@/components/ui/data-table"
+import { TableSearchInput } from "@/components/global/TableSearchInput"
 import { getEnrollmentColumns } from "./enrollment-columns"
 
 import { useMyEnrollments } from "@/hooks/query/collaborator/useTrainingCatalog"
@@ -11,7 +12,10 @@ type Props = {
   page: number
   size: number
   status: string | null
+  search: string | null
   onPageChange: (page: number) => void
+  onPageSizeChange: (size: number) => void
+  onSearchChange: (search: string | null) => void
   onSubmit: (enrollment: MyEnrollment) => void
   onCancel: (enrollment: MyEnrollment) => void
   onResubmit: (enrollment: MyEnrollment) => void
@@ -22,7 +26,10 @@ export function MyEnrollmentsContent({
   page,
   size,
   status,
+  search,
   onPageChange,
+  onPageSizeChange,
+  onSearchChange,
   onSubmit,
   onCancel,
   onResubmit,
@@ -32,6 +39,7 @@ export function MyEnrollmentsContent({
     page,
     size,
     status,
+    search,
   })
 
   const columns = useMemo(
@@ -61,8 +69,19 @@ export function MyEnrollmentsContent({
           pages={data?.pages || 1}
           isLoading={isLoading}
           onPageChange={onPageChange}
+          onPageSizeChange={onPageSizeChange}
           enableRowSelection={false}
-          toolbarSlot={toolbarSlot}
+          toolbarSlot={
+            <div className="flex w-full items-center justify-between gap-3">
+              <TableSearchInput
+                value={search}
+                onSearchChange={onSearchChange}
+                placeholder="Search enrolled trainings..."
+                className="relative w-full max-w-md"
+              />
+              {toolbarSlot}
+            </div>
+          }
           emptyState={
             <div className="flex flex-col items-center justify-center py-6 gap-3">
               <div className="bg-muted flex h-14 w-14 items-center justify-center rounded-2xl">

@@ -3,6 +3,7 @@ import {
   Outlet,
   useChildMatches,
 } from "@tanstack/react-router"
+import { useCallback } from "react"
 import { filtersSchema, type FiltersType } from "@/schema/filters"
 import { ProjectsContent } from "@/components/hr/projects/ProjectsContent"
 
@@ -18,12 +19,15 @@ function ProjectsRoute() {
 
   const isRoot = matches.length === 0
 
-  const handleSearchChange = (patch: Partial<FiltersType>) => {
-    navigate({
-      search: (prev: FiltersType) => ({ ...prev, ...patch }),
-      replace: true,
-    })
-  }
+  const handleSearchChange = useCallback(
+    (patch: Partial<FiltersType>) => {
+      navigate({
+        search: (prev: FiltersType) => ({ ...prev, ...patch }),
+        replace: true,
+      })
+    },
+    [navigate],
+  )
 
   if (!isRoot) {
     return <Outlet />

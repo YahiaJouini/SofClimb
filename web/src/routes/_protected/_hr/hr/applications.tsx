@@ -1,10 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { StaffingFunnelContent } from "@/components/hr/applications/StaffingFunnelContent"
+import { filtersSchema } from "@/schema/filters"
 
 export const Route = createFileRoute("/_protected/_hr/hr/applications")({
+  validateSearch: (search) => filtersSchema.parse(search),
   component: StaffingFunnelRoute,
 })
 
 function StaffingFunnelRoute() {
-  return <StaffingFunnelContent />
+  const search = Route.useSearch()
+  return (
+    <StaffingFunnelContent
+      page={search.page}
+      size={search.size}
+      search={search.search}
+    />
+  )
 }

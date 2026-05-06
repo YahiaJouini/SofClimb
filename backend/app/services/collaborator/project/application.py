@@ -4,7 +4,7 @@ from __future__ import annotations
 from fastapi import HTTPException, status
 from fastapi_pagination import Params
 from fastapi_pagination.ext.sqlalchemy import paginate
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import joinedload
 
 from app.database.models.application import ProjectApplication
@@ -171,6 +171,7 @@ class CollaboratorApplicationService(CollaboratorProjectBaseService):
         self,
         params: Params,
         claims: Claims,
+        q: str | None = None,
     ) -> PaginatedResponse[MyApplicationOut]:
         """Paginated list of the current collaborator's applications."""
 
@@ -185,6 +186,15 @@ class CollaboratorApplicationService(CollaboratorProjectBaseService):
             .where(ProjectApplication.collaborator_id == claims.user_id)
             .order_by(ProjectApplication.applied_at.desc())
         )
+
+        if q:
+            pattern = f"%{q}%"
+            stmt = stmt.join(ProjectApplication.project_role).join(ProjectRole.project).where(
+                or_(
+                    ProjectRole.title.ilike(pattern),
+                    Project.name.ilike(pattern),
+                )
+            )
 
         raw_page = await paginate(self.db, query=stmt, params=params)
 

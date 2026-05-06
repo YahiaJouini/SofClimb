@@ -122,7 +122,9 @@ class CollaboratorManagementService:
             )
 
         user = collab.user
-        manager_out = ManagerOut.model_validate(collab.manager)
+        manager_out = (
+            ManagerOut.model_validate(collab.manager) if collab.manager else None
+        )
         contact_info = collab.contact_info
 
         mapped_skills = [

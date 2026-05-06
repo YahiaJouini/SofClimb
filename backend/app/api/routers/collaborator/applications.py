@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 from fastapi_pagination import Params
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -52,8 +52,9 @@ async def withdraw_application(
 )
 async def list_my_applications(
     params: Params = Depends(),
+    q: str | None = Query(None),
     claims: Claims = Depends(require_auth()),
     service: CollaboratorApplicationService = Depends(get_application_service),
 ):
-    applications = await service.list_my_applications(params=params, claims=claims)
+    applications = await service.list_my_applications(params=params, claims=claims, q=q)
     return ResponseSchema(data=applications, message="Applications retrieved")

@@ -27,11 +27,17 @@ async def get_collaborator_skills_service(
 @router.get("", response_model=ResponseSchema[PaginatedResponse[CollaboratorSkillOut]])
 async def get_my_skills(
     category_id: int | None = None,
+    search: str | None = None,
     params: Params = Depends(),
     claims: Claims = Depends(require_auth()),
     service: CollaboratorSkillsService = Depends(get_collaborator_skills_service),
 ):
-    skills = await service.get_skills(claims.user_id, params=params, category_id=category_id)
+    skills = await service.get_skills(
+        claims.user_id,
+        params=params,
+        category_id=category_id,
+        search=search,
+    )
     return ResponseSchema(data=skills, message="Skills retrieved successfully")
 
 

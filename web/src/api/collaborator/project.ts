@@ -69,10 +69,16 @@ export const withdrawApplication = async (
 export const getMyApplications = async (params: {
   page?: number
   size?: number
+  search?: string | null
 }): Promise<Paginated<MyApplication>> => {
+  const queryParams = {
+    page: params.page,
+    size: params.size,
+    q: params.search ?? undefined,
+  }
   const { data } = await apiClient.get<ApiResponse<Paginated<MyApplication>>>(
     "/collaborator/projects/applications",
-    { params },
+    { params: queryParams },
   )
   return extractData(data)
 }

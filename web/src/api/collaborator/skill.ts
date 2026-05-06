@@ -22,6 +22,7 @@ export const collaboratorSkillKeys: QueryKeyFactory<number> = {
 
 export type MySkillsParams = PaginationParams & {
   category_id?: number | null
+  search?: string | null
 }
 
 export const getMySkills = async (

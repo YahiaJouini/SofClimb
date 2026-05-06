@@ -2,6 +2,14 @@ import { TABLE_PAGE_SIZE, SKILL_GRID_PAGE_SIZE } from "@/config/constants"
 import type { Category } from "@/types/category"
 import { z } from "zod"
 
+/** Normalizes URL/query garbage like `search=null` into real null. */
+const searchParamSchema = z.preprocess((val) => {
+  if (val === null || val === undefined) return null
+  const s = String(val).trim()
+  if (s === "" || s === "null" || s === "undefined") return null
+  return s
+}, z.string().nullable())
+
 export const paginationSchema = z.object({
   page: z.coerce.number().catch(1).default(1),
   size: z.coerce.number().catch(TABLE_PAGE_SIZE).default(TABLE_PAGE_SIZE),
@@ -11,7 +19,7 @@ export const paginationSchema = z.object({
 }>
 
 export const filtersSchema = paginationSchema.extend({
-  search: z.coerce.string().nullable().default(null),
+  search: searchParamSchema.default(null),
 }) satisfies z.ZodType<{
   page: number
   size: number
@@ -50,7 +58,7 @@ export type TrainingCatalogFiltersType = z.infer<
 >
 
 export const catalogBrowseFiltersSchema = paginationSchema.extend({
-  search: z.coerce.string().nullable().default(null),
+  search: searchParamSchema.default(null),
   categoryId: z.coerce.number().min(1).nullable().default(null),
   skill_id: z.coerce.number().min(1).nullable().default(null),
   training_type: z.string().nullable().default(null),
@@ -67,6 +75,7 @@ export type CatalogBrowseFiltersType = z.infer<
 
 export const verificationFiltersSchema = paginationSchema.extend({
   status: z.string().nullable().default(null),
+  search: searchParamSchema.default(null),
 })
 
 export type VerificationFiltersType = z.infer<
