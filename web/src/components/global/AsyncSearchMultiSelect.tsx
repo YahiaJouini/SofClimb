@@ -27,6 +27,7 @@ interface AsyncSearchMultiSelectProps<T> {
   placeholder?: string
   emptyMessage?: string
   className?: string
+  disabled?: boolean
 }
 
 export function AsyncSearchMultiSelect<T>({
@@ -41,6 +42,7 @@ export function AsyncSearchMultiSelect<T>({
   placeholder = "Select items...",
   emptyMessage = "No results found.",
   className,
+  disabled = false,
 }: AsyncSearchMultiSelectProps<T>) {
   const [open, setOpen] = React.useState(false)
   const hasQuery = searchQuery.trim().length > 0
@@ -63,6 +65,7 @@ export function AsyncSearchMultiSelect<T>({
           variant="outline"
           role="combobox"
           aria-expanded={open}
+          disabled={disabled}
           className={cn(
             "h-auto min-h-10 w-full justify-between py-2",
             className,
@@ -100,6 +103,7 @@ export function AsyncSearchMultiSelect<T>({
               placeholder="Type to search..."
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
+              disabled={disabled}
             />
           </div>
           <CommandList className="max-h-64 overflow-x-hidden overflow-y-auto">
@@ -108,7 +112,7 @@ export function AsyncSearchMultiSelect<T>({
                 <Loader2 className="text-muted-foreground h-5 w-5 animate-spin" />
               </div>
             )}
-            {!isLoading && !hasQuery && (
+            {!isLoading && !hasQuery && !disabled && (
               <div className="text-muted-foreground flex flex-col items-center justify-center gap-2 px-4 py-10 text-center text-sm">
                 <Search className="size-5 opacity-60" />
                 <span>Search to see results.</span>
@@ -128,7 +132,10 @@ export function AsyncSearchMultiSelect<T>({
                   <CommandItem
                     key={optionValue}
                     value={optionValue}
-                    onSelect={() => handleSelect(item)}
+                    onSelect={() => {
+                      if (disabled) return
+                      handleSelect(item)
+                    }}
                     className="cursor-pointer"
                   >
                     <Check

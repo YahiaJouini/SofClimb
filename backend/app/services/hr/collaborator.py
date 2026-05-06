@@ -55,6 +55,38 @@ class CollaboratorManagementService:
 
         stmt = stmt.order_by(User.first_name.asc())
 
+        # UX requirement: when searching (q provided), disregard pagination and return all matches.
+        # We still return the same PaginatedResponse shape to keep frontend types stable.
+        if query:
+            result = await self.db.execute(stmt)
+            collaborators = result.unique().scalars().all()
+
+            items: list[CollaboratorTinyOut] = []
+            for collab in collaborators:
+                user = collab.user
+                position_title = (
+                    collab.current_position.title if collab.current_position else None
+                )
+                items.append(
+                    CollaboratorTinyOut(
+                        id=collab.id,
+                        first_name=user.first_name,
+                        last_name=user.last_name,
+                        image_url=user.image_url,
+                        email=user.email,
+                        current_position_title=position_title,
+                    )
+                )
+
+            total = len(items)
+            return PaginatedResponse[CollaboratorTinyOut](
+                items=items,
+                total=total,
+                page=1,
+                size=total,
+                pages=1,
+            )
+
         raw_page = await paginate(self.db, stmt, params=params)
         return self._map_to_strict_page(raw_page)
 

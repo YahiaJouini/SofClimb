@@ -140,22 +140,24 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
       section: "Training & Development",
     },
     {
-      label: "Projects",
+      label: "Project Staffing",
       href: "/hr/projects",
-      icon: FolderOpen,
-      section: "Staffing",
-    },
-    {
-      label: "Staffing Funnel",
-      href: "/hr/applications",
       icon: Layer,
       section: "Staffing",
-    },
-    {
-      label: "AI Recommendations",
-      href: "/under-construction",
-      icon: Lamp,
-      section: "Staffing",
+      children: [
+        {
+          label: "Projects",
+          href: "/hr/projects",
+        },
+        {
+          label: "Talent Pipeline",
+          href: "/hr/applications",
+        },
+        {
+          label: "AI Recommendations",
+          href: "/under-construction",
+        },
+      ],
     },
     {
       label: "Settings",

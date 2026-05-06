@@ -118,7 +118,7 @@ export default function CategorySidebar({
       className={cn(
         "bg-sidebar flex h-full flex-col overflow-hidden transition-all duration-200",
         disabled &&
-        "pointer-events-none opacity-50 grayscale-[0.5] select-none",
+          "pointer-events-none opacity-50 grayscale-[0.5] select-none",
       )}
     >
       <div className="border-border bg-background z-10 flex h-14 shrink-0 items-center border-b px-4">
@@ -222,6 +222,7 @@ function SidebarItem({
     <button
       onClick={onClick}
       title={label}
+      type="button"
       className={cn(
         "group flex w-full items-center justify-between gap-2 rounded-md px-3 py-2 text-sm transition-colors outline-none",
         isSelected
@@ -233,9 +234,19 @@ function SidebarItem({
     >
       <div className="flex min-w-0 flex-1 items-center gap-3">
         {isLeaf ? (
-          <Hash className={cn("h-4 w-4 shrink-0", isSelected ? "opacity-100 text-primary" : "opacity-40")} />
+          <Hash
+            className={cn(
+              "h-4 w-4 shrink-0",
+              isSelected ? "text-primary opacity-100" : "opacity-40",
+            )}
+          />
         ) : (
-          <Folder className={cn("h-4 w-4 shrink-0", isSelected ? "opacity-100 text-primary" : "opacity-50")} />
+          <Folder
+            className={cn(
+              "h-4 w-4 shrink-0",
+              isSelected ? "text-primary opacity-100" : "opacity-50",
+            )}
+          />
         )}
         <span className="truncate">{label}</span>
       </div>
