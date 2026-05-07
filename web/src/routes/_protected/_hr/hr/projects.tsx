@@ -8,6 +8,7 @@ import { filtersSchema, type FiltersType } from "@/schema/filters"
 import { ProjectsContent } from "@/components/hr/projects/ProjectsContent"
 
 export const Route = createFileRoute("/_protected/_hr/hr/projects")({
+  staticData: { title: "Project Registry" },
   validateSearch: (search) => filtersSchema.parse(search),
   component: ProjectsRoute,
 })

@@ -14,6 +14,7 @@ import axios from "axios"
 import { User as UserIcon } from "lucide-react"
 
 export const Route = createFileRoute("/_auth/onboarding")({
+  staticData: { title: "Welcome Aboard" },
   beforeLoad: () => {
     const { accessToken, user } = useAuthStore.getState()
     if (!accessToken) {

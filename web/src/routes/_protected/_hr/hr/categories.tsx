@@ -14,6 +14,7 @@ import { CategoryDialog } from "@/components/hr/categories/CategoryDialog"
 import type { HRCategory } from "@/types/hr/category"
 
 export const Route = createFileRoute("/_protected/_hr/hr/categories")({
+  staticData: { title: "Categories" },
   validateSearch: (search) => filtersSchema.parse(search),
   component: CategoriesPage,
 })

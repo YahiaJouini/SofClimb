@@ -14,6 +14,7 @@ import axios from "axios"
 import Verification from "@/components/auth/Verification"
 
 export const Route = createFileRoute("/_auth/sign-in")({
+  staticData: { title: "Sign In" },
   component: SignIn,
 })
 
