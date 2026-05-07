@@ -66,3 +66,25 @@ export const updateCvPrivacy = async (is_cv_public: boolean): Promise<Cv> => {
   )
   return extractData(res.data)
 }
+
+// ── CV Analysis ───────────────────────────────────────────────────────────────
+
+import type { CVAnalysis } from "@/types/cv-analysis"
+
+/**
+ * POST /api/v1/collaborator/profile/cv/analyze
+ *
+ * Sends a PDF file to the backend analysis pipeline and returns
+ * structured CV data. The file is processed entirely in-memory
+ * on the server — nothing is persisted by this call.
+ */
+export const analyseCv = async (file: File): Promise<CVAnalysis> => {
+  const formData = new FormData()
+  formData.append("file", file)
+  const res = await apiClient.post<ApiResponse<CVAnalysis>>(
+    "/collaborator/profile/cv/analyze",
+    formData,
+  )
+  return extractData(res.data)
+}
+

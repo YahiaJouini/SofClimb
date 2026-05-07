@@ -46,7 +46,6 @@ export function CvCard({ collaborator }: CvCardProps) {
       toast.error("Failed to upload CV", { id: toastId })
     }
 
-    // Reset input so same file can be re-selected
     if (fileRef.current) fileRef.current.value = ""
   }
 
@@ -72,7 +71,6 @@ export function CvCard({ collaborator }: CvCardProps) {
     }
   }
 
-  // Extract filename from cv_url (e.g. "/files/uid/documents/abc.pdf" → "abc.pdf")
   const cvFilename = collaborator.cv_url
     ? (collaborator.cv_url.split("/").pop() ?? "CV")
     : null
@@ -105,11 +103,7 @@ export function CvCard({ collaborator }: CvCardProps) {
               onClick={() => fileRef.current?.click()}
               title="Replace CV"
             >
-              <DocumentUpload
-                size="18"
-                variant="Outline"
-                color="currentColor"
-              />
+              <DocumentUpload size="18" variant="Outline" color="currentColor" />
             </Button>
             <Button
               variant="ghost"
@@ -141,7 +135,6 @@ export function CvCard({ collaborator }: CvCardProps) {
         </div>
       )}
 
-      {/* Privacy badge (always visible) */}
       <div className="flex items-center justify-end">
         <Badge
           variant={collaborator.is_cv_public ? "default" : "secondary"}
@@ -157,7 +150,6 @@ export function CvCard({ collaborator }: CvCardProps) {
         </Badge>
       </div>
 
-      {/* Hidden file input */}
       <input
         ref={fileRef}
         type="file"
@@ -166,7 +158,6 @@ export function CvCard({ collaborator }: CvCardProps) {
         className="hidden"
       />
 
-      {/* Delete confirmation */}
       <ConfirmDialog
         open={deleteOpen}
         onOpenChange={setDeleteOpen}

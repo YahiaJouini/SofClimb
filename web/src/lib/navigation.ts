@@ -61,7 +61,7 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
     },
     {
       label: "My CV",
-      href: "/under-construction",
+      href: "/collaborator/my-cv",
       icon: DocumentText,
       section: "Profile",
     },
@@ -73,7 +73,7 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
     },
     {
       label: "AI Insights",
-      href: "/under-construction",
+      href: "/collaborator/ai-insights",
       icon: Lamp,
       section: "AI & Projects",
     },

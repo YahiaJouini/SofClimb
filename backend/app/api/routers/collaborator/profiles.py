@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, UploadFile, File
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.dependencies.auth import require_auth
+from app.core.config import settings
 from app.database.database import get_session
 from app.schemas.auth import Claims
 from app.schemas.collaborator.collaborator import (
@@ -11,7 +12,9 @@ from app.schemas.collaborator.collaborator import (
     CvOut,
     UpdateCvPrivacyRequest,
 )
+from app.schemas.collaborator.cv_analysis import CVAnalysisOut
 from app.schemas.response import ResponseSchema
+from app.services.collaborator.cv_analysis import CVAnalysisService
 from app.services.collaborator.profile import CollaboratorProfileService
 
 router = APIRouter()
@@ -80,3 +83,35 @@ async def update_cv_privacy(
 ):
     cv = await service.update_cv_privacy(claims.user_id, payload.is_cv_public)
     return ResponseSchema(data=cv, message="CV privacy updated successfully")
+
+
+def _get_cv_analysis_service() -> CVAnalysisService:
+    """Dependency: build CVAnalysisService from application settings."""
+    if not settings.GROQ_API_KEY:
+        from fastapi import HTTPException, status
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="CV analysis is not configured (missing GROQ_API_KEY).",
+        )
+    return CVAnalysisService(
+        groq_api_key=settings.GROQ_API_KEY,
+        model=settings.GROQ_MODEL,
+        max_size_mb=settings.CV_MAX_SIZE_MB,
+    )
+
+
+@router.post("/cv/analyze", response_model=ResponseSchema[CVAnalysisOut])
+async def analyze_cv(
+    file: UploadFile = File(..., description="PDF CV file to analyse"),
+    claims: Claims = Depends(require_auth()),
+    service: CVAnalysisService = Depends(_get_cv_analysis_service),
+):
+    """
+    Analyse an uploaded PDF CV and return structured data.
+
+    The file is processed entirely in-memory — nothing is persisted.
+    The caller receives a JSON object with extracted name, contact details,
+    skills, experience, education, and a profile completeness score.
+    """
+    result = await service.analyse(file)
+    return ResponseSchema(data=result, message="CV analysed successfully")

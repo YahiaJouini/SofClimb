@@ -13,6 +13,7 @@ from .work_experiences import router as work_experience_router
 from .marketplace import router as marketplace_router
 from .applications import router as applications_router
 from .training_catalog import router as training_catalog_router
+from .job_recommendations import router as job_recommendations_router
 
 router = APIRouter(
     dependencies=[Depends(require_auth(SystemRole.COLLABORATOR))],
@@ -54,4 +55,12 @@ router.include_router(
     prefix="/training-catalog",
     tags=["Collaborator Training Catalog"],
 )
+
+# --- AI Job Recommendations ---
+router.include_router(
+    job_recommendations_router,
+    prefix="/jobs",
+    tags=["Collaborator Job Recommendations"],
+)
+
 

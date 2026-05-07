@@ -6,6 +6,7 @@ import {
   uploadCv,
   deleteCv,
   updateCvPrivacy,
+  analyseCv,
 } from "@/api/collaborator/profile"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
@@ -65,3 +66,9 @@ export function useUpdateCvPrivacy() {
     },
   })
 }
+
+/** Stateless mutation — analysis results are not persisted, no cache invalidation needed. */
+export function useAnalyseCv() {
+  return useMutation({ mutationFn: analyseCv })
+}
+

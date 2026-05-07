@@ -7,6 +7,22 @@ from app.schemas.collaborator.collaborator import CollaboratorTinyOut
 from app.schemas.skill import SkillTinyOut
 
 
+class ProjectRoleOut(BaseModel):
+    id: int
+    title: str
+    description: str | None
+    skills: list[SkillTinyOut]
+    status: ProjectNeedStatus
+    is_published: bool
+    hours_per_week: int
+    start_date: date
+    end_date: date | None
+    assigned_collaborator: CollaboratorTinyOut | None = None
+    applications_count: int = 0
+
+    model_config = ConfigDict(from_attributes=True)
+
+
 class ProjectOut(BaseModel):
     id: uuid.UUID
     name: str
@@ -32,22 +48,6 @@ class ProjectDetailOut(BaseModel):
     lead: CollaboratorTinyOut
     roles: list[ProjectRoleOut]
     created_at: datetime
-
-    model_config = ConfigDict(from_attributes=True)
-
-
-class ProjectRoleOut(BaseModel):
-    id: int
-    title: str
-    description: str | None
-    skills: list[SkillTinyOut]
-    status: ProjectNeedStatus
-    is_published: bool
-    hours_per_week: int
-    start_date: date
-    end_date: date | None
-    assigned_collaborator: CollaboratorTinyOut | None = None
-    applications_count: int = 0
 
     model_config = ConfigDict(from_attributes=True)
 

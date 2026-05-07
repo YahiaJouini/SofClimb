@@ -34,6 +34,8 @@ import { Route as ProtectedCollaboratorCollaboratorSkillsRouteImport } from './r
 import { Route as ProtectedCollaboratorCollaboratorProjectsRouteImport } from './routes/_protected/_collaborator/collaborator/projects'
 import { Route as ProtectedCollaboratorCollaboratorProfileRouteImport } from './routes/_protected/_collaborator/collaborator/profile'
 import { Route as ProtectedCollaboratorCollaboratorOverviewRouteImport } from './routes/_protected/_collaborator/collaborator/overview'
+import { Route as ProtectedCollaboratorCollaboratorMyCvRouteImport } from './routes/_protected/_collaborator/collaborator/my-cv'
+import { Route as ProtectedCollaboratorCollaboratorAiInsightsRouteImport } from './routes/_protected/_collaborator/collaborator/ai-insights'
 import { Route as ProtectedHrHrTrainingsVerificationRouteImport } from './routes/_protected/_hr/hr/trainings.verification'
 import { Route as ProtectedCollaboratorCollaboratorProjectsApplicationsRouteImport } from './routes/_protected/_collaborator/collaborator/projects.applications'
 import { Route as ProtectedHrHrProjectsDetailsProjectIdRouteImport } from './routes/_protected/_hr/hr/projects.details.$projectId'
@@ -168,6 +170,18 @@ const ProtectedCollaboratorCollaboratorOverviewRoute =
     path: '/collaborator/overview',
     getParentRoute: () => ProtectedCollaboratorRoute,
   } as any)
+const ProtectedCollaboratorCollaboratorMyCvRoute =
+  ProtectedCollaboratorCollaboratorMyCvRouteImport.update({
+    id: '/collaborator/my-cv',
+    path: '/collaborator/my-cv',
+    getParentRoute: () => ProtectedCollaboratorRoute,
+  } as any)
+const ProtectedCollaboratorCollaboratorAiInsightsRoute =
+  ProtectedCollaboratorCollaboratorAiInsightsRouteImport.update({
+    id: '/collaborator/ai-insights',
+    path: '/collaborator/ai-insights',
+    getParentRoute: () => ProtectedCollaboratorRoute,
+  } as any)
 const ProtectedHrHrTrainingsVerificationRoute =
   ProtectedHrHrTrainingsVerificationRouteImport.update({
     id: '/hr/trainings/verification',
@@ -200,6 +214,8 @@ export interface FileRoutesByFullPath {
   '/sign-in': typeof AuthSignInRoute
   '/notifications': typeof ProtectedNotificationsRoute
   '/under-construction': typeof ProtectedUnderConstructionRoute
+  '/collaborator/ai-insights': typeof ProtectedCollaboratorCollaboratorAiInsightsRoute
+  '/collaborator/my-cv': typeof ProtectedCollaboratorCollaboratorMyCvRoute
   '/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
   '/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
   '/collaborator/projects': typeof ProtectedCollaboratorCollaboratorProjectsRouteWithChildren
@@ -226,6 +242,8 @@ export interface FileRoutesByTo {
   '/sign-in': typeof AuthSignInRoute
   '/notifications': typeof ProtectedNotificationsRoute
   '/under-construction': typeof ProtectedUnderConstructionRoute
+  '/collaborator/ai-insights': typeof ProtectedCollaboratorCollaboratorAiInsightsRoute
+  '/collaborator/my-cv': typeof ProtectedCollaboratorCollaboratorMyCvRoute
   '/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
   '/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
   '/collaborator/projects': typeof ProtectedCollaboratorCollaboratorProjectsRouteWithChildren
@@ -258,6 +276,8 @@ export interface FileRoutesById {
   '/_protected/_hr': typeof ProtectedHrRouteWithChildren
   '/_protected/notifications': typeof ProtectedNotificationsRoute
   '/_protected/under-construction': typeof ProtectedUnderConstructionRoute
+  '/_protected/_collaborator/collaborator/ai-insights': typeof ProtectedCollaboratorCollaboratorAiInsightsRoute
+  '/_protected/_collaborator/collaborator/my-cv': typeof ProtectedCollaboratorCollaboratorMyCvRoute
   '/_protected/_collaborator/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
   '/_protected/_collaborator/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
   '/_protected/_collaborator/collaborator/projects': typeof ProtectedCollaboratorCollaboratorProjectsRouteWithChildren
@@ -286,6 +306,8 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/notifications'
     | '/under-construction'
+    | '/collaborator/ai-insights'
+    | '/collaborator/my-cv'
     | '/collaborator/overview'
     | '/collaborator/profile'
     | '/collaborator/projects'
@@ -312,6 +334,8 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/notifications'
     | '/under-construction'
+    | '/collaborator/ai-insights'
+    | '/collaborator/my-cv'
     | '/collaborator/overview'
     | '/collaborator/profile'
     | '/collaborator/projects'
@@ -343,6 +367,8 @@ export interface FileRouteTypes {
     | '/_protected/_hr'
     | '/_protected/notifications'
     | '/_protected/under-construction'
+    | '/_protected/_collaborator/collaborator/ai-insights'
+    | '/_protected/_collaborator/collaborator/my-cv'
     | '/_protected/_collaborator/collaborator/overview'
     | '/_protected/_collaborator/collaborator/profile'
     | '/_protected/_collaborator/collaborator/projects'
@@ -547,6 +573,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedCollaboratorCollaboratorOverviewRouteImport
       parentRoute: typeof ProtectedCollaboratorRoute
     }
+    '/_protected/_collaborator/collaborator/my-cv': {
+      id: '/_protected/_collaborator/collaborator/my-cv'
+      path: '/collaborator/my-cv'
+      fullPath: '/collaborator/my-cv'
+      preLoaderRoute: typeof ProtectedCollaboratorCollaboratorMyCvRouteImport
+      parentRoute: typeof ProtectedCollaboratorRoute
+    }
+    '/_protected/_collaborator/collaborator/ai-insights': {
+      id: '/_protected/_collaborator/collaborator/ai-insights'
+      path: '/collaborator/ai-insights'
+      fullPath: '/collaborator/ai-insights'
+      preLoaderRoute: typeof ProtectedCollaboratorCollaboratorAiInsightsRouteImport
+      parentRoute: typeof ProtectedCollaboratorRoute
+    }
     '/_protected/_hr/hr/trainings/verification': {
       id: '/_protected/_hr/hr/trainings/verification'
       path: '/hr/trainings/verification'
@@ -621,6 +661,8 @@ const ProtectedCollaboratorCollaboratorProjectsRouteWithChildren =
   )
 
 interface ProtectedCollaboratorRouteChildren {
+  ProtectedCollaboratorCollaboratorAiInsightsRoute: typeof ProtectedCollaboratorCollaboratorAiInsightsRoute
+  ProtectedCollaboratorCollaboratorMyCvRoute: typeof ProtectedCollaboratorCollaboratorMyCvRoute
   ProtectedCollaboratorCollaboratorOverviewRoute: typeof ProtectedCollaboratorCollaboratorOverviewRoute
   ProtectedCollaboratorCollaboratorProfileRoute: typeof ProtectedCollaboratorCollaboratorProfileRoute
   ProtectedCollaboratorCollaboratorProjectsRoute: typeof ProtectedCollaboratorCollaboratorProjectsRouteWithChildren
@@ -629,6 +671,10 @@ interface ProtectedCollaboratorRouteChildren {
 }
 
 const ProtectedCollaboratorRouteChildren: ProtectedCollaboratorRouteChildren = {
+  ProtectedCollaboratorCollaboratorAiInsightsRoute:
+    ProtectedCollaboratorCollaboratorAiInsightsRoute,
+  ProtectedCollaboratorCollaboratorMyCvRoute:
+    ProtectedCollaboratorCollaboratorMyCvRoute,
   ProtectedCollaboratorCollaboratorOverviewRoute:
     ProtectedCollaboratorCollaboratorOverviewRoute,
   ProtectedCollaboratorCollaboratorProfileRoute:

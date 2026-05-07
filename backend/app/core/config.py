@@ -45,6 +45,12 @@ class Settings(BaseSettings):
     EMAIL_PASS: str
     OTP_EXPIRY_MINUTES: int = 5
 
+    # ── CV Analysis Pipeline (Groq LLM) ───────────────────────────────────────
+    # Obtain a free key at https://console.groq.com (no credit card required)
+    GROQ_API_KEY: str | None = None
+    GROQ_MODEL: str = "llama-3.3-70b-versatile"
+    CV_MAX_SIZE_MB: int = 10
+
     model_config = SettingsConfigDict(
         env_file=".env", case_sensitive=True, extra="ignore"
     )
