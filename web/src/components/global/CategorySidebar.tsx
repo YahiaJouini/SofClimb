@@ -18,6 +18,7 @@ type Props = {
   onSelect: (item: CategoryTree | null) => void
   selectedId: CategoryTree["id"] | null
   disabled?: boolean
+  showCount?: boolean
 }
 
 const getAggregatedCount = (node: CategoryTree): number => {
@@ -34,9 +35,9 @@ export default function CategorySidebar({
   selectedId,
   onSelect,
   disabled = false,
+  showCount = false,
 }: Props) {
-  const { data: items, isLoading } = useCategories({ count: true })
-
+  const { data: items, isLoading } = useCategories({ count: showCount })
   const [stack, setStack] = useState<CategoryTree[]>([])
   const [direction, setDirection] = useState<1 | -1>(1)
 
@@ -51,7 +52,6 @@ export default function CategorySidebar({
 
     if (selectedId) {
       const path = findPathToNode(items, selectedId)
-
       if (path) {
         const newStack = path.filter(
           (node) => node.subcategories && node.subcategories.length > 0,
@@ -65,7 +65,6 @@ export default function CategorySidebar({
             setDirection(newStack.length < prev.length ? -1 : 1)
             return newStack
           }
-
           return prev
         })
       }
@@ -122,7 +121,7 @@ export default function CategorySidebar({
           "pointer-events-none opacity-50 grayscale-[0.5] select-none",
       )}
     >
-      {/* ── Header ──────────────────────────────────────────────────────── */}
+      {/* Header */}
       <div className="border-border bg-background z-10 flex h-14 shrink-0 items-center justify-between border-b px-4 shadow-sm">
         {currentParent ? (
           <button
@@ -143,7 +142,7 @@ export default function CategorySidebar({
         )}
       </div>
 
-      {/* ── Scrollable Content ────────────────────────────────────────── */}
+      {/* Content */}
       <div className="relative min-h-0 flex-1 overflow-hidden">
         {!items || items.length === 0 ? (
           <p className="text-muted-foreground px-4 py-6 text-center text-sm">
@@ -169,6 +168,7 @@ export default function CategorySidebar({
                     isSelected={selectedId === currentParent.id}
                     isActiveParent={false}
                     displayCount={currentParent.skill_count ?? 0}
+                    showCount={showCount}
                     onClick={() => onSelect(currentParent)}
                     isLeaf
                   />
@@ -190,6 +190,7 @@ export default function CategorySidebar({
                     isSelected={selectedId === item.id}
                     isActiveParent={activeAncestorIds.has(item.id)}
                     displayCount={displayCount}
+                    showCount={showCount}
                     onClick={() =>
                       hasChildren ? handleDrillDown(item) : onSelect(item)
                     }
@@ -202,7 +203,7 @@ export default function CategorySidebar({
         )}
       </div>
 
-      {/* ── Fixed Bottom Footer (Clear Selection) ─────────────────────── */}
+      {/* Footer */}
       <AnimatePresence>
         {selectedId && (
           <motion.div
@@ -234,6 +235,7 @@ function SidebarItem({
   isSelected,
   isActiveParent,
   displayCount,
+  showCount,
   onClick,
   isLeaf,
 }: {
@@ -242,6 +244,7 @@ function SidebarItem({
   isSelected: boolean
   isActiveParent: boolean
   displayCount: number
+  showCount: boolean
   onClick: () => void
   isLeaf: boolean
 }) {
@@ -279,16 +282,18 @@ function SidebarItem({
       </div>
 
       <div className="flex shrink-0 items-center gap-2">
-        <span
-          className={cn(
-            "rounded-md px-2 py-0.5 text-xs font-semibold tabular-nums",
-            isSelected || isActiveParent
-              ? "bg-primary text-primary-foreground"
-              : "bg-muted text-muted-foreground group-hover:bg-muted-foreground/10",
-          )}
-        >
-          {displayCount}
-        </span>
+        {showCount && (
+          <span
+            className={cn(
+              "rounded-md px-2 py-0.5 text-xs font-semibold tabular-nums",
+              isSelected || isActiveParent
+                ? "bg-primary text-primary-foreground"
+                : "bg-muted text-muted-foreground group-hover:bg-muted-foreground/10",
+            )}
+          >
+            {displayCount}
+          </span>
+        )}
         {!isLeaf && (
           <ChevronRight className="h-4 w-4 opacity-40 transition-transform group-hover:translate-x-0.5" />
         )}
