@@ -1,8 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react"
-import {
-  DocumentUpload,
-  Link2,
-} from "iconsax-react"
+import { DocumentUpload, Link2 } from "iconsax-react"
 import { Button } from "@/components/ui/button"
 import type { PendingAttachment } from "@/types/attachment"
 import { MediaAttachmentTile } from "@/components/global/MediaAttachmentTile"
@@ -24,6 +21,7 @@ export default function MediaAttachmentManager({
   const [linkUrl, setLinkUrl] = useState("")
   const [linkTitle, setLinkTitle] = useState("")
   const [isAddingLink, setIsAddingLink] = useState(false)
+
   const [selectedUrl, setSelectedUrl] = useState<string | null>(null)
   const [selectedTitle, setSelectedTitle] = useState<string | undefined>(
     undefined,
@@ -38,7 +36,6 @@ export default function MediaAttachmentManager({
   }, [currentAttachments])
 
   useEffect(() => {
-    // Revoke object URLs for removed attachments
     for (const [id, url] of previewUrlMapRef.current.entries()) {
       if (!existingBlobIds.has(id)) {
         URL.revokeObjectURL(url)
@@ -64,10 +61,7 @@ export default function MediaAttachmentManager({
         id: crypto.randomUUID(),
       }))
       onChange([...currentAttachments, ...newFiles])
-      // Reset input
-      if (fileInputRef.current) {
-        fileInputRef.current.value = ""
-      }
+      if (fileInputRef.current) fileInputRef.current.value = ""
     }
   }
 
@@ -91,9 +85,9 @@ export default function MediaAttachmentManager({
 
   return (
     <div className="flex flex-col gap-4">
-      {/* List of Attachments */}
+      {/* Display Grid using the new clean tile */}
       {currentAttachments.length > 0 && (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-4 pt-2">
           {currentAttachments.map((attachment, index) => {
             const remove = () => handleRemove(index)
 
@@ -108,7 +102,6 @@ export default function MediaAttachmentManager({
                     : isImage
                       ? "image"
                       : "file"
-
               const label =
                 attachment.data.title ||
                 attachment.data.file_name ||
@@ -121,8 +114,12 @@ export default function MediaAttachmentManager({
                   kind={kind}
                   previewUrl={kind === "image" ? attachment.data.url : null}
                   onClick={() => {
-                    setSelectedTitle(label)
-                    setSelectedUrl(attachment.data.url)
+                    if (kind === "image" || kind === "pdf") {
+                      setSelectedTitle(label)
+                      setSelectedUrl(attachment.data.url)
+                    } else {
+                      window.open(attachment.data.url, "_blank")
+                    }
                   }}
                   onRemove={remove}
                 />
@@ -130,16 +127,13 @@ export default function MediaAttachmentManager({
             }
 
             if (attachment.state === "NEW_LINK") {
-              const label = attachment.title
               return (
                 <MediaAttachmentTile
                   key={`link-${attachment.url}-${index}`}
-                  label={label}
+                  label={attachment.title}
                   kind="link"
-                  onClick={() => {
-                    setSelectedTitle(label)
-                    setSelectedUrl(attachment.url)
-                  }}
+                  previewUrl={null}
+                  onClick={() => window.open(attachment.url, "_blank")}
                   onRemove={remove}
                 />
               )
@@ -155,17 +149,20 @@ export default function MediaAttachmentManager({
             const isPdf = attachment.file.type.includes("pdf")
             const isImage = attachment.file.type.startsWith("image/")
             const kind = isPdf ? "pdf" : isImage ? "image" : "file"
-            const label = attachment.file.name
 
             return (
               <MediaAttachmentTile
                 key={blobId}
-                label={label}
+                label={attachment.file.name}
                 kind={kind}
                 previewUrl={kind === "image" ? previewUrl : null}
                 onClick={() => {
-                  setSelectedTitle(label)
-                  setSelectedUrl(previewUrl as string)
+                  if (kind === "image" || kind === "pdf") {
+                    setSelectedTitle(attachment.file.name)
+                    setSelectedUrl(previewUrl as string)
+                  } else {
+                    window.open(previewUrl as string, "_blank")
+                  }
                 }}
                 onRemove={remove}
               />
@@ -174,12 +171,12 @@ export default function MediaAttachmentManager({
         </div>
       )}
 
-      {/* Controls */}
+      {/* Your Original Controls Layout */}
       <div className="flex flex-col gap-3">
         {isAddingLink ? (
           <div className="border-border bg-muted/10 flex flex-col gap-3 rounded-lg border p-4">
             <h4 className="text-sm font-medium">Add External Link</h4>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-3">
               <div className="flex flex-col gap-1.5">
                 <label className="text-foreground text-sm font-medium">
                   URL
@@ -205,7 +202,7 @@ export default function MediaAttachmentManager({
                 />
               </div>
             </div>
-            <div className="flex justify-end gap-2">
+            <div className="mt-1 flex justify-end gap-2">
               <Button
                 type="button"
                 variant="ghost"
@@ -258,15 +255,11 @@ export default function MediaAttachmentManager({
 
       {selectedUrl && (
         <MediaViewer
-          open={true}
-          onOpenChange={(open) => {
-            if (!open) {
-              setSelectedUrl(null)
-              setSelectedTitle(undefined)
-            }
-          }}
+          open={!!selectedUrl}
+          onOpenChange={(open) => !open && setSelectedUrl(null)}
           url={selectedUrl}
           title={selectedTitle}
+          type={selectedUrl.toLowerCase().includes("pdf") ? "pdf" : "image"}
         />
       )}
     </div>

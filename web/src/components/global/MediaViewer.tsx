@@ -1,54 +1,36 @@
-import { DocumentDownload } from "iconsax-react"
 import { BaseDialog } from "@/components/global/BaseDialog"
 import { Button } from "@/components/ui/button"
 import { getFileUrl } from "@/lib/file-url"
+import { DocumentDownload, Warning2 } from "iconsax-react"
+import { useState } from "react"
 
 type Props = {
   open: boolean
   onOpenChange: (open: boolean) => void
   url: string
   title?: string
+  type: "image" | "pdf"
 }
 
-function getMediaType(url: string): "pdf" | "image" | "unknown" {
-  const lower = url.toLowerCase()
-  if (lower.endsWith(".pdf")) return "pdf"
-  if (
-    lower.endsWith(".jpg") ||
-    lower.endsWith(".jpeg") ||
-    lower.endsWith(".png") ||
-    lower.endsWith(".webp") ||
-    lower.endsWith(".gif")
-  )
-    return "image"
-  if (lower.includes("pdf")) return "pdf"
-  return "image"
-}
-
-export function MediaViewer({ open, onOpenChange, url, title }: Props) {
+export function MediaViewer({ open, onOpenChange, url, title, type }: Props) {
   const resolvedUrl = getFileUrl(url)
-  const mediaType = getMediaType(url)
+  const [iframeError, setIframeError] = useState(false)
 
   return (
     <BaseDialog
       open={open}
       onOpenChange={onOpenChange}
       title={title ?? "Document Viewer"}
-      description="View the attached certificate document."
-      className="max-w-3xl"
+      className="w-[90vw] max-w-4xl"
       footer={
         <a
           href={resolvedUrl}
           target="_blank"
           rel="noopener noreferrer"
           download
+          className="focus-visible:outline-none"
         >
-          <Button
-            variant="outline"
-            size="sm"
-            className="h-9 gap-2 text-xs"
-            type="button"
-          >
+          <Button variant="default" type="button">
             <DocumentDownload
               size="16"
               variant="Outline"
@@ -59,18 +41,34 @@ export function MediaViewer({ open, onOpenChange, url, title }: Props) {
         </a>
       }
     >
-      <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto rounded-lg border border-border bg-secondary p-4">
-        {mediaType === "pdf" ? (
-          <iframe
-            src={resolvedUrl}
-            title={title ?? "Certificate PDF"}
-            className="h-full min-h-[55vh] w-full rounded-md"
-          />
+      <div className="border-border bg-background flex w-full items-center justify-center overflow-hidden rounded-md border">
+        {type === "pdf" ? (
+          !iframeError ? (
+            <iframe
+              src={`${resolvedUrl}#toolbar=0&view=FitH`}
+              title={title ?? "PDF Document"}
+              className="h-full w-full border-0 bg-white"
+              onError={() => setIframeError(true)}
+            />
+          ) : (
+            <div className="text-muted-foreground flex flex-col items-center gap-2">
+              <Warning2
+                size="32"
+                variant="Outline"
+                className="text-destructive"
+              />
+              <p className="text-foreground text-sm font-semibold">
+                Render Failed
+              </p>
+              <p className="text-xs">Please use the download button below.</p>
+            </div>
+          )
         ) : (
           <img
             src={resolvedUrl}
-            alt={title ?? "Certificate"}
-            className="max-h-[65vh] max-w-full rounded-md object-contain"
+            alt={title ?? "Attachment preview"}
+            className="h-full w-full object-contain"
+            loading="lazy"
           />
         )}
       </div>

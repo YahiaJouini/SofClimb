@@ -37,6 +37,7 @@ function CollaboratorSkillsPage() {
     updateSearch({
       tab: tab,
       page: 1,
+      size: tab === "my-skills" ? 10 : 20,
       categoryId: search.categoryId,
     })
   }
@@ -46,7 +47,9 @@ function CollaboratorSkillsPage() {
       sidebar={
         <CategorySidebar
           selectedId={search.categoryId}
-          onSelect={(cat) => updateSearch({ categoryId: cat.id, page: 1 })}
+          onSelect={(cat) =>
+            updateSearch({ categoryId: cat !== null ? cat.id : null, page: 1 })
+          }
           disabled={false}
         />
       }
@@ -93,17 +96,21 @@ function CollaboratorSkillsPage() {
               search={search.search}
               onPageChange={(page) => updateSearch({ page })}
               onPageSizeChange={(size) => updateSearch({ size, page: 1 })}
-              onSearchChange={(value) => updateSearch({ search: value, page: 1 })}
+              onSearchChange={(value) =>
+                updateSearch({ search: value, page: 1 })
+              }
             />
           ) : search.categoryId ? (
             <BrowseGrid
               params={search}
               onPageChange={(page) => updateSearch({ page })}
-              onSearchChange={(value) => updateSearch({ search: value, page: 1 })}
+              onSearchChange={(value) =>
+                updateSearch({ search: value, page: 1 })
+              }
             />
           ) : (
             <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
-              <div className="bg-secondary/60 mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-border shadow-sm text-muted-foreground/60">
+              <div className="bg-secondary/60 border-border text-muted-foreground/60 mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border shadow-sm">
                 <Layer size="32" variant="Bulk" color="currentColor" />
               </div>
               <h3 className="text-foreground text-lg font-semibold tracking-tight">

@@ -6,6 +6,7 @@ import {
   ChevronRight,
   ChevronLeft,
   LayoutGrid,
+  X,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useCategories } from "@/hooks/query/useCategory"
@@ -14,7 +15,7 @@ import type { CategoryTree } from "@/types/category"
 import { findPathToNode } from "@/lib/category"
 
 type Props = {
-  onSelect: (item: CategoryTree) => void
+  onSelect: (item: CategoryTree | null) => void
   selectedId: CategoryTree["id"] | null
   disabled?: boolean
 }
@@ -121,7 +122,8 @@ export default function CategorySidebar({
           "pointer-events-none opacity-50 grayscale-[0.5] select-none",
       )}
     >
-      <div className="border-border bg-background z-10 flex h-14 shrink-0 items-center border-b px-4">
+      {/* ── Header ──────────────────────────────────────────────────────── */}
+      <div className="border-border bg-background z-10 flex h-14 shrink-0 items-center justify-between border-b px-4 shadow-sm">
         {currentParent ? (
           <button
             onClick={handleBack}
@@ -141,6 +143,7 @@ export default function CategorySidebar({
         )}
       </div>
 
+      {/* ── Scrollable Content ────────────────────────────────────────── */}
       <div className="relative min-h-0 flex-1 overflow-hidden">
         {!items || items.length === 0 ? (
           <p className="text-muted-foreground px-4 py-6 text-center text-sm">
@@ -198,6 +201,30 @@ export default function CategorySidebar({
           </AnimatePresence>
         )}
       </div>
+
+      {/* ── Fixed Bottom Footer (Clear Selection) ─────────────────────── */}
+      <AnimatePresence>
+        {selectedId && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            className="border-border bg-background shrink-0 overflow-hidden border-t shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.02)]"
+          >
+            <div className="p-3">
+              <button
+                type="button"
+                onClick={() => onSelect(null)}
+                disabled={disabled}
+                className="text-destructive border-destructive/20 bg-destructive/5 hover:bg-destructive/10 hover:border-destructive/30 flex w-full items-center justify-center gap-2 rounded-md border px-4 py-2.5 text-sm font-medium transition-colors outline-none disabled:opacity-50"
+              >
+                <X className="h-4 w-4" />
+                Clear Selection
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

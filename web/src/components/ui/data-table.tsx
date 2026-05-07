@@ -51,8 +51,10 @@ import {
 import { TABLE_PAGE_SIZE_OPTIONS } from "@/config/constants"
 import { buildPageNumbers } from "@/lib/pagination"
 
-
-export interface DataTableProps<TData extends { id: string | number }, TValue = unknown> {
+export interface DataTableProps<
+  TData extends { id: string | number },
+  TValue = unknown,
+> {
   columns: ColumnDef<TData, TValue>[]
   data: TData[]
   total: number
@@ -72,7 +74,10 @@ export interface DataTableProps<TData extends { id: string | number }, TValue = 
   containerClassName?: string
 }
 
-export function DataTable<TData extends { id: string | number }, TValue = unknown>({
+export function DataTable<
+  TData extends { id: string | number },
+  TValue = unknown,
+>({
   columns,
   data,
   total,
@@ -92,7 +97,7 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
   containerClassName,
 }: DataTableProps<TData, TValue>) {
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(
-    initialColumnVisibility || {}
+    initialColumnVisibility || {},
   )
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({})
   const [expanded, setExpanded] = useState<ExpandedState>({})
@@ -103,7 +108,9 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
   }
 
   const activeColumns = useMemo(() => {
-    return enableRowSelection ? columns : columns.filter((col) => col.id !== "select")
+    return enableRowSelection
+      ? columns
+      : columns.filter((col) => col.id !== "select")
   }, [columns, enableRowSelection])
 
   const table = useReactTable({
@@ -131,16 +138,25 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
   })
 
   const handleExportCSV = () => {
-    const visibleColumns = table.getVisibleLeafColumns().filter((col) => col.id !== "select")
+    const visibleColumns = table
+      .getVisibleLeafColumns()
+      .filter((col) => col.id !== "select")
     const headers = visibleColumns
-      .map((col) => (typeof col.columnDef.header === "string" ? col.columnDef.header : col.id))
+      .map((col) =>
+        typeof col.columnDef.header === "string"
+          ? col.columnDef.header
+          : col.id,
+      )
       .join(",")
 
     const rows = table.getRowModel().rows.map((row) => {
       return visibleColumns
         .map((col) => {
           const val = row.getValue(col.id)
-          const formattedVal = typeof val === "string" ? `"${val.replace(/"/g, '""')}"` : (val ?? "")
+          const formattedVal =
+            typeof val === "string"
+              ? `"${val.replace(/"/g, '""')}"`
+              : (val ?? "")
           return formattedVal
         })
         .join(",")
@@ -167,16 +183,25 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
   return (
     <div className="flex h-full flex-col">
       {/* ── Toolbar ─────────────────────────────────────────────────── */}
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-4 px-1 mb-6">
-        <div className="flex flex-wrap items-center gap-3">
-          {toolbarSlot}
-        </div>
+      <div className="mb-6 flex shrink-0 flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-3">{toolbarSlot}</div>
 
         <div className="ml-auto flex flex-wrap items-center gap-2">
-          <span className="text-muted-foreground text-xs tabular-nums">{total} total</span>
+          <span className="text-muted-foreground text-xs tabular-nums">
+            {total} total
+          </span>
 
-          <Button variant="outline" size="sm" className="h-9 gap-2" onClick={handleExportCSV}>
-            <DocumentDownload size="16" variant="Outline" color="currentColor" />
+          <Button
+            variant="outline"
+            size="sm"
+            className="h-9 gap-2"
+            onClick={handleExportCSV}
+          >
+            <DocumentDownload
+              size="16"
+              variant="Outline"
+              color="currentColor"
+            />
             Export CSV
           </Button>
 
@@ -188,7 +213,7 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-44">
-              <DropdownMenuLabel className="text-muted-foreground text-xs font-medium uppercase tracking-wider">
+              <DropdownMenuLabel className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
                 Toggle Columns
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
@@ -215,12 +240,21 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
         <Table>
           <TableHeader className="bg-slate-50 dark:bg-slate-900/40">
             {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id} className="hover:bg-transparent border-b border-border">
+              <TableRow
+                key={headerGroup.id}
+                className="border-border border-b hover:bg-transparent"
+              >
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id} className="h-12 px-4 font-semibold text-foreground text-sm">
+                  <TableHead
+                    key={header.id}
+                    className="text-foreground h-12 px-4 text-sm font-semibold"
+                  >
                     {header.isPlaceholder
                       ? null
-                      : flexRender(header.column.columnDef.header, header.getContext())}
+                      : flexRender(
+                          header.column.columnDef.header,
+                          header.getContext(),
+                        )}
                   </TableHead>
                 ))}
               </TableRow>
@@ -228,11 +262,14 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
           </TableHeader>
           <TableBody>
             {isLoading ? (
-              Array.from({ length: 5 }).map((_, i) => (
+              Array.from({ length: pageSize || 5 }).map((_, i) => (
                 <TableRow key={`skeleton-${i}`} className="border-border">
                   {activeColumns.map((col) => (
-                    <TableCell key={`skeleton-${i}-${col.id}`} className="py-4 px-4">
-                      <div className="h-4 w-full animate-pulse rounded-md bg-muted/60" />
+                    <TableCell
+                      key={`skeleton-${i}-${col.id}`}
+                      className="px-4 py-4"
+                    >
+                      <div className="bg-muted/60 h-4 w-full animate-pulse rounded-md" />
                     </TableCell>
                   ))}
                 </TableRow>
@@ -242,18 +279,24 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
                 <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() ? "selected" : undefined}
-                  className="hover:bg-muted/50 transition-colors border-border cursor-pointer [&[data-state=selected]]:bg-primary/5 [&[data-state=selected]]:border-primary/30"
+                  className="hover:bg-muted/50 border-border [&[data-state=selected]]:bg-primary/5 [&[data-state=selected]]:border-primary/30 cursor-pointer transition-colors"
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id} className="py-1 px-4 align-middle">
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    <TableCell key={cell.id} className="px-4 py-1 align-middle">
+                      {flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext(),
+                      )}
                     </TableCell>
                   ))}
                 </TableRow>
               ))
             ) : (
               <TableRow>
-                <TableCell colSpan={activeColumns.length} className="h-48 text-center">
+                <TableCell
+                  colSpan={activeColumns.length}
+                  className="h-48 text-center"
+                >
                   {emptyState || (
                     <span className="text-muted-foreground">No results.</span>
                   )}
@@ -264,44 +307,46 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
         </Table>
       </div>
 
-      {/* ── Server-side Pagination ───────────────────────────────────── */}
-      {pages > 1 && (
-        <div className="flex shrink-0 items-center justify-between py-4">
-          {/* Left: selection count, page info, size picker */}
-          <div className="flex items-center gap-4">
-            <p className="text-muted-foreground text-sm">
-              {hasSelection
-                ? `${selectedCount} of ${total} row(s) selected`
-                : total === 1
-                  ? "Showing 1 entry"
-                  : (page - 1) * pageSize + 1 === Math.min(page * pageSize, total)
-                    ? `Showing ${(page - 1) * pageSize + 1} of ${total} entries`
-                    : `Showing ${(page - 1) * pageSize + 1}-${Math.min(page * pageSize, total)} of ${total} entries`}
-            </p>
+      {/* ── Unified Footer ────────────────────────────────────────────── */}
+      <div className="flex shrink-0 items-center justify-between py-4">
+        {/* Left: selection count & size picker */}
+        <div className="flex items-center gap-4">
+          <p className="text-muted-foreground text-sm font-medium">
+            {hasSelection
+              ? `${selectedCount} of ${total} row(s) selected`
+              : null}
+          </p>
 
-            {onPageSizeChange && (
-              <div className="flex items-center gap-2">
-                <span className="text-muted-foreground text-xs">Rows per page</span>
-                <Select
-                  value={String(pageSize)}
-                  onValueChange={(val) => onPageSizeChange(Number(val))}
-                >
-                  <SelectTrigger className="h-7 w-[65px] text-xs">
-                    <SelectValue placeholder={pageSize} />
-                  </SelectTrigger>
-                  <SelectContent side="top">
-                    {TABLE_PAGE_SIZE_OPTIONS.map((size) => (
-                      <SelectItem key={size} value={String(size)} className="text-xs">
-                        {size}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-            )}
-          </div>
+          {onPageSizeChange && (
+            <div className="flex items-center gap-2">
+              <span className="text-muted-foreground text-xs">
+                Rows per page
+              </span>
+              <Select
+                value={String(pageSize)}
+                onValueChange={(val) => onPageSizeChange(Number(val))}
+              >
+                <SelectTrigger className="h-7 w-[65px] text-xs">
+                  <SelectValue placeholder={pageSize} />
+                </SelectTrigger>
+                <SelectContent side="top">
+                  {TABLE_PAGE_SIZE_OPTIONS.map((size) => (
+                    <SelectItem
+                      key={size}
+                      value={String(size)}
+                      className="text-xs"
+                    >
+                      {size}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
+        </div>
 
-          {/* Right: page controls */}
+        {/* Right: page controls (only visible if multiple pages exist) */}
+        {pages > 1 && (
           <Pagination className="mx-0 w-auto justify-end">
             <PaginationContent>
               <PaginationItem>
@@ -331,7 +376,7 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
                       {p}
                     </PaginationLink>
                   </PaginationItem>
-                )
+                ),
               )}
 
               <PaginationItem>
@@ -347,42 +392,9 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
               </PaginationItem>
             </PaginationContent>
           </Pagination>
-        </div>
-      )}
-
-      {/* Single-page footer info (no pagination nav needed) */}
-      {pages <= 1 && total > 0 && (
-        <div className="flex shrink-0 items-center justify-between py-4">
-          <p className="text-muted-foreground text-sm">
-            {hasSelection
-              ? `${selectedCount} of ${total} row(s) selected`
-              : total === 1
-                ? "Showing 1 entry"
-                : `Showing 1-${total} of ${total} entries`}
-          </p>
-
-          {onPageSizeChange && (
-            <div className="flex items-center gap-2">
-              <span className="text-muted-foreground text-xs">Rows per page</span>
-              <Select
-                value={String(pageSize)}
-                onValueChange={(val) => onPageSizeChange(Number(val))}
-              >
-                <SelectTrigger className="h-7 w-[65px] text-xs">
-                  <SelectValue placeholder={pageSize} />
-                </SelectTrigger>
-                <SelectContent side="top">
-                  {TABLE_PAGE_SIZE_OPTIONS.map((size) => (
-                    <SelectItem key={size} value={String(size)} className="text-xs">
-                      {size}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          )}
-        </div>
-      )}
+        )}
+      </div>
     </div>
   )
 }
+

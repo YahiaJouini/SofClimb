@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react"
 
 import { useDebounce } from "@/hooks/use-debounce"
 import { Input } from "@/components/ui/input"
+import { cn } from "@/lib/utils"
 
 function normalizeSearchProp(v: string | null | undefined): string {
   if (v == null) return ""
@@ -48,7 +49,7 @@ export function SearchInput({
   }, [debouncedValue, value])
 
   return (
-    <div className={className ?? "relative w-full max-w-md"}>
+    <div className={cn("relative w-xs max-w-md text-sm", className)}>
       <SearchNormal
         size="18"
         variant="Outline"
@@ -59,7 +60,7 @@ export function SearchInput({
         value={localValue}
         onChange={(e) => setLocalValue(e.target.value)}
         placeholder={placeholder}
-        className="border-input border bg-secondary/60 py-1.5 w-full rounded-md pl-11"
+        className="border-input bg-secondary/60 w-full rounded-md border py-1.5 pl-11 text-sm"
       />
     </div>
   )

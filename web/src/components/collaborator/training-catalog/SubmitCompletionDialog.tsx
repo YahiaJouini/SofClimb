@@ -11,14 +11,20 @@ import MediaAttachmentManager from "@/components/global/MediaAttachmentManager"
 import { useAttachmentsUpload } from "@/hooks/useAttachmentsUpload"
 import type { PendingAttachment, AttachmentCreate } from "@/types/attachment"
 
-import { SubmitCompletionSchema, type SubmitCompletionFormValues } from "@/schema/training-catalog"
+import {
+  SubmitCompletionSchema,
+  type SubmitCompletionFormValues,
+} from "@/schema/training-catalog"
 import type { MyEnrollment } from "@/types/collaborator/training-catalog"
 import type { BaseDialogProps } from "@/types/dialog"
 
 type Props = BaseDialogProps & {
   enrollment: MyEnrollment
   mode?: "submit" | "resubmit"
-  onSubmit: (enrollmentId: string, attachments: AttachmentCreate[]) => Promise<unknown>
+  onSubmit: (
+    enrollmentId: string,
+    attachments: AttachmentCreate[],
+  ) => Promise<unknown>
 }
 
 const FORM_ID = "submit-completion-form"
@@ -31,14 +37,19 @@ export function SubmitCompletionDialog({
   onSubmit,
 }: Props) {
   const isResubmit = mode === "resubmit"
-  const [pendingAttachments, setPendingAttachments] = React.useState<PendingAttachment[]>([])
+  const [pendingAttachments, setPendingAttachments] = React.useState<
+    PendingAttachment[]
+  >([])
   const { processAttachments } = useAttachmentsUpload()
 
   React.useEffect(() => {
     if (open) {
       if (enrollment.attachments && enrollment.attachments.length > 0) {
         setPendingAttachments(
-          enrollment.attachments.map((att) => ({ state: "EXISTING" as const, data: att }))
+          enrollment.attachments.map((att) => ({
+            state: "EXISTING" as const,
+            data: att,
+          })),
         )
       } else {
         setPendingAttachments([])
@@ -53,27 +64,27 @@ export function SubmitCompletionDialog({
 
   const handleSubmit = async (_values: SubmitCompletionFormValues) => {
     const toastId = toast.loading(
-      isResubmit ? "Re-submitting certificate…" : "Submitting certificate…",
+      isResubmit ? "Re-submitting proof..." : "Submitting proof...",
     )
 
     try {
       if (pendingAttachments.length === 0) {
-        toast.error("Please add at least one media or link.", { id: toastId })
+        toast.error("At least one media file or link is required.", {
+          id: toastId,
+        })
         return
       }
 
       const uploadedAttachments = await processAttachments(pendingAttachments)
       await onSubmit(enrollment.id, uploadedAttachments)
-      toast.success(
-        isResubmit
-          ? "Certificate re-submitted for verification!"
-          : "Certificate submitted for verification!",
-        { id: toastId },
-      )
+      toast.success("Submission verified and queued.", { id: toastId })
       onOpenChange(false)
     } catch (err: unknown) {
-      const message = (err as { response?: { data?: { message?: string } } })?.response?.data?.message
-      toast.error(message ?? "Submission failed.", { id: toastId })
+      const message = (err as { response?: { data?: { message?: string } } })
+        ?.response?.data?.message
+      toast.error(message ?? "Submission failed. Check your network.", {
+        id: toastId,
+      })
     }
   }
 
@@ -81,16 +92,12 @@ export function SubmitCompletionDialog({
     <BaseDialog
       open={open}
       onOpenChange={onOpenChange}
-      title={isResubmit ? "Re-submit Certificate" : "Submit Completion"}
-      description={
-        isResubmit
-          ? `Re-upload a new certificate for "${enrollment.training.title}".`
-          : `Upload your certificate of completion for "${enrollment.training.title}".`
-      }
+      title={isResubmit ? "Re-submit Proof" : "Submit Proof"}
+      description={`Provide completion evidence for "${enrollment.training.title}".`}
       footer={
         <DialogFormActions
           formId={FORM_ID}
-          submitText={isResubmit ? "Re-submit" : "Submit"}
+          submitText={isResubmit ? "Execute Re-submit" : "Execute Submit"}
           disabled={form.formState.isSubmitting}
           loading={form.formState.isSubmitting}
           onCancel={() => onOpenChange(false)}
@@ -101,22 +108,20 @@ export function SubmitCompletionDialog({
         <form
           id={FORM_ID}
           onSubmit={form.handleSubmit(handleSubmit)}
-          className="flex flex-col gap-5"
+          className="flex flex-col gap-6 pt-2"
         >
-          {/* Rejection reason banner (resubmit mode) */}
           {isResubmit && enrollment.rejection_reason && (
-            <div className="flex items-start gap-3 rounded-lg border border-destructive/20 bg-destructive/5 p-4">
+            <div className="border-destructive bg-secondary/30 flex items-start gap-3 border-l-2 p-3">
               <Warning2
                 size="20"
-                variant="Bold"
-                color="currentColor"
-                className="text-destructive shrink-0 mt-0.5"
+                variant="Outline"
+                className="text-destructive mt-0.5 shrink-0"
               />
-              <div className="flex flex-col gap-0.5">
-                <span className="text-foreground text-sm font-medium">
-                  Previous rejection reason
+              <div className="flex flex-col">
+                <span className="text-destructive text-xs font-bold tracking-wider uppercase">
+                  Previous Rejection
                 </span>
-                <p className="text-muted-foreground text-sm">
+                <p className="text-foreground mt-1 text-sm">
                   {enrollment.rejection_reason}
                 </p>
               </div>

@@ -1,7 +1,13 @@
 import { useState, useRef } from "react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { DocumentText, DocumentUpload, Trash, Global, EyeSlash } from "iconsax-react"
+import {
+  DocumentText,
+  DocumentUpload,
+  Trash,
+  Global,
+  EyeSlash,
+} from "iconsax-react"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import { MediaViewer } from "@/components/global/MediaViewer"
 import ProfileSectionCard from "./ProfileSectionCard"
@@ -85,7 +91,7 @@ export function CvCard({ collaborator }: CvCardProps) {
             </div>
             <button
               onClick={() => setViewingCv(true)}
-              className="text-foreground hover:text-primary text-sm font-semibold transition-colors underline-offset-4 hover:underline"
+              className="text-foreground hover:text-primary text-sm font-semibold underline-offset-4 transition-colors hover:underline"
             >
               {cvFilename}
             </button>
@@ -99,7 +105,11 @@ export function CvCard({ collaborator }: CvCardProps) {
               onClick={() => fileRef.current?.click()}
               title="Replace CV"
             >
-              <DocumentUpload size="18" variant="Outline" color="currentColor" />
+              <DocumentUpload
+                size="18"
+                variant="Outline"
+                color="currentColor"
+              />
             </Button>
             <Button
               variant="ghost"
@@ -117,10 +127,11 @@ export function CvCard({ collaborator }: CvCardProps) {
           <div className="bg-secondary text-muted-foreground flex h-12 w-12 items-center justify-center rounded-full">
             <DocumentText size="24" variant="Outline" color="currentColor" />
           </div>
-          <p className="text-muted-foreground text-sm font-medium">Not uploaded</p>
+          <p className="text-muted-foreground text-sm font-medium">
+            Not uploaded
+          </p>
           <Button
             variant="outline"
-
             className="mt-1 gap-2"
             onClick={() => fileRef.current?.click()}
           >
@@ -173,6 +184,7 @@ export function CvCard({ collaborator }: CvCardProps) {
           onOpenChange={setViewingCv}
           url={collaborator.cv_url}
           title={cvFilename || "CV / Resume"}
+          type="pdf"
         />
       )}
     </ProfileSectionCard>
