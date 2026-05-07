@@ -1,37 +1,98 @@
 import asyncio
 import os
 import sys
+from sqlalchemy import text
 
-from seeders.category_skill import seed_database as seed_skills
-from seeders.users import seed_users
-from seeders.projects import seed_projects
-
-# ── sys.path setup MUST be before any app.* imports ──────────────────
+# ── sys.path setup ──────────────────
 current_dir = os.path.dirname(os.path.abspath(__file__))
 project_root = os.path.dirname(current_dir)
-
 if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
+from app.database.database import engine, SessionLocal
+from seeders.taxonomy import seed_taxonomy
+from seeders.users import seed_users
+from seeders.profiles import seed_profiles
+from seeders.projects import seed_projects
+from seeders.trainings import seed_trainings_and_bridge
 
-async def seed_all() -> None:
+async def clear_database(session):
+    print("Clearing database completely (TRUNCATE CASCADE)...")
+    tables = [
+        "project_application_history",
+        "project_applications",
+        "training_enrollments",
+        "attachments",
+        "work_experiences",
+        "educations",
+        "certifications",
+        "collaborator_skills",
+        "contact_information",
+        "collaborator_positions",
+        "collaborators",
+        "hr",
+        "project_assignments",
+        "project_need_skills",
+        "project_roles",
+        "projects",
+        "training_catalog_skills",
+        "training_catalog",
+        "trainings",
+        "skills",
+        "categories",
+        "notifications",
+        "otps",
+        "users",
+        "positions"
+    ]
+    # We use TRUNCATE CASCADE for a definitive wipe
+    truncate_query = f"TRUNCATE TABLE {', '.join(tables)} CASCADE;"
+    await session.execute(text(truncate_query))
+    await session.commit()
+    print("Database cleared completely.")
+
+async def seed_all():
     print("===========================================")
-    print("      SOFCLIMB MASTER SEEDER SCRIPT")
+    print("      SOFCLIMB HIGH-FIDELITY SEEDER")
     print("===========================================")
 
-    print("\n[1/3] Seeding Categories and Skills...")
-    await seed_skills()
+    async with SessionLocal() as session:
+        try:
+            # 1. Cleanup
+            await clear_database(session)
 
-    print("\n[2/3] Seeding Users and Profiles...")
-    await seed_users()
+            # 2. Users (Foundation for FKs in skills/projects)
+            await seed_users(session)
+            await session.commit()
 
-    print("\n[3/3] Seeding Projects, Roles, and Applications...")
-    await seed_projects()
+            # 3. Taxonomy
+            skill_map = await seed_taxonomy(session)
+            await session.commit()
 
-    print("\n===========================================")
-    print("      ALL SEEDERS COMPLETED SUCCESSFULLY")
-    print("===========================================")
+            # 4. Profiles
+            await seed_profiles(session, skill_map)
+            await session.commit()
 
+            # 5. Projects
+            k8s_role_id = await seed_projects(session, skill_map)
+            await session.commit()
+
+            # 6. Trainings & Bridge (Applications/Enrollments)
+            await seed_trainings_and_bridge(session, skill_map, k8s_role_id)
+            await session.commit()
+
+            print("\n===========================================")
+            print("      ALL SEEDERS COMPLETED SUCCESSFULLY")
+            print("===========================================")
+
+        except Exception as e:
+            await session.rollback()
+            print(f"\nFATAL ERROR DURING SEEDING: {e}")
+            import traceback
+            traceback.print_exc()
+            sys.exit(1)
+        finally:
+            await engine.dispose()
 
 if __name__ == "__main__":
     asyncio.run(seed_all())
