@@ -17,16 +17,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
 } from "@/components/ui/sidebar"
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible"
-import { ChevronRight } from "lucide-react"
 
 export function Sidebar() {
   const { user } = useAuthStore()
@@ -78,88 +69,29 @@ export function Sidebar() {
               <SidebarGroupContent>
                 <SidebarMenu className="gap-2">
                   {links.map((item) => {
-                    const children = item.children ?? []
-                    const isChildActive = children.some((c) => {
-                      if (c.href === location.pathname) return true
-                      if (typeof c.href === "string" && location.pathname.startsWith(c.href + "/")) return true
-                      return false
-                    })
-
                     const isActive =
-                      isChildActive ||
                       item.href === location.pathname ||
                       (item.href !== defaultHref &&
                         typeof item.href === "string" &&
                         location.pathname.startsWith(item.href + "/"))
 
-                    if (children.length === 0) {
-                      return (
-                        <SidebarMenuItem key={item.href}>
-                          <SidebarMenuButton
-                            asChild
-                            isActive={isActive}
-                            tooltip={item.label}
-                            className="hover:bg-primary/10 hover:text-primary data-[active=true]:bg-primary/10 data-[active=true]:text-primary py-2 font-medium transition-colors"
-                          >
-                            <Link to={item.href}>
-                              <item.icon
-                                className="h-5 w-5 shrink-0"
-                                color="currentColor"
-                              />
-                              <span className="text-sm">{item.label}</span>
-                            </Link>
-                          </SidebarMenuButton>
-                        </SidebarMenuItem>
-                      )
-                    }
-
                     return (
-                      <Collapsible
-                        key={item.href}
-                        defaultOpen={isActive}
-                        asChild
-                        className="group/collapsible"
-                      >
-                        <SidebarMenuItem>
-                          <CollapsibleTrigger asChild>
-                            <SidebarMenuButton
-                              isActive={isActive}
-                              tooltip={item.label}
-                              className="hover:bg-primary/10 hover:text-primary data-[active=true]:bg-primary/10 data-[active=true]:text-primary py-2 font-medium transition-colors"
-                            >
-                              <item.icon
-                                className="h-5 w-5 shrink-0"
-                                color="currentColor"
-                              />
-                              <span className="text-sm">{item.label}</span>
-                              <ChevronRight className="ml-auto size-4 transition-transform group-data-[state=open]/collapsible:rotate-90" />
-                            </SidebarMenuButton>
-                          </CollapsibleTrigger>
-
-                          <CollapsibleContent>
-                            <SidebarMenuSub>
-                              {children.map((child) => {
-                                const childActive =
-                                  child.href === location.pathname ||
-                                  (typeof child.href === "string" &&
-                                    location.pathname.startsWith(child.href + "/"))
-                                return (
-                                  <SidebarMenuSubItem key={child.href}>
-                                    <SidebarMenuSubButton
-                                      asChild
-                                      isActive={childActive}
-                                    >
-                                      <Link to={child.href}>
-                                        <span>{child.label}</span>
-                                      </Link>
-                                    </SidebarMenuSubButton>
-                                  </SidebarMenuSubItem>
-                                )
-                              })}
-                            </SidebarMenuSub>
-                          </CollapsibleContent>
-                        </SidebarMenuItem>
-                      </Collapsible>
+                      <SidebarMenuItem key={item.href}>
+                        <SidebarMenuButton
+                          asChild
+                          isActive={isActive}
+                          tooltip={item.label}
+                          className="hover:bg-primary/10 hover:text-primary data-[active=true]:bg-primary/10 data-[active=true]:text-primary py-2 font-medium transition-colors"
+                        >
+                          <Link to={item.href}>
+                            <item.icon
+                              className="h-5 w-5 shrink-0"
+                              color="currentColor"
+                            />
+                            <span className="text-sm">{item.label}</span>
+                          </Link>
+                        </SidebarMenuButton>
+                      </SidebarMenuItem>
                     )
                   })}
                 </SidebarMenu>

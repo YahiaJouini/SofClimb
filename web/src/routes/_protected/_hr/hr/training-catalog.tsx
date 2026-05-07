@@ -1,10 +1,8 @@
 import { trainingCatalogFiltersSchema } from "@/schema/filters"
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
-import { Teacher, Add } from "iconsax-react"
-import { useMemo, useState } from "react"
+import { Add, Teacher } from "iconsax-react"
+import { useState } from "react"
 
-import { findPathToNode } from "@/lib/category"
-import { useCategories } from "@/hooks/query/useCategory"
 
 import { CategorizedResourceLayout } from "@/components/global/CategorizedResourceLayout"
 import CategorySidebar from "@/components/global/CategorySidebar"
@@ -15,12 +13,12 @@ import { Button } from "@/components/ui/button"
 import { TrainingCatalogContent } from "@/components/hr/training-catalog/TrainingCatalogContent"
 import { TrainingCatalogDialog } from "@/components/hr/training-catalog/TrainingCatalogDialog"
 import {
-  useCreateTrainingCatalog,
-  useDeleteTrainingCatalog,
-  useUpdateTrainingCatalog,
+    useCreateTrainingCatalog,
+    useDeleteTrainingCatalog,
+    useUpdateTrainingCatalog,
 } from "@/hooks/mutations/hr/useTrainingCatalogMutations"
 import type { TrainingCatalogFiltersType } from "@/schema/filters"
-import type { Category } from "@/types/category"
+import type { CategoryNamelId } from "@/types/category"
 import type { TrainingCatalogItem } from "@/types/hr/training-catalog"
 
 export const Route = createFileRoute("/_protected/_hr/hr/training-catalog")({
@@ -32,9 +30,8 @@ function HRTrainingCatalogPage() {
   const search = Route.useSearch()
   const navigate = useNavigate()
 
-  const [activeCategoryId, setActiveCategoryId] = useState<
-    Category["id"] | null
-  >(search.categoryId ?? null)
+  const [activeCategory, setActiveCategory] = useState<CategoryNamelId>({id:search.categoryId ?? null,name:null})
+
   const [dialogState, setDialogState] = useState<{
     mode: "create" | "edit" | null
     item?: TrainingCatalogItem
@@ -46,14 +43,6 @@ function HRTrainingCatalogPage() {
   const { mutateAsync: createCatalog } = useCreateTrainingCatalog()
   const { mutateAsync: updateCatalog } = useUpdateTrainingCatalog()
   const { mutateAsync: deleteCatalog } = useDeleteTrainingCatalog()
-
-  const { data: categoryTree } = useCategories({ count: true })
-  const activeCategoryLabel = useMemo(() => {
-    if (!search.categoryId || !categoryTree?.length) return undefined
-    const path = findPathToNode(categoryTree, search.categoryId)
-    const node = path?.[path.length - 1]
-    return node?.name
-  }, [categoryTree, search.categoryId])
 
   const closeDialog = () => setDialogState({ mode: null })
 
@@ -69,7 +58,7 @@ function HRTrainingCatalogPage() {
         icon={Teacher}
         actions={
           <Button
-            disabled={!search.categoryId || !activeCategoryId}
+            disabled={!search.categoryId || !activeCategory.id}
             onClick={() => setDialogState({ mode: "create" })}
             className="shadow-sm transition-all hover:shadow-md"
           >
@@ -88,10 +77,14 @@ function HRTrainingCatalogPage() {
         sidebar={
           <CategorySidebar
             selectedId={search.categoryId}
+            fireOnSelectOnMount
             onSelect={(cat) => {
               const newId = cat ? cat.id : null
 
-              setActiveCategoryId(newId)
+              setActiveCategory({
+                id:newId,
+                name:cat ? cat.name : null
+              })
               updateSearch({ categoryId: newId, page: 1 })
             }}
           />
@@ -132,14 +125,13 @@ function HRTrainingCatalogPage() {
         )}
       </CategorizedResourceLayout>
 
-      {dialogState.mode === "create" && activeCategoryId && (
+      {dialogState.mode === "create" && activeCategory.id && activeCategory.name && (
         <TrainingCatalogDialog
           key="create-training"
           mode="create"
           open
           onOpenChange={(open) => !open && closeDialog()}
-          activeCategoryId={activeCategoryId}
-          activeCategoryLabel={activeCategoryLabel}
+          activeCategory={activeCategory}
           onCreate={async (payload) => {
             await createCatalog(payload)
             closeDialog()

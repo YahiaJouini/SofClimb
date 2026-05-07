@@ -40,12 +40,11 @@ import type { Skill } from "@/types/skill"
 import { useDebounce } from "@/hooks/use-debounce"
 import { useQuery } from "@tanstack/react-query"
 import { getSkillsCascadingSearch, skillKeys } from "@/api/skill"
+import type { CategoryNamelId } from "@/types/category"
 
 type CreateProps = BaseDialogProps & {
   mode: "create"
-  activeCategoryId: number
-  /** Display name of the sidebar category — skills search is scoped to this branch. */
-  activeCategoryLabel?: string
+  activeCategory?: CategoryNamelId
   onCreate: (payload: TrainingCatalogCreate) => Promise<unknown>
 }
 
@@ -63,14 +62,14 @@ export function TrainingCatalogDialog(props: Props) {
   const { open, onOpenChange, mode } = props
   const isUpdate = mode === "update"
 
-  const categoryId = isUpdate
-    ? (props.defaultValues.category?.id ?? 0)
-    : props.activeCategoryId
+const categoryId = isUpdate
+  ? (props.defaultValues.category?.id ?? 0)
+  : (props.activeCategory?.id ?? 0)
 
   const skillsParentCategoryId = categoryId
-  const skillsCategoryLabel = isUpdate
-    ? props.defaultValues.category?.name
-    : props.activeCategoryLabel
+const skillsCategoryName = isUpdate
+  ? (props.defaultValues.category?.name ?? "")
+  : (props.activeCategory?.name ?? "")
 
   const [skillQuery, setSkillQuery] = useState("")
   const debouncedSkillQuery = useDebounce(skillQuery, 300)
@@ -363,11 +362,11 @@ export function TrainingCatalogDialog(props: Props) {
                     Skills are scoped to your selected category
                   </p>
                   <p className="text-muted-foreground text-xs leading-relaxed">
-                    {skillsCategoryLabel ? (
+                    {skillsCategoryName ? (
                       <>
                         Only skills under{" "}
                         <span className="text-foreground font-medium">
-                          {skillsCategoryLabel}
+                          {skillsCategoryName}
                         </span>{" "}
                         (and its subcategories) can be mapped. This matches the
                         category you selected in the page sidebar.
