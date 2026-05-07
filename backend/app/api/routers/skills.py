@@ -7,7 +7,7 @@ from app.database.database import get_session
 from app.schemas.auth import Claims
 from app.schemas.pagination import PaginatedResponse
 from app.schemas.response import ResponseSchema
-from app.schemas.skill import SkillOut
+from app.schemas.skill import SkillOut, SkillBrowseOut
 from app.services.skill import SkillService
 
 router = APIRouter(tags=["Global Skills"])
@@ -51,7 +51,7 @@ async def get_skills_cascading_search(
 
 
 @router.get(
-    "/collaborator/browse", response_model=ResponseSchema[PaginatedResponse[SkillOut]]
+    "/collaborator/browse", response_model=ResponseSchema[PaginatedResponse[SkillBrowseOut]]
 )
 async def get_collaborator_browse(
     params: Params = Depends(),

@@ -12,6 +12,10 @@ class SkillOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+class SkillBrowseOut(SkillOut):
+    owned: bool
+
+
 class SkillTinyOut(BaseModel):
     id: int
     name: str

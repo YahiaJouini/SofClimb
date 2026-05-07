@@ -2,8 +2,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database.models.project import Project, ProjectRole, ProjectNeedSkill
 from app.database.models.enum import ProjectStatus, ProjectNeedStatus
 from seeders.constants import PROJECT_GREENCONNECT_ID, PROJECT_AIFLOW_ID, COLLAB_KARIM_ID, COLLAB_INES_ID, HR_ID
-from datetime import date, datetime
-import uuid
+from datetime import date
 
 async def seed_projects(session: AsyncSession, skill_map: dict[str, int]):
     print("Seeding Projects and Roles...")

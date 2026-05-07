@@ -12,7 +12,7 @@ from app.database.models.collaborator import CollaboratorSkill
 from app.database.models.category import Category
 from app.database.models.skill import Skill
 from app.schemas.pagination import PaginatedResponse
-from app.schemas.skill import SkillOut
+from app.schemas.skill import SkillOut, SkillBrowseOut
 
 
 class SkillService:
@@ -71,10 +71,18 @@ class SkillService:
         params: Params,
         search: str | None = None,
         category_id: int | None = None,
-    ) -> PaginatedResponse[SkillOut]:
-        query = select(Skill).where(
-            ~Skill.collaborators.any(CollaboratorSkill.collaborator_id == user_id)
+    ) -> PaginatedResponse[SkillBrowseOut]:
+        # Subquery to check if the skill is owned by the collaborator
+        is_owned_subquery = (
+            select(CollaboratorSkill.id)
+            .where(
+                CollaboratorSkill.skill_id == Skill.id,
+                CollaboratorSkill.collaborator_id == user_id,
+            )
+            .exists()
         )
+
+        query = select(Skill, is_owned_subquery.label("owned"))
 
         if search:
             query = query.where(Skill.name.ilike(f"%{search}%"))
@@ -85,7 +93,29 @@ class SkillService:
         query = query.order_by(Skill.name.asc())
 
         raw_page = await paginate(self.db, query=query, params=params)
-        return self._map_to_strict_page(raw_page)
+        return self._map_to_browse_page(raw_page)
+
+    def _map_to_browse_page(self, raw_page: Any) -> PaginatedResponse[SkillBrowseOut]:
+        items: list[SkillBrowseOut] = []
+        for skill, owned in raw_page.items:
+            items.append(
+                SkillBrowseOut(
+                    id=skill.id,
+                    slug=skill.slug,
+                    name=skill.name,
+                    category_id=skill.category_id,
+                    created_at=skill.created_at,
+                    owned=owned,
+                )
+            )
+
+        return PaginatedResponse[SkillBrowseOut](
+            items=items,
+            total=raw_page.total,
+            page=raw_page.page,
+            size=raw_page.size,
+            pages=raw_page.pages,
+        )
 
     def _map_to_strict_page(self, raw_page: Any) -> PaginatedResponse[SkillOut]:
         items: list[SkillOut] = []

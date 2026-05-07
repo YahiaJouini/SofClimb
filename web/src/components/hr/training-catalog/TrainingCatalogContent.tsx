@@ -2,7 +2,7 @@ import { useMemo } from "react"
 import { InfoCircle, ArchiveBook } from "iconsax-react"
 
 import { DataTable } from "@/components/ui/data-table"
-import { TableSearchInput } from "@/components/global/TableSearchInput"
+import { SearchInput } from "@/components/global/SearchInput"
 import { getTrainingCatalogColumns } from "./columns"
 
 import { useTrainingCatalog } from "@/hooks/query/hr/useTrainingCatalog"
@@ -63,7 +63,7 @@ export function TrainingCatalogContent({
         onPageSizeChange={onPageSizeChange}
         enableRowSelection={false}
         toolbarSlot={
-          <TableSearchInput
+          <SearchInput
             value={params.search}
             onSearchChange={onSearchChange}
             placeholder="Search trainings..."

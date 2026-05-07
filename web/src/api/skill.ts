@@ -21,8 +21,8 @@ export async function getSkills(
 
 export async function getCollaboratorBrowse(
   params: SkillsFiltersType,
-): Promise<Paginated<Skill>> {
-  const res = await apiClient.get<ApiResponse<Paginated<Skill>>>(
+): Promise<Paginated<Skill & { owned: boolean }>> {
+  const res = await apiClient.get<ApiResponse<Paginated<Skill & { owned: boolean }>>>(
     "/skills/collaborator/browse",
     { params },
   )

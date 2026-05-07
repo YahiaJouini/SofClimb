@@ -2,7 +2,7 @@ import { useMemo } from "react"
 import { AlertCircle, Inbox } from "lucide-react"
 
 import { DataTable } from "@/components/ui/data-table"
-import { TableSearchInput } from "@/components/global/TableSearchInput"
+import { SearchInput } from "@/components/global/SearchInput"
 import { getColumns } from "./columns"
 
 import { useHRSkills } from "@/hooks/query/hr/useSkills"
@@ -60,7 +60,7 @@ export function SkillsContent({
         initialColumnVisibility={{ updated_by: false }}
         isLoading={isLoading}
         toolbarSlot={
-          <TableSearchInput
+          <SearchInput
             value={params.search}
             onSearchChange={onSearchChange}
             placeholder="Search skills..."

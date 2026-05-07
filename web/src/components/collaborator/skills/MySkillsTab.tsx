@@ -3,9 +3,8 @@ import { ArchiveMinus, InfoCircle, Trash } from "iconsax-react"
 import { toast } from "react-hot-toast"
 
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
-import CategoryBreadcrumb from "@/components/global/CategoryBreadcrumb"
 import { DataTable } from "@/components/ui/data-table"
-import { TableSearchInput } from "@/components/global/TableSearchInput"
+import { SearchInput } from "@/components/global/SearchInput"
 import {
   useMySkills,
   useRemoveSkills,
@@ -25,7 +24,6 @@ type Props = {
   onPageChange: (page: number) => void
   onPageSizeChange: (size: number) => void
   onSearchChange: (search: string | null) => void
-  onResetCategory?: () => void
 }
 
 export function MySkillsTab({
@@ -36,7 +34,6 @@ export function MySkillsTab({
   onPageChange,
   onPageSizeChange,
   onSearchChange,
-  onResetCategory,
 }: Props) {
   const { data: skillsPage, isLoading, isError } = useMySkills({
     page,
@@ -53,6 +50,7 @@ export function MySkillsTab({
 
   const selectedSkillsObj = useCollaboratorSkillsStore((s) => s.selectedSkills)
   const clearSkills = useCollaboratorSkillsStore((s) => s.clear)
+  const selectedCount = Object.keys(selectedSkillsObj).length
 
   const { mutateAsync: updateProficiency, isPending: isUpdating } = useUpdateProficiency()
   const { mutateAsync: removeSkills, isPending: isRemoving } = useRemoveSkills()
@@ -107,39 +105,6 @@ export function MySkillsTab({
 
   return (
     <div className="flex h-full flex-col">
-      <div className="mb-4 flex flex-col gap-4 shrink-0">
-        {categoryId && (
-          <div className="flex items-center justify-between">
-            <CategoryBreadcrumb
-              selectedId={categoryId}
-              onSelect={(id) => !id && onResetCategory?.()} 
-            />
-            {onResetCategory && (
-              <Button variant="secondary" size="sm" onClick={onResetCategory} className="gap-2 h-8 text-xs">
-                 Clear Filter
-              </Button>
-            )}
-          </div>
-        )}
-        
-        {Object.keys(selectedSkillsObj).length > 0 && (
-          <div className="flex items-center gap-4 bg-card border border-border shadow-sm p-2 rounded-xl">
-            <span className="text-sm font-semibold text-foreground ml-2">
-              {Object.keys(selectedSkillsObj).length} skill(s) selected
-            </span>
-            <div className="ml-auto flex items-center gap-2">
-              <Button variant="ghost" size="sm" onClick={() => clearSkills()} disabled={isRemoving} className="h-9">
-                Clear Selection
-              </Button>
-              <Button variant="destructive" onClick={() => setBulkDeleteOpen(true)} disabled={isRemoving}>
-                <Trash size="16" variant="Outline" color="currentColor" />
-                Remove Selected
-              </Button>
-            </div>
-          </div>
-        )}
-      </div>
-
       <div className="flex-1 overflow-hidden">
         {isError ? (
           <div className="text-destructive flex h-full flex-col items-center justify-center gap-2">
@@ -159,11 +124,42 @@ export function MySkillsTab({
             enableRowSelection={true}
             isLoading={isLoading}
             toolbarSlot={
-              <TableSearchInput
-                value={search}
-                onSearchChange={onSearchChange}
-                placeholder="Search your skills..."
-              />
+              <>
+                <SearchInput
+                  value={search}
+                  onSearchChange={onSearchChange}
+                  placeholder="Search your skills..."
+                />
+
+                {/* Inline Bulk Actions */}
+                {selectedCount > 0 && (
+                  <div className="flex items-center gap-1.5 bg-card border border-border shadow-sm rounded-lg px-1.5 py-1.5 animate-in fade-in slide-in-from-left-2 duration-200">
+                    <span className="text-xs font-medium text-foreground px-2">
+                      {selectedCount} selected
+                    </span>
+                    <div className="w-px h-4 bg-border mx-1" />
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => clearSkills()}
+                      disabled={isRemoving}
+                      className="h-7 px-2.5 text-xs"
+                    >
+                      Clear
+                    </Button>
+                    <Button
+                      variant="destructive"
+                      size="sm"
+                      onClick={() => setBulkDeleteOpen(true)}
+                      disabled={isRemoving}
+                      className="h-7 px-3 text-xs gap-1.5"
+                    >
+                      <Trash size="14" variant="Outline" color="currentColor" />
+                      Remove
+                    </Button>
+                  </div>
+                )}
+              </>
             }
             emptyState={
               <div className="flex h-full flex-col items-center justify-center gap-3">
@@ -173,9 +169,9 @@ export function MySkillsTab({
                 <div className="text-center">
                   <p className="text-foreground text-base font-semibold">No skills found</p>
                   <p className="text-muted-foreground mt-1 max-w-sm text-sm">
-                    {categoryId 
+                    {categoryId
                       ? "You haven't added any skills in this category yet."
-                      : "Head to the \"Browse & Add\" tab to start building your skill profile."}
+                      : "Head to the \"Browse Library\" tab to start building your skill profile."}
                   </p>
                 </div>
               </div>
@@ -198,7 +194,7 @@ export function MySkillsTab({
       <ConfirmDialog
         open={bulkDeleteOpen}
         onOpenChange={setBulkDeleteOpen}
-        resourceName={`${Object.keys(selectedSkillsObj).length} skills`}
+        resourceName={`${selectedCount} skills`}
         title="Remove selected skills?"
         description="This will permanently delete the selected skills and their proficiencies from your profile."
         confirmText="Remove Skills"
