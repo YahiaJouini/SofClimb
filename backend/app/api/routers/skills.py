@@ -51,7 +51,8 @@ async def get_skills_cascading_search(
 
 
 @router.get(
-    "/collaborator/browse", response_model=ResponseSchema[PaginatedResponse[SkillBrowseOut]]
+    "/collaborator/browse",
+    response_model=ResponseSchema[PaginatedResponse[SkillBrowseOut]],
 )
 async def get_collaborator_browse(
     params: Params = Depends(),
