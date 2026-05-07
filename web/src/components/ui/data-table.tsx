@@ -167,7 +167,7 @@ export function DataTable<TData extends { id: string | number }, TValue = unknow
   return (
     <div className="flex h-full flex-col">
       {/* ── Toolbar ─────────────────────────────────────────────────── */}
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-4 px-1 py-4">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-4 px-1 mb-6">
         <div className="flex flex-wrap items-center gap-3">
           {toolbarSlot}
         </div>

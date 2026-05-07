@@ -5,7 +5,7 @@ import { useMemo, useState } from "react"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import { Button } from "@/components/ui/button"
 import { DataTable } from "@/components/ui/data-table"
-import { TableSearchInput } from "@/components/global/TableSearchInput"
+import { SearchInput } from "@/components/global/SearchInput"
 import { getProjectColumns } from "./columns"
 import { ProjectDialog } from "./ProjectDialog"
 
@@ -85,7 +85,7 @@ export function ProjectsContent({ search, onSearchChange }: Props) {
               onPageSizeChange={(size) => onSearchChange({ size, page: 1 })}
               isLoading={isLoading}
               toolbarSlot={
-                <TableSearchInput
+                <SearchInput
                   value={search.search}
                   onSearchChange={(value) =>
                     onSearchChange({ search: value, page: 1 })

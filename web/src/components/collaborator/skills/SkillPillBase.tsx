@@ -8,6 +8,7 @@ type Props = {
   selectedVariant?: "primary" | "destructive"
   subtitle?: React.ReactNode
   children?: React.ReactNode
+  className?: string
 }
 
 export function SkillPillBase({
@@ -17,6 +18,7 @@ export function SkillPillBase({
   selectedVariant = "primary",
   subtitle,
   children,
+  className,
 }: Props) {
   return (
     <div
@@ -43,7 +45,8 @@ export function SkillPillBase({
           ? selectedVariant === "primary"
             ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
             : "bg-destructive text-destructive-foreground shadow-md shadow-destructive/20"
-          : "bg-secondary/50 text-foreground hover:bg-secondary hover:shadow-sm"
+          : "bg-secondary/50 text-foreground hover:bg-secondary hover:shadow-sm",
+        className
       )}
     >
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5">

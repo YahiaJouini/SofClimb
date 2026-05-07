@@ -1,8 +1,6 @@
-import asyncio
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.database.models.category import Category
 from app.database.models.skill import Skill
-from app.database.models.enum import SystemRole
 from seeders.constants import ADMIN_ID
 from datetime import datetime
 

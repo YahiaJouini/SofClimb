@@ -16,7 +16,7 @@ function toCommittedSearch(v: string): string | null {
   return t.length > 0 ? t : null
 }
 
-type TableSearchInputProps = {
+type SearchInputProps = {
   value: string | null | undefined
   onSearchChange: (value: string | null) => void
   placeholder?: string
@@ -24,13 +24,13 @@ type TableSearchInputProps = {
   className?: string
 }
 
-export function TableSearchInput({
+export function SearchInput({
   value,
   onSearchChange,
   placeholder = "Search...",
   debounceMs = 350,
   className,
-}: TableSearchInputProps) {
+}: SearchInputProps) {
   const [localValue, setLocalValue] = useState(() => normalizeSearchProp(value))
   const debouncedValue = useDebounce(localValue, debounceMs)
   const onSearchChangeRef = useRef(onSearchChange)
@@ -59,7 +59,7 @@ export function TableSearchInput({
         value={localValue}
         onChange={(e) => setLocalValue(e.target.value)}
         placeholder={placeholder}
-        className="bg-background border-border h-10 w-full rounded-md pl-11 text-sm shadow-sm"
+        className="border-input border bg-secondary/60 py-1.5 w-full rounded-md pl-11"
       />
     </div>
   )

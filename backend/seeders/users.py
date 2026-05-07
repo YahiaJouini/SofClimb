@@ -5,7 +5,6 @@ from app.database.models.collaborator import Collaborator
 from app.database.models.contact_info import ContactInformation
 from app.database.models.enum import SystemRole, MobilityStatus
 from seeders.constants import ADMIN_ID, HR_ID, COLLAB_KARIM_ID, COLLAB_INES_ID, AVATAR_KARIM, AVATAR_INES, AVATAR_HR, AVATAR_ADMIN
-from datetime import datetime
 
 async def seed_users(session: AsyncSession):
     print("Seeding Users...")
