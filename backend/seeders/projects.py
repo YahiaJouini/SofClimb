@@ -1,160 +1,78 @@
-import asyncio
-import os
-import sys
-import uuid
-import random
-from datetime import date, timedelta
-
-from sqlalchemy.future import select
-from faker import Faker
-
-from app.database.database import SessionLocal
+from sqlalchemy.ext.asyncio import AsyncSession
 from app.database.models.project import Project, ProjectRole, ProjectNeedSkill
-from app.database.models.application import ProjectApplication
-from app.database.models.collaborator import Collaborator, ProjectAssignment
-from app.database.models.enum import ProjectStatus, ProjectNeedStatus, ApplicationStatus
-from app.database.models.skill import Skill
+from app.database.models.enum import ProjectStatus, ProjectNeedStatus
+from seeders.constants import PROJECT_GREENCONNECT_ID, PROJECT_AIFLOW_ID, COLLAB_KARIM_ID, COLLAB_INES_ID, HR_ID
+from datetime import date, datetime
+import uuid
 
-from seeders.seeder_data import (
-    HR_UUID,
-    COLLABORATOR_UUIDS,
-    get_project_names,
-    get_role_titles,
-)
+async def seed_projects(session: AsyncSession, skill_map: dict[str, int]):
+    print("Seeding Projects and Roles...")
 
-# ── sys.path setup MUST be before any app.* imports ──────────────────
-current_dir = os.path.dirname(os.path.abspath(__file__))
-project_root = os.path.dirname(current_dir)
+    # 1. GreenConnect Project
+    greenconnect = Project(
+        id=PROJECT_GREENCONNECT_ID,
+        name="GreenConnect IoT",
+        description="A sustainable agriculture platform using IoT sensors to optimize water usage and crop health. Integrated with Orange's 5G network.",
+        start_date=date(2025, 6, 1),
+        status=ProjectStatus.ACTIVE,
+        lead_id=COLLAB_INES_ID, # Ines is the lead
+        created_by_id=HR_ID
+    )
+    session.add(greenconnect)
+    await session.flush()
 
-if project_root not in sys.path:
-    sys.path.insert(0, project_root)
+    # Roles for GreenConnect
+    k8s_role = ProjectRole(
+        project_id=PROJECT_GREENCONNECT_ID,
+        title="Cloud Infrastructure Architect",
+        description="Responsible for managing the Kubernetes clusters and ensuring high availability of the IoT data pipeline. REQUIRED: Kubernetes Proficiency Level 4.",
+        status=ProjectNeedStatus.OPEN,
+        is_published=True,
+        hours_per_week=40,
+        start_date=date(2025, 6, 1)
+    )
+    session.add(k8s_role)
+    await session.flush()
 
+    # Skill for this role
+    k8s_need = ProjectNeedSkill(
+        project_role_id=k8s_role.id,
+        skill_id=skill_map["Kubernetes"]
+    )
+    session.add(k8s_need)
 
-fake = Faker()
+    # 2. AIFlow Project
+    aiflow = Project(
+        id=PROJECT_AIFLOW_ID,
+        name="AIFlow Automation",
+        description="Internal document processing automation using LLMs and computer vision to streamline administrative workflows.",
+        start_date=date(2025, 8, 1),
+        status=ProjectStatus.ACTIVE,
+        lead_id=COLLAB_KARIM_ID, # Karim is the lead
+        created_by_id=HR_ID
+    )
+    session.add(aiflow)
+    await session.flush()
 
+    # Roles for AIFlow
+    ml_role = ProjectRole(
+        project_id=PROJECT_AIFLOW_ID,
+        title="MLOps Engineer",
+        description="Deployment and monitoring of LLM models. Focus on scalability and performance.",
+        status=ProjectNeedStatus.OPEN,
+        is_published=True,
+        hours_per_week=20,
+        start_date=date(2025, 8, 1)
+    )
+    session.add(ml_role)
+    await session.flush()
 
-async def seed_projects() -> None:
-    async with SessionLocal() as session:
-        try:
-            print("--- Starting Project Seeding ---")
+    # Skill for this role
+    py_need = ProjectNeedSkill(
+        project_role_id=ml_role.id,
+        skill_id=skill_map["Python"]
+    )
+    session.add(py_need)
 
-            # 1. Fetch available skills and collaborators
-            stmt_skills = select(Skill).limit(100)
-            result_skills = await session.execute(stmt_skills)
-            available_skills = result_skills.scalars().all()
-
-            if not available_skills:
-                print("No skills found. Run category_skill seeder first.")
-                return
-
-            stmt_collabs = select(Collaborator).where(
-                Collaborator.id.in_(COLLABORATOR_UUIDS)
-            )
-            result_collabs = await session.execute(stmt_collabs)
-            collabs = result_collabs.scalars().all()
-
-            if not collabs:
-                print("No collaborators found. Run users seeder first.")
-                return
-
-            project_names = get_project_names()
-            role_titles = get_role_titles()
-
-            for p_idx, p_name in enumerate(project_names):
-                project_id = uuid.uuid4()
-                status = random.choice(
-                    [
-                        ProjectStatus.ACTIVE,
-                        ProjectStatus.COMPLETED,
-                        ProjectStatus.ARCHIVED,
-                    ]
-                )
-                start_date = date.today() - timedelta(days=random.randint(10, 365))
-                end_date = (
-                    start_date + timedelta(days=random.randint(30, 365))
-                    if status in [ProjectStatus.COMPLETED, ProjectStatus.ARCHIVED]
-                    else None
-                )
-
-                lead = random.choice(collabs)
-
-                project = Project(
-                    id=project_id,
-                    name=p_name,
-                    description=fake.paragraph(nb_sentences=4),
-                    start_date=start_date,
-                    end_date=end_date,
-                    status=status,
-                    lead_id=lead.id,
-                    created_by_id=HR_UUID,
-                )
-                session.add(project)
-                await session.flush()
-
-                # Create 2-5 roles per project
-                num_roles = random.randint(2, 5)
-                for _ in range(num_roles):
-                    role = ProjectRole(
-                        project_id=project_id,
-                        title=random.choice(role_titles),
-                        description=fake.paragraph(nb_sentences=2),
-                        status=random.choice(list(ProjectNeedStatus)),
-                        is_published=random.choice([True, False]),
-                        hours_per_week=random.choice([10, 20, 30, 40]),
-                        start_date=start_date + timedelta(days=random.randint(1, 15)),
-                        end_date=end_date
-                        if end_date
-                        else start_date + timedelta(days=random.randint(60, 365)),
-                    )
-                    session.add(role)
-                    await session.flush()
-
-                    # Assign 2-4 skills to the role
-                    num_skills = random.randint(2, 4)
-                    role_skills = random.sample(
-                        available_skills, min(num_skills, len(available_skills))
-                    )
-                    for skill in role_skills:
-                        session.add(
-                            ProjectNeedSkill(project_role_id=role.id, skill_id=skill.id)
-                        )
-
-                    # If published, create applications
-                    if role.is_published:
-                        num_applicants = random.randint(0, 3)
-                        applicants = random.sample(
-                            list(collabs), min(num_applicants, len(collabs))
-                        )
-                        for applicant in applicants:
-                            application = ProjectApplication(
-                                project_role_id=role.id,
-                                collaborator_id=applicant.id,
-                                status=random.choice(list(ApplicationStatus)),
-                                reviewed_by_id=HR_UUID
-                                if random.random() > 0.5
-                                else None,
-                            )
-                            session.add(application)
-                            await session.flush()
-
-                            # If accepted, create an assignment
-                            if application.status == ApplicationStatus.ACCEPTED:
-                                assignment = ProjectAssignment(
-                                    collaborator_id=applicant.id,
-                                    project_role_id=role.id,
-                                    end_date=role.end_date,
-                                    assigned_by_id=HR_UUID,
-                                )
-                                session.add(assignment)
-
-            await session.commit()
-            print("--- Project Seeding Complete ---")
-
-        except Exception as e:
-            await session.rollback()
-            print(f"SEEDER ERROR: {e}")
-            raise
-
-
-if __name__ == "__main__":
-    asyncio.run(seed_projects())
+    print("Projects and roles seeded.")
+    return k8s_role.id # Returning the role ID for Karim's application
