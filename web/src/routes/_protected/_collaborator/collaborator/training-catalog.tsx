@@ -71,7 +71,12 @@ function CollaboratorTrainingCatalogPage() {
         sidebar={
           <CategorySidebar
             selectedId={search.categoryId}
-            onSelect={(cat) => updateSearch({ categoryId: cat.id, page: 1 })}
+            onSelect={(cat) =>
+              updateSearch({
+                categoryId: cat !== null ? cat.id : null,
+                page: 1,
+              })
+            }
             disabled={search.tab === "enrollments"}
           />
         }
@@ -82,11 +87,7 @@ function CollaboratorTrainingCatalogPage() {
               onClick={() => handleTabChange("browse")}
               className="gap-2"
             >
-              <Teacher
-                size="16"
-                variant="Outline"
-                color="currentColor"
-              />
+              <Teacher size="16" variant="Outline" color="currentColor" />
               Browse Catalog
             </Button>
             <Button
@@ -94,11 +95,7 @@ function CollaboratorTrainingCatalogPage() {
               onClick={() => handleTabChange("enrollments")}
               className="gap-2"
             >
-              <ClipboardText
-                size="16"
-                variant="Outline"
-                color="currentColor"
-              />
+              <ClipboardText size="16" variant="Outline" color="currentColor" />
               My Enrollments
             </Button>
           </div>
@@ -113,7 +110,9 @@ function CollaboratorTrainingCatalogPage() {
               search={search.search}
               onPageChange={(page) => updateSearch({ page })}
               onPageSizeChange={(size) => updateSearch({ size, page: 1 })}
-              onSearchChange={(value) => updateSearch({ search: value, page: 1 })}
+              onSearchChange={(value) =>
+                updateSearch({ search: value, page: 1 })
+              }
               onSubmit={(enrollment) =>
                 setSubmitTarget({ enrollment, mode: "submit" })
               }
@@ -126,15 +125,21 @@ function CollaboratorTrainingCatalogPage() {
                   <Select
                     value={search.status ?? "ALL"}
                     onValueChange={(val) =>
-                      updateSearch({ status: val === "ALL" ? null : val, page: 1 })
+                      updateSearch({
+                        status: val === "ALL" ? null : val,
+                        page: 1,
+                      })
                     }
                   >
-                    <SelectTrigger className="w-full bg-background" size="sm">
+                    <SelectTrigger className="bg-background w-full" size="sm">
                       <SelectValue placeholder="All Statuses" />
                     </SelectTrigger>
                     <SelectContent>
                       {ENROLLMENT_STATUS_FILTERS.map((f) => (
-                        <SelectItem key={f.value ?? "ALL"} value={f.value ?? "ALL"}>
+                        <SelectItem
+                          key={f.value ?? "ALL"}
+                          value={f.value ?? "ALL"}
+                        >
                           {f.label}
                         </SelectItem>
                       ))}
@@ -154,12 +159,8 @@ function CollaboratorTrainingCatalogPage() {
             />
           ) : (
             <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
-              <div className="bg-secondary/60 mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-border shadow-sm text-muted-foreground/60">
-                <Teacher
-                  size="32"
-                  variant="Outline"
-                  color="currentColor"
-                />
+              <div className="bg-secondary/60 border-border text-muted-foreground/60 mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border shadow-sm">
+                <Teacher size="32" variant="Outline" color="currentColor" />
               </div>
               <h3 className="text-foreground text-lg font-semibold tracking-tight">
                 Select a Category

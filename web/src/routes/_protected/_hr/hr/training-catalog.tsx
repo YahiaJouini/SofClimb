@@ -89,8 +89,10 @@ function HRTrainingCatalogPage() {
           <CategorySidebar
             selectedId={search.categoryId}
             onSelect={(cat) => {
-              setActiveCategoryId(cat.id)
-              updateSearch({ categoryId: cat.id, page: 1 })
+              const newId = cat ? cat.id : null
+
+              setActiveCategoryId(newId)
+              updateSearch({ categoryId: newId, page: 1 })
             }}
           />
         }

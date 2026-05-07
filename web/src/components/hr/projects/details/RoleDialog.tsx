@@ -114,7 +114,9 @@ export function RoleDialog(props: Props) {
           <div className="bg-card border-border flex min-h-0 w-72 shrink-0 flex-col overflow-hidden rounded-xl border shadow-sm">
             <CategorySidebar
               selectedId={skillCategoryId}
-              onSelect={(cat) => setSkillCategoryId(cat.id)}
+              onSelect={(cat) =>
+                setSkillCategoryId(cat !== null ? cat.id : null)
+              }
             />
           </div>
 
@@ -129,7 +131,11 @@ export function RoleDialog(props: Props) {
                     label="Role Title"
                     placeholder="e.g. React Developer, QA Tester"
                     icon={
-                      <Briefcase size="18" variant="Outline" color="currentColor" />
+                      <Briefcase
+                        size="18"
+                        variant="Outline"
+                        color="currentColor"
+                      />
                     }
                     hasError={!!fieldState.error}
                   />

@@ -1,93 +1,108 @@
 import { useState } from "react"
-import { MediaViewer } from "@/components/global/MediaViewer"
+import { DocumentText, Link21, Maximize4, ExportSquare } from "iconsax-react"
+import { MediaViewer } from "./MediaViewer"
 import type { AttachmentOut } from "@/types/attachment"
-import { MediaAttachmentTile } from "@/components/global/MediaAttachmentTile"
 
 type Props = {
   attachments?: AttachmentOut[] | null
 }
 
-function inferKind(a: AttachmentOut): "image" | "pdf" | "link" | "file" {
+type Kind = "image" | "pdf" | "link" | "file"
+
+function inferKind(a: AttachmentOut): Kind {
   if (a.type === "LINK") return "link"
-  if (a.mime_type?.includes("pdf")) return "pdf"
-  if (a.mime_type?.startsWith("image/")) return "image"
-  const lower = a.url.toLowerCase()
-  if (lower.endsWith(".pdf") || lower.includes("pdf")) return "pdf"
-  if (
-    lower.endsWith(".jpg") ||
-    lower.endsWith(".jpeg") ||
-    lower.endsWith(".png") ||
-    lower.endsWith(".webp") ||
-    lower.endsWith(".gif")
-  )
+  const mime = a.mime_type?.toLowerCase() || ""
+  const url = a.url.toLowerCase()
+
+  if (mime.includes("pdf") || url.includes(".pdf")) return "pdf"
+  if (mime.startsWith("image/") || url.match(/\.(jpg|jpeg|png|webp|gif)$/i)) {
     return "image"
+  }
   return "file"
 }
 
 export default function MediaAttachmentList({ attachments }: Props) {
-  const [selectedMediaUrl, setSelectedMediaUrl] = useState<string | null>(null)
-  const [selectedTitle, setSelectedTitle] = useState<string | undefined>(
-    undefined,
-  )
+  const [selectedMedia, setSelectedMedia] = useState<{
+    url: string
+    title: string
+    type: "image" | "pdf"
+  } | null>(null)
 
   if (!attachments || attachments.length === 0) return null
 
   return (
-    <div className="mt-4 flex flex-wrap gap-2">
+    <div className="mt-3 flex flex-wrap gap-3">
       {attachments.map((attachment) => {
         const kind = inferKind(attachment)
-        const label =
-          attachment.title ||
-          attachment.file_name ||
-          (kind === "link" ? "External Link" : "Attachment")
+        const label = attachment.title || attachment.file_name || "Untitled"
+        const isPreviewable = kind === "image" || kind === "pdf"
 
         return (
-          <div
+          <button
             key={attachment.id}
-            className="flex items-center"
+            type="button"
+            onClick={() => {
+              if (isPreviewable) {
+                setSelectedMedia({
+                  url: attachment.url,
+                  title: label,
+                  type: kind,
+                })
+              } else {
+                window.open(attachment.url, "_blank", "noopener noreferrer")
+              }
+            }}
+            className="group border-border bg-card hover:border-primary/50 hover:bg-secondary/40 relative flex h-14 w-60 flex-shrink-0 items-center gap-3 rounded-md border p-1.5 text-left transition-colors duration-200"
           >
-            <MediaAttachmentTile
-              label={label}
-              kind={kind}
-              previewUrl={kind === "image" ? attachment.url : null}
-              onClick={() => {
-                if (kind === "link") {
-                  // Only preview links in modal if they're direct-view assets (image/pdf)
-                  const lower = attachment.url.toLowerCase()
-                  const isDirectPreview =
-                    lower.endsWith(".pdf") ||
-                    lower.includes("pdf") ||
-                    lower.endsWith(".jpg") ||
-                    lower.endsWith(".jpeg") ||
-                    lower.endsWith(".png") ||
-                    lower.endsWith(".webp") ||
-                    lower.endsWith(".gif")
+            {/* Left Thumbnail / Icon Area */}
+            <div className="bg-secondary text-muted-foreground group-hover:bg-background group-hover:text-primary relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded transition-colors">
+              {kind === "image" ? (
+                <img
+                  src={attachment.url}
+                  alt={label}
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
+                  loading="lazy"
+                />
+              ) : kind === "pdf" ? (
+                <DocumentText
+                  size="20"
+                  variant="Outline"
+                  color="currentColor"
+                />
+              ) : (
+                <Link21 size="20" variant="Outline" color="currentColor" />
+              )}
+            </div>
 
-                  if (!isDirectPreview) {
-                    window.open(attachment.url, "_blank", "noopener noreferrer")
-                    return
-                  }
-                }
+            {/* Middle Text Area - Single line, centered vertically */}
+            <div className="flex min-w-0 flex-1 items-center">
+              <span
+                className="text-foreground truncate text-sm font-medium"
+                title={label}
+              >
+                {label}
+              </span>
+            </div>
 
-                setSelectedTitle(label)
-                setSelectedMediaUrl(attachment.url)
-              }}
-            />
-          </div>
+            {/* Right Action Icon (Revealed on Hover) */}
+            <div className="text-muted-foreground group-hover:text-foreground flex shrink-0 items-center justify-center pr-2 opacity-0 transition-all duration-200 group-hover:opacity-100">
+              {isPreviewable ? (
+                <Maximize4 size="16" variant="Outline" />
+              ) : (
+                <ExportSquare size="16" variant="Outline" />
+              )}
+            </div>
+          </button>
         )
       })}
 
-      {selectedMediaUrl && (
+      {selectedMedia && (
         <MediaViewer
-          open={true}
-          onOpenChange={(open) => {
-            if (!open) {
-              setSelectedMediaUrl(null)
-              setSelectedTitle(undefined)
-            }
-          }}
-          url={selectedMediaUrl}
-          title={selectedTitle}
+          open={!!selectedMedia}
+          onOpenChange={(open) => !open && setSelectedMedia(null)}
+          url={selectedMedia.url}
+          title={selectedMedia.title}
+          type={selectedMedia.type}
         />
       )}
     </div>

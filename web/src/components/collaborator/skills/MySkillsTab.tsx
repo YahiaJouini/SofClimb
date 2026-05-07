@@ -35,7 +35,11 @@ export function MySkillsTab({
   onPageSizeChange,
   onSearchChange,
 }: Props) {
-  const { data: skillsPage, isLoading, isError } = useMySkills({
+  const {
+    data: skillsPage,
+    isLoading,
+    isError,
+  } = useMySkills({
     page,
     size,
     category_id: categoryId,
@@ -44,7 +48,9 @@ export function MySkillsTab({
 
   const skills = skillsPage?.items ?? []
 
-  const [editingSkill, setEditingSkill] = useState<CollaboratorSkill | null>(null)
+  const [editingSkill, setEditingSkill] = useState<CollaboratorSkill | null>(
+    null,
+  )
   const [deletingSkillId, setDeletingSkillId] = useState<number | null>(null)
   const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false)
 
@@ -52,7 +58,8 @@ export function MySkillsTab({
   const clearSkills = useCollaboratorSkillsStore((s) => s.clear)
   const selectedCount = Object.keys(selectedSkillsObj).length
 
-  const { mutateAsync: updateProficiency, isPending: isUpdating } = useUpdateProficiency()
+  const { mutateAsync: updateProficiency, isPending: isUpdating } =
+    useUpdateProficiency()
   const { mutateAsync: removeSkills, isPending: isRemoving } = useRemoveSkills()
 
   const columns = useMemo(
@@ -109,7 +116,9 @@ export function MySkillsTab({
         {isError ? (
           <div className="text-destructive flex h-full flex-col items-center justify-center gap-2">
             <InfoCircle size="24" variant="Bulk" color="currentColor" />
-            <span className="text-sm font-medium">Failed to load your skills.</span>
+            <span className="text-sm font-medium">
+              Failed to load your skills.
+            </span>
           </div>
         ) : (
           <DataTable
@@ -133,26 +142,17 @@ export function MySkillsTab({
 
                 {/* Inline Bulk Actions */}
                 {selectedCount > 0 && (
-                  <div className="flex items-center gap-1.5 bg-card border border-border shadow-sm rounded-lg px-1.5 py-1.5 animate-in fade-in slide-in-from-left-2 duration-200">
-                    <span className="text-xs font-medium text-foreground px-2">
+                  <div className="bg-card border-border flex items-center gap-1.5 rounded-lg border px-1.5 py-1.5 shadow-sm">
+                    <span className="text-foreground px-2 text-xs font-medium">
                       {selectedCount} selected
                     </span>
-                    <div className="w-px h-4 bg-border mx-1" />
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => clearSkills()}
-                      disabled={isRemoving}
-                      className="h-7 px-2.5 text-xs"
-                    >
-                      Clear
-                    </Button>
+                    <div className="bg-border mx-1 h-4 w-px" />
                     <Button
                       variant="destructive"
                       size="sm"
                       onClick={() => setBulkDeleteOpen(true)}
                       disabled={isRemoving}
-                      className="h-7 px-3 text-xs gap-1.5"
+                      className="h-7 gap-1.5 px-3 text-xs"
                     >
                       <Trash size="14" variant="Outline" color="currentColor" />
                       Remove
@@ -163,15 +163,17 @@ export function MySkillsTab({
             }
             emptyState={
               <div className="flex h-full flex-col items-center justify-center gap-3">
-                <div className="bg-secondary/60 flex h-16 w-16 items-center justify-center rounded-2xl border border-border shadow-sm text-muted-foreground/60">
+                <div className="bg-secondary/60 border-border text-muted-foreground/60 flex h-16 w-16 items-center justify-center rounded-2xl border shadow-sm">
                   <ArchiveMinus size="32" variant="Bulk" color="currentColor" />
                 </div>
                 <div className="text-center">
-                  <p className="text-foreground text-base font-semibold">No skills found</p>
+                  <p className="text-foreground text-base font-semibold">
+                    No skills found
+                  </p>
                   <p className="text-muted-foreground mt-1 max-w-sm text-sm">
                     {categoryId
                       ? "You haven't added any skills in this category yet."
-                      : "Head to the \"Browse Library\" tab to start building your skill profile."}
+                      : 'Head to the "Browse Library" tab to start building your skill profile.'}
                   </p>
                 </div>
               </div>
@@ -216,3 +218,4 @@ export function MySkillsTab({
     </div>
   )
 }
+
