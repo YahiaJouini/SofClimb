@@ -43,6 +43,10 @@
 ## POST `/api/v1/upload/`
 **Summary:** Upload
 
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
+
 **Request Body (multipart/form-data):** `Body_upload_api_v1_upload__post`
 
 **Responses:**
@@ -53,6 +57,10 @@
 
 ## PATCH `/api/v1/users/me/onboard`
 **Summary:** Onboard Me
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `OnboardRequest`
 
@@ -65,23 +73,37 @@
 ## GET `/api/v1/users/me`
 **Summary:** Me
 
-**Responses:**
-- `200`: Successful Response
-
----
-
-## DELETE `/api/v1/users/me`
-**Summary:** Delete Me
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
+- `422`: Validation Error
 
 ---
 
 ## PATCH `/api/v1/users/me`
 **Summary:** Update Me
 
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
+
 **Request Body (application/json):** `UserUpdate`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## DELETE `/api/v1/users/me`
+**Summary:** Delete Me
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -95,6 +117,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | count_skills | query | boolean | False |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -111,6 +134,24 @@
 | categoryId | query | any | False |
 | page | query | integer | False |
 | size | query | integer | False |
+| Authorization | header | any | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/skills/cascading-search`
+**Summary:** Get Skills Cascading Search
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| search | query | any | False |
+| parentCategoryId | query | integer | True |
+| page | query | integer | False |
+| size | query | integer | False |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -127,6 +168,7 @@
 | categoryId | query | any | False |
 | page | query | integer | False |
 | size | query | integer | False |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -137,8 +179,13 @@
 ## GET `/api/v1/notifications/dropdown`
 **Summary:** Get Dropdown Notifications
 
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
+
 **Responses:**
 - `200`: Successful Response
+- `422`: Validation Error
 
 ---
 
@@ -149,6 +196,7 @@
 | --- | --- | --- | --- |
 | limit | query | integer | False |
 | offset | query | integer | False |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -159,8 +207,13 @@
 ## PATCH `/api/v1/notifications/read-all`
 **Summary:** Mark All As Read
 
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
+
 **Responses:**
 - `200`: Successful Response
+- `422`: Validation Error
 
 ---
 
@@ -170,6 +223,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | notification_id | path | integer | True |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -183,8 +237,10 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | category_id | query | any | False |
+| search | query | any | False |
 | page | query | integer | False |
 | size | query | integer | False |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -194,6 +250,10 @@
 
 ## POST `/api/v1/collaborator/skills`
 **Summary:** Add Skills
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `AddSkillsRequest`
 
@@ -205,6 +265,10 @@
 
 ## DELETE `/api/v1/collaborator/skills`
 **Summary:** Remove Skills
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `RemoveSkillsRequest`
 
@@ -220,6 +284,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | skill_id | path | integer | True |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `UpdateProficiencyRequest`
 
@@ -232,13 +297,22 @@
 ## GET `/api/v1/collaborator/certification`
 **Summary:** Get All
 
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
+
 **Responses:**
 - `200`: Successful Response
+- `422`: Validation Error
 
 ---
 
 ## POST `/api/v1/collaborator/certification`
 **Summary:** Add One
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `CertificationCreate`
 
@@ -254,6 +328,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | cert_id | path | string | True |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `CertificationUpdate`
 
@@ -269,6 +344,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | cert_id | path | string | True |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -279,13 +355,22 @@
 ## GET `/api/v1/collaborator/education`
 **Summary:** Get All
 
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
+
 **Responses:**
 - `200`: Successful Response
+- `422`: Validation Error
 
 ---
 
 ## POST `/api/v1/collaborator/education`
 **Summary:** Add One
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `EducationCreate`
 
@@ -301,6 +386,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | edu_id | path | string | True |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `EducationUpdate`
 
@@ -316,6 +402,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | edu_id | path | string | True |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -326,13 +413,22 @@
 ## GET `/api/v1/collaborator/profile/me`
 **Summary:** Get Me
 
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
+
 **Responses:**
 - `200`: Successful Response
+- `422`: Validation Error
 
 ---
 
 ## PATCH `/api/v1/collaborator/profile/me`
 **Summary:** Update Me
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `CollaboratorUpdateRequest`
 
@@ -345,6 +441,10 @@
 ## PATCH `/api/v1/collaborator/profile/contact`
 **Summary:** Update Contact Info
 
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
+
 **Request Body (application/json):** `ContactInfoUpdateRequest`
 
 **Responses:**
@@ -355,6 +455,10 @@
 
 ## POST `/api/v1/collaborator/profile/cv`
 **Summary:** Upload Cv
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
 
 **Request Body (multipart/form-data):** `Body_upload_cv_api_v1_collaborator_profile_cv_post`
 
@@ -367,13 +471,22 @@
 ## DELETE `/api/v1/collaborator/profile/cv`
 **Summary:** Delete Cv
 
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
+
 **Responses:**
 - `200`: Successful Response
+- `422`: Validation Error
 
 ---
 
 ## PATCH `/api/v1/collaborator/profile/cv/privacy`
 **Summary:** Update Cv Privacy
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `UpdateCvPrivacyRequest`
 
@@ -386,13 +499,22 @@
 ## GET `/api/v1/collaborator/training`
 **Summary:** Get All
 
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
+
 **Responses:**
 - `200`: Successful Response
+- `422`: Validation Error
 
 ---
 
 ## POST `/api/v1/collaborator/training`
 **Summary:** Add One
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `TrainingCreate`
 
@@ -408,6 +530,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | trn_id | path | string | True |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `TrainingUpdate`
 
@@ -423,6 +546,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | trn_id | path | string | True |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -433,13 +557,22 @@
 ## GET `/api/v1/collaborator/work-experience`
 **Summary:** Get All
 
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
+
 **Responses:**
 - `200`: Successful Response
+- `422`: Validation Error
 
 ---
 
 ## POST `/api/v1/collaborator/work-experience`
 **Summary:** Add One
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `WorkExperienceCreate`
 
@@ -455,6 +588,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | exp_id | path | string | True |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `WorkExperienceUpdate`
 
@@ -470,6 +604,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | exp_id | path | string | True |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -483,6 +618,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | role_id | path | integer | True |
+| Authorization | header | any | False |
 
 **Responses:**
 - `201`: Successful Response
@@ -496,6 +632,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | application_id | path | integer | True |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -508,8 +645,10 @@
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
+| q | query | any | False |
 | page | query | integer | False |
 | size | query | integer | False |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -525,6 +664,7 @@
 | search | query | any | False |
 | page | query | integer | False |
 | size | query | integer | False |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -538,6 +678,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | project_id | path | string | True |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -556,6 +697,7 @@
 | training_type | query | any | False |
 | page | query | integer | False |
 | size | query | integer | False |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -569,6 +711,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | catalog_id | path | string | True |
+| Authorization | header | any | False |
 
 **Responses:**
 - `201`: Successful Response
@@ -582,6 +725,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | enrollment_id | path | string | True |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `EnrollmentSubmitRequest`
 
@@ -597,8 +741,10 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | status | query | any | False |
+| q | query | any | False |
 | page | query | integer | False |
 | size | query | integer | False |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -612,6 +758,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | enrollment_id | path | string | True |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -622,8 +769,17 @@
 ## GET `/api/v1/hr/projects/applications`
 **Summary:** List All Applications
 
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| status | query | any | False |
+| projectId | query | any | False |
+| roleId | query | any | False |
+| q | query | any | False |
+| Authorization | header | any | False |
+
 **Responses:**
 - `200`: Successful Response
+- `422`: Validation Error
 
 ---
 
@@ -633,6 +789,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | role_id | path | integer | True |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -646,6 +803,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | application_id | path | integer | True |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `ApplicationReviewRequest`
 
@@ -657,6 +815,10 @@
 
 ## POST `/api/v1/hr/projects/`
 **Summary:** Create Project
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `ProjectCreate`
 
@@ -674,6 +836,7 @@
 | search | query | any | False |
 | page | query | integer | False |
 | size | query | integer | False |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -687,6 +850,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | project_id | path | string | True |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -700,6 +864,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | project_id | path | string | True |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `ProjectUpdate`
 
@@ -715,6 +880,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | project_id | path | string | True |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -728,6 +894,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | project_id | path | string | True |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `ProjectRoleCreate`
 
@@ -743,6 +910,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | role_id | path | integer | True |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `ProjectRoleUpdate`
 
@@ -758,6 +926,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | role_id | path | integer | True |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -771,6 +940,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | role_id | path | integer | True |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `PublishToggleRequest`
 
@@ -786,6 +956,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | role_id | path | integer | True |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `DirectAssignRequest`
 
@@ -803,6 +974,7 @@
 | q | query | any | False |
 | page | query | integer | False |
 | size | query | integer | False |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -816,6 +988,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | collaborator_id | path | string | True |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -831,6 +1004,7 @@
 | search | query | any | False |
 | page | query | integer | False |
 | size | query | integer | False |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -840,6 +1014,10 @@
 
 ## POST `/api/v1/hr/categories`
 **Summary:** Create Category
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `CategoryCreate`
 
@@ -855,6 +1033,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | category_id | path | integer | True |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `CategoryUpdate`
 
@@ -870,6 +1049,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | category_id | path | integer | True |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -886,6 +1066,7 @@
 | category_id | query | any | False |
 | page | query | integer | False |
 | size | query | integer | False |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -895,6 +1076,10 @@
 
 ## POST `/api/v1/hr/skills`
 **Summary:** Create Skill
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `SkillCreate`
 
@@ -910,6 +1095,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | skill_id | path | integer | True |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `SkillUpdate`
 
@@ -925,6 +1111,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | skill_id | path | integer | True |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -934,6 +1121,10 @@
 
 ## POST `/api/v1/hr/skills/bulk-delete`
 **Summary:** Delete Multiple Skills
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `DeleteMultipleSkillsRequest`
 
@@ -953,6 +1144,7 @@
 | training_type | query | any | False |
 | page | query | integer | False |
 | size | query | integer | False |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -962,6 +1154,10 @@
 
 ## POST `/api/v1/hr/training-catalog`
 **Summary:** Create Catalog
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `TrainingCatalogCreate`
 
@@ -977,6 +1173,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | catalog_id | path | string | True |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `TrainingCatalogUpdate`
 
@@ -992,6 +1189,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | catalog_id | path | string | True |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -1005,8 +1203,10 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | status | query | any | False |
+| search | query | any | False |
 | page | query | integer | False |
 | size | query | integer | False |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
@@ -1020,6 +1220,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | enrollment_id | path | string | True |
+| Authorization | header | any | False |
 
 **Request Body (application/json):** `EnrollmentReviewRequest`
 
