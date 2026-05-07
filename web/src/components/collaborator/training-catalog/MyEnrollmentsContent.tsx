@@ -2,7 +2,7 @@ import { useMemo } from "react"
 import { InfoCircle, ArchiveBook } from "iconsax-react"
 
 import { DataTable } from "@/components/ui/data-table"
-import { TableSearchInput } from "@/components/global/TableSearchInput"
+import { SearchInput } from "@/components/global/SearchInput"
 import { getEnrollmentColumns } from "./enrollment-columns"
 
 import { useMyEnrollments } from "@/hooks/query/collaborator/useTrainingCatalog"
@@ -73,7 +73,7 @@ export function MyEnrollmentsContent({
           enableRowSelection={false}
           toolbarSlot={
             <div className="flex w-full items-center justify-between gap-3">
-              <TableSearchInput
+              <SearchInput
                 value={search}
                 onSearchChange={onSearchChange}
                 placeholder="Search enrolled trainings..."

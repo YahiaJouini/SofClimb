@@ -2,7 +2,7 @@ import { useMemo } from "react"
 import { InfoCircle, ArchiveBook } from "iconsax-react"
 
 import { DataTable } from "@/components/ui/data-table"
-import { TableSearchInput } from "@/components/global/TableSearchInput"
+import { SearchInput } from "@/components/global/SearchInput"
 import { getVerificationColumns } from "./columns"
 
 import { usePendingVerifications } from "@/hooks/query/hr/useTrainingCatalog"
@@ -68,7 +68,7 @@ export function VerificationsContent({
           enableRowSelection={false}
           toolbarSlot={
             <div className="flex w-full items-center justify-between gap-3">
-              <TableSearchInput
+              <SearchInput
                 value={params.search}
                 onSearchChange={onSearchChange}
                 placeholder="Search collaborator or training..."

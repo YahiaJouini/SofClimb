@@ -1,6 +1,5 @@
 import { collaboratorSkillsFiltersSchema } from "@/schema/filters"
 import { createFileRoute } from "@tanstack/react-router"
-
 import { useNavigate } from "@tanstack/react-router"
 import { Discover, Layer } from "iconsax-react"
 
@@ -13,6 +12,7 @@ import { MySkillsTab } from "@/components/collaborator/skills/MySkillsTab"
 import CategoryBreadcrumb from "@/components/global/CategoryBreadcrumb"
 import type { CollaboratorSkillsFiltersType } from "@/schema/filters"
 import { useCollaboratorSkillsStore } from "@/store/useCollaboratorSkillsStore"
+
 export const Route = createFileRoute(
   "/_protected/_collaborator/collaborator/skills",
 )({
@@ -33,7 +33,7 @@ function CollaboratorSkillsPage() {
   }
 
   const handleTabChange = (tab: CollaboratorSkillsFiltersType["tab"]) => {
-    clearSkills() // clear selections on tab switch
+    clearSkills()
     updateSearch({
       tab: tab,
       page: 1,
@@ -42,39 +42,49 @@ function CollaboratorSkillsPage() {
   }
 
   return (
-    <>
-      <CategorizedResourceLayout
-        sidebar={
-          <CategorySidebar
-            selectedId={search.categoryId}
-            onSelect={(cat) => updateSearch({ categoryId: cat.id, page: 1 })}
-            disabled={false}
-          />
-        }
-        topbar={
-          <div className="flex w-full items-center justify-between" >
-            <div className="flex items-center gap-2">
-              <Button
-                variant={search.tab === "my-skills" ? "default" : "ghost"}
-                onClick={() => handleTabChange("my-skills")}
-                className="gap-2"
-              >
-                <Layer size="18" variant="Outline" color="currentColor" />
-                My Skills
-              </Button>
-              <Button
-                variant={search.tab === "browse" ? "default" : "ghost"}
-                onClick={() => handleTabChange("browse")}
-                className="gap-2"
-              >
-                <Discover size="18" variant="Outline" color="currentColor" />
-                Browse Library
-              </Button>
-            </div>
+    <CategorizedResourceLayout
+      sidebar={
+        <CategorySidebar
+          selectedId={search.categoryId}
+          onSelect={(cat) => updateSearch({ categoryId: cat.id, page: 1 })}
+          disabled={false}
+        />
+      }
+      topbar={
+        <div className="flex w-full items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Button
+              variant={search.tab === "my-skills" ? "default" : "ghost"}
+              onClick={() => handleTabChange("my-skills")}
+              className="gap-2"
+            >
+              <Layer size="18" variant="Outline" color="currentColor" />
+              My Skills
+            </Button>
+            <Button
+              variant={search.tab === "browse" ? "default" : "ghost"}
+              onClick={() => handleTabChange("browse")}
+              className="gap-2"
+            >
+              <Discover size="18" variant="Outline" color="currentColor" />
+              Browse Library
+            </Button>
           </div>
-        }
-      >
-        <div className="flex h-full flex-1 flex-col">
+        </div>
+      }
+    >
+      <div className="flex h-full flex-1 flex-col gap-4">
+        {/* Externalized Breadcrumb */}
+        {search.categoryId && (
+          <div className="shrink-0">
+            <CategoryBreadcrumb
+              selectedId={search.categoryId}
+              onSelect={(categoryId) => updateSearch({ categoryId })}
+            />
+          </div>
+        )}
+
+        <div className="flex min-h-0 flex-1 flex-col">
           {search.tab === "my-skills" ? (
             <MySkillsTab
               categoryId={search.categoryId}
@@ -84,19 +94,13 @@ function CollaboratorSkillsPage() {
               onPageChange={(page) => updateSearch({ page })}
               onPageSizeChange={(size) => updateSearch({ size, page: 1 })}
               onSearchChange={(value) => updateSearch({ search: value, page: 1 })}
-              onResetCategory={() => updateSearch({ categoryId: null, page: 1 })}
             />
           ) : search.categoryId ? (
-            <div className="flex min-h-0 flex-1 flex-col gap-4">
-              <CategoryBreadcrumb
-                selectedId={search.categoryId}
-                onSelect={(categoryId) => updateSearch({ categoryId })}
-              />
-              <BrowseGrid
-                params={search}
-                onPageChange={(page) => updateSearch({ page })}
-              />
-            </div>
+            <BrowseGrid
+              params={search}
+              onPageChange={(page) => updateSearch({ page })}
+              onSearchChange={(value) => updateSearch({ search: value, page: 1 })}
+            />
           ) : (
             <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
               <div className="bg-secondary/60 mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-border shadow-sm text-muted-foreground/60">
@@ -111,8 +115,7 @@ function CollaboratorSkillsPage() {
             </div>
           )}
         </div>
-      </CategorizedResourceLayout>
-
-    </>
+      </div>
+    </CategorizedResourceLayout>
   )
 }

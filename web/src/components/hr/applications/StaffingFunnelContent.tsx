@@ -18,7 +18,7 @@ import {
 
 import { DataTable } from "@/components/ui/data-table"
 import { Button } from "@/components/ui/button"
-import { TableSearchInput } from "@/components/global/TableSearchInput"
+import { SearchInput } from "@/components/global/SearchInput"
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -201,7 +201,7 @@ export function StaffingFunnelContent({
             toolbarSlot={
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2">
-                  <TableSearchInput
+                  <SearchInput
                     value={search}
                     onSearchChange={(value) =>
                       navigate({

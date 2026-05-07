@@ -3,7 +3,7 @@ from app.database.models.training_catalog import TrainingCatalog, TrainingCatalo
 from app.database.models.training_enrollment import TrainingEnrollment
 from app.database.models.application import ProjectApplication
 from app.database.models.enum import TrainingType, EnrollmentStatus, ApplicationStatus
-from seeders.constants import TRAINING_K8S_ID, TRAINING_ETHICAL_AI_ID, COLLAB_KARIM_ID, HR_ID, ADMIN_ID
+from seeders.constants import TRAINING_K8S_ID, TRAINING_ETHICAL_AI_ID, COLLAB_KARIM_ID, HR_ID
 from datetime import datetime
 import uuid
 

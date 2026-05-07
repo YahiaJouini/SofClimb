@@ -3,7 +3,7 @@ import { AlertCircle, ClipboardList } from "lucide-react"
 
 
 import { DataTable } from "@/components/ui/data-table"
-import { TableSearchInput } from "@/components/global/TableSearchInput"
+import { SearchInput } from "@/components/global/SearchInput"
 import { getApplicationColumns } from "./columns"
 import { useMyApplications } from "@/hooks/query/collaborator/useMyApplications"
 import { useWithdrawApplication } from "@/hooks/mutations/collaborator/useApplicationMutations"
@@ -80,7 +80,7 @@ export function MyApplicationsContent({
               onPageSizeChange={onPageSizeChange}
               isLoading={isLoading}
               toolbarSlot={
-                <TableSearchInput
+                <SearchInput
                   value={search.search}
                   onSearchChange={onSearchChange}
                   placeholder="Search applications..."

@@ -2,7 +2,7 @@ import { useMemo } from "react"
 import { AlertCircle, Inbox } from "lucide-react"
 
 import { DataTable } from "@/components/ui/data-table"
-import { TableSearchInput } from "@/components/global/TableSearchInput"
+import { SearchInput } from "@/components/global/SearchInput"
 import { getColumns } from "./columns"
 
 import { useHRCategories } from "@/hooks/query/hr/useCategories"
@@ -55,7 +55,7 @@ export function CategoriesContent({
         enableRowSelection={true}
         isLoading={isLoading}
         toolbarSlot={
-          <TableSearchInput
+          <SearchInput
             value={params.search}
             onSearchChange={onSearchChange}
             placeholder="Search categories..."
