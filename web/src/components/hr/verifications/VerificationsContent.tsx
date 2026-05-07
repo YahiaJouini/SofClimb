@@ -30,7 +30,7 @@ export function VerificationsContent({
   isReviewing: _isReviewing,
   toolbarSlot,
 }: Props) {
-  const { data, isLoading, isError } = usePendingVerifications({
+  const { data, isFetching, isError } = usePendingVerifications({
     page: params.page,
     size: params.size,
     status: params.status,
@@ -54,7 +54,7 @@ export function VerificationsContent({
 
   return (
     <>
-      <div className="flex-1 overflow-hidden">
+      <div>
         <DataTable
           columns={columns}
           data={data?.items || []}
@@ -62,7 +62,7 @@ export function VerificationsContent({
           page={data?.page || 1}
           pageSize={data?.size || params.size}
           pages={data?.pages || 1}
-          isLoading={isLoading}
+          isLoading={isFetching}
           onPageChange={onPageChange}
           onPageSizeChange={onPageSizeChange}
           enableRowSelection={false}

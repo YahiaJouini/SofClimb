@@ -35,7 +35,7 @@ export function MyEnrollmentsContent({
   onResubmit,
   toolbarSlot,
 }: Props) {
-  const { data, isLoading, isError } = useMyEnrollments({
+  const { data, isFetching, isError } = useMyEnrollments({
     page,
     size,
     status,
@@ -67,7 +67,7 @@ export function MyEnrollmentsContent({
           page={data?.page || 1}
           pageSize={data?.size || size}
           pages={data?.pages || 1}
-          isLoading={isLoading}
+          isLoading={isFetching}
           onPageChange={onPageChange}
           onPageSizeChange={onPageSizeChange}
           enableRowSelection={false}
