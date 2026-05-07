@@ -8,6 +8,7 @@ import { createFileRoute } from "@tanstack/react-router"
 export const Route = createFileRoute(
   "/_protected/_collaborator/collaborator/profile",
 )({
+  staticData: { title: "My Profile" },
   component: RouteComponent,
 })
 

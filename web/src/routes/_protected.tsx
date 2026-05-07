@@ -2,7 +2,7 @@ import {
   createFileRoute,
   Outlet,
   redirect,
-  useLocation,
+  useMatches,
 } from "@tanstack/react-router"
 import { useAuthStore } from "@/store/auth"
 import { Sidebar } from "@/components/global/Sidebar"
@@ -20,10 +20,9 @@ export const Route = createFileRoute("/_protected")({
   },
 
   component: () => {
-    const location = useLocation()
-    const pathSegments = location.pathname.split("/").filter(Boolean)
-    const lastSegment = pathSegments[pathSegments.length - 1] || "dashboard"
-    const formattedTitle = lastSegment.replace(/-/g, " ")
+    const matches = useMatches()
+    const currentMatch = matches[matches.length - 1]
+    const title = (currentMatch?.staticData as { title?: string })?.title || "Dashboard"
 
     return (
       <NotificationProvider>
@@ -38,8 +37,8 @@ export const Route = createFileRoute("/_protected")({
               <header className="h-topbar bg-sidebar sticky top-0 z-40 flex items-center justify-between border-b px-4 backdrop-blur-md">
                 <div className="flex items-center gap-4">
                   <SidebarTrigger className="text-muted-foreground hover:bg-primary/10 hover:text-primary" />
-                  <h1 className="text-lg font-semibold tracking-tight capitalize">
-                    {formattedTitle}
+                  <h1 className="text-lg font-semibold tracking-tight">
+                    {title}
                   </h1>
                 </div>
 

@@ -11,6 +11,7 @@ import Pagination from "@/components/global/Pagination"
 import type { NotificationType } from "@/types/notification"
 
 export const Route = createFileRoute("/_protected/notifications")({
+  staticData: { title: "Notifications" },
   component: NotificationsPage,
 })
 

@@ -20,6 +20,7 @@ import type { EnrollmentOut } from "@/types/hr/training-catalog"
 export const Route = createFileRoute(
   "/_protected/_hr/hr/trainings/verification",
 )({
+  staticData: { title: "Verify Trainings" },
   validateSearch: (search) => verificationFiltersSchema.parse(search),
   component: HRVerificationsPage,
 })
