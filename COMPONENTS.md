@@ -73,6 +73,8 @@ web/src/components/global/SkillPillList.tsx
 web/src/components/global/UnderConstruction.tsx
 web/src/components/global/MediaAttachmentManager.tsx
 web/src/components/global/MediaAttachmentList.tsx
+web/src/components/global/MediaAttachmentTile.tsx
+web/src/components/global/TableSearchInput.tsx
 web/src/components/hr/applications/columns.tsx
 web/src/components/hr/applications/StaffingFunnelContent.tsx
 web/src/components/hr/categories/CategoriesContent.tsx
