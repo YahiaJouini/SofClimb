@@ -55,7 +55,7 @@ function HRSkillsPage() {
   return (
     <div className="min-h-content-area flex w-full flex-col overflow-hidden">
       <PageHeader
-        title="Skills Taxonomy"
+        title="Skills TaxonomySkills Taxonomy"
         description="Manage the master list of technical and soft skills for the platform."
         icon={Award}
         actions={

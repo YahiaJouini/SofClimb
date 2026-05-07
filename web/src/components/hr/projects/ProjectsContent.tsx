@@ -39,7 +39,6 @@ export function ProjectsContent({ search, onSearchChange }: Props) {
   )
 
   const projects = data?.items ?? []
-  const isEmpty = projects.length === 0 && !search.search
 
   return (
     <div className="min-h-content-area flex flex-col">
