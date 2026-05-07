@@ -38,7 +38,7 @@ function CollaboratorSkillsPage() {
       tab: tab,
       page: 1,
       size: tab === "my-skills" ? 10 : 20,
-      categoryId: search.categoryId,
+      categoryId: tab === "browse" ? search.categoryId : null,
     })
   }
 
@@ -51,6 +51,7 @@ function CollaboratorSkillsPage() {
             updateSearch({ categoryId: cat !== null ? cat.id : null, page: 1 })
           }
           disabled={false}
+          showCount={search.tab === "browse"}
         />
       }
       topbar={

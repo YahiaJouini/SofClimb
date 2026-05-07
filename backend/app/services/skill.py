@@ -46,9 +46,9 @@ class SkillService:
         Search for skills under a category and *all* of its nested children.
         """
         category_tree_cte = (
-            select(Category.id).where(Category.id == parent_category_id).cte(
-                name="category_tree", recursive=True
-            )
+            select(Category.id)
+            .where(Category.id == parent_category_id)
+            .cte(name="category_tree", recursive=True)
         )
         category_tree_cte = category_tree_cte.union_all(
             select(Category.id).where(Category.parent_id == category_tree_cte.c.id)
@@ -87,8 +87,18 @@ class SkillService:
         if search:
             query = query.where(Skill.name.ilike(f"%{search}%"))
 
+        # Cascading category logic
         if category_id:
-            query = query.where(Skill.category_id == category_id)
+            category_tree_cte = (
+                select(Category.id)
+                .where(Category.id == category_id)
+                .cte(name="category_tree", recursive=True)
+            )
+            category_tree_cte = category_tree_cte.union_all(
+                select(Category.id).where(Category.parent_id == category_tree_cte.c.id)
+            )
+
+            query = query.where(Skill.category_id.in_(select(category_tree_cte.c.id)))
 
         query = query.order_by(Skill.name.asc())
 

@@ -12,6 +12,7 @@ from app.core.exceptions import (
     SkillAlreadyAssignedException,
     SkillNotFoundException,
 )
+from app.database.models.category import Category
 from app.database.models.collaborator import CollaboratorSkill
 from app.database.models.skill import Skill
 from app.schemas.collaborator.skill import (
@@ -21,6 +22,7 @@ from app.schemas.collaborator.skill import (
     RemoveSkillsRequest,
     UpdateProficiencyRequest,
 )
+from app.schemas.pagination import PaginatedResponse
 
 
 class CollaboratorSkillsService:
@@ -33,23 +35,34 @@ class CollaboratorSkillsService:
         params: Params,
         category_id: int | None = None,
         search: str | None = None,
-    ) -> Page[CollaboratorSkillOut]:
+    ) -> PaginatedResponse[CollaboratorSkillOut]:
         stmt = (
             select(CollaboratorSkill)
             .options(joinedload(CollaboratorSkill.skill).joinedload(Skill.category))
             .join(CollaboratorSkill.skill)
             .where(CollaboratorSkill.collaborator_id == user_id)
         )
-        
+
+        # Cascading category logic
         if category_id is not None:
-            stmt = stmt.where(Skill.category_id == category_id)
+            category_tree_cte = (
+                select(Category.id)
+                .where(Category.id == category_id)
+                .cte(name="category_tree", recursive=True)
+            )
+            category_tree_cte = category_tree_cte.union_all(
+                select(Category.id).where(Category.parent_id == category_tree_cte.c.id)
+            )
+            stmt = stmt.where(Skill.category_id.in_(select(category_tree_cte.c.id)))
 
         if search:
             stmt = stmt.where(Skill.name.ilike(f"%{search}%"))
 
+        stmt = stmt.order_by(Skill.name.asc())
+
         paginated = await paginate(self.db, stmt, params=params)
 
-        items = []
+        items: list[CollaboratorSkillOut] = []
         for cs in paginated.items:
             items.append(
                 CollaboratorSkillOut(
@@ -65,8 +78,13 @@ class CollaboratorSkillsService:
                 )
             )
 
-        paginated.items = items
-        return paginated
+        return PaginatedResponse[CollaboratorSkillOut](
+            items=items,
+            total=paginated.total,
+            page=paginated.page,
+            size=paginated.size,
+            pages=paginated.pages,
+        )
 
     async def add_skills(
         self, user_id: UUID, payload: AddSkillsRequest
