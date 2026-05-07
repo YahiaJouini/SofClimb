@@ -4,6 +4,7 @@ import { MarketplaceDetailContent } from "@/components/collaborator/projects/Mar
 export const Route = createFileRoute(
   "/_protected/_collaborator/collaborator/projects/detail/$projectId",
 )({
+  staticData: { title: "Project Blueprint" },
   component: ProjectDetailRoute,
 })
 

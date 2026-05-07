@@ -22,6 +22,7 @@ import type { CategoryNamelId } from "@/types/category"
 import type { TrainingCatalogItem } from "@/types/hr/training-catalog"
 
 export const Route = createFileRoute("/_protected/_hr/hr/training-catalog")({
+  staticData: { title: "Training Catalog" },
   validateSearch: (search) => trainingCatalogFiltersSchema.parse(search),
   component: HRTrainingCatalogPage,
 })

@@ -5,6 +5,7 @@ import { MyApplicationsContent } from "@/components/collaborator/projects/MyAppl
 export const Route = createFileRoute(
   "/_protected/_collaborator/collaborator/projects/applications",
 )({
+  staticData: { title: "My Applications" },
   validateSearch: (search) => filtersSchema.parse(search),
   component: ApplicationsRoute,
 })

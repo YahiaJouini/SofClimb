@@ -24,6 +24,7 @@ import type { Category } from "@/types/category"
 import type { HRSkill } from "@/types/hr/skill"
 
 export const Route = createFileRoute("/_protected/_hr/hr/skills")({
+  staticData: { title: "Master Skills" },
   validateSearch: (search) => skillsFiltersSchema.parse(search),
   component: HRSkillsPage,
 })

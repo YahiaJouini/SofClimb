@@ -3,6 +3,7 @@ import { StaffingFunnelContent } from "@/components/hr/applications/StaffingFunn
 import { filtersSchema } from "@/schema/filters"
 
 export const Route = createFileRoute("/_protected/_hr/hr/applications")({
+  staticData: { title: "Job Applications" },
   validateSearch: (search) => filtersSchema.parse(search),
   component: StaffingFunnelRoute,
 })
