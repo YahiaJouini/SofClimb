@@ -2,7 +2,7 @@ import { useNavigate } from "@tanstack/react-router"
 import { ChevronLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
-interface PageHeaderProps {
+type Props= {
   title: string
   description?: string
   icon?: React.ComponentType<{
@@ -20,7 +20,7 @@ export function PageHeader({
   icon: Icon,
   showBack,
   actions,
-}: PageHeaderProps) {
+}: Props) {
   const navigate = useNavigate()
 
   return (
