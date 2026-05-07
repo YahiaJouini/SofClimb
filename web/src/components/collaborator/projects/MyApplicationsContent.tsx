@@ -29,7 +29,7 @@ export function MyApplicationsContent({
   )
   const [detailsTarget, setDetailsTarget] = useState<MyApplication | null>(null)
 
-  const { data, isLoading, isError } = useMyApplications(search)
+  const { data, isFetching, isError } = useMyApplications(search)
   const { mutateAsync: withdrawApplication } = useWithdrawApplication()
 
   const columns = useMemo(
@@ -78,7 +78,7 @@ export function MyApplicationsContent({
               pages={data?.pages ?? 0}
               onPageChange={onPageChange}
               onPageSizeChange={onPageSizeChange}
-              isLoading={isLoading}
+              isLoading={isFetching}
               toolbarSlot={
                 <SearchInput
                   value={search.search}

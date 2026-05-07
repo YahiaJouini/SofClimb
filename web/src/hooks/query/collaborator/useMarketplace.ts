@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import {
   getMarketplaceProject,
   getMarketplaceProjects,
@@ -14,6 +14,7 @@ export const useMarketplaceProjects = (params: {
   return useQuery({
     queryKey: marketplaceKeys.list(params),
     queryFn: () => getMarketplaceProjects(params),
+            placeholderData: keepPreviousData,
   })
 }
 

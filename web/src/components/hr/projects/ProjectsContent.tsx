@@ -1,22 +1,22 @@
-import { Briefcase, AlertCircle, Inbox, Plus } from "lucide-react"
 import { PageHeader } from "@/components/global/PageHeader"
+import { AlertCircle, Briefcase, Inbox, Plus } from "lucide-react"
 import { useMemo, useState } from "react"
 
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
+import { SearchInput } from "@/components/global/SearchInput"
 import { Button } from "@/components/ui/button"
 import { DataTable } from "@/components/ui/data-table"
-import { SearchInput } from "@/components/global/SearchInput"
 import { getProjectColumns } from "./columns"
 import { ProjectDialog } from "./ProjectDialog"
 
 import {
-  useArchiveProject,
-  useCreateProject,
-  useUpdateProject,
+    useArchiveProject,
+    useCreateProject,
+    useUpdateProject,
 } from "@/hooks/mutations/hr/useProjectMutations"
 import { useProjects } from "@/hooks/query/hr/useProjects"
-import type { Project } from "@/types/project"
 import type { FiltersType } from "@/schema/filters"
+import type { Project } from "@/types/project"
 
 type Props = {
   search: FiltersType
@@ -28,7 +28,7 @@ export function ProjectsContent({ search, onSearchChange }: Props) {
   const [editingProject, setEditingProject] = useState<Project | null>(null)
   const [archiveId, setArchiveId] = useState<Project["id"] | null>(null)
 
-  const { data, isLoading, isError } = useProjects(search)
+  const { data, isFetching, isError } = useProjects(search)
   const { mutateAsync: createProject } = useCreateProject()
   const { mutateAsync: updateProject } = useUpdateProject()
   const { mutateAsync: archiveProject } = useArchiveProject()
@@ -48,10 +48,11 @@ export function ProjectsContent({ search, onSearchChange }: Props) {
         description="Design organizational structures, manage lifecycles, and architect precise roles for strategic initiatives."
         icon={Briefcase}
         actions={
-          (!isEmpty || isLoading || isError) && (
+          (!isError) && (
             <Button
               onClick={() => setIsCreating(true)}
               className="shrink-0 gap-2"
+              disabled={isFetching}
             >
               <Plus className="h-4 w-4" />
               Create Project
@@ -61,7 +62,7 @@ export function ProjectsContent({ search, onSearchChange }: Props) {
       />
 
       {/* Main Content Area */}
-      <div className="border-border bg-card flex flex-1 flex-col overflow-hidden rounded-xl border shadow-sm">
+      <>
         {isError ? (
           <div className="flex h-105 flex-col items-center justify-center gap-3">
             <div className="bg-destructive/10 rounded-full p-3">
@@ -83,7 +84,7 @@ export function ProjectsContent({ search, onSearchChange }: Props) {
               pages={data?.pages ?? 0}
               onPageChange={(page) => onSearchChange({ page })}
               onPageSizeChange={(size) => onSearchChange({ size, page: 1 })}
-              isLoading={isLoading}
+              isLoading={isFetching}
               toolbarSlot={
                 <SearchInput
                   value={search.search}
@@ -97,7 +98,7 @@ export function ProjectsContent({ search, onSearchChange }: Props) {
             />
           </div>
         )}
-      </div>
+      </>
 
       <ProjectDialog
         open={isCreating}
