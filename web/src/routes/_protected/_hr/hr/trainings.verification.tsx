@@ -77,7 +77,6 @@ function HRVerificationsPage() {
         icon={ShieldTick}
       />
 
-      <div className="flex flex-1 flex-col px-6 pb-6">
         <VerificationsContent
           params={search}
           onPageChange={(page) => updateSearch({ page })}
@@ -92,7 +91,6 @@ function HRVerificationsPage() {
           isReviewing={isReviewing}
           toolbarSlot={statusFilterSlot}
         />
-      </div>
 
       {reviewState.enrollment && (
         <VerificationReviewDialog
