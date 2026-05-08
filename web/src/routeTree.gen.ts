@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as UnauthorizedRouteImport } from './routes/unauthorized'
 import { Route as ProtectedRouteImport } from './routes/_protected'
+import { Route as OnboardingRouteImport } from './routes/_onboarding'
 import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProtectedUnderConstructionRouteImport } from './routes/_protected/under-construction'
@@ -18,8 +19,8 @@ import { Route as ProtectedNotificationsRouteImport } from './routes/_protected/
 import { Route as ProtectedHrRouteImport } from './routes/_protected/_hr'
 import { Route as ProtectedCollaboratorRouteImport } from './routes/_protected/_collaborator'
 import { Route as ProtectedAdminRouteImport } from './routes/_protected/_admin'
+import { Route as OnboardingOnboardingRouteImport } from './routes/_onboarding/onboarding'
 import { Route as AuthSignInRouteImport } from './routes/_auth/sign-in'
-import { Route as AuthOnboardingRouteImport } from './routes/_auth/onboarding'
 import { Route as ProtectedAdminAdminIndexRouteImport } from './routes/_protected/_admin/admin/index'
 import { Route as ProtectedHrHrUsersRouteImport } from './routes/_protected/_hr/hr/users'
 import { Route as ProtectedHrHrTrainingCatalogRouteImport } from './routes/_protected/_hr/hr/training-catalog'
@@ -46,6 +47,10 @@ const UnauthorizedRoute = UnauthorizedRouteImport.update({
 } as any)
 const ProtectedRoute = ProtectedRouteImport.update({
   id: '/_protected',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingRoute = OnboardingRouteImport.update({
+  id: '/_onboarding',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -80,14 +85,14 @@ const ProtectedAdminRoute = ProtectedAdminRouteImport.update({
   id: '/_admin',
   getParentRoute: () => ProtectedRoute,
 } as any)
+const OnboardingOnboardingRoute = OnboardingOnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => OnboardingRoute,
+} as any)
 const AuthSignInRoute = AuthSignInRouteImport.update({
   id: '/sign-in',
   path: '/sign-in',
-  getParentRoute: () => AuthRoute,
-} as any)
-const AuthOnboardingRoute = AuthOnboardingRouteImport.update({
-  id: '/onboarding',
-  path: '/onboarding',
   getParentRoute: () => AuthRoute,
 } as any)
 const ProtectedAdminAdminIndexRoute =
@@ -196,8 +201,8 @@ const ProtectedCollaboratorCollaboratorProjectsDetailProjectIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/unauthorized': typeof UnauthorizedRoute
-  '/onboarding': typeof AuthOnboardingRoute
   '/sign-in': typeof AuthSignInRoute
+  '/onboarding': typeof OnboardingOnboardingRoute
   '/notifications': typeof ProtectedNotificationsRoute
   '/under-construction': typeof ProtectedUnderConstructionRoute
   '/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
@@ -222,8 +227,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/unauthorized': typeof UnauthorizedRoute
-  '/onboarding': typeof AuthOnboardingRoute
   '/sign-in': typeof AuthSignInRoute
+  '/onboarding': typeof OnboardingOnboardingRoute
   '/notifications': typeof ProtectedNotificationsRoute
   '/under-construction': typeof ProtectedUnderConstructionRoute
   '/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
@@ -249,10 +254,11 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_auth': typeof AuthRouteWithChildren
+  '/_onboarding': typeof OnboardingRouteWithChildren
   '/_protected': typeof ProtectedRouteWithChildren
   '/unauthorized': typeof UnauthorizedRoute
-  '/_auth/onboarding': typeof AuthOnboardingRoute
   '/_auth/sign-in': typeof AuthSignInRoute
+  '/_onboarding/onboarding': typeof OnboardingOnboardingRoute
   '/_protected/_admin': typeof ProtectedAdminRouteWithChildren
   '/_protected/_collaborator': typeof ProtectedCollaboratorRouteWithChildren
   '/_protected/_hr': typeof ProtectedHrRouteWithChildren
@@ -282,8 +288,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/unauthorized'
-    | '/onboarding'
     | '/sign-in'
+    | '/onboarding'
     | '/notifications'
     | '/under-construction'
     | '/collaborator/overview'
@@ -308,8 +314,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/unauthorized'
-    | '/onboarding'
     | '/sign-in'
+    | '/onboarding'
     | '/notifications'
     | '/under-construction'
     | '/collaborator/overview'
@@ -334,10 +340,11 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_auth'
+    | '/_onboarding'
     | '/_protected'
     | '/unauthorized'
-    | '/_auth/onboarding'
     | '/_auth/sign-in'
+    | '/_onboarding/onboarding'
     | '/_protected/_admin'
     | '/_protected/_collaborator'
     | '/_protected/_hr'
@@ -366,6 +373,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRouteWithChildren
+  OnboardingRoute: typeof OnboardingRouteWithChildren
   ProtectedRoute: typeof ProtectedRouteWithChildren
   UnauthorizedRoute: typeof UnauthorizedRoute
 }
@@ -384,6 +392,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof ProtectedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_onboarding': {
+      id: '/_onboarding'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof OnboardingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_auth': {
@@ -435,18 +450,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedAdminRouteImport
       parentRoute: typeof ProtectedRoute
     }
+    '/_onboarding/onboarding': {
+      id: '/_onboarding/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof OnboardingOnboardingRouteImport
+      parentRoute: typeof OnboardingRoute
+    }
     '/_auth/sign-in': {
       id: '/_auth/sign-in'
       path: '/sign-in'
       fullPath: '/sign-in'
       preLoaderRoute: typeof AuthSignInRouteImport
-      parentRoute: typeof AuthRoute
-    }
-    '/_auth/onboarding': {
-      id: '/_auth/onboarding'
-      path: '/onboarding'
-      fullPath: '/onboarding'
-      preLoaderRoute: typeof AuthOnboardingRouteImport
       parentRoute: typeof AuthRoute
     }
     '/_protected/_admin/admin/': {
@@ -579,16 +594,26 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthRouteChildren {
-  AuthOnboardingRoute: typeof AuthOnboardingRoute
   AuthSignInRoute: typeof AuthSignInRoute
 }
 
 const AuthRouteChildren: AuthRouteChildren = {
-  AuthOnboardingRoute: AuthOnboardingRoute,
   AuthSignInRoute: AuthSignInRoute,
 }
 
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
+
+interface OnboardingRouteChildren {
+  OnboardingOnboardingRoute: typeof OnboardingOnboardingRoute
+}
+
+const OnboardingRouteChildren: OnboardingRouteChildren = {
+  OnboardingOnboardingRoute: OnboardingOnboardingRoute,
+}
+
+const OnboardingRouteWithChildren = OnboardingRoute._addFileChildren(
+  OnboardingRouteChildren,
+)
 
 interface ProtectedAdminRouteChildren {
   ProtectedAdminAdminIndexRoute: typeof ProtectedAdminAdminIndexRoute
@@ -712,6 +737,7 @@ const ProtectedRouteWithChildren = ProtectedRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRouteWithChildren,
+  OnboardingRoute: OnboardingRouteWithChildren,
   ProtectedRoute: ProtectedRouteWithChildren,
   UnauthorizedRoute: UnauthorizedRoute,
 }

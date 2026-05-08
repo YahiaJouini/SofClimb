@@ -1,6 +1,14 @@
 from pydantic import BaseModel, ConfigDict
 import uuid
 from app.database.models.enum import SystemRole
+from app.schemas.collaborator.cv_analysis import (
+    ExtractedCertification,
+    ExtractedEducation,
+    ExtractedExperience,
+    ExtractedTraining,
+)
+from app.schemas.collaborator.skill import AddSkillItem
+from app.schemas.collaborator.skill_request import SkillRequestCreate
 
 
 class UserResponse(BaseModel):
@@ -22,8 +30,24 @@ class UserUpdate(BaseModel):
     is_public: bool | None = None
 
 class OnboardRequest(BaseModel):
+    """Full onboarding wizard payload.
+
+    For the manual path, only ``first_name`` and ``last_name`` are sent.
+    For the CV path, all fields may be populated.
+    """
+
     first_name: str
     last_name: str
+
+    # Profile data (CV path only)
+    educations: list[ExtractedEducation] = []
+    experiences: list[ExtractedExperience] = []
+    certifications: list[ExtractedCertification] = []
+    trainings: list[ExtractedTraining] = []
+
+    # Skills
+    skills: list[AddSkillItem] = []
+    skill_requests: list[SkillRequestCreate] = []
 
 
 

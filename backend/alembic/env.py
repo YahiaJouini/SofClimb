@@ -1,5 +1,6 @@
 import asyncio
 from logging.config import fileConfig
+import sqlalchemy as sa
 
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
@@ -38,8 +39,12 @@ def run_migrations_offline() -> None:
         context.run_migrations()
 
 
+
 def do_run_migrations(connection: Connection) -> None:
     context.configure(connection=connection, target_metadata=target_metadata)
+
+    # Enable pg_trgm extension before running migrations
+    connection.execute(sa.text("CREATE EXTENSION IF NOT EXISTS pg_trgm;"))
 
     with context.begin_transaction():
         context.run_migrations()
