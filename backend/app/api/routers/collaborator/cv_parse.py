@@ -14,7 +14,7 @@ from __future__ import annotations
 import logging
 
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, status
-from pydantic_ai.exceptions import ModelHTTPError
+from pydantic_ai.exceptions import ModelAPIError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -78,7 +78,7 @@ async def parse_cv(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail=str(exc),
         ) from exc
-    except ModelHTTPError as exc:
+    except ModelAPIError as exc:
         logger.warning("cv_pipeline.llm_provider_error", exc_info=True)
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
