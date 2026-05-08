@@ -119,7 +119,7 @@ export function FinalizationStep() {
   return (
     <div className="mx-auto flex w-full flex-col gap-6">
       <Header
-        title="Ready to Submit"
+        title="You're All Set!"
         subtitle="Review your profile summary, then confirm to complete onboarding."
       />
 
@@ -130,7 +130,7 @@ export function FinalizationStep() {
             key={label}
             className="flex items-center gap-2.5 rounded-lg border px-3 py-2.5"
           >
-            <Icon size={16} variant="Bold" className="text-primary shrink-0" />
+            <Icon size={16} variant="Bold" className="text-primary shrink-0" color="currentColor" />
             <div>
               <p className="text-lg font-bold leading-none">{count}</p>
               <p className="text-muted-foreground text-[10px]">{label}</p>
@@ -145,6 +145,7 @@ export function FinalizationStep() {
           size={16}
           variant="Bold"
           className="mt-0.5 shrink-0 text-green-600 dark:text-green-400"
+          color="currentColor"
         />
         <div className="text-xs leading-relaxed text-green-800 dark:text-green-300">
           <p className="font-medium">

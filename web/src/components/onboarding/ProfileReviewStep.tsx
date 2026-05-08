@@ -9,6 +9,8 @@ import {
   Trash,
   Warning2,
   TickCircle,
+  Building,
+  Calendar,
 } from "iconsax-react"
 
 import { useOnboardingStore } from "@/store/onboarding"
@@ -52,22 +54,24 @@ function Section({
 }) {
   return (
     <div
-      className={`rounded-lg border p-4 transition-colors ${
+      className={`rounded-xl border p-5 transition-colors ${
         invalidCount > 0
           ? "border-destructive/40 bg-destructive/[0.02]"
-          : ""
+          : "border-border/50"
       }`}
     >
-      <div className="mb-3 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Icon size={16} className="text-primary" variant="Bold" />
-          <h3 className="text-sm font-semibold">{title}</h3>
+      <div className="mb-4 flex items-center justify-between">
+        <div className="flex items-center gap-2.5">
+          <div className="bg-secondary/80 text-muted-foreground flex size-8 items-center justify-center rounded-lg">
+            <Icon size={16} variant="Bold" color="currentColor" />
+          </div>
+          <h3 className="text-sm font-bold tracking-tight">{title}</h3>
           <span className="bg-muted text-muted-foreground rounded-full px-2 py-0.5 text-[10px] font-medium">
             {count}
           </span>
           {invalidCount > 0 && (
             <span className="bg-destructive/10 text-destructive flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold">
-              <Warning2 size={12} variant="Bold" />
+              <Warning2 size={12} variant="Bold" color="currentColor" />
               {invalidCount} incomplete
             </span>
           )}
@@ -77,9 +81,9 @@ function Section({
           variant="ghost"
           size="sm"
           onClick={onAdd}
-          className="text-primary h-7 gap-1 text-xs"
+          className="text-primary h-7 gap-1.5 text-xs"
         >
-          <Add size={14} />
+          <Add size={14} color="currentColor" />
           Add
         </Button>
       </div>
@@ -88,9 +92,10 @@ function Section({
   )
 }
 
-// ── Item card ────────────────────────────────────────────────────────────────
+// ── Item card (mirrors ProfileItemCard pattern) ──────────────────────────────
 
 function ItemCard({
+  icon: Icon,
   primary,
   secondary,
   meta,
@@ -98,6 +103,7 @@ function ItemCard({
   onEdit,
   onDelete,
 }: {
+  icon: React.ElementType
   primary: string
   secondary?: string
   meta?: string
@@ -107,78 +113,113 @@ function ItemCard({
 }) {
   return (
     <div
-      className={`group flex items-start justify-between rounded-md px-3 py-2.5 transition-colors ${
-        validation.valid
-          ? "bg-muted/30"
-          : "bg-destructive/5 border border-destructive/30"
+      className={`group border-border/50 hover:border-border relative flex flex-col rounded-xl border p-4 transition-colors ${
+        !validation.valid
+          ? "border-destructive/30 bg-destructive/[0.02]"
+          : "hover:bg-secondary/40"
       }`}
     >
-      <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-1.5">
-          {validation.valid ? (
-            <TickCircle
-              size={14}
-              variant="Bold"
-              className="shrink-0 text-green-500"
-            />
-          ) : (
-            <Warning2
-              size={14}
-              variant="Bold"
-              className="text-destructive shrink-0"
-            />
-          )}
-          <p
-            className={`truncate text-sm font-medium ${
-              !primary ? "text-destructive italic" : ""
-            }`}
-          >
-            {primary || "Missing required field"}
-          </p>
-        </div>
-        {secondary && (
-          <p className="text-muted-foreground ml-5 truncate text-xs">
-            {secondary}
-          </p>
-        )}
-        {meta && (
-          <p className="text-muted-foreground ml-5 mt-0.5 text-[10px]">
-            {meta}
-          </p>
-        )}
-        {!validation.valid && (
-          <div className="ml-5 mt-1 flex flex-wrap gap-1">
-            {validation.errors.map((err) => (
-              <span
-                key={err}
-                className="text-destructive bg-destructive/10 rounded px-1.5 py-0.5 text-[10px]"
-              >
-                {err}
-              </span>
-            ))}
-          </div>
-        )}
-      </div>
-      <div className="flex shrink-0 gap-1 opacity-0 transition-opacity group-hover:opacity-100">
-        <button
+      {/* Action buttons (top-right, reveal on hover) */}
+      <div className="absolute top-3 right-3 z-10 flex items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
+        <Button
           type="button"
+          variant="ghost"
+          size="icon"
           onClick={onEdit}
-          className={`rounded p-1 ${
+          aria-label={validation.valid ? "Edit" : "Fix missing fields"}
+          className={`size-8 ${
             !validation.valid
               ? "text-destructive hover:text-destructive/80"
-              : "text-muted-foreground hover:text-foreground"
+              : ""
           }`}
-          title={validation.valid ? "Edit" : "Fix missing fields"}
         >
-          <Edit2 size={14} />
-        </button>
-        <button
+          <Edit2 size={15} variant="Outline" color="currentColor" />
+        </Button>
+        <Button
           type="button"
+          variant="ghost"
+          size="icon"
           onClick={onDelete}
-          className="text-muted-foreground hover:text-destructive rounded p-1"
+          aria-label="Delete"
+          className="text-muted-foreground hover:text-destructive size-8"
         >
-          <Trash size={14} />
-        </button>
+          <Trash size={15} variant="Outline" color="currentColor" />
+        </Button>
+      </div>
+
+      <div className="flex items-start gap-3.5 pr-20">
+        {/* Icon bubble */}
+        <div className="bg-secondary/80 text-muted-foreground flex size-9 shrink-0 items-center justify-center rounded-xl">
+          <Icon size={18} variant="Bold" color="currentColor" />
+        </div>
+
+        {/* Content */}
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <div className="flex items-center gap-1.5">
+            {validation.valid ? (
+              <TickCircle
+                size={13}
+                variant="Bold"
+                className="shrink-0 text-green-500"
+                color="currentColor"
+              />
+            ) : (
+              <Warning2
+                size={13}
+                variant="Bold"
+                className="text-destructive shrink-0"
+                color="currentColor"
+              />
+            )}
+            <p
+              className={`truncate text-sm font-semibold tracking-tight ${
+                !primary ? "text-destructive italic" : "text-foreground"
+              }`}
+            >
+              {primary || "Missing required field"}
+            </p>
+          </div>
+
+          {/* Secondary info with icon */}
+          {secondary && (
+            <div className="text-muted-foreground ml-5 flex items-center gap-1.5 text-xs font-medium">
+              <Building
+                size={13}
+                variant="Outline"
+                color="currentColor"
+              />
+              <span className="text-foreground/90 truncate">{secondary}</span>
+            </div>
+          )}
+
+          {/* Date meta with icon */}
+          {meta && (
+            <div className="text-muted-foreground ml-5 flex items-center gap-1.5 text-xs">
+              <Calendar
+                size={13}
+                variant="Outline"
+                color="currentColor"
+              />
+              <span className="font-mono text-[11px] tracking-tight">
+                {meta}
+              </span>
+            </div>
+          )}
+
+          {/* Validation errors */}
+          {!validation.valid && (
+            <div className="ml-5 mt-1 flex flex-wrap gap-1">
+              {validation.errors.map((err) => (
+                <span
+                  key={err}
+                  className="text-destructive bg-destructive/10 rounded px-1.5 py-0.5 text-[10px]"
+                >
+                  {err}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   )
@@ -295,15 +336,16 @@ export function ProfileReviewStep() {
             })
           }
         >
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-2">
             {store.educations.length === 0 && (
-              <p className="text-muted-foreground py-2 text-center text-xs">
+              <p className="text-muted-foreground py-3 text-center text-xs">
                 No education entries yet.
               </p>
             )}
             {store.educations.map((e, i) => (
               <ItemCard
                 key={`edu-${i}`}
+                icon={Book}
                 primary={e.degree}
                 secondary={e.institution}
                 meta={formatDateRange(e.start_date, e.end_date)}
@@ -337,15 +379,16 @@ export function ProfileReviewStep() {
             })
           }
         >
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-2">
             {store.experiences.length === 0 && (
-              <p className="text-muted-foreground py-2 text-center text-xs">
+              <p className="text-muted-foreground py-3 text-center text-xs">
                 No experience entries yet.
               </p>
             )}
             {store.experiences.map((e, i) => (
               <ItemCard
                 key={`exp-${i}`}
+                icon={Briefcase}
                 primary={e.role}
                 secondary={e.company}
                 meta={formatDateRange(e.start_date, e.end_date)}
@@ -379,15 +422,16 @@ export function ProfileReviewStep() {
             })
           }
         >
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-2">
             {store.certifications.length === 0 && (
-              <p className="text-muted-foreground py-2 text-center text-xs">
+              <p className="text-muted-foreground py-3 text-center text-xs">
                 No certifications yet.
               </p>
             )}
             {store.certifications.map((c, i) => (
               <ItemCard
                 key={`cert-${i}`}
+                icon={Award}
                 primary={c.title}
                 secondary={c.issuer}
                 meta={c.issue_date}
@@ -421,15 +465,16 @@ export function ProfileReviewStep() {
             })
           }
         >
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-2">
             {store.trainings.length === 0 && (
-              <p className="text-muted-foreground py-2 text-center text-xs">
+              <p className="text-muted-foreground py-3 text-center text-xs">
                 No trainings yet.
               </p>
             )}
             {store.trainings.map((t, i) => (
               <ItemCard
                 key={`trn-${i}`}
+                icon={Book}
                 primary={t.title}
                 secondary={t.location}
                 meta={formatDateRange(t.start_date, t.end_date)}
@@ -452,7 +497,7 @@ export function ProfileReviewStep() {
       {/* Validation warning */}
       {!canContinue && totalInvalid > 0 && (
         <div className="bg-destructive/5 text-destructive flex items-center gap-2 rounded-lg border border-destructive/20 px-3 py-2 text-xs">
-          <Warning2 size={14} variant="Bold" className="shrink-0" />
+          <Warning2 size={14} variant="Bold" className="shrink-0" color="currentColor" />
           <span>
             <strong>
               {totalInvalid} item{totalInvalid > 1 ? "s" : ""}

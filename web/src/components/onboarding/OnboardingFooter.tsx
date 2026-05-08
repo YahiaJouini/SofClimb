@@ -31,7 +31,7 @@ const DISCARD_STEPS: ReadonlySet<OnboardingStep> = new Set([
 ])
 
 // Steps that hide the Back button
-const NO_BACK_STEPS: ReadonlySet<OnboardingStep> = new Set(["basic-info"])
+const NO_BACK_STEPS: ReadonlySet<OnboardingStep> = new Set(["setup-choice"])
 
 type OnboardingFooterProps = {
   /** Whether the "Next" button is enabled. */
@@ -115,7 +115,7 @@ export function OnboardingFooter({
             disabled={disabled}
             className="gap-1"
           >
-            <ArrowLeft2 size={16} />
+            <ArrowLeft2 size={16} color="currentColor" />
             Back
           </Button>
         ) : (
@@ -142,7 +142,7 @@ export function OnboardingFooter({
             className="gap-1"
           >
             {nextLabel}
-            {nextLabel !== "Complete Setup" && <ArrowRight2 size={16} />}
+            {nextLabel !== "Complete Setup" && <ArrowRight2 size={16} color="currentColor" />}
           </Button>
         </div>
       </div>
