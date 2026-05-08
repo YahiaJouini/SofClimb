@@ -30,9 +30,9 @@ export const Route = createFileRoute("/_onboarding/onboarding")({
 })
 
 const STEP_COMPONENTS: Record<OnboardingStep, React.FC> = {
-  "basic-info": BasicInfoStep,
   "setup-choice": SetupChoiceStep,
   "cv-upload": CvUploadStep,
+  "basic-info": BasicInfoStep,
   "profile-review": ProfileReviewStep,
   "skill-mapping": SkillMappingStep,
   finalization: FinalizationStep,
@@ -43,9 +43,11 @@ function Onboarding() {
   const StepComponent = STEP_COMPONENTS[step]
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <StepIndicator />
-      <StepComponent />
+      <div className="bg-card rounded-2xl border p-6 shadow-sm sm:p-8">
+        <StepComponent />
+      </div>
     </div>
   )
 }

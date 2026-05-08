@@ -59,7 +59,7 @@ export function CvUploadStep() {
         toast.success("CV parsed successfully!")
 
         // Auto-advance after a brief delay
-        setTimeout(() => setStep("profile-review"), 800)
+        setTimeout(() => setStep("basic-info"), 800)
       } catch (err) {
         // Gracefully handle abort
         if (
@@ -143,6 +143,7 @@ export function CvUploadStep() {
                 size={40}
                 variant="Bulk"
                 className="animate-bounce"
+                color="currentColor"
               />
             </div>
             <p className="text-sm font-medium">Extracting profile data…</p>
@@ -156,6 +157,7 @@ export function CvUploadStep() {
               size={40}
               variant="Bold"
               className="text-green-600 dark:text-green-400"
+              color="currentColor"
             />
             <p className="text-sm font-medium text-green-700 dark:text-green-300">
               CV parsed successfully!
@@ -170,6 +172,7 @@ export function CvUploadStep() {
                   size={40}
                   variant="Bold"
                   className="text-destructive"
+                  color="currentColor"
                 />
                 <p className="text-destructive max-w-xs text-sm font-medium">
                   {errorMessage || "Failed to parse CV"}
@@ -188,6 +191,7 @@ export function CvUploadStep() {
                   size={40}
                   variant="Bulk"
                   className="text-muted-foreground/50"
+                  color="currentColor"
                 />
                 <div>
                   <p className="text-sm font-medium">
@@ -214,7 +218,7 @@ export function CvUploadStep() {
 
       <OnboardingFooter
         canContinue={uploadState === "done"}
-        onNext={() => setStep("profile-review")}
+        onNext={() => setStep("basic-info")}
         onBeforeBack={abortParse}
       />
     </div>

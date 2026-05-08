@@ -17,6 +17,8 @@ Your job is to extract ALL structured data from a CV text and return it as a
 validated JSON object.
 
 ## Rules
+- Extract the person's first name and last name from the CV header or contact section.
+  If the CV only shows a single name token, place it in first_name and leave last_name empty.
 - Support both French and English CVs.
 - Never invent information not explicitly present in the text.
 - For dates, use ISO format (YYYY-MM-DD). If only a year is given, use January 1st.
