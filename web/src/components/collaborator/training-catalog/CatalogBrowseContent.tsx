@@ -34,7 +34,7 @@ export function CatalogBrowseContent({
   trainingType,
   onPageChange,
 }: Props) {
-  const { data, isLoading, isError } = useCatalogBrowse({
+  const { data, isFetching, isError } = useCatalogBrowse({
     page,
     size,
     category_id: categoryId,
@@ -56,8 +56,6 @@ export function CatalogBrowseContent({
       })
     }
   }
-
-  if (isLoading) return <DataTableLoader rowCount={size} />
 
   if (isError)
     return (
@@ -97,6 +95,7 @@ export function CatalogBrowseContent({
 
   return (
     <div className="flex flex-1 flex-col gap-4">
+        {isFetching ? <DataTableLoader rowCount={size} /> : 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {data.items.map((item) => (
           <CatalogCard
@@ -106,7 +105,7 @@ export function CatalogBrowseContent({
             enrolling={enrolling}
           />
         ))}
-      </div>
+      </div>}
 
       {data.pages > 1 && (
         <div className="flex justify-center py-4">

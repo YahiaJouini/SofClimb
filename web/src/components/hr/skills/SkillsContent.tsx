@@ -30,7 +30,7 @@ export function SkillsContent({
 
   const userRole = useAuthStore((s) => s.user?.system_role)
 
-  const { data, isLoading, isError } = useHRSkills(params)
+  const { data, isFetching, isError } = useHRSkills(params)
 
   const columns = useMemo(
     () => getColumns(userRole, onEdit, onDelete),
@@ -58,7 +58,7 @@ export function SkillsContent({
         onPageSizeChange={onPageSizeChange}
         enableRowSelection={false}
         initialColumnVisibility={{ updated_by: false }}
-        isLoading={isLoading}
+        isLoading={isFetching}
         toolbarSlot={
           <SearchInput
             value={params.search}

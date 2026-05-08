@@ -325,6 +325,7 @@ export function DataTable<
               <Select
                 value={String(pageSize)}
                 onValueChange={(val) => onPageSizeChange(Number(val))}
+                disabled={isLoading} // FREEZE SELECT ON LOAD
               >
                 <SelectTrigger className="h-7 w-[65px] text-xs">
                   <SelectValue placeholder={pageSize} />
@@ -345,19 +346,19 @@ export function DataTable<
           )}
         </div>
 
-        {/* Right: page controls (only visible if multiple pages exist) */}
+        {/* Right: page controls */}
         {pages > 1 && (
           <Pagination className="mx-0 w-auto justify-end">
             <PaginationContent>
               <PaginationItem>
                 <PaginationPrevious
                   onClick={() => table.previousPage()}
-                  aria-disabled={!table.getCanPreviousPage()}
-                  className={
-                    !table.getCanPreviousPage()
-                      ? "pointer-events-none opacity-40"
-                      : "cursor-pointer"
-                  }
+                  aria-disabled={!table.getCanPreviousPage() || isLoading}
+                  className={cn(
+                    "cursor-pointer transition-opacity",
+                    /* FREEZE PREVIOUS BUTTON */
+                    (!table.getCanPreviousPage() || isLoading) && "pointer-events-none opacity-40"
+                  )}
                 />
               </PaginationItem>
 
@@ -371,7 +372,11 @@ export function DataTable<
                     <PaginationLink
                       isActive={p === page}
                       onClick={() => onPageChange(p as number)}
-                      className="cursor-pointer"
+                      className={cn(
+                        "cursor-pointer transition-opacity",
+                        /* FREEZE INDIVIDUAL PAGE LINKS */
+                        isLoading && "pointer-events-none opacity-40"
+                      )}
                     >
                       {p}
                     </PaginationLink>
@@ -382,12 +387,12 @@ export function DataTable<
               <PaginationItem>
                 <PaginationNext
                   onClick={() => table.nextPage()}
-                  aria-disabled={!table.getCanNextPage()}
-                  className={
-                    !table.getCanNextPage()
-                      ? "pointer-events-none opacity-40"
-                      : "cursor-pointer"
-                  }
+                  aria-disabled={!table.getCanNextPage() || isLoading}
+                  className={cn(
+                    "cursor-pointer transition-opacity",
+                    /* FREEZE NEXT BUTTON */
+                    (!table.getCanNextPage() || isLoading) && "pointer-events-none opacity-40"
+                  )}
                 />
               </PaginationItem>
             </PaginationContent>

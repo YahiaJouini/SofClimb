@@ -2,6 +2,7 @@ import { createFileRoute, redirect } from '@tanstack/react-router'
 import { useAuthStore } from '@/store/auth'
 
 export const Route = createFileRoute('/')({
+  staticData: { title: "Redirecting..." },
   beforeLoad: () => {
     const { accessToken, user } = useAuthStore.getState()
     
