@@ -81,3 +81,12 @@ class AttachmentType(str, enum.Enum):
 
     FILE = "FILE"
     LINK = "LINK"
+
+
+class SkillRequestStatus(str, enum.Enum):
+    """Lifecycle for collaborator-submitted skill addition requests."""
+
+    PENDING = "PENDING"
+    APPROVED = "APPROVED"
+    REJECTED = "REJECTED"
+

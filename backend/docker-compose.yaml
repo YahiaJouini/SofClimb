@@ -5,6 +5,16 @@ services:
       context: .
     ports:
       - "${PORT}:8000"
+    env_file:
+      - .env
+    volumes:
+      # Bind-mount source code for hot-reload — code changes are instant,
+      # no rebuild needed. Only pyproject.toml/uv.lock changes require rebuild.
+      - ./app:/app/app
+      - ./alembic:/app/alembic
+      - ./seeders:/app/seeders
+      - ./main.py:/app/main.py
+      - ./alembic.ini:/app/alembic.ini
     depends_on:
       - database
 
