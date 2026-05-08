@@ -191,6 +191,17 @@
 | created_by_id | UUID | False | False | users.id |
 | created_at | TIMESTAMP | False | False |  |
 
+## skill_requests
+| Column | Type | Nullable | PK | FK |
+| --- | --- | --- | --- | --- |
+| id | INTEGER | False | True |  |
+| collaborator_id | UUID | False | False | collaborators.id |
+| skill_name | VARCHAR(255) | False | False |  |
+| status | Enum(SkillRequestStatus) | False | False |  |
+| reviewed_by_id | UUID | True | False | users.id |
+| created_at | TIMESTAMP | False | False |  |
+| reviewed_at | TIMESTAMP | True | False |  |
+
 ## skills
 | Column | Type | Nullable | PK | FK |
 | --- | --- | --- | --- | --- |
@@ -305,6 +316,9 @@ Reference these values for all status-based logic and frontend selects.
 
 ### RejectionCategory
 `SKILL_MISMATCH`, `CAPACITY_ISSUE`, `PROFILE_INCOMPLETE`, `POSITION_FILLED`, `OTHER`
+
+### SkillRequestStatus
+`PENDING`, `APPROVED`, `REJECTED`
 
 ### SystemRole
 `COLLABORATOR`, `HR`, `ADMIN`

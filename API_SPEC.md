@@ -766,6 +766,21 @@
 
 ---
 
+## POST `/api/v1/collaborator/cv/parse`
+**Summary:** Parse Cv
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
+
+**Request Body (multipart/form-data):** `Body_parse_cv_api_v1_collaborator_cv_parse_post`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
 ## GET `/api/v1/hr/projects/applications`
 **Summary:** List All Applications
 
