@@ -4,17 +4,16 @@ import { useAuthStore } from "@/store/auth"
 
 export const Route = createFileRoute("/_auth")({
   component: Layout,
-  beforeLoad: ({ location }) => {
+  beforeLoad: () => {
     const { accessToken, user } = useAuthStore.getState()
     if (accessToken) {
-      if (user?.is_onboarded) {
-        if (user?.system_role === "COLLABORATOR")
-          throw redirect({ to: "/collaborator/overview" })
-        if (user?.system_role === "HR" || user?.system_role === "ADMIN")
-          throw redirect({ to: "/hr/overview" })
-      } else if (location.pathname !== "/onboarding") {
+      if (!user?.is_onboarded) {
         throw redirect({ to: "/onboarding" })
       }
+      if (user?.system_role === "COLLABORATOR")
+        throw redirect({ to: "/collaborator/overview" })
+      if (user?.system_role === "HR" || user?.system_role === "ADMIN")
+        throw redirect({ to: "/hr/overview" })
     }
   },
 })
@@ -22,7 +21,7 @@ export const Route = createFileRoute("/_auth")({
 function Layout() {
   return (
     <div className="grid h-screen md:grid-cols-2">
-      <div className="flex-center bg-muted h-full w-full"> 
+      <div className="flex-center bg-muted h-full w-full overflow-y-auto">
         <div className="my-5 w-[90%] md:max-w-3/4 xl:max-w-md">
           <Outlet />
         </div>

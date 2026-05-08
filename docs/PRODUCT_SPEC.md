@@ -43,15 +43,16 @@
 
 **Capabilities:**  
 
-### Master Skills Management
+### Master Skills and Categories Management
 - Create new skills, edit existing ones, or remove outdated skills.  
 - Approve AI-suggested skills extracted from collaborators’ CVs.  
-- Ensure consistency and standardization across the skills database.  
+- Ensure consistency and standardization across the skills database.
+- Assign skills to categories.
+- Get AI suggestions for new skills to add to the master list.
 
-### Job Position Management
-- Post company-wide Job Positions (e.g., “Cloud Architect”).  
-- Edit or retire positions as needed.  
-- Define required skills for each position.  
+### Categories Management
+- Create new categories or sub-categories, edit existing ones, or remove outdated categories.
+- Get AI suggestions for new categories to add to the master list.
 
 ### Project / Mission Management
 - Post specific Project Needs (e.g., “Project Orange Cyberdefense: 2 React devs, 6 months”).  
@@ -61,7 +62,7 @@
 ### AI-Powered Recommendations
 - Use AI to identify best-fit collaborators for Job Positions or Project Needs.  
 - Review skill gaps for suggested employees.  
-- Approve assignment of collaborators to projects.  
+- Suggest assignment of collaborators to projects.  
 
 ### Application & Assignment Oversight
 - Monitor collaborators’ applications for projects.  
@@ -74,7 +75,6 @@
 - For platform maintenance and governance.  
 
 **Capabilities:**  
-- Manage all user accounts and roles.  
+- Manage all user accounts and roles. (create with role and department and job position, can import from csv file or create one by one) 
 - Configure AI system settings and governance rules.  
-- Full control over data privacy, logging, and audit.  
-- Import/export master skills, positions, and project data.
+- Full control over data privacy, logging, and audit. 

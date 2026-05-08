@@ -8,15 +8,15 @@ To eliminate token waste and prevent context hallucination, you MUST prioritize 
 3. **Reusable Logic:** Refer to `COMPONENTS.md` before generating any new frontend UI elements. **The "Never Invent" protocol is absolute.**
 
 ## 1. Hierarchy & Data Governance
-- **Categories (ADMIN):** Infrastructural taxonomy. High-level, immutable grouping for skills and training vectors.
-- **Skills (HR/ADMIN):** Operational canonical list. **ZERO TOLERANCE** for free-text skills or user-generated duplicates. All skill tracking must map to this master list.
-- **Profiles (COLLABORATOR):** Individual usage and proficiency mapping of established skills.
-- **Core Logic:** Every system action revolves around calculating the **"delta" (gap)** between current Profiles and target Job Positions/Missions. Optimize all algorithms around this gap analysis.
+- **Categories (HR):** Infrastructural taxonomy. High-level grouping for skills. Exclusively managed by HR (creation, edits, and AI-assisted expansion). System Admin does not govern this business logic.
+- **Skills (HR):** Operational canonical list. **ZERO TOLERANCE** for free-text skills or user-generated duplicates. All skill tracking must map to this master list. AI-extracted skills from Collaborator CVs are either mapped to existing entries or placed in a queue for HR approval.
+- **Profiles (COLLABORATOR):** Individual state management. Handles visibility toggles (Public/Private) and proficiency mapping of the canonical skills.
+- **Core Logic:** System architecture revolves around calculating the **"delta" (gap)** between current Profiles and target Job Positions/Project Needs. AI pipelines must optimize around this gap analysis for training recommendations, staffing matches, and promotion viability.
 
 ## 2. Platform Roles & Business Context
-- **Role 1: Collaborator:** The talent supply. Every system user responsible for profile and skill management. They leverage the platform for fractional work (gigs) and internal mobility, allowing for upskilling and career evolution without leaving their primary job position. They manage their weekly capacity across multiple assignments.
-- **Role 2: HR / Mobility Manager:** The business and taxonomy owner. Responsible for governing the master skill list (canonical taxonomy), creating projects, and defining specific project needs (headcounts). They manage the staffing lifecycle by either direct-assigning talent or publishing needs to the marketplace for collaborator application and review.
-- **Role 3: System Admin:** The infrastructure owner. Responsible for platform governance, manual/CSV user provisioning, and assigning/revoking elevated roles (HR/Admin). They manage global settings, departments, and authentication flows, ensuring the technical integrity of the platform.
+- **Role 1: Collaborator:** The talent supply. Strictly bound to **one official HR role** and a **maximum of one active project** at a time (no fractional/multiple assignments). They manage their state via manual selection or AI CV parsing. They act on AI recommendations to apply for projects that fit their skill delta. 
+- **Role 2: HR:** The business and taxonomy authority. Consolidates staffing and resource management. They govern the canonical data (Categories/Skills), define Project Needs (required skills/headcount/duration), and use AI to evaluate matches. They are the gatekeepers for approving/rejecting project applications and integrating new AI-suggested skills into the master list.
+- **Role 3: System Admin:** The infrastructure owner. Strictly focused on system maintenance, AI configuration, and governance. Responsible for batch user provisioning (CSV imports) or manual creation (assigning base role, department, and job position). Manages data privacy boundaries and audit logging.
 
 ## 3. Tech Stack (STRICT)
 - **Backend:** Python (FastAPI, SQLAlchemy 2.0+, Pydantic v2, PostgreSQL).

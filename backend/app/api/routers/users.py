@@ -8,6 +8,7 @@ from app.schemas.auth import Claims
 from app.schemas.response import ResponseSchema
 from app.schemas.user import UserResponse, UserUpdate, OnboardRequest
 from app.services.user import UserService
+from app.services.onboarding import OnboardingService
 
 router = APIRouter()
 
@@ -16,14 +17,28 @@ async def get_user_service(db: AsyncSession = Depends(get_session)) -> UserServi
     return UserService(db)
 
 
+async def get_onboarding_service(
+    db: AsyncSession = Depends(get_session),
+) -> OnboardingService:
+    return OnboardingService(db)
+
+
 @router.patch("/me/onboard", response_model=ResponseSchema[UserResponse])
 async def onboard_me(
     payload: OnboardRequest,
     claims: Claims = Depends(require_auth()),
-    user_service: UserService = Depends(get_user_service),
+    service: OnboardingService = Depends(get_onboarding_service),
 ):
-    updated_user = await user_service.onboard_user(
-        claims.user_id, payload.first_name, payload.last_name
+    updated_user = await service.finalize_onboarding(
+        user_id=claims.user_id,
+        first_name=payload.first_name,
+        last_name=payload.last_name,
+        educations=payload.educations,
+        experiences=payload.experiences,
+        certifications=payload.certifications,
+        trainings=payload.trainings,
+        skills=payload.skills,
+        skill_requests=payload.skill_requests,
     )
 
     return ResponseSchema(

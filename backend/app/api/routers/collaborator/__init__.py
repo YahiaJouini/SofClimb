@@ -13,6 +13,7 @@ from .work_experiences import router as work_experience_router
 from .marketplace import router as marketplace_router
 from .applications import router as applications_router
 from .training_catalog import router as training_catalog_router
+from .cv_parse import router as cv_parse_router
 
 router = APIRouter(
     dependencies=[Depends(require_auth(SystemRole.COLLABORATOR))],
@@ -53,5 +54,11 @@ router.include_router(
     training_catalog_router,
     prefix="/training-catalog",
     tags=["Collaborator Training Catalog"],
+)
+
+# --- CV Parsing ---
+router.include_router(
+    cv_parse_router,
+    tags=["Collaborator CV Parse"],
 )
 

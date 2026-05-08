@@ -1,0 +1,321 @@
+import { create } from "zustand"
+import type { EducationType } from "@/schema/education"
+import type { ExperienceType } from "@/schema/experience"
+import type { CertificationType } from "@/schema/certification"
+import type { TrainingType } from "@/schema/training"
+import type { CVParseResult, MappedSkill } from "@/types/cv-parse"
+
+// ── Step definitions ─────────────────────────────────────────────────────────
+
+export const ONBOARDING_STEPS = [
+  "basic-info",
+  "setup-choice",
+  "cv-upload",
+  "profile-review",
+  "skill-mapping",
+  "finalization",
+] as const
+
+export type OnboardingStep = (typeof ONBOARDING_STEPS)[number]
+
+// ── Mapped skill with proficiency (user-editable) ────────────────────────────
+
+export type OnboardingMappedSkill = MappedSkill & {
+  proficiency_level: number
+}
+
+// ── Unmapped skill resolution ────────────────────────────────────────────────
+
+export type UnmappedSkillAction = "pending" | "remap" | "request"
+
+export type OnboardingUnmappedSkill = {
+  name: string
+  action: UnmappedSkillAction
+  remapped_skill_id?: number
+  remapped_skill_name?: string
+}
+
+// ── Store shape ──────────────────────────────────────────────────────────────
+
+type OnboardingState = {
+  step: OnboardingStep
+  basicInfo: { first_name: string; last_name: string }
+  setupMode: "cv" | "manual" | null
+
+  // CV-parsed data (populated after parse response)
+  educations: EducationType[]
+  experiences: ExperienceType[]
+  certifications: CertificationType[]
+  trainings: TrainingType[]
+
+  // Skill mapping
+  mappedSkills: OnboardingMappedSkill[]
+  unmappedSkills: OnboardingUnmappedSkill[]
+
+  // Actions — navigation
+  setStep: (step: OnboardingStep) => void
+  goNext: () => void
+  goBack: () => void
+
+  // Actions — data
+  setBasicInfo: (info: { first_name: string; last_name: string }) => void
+  setSetupMode: (mode: "cv" | "manual") => void
+  setCvParseResult: (result: CVParseResult) => void
+
+  // Actions — profile sections CRUD
+  setEducations: (items: EducationType[]) => void
+  addEducation: (item: EducationType) => void
+  updateEducation: (index: number, item: EducationType) => void
+  removeEducation: (index: number) => void
+
+  setExperiences: (items: ExperienceType[]) => void
+  addExperience: (item: ExperienceType) => void
+  updateExperience: (index: number, item: ExperienceType) => void
+  removeExperience: (index: number) => void
+
+  setCertifications: (items: CertificationType[]) => void
+  addCertification: (item: CertificationType) => void
+  updateCertification: (index: number, item: CertificationType) => void
+  removeCertification: (index: number) => void
+
+  setTrainings: (items: TrainingType[]) => void
+  addTraining: (item: TrainingType) => void
+  updateTraining: (index: number, item: TrainingType) => void
+  removeTraining: (index: number) => void
+
+  // Actions — skills
+  setMappedSkills: (skills: OnboardingMappedSkill[]) => void
+  updateSkillProficiency: (skillId: number, level: number) => void
+  removeMapping: (skillId: number) => void
+
+  setUnmappedSkills: (skills: OnboardingUnmappedSkill[]) => void
+  resolveUnmapped: (
+    name: string,
+    action: UnmappedSkillAction,
+    remappedId?: number,
+    remappedName?: string,
+  ) => void
+
+  // Reset
+  resetCvData: () => void
+  reset: () => void
+}
+
+// ── Helpers ──────────────────────────────────────────────────────────────────
+
+/** Convert ISO date string (YYYY-MM-DD) to the string format expected by Zod schemas */
+const toDateStr = (d?: string | null): string => d ?? ""
+
+function mapCvToFormData(result: CVParseResult) {
+  const educations: EducationType[] = result.educations.map((e) => ({
+    degree: e.degree,
+    institution: e.institution,
+    start_date: toDateStr(e.start_date),
+    end_date: toDateStr(e.end_date),
+    is_current: e.is_current ?? false,
+    description: e.description ?? "",
+  }))
+
+  const experiences: ExperienceType[] = result.experiences.map((e) => ({
+    role: e.role,
+    company: e.company,
+    start_date: toDateStr(e.start_date),
+    end_date: toDateStr(e.end_date),
+    is_current: e.is_current ?? false,
+    description: e.description ?? "",
+    company_address: e.company_address ?? "",
+    company_website: e.company_website ?? "",
+  }))
+
+  const certifications: CertificationType[] = result.certifications.map(
+    (c) => ({
+      title: c.title,
+      issuer: c.issuer,
+      issue_date: toDateStr(c.issue_date),
+      expiration_date: toDateStr(c.expiration_date),
+    }),
+  )
+
+  const trainings: TrainingType[] = result.trainings.map((t) => ({
+    title: t.title,
+    location: t.location ?? "",
+    start_date: toDateStr(t.start_date),
+    end_date: toDateStr(t.end_date),
+    description: t.description ?? "",
+  }))
+
+  const mappedSkills: OnboardingMappedSkill[] = result.mapped_skills.map(
+    (s) => ({
+      ...s,
+      proficiency_level: 1, // default — user sets this
+    }),
+  )
+
+  const unmappedSkills: OnboardingUnmappedSkill[] = result.unmapped_skills.map(
+    (name) => ({
+      name,
+      action: "pending" as const,
+    }),
+  )
+
+  return {
+    educations,
+    experiences,
+    certifications,
+    trainings,
+    mappedSkills,
+    unmappedSkills,
+  }
+}
+
+// ── Initial state ────────────────────────────────────────────────────────────
+
+const INITIAL_STATE = {
+  step: "basic-info" as OnboardingStep,
+  basicInfo: { first_name: "", last_name: "" },
+  setupMode: null as "cv" | "manual" | null,
+  educations: [] as EducationType[],
+  experiences: [] as ExperienceType[],
+  certifications: [] as CertificationType[],
+  trainings: [] as TrainingType[],
+  mappedSkills: [] as OnboardingMappedSkill[],
+  unmappedSkills: [] as OnboardingUnmappedSkill[],
+}
+
+// ── Store ────────────────────────────────────────────────────────────────────
+
+export const useOnboardingStore = create<OnboardingState>((set, get) => ({
+  ...INITIAL_STATE,
+
+  // Navigation
+  setStep: (step) => set({ step }),
+
+  goNext: () => {
+    const { step, setupMode } = get()
+    const idx = ONBOARDING_STEPS.indexOf(step)
+    // Skip cv-upload for manual path
+    if (step === "setup-choice" && setupMode === "manual") return
+    if (idx < ONBOARDING_STEPS.length - 1) {
+      set({ step: ONBOARDING_STEPS[idx + 1] })
+    }
+  },
+
+  goBack: () => {
+    const { step } = get()
+    const idx = ONBOARDING_STEPS.indexOf(step)
+    if (idx > 0) {
+      set({ step: ONBOARDING_STEPS[idx - 1] })
+    }
+  },
+
+  // Data setters
+  setBasicInfo: (info) => set({ basicInfo: info }),
+  setSetupMode: (mode) => set({ setupMode: mode }),
+
+  setCvParseResult: (result) => {
+    const { basicInfo } = get()
+    const data = mapCvToFormData(result)
+    set({
+      ...data,
+      // Merge CV-extracted name only if user hasn't already entered one
+      basicInfo: {
+        first_name: basicInfo.first_name || result.first_name,
+        last_name: basicInfo.last_name || result.last_name,
+      },
+    })
+  },
+
+  // Education CRUD
+  setEducations: (items) => set({ educations: items }),
+  addEducation: (item) =>
+    set((s) => ({ educations: [...s.educations, item] })),
+  updateEducation: (index, item) =>
+    set((s) => ({
+      educations: s.educations.map((e, i) => (i === index ? item : e)),
+    })),
+  removeEducation: (index) =>
+    set((s) => ({
+      educations: s.educations.filter((_, i) => i !== index),
+    })),
+
+  // Experience CRUD
+  setExperiences: (items) => set({ experiences: items }),
+  addExperience: (item) =>
+    set((s) => ({ experiences: [...s.experiences, item] })),
+  updateExperience: (index, item) =>
+    set((s) => ({
+      experiences: s.experiences.map((e, i) => (i === index ? item : e)),
+    })),
+  removeExperience: (index) =>
+    set((s) => ({
+      experiences: s.experiences.filter((_, i) => i !== index),
+    })),
+
+  // Certification CRUD
+  setCertifications: (items) => set({ certifications: items }),
+  addCertification: (item) =>
+    set((s) => ({ certifications: [...s.certifications, item] })),
+  updateCertification: (index, item) =>
+    set((s) => ({
+      certifications: s.certifications.map((e, i) =>
+        i === index ? item : e,
+      ),
+    })),
+  removeCertification: (index) =>
+    set((s) => ({
+      certifications: s.certifications.filter((_, i) => i !== index),
+    })),
+
+  // Training CRUD
+  setTrainings: (items) => set({ trainings: items }),
+  addTraining: (item) =>
+    set((s) => ({ trainings: [...s.trainings, item] })),
+  updateTraining: (index, item) =>
+    set((s) => ({
+      trainings: s.trainings.map((e, i) => (i === index ? item : e)),
+    })),
+  removeTraining: (index) =>
+    set((s) => ({
+      trainings: s.trainings.filter((_, i) => i !== index),
+    })),
+
+  // Skill actions
+  setMappedSkills: (skills) => set({ mappedSkills: skills }),
+  updateSkillProficiency: (skillId, level) =>
+    set((s) => ({
+      mappedSkills: s.mappedSkills.map((sk) =>
+        sk.skill_id === skillId ? { ...sk, proficiency_level: level } : sk,
+      ),
+    })),
+  removeMapping: (skillId) =>
+    set((s) => ({
+      mappedSkills: s.mappedSkills.filter((sk) => sk.skill_id !== skillId),
+    })),
+
+  setUnmappedSkills: (skills) => set({ unmappedSkills: skills }),
+  resolveUnmapped: (name, action, remappedId, remappedName) =>
+    set((s) => ({
+      unmappedSkills: s.unmappedSkills.map((u) =>
+        u.name === name
+          ? {
+              ...u,
+              action,
+              remapped_skill_id: remappedId,
+              remapped_skill_name: remappedName,
+            }
+          : u,
+      ),
+    })),
+
+  resetCvData: () =>
+    set({
+      educations: [],
+      experiences: [],
+      certifications: [],
+      trainings: [],
+      mappedSkills: [],
+      unmappedSkills: [],
+    }),
+
+  reset: () => set(INITIAL_STATE),
+}))
