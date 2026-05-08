@@ -39,7 +39,7 @@ export function SkillMappingStep() {
       {store.mappedSkills.length > 0 && (
         <div className="rounded-lg border p-4">
           <div className="mb-3 flex items-center gap-2">
-            <TickCircle size={16} variant="Bold" className="text-primary" />
+            <TickCircle size={16} variant="Bold" className="text-primary" color="currentColor" />
             <h3 className="text-sm font-semibold">Matched Skills</h3>
             <span className="bg-primary/10 text-primary rounded-full px-2 py-0.5 text-[10px] font-semibold">
               {store.mappedSkills.length}
@@ -90,7 +90,7 @@ export function SkillMappingStep() {
                   className="text-muted-foreground hover:text-destructive shrink-0 rounded p-1"
                   title="Remove skill"
                 >
-                  <CloseCircle size={14} />
+                  <CloseCircle size={14} color="currentColor" />
                 </button>
               </div>
             ))}
@@ -102,7 +102,7 @@ export function SkillMappingStep() {
       {store.unmappedSkills.length > 0 && (
         <div className="rounded-lg border border-amber-200 p-4 dark:border-amber-900/50">
           <div className="mb-3 flex items-center gap-2">
-            <Danger size={16} variant="Bold" className="text-amber-500" />
+            <Danger size={16} variant="Bold" className="text-amber-500" color="currentColor" />
             <h3 className="text-sm font-semibold">Unrecognised Skills</h3>
             <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:bg-amber-950/30 dark:text-amber-400">
               {store.unmappedSkills.length}
@@ -123,7 +123,7 @@ export function SkillMappingStep() {
                 <div className="flex items-center gap-1.5">
                   {skill.action === "request" ? (
                     <span className="text-primary flex items-center gap-1 text-[10px] font-medium">
-                      <Send2 size={12} />
+                      <Send2 size={12} color="currentColor" />
                       Requested
                     </span>
                   ) : (
@@ -136,7 +136,7 @@ export function SkillMappingStep() {
                         store.resolveUnmapped(skill.name, "request")
                       }
                     >
-                      <Send2 size={12} />
+                      <Send2 size={12} color="currentColor" />
                       Request
                     </Button>
                   )}
@@ -152,7 +152,7 @@ export function SkillMappingStep() {
                     className="text-muted-foreground hover:text-destructive rounded p-1"
                     title="Dismiss"
                   >
-                    <CloseCircle size={14} />
+                    <CloseCircle size={14} color="currentColor" />
                   </button>
                 </div>
               </div>

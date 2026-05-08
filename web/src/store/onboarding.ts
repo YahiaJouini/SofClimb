@@ -8,9 +8,9 @@ import type { CVParseResult, MappedSkill } from "@/types/cv-parse"
 // ── Step definitions ─────────────────────────────────────────────────────────
 
 export const ONBOARDING_STEPS = [
-  "basic-info",
   "setup-choice",
   "cv-upload",
+  "basic-info",
   "profile-review",
   "skill-mapping",
   "finalization",
@@ -171,7 +171,7 @@ function mapCvToFormData(result: CVParseResult) {
 // ── Initial state ────────────────────────────────────────────────────────────
 
 const INITIAL_STATE = {
-  step: "basic-info" as OnboardingStep,
+  step: "setup-choice" as OnboardingStep,
   basicInfo: { first_name: "", last_name: "" },
   setupMode: null as "cv" | "manual" | null,
   educations: [] as EducationType[],
@@ -213,14 +213,12 @@ export const useOnboardingStore = create<OnboardingState>((set, get) => ({
   setSetupMode: (mode) => set({ setupMode: mode }),
 
   setCvParseResult: (result) => {
-    const { basicInfo } = get()
     const data = mapCvToFormData(result)
     set({
       ...data,
-      // Merge CV-extracted name only if user hasn't already entered one
       basicInfo: {
-        first_name: basicInfo.first_name || result.first_name,
-        last_name: basicInfo.last_name || result.last_name,
+        first_name: result.first_name,
+        last_name: result.last_name,
       },
     })
   },
