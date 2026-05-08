@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { useAuthStore } from '@/store/auth'
 
 export const Route = createFileRoute('/unauthorized')({
+  staticData: { title: "Unauthorized" },
   component: UnauthorizedPage,
 })
 

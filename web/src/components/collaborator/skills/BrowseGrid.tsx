@@ -33,7 +33,7 @@ export function BrowseGrid({ params, onPageChange, onSearchChange }: Props) {
   const toggleSkill = useCollaboratorSkillsStore((s) => s.toggleSkill)
   const clearSkills = useCollaboratorSkillsStore((s) => s.clear)
 
-  const { data, isLoading, isError } = useCollaboratorBrowse(params)
+  const { data, isFetching, isError } = useCollaboratorBrowse(params)
   const { mutateAsync: addSkills, isPending: isAdding } = useAddSkills()
 
   const handleBulkAdd = async () => {
@@ -69,7 +69,7 @@ export function BrowseGrid({ params, onPageChange, onSearchChange }: Props) {
 
       {/* Content Area: Handles Loading, Error, and Data states */}
       <div className="flex-1 overflow-y-auto pr-1 mt-6">
-        {isLoading ? (
+        {isFetching ? (
           <SkillGridSkeleton />
         ) : isError ? (
           <div className="text-destructive flex h-full flex-col items-center justify-center gap-2">
@@ -142,7 +142,7 @@ export function BrowseGrid({ params, onPageChange, onSearchChange }: Props) {
         )}
 
         {/* Pagination renders only if there are pages to show */}
-        {!isLoading && !isError && ((data?.pages ?? 0) > 1 || page > 1) && (
+        {!isFetching && ((data?.pages ?? 0) > 1 || page > 1) && (
           <div className="border-border bg-card border-t p-3">
             <Pagination
               page={data?.page ?? page}
