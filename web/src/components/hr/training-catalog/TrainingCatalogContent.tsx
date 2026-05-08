@@ -26,7 +26,7 @@ export function TrainingCatalogContent({
   onEdit,
   onDelete,
 }: Props) {
-  const { data, isLoading, isError } = useTrainingCatalog({
+  const { data, isFetching, isError } = useTrainingCatalog({
     page: params.page,
     size: params.size,
     search: params.search,
@@ -58,7 +58,7 @@ export function TrainingCatalogContent({
         page={data?.page || 1}
         pageSize={data?.size || params.size}
         pages={data?.pages || 1}
-        isLoading={isLoading}
+        isLoading={isFetching}
         onPageChange={onPageChange}
         onPageSizeChange={onPageSizeChange}
         enableRowSelection={false}

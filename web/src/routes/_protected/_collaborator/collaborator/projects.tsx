@@ -9,6 +9,7 @@ import { MarketplaceContent } from "@/components/collaborator/projects/Marketpla
 export const Route = createFileRoute(
   "/_protected/_collaborator/collaborator/projects",
 )({
+  staticData: { title: "Available Missions" },
   validateSearch: (search) => filtersSchema.parse(search),
   component: ProjectsRoute,
 })

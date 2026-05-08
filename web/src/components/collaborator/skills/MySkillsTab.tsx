@@ -37,7 +37,7 @@ export function MySkillsTab({
 }: Props) {
   const {
     data: skillsPage,
-    isLoading,
+    isFetching,
     isError,
   } = useMySkills({
     page,
@@ -131,7 +131,7 @@ export function MySkillsTab({
             onPageChange={onPageChange}
             onPageSizeChange={onPageSizeChange}
             enableRowSelection={true}
-            isLoading={isLoading}
+            isLoading={isFetching}
             toolbarSlot={
               <>
                 <SearchInput

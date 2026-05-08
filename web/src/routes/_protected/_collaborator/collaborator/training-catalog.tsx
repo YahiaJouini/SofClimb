@@ -29,6 +29,7 @@ import type { MyEnrollment } from "@/types/collaborator/training-catalog"
 export const Route = createFileRoute(
   "/_protected/_collaborator/collaborator/training-catalog",
 )({
+  staticData: { title: "Learning Resources" },
   validateSearch: (search) => catalogBrowseFiltersSchema.parse(search),
   component: CollaboratorTrainingCatalogPage,
 })

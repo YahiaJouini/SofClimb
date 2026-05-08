@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import {
   getTrainingCatalog,
   getVerifications,
@@ -11,10 +11,12 @@ export const useTrainingCatalog = (params: TrainingCatalogParams) =>
   useQuery({
     queryKey: hrTrainingCatalogKeys.list(params),
     queryFn: () => getTrainingCatalog(params),
+            placeholderData: keepPreviousData,
   })
 
 export const usePendingVerifications = (params: VerificationParams) =>
   useQuery({
     queryKey: hrVerificationKeys.list(params),
     queryFn: () => getVerifications(params),
+    placeholderData: keepPreviousData,
   })

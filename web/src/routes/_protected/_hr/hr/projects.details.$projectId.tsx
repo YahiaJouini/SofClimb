@@ -4,6 +4,7 @@ import { ProjectDetailsContent } from "@/components/hr/projects/details/ProjectD
 export const Route = createFileRoute(
   "/_protected/_hr/hr/projects/details/$projectId",
 )({
+  staticData: { title: "Mission Details" },
   component: ProjectDetailRoute,
 })
 

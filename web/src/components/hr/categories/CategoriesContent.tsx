@@ -26,7 +26,7 @@ export function CategoriesContent({
   onEdit,
   onDelete,
 }: Props) {
-  const { data, isLoading, isError } = useHRCategories(params)
+  const { data, isFetching, isError } = useHRCategories(params)
 
   const columns = useMemo(
     () => getColumns(onEdit, onDelete),
@@ -53,7 +53,7 @@ export function CategoriesContent({
         onPageChange={onPageChange}
         onPageSizeChange={onPageSizeChange}
         enableRowSelection={true}
-        isLoading={isLoading}
+        isLoading={isFetching}
         toolbarSlot={
           <SearchInput
             value={params.search}

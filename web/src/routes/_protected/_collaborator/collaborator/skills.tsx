@@ -16,6 +16,7 @@ import { useCollaboratorSkillsStore } from "@/store/useCollaboratorSkillsStore"
 export const Route = createFileRoute(
   "/_protected/_collaborator/collaborator/skills",
 )({
+  staticData: { title: "Skill Matrix" },
   validateSearch: (search) => collaboratorSkillsFiltersSchema.parse(search),
   component: CollaboratorSkillsPage,
 })

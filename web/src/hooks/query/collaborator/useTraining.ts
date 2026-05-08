@@ -5,12 +5,13 @@ import {
   getTrainings,
   updateTraining,
 } from "@/api/collaborator/training"
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
 export const useTrainings = () => {
   return useQuery({
     queryKey: trainingKeys.list(),
     queryFn: getTrainings,
+            placeholderData: keepPreviousData,
   })
 }
 

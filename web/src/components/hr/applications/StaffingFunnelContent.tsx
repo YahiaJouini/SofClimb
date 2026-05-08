@@ -70,7 +70,7 @@ export function StaffingFunnelContent({
     [statusFilters],
   )
 
-  const { data: applications, isLoading } = useAllApplicationsFiltered({
+  const { data: applications, isFetching } = useAllApplicationsFiltered({
     status: statusParam,
     q: search ?? undefined,
   })
@@ -161,7 +161,7 @@ export function StaffingFunnelContent({
       />
 
       {/* Table Container */}
-      <div className="border-border bg-card flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border shadow-sm">
+      <>
         <div className="flex-1 overflow-auto">
           <DataTable
             columns={columns}
@@ -182,7 +182,7 @@ export function StaffingFunnelContent({
                 search: (prev) => ({ ...prev, page: 1, size: nextSize }),
               })
             }
-            isLoading={isLoading}
+            isLoading={isFetching}
             emptyState={
               <div className="flex flex-1 flex-col items-center justify-center py-12 text-center">
                 <div className="bg-muted mb-3 flex h-16 w-16 items-center justify-center rounded-full">
@@ -210,7 +210,6 @@ export function StaffingFunnelContent({
                       })
                     }
                     placeholder="Search candidate, project, role..."
-                    className="relative w-full max-w-md"
                   />
                 </div>
                 <div className="flex items-center gap-2">
@@ -261,7 +260,7 @@ export function StaffingFunnelContent({
             }
           />
         </div>
-      </div>
+      </>
 
       <CandidateProfileDialog
         collaboratorId={profileId}

@@ -18,3 +18,8 @@ export type CategoriesParams = {
   count_skills?: boolean
   include_skills?: boolean
 }
+
+export type CategoryNamelId = {
+    id: Category["id"] | null
+    name: Category["name"] | null
+}

@@ -1,48 +1,40 @@
 import type { SystemRole } from "@/types/user"
 import {
-  Category2,
   Chart21,
-  Briefcase,
-  FolderOpen,
-  Layer,
-  People,
-  Task,
-  Setting2,
-  Lamp,
-  ClipboardText,
-  Teacher,
-  ShieldTick,
   ProfileCircle,
-  Magicpen,
-  DocumentText,
+  TaskSquare,
+  Briefcase,
+  BookSaved,
+  Setting2,
+  People,
+  HierarchySquare2,
+  CpuCharge,
+  DirectInbox,
+  ShieldTick,
+  FolderCross,
+  Data
 } from "iconsax-react"
-
 import type { IconProps } from "iconsax-react"
 
 export type SidebarSection =
   | "Workspace"
-  | "Profile"
-  | "Learning & Growth"
-  | "AI & Projects"
-  | "Account"
-  | "Workforce"
-  | "Training & Development"
+  | "Identity"
+  | "Mobility"
   | "Staffing"
-  | "System Governance"
-  | "Master Data"
+  | "Taxonomy"
+  | "System"
 
 export type SidebarLink = {
   label: string
   href: any // LinkProps["to"]
   icon: React.ComponentType<IconProps>
   section: SidebarSection
-  children?: Omit<SidebarLink, "section" | "icon" | "children">[]
 }
 
 export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
   COLLABORATOR: [
     {
-      label: "Overview",
+      label: "Dashboard",
       href: "/collaborator/overview",
       icon: Chart21,
       section: "Workspace",
@@ -51,49 +43,49 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
       label: "My Profile",
       href: "/collaborator/profile",
       icon: ProfileCircle,
-      section: "Profile",
+      section: "Identity",
     },
     {
-      label: "My Skills",
+      label: "Skill Matrix",
       href: "/collaborator/skills",
-      icon: Magicpen,
-      section: "Profile",
+      icon: TaskSquare,
+      section: "Identity",
     },
     {
       label: "My CV",
       href: "/under-construction",
-      icon: DocumentText,
-      section: "Profile",
+      icon: Data,
+      section: "Identity",
     },
     {
-      label: "Training Catalog",
-      href: "/collaborator/training-catalog",
-      icon: Teacher,
-      section: "Learning & Growth",
-    },
-    {
-      label: "AI Insights",
-      href: "/under-construction",
-      icon: Lamp,
-      section: "AI & Projects",
-    },
-    {
-      label: "Projects",
+      label: "Internal Market",
       href: "/collaborator/projects",
-      icon: FolderOpen,
-      section: "AI & Projects",
+      icon: Briefcase,
+      section: "Mobility",
     },
     {
       label: "My Applications",
       href: "/collaborator/projects/applications",
-      icon: ClipboardText,
-      section: "AI & Projects",
+      icon: DirectInbox,
+      section: "Mobility",
+    },
+    {
+      label: "Training Catalog",
+      href: "/collaborator/training-catalog",
+      icon: BookSaved,
+      section: "Mobility",
+    },
+    {
+      label: "AI Insights",
+      href: "/under-construction",
+      icon: CpuCharge,
+      section: "Mobility",
     },
     {
       label: "Settings",
       href: "/under-construction",
       icon: Setting2,
-      section: "Account",
+      section: "System",
     },
   ],
   HR: [
@@ -104,66 +96,64 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
       section: "Workspace",
     },
     {
-      label: "Collaborators",
+      label: "Talent Pool",
       href: "/hr/users",
       icon: People,
-      section: "Workforce",
+      section: "Staffing",
+    },
+    {
+      label: "Project Missions",
+      href: "/hr/projects",
+      icon: FolderCross,
+      section: "Staffing",
+    },
+    {
+      label: "Applicant Pipeline",
+      href: "/hr/applications",
+      icon: DirectInbox,
+      section: "Staffing",
+    },
+    {
+      label: "AI Matching",
+      href: "/under-construction",
+      icon: CpuCharge,
+      section: "Staffing",
     },
     {
       label: "Categories",
       href: "/hr/categories",
-      icon: Category2,
-      section: "Workforce",
+      icon: HierarchySquare2,
+      section: "Taxonomy",
     },
     {
-      label: "Skills Repository",
+      label: "Master Skills",
       href: "/hr/skills",
-      icon: Task,
-      section: "Workforce",
+      icon: Data,
+      section: "Taxonomy",
     },
     {
-      label: "Job Positions",
+      label: "Job Architecture",
       href: "/hr/positions",
       icon: Briefcase,
-      section: "Workforce",
+      section: "Taxonomy",
     },
     {
-      label: "Training Catalog",
+      label: "Training Registry",
       href: "/hr/training-catalog",
-      icon: Teacher,
-      section: "Training & Development",
+      icon: BookSaved,
+      section: "Taxonomy",
     },
     {
       label: "Verify Completions",
       href: "/hr/trainings/verification",
       icon: ShieldTick,
-      section: "Training & Development",
-    },
-    {
-      label: "Project Staffing",
-      href: "/hr/projects",
-      icon: Layer,
-      section: "Staffing",
-      children: [
-        {
-          label: "Projects",
-          href: "/hr/projects",
-        },
-        {
-          label: "Talent Pipeline",
-          href: "/hr/applications",
-        },
-        {
-          label: "AI Recommendations",
-          href: "/under-construction",
-        },
-      ],
+      section: "Taxonomy",
     },
     {
       label: "Settings",
       href: "/under-construction",
       icon: Setting2,
-      section: "Account",
+      section: "System",
     },
   ],
   ADMIN: [],
