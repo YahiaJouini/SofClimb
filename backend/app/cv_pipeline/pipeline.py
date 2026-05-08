@@ -16,7 +16,7 @@ import asyncio
 import logging
 import time
 
-from pydantic_ai.exceptions import ModelHTTPError
+from pydantic_ai.exceptions import ModelAPIError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.cv_pipeline.agent import create_cv_agent
@@ -94,7 +94,7 @@ async def run_cv_pipeline(
                     f"Extract all data from this CV section:\n\n{chunk}"
                 )
                 chunk_results.append(result.output)
-            except ModelHTTPError:
+            except ModelAPIError:
                 # Fatal: LLM provider error (rate limit, auth, quota) — abort
                 logger.error("cv_pipeline.llm_provider_error", exc_info=True)
                 raise
