@@ -133,12 +133,6 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
       section: "Taxonomy",
     },
     {
-      label: "Job Architecture",
-      href: "/hr/positions",
-      icon: Briefcase,
-      section: "Taxonomy",
-    },
-    {
       label: "Training Registry",
       href: "/hr/training-catalog",
       icon: BookSaved,
