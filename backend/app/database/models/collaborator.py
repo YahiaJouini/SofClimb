@@ -39,9 +39,7 @@ class Collaborator(Base):
         ForeignKey("users.id", ondelete="CASCADE", onupdate="CASCADE"),
         primary_key=True,
     )
-    current_position_id: Mapped[uuid.UUID | None] = mapped_column(
-        ForeignKey("positions.id"), nullable=True
-    )
+
     bio: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     years_of_experience: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
     cv_url: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
@@ -61,11 +59,7 @@ class Collaborator(Base):
     manager: Mapped[Optional["User"]] = relationship(
         foreign_keys=[manager_id], lazy="raise"
     )
-    current_position: Mapped[Optional["Position"]] = relationship(
-        back_populates="current_collaborators",
-        foreign_keys=[current_position_id],
-        lazy="raise",
-    )
+
 
     skills: Mapped[List["CollaboratorSkill"]] = relationship(
         back_populates="collaborator", lazy="raise"

@@ -41,10 +41,7 @@ class HRApplicationService(HRProjectBaseService):
                 ),
                 joinedload(ProjectApplication.collaborator).joinedload(
                     Collaborator.user
-                ),
-                joinedload(ProjectApplication.collaborator).joinedload(
-                    Collaborator.current_position
-                ),
+                ).joinedload(User.job_position),
             )
         )
 
@@ -104,10 +101,7 @@ class HRApplicationService(HRProjectBaseService):
                 ),
                 joinedload(ProjectApplication.collaborator).joinedload(
                     Collaborator.user
-                ),
-                joinedload(ProjectApplication.collaborator).joinedload(
-                    Collaborator.current_position
-                ),
+                ).joinedload(User.job_position),
             )
             .where(ProjectApplication.project_role_id == role_id)
             .order_by(ProjectApplication.applied_at.desc())
@@ -147,10 +141,7 @@ class HRApplicationService(HRProjectBaseService):
                 joinedload(ProjectApplication.project_role),
                 joinedload(ProjectApplication.collaborator).joinedload(
                     Collaborator.user
-                ),
-                joinedload(ProjectApplication.collaborator).joinedload(
-                    Collaborator.current_position
-                ),
+                ).joinedload(User.job_position),
             )
             .where(ProjectApplication.id == application_id)
         )

@@ -10,6 +10,7 @@ from sqlalchemy.orm import joinedload, selectinload
 
 from app.database.models.application import ProjectApplication
 from app.database.models.collaborator import Collaborator, ProjectAssignment
+from app.database.models.user import User
 from app.database.models.enum import (
     ApplicationStatus,
     ProjectNeedStatus,
@@ -74,8 +75,7 @@ class HRProjectService(HRProjectBaseService):
         stmt = (
             select(Project)
             .options(
-                joinedload(Project.lead).joinedload(Collaborator.user),
-                joinedload(Project.lead).joinedload(Collaborator.current_position),
+                joinedload(Project.lead).joinedload(Collaborator.user).joinedload(User.job_position),
             )
             .where(base_filter)
             .order_by(Project.created_at.desc())
@@ -192,8 +192,7 @@ class HRProjectService(HRProjectBaseService):
         stmt = (
             select(Project)
             .options(
-                joinedload(Project.lead).joinedload(Collaborator.user),
-                joinedload(Project.lead).joinedload(Collaborator.current_position),
+                joinedload(Project.lead).joinedload(Collaborator.user).joinedload(User.job_position),
             )
             .where(Project.id == project_id)
         )
@@ -216,10 +215,8 @@ class HRProjectService(HRProjectBaseService):
                 ),
                 selectinload(ProjectRole.assignments)
                 .joinedload(ProjectAssignment.collaborator)
-                .joinedload(Collaborator.user),
-                selectinload(ProjectRole.assignments)
-                .joinedload(ProjectAssignment.collaborator)
-                .joinedload(Collaborator.current_position),
+                .joinedload(Collaborator.user)
+                .joinedload(User.job_position),
             )
             .where(
                 ProjectRole.project_id == project_id,
