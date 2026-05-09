@@ -3,7 +3,12 @@ from fastapi_pagination import Params
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.database import get_session
-from app.schemas.hr.category import CategoryCreate, CategoryOut, CategoryUpdate
+from app.schemas.hr.category import (
+    CategoryCreate,
+    CategoryOut,
+    CategoryTreeOut,
+    CategoryUpdate,
+)
 from app.schemas.pagination import PaginatedResponse
 from app.schemas.response import ResponseSchema
 from app.services.hr.category import CategoryManagementService
@@ -15,6 +20,16 @@ async def get_category_service(
     db: AsyncSession = Depends(get_session),
 ) -> CategoryManagementService:
     return CategoryManagementService(db)
+
+
+@router.get("/tree", response_model=ResponseSchema[PaginatedResponse[CategoryTreeOut]])
+async def get_category_tree(
+    params: Params = Depends(),
+    search: str | None = Query(None),
+    service: CategoryManagementService = Depends(get_category_service),
+):
+    tree = await service.get_category_tree(params=params, search=search)
+    return ResponseSchema(data=tree, message="Category tree retrieved successfully")
 
 
 @router.get("", response_model=ResponseSchema[PaginatedResponse[CategoryOut]])

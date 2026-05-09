@@ -1,17 +1,21 @@
 import apiClient from "@/lib/axios"
 import { extractData } from "@/lib/helpers"
-import type { ApiResponse, Paginated, QueryKeyFactory } from "@/types/global"
+import type { ApiResponse, Paginated } from "@/types/global"
 import type {
   CategoryCreate,
   CategoryUpdate,
   HRCategory,
+  HRCategoryTree,
 } from "@/types/hr/category"
 import type { FiltersType } from "@/schema/filters"
 
-export const categoryKeys: QueryKeyFactory<number> = {
-  all: ["categories_management"],
-  list: (params) => [...categoryKeys.all, "list", params ?? {}],
-  detail: (id: number) => [...categoryKeys.all, id],
+const BASE_KEY = ["categories_management"] as const
+
+export const categoryKeys = {
+  all: BASE_KEY,
+  list: (params?: unknown) => [...BASE_KEY, "list", params ?? {}] as const,
+  tree: (params?: unknown) => [...BASE_KEY, "tree", params ?? {}] as const,
+  detail: (id: number) => [...BASE_KEY, id] as const,
 }
 
 export async function getHRCategories(
@@ -19,6 +23,18 @@ export async function getHRCategories(
 ): Promise<Paginated<HRCategory>> {
   const { data } = await apiClient.get<ApiResponse<Paginated<HRCategory>>>(
     "/hr/categories",
+    {
+      params,
+    },
+  )
+  return extractData(data)
+}
+
+export async function getHRCategoryTree(
+  params: FiltersType,
+): Promise<Paginated<HRCategoryTree>> {
+  const { data } = await apiClient.get<ApiResponse<Paginated<HRCategoryTree>>>(
+    "/hr/categories/tree",
     {
       params,
     },
