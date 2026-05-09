@@ -161,7 +161,7 @@
     }
 
     button {
-        @apply cursor-pointer transition-transform duration-100 active:scale-[0.98];
+        @apply cursor-pointer;
     }
 
     button:not([class]) {
