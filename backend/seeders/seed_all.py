@@ -43,6 +43,7 @@ async def clear_database(session):
         "notifications",
         "otps",
         "users",
+        "departments",
         "positions"
     ]
     # We use TRUNCATE CASCADE for a definitive wipe

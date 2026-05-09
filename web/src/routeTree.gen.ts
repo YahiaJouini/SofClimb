@@ -35,6 +35,7 @@ import { Route as ProtectedCollaboratorCollaboratorSkillsRouteImport } from './r
 import { Route as ProtectedCollaboratorCollaboratorProjectsRouteImport } from './routes/_protected/_collaborator/collaborator/projects'
 import { Route as ProtectedCollaboratorCollaboratorProfileRouteImport } from './routes/_protected/_collaborator/collaborator/profile'
 import { Route as ProtectedCollaboratorCollaboratorOverviewRouteImport } from './routes/_protected/_collaborator/collaborator/overview'
+import { Route as ProtectedAdminAdminUsersRouteImport } from './routes/_protected/_admin/admin/users'
 import { Route as ProtectedHrHrTrainingsVerificationRouteImport } from './routes/_protected/_hr/hr/trainings.verification'
 import { Route as ProtectedCollaboratorCollaboratorProjectsApplicationsRouteImport } from './routes/_protected/_collaborator/collaborator/projects.applications'
 import { Route as ProtectedHrHrProjectsDetailsProjectIdRouteImport } from './routes/_protected/_hr/hr/projects.details.$projectId'
@@ -173,6 +174,12 @@ const ProtectedCollaboratorCollaboratorOverviewRoute =
     path: '/collaborator/overview',
     getParentRoute: () => ProtectedCollaboratorRoute,
   } as any)
+const ProtectedAdminAdminUsersRoute =
+  ProtectedAdminAdminUsersRouteImport.update({
+    id: '/admin/users',
+    path: '/admin/users',
+    getParentRoute: () => ProtectedAdminRoute,
+  } as any)
 const ProtectedHrHrTrainingsVerificationRoute =
   ProtectedHrHrTrainingsVerificationRouteImport.update({
     id: '/hr/trainings/verification',
@@ -205,6 +212,7 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof OnboardingOnboardingRoute
   '/notifications': typeof ProtectedNotificationsRoute
   '/under-construction': typeof ProtectedUnderConstructionRoute
+  '/admin/users': typeof ProtectedAdminAdminUsersRoute
   '/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
   '/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
   '/collaborator/projects': typeof ProtectedCollaboratorCollaboratorProjectsRouteWithChildren
@@ -231,6 +239,7 @@ export interface FileRoutesByTo {
   '/onboarding': typeof OnboardingOnboardingRoute
   '/notifications': typeof ProtectedNotificationsRoute
   '/under-construction': typeof ProtectedUnderConstructionRoute
+  '/admin/users': typeof ProtectedAdminAdminUsersRoute
   '/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
   '/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
   '/collaborator/projects': typeof ProtectedCollaboratorCollaboratorProjectsRouteWithChildren
@@ -264,6 +273,7 @@ export interface FileRoutesById {
   '/_protected/_hr': typeof ProtectedHrRouteWithChildren
   '/_protected/notifications': typeof ProtectedNotificationsRoute
   '/_protected/under-construction': typeof ProtectedUnderConstructionRoute
+  '/_protected/_admin/admin/users': typeof ProtectedAdminAdminUsersRoute
   '/_protected/_collaborator/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
   '/_protected/_collaborator/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
   '/_protected/_collaborator/collaborator/projects': typeof ProtectedCollaboratorCollaboratorProjectsRouteWithChildren
@@ -292,6 +302,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/notifications'
     | '/under-construction'
+    | '/admin/users'
     | '/collaborator/overview'
     | '/collaborator/profile'
     | '/collaborator/projects'
@@ -318,6 +329,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/notifications'
     | '/under-construction'
+    | '/admin/users'
     | '/collaborator/overview'
     | '/collaborator/profile'
     | '/collaborator/projects'
@@ -350,6 +362,7 @@ export interface FileRouteTypes {
     | '/_protected/_hr'
     | '/_protected/notifications'
     | '/_protected/under-construction'
+    | '/_protected/_admin/admin/users'
     | '/_protected/_collaborator/collaborator/overview'
     | '/_protected/_collaborator/collaborator/profile'
     | '/_protected/_collaborator/collaborator/projects'
@@ -562,6 +575,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedCollaboratorCollaboratorOverviewRouteImport
       parentRoute: typeof ProtectedCollaboratorRoute
     }
+    '/_protected/_admin/admin/users': {
+      id: '/_protected/_admin/admin/users'
+      path: '/admin/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof ProtectedAdminAdminUsersRouteImport
+      parentRoute: typeof ProtectedAdminRoute
+    }
     '/_protected/_hr/hr/trainings/verification': {
       id: '/_protected/_hr/hr/trainings/verification'
       path: '/hr/trainings/verification'
@@ -616,10 +636,12 @@ const OnboardingRouteWithChildren = OnboardingRoute._addFileChildren(
 )
 
 interface ProtectedAdminRouteChildren {
+  ProtectedAdminAdminUsersRoute: typeof ProtectedAdminAdminUsersRoute
   ProtectedAdminAdminIndexRoute: typeof ProtectedAdminAdminIndexRoute
 }
 
 const ProtectedAdminRouteChildren: ProtectedAdminRouteChildren = {
+  ProtectedAdminAdminUsersRoute: ProtectedAdminAdminUsersRoute,
   ProtectedAdminAdminIndexRoute: ProtectedAdminAdminIndexRoute,
 }
 

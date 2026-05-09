@@ -39,8 +39,7 @@ class CollaboratorManagementService:
             select(Collaborator)
             .join(Collaborator.user)
             .options(
-                joinedload(Collaborator.user),
-                joinedload(Collaborator.current_position),
+                joinedload(Collaborator.user).joinedload(User.job_position),
             )
         )
 
@@ -65,7 +64,7 @@ class CollaboratorManagementService:
             for collab in collaborators:
                 user = collab.user
                 position_title = (
-                    collab.current_position.title if collab.current_position else None
+                    user.job_position.title if user.job_position else None
                 )
                 items.append(
                     CollaboratorTinyOut(
@@ -98,8 +97,7 @@ class CollaboratorManagementService:
         stmt = (
             select(Collaborator)
             .options(
-                joinedload(Collaborator.user),
-                joinedload(Collaborator.current_position),
+                joinedload(Collaborator.user).joinedload(User.job_position),
                 joinedload(Collaborator.manager),
                 joinedload(Collaborator.contact_info),
                 selectinload(Collaborator.skills).joinedload(CollaboratorSkill.skill),
@@ -169,8 +167,8 @@ class CollaboratorManagementService:
             street=contact_info.street if contact_info else None,
             city=contact_info.city if contact_info else None,
             country=contact_info.country if contact_info else None,
-            current_position_title=collab.current_position.title
-            if collab.current_position
+            current_position_title=user.job_position.title
+            if user.job_position
             else None,
             skills=mapped_skills,
             work_experiences=experiences,
@@ -189,7 +187,7 @@ class CollaboratorManagementService:
         for collab in raw_page.items:
             user = collab.user
             position_title = (
-                collab.current_position.title if collab.current_position else None
+                collab.user.job_position.title if collab.user.job_position else None
             )
             items.append(
                 CollaboratorTinyOut(

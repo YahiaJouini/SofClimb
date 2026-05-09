@@ -44,9 +44,7 @@ class HRProjectBaseService:
     def _collaborator_tiny(collaborator: Collaborator) -> CollaboratorTinyOut:
         """Transforms a loaded Collaborator ORM model into a TinyOut schema."""
         user = collaborator.user
-        position_title = None
-        if collaborator.current_position:
-            position_title = collaborator.current_position.title
+        position_title = user.job_position.title if user.job_position else None
 
         return CollaboratorTinyOut(
             id=collaborator.id,

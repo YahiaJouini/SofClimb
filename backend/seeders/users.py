@@ -1,5 +1,7 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.database.models.user import User
+from app.database.models.department import Department
+from app.database.models.position import Position
 from app.database.models.hr import HR
 from app.database.models.collaborator import Collaborator
 from app.database.models.contact_info import ContactInformation
@@ -18,8 +20,40 @@ from seeders.constants import (
 
 
 async def seed_users(session: AsyncSession):
-    print("Seeding Users...")
+    print("Seeding Departments, Positions, and Users...")
 
+    # ── 1. Departments ───────────────────────────────────────────────────
+    departments_data = [
+        "Talent Mobility & Career Development",
+        "Software Engineering",
+        "Data & AI",
+        "Infrastructure & Cloud",
+        "Product Management",
+    ]
+    dept_map: dict[str, int] = {}
+    for name in departments_data:
+        dept = Department(name=name)
+        session.add(dept)
+        await session.flush()
+        dept_map[name] = dept.id
+
+    # ── 2. Positions ─────────────────────────────────────────────────────
+    positions_data = [
+        {"title": "System Administrator", "description": "Manages platform infrastructure and user provisioning."},
+        {"title": "HR Business Partner", "description": "Drives talent strategy, workforce planning, and internal mobility."},
+        {"title": "Senior Fullstack Developer", "description": "Designs and implements scalable web applications across the stack."},
+        {"title": "Machine Learning Engineer", "description": "Develops and deploys ML models for production workloads."},
+        {"title": "Cloud Infrastructure Architect", "description": "Designs and operates cloud-native infrastructure and CI/CD pipelines."},
+        {"title": "Junior Software Developer", "description": "Entry-level development role with mentorship track."},
+    ]
+    pos_map: dict[str, int] = {}
+    for pos_info in positions_data:
+        pos = Position(title=pos_info["title"], description=pos_info["description"])
+        session.add(pos)
+        await session.flush()
+        pos_map[pos_info["title"]] = pos.id
+
+    # ── 3. Users ─────────────────────────────────────────────────────────
     users_to_create = [
         {
             "id": ADMIN_ID,
@@ -30,6 +64,8 @@ async def seed_users(session: AsyncSession):
             "image_url": AVATAR_ADMIN,
             "is_onboarded": True,
             "is_public": False,
+            "department_id": dept_map["Infrastructure & Cloud"],
+            "job_position_id": pos_map["System Administrator"],
         },
         {
             "id": HR_ID,
@@ -40,6 +76,8 @@ async def seed_users(session: AsyncSession):
             "image_url": AVATAR_HR,
             "is_onboarded": True,
             "is_public": True,
+            "department_id": dept_map["Talent Mobility & Career Development"],
+            "job_position_id": pos_map["HR Business Partner"],
         },
         {
             "id": COLLAB_KARIM_ID,
@@ -50,6 +88,8 @@ async def seed_users(session: AsyncSession):
             "image_url": AVATAR_KARIM,
             "is_onboarded": True,
             "is_public": True,
+            "department_id": dept_map["Software Engineering"],
+            "job_position_id": pos_map["Senior Fullstack Developer"],
         },
         {
             "id": COLLAB_INES_ID,
@@ -60,16 +100,19 @@ async def seed_users(session: AsyncSession):
             "image_url": AVATAR_INES,
             "is_onboarded": True,
             "is_public": True,
+            "department_id": dept_map["Data & AI"],
+            "job_position_id": pos_map["Machine Learning Engineer"],
         },
         {
             "id": COLLAB_ONBOARD,
-            "first_name": "Pending",  # Placeholder to avoid IntegrityError if DB requires names
+            "first_name": "Pending",
             "last_name": "Collaborator",
             "email": "collaborator0@sofrecom.com",
             "system_role": SystemRole.COLLABORATOR,
             "image_url": None,
             "is_onboarded": False,
             "is_public": False,
+            # No department/position yet — pending onboarding
         },
     ]
 
@@ -79,8 +122,10 @@ async def seed_users(session: AsyncSession):
 
     await session.flush()
 
-    # HR Profile
-    hr_profile = HR(id=HR_ID, department="Talent Mobility & Career Development")
+    # ── 4. Role-specific records ─────────────────────────────────────────
+
+    # HR Profile (no more department column — it lives on users now)
+    hr_profile = HR(id=HR_ID)
     session.add(hr_profile)
 
     # Collaborator Profiles
@@ -108,7 +153,7 @@ async def seed_users(session: AsyncSession):
 
     await session.flush()
 
-    # Contact Information
+    # ── 5. Contact Information ───────────────────────────────────────────
     contacts = [
         ContactInformation(
             collaborator_id=COLLAB_KARIM_ID,
@@ -130,4 +175,7 @@ async def seed_users(session: AsyncSession):
     for contact in contacts:
         session.add(contact)
 
-    print("Users, HR, and Collaborator profiles seeded.")
+    print(
+        f"  Seeded {len(dept_map)} departments, {len(pos_map)} positions, "
+        f"{len(users_to_create)} users."
+    )

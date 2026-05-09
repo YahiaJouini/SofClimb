@@ -156,5 +156,24 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
       section: "System",
     },
   ],
-  ADMIN: [],
+  ADMIN: [
+    {
+      label: "Dashboard",
+      href: "/admin",
+      icon: Chart21,
+      section: "Workspace",
+    },
+    {
+      label: "User Management",
+      href: "/admin/users",
+      icon: People,
+      section: "System",
+    },
+    {
+      label: "Settings",
+      href: "/under-construction",
+      icon: Setting2,
+      section: "System",
+    },
+  ],
 }
