@@ -1,19 +1,17 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router"
 import AuthImagePattern from "../components/auth/AuthImagePattern"
 import { useAuthStore } from "@/store/auth"
+import { getRoleLandingPath } from "@/lib/auth-redirect"
 
 export const Route = createFileRoute("/_auth")({
   component: Layout,
   beforeLoad: () => {
     const { accessToken, user } = useAuthStore.getState()
-    if (accessToken) {
-      if (!user?.is_onboarded) {
+    if (accessToken && user) {
+      if (!user.is_onboarded) {
         throw redirect({ to: "/onboarding" })
       }
-      if (user?.system_role === "COLLABORATOR")
-        throw redirect({ to: "/collaborator/overview" })
-      if (user?.system_role === "HR" || user?.system_role === "ADMIN")
-        throw redirect({ to: "/hr/overview" })
+      throw redirect({ to: getRoleLandingPath(user.system_role) })
     }
   },
 })

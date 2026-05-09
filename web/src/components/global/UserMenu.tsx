@@ -3,7 +3,7 @@ import { LogOut, User as UserIcon } from "lucide-react"
 import { useAuthStore } from "@/store/auth"
 import { UserAvatar } from "@/components/global/UserAvatar"
 import { Button } from "@/components/ui/button"
-import { useNavigate } from "@tanstack/react-router"
+import { useNavigate, useRouter } from "@tanstack/react-router"
 import { toast } from "react-hot-toast"
 import axios from "axios"
 import { AnimatedDropdown } from "@/components/global/AnimatedDropdown"
@@ -11,6 +11,7 @@ import { AnimatedDropdown } from "@/components/global/AnimatedDropdown"
 export function UserMenu() {
   const { user, logout } = useAuthStore()
   const navigate = useNavigate()
+  const router = useRouter()
   const [isLoggingOut, setIsLoggingOut] = useState(false)
 
   if (!user) return null
@@ -23,6 +24,7 @@ export function UserMenu() {
     try {
       await logout()
       toast.success("Logged out successfully.", { id: toastId })
+      await router.invalidate()
       navigate({ to: "/sign-in" })
     } catch (err) {
       const message = axios.isAxiosError(err)

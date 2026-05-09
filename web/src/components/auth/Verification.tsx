@@ -1,10 +1,11 @@
-import { useNavigate } from "@tanstack/react-router"
+import { useNavigate, useRouter } from "@tanstack/react-router"
 import { REGEXP_ONLY_DIGITS } from "input-otp"
 import { AlertCircle } from "lucide-react"
 import { useState } from "react"
 import { toast } from "react-hot-toast"
 import { useAuthStore } from "@/store/auth"
 import { requestOtp, verifyOtp } from "@/api/auth"
+import { getRoleLandingPath } from "@/lib/auth-redirect"
 import SubmitButton from "@/components/global/SubmitButton"
 import axios from "axios"
 import {
@@ -19,6 +20,7 @@ type Props = {
 }
 const Verification = ({ email }: Props) => {
   const navigate = useNavigate()
+  const router = useRouter()
   const [emailVerification, setEmailVerification] = useState<{
     code: string
     loading: boolean
@@ -38,18 +40,15 @@ const Verification = ({ email }: Props) => {
       setAuth({ accessToken: res.access_token, user: res.user })
       toast.success("Identity verified successfully!", { id: toastId })
 
-      setTimeout(() => {
-        if (!res.user.is_onboarded) {
-          navigate({ to: "/onboarding" })
-        } else {
-          navigate({
-            to:
-              res.user.system_role === "COLLABORATOR"
-                ? "/collaborator/overview"
-                : "/hr/overview",
-          })
-        }
-      }, 500)
+      // Force TanStack Router to re-run all beforeLoad guards
+      // with the freshly-set auth state before navigating.
+      await router.invalidate()
+
+      if (!res.user.is_onboarded) {
+        navigate({ to: "/onboarding" })
+      } else {
+        navigate({ to: getRoleLandingPath(res.user.system_role) })
+      }
     } catch (err) {
       const message = axios.isAxiosError(err)
         ? (err.response?.data?.detail ?? "Invalid verification code.")

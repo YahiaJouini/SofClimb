@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useNavigate } from "@tanstack/react-router"
+import { useNavigate, useRouter } from "@tanstack/react-router"
 import {
   Teacher,
   Briefcase,
@@ -23,6 +23,7 @@ export function FinalizationStep() {
   const store = useOnboardingStore()
   const { setAuth } = useAuthStore()
   const navigate = useNavigate()
+  const router = useRouter()
   const [submitting, setSubmitting] = useState(false)
 
   const handleSubmit = async () => {
@@ -87,9 +88,8 @@ export function FinalizationStep() {
       store.reset()
       toast.success("Profile setup complete!", { id: toastId })
 
-      setTimeout(() => {
-        navigate({ to: "/collaborator/overview" })
-      }, 500)
+      await router.invalidate()
+      navigate({ to: "/collaborator/overview" })
     } catch (err) {
       setSubmitting(false)
       const message = axios.isAxiosError(err)
