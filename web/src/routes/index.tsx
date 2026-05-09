@@ -1,5 +1,6 @@
 import { createFileRoute, redirect } from '@tanstack/react-router'
 import { useAuthStore } from '@/store/auth'
+import { getRoleLandingPath } from '@/lib/auth-redirect'
 
 export const Route = createFileRoute('/')({
   staticData: { title: "Redirecting..." },
@@ -14,12 +15,7 @@ export const Route = createFileRoute('/')({
       if (!user.is_onboarded) {
         throw redirect({ to: '/onboarding' })
       }
-      if (user.system_role === 'COLLABORATOR') {
-        throw redirect({ to: '/collaborator/overview' })
-      }
-      if (user.system_role === 'HR' || user.system_role === 'ADMIN') {
-        throw redirect({ to: '/hr/overview' })
-      }
+      throw redirect({ to: getRoleLandingPath(user.system_role) })
     }
   },
   component: () => null,

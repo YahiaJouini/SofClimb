@@ -28,6 +28,7 @@ type Props = {
   onRoleChange: (role: string | null) => void
   onDepartmentChange: (departmentId: number | null) => void
   onPositionChange: (jobPositionId: number | null) => void
+  onEdit: (user: AdminUser) => void
   onDelete: (id: AdminUser["id"]) => void
 }
 
@@ -39,13 +40,14 @@ export function UsersContent({
   onRoleChange,
   onDepartmentChange,
   onPositionChange,
+  onEdit,
   onDelete,
 }: Props) {
   const { data, isFetching, isError } = useAdminUsers(params)
   const { data: departments } = useDepartments()
   const { data: positions } = usePositions()
 
-  const columns = useMemo(() => getColumns(onDelete), [onDelete])
+  const columns = useMemo(() => getColumns(onEdit, onDelete), [onEdit, onDelete])
 
   if (isError)
     return (

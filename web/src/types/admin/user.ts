@@ -5,11 +5,14 @@ import type { UUID, ISODateTimeString } from "@/types/global"
 export type Department = {
   id: number
   name: string
+  created_at: ISODateTimeString
 }
 
 export type Position = {
   id: number
   title: string
+  description: string | null
+  created_at: ISODateTimeString
 }
 
 // ── Admin User ──────────────────────────────────────────────────────────────
@@ -38,6 +41,15 @@ export type AdminUserCreate = {
   job_position_id: number | null
 }
 
+export type AdminUserUpdate = {
+  email?: string
+  first_name?: string | null
+  last_name?: string | null
+  system_role?: SystemRole
+  department_id?: number | null
+  job_position_id?: number | null
+}
+
 export type AdminUserBatchRow = {
   email: string
   role: SystemRole
@@ -47,4 +59,26 @@ export type AdminUserBatchRow = {
 
 export type AdminUserBatchPayload = {
   users: AdminUserBatchRow[]
+}
+
+// ── Department Payloads ─────────────────────────────────────────────────────
+
+export type DepartmentCreate = {
+  name: string
+}
+
+export type DepartmentUpdate = {
+  name: string
+}
+
+// ── Position Payloads ───────────────────────────────────────────────────────
+
+export type PositionCreate = {
+  title: string
+  description?: string | null
+}
+
+export type PositionUpdate = {
+  title?: string
+  description?: string | null
 }

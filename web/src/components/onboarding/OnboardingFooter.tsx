@@ -9,7 +9,7 @@
  */
 
 import { useState } from "react"
-import { useNavigate } from "@tanstack/react-router"
+import { useNavigate, useRouter } from "@tanstack/react-router"
 import { ArrowLeft2, ArrowRight2 } from "iconsax-react"
 
 import {
@@ -67,6 +67,7 @@ export function OnboardingFooter({
   const reset = useOnboardingStore((s) => s.reset)
   const { setAuth } = useAuthStore()
   const navigate = useNavigate()
+  const router = useRouter()
   const [discardOpen, setDiscardOpen] = useState(false)
 
   const showBack = !NO_BACK_STEPS.has(step)
@@ -100,6 +101,7 @@ export function OnboardingFooter({
     })
 
     reset()
+    await router.invalidate()
     navigate({ to: "/collaborator/overview" })
   }
 

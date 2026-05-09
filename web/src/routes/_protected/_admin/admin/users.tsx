@@ -7,9 +7,13 @@ import { PageHeader } from "@/components/global/PageHeader"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import { Button } from "@/components/ui/button"
 import { UsersContent } from "@/components/admin/users/UsersContent"
-import { CreateUserDialog } from "@/components/admin/users/CreateUserDialog"
+import { UserDialog } from "@/components/admin/users/UserDialog"
 import { CsvImportDialog } from "@/components/admin/users/CsvImportDialog"
-import { useDeleteAdminUser } from "@/hooks/mutations/admin/useAdminUserMutations"
+import {
+  useCreateAdminUser,
+  useUpdateAdminUser,
+  useDeleteAdminUser,
+} from "@/hooks/mutations/admin/useAdminUserMutations"
 import type { AdminUsersFiltersType } from "@/schema/filters"
 import type { AdminUser } from "@/types/admin/user"
 
@@ -23,17 +27,29 @@ function AdminUsersPage() {
   const search = Route.useSearch()
   const navigate = Route.useNavigate()
 
-  const [createOpen, setCreateOpen] = useState(false)
+  const [dialogState, setDialogState] = useState<{
+    mode: "create" | "edit" | null
+    user?: AdminUser
+  }>({ mode: null })
   const [csvOpen, setCsvOpen] = useState(false)
   const [pendingDeleteId, setPendingDeleteId] = useState<
     AdminUser["id"] | null
   >(null)
 
+  const { mutateAsync: createUser } = useCreateAdminUser()
+  const { mutateAsync: updateUser } = useUpdateAdminUser()
   const { mutateAsync: deleteUser } = useDeleteAdminUser()
+
+  const closeDialog = () => setDialogState({ mode: null })
 
   const updateSearch = (patch: Partial<AdminUsersFiltersType>) => {
     navigate({ search: (prev) => ({ ...prev, ...patch }) })
   }
+
+  const handleEdit = useCallback(
+    (user: AdminUser) => setDialogState({ mode: "edit", user }),
+    [],
+  )
 
   const handleDelete = useCallback(
     (id: AdminUser["id"]) => setPendingDeleteId(id),
@@ -61,7 +77,7 @@ function AdminUsersPage() {
               Import CSV
             </Button>
             <Button
-              onClick={() => setCreateOpen(true)}
+              onClick={() => setDialogState({ mode: "create" })}
               className="shadow-sm transition-all hover:shadow-md"
             >
               <Add variant="Outline" color="currentColor" size="18" />
@@ -83,10 +99,36 @@ function AdminUsersPage() {
         onPositionChange={(jobPositionId) =>
           updateSearch({ jobPositionId, page: 1 })
         }
+        onEdit={handleEdit}
         onDelete={handleDelete}
       />
 
-      <CreateUserDialog open={createOpen} onOpenChange={setCreateOpen} />
+      {dialogState.mode === "create" && (
+        <UserDialog
+          key="create-user"
+          mode="create"
+          open
+          onOpenChange={(open) => !open && closeDialog()}
+          onCreate={async (payload) => {
+            await createUser(payload)
+            closeDialog()
+          }}
+        />
+      )}
+
+      {dialogState.mode === "edit" && dialogState.user && (
+        <UserDialog
+          key={`edit-${dialogState.user.id}`}
+          mode="update"
+          open
+          onOpenChange={(open) => !open && closeDialog()}
+          defaultValues={dialogState.user}
+          onUpdate={async (payload) => {
+            await updateUser({ id: dialogState.user!.id, payload })
+            closeDialog()
+          }}
+        />
+      )}
 
       <CsvImportDialog open={csvOpen} onOpenChange={setCsvOpen} />
 
