@@ -1,6 +1,4 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { toast } from "react-hot-toast"
-import { AxiosError } from "axios"
 import {
   createCategory,
   updateCategory,
@@ -17,21 +15,9 @@ export const useCategoryMutations = () => {
     queryClient.invalidateQueries({ queryKey: globalCategoryKeys.all })
   }
 
-  const handleError = (error: unknown) => {
-    if (error instanceof AxiosError && error.response?.status === 400) {
-      toast.error(error.response.data.detail || "Cannot perform this action.")
-    } else {
-      toast.error("An unexpected error occurred.")
-    }
-  }
-
   const create = useMutation({
     mutationFn: createCategory,
-    onSuccess: () => {
-      toast.success("Category created successfully")
-      invalidate()
-    },
-    onError: handleError,
+    onSuccess: invalidate,
   })
 
   const update = useMutation({
@@ -42,20 +28,12 @@ export const useCategoryMutations = () => {
       id: number
       payload: Parameters<typeof updateCategory>[1]
     }) => updateCategory(id, payload),
-    onSuccess: () => {
-      toast.success("Category updated successfully")
-      invalidate()
-    },
-    onError: handleError,
+    onSuccess: invalidate,
   })
 
   const remove = useMutation({
     mutationFn: deleteCategory,
-    onSuccess: () => {
-      toast.success("Category deleted successfully")
-      invalidate()
-    },
-    onError: handleError,
+    onSuccess: invalidate,
   })
 
   return { create, update, remove }
