@@ -26,7 +26,6 @@ import { Route as ProtectedHrHrUsersRouteImport } from './routes/_protected/_hr/
 import { Route as ProtectedHrHrTrainingCatalogRouteImport } from './routes/_protected/_hr/hr/training-catalog'
 import { Route as ProtectedHrHrSkillsRouteImport } from './routes/_protected/_hr/hr/skills'
 import { Route as ProtectedHrHrProjectsRouteImport } from './routes/_protected/_hr/hr/projects'
-import { Route as ProtectedHrHrPositionsRouteImport } from './routes/_protected/_hr/hr/positions'
 import { Route as ProtectedHrHrOverviewRouteImport } from './routes/_protected/_hr/hr/overview'
 import { Route as ProtectedHrHrCategoriesRouteImport } from './routes/_protected/_hr/hr/categories'
 import { Route as ProtectedHrHrApplicationsRouteImport } from './routes/_protected/_hr/hr/applications'
@@ -123,11 +122,6 @@ const ProtectedHrHrSkillsRoute = ProtectedHrHrSkillsRouteImport.update({
 const ProtectedHrHrProjectsRoute = ProtectedHrHrProjectsRouteImport.update({
   id: '/hr/projects',
   path: '/hr/projects',
-  getParentRoute: () => ProtectedHrRoute,
-} as any)
-const ProtectedHrHrPositionsRoute = ProtectedHrHrPositionsRouteImport.update({
-  id: '/hr/positions',
-  path: '/hr/positions',
   getParentRoute: () => ProtectedHrRoute,
 } as any)
 const ProtectedHrHrOverviewRoute = ProtectedHrHrOverviewRouteImport.update({
@@ -237,7 +231,6 @@ export interface FileRoutesByFullPath {
   '/hr/applications': typeof ProtectedHrHrApplicationsRoute
   '/hr/categories': typeof ProtectedHrHrCategoriesRoute
   '/hr/overview': typeof ProtectedHrHrOverviewRoute
-  '/hr/positions': typeof ProtectedHrHrPositionsRoute
   '/hr/projects': typeof ProtectedHrHrProjectsRouteWithChildren
   '/hr/skills': typeof ProtectedHrHrSkillsRoute
   '/hr/training-catalog': typeof ProtectedHrHrTrainingCatalogRoute
@@ -266,7 +259,6 @@ export interface FileRoutesByTo {
   '/hr/applications': typeof ProtectedHrHrApplicationsRoute
   '/hr/categories': typeof ProtectedHrHrCategoriesRoute
   '/hr/overview': typeof ProtectedHrHrOverviewRoute
-  '/hr/positions': typeof ProtectedHrHrPositionsRoute
   '/hr/projects': typeof ProtectedHrHrProjectsRouteWithChildren
   '/hr/skills': typeof ProtectedHrHrSkillsRoute
   '/hr/training-catalog': typeof ProtectedHrHrTrainingCatalogRoute
@@ -302,7 +294,6 @@ export interface FileRoutesById {
   '/_protected/_hr/hr/applications': typeof ProtectedHrHrApplicationsRoute
   '/_protected/_hr/hr/categories': typeof ProtectedHrHrCategoriesRoute
   '/_protected/_hr/hr/overview': typeof ProtectedHrHrOverviewRoute
-  '/_protected/_hr/hr/positions': typeof ProtectedHrHrPositionsRoute
   '/_protected/_hr/hr/projects': typeof ProtectedHrHrProjectsRouteWithChildren
   '/_protected/_hr/hr/skills': typeof ProtectedHrHrSkillsRoute
   '/_protected/_hr/hr/training-catalog': typeof ProtectedHrHrTrainingCatalogRoute
@@ -333,7 +324,6 @@ export interface FileRouteTypes {
     | '/hr/applications'
     | '/hr/categories'
     | '/hr/overview'
-    | '/hr/positions'
     | '/hr/projects'
     | '/hr/skills'
     | '/hr/training-catalog'
@@ -362,7 +352,6 @@ export interface FileRouteTypes {
     | '/hr/applications'
     | '/hr/categories'
     | '/hr/overview'
-    | '/hr/positions'
     | '/hr/projects'
     | '/hr/skills'
     | '/hr/training-catalog'
@@ -397,7 +386,6 @@ export interface FileRouteTypes {
     | '/_protected/_hr/hr/applications'
     | '/_protected/_hr/hr/categories'
     | '/_protected/_hr/hr/overview'
-    | '/_protected/_hr/hr/positions'
     | '/_protected/_hr/hr/projects'
     | '/_protected/_hr/hr/skills'
     | '/_protected/_hr/hr/training-catalog'
@@ -536,13 +524,6 @@ declare module '@tanstack/react-router' {
       path: '/hr/projects'
       fullPath: '/hr/projects'
       preLoaderRoute: typeof ProtectedHrHrProjectsRouteImport
-      parentRoute: typeof ProtectedHrRoute
-    }
-    '/_protected/_hr/hr/positions': {
-      id: '/_protected/_hr/hr/positions'
-      path: '/hr/positions'
-      fullPath: '/hr/positions'
-      preLoaderRoute: typeof ProtectedHrHrPositionsRouteImport
       parentRoute: typeof ProtectedHrRoute
     }
     '/_protected/_hr/hr/overview': {
@@ -755,7 +736,6 @@ interface ProtectedHrRouteChildren {
   ProtectedHrHrApplicationsRoute: typeof ProtectedHrHrApplicationsRoute
   ProtectedHrHrCategoriesRoute: typeof ProtectedHrHrCategoriesRoute
   ProtectedHrHrOverviewRoute: typeof ProtectedHrHrOverviewRoute
-  ProtectedHrHrPositionsRoute: typeof ProtectedHrHrPositionsRoute
   ProtectedHrHrProjectsRoute: typeof ProtectedHrHrProjectsRouteWithChildren
   ProtectedHrHrSkillsRoute: typeof ProtectedHrHrSkillsRoute
   ProtectedHrHrTrainingCatalogRoute: typeof ProtectedHrHrTrainingCatalogRoute
@@ -767,7 +747,6 @@ const ProtectedHrRouteChildren: ProtectedHrRouteChildren = {
   ProtectedHrHrApplicationsRoute: ProtectedHrHrApplicationsRoute,
   ProtectedHrHrCategoriesRoute: ProtectedHrHrCategoriesRoute,
   ProtectedHrHrOverviewRoute: ProtectedHrHrOverviewRoute,
-  ProtectedHrHrPositionsRoute: ProtectedHrHrPositionsRoute,
   ProtectedHrHrProjectsRoute: ProtectedHrHrProjectsRouteWithChildren,
   ProtectedHrHrSkillsRoute: ProtectedHrHrSkillsRoute,
   ProtectedHrHrTrainingCatalogRoute: ProtectedHrHrTrainingCatalogRoute,

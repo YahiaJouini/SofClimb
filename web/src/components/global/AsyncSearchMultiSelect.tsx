@@ -68,7 +68,7 @@ export function AsyncSearchMultiSelect<T>({
           aria-expanded={open}
           disabled={disabled}
           className={cn(
-            "h-auto min-h-10 w-full justify-between py-2",
+            "h-auto min-h-10 w-full justify-between py-2 scale-none!",
             className,
           )}
         >
