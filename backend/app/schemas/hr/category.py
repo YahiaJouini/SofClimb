@@ -33,3 +33,19 @@ class CategoryOut(CategoryBase):
     skill_count: int = 0
     created_at: datetime
     model_config = ConfigDict(from_attributes=True)
+
+
+class CategoryTreeOut(BaseModel):
+    """A category node with recursive subcategories."""
+
+    id: int
+    name: str
+    slug: str
+    created_at: datetime
+    skill_count: int = 0
+    training_count: int = 0
+    subcategory_count: int = 0
+    total_skill_count: int = 0
+    total_training_count: int = 0
+    subcategories: list["CategoryTreeOut"] = []
+    model_config = ConfigDict(from_attributes=True)

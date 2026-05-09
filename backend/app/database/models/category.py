@@ -27,7 +27,7 @@ class Category(Base):
         "Category", remote_side=[id], back_populates="subcategories"
     )
     subcategories: Mapped[List["Category"]] = relationship(
-        "Category", back_populates="parent", cascade="all, delete-orphan"
+        "Category", back_populates="parent"
     )
 
     skills: Mapped[List["Skill"]] = relationship(

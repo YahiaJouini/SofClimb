@@ -93,6 +93,7 @@ export function RoleDialog(props: Props) {
       onOpenChange={onOpenChange}
       title={isUpdate ? "Update Project Need" : "Add Project Need"}
       description="Define a staffing slot with required skills and time commitment."
+      className="lg:max-w-250"
       footer={
         <DialogFormActions
           formId={FORM_ID}
