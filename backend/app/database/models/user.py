@@ -39,10 +39,10 @@ class User(Base):
         Boolean, default=True, server_default="true", nullable=False
     )
     department_id: Mapped[int | None] = mapped_column(
-        Integer, ForeignKey("departments.id"), nullable=True
+        Integer, ForeignKey("departments.id", ondelete="SET NULL"), nullable=True
     )
     job_position_id: Mapped[int | None] = mapped_column(
-        Integer, ForeignKey("positions.id"), nullable=True
+        Integer, ForeignKey("positions.id", ondelete="SET NULL"), nullable=True
     )
     created_at: Mapped[datetime] = mapped_column(
         TIMESTAMP(timezone=True), server_default=func.now()

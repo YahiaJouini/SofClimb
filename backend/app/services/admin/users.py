@@ -1,4 +1,4 @@
-"""Admin user-management service — handles provisioning, batch import, and listing."""
+"""Admin service — full CRUD for users, departments, and job positions."""
 
 from __future__ import annotations
 
@@ -20,8 +20,13 @@ from app.schemas.admin.users import (
     AdminUserBatchPayload,
     AdminUserCreate,
     AdminUserOut,
+    AdminUserUpdate,
+    DepartmentCreate,
     DepartmentOut,
+    DepartmentUpdate,
+    PositionCreate,
     PositionOut,
+    PositionUpdate,
 )
 from app.schemas.pagination import PaginatedResponse
 
@@ -29,6 +34,10 @@ from app.schemas.pagination import PaginatedResponse
 class AdminUserService:
     def __init__(self, db: AsyncSession) -> None:
         self.db = db
+
+    # ═══════════════════════════════════════════════════════════════════════
+    #  USERS
+    # ═══════════════════════════════════════════════════════════════════════
 
     # ── List Users ────────────────────────────────────────────────────────
 
@@ -47,7 +56,6 @@ class AdminUserService:
             selectinload(User.job_position),
         )
 
-        # ── Filters ──────────────────────────────────────────────────────
         if search:
             pattern = f"%{search}%"
             stmt = stmt.where(
@@ -67,11 +75,9 @@ class AdminUserService:
         if job_position_id is not None:
             stmt = stmt.where(User.job_position_id == job_position_id)
 
-        # ── Count ────────────────────────────────────────────────────────
         count_stmt = select(func.count()).select_from(stmt.subquery())
         total = (await self.db.execute(count_stmt)).scalar_one()
 
-        # ── Paginate ─────────────────────────────────────────────────────
         offset = (page - 1) * size
         stmt = stmt.order_by(User.created_at.desc()).offset(offset).limit(size)
         result = await self.db.execute(stmt)
@@ -91,7 +97,6 @@ class AdminUserService:
     # ── Create Single User ───────────────────────────────────────────────
 
     async def create_user(self, payload: AdminUserCreate) -> AdminUserOut:
-        # Check duplicate email
         exists = await self.db.execute(
             select(User.id).where(User.email == payload.email)
         )
@@ -101,7 +106,6 @@ class AdminUserService:
                 detail=f"A user with email '{payload.email}' already exists.",
             )
 
-        # Validate FK references
         if payload.department_id is not None:
             await self._validate_department(payload.department_id)
         if payload.job_position_id is not None:
@@ -115,13 +119,72 @@ class AdminUserService:
             job_position_id=payload.job_position_id,
         )
         self.db.add(user)
-
-        # Create role-specific sub-record
         self._create_role_record(user)
 
         await self.db.commit()
         await self.db.refresh(user, attribute_names=["department", "job_position"])
         return self._to_out(user)
+
+    # ── Update User ──────────────────────────────────────────────────────
+
+    async def update_user(
+        self, user_id: uuid.UUID, payload: AdminUserUpdate
+    ) -> AdminUserOut:
+        result = await self.db.execute(
+            select(User)
+            .options(
+                selectinload(User.department),
+                selectinload(User.job_position),
+            )
+            .where(User.id == user_id)
+        )
+        user = result.scalar_one_or_none()
+        if not user:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="User not found.",
+            )
+
+        update_data = payload.model_dump(exclude_unset=True)
+
+        # Validate email uniqueness if changing
+        if "email" in update_data and update_data["email"] != user.email:
+            dup = await self.db.execute(
+                select(User.id).where(User.email == update_data["email"])
+            )
+            if dup.scalar_one_or_none():
+                raise HTTPException(
+                    status_code=status.HTTP_409_CONFLICT,
+                    detail=f"Email '{update_data['email']}' is already taken.",
+                )
+
+        # Validate FK references
+        if "department_id" in update_data and update_data["department_id"] is not None:
+            await self._validate_department(update_data["department_id"])
+        if "job_position_id" in update_data and update_data["job_position_id"] is not None:
+            await self._validate_position(update_data["job_position_id"])
+
+        for field, value in update_data.items():
+            setattr(user, field, value)
+
+        await self.db.commit()
+        await self.db.refresh(user, attribute_names=["department", "job_position"])
+        return self._to_out(user)
+
+    # ── Delete User ──────────────────────────────────────────────────────
+
+    async def delete_user(self, user_id: uuid.UUID) -> None:
+        result = await self.db.execute(
+            select(User).where(User.id == user_id)
+        )
+        user = result.scalar_one_or_none()
+        if not user:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="User not found.",
+            )
+        await self.db.delete(user)
+        await self.db.commit()
 
     # ── Batch Import (Atomic) ────────────────────────────────────────────
 
@@ -130,17 +193,13 @@ class AdminUserService:
     ) -> list[AdminUserOut]:
         """Atomic batch import — any validation failure rejects the entire batch."""
 
-        # Pre-resolve department names → IDs
         dept_name_map = await self._resolve_department_names(
             list({r.department for r in payload.users if r.department})
         )
-
-        # Pre-resolve position titles → IDs
         pos_title_map = await self._resolve_position_titles(
             list({r.job_position for r in payload.users if r.job_position})
         )
 
-        # Validate all rows before inserting anything
         errors: list[str] = []
         for idx, row in enumerate(payload.users, start=1):
             if row.department and row.department not in dept_name_map:
@@ -150,12 +209,10 @@ class AdminUserService:
                     f"Row {idx}: Unknown job position '{row.job_position}'."
                 )
 
-        # Check for duplicate emails within the batch
         batch_emails = [r.email for r in payload.users]
         if len(batch_emails) != len(set(batch_emails)):
             errors.append("Batch contains duplicate email addresses.")
 
-        # Check for pre-existing emails in the database
         existing_stmt = select(User.email).where(
             User.email.in_(batch_emails)
         )
@@ -173,7 +230,6 @@ class AdminUserService:
                 detail=errors,
             )
 
-        # Insert all users
         created_users: list[User] = []
         for row in payload.users:
             user = User(
@@ -189,7 +245,6 @@ class AdminUserService:
 
         await self.db.commit()
 
-        # Reload with relationships
         out: list[AdminUserOut] = []
         for user in created_users:
             await self.db.refresh(user, attribute_names=["department", "job_position"])
@@ -197,7 +252,9 @@ class AdminUserService:
 
         return out
 
-    # ── Reference Data ───────────────────────────────────────────────────
+    # ═══════════════════════════════════════════════════════════════════════
+    #  DEPARTMENTS
+    # ═══════════════════════════════════════════════════════════════════════
 
     async def list_departments(self) -> list[DepartmentOut]:
         result = await self.db.execute(
@@ -205,28 +262,132 @@ class AdminUserService:
         )
         return [DepartmentOut.model_validate(d) for d in result.scalars().all()]
 
+    async def create_department(self, payload: DepartmentCreate) -> DepartmentOut:
+        exists = await self.db.execute(
+            select(Department.id).where(Department.name == payload.name)
+        )
+        if exists.scalar_one_or_none():
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail=f"Department '{payload.name}' already exists.",
+            )
+        dept = Department(name=payload.name)
+        self.db.add(dept)
+        await self.db.commit()
+        await self.db.refresh(dept)
+        return DepartmentOut.model_validate(dept)
+
+    async def update_department(
+        self, dept_id: int, payload: DepartmentUpdate
+    ) -> DepartmentOut:
+        result = await self.db.execute(
+            select(Department).where(Department.id == dept_id)
+        )
+        dept = result.scalar_one_or_none()
+        if not dept:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Department not found.",
+            )
+        # Uniqueness check on new name
+        if payload.name != dept.name:
+            dup = await self.db.execute(
+                select(Department.id).where(Department.name == payload.name)
+            )
+            if dup.scalar_one_or_none():
+                raise HTTPException(
+                    status_code=status.HTTP_409_CONFLICT,
+                    detail=f"Department '{payload.name}' already exists.",
+                )
+        dept.name = payload.name
+        await self.db.commit()
+        await self.db.refresh(dept)
+        return DepartmentOut.model_validate(dept)
+
+    async def delete_department(self, dept_id: int) -> None:
+        """Hard delete — PostgreSQL SET NULL cascade handles user FK cleanup."""
+        result = await self.db.execute(
+            select(Department).where(Department.id == dept_id)
+        )
+        dept = result.scalar_one_or_none()
+        if not dept:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Department not found.",
+            )
+        await self.db.delete(dept)
+        await self.db.commit()
+
+    # ═══════════════════════════════════════════════════════════════════════
+    #  JOB POSITIONS
+    # ═══════════════════════════════════════════════════════════════════════
+
     async def list_positions(self) -> list[PositionOut]:
         result = await self.db.execute(
             select(Position).order_by(Position.title.asc())
         )
         return [PositionOut.model_validate(p) for p in result.scalars().all()]
 
-    # ── Delete User ──────────────────────────────────────────────────────
-
-    async def delete_user(self, user_id: uuid.UUID) -> None:
-        result = await self.db.execute(
-            select(User).where(User.id == user_id)
+    async def create_position(self, payload: PositionCreate) -> PositionOut:
+        exists = await self.db.execute(
+            select(Position.id).where(Position.title == payload.title)
         )
-        user = result.scalar_one_or_none()
-        if not user:
+        if exists.scalar_one_or_none():
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail=f"Position '{payload.title}' already exists.",
+            )
+        pos = Position(title=payload.title, description=payload.description)
+        self.db.add(pos)
+        await self.db.commit()
+        await self.db.refresh(pos)
+        return PositionOut.model_validate(pos)
+
+    async def update_position(
+        self, pos_id: int, payload: PositionUpdate
+    ) -> PositionOut:
+        result = await self.db.execute(
+            select(Position).where(Position.id == pos_id)
+        )
+        pos = result.scalar_one_or_none()
+        if not pos:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="User not found.",
+                detail="Position not found.",
             )
-        await self.db.delete(user)
+        update_data = payload.model_dump(exclude_unset=True)
+        if "title" in update_data and update_data["title"] != pos.title:
+            dup = await self.db.execute(
+                select(Position.id).where(Position.title == update_data["title"])
+            )
+            if dup.scalar_one_or_none():
+                raise HTTPException(
+                    status_code=status.HTTP_409_CONFLICT,
+                    detail=f"Position '{update_data['title']}' already exists.",
+                )
+        for field, value in update_data.items():
+            setattr(pos, field, value)
+        await self.db.commit()
+        await self.db.refresh(pos)
+        return PositionOut.model_validate(pos)
+
+    async def delete_position(self, pos_id: int) -> None:
+        """Hard delete — PostgreSQL SET NULL cascade handles user FK cleanup."""
+        result = await self.db.execute(
+            select(Position).where(Position.id == pos_id)
+        )
+        pos = result.scalar_one_or_none()
+        if not pos:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Position not found.",
+            )
+        await self.db.delete(pos)
         await self.db.commit()
 
-    # ── Private helpers ──────────────────────────────────────────────────
+    # ═══════════════════════════════════════════════════════════════════════
+    #  PRIVATE HELPERS
+    # ═══════════════════════════════════════════════════════════════════════
 
     @staticmethod
     def _to_out(user: User) -> AdminUserOut:
@@ -235,6 +396,7 @@ class AdminUserService:
             email=user.email,
             first_name=user.first_name,
             last_name=user.last_name,
+            image_url=user.image_url,
             system_role=user.system_role,
             is_onboarded=user.is_onboarded,
             department=DepartmentOut.model_validate(user.department)
@@ -249,22 +411,17 @@ class AdminUserService:
     @staticmethod
     def _create_role_record(user: User) -> None:
         """Create the appropriate role-specific sub-record for the user."""
+        from sqlalchemy.orm import object_session
+
+        session = object_session(user)
+        if not session:
+            return
+
         if user.system_role == SystemRole.COLLABORATOR:
             from app.database.models.collaborator import Collaborator
-
-            collab = Collaborator(id=user.id)
-            from sqlalchemy.orm import object_session
-
-            session = object_session(user)
-            if session:
-                session.add(collab)
+            session.add(Collaborator(id=user.id))
         elif user.system_role == SystemRole.HR:
-            hr = HR(id=user.id)
-            from sqlalchemy.orm import object_session
-
-            session = object_session(user)
-            if session:
-                session.add(hr)
+            session.add(HR(id=user.id))
 
     async def _validate_department(self, department_id: int) -> None:
         result = await self.db.execute(

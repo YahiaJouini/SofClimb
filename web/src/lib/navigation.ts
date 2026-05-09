@@ -12,7 +12,8 @@ import {
   DirectInbox,
   ShieldTick,
   FolderCross,
-  Data
+  Data,
+  Building3,
 } from "iconsax-react"
 import type { IconProps } from "iconsax-react"
 
@@ -167,6 +168,18 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
       label: "User Management",
       href: "/admin/users",
       icon: People,
+      section: "System",
+    },
+    {
+      label: "Departments",
+      href: "/admin/departments",
+      icon: Building3,
+      section: "System",
+    },
+    {
+      label: "Job Positions",
+      href: "/admin/positions",
+      icon: Briefcase,
       section: "System",
     },
     {

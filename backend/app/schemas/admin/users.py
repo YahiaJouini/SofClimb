@@ -16,13 +16,34 @@ from app.database.models.enum import SystemRole
 class DepartmentOut(BaseModel):
     id: int
     name: str
+    created_at: datetime
     model_config = ConfigDict(from_attributes=True)
+
+
+class DepartmentCreate(BaseModel):
+    name: str
+
+
+class DepartmentUpdate(BaseModel):
+    name: str
 
 
 class PositionOut(BaseModel):
     id: int
     title: str
+    description: str | None = None
+    created_at: datetime
     model_config = ConfigDict(from_attributes=True)
+
+
+class PositionCreate(BaseModel):
+    title: str
+    description: str | None = None
+
+
+class PositionUpdate(BaseModel):
+    title: str | None = None
+    description: str | None = None
 
 
 # ── User Provisioning Payloads ────────────────────────────────────────────────
@@ -31,6 +52,15 @@ class PositionOut(BaseModel):
 class AdminUserCreate(BaseModel):
     email: EmailStr
     system_role: SystemRole
+    department_id: int | None = None
+    job_position_id: int | None = None
+
+
+class AdminUserUpdate(BaseModel):
+    email: EmailStr | None = None
+    first_name: str | None = None
+    last_name: str | None = None
+    system_role: SystemRole | None = None
     department_id: int | None = None
     job_position_id: int | None = None
 

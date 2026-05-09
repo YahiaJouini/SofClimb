@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useNavigate } from "@tanstack/react-router"
+import { useNavigate, useRouter } from "@tanstack/react-router"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { User } from "iconsax-react"
@@ -21,6 +21,7 @@ export function BasicInfoStep() {
     useOnboardingStore()
   const { setAuth } = useAuthStore()
   const navigate = useNavigate()
+  const router = useRouter()
   const [submitting, setSubmitting] = useState(false)
 
   const isManual = setupMode === "manual"
@@ -62,6 +63,7 @@ export function BasicInfoStep() {
         })
 
         reset()
+        await router.invalidate()
         navigate({ to: "/collaborator/overview" })
       } catch (err) {
         setSubmitting(false)

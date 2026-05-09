@@ -36,6 +36,8 @@ import { Route as ProtectedCollaboratorCollaboratorProjectsRouteImport } from '.
 import { Route as ProtectedCollaboratorCollaboratorProfileRouteImport } from './routes/_protected/_collaborator/collaborator/profile'
 import { Route as ProtectedCollaboratorCollaboratorOverviewRouteImport } from './routes/_protected/_collaborator/collaborator/overview'
 import { Route as ProtectedAdminAdminUsersRouteImport } from './routes/_protected/_admin/admin/users'
+import { Route as ProtectedAdminAdminPositionsRouteImport } from './routes/_protected/_admin/admin/positions'
+import { Route as ProtectedAdminAdminDepartmentsRouteImport } from './routes/_protected/_admin/admin/departments'
 import { Route as ProtectedHrHrTrainingsVerificationRouteImport } from './routes/_protected/_hr/hr/trainings.verification'
 import { Route as ProtectedCollaboratorCollaboratorProjectsApplicationsRouteImport } from './routes/_protected/_collaborator/collaborator/projects.applications'
 import { Route as ProtectedHrHrProjectsDetailsProjectIdRouteImport } from './routes/_protected/_hr/hr/projects.details.$projectId'
@@ -180,6 +182,18 @@ const ProtectedAdminAdminUsersRoute =
     path: '/admin/users',
     getParentRoute: () => ProtectedAdminRoute,
   } as any)
+const ProtectedAdminAdminPositionsRoute =
+  ProtectedAdminAdminPositionsRouteImport.update({
+    id: '/admin/positions',
+    path: '/admin/positions',
+    getParentRoute: () => ProtectedAdminRoute,
+  } as any)
+const ProtectedAdminAdminDepartmentsRoute =
+  ProtectedAdminAdminDepartmentsRouteImport.update({
+    id: '/admin/departments',
+    path: '/admin/departments',
+    getParentRoute: () => ProtectedAdminRoute,
+  } as any)
 const ProtectedHrHrTrainingsVerificationRoute =
   ProtectedHrHrTrainingsVerificationRouteImport.update({
     id: '/hr/trainings/verification',
@@ -212,6 +226,8 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof OnboardingOnboardingRoute
   '/notifications': typeof ProtectedNotificationsRoute
   '/under-construction': typeof ProtectedUnderConstructionRoute
+  '/admin/departments': typeof ProtectedAdminAdminDepartmentsRoute
+  '/admin/positions': typeof ProtectedAdminAdminPositionsRoute
   '/admin/users': typeof ProtectedAdminAdminUsersRoute
   '/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
   '/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
@@ -239,6 +255,8 @@ export interface FileRoutesByTo {
   '/onboarding': typeof OnboardingOnboardingRoute
   '/notifications': typeof ProtectedNotificationsRoute
   '/under-construction': typeof ProtectedUnderConstructionRoute
+  '/admin/departments': typeof ProtectedAdminAdminDepartmentsRoute
+  '/admin/positions': typeof ProtectedAdminAdminPositionsRoute
   '/admin/users': typeof ProtectedAdminAdminUsersRoute
   '/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
   '/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
@@ -273,6 +291,8 @@ export interface FileRoutesById {
   '/_protected/_hr': typeof ProtectedHrRouteWithChildren
   '/_protected/notifications': typeof ProtectedNotificationsRoute
   '/_protected/under-construction': typeof ProtectedUnderConstructionRoute
+  '/_protected/_admin/admin/departments': typeof ProtectedAdminAdminDepartmentsRoute
+  '/_protected/_admin/admin/positions': typeof ProtectedAdminAdminPositionsRoute
   '/_protected/_admin/admin/users': typeof ProtectedAdminAdminUsersRoute
   '/_protected/_collaborator/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
   '/_protected/_collaborator/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
@@ -302,6 +322,8 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/notifications'
     | '/under-construction'
+    | '/admin/departments'
+    | '/admin/positions'
     | '/admin/users'
     | '/collaborator/overview'
     | '/collaborator/profile'
@@ -329,6 +351,8 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/notifications'
     | '/under-construction'
+    | '/admin/departments'
+    | '/admin/positions'
     | '/admin/users'
     | '/collaborator/overview'
     | '/collaborator/profile'
@@ -362,6 +386,8 @@ export interface FileRouteTypes {
     | '/_protected/_hr'
     | '/_protected/notifications'
     | '/_protected/under-construction'
+    | '/_protected/_admin/admin/departments'
+    | '/_protected/_admin/admin/positions'
     | '/_protected/_admin/admin/users'
     | '/_protected/_collaborator/collaborator/overview'
     | '/_protected/_collaborator/collaborator/profile'
@@ -582,6 +608,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedAdminAdminUsersRouteImport
       parentRoute: typeof ProtectedAdminRoute
     }
+    '/_protected/_admin/admin/positions': {
+      id: '/_protected/_admin/admin/positions'
+      path: '/admin/positions'
+      fullPath: '/admin/positions'
+      preLoaderRoute: typeof ProtectedAdminAdminPositionsRouteImport
+      parentRoute: typeof ProtectedAdminRoute
+    }
+    '/_protected/_admin/admin/departments': {
+      id: '/_protected/_admin/admin/departments'
+      path: '/admin/departments'
+      fullPath: '/admin/departments'
+      preLoaderRoute: typeof ProtectedAdminAdminDepartmentsRouteImport
+      parentRoute: typeof ProtectedAdminRoute
+    }
     '/_protected/_hr/hr/trainings/verification': {
       id: '/_protected/_hr/hr/trainings/verification'
       path: '/hr/trainings/verification'
@@ -636,11 +676,15 @@ const OnboardingRouteWithChildren = OnboardingRoute._addFileChildren(
 )
 
 interface ProtectedAdminRouteChildren {
+  ProtectedAdminAdminDepartmentsRoute: typeof ProtectedAdminAdminDepartmentsRoute
+  ProtectedAdminAdminPositionsRoute: typeof ProtectedAdminAdminPositionsRoute
   ProtectedAdminAdminUsersRoute: typeof ProtectedAdminAdminUsersRoute
   ProtectedAdminAdminIndexRoute: typeof ProtectedAdminAdminIndexRoute
 }
 
 const ProtectedAdminRouteChildren: ProtectedAdminRouteChildren = {
+  ProtectedAdminAdminDepartmentsRoute: ProtectedAdminAdminDepartmentsRoute,
+  ProtectedAdminAdminPositionsRoute: ProtectedAdminAdminPositionsRoute,
   ProtectedAdminAdminUsersRoute: ProtectedAdminAdminUsersRoute,
   ProtectedAdminAdminIndexRoute: ProtectedAdminAdminIndexRoute,
 }

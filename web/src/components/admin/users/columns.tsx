@@ -1,5 +1,5 @@
 import type { ColumnDef } from "@tanstack/react-table"
-import { MoreHorizontal, Trash2 } from "lucide-react"
+import { Edit2, Trash, More } from "iconsax-react"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -26,6 +26,7 @@ const ROLE_VARIANT: Record<
 }
 
 export const getColumns = (
+  onEdit: (user: AdminUser) => void,
   onDelete: (id: AdminUser["id"]) => void,
 ): ColumnDef<AdminUser>[] => [
   {
@@ -115,8 +116,10 @@ export const getColumns = (
     id: "department",
     header: "Department",
     cell: ({ row }) => (
-      <TableCell className="text-muted-foreground text-sm">
-        {row.original.department?.name ?? "—"}
+      <TableCell className="text-sm">
+        {row.original.department?.name ?? (
+          <span className="text-muted-foreground italic">Unassigned</span>
+        )}
       </TableCell>
     ),
   },
@@ -126,8 +129,10 @@ export const getColumns = (
     id: "job_position",
     header: "Job Position",
     cell: ({ row }) => (
-      <TableCell className="text-muted-foreground text-sm">
-        {row.original.job_position?.title ?? "—"}
+      <TableCell className="text-sm">
+        {row.original.job_position?.title ?? (
+          <span className="text-muted-foreground italic">Unassigned</span>
+        )}
       </TableCell>
     ),
   },
@@ -184,7 +189,7 @@ export const getColumns = (
                 className="text-muted-foreground hover:text-foreground h-7 w-7"
               >
                 <span className="sr-only">Open menu</span>
-                <MoreHorizontal className="h-4 w-4" />
+                <More size="16" variant="Outline" color="currentColor" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-48">
@@ -193,10 +198,28 @@ export const getColumns = (
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem
+                onClick={() => onEdit(user)}
+                className="flex cursor-pointer items-center py-2"
+              >
+                <Edit2
+                  size="16"
+                  variant="Outline"
+                  color="currentColor"
+                  className="mr-2.5"
+                />
+                <span className="text-sm font-medium">Edit User</span>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem
                 onClick={() => onDelete(user.id)}
                 className="text-destructive focus:bg-destructive/10 focus:text-destructive flex cursor-pointer items-center py-2"
               >
-                <Trash2 className="mr-2.5 h-4 w-4" />
+                <Trash
+                  size="16"
+                  variant="Outline"
+                  color="currentColor"
+                  className="mr-2.5"
+                />
                 <span className="text-sm font-medium">Delete User</span>
               </DropdownMenuItem>
             </DropdownMenuContent>
