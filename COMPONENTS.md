@@ -78,8 +78,9 @@ web/src/components/global/Sidebar.tsx
 web/src/components/hr/applications/columns.tsx
 web/src/components/hr/applications/StaffingFunnelContent.tsx
 web/src/components/hr/categories/CategoryDialog.tsx
-web/src/components/hr/categories/columns.tsx
 web/src/components/hr/categories/CategoriesContent.tsx
+web/src/components/hr/categories/CategoryCard.tsx
+web/src/components/hr/categories/CategoryCardSkeleton.tsx
 web/src/components/hr/collaborators/CandidateProfileDialog.tsx
 web/src/components/hr/projects/CollaboratorSelect.tsx
 web/src/components/hr/projects/ProjectDialog.tsx
@@ -151,3 +152,11 @@ web/src/components/onboarding/ProfileReviewStep.tsx
 web/src/components/onboarding/SkillMappingStep.tsx
 web/src/components/onboarding/FinalizationStep.tsx
 web/src/components/onboarding/OnboardingFooter.tsx
+web/src/components/admin/users/columns.tsx
+web/src/components/admin/users/UsersContent.tsx
+web/src/components/admin/users/CsvImportDialog.tsx
+web/src/components/admin/users/UserDialog.tsx
+web/src/components/admin/departments/DepartmentDialog.tsx
+web/src/components/admin/departments/columns.tsx
+web/src/components/admin/positions/PositionDialog.tsx
+web/src/components/admin/positions/columns.tsx
