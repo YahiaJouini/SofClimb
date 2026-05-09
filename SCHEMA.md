@@ -58,7 +58,6 @@
 | Column | Type | Nullable | PK | FK |
 | --- | --- | --- | --- | --- |
 | id | UUID | False | True | users.id |
-| current_position_id | INTEGER | True | False | positions.id |
 | bio | TEXT | True | False |  |
 | years_of_experience | INTEGER | True | False |  |
 | cv_url | TEXT | True | False |  |
@@ -78,6 +77,13 @@
 | city | VARCHAR(100) | True | False |  |
 | country | VARCHAR(100) | True | False |  |
 
+## departments
+| Column | Type | Nullable | PK | FK |
+| --- | --- | --- | --- | --- |
+| id | INTEGER | False | True |  |
+| name | VARCHAR(255) | False | False |  |
+| created_at | TIMESTAMP | False | False |  |
+
 ## educations
 | Column | Type | Nullable | PK | FK |
 | --- | --- | --- | --- | --- |
@@ -94,7 +100,6 @@
 | Column | Type | Nullable | PK | FK |
 | --- | --- | --- | --- | --- |
 | id | UUID | False | True | users.id |
-| department | VARCHAR(255) | True | False |  |
 
 ## notifications
 | Column | Type | Nullable | PK | FK |
@@ -271,6 +276,8 @@
 | image_url | TEXT | True | False |  |
 | system_role | Enum(SystemRole) | False | False |  |
 | is_public | BOOLEAN | False | False |  |
+| department_id | INTEGER | True | False | departments.id |
+| job_position_id | INTEGER | True | False | positions.id |
 | created_at | TIMESTAMP | False | False |  |
 | updated_at | TIMESTAMP | False | False |  |
 

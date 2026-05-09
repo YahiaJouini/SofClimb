@@ -781,6 +781,201 @@
 
 ---
 
+## GET `/api/v1/admin/users`
+**Summary:** List Users
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| search | query | any | False |
+| role | query | any | False |
+| department_id | query | any | False |
+| job_position_id | query | any | False |
+| page | query | integer | False |
+| size | query | integer | False |
+| Authorization | header | any | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## POST `/api/v1/admin/users`
+**Summary:** Create User
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
+
+**Request Body (application/json):** `AdminUserCreate`
+
+**Responses:**
+- `201`: Successful Response
+- `422`: Validation Error
+
+---
+
+## PATCH `/api/v1/admin/users/{user_id}`
+**Summary:** Update User
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| user_id | path | string | True |
+| Authorization | header | any | False |
+
+**Request Body (application/json):** `AdminUserUpdate`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## DELETE `/api/v1/admin/users/{user_id}`
+**Summary:** Delete User
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| user_id | path | string | True |
+| Authorization | header | any | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## POST `/api/v1/admin/users/batch`
+**Summary:** Batch Create Users
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
+
+**Request Body (application/json):** `AdminUserBatchPayload`
+
+**Responses:**
+- `201`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/admin/departments`
+**Summary:** List Departments
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## POST `/api/v1/admin/departments`
+**Summary:** Create Department
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
+
+**Request Body (application/json):** `DepartmentCreate`
+
+**Responses:**
+- `201`: Successful Response
+- `422`: Validation Error
+
+---
+
+## PATCH `/api/v1/admin/departments/{dept_id}`
+**Summary:** Update Department
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| dept_id | path | integer | True |
+| Authorization | header | any | False |
+
+**Request Body (application/json):** `DepartmentUpdate`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## DELETE `/api/v1/admin/departments/{dept_id}`
+**Summary:** Delete Department
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| dept_id | path | integer | True |
+| Authorization | header | any | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/admin/positions`
+**Summary:** List Positions
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## POST `/api/v1/admin/positions`
+**Summary:** Create Position
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
+
+**Request Body (application/json):** `PositionCreate`
+
+**Responses:**
+- `201`: Successful Response
+- `422`: Validation Error
+
+---
+
+## PATCH `/api/v1/admin/positions/{pos_id}`
+**Summary:** Update Position
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| pos_id | path | integer | True |
+| Authorization | header | any | False |
+
+**Request Body (application/json):** `PositionUpdate`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## DELETE `/api/v1/admin/positions/{pos_id}`
+**Summary:** Delete Position
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| pos_id | path | integer | True |
+| Authorization | header | any | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
 ## GET `/api/v1/hr/projects/applications`
 **Summary:** List All Applications
 
@@ -1003,6 +1198,22 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | collaborator_id | path | string | True |
+| Authorization | header | any | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/hr/categories/tree`
+**Summary:** Get Category Tree
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| search | query | any | False |
+| page | query | integer | False |
+| size | query | integer | False |
 | Authorization | header | any | False |
 
 **Responses:**
