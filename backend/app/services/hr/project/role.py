@@ -8,6 +8,7 @@ from sqlalchemy.orm import selectinload
 
 from app.database.models.application import ProjectApplication
 from app.database.models.collaborator import Collaborator, ProjectAssignment
+from app.database.models.user import User
 from app.database.models.enum import ApplicationStatus, ProjectNeedStatus
 from app.database.models.project import Project, ProjectNeedSkill, ProjectRole
 from app.database.models.skill import Skill
@@ -183,7 +184,7 @@ class HRProjectRoleService(HRProjectBaseService):
                 .joinedload(Collaborator.user),
                 selectinload(ProjectRole.assignments)
                 .joinedload(ProjectAssignment.collaborator)
-                .joinedload(Collaborator.current_position),
+                .joinedload(Collaborator.user).joinedload(User.job_position),
             )
             .where(ProjectRole.id == role_id)
         )

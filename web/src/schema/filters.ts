@@ -82,3 +82,11 @@ export type VerificationFiltersType = z.infer<
   typeof verificationFiltersSchema
 >
 
+export const adminUsersFiltersSchema = filtersSchema.extend({
+  role: z.string().nullable().default(null),
+  departmentId: z.coerce.number().min(1).nullable().default(null),
+  jobPositionId: z.coerce.number().min(1).nullable().default(null),
+})
+
+export type AdminUsersFiltersType = z.infer<typeof adminUsersFiltersSchema>
+

@@ -1,4 +1,5 @@
 from .user import User
+from .department import Department
 from .position import Position
 from .skill import Skill
 from .category import Category
@@ -20,6 +21,7 @@ from .skill_request import SkillRequest
 
 __all__ = [
     "User",
+    "Department",
     "Position",
     "Skill",
     "Category",
