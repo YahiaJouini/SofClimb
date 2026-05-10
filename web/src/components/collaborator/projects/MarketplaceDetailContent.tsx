@@ -1,15 +1,12 @@
-import { useNavigate } from "@tanstack/react-router"
 import {
-  ArrowLeft,
   Calendar,
-  Clock,
   Crown,
   FolderKanban,
   Users,
 } from "lucide-react"
 import { toast } from "react-hot-toast"
 
-import { Button } from "@/components/ui/button"
+import { PageHeader } from "@/components/global/PageHeader"
 import { Badge } from "@/components/ui/badge"
 import { UserAvatar } from "@/components/global/UserAvatar"
 import { MarketplaceRoleCard } from "./MarketplaceRoleCard"
@@ -23,7 +20,6 @@ type Props = {
 }
 
 export function MarketplaceDetailContent({ projectId }: Props) {
-  const navigate = useNavigate()
   const { data: project, isLoading } = useMarketplaceProject(projectId)
   const { mutateAsync: applyToRole } = useApplyToRole(projectId)
 
@@ -64,50 +60,24 @@ export function MarketplaceDetailContent({ projectId }: Props) {
   }
 
   return (
-    <div className="min-h-content-area custom-scrollbar flex flex-col gap-6 p-6 pr-2">
-      {/* Back + Title */}
-      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-        <div className="flex items-center gap-4">
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={() =>
-              navigate({
-                to: "/collaborator/projects",
-                search: (prev: any) => ({ ...prev, page: 1 }),
-              })
-            }
-            className="hover:bg-muted h-10 w-10 rounded-xl"
-          >
-            <ArrowLeft className="h-4 w-4" />
-          </Button>
-          <div>
-            <div className="flex items-center gap-3">
-              <h1 className="text-foreground line-clamp-1 text-2xl font-bold sm:text-3xl">
-                {project.name}
-              </h1>
-              {project.is_lead && (
-                <div className="flex items-center gap-1.5 rounded-lg bg-amber-50 px-2.5 py-1 dark:bg-amber-900/20">
-                  <Crown className="h-3.5 w-3.5 text-amber-500" />
-                  <span className="text-xs font-semibold text-amber-600 dark:text-amber-400">
-                    You lead this project
-                  </span>
-                </div>
-              )}
-            </div>
-            <div className="text-muted-foreground mt-1 flex items-center gap-2 text-sm">
-              <Users className="h-4 w-4" />
-              <span className="font-medium">
-                {project.roles.length} open role
-                {project.roles.length !== 1 ? "s" : ""}
+    <div className="min-h-content-area custom-scrollbar flex flex-col gap-6">
+      {/* Header */}
+      <PageHeader
+        title={project.name}
+        showBack={true}
+        backLabel="Back to Projects"
+        description={`${project.roles.length} open role${project.roles.length !== 1 ? "s" : ""} • ${project.remaining_capacity}h/week available`}
+        actions={
+          project.is_lead ? (
+            <div className="flex items-center gap-1.5 rounded-lg bg-amber-50 px-2.5 py-1 dark:bg-amber-900/20">
+              <Crown className="h-3.5 w-3.5 text-amber-500" />
+              <span className="text-xs font-semibold text-amber-600 dark:text-amber-400">
+                You lead this project
               </span>
-              <span>•</span>
-              <Clock className="h-4 w-4" />
-              <span>{project.remaining_capacity}h/week available</span>
             </div>
-          </div>
-        </div>
-      </div>
+          ) : undefined
+        }
+      />
 
       {/* Project Info Card */}
       <div className="border-border bg-card rounded-xl border p-5">
@@ -172,6 +142,42 @@ export function MarketplaceDetailContent({ projectId }: Props) {
           />
         </div>
       </div>
+
+      {/* Current Team */}
+      {project.team_members.length > 0 && (
+        <div className="border-border bg-card rounded-xl border p-5">
+          <div className="mb-3 flex items-center gap-2">
+            <Users className="text-primary h-4 w-4" />
+            <h3 className="text-foreground text-sm font-semibold">
+              Current Team ({project.team_members.length})
+            </h3>
+          </div>
+          <div className="flex flex-col gap-2">
+            {project.team_members.map((member) => (
+              <div
+                key={member.id}
+                className="hover:bg-muted/30 flex items-center gap-3 rounded-lg p-2 transition-colors"
+              >
+                <div className="h-8 w-8 shrink-0 overflow-hidden rounded-full">
+                  <UserAvatar
+                    imageUrl={member.image_url}
+                    firstName={member.first_name}
+                    lastName={member.last_name}
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-foreground text-sm font-medium truncate">
+                    {member.first_name} {member.last_name}
+                  </p>
+                  <p className="text-muted-foreground text-xs truncate">
+                    {member.role_title}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Roles List */}
       <div>

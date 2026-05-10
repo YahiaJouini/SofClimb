@@ -1,8 +1,8 @@
 import { useNavigate } from "@tanstack/react-router"
-import { ChevronLeft } from "lucide-react"
+import { ArrowLeft2 } from "iconsax-react"
 import { Button } from "@/components/ui/button"
 
-type Props= {
+type Props = {
   title: string
   description?: string
   icon?: React.ComponentType<{
@@ -11,6 +11,7 @@ type Props= {
     color?: string
   }>
   showBack?: boolean
+  backLabel?: string
   actions?: React.ReactNode
 }
 
@@ -19,36 +20,38 @@ export function PageHeader({
   description,
   icon: Icon,
   showBack,
+  backLabel = "Back",
   actions,
 }: Props) {
   const navigate = useNavigate()
 
   return (
     <div className="flex flex-col gap-1 pb-8">
+      {showBack && (
+        <div className="mb-2">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-muted-foreground hover:text-foreground -ml-2 gap-1.5 px-3 text-sm font-medium"
+            onClick={() => navigate({ to: ".." })}
+          >
+            <ArrowLeft2 size="16" variant="Outline" color="currentColor" />
+            {backLabel}
+          </Button>
+        </div>
+      )}
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          {showBack && (
-            <Button
-              variant="outline"
-              size="icon"
-              className="h-9 w-9 rounded-full"
-              onClick={() => navigate({ to: ".." })}
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </Button>
-          )}
-          <div className="flex items-center gap-3">
-            {Icon && (
-              <div className="bg-primary/10 text-primary flex h-10 w-10 items-center justify-center rounded-xl">
-                <Icon className="h-6 w-6" color="currentColor" />
-              </div>
-            )}
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
-              {description && (
-                <p className="text-muted-foreground text-sm">{description}</p>
-              )}
+        <div className="flex items-center gap-3">
+          {Icon && (
+            <div className="bg-primary/10 text-primary flex h-10 w-10 items-center justify-center rounded-xl">
+              <Icon className="h-6 w-6" color="currentColor" />
             </div>
+          )}
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
+            {description && (
+              <p className="text-muted-foreground text-sm">{description}</p>
+            )}
           </div>
         </div>
         {actions && <div className="flex items-center gap-3">{actions}</div>}

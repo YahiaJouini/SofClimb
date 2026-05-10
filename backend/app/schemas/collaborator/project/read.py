@@ -51,6 +51,18 @@ class MarketplaceProjectOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+class TeamMemberTinyOut(BaseModel):
+    """Minimal team member info for public visibility."""
+
+    id: uuid.UUID
+    first_name: str | None
+    last_name: str | None
+    image_url: str | None
+    role_title: str
+
+    model_config = ConfigDict(from_attributes=True)
+
+
 class MarketplaceProjectDetailOut(BaseModel):
     """Full project detail for marketplace view."""
 
@@ -64,6 +76,7 @@ class MarketplaceProjectDetailOut(BaseModel):
     roles: list[MarketplaceRoleOut]
     is_lead: bool
     remaining_capacity: int  # hours/week the collaborator still has available
+    team_members: list[TeamMemberTinyOut] = []
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
@@ -98,5 +111,7 @@ class MyApplicationOut(BaseModel):
     project_name: str
     project_id: uuid.UUID
     reviewed_by: ReviewerOut | None = None
+    lead: CollaboratorTinyOut | None = None
+    team_members: list[TeamMemberTinyOut] = []
 
     model_config = ConfigDict(from_attributes=True)

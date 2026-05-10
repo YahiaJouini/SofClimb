@@ -2,27 +2,32 @@ import { Plus, Briefcase } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ProjectRoleCard } from "./ProjectRoleCard"
 import type { ProjectDetail, ProjectRole } from "@/types/project"
+import type { CollaboratorTiny } from "@/types/collaborator"
 
 type Props = {
   project: ProjectDetail
   onAddRole: () => void
   onAssignRole: (role: ProjectRole) => void
+  onUnassignRole: (roleId: number, collaborator: CollaboratorTiny) => void
   onPublishRole: (role: ProjectRole) => Promise<void>
   onUnpublishRole: (role: ProjectRole) => Promise<void>
   onViewApplications: (role: ProjectRole) => void
   onEditRole: (role: ProjectRole) => void
   onCancelRole: (roleId: number) => void
+  onViewProfile: (collaboratorId: string) => void
 }
 
 export function ProjectRolesList({
   project,
   onAddRole,
   onAssignRole,
+  onUnassignRole,
   onPublishRole,
   onUnpublishRole,
   onViewApplications,
   onEditRole,
   onCancelRole,
+  onViewProfile,
 }: Props) {
   const isArchived = project.status === "ARCHIVED"
 
@@ -64,11 +69,13 @@ export function ProjectRolesList({
               key={role.id}
               role={role}
               onAssign={() => onAssignRole(role)}
+              onUnassign={(collab) => onUnassignRole(role.id, collab)}
               onPublish={() => onPublishRole(role)}
               onUnpublish={() => onUnpublishRole(role)}
               onViewApplications={() => onViewApplications(role)}
               onEdit={() => onEditRole(role)}
               onCancel={() => onCancelRole(role.id)}
+              onViewProfile={onViewProfile}
             />
           ))}
         </div>

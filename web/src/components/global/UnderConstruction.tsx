@@ -7,8 +7,7 @@ export function UnderConstruction() {
         <Setting2
           size="48"
           className="text-primary"
-          color="currentColor"
-          variant="Bulk"
+          variant="Bulk" color="currentColor"
         />
       </div>
       <h2 className="mb-2 text-2xl font-bold tracking-tight">

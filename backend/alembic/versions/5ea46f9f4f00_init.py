@@ -1,8 +1,8 @@
 """init
 
-Revision ID: 0fa5071f790c
+Revision ID: 5ea46f9f4f00
 Revises: 
-Create Date: 2026-05-09 19:25:09.263750
+Create Date: 2026-05-10 05:24:00.864716
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '0fa5071f790c'
+revision: str = '5ea46f9f4f00'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -80,9 +80,7 @@ def upgrade() -> None:
     sa.Column('is_cv_public', sa.Boolean(), server_default='false', nullable=False),
     sa.Column('mobility_status', sa.Enum('NO_STATUS', 'NOT_OPEN', 'OPEN', name='mobilitystatus'), nullable=True),
     sa.Column('weekly_capacity_hours', sa.Integer(), server_default='40', nullable=False),
-    sa.Column('manager_id', sa.UUID(), nullable=True),
     sa.ForeignKeyConstraint(['id'], ['users.id'], onupdate='CASCADE', ondelete='CASCADE'),
-    sa.ForeignKeyConstraint(['manager_id'], ['users.id'], ),
     sa.PrimaryKeyConstraint('id')
     )
     op.create_table('hr',
@@ -303,6 +301,7 @@ def upgrade() -> None:
     sa.Column('status', sa.Enum('DRAFT', 'OPEN', 'FULFILLED', 'CANCELLED', name='projectneedstatus'), nullable=False),
     sa.Column('is_published', sa.Boolean(), server_default='false', nullable=False),
     sa.Column('hours_per_week', sa.Integer(), nullable=False),
+    sa.Column('headcount', sa.Integer(), server_default='1', nullable=False),
     sa.Column('start_date', sa.Date(), nullable=False),
     sa.Column('end_date', sa.Date(), nullable=True),
     sa.Column('created_at', sa.TIMESTAMP(timezone=True), server_default=sa.text('now()'), nullable=False),

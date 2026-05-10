@@ -8,7 +8,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import joinedload, selectinload
 
 from app.database.models.application import ProjectApplication
-from app.database.models.collaborator import Collaborator, CollaboratorSkill
+from app.database.models.collaborator import Collaborator, CollaboratorSkill, ProjectAssignment
 from app.database.models.user import User
 from app.database.models.enum import (
     ApplicationStatus,
@@ -22,6 +22,7 @@ from app.schemas.collaborator.project.read import (
     MarketplaceProjectDetailOut,
     MarketplaceProjectOut,
     MarketplaceRoleOut,
+    TeamMemberTinyOut,
 )
 from app.schemas.pagination import PaginatedResponse
 from app.schemas.skill import SkillTinyOut
@@ -250,6 +251,36 @@ class CollaboratorMarketplaceService(CollaboratorProjectBaseService):
                 )
             )
 
+        # Fetch active team members (assigned collaborators)
+        team_stmt = (
+            select(
+                User.id,
+                User.first_name,
+                User.last_name,
+                User.image_url,
+                ProjectRole.title.label("role_title"),
+            )
+            .select_from(ProjectAssignment)
+            .join(ProjectRole, ProjectAssignment.project_role_id == ProjectRole.id)
+            .join(Collaborator, ProjectAssignment.collaborator_id == Collaborator.id)
+            .join(User, Collaborator.id == User.id)
+            .where(
+                ProjectRole.project_id == project_id,
+                ProjectAssignment.end_date.is_(None),
+            )
+        )
+        team_result = await self.db.execute(team_stmt)
+        team_members = [
+            TeamMemberTinyOut(
+                id=row.id,
+                first_name=row.first_name,
+                last_name=row.last_name,
+                image_url=row.image_url,
+                role_title=row.role_title,
+            )
+            for row in team_result.all()
+        ]
+
         return MarketplaceProjectDetailOut(
             id=project.id,
             name=project.name,
@@ -261,6 +292,7 @@ class CollaboratorMarketplaceService(CollaboratorProjectBaseService):
             roles=role_items,
             is_lead=(project.lead_id == claims.user_id),
             remaining_capacity=remaining_capacity,
+            team_members=team_members,
             created_at=project.created_at,
         )
 

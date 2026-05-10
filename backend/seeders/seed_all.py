@@ -4,8 +4,11 @@ SOFCLIMB HIGH-FIDELITY SEEDER
 Produces a realistic demo environment with:
   • 6 users (1 Admin, 1 HR, 3 Collaborators, 1 Pending Onboard)
   • 11 skills across 4 categories
-  • 3 active projects with mixed role states
-  • 2 active assignments (Karim 25h on DataPipe, Youssef 20h on GreenConnect)
+  • 3 active projects with mixed role states (headcount-aware 1:N)
+  • 3 active assignments:
+      - Karim  20h on DataPipe (pipeline_role, headcount=1, FULFILLED)
+      - Youssef 20h on GreenConnect (k8s_role, headcount=2, 1/2 filled → OPEN)
+      - Ines   15h on GreenConnect (devops_role, headcount=1, FULFILLED)
   • 2 applications (PENDING + UNDER_REVIEW) with audit trail
   • 2 training catalog entries + 1 enrollment
 """
@@ -99,9 +102,13 @@ async def seed_all():
             print("═══════════════════════════════════════════")
             print()
             print("  Demo Capacity State:")
-            print("  ├─ Karim:   25h / 40h (assigned to DataPipe ETL)")
-            print("  ├─ Youssef: 20h / 32h (assigned to GreenConnect IoT)")
-            print("  ├─ Ines:     0h / 40h (fully available)")
+            print("  ├─ Karim:   20h / 40h  (DataPipe ETL — Pipeline Engineer)")
+            print("  ├─ Youssef: 20h / 32h  (GreenConnect — K8s Architect, 1/2 slots)")
+            print("  ├─ Ines:    15h / 40h  (GreenConnect — DevOps Engineer)")
+            print("  │")
+            print("  1:N Showcase (headcount > 1):")
+            print("  ├─ GreenConnect K8s Architect:  headcount=2, 1/2 filled (OPEN)")
+            print("  └─ AIFlow MLOps Engineer:       headcount=2, 0/2 filled (OPEN)")
             print("  │")
             print("  Pipeline:")
             print("  ├─ Karim → GreenConnect K8s role:   PENDING")

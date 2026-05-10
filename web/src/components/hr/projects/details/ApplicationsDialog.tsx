@@ -236,8 +236,7 @@ export function ApplicationsDialog({
                               <span className="sr-only">Open actions</span>
                               <More
                                 size="16"
-                                variant="Outline"
-                                color="currentColor"
+                                variant="Outline" color="currentColor"
                               />
                             </Button>
                           </DropdownMenuTrigger>
@@ -248,8 +247,7 @@ export function ApplicationsDialog({
                             >
                               <User
                                 size="16"
-                                variant="Outline"
-                                color="currentColor"
+                                variant="Outline" color="currentColor"
                                 className="mr-2"
                               />
                               View Candidate Profile
@@ -266,8 +264,7 @@ export function ApplicationsDialog({
                                   >
                                     <SearchStatus1
                                       size="16"
-                                      variant="Outline"
-                                      color="currentColor"
+                                      variant="Outline" color="currentColor"
                                       className="mr-2"
                                     />
                                     Start Review
@@ -281,8 +278,7 @@ export function ApplicationsDialog({
                                 >
                                   <TickCircle
                                     size="16"
-                                    variant="Outline"
-                                    color="currentColor"
+                                    variant="Outline" color="currentColor"
                                     className="mr-2"
                                   />
                                   Approve & Assign
@@ -295,8 +291,7 @@ export function ApplicationsDialog({
                                 >
                                   <CloseCircle
                                     size="16"
-                                    variant="Outline"
-                                    color="currentColor"
+                                    variant="Outline" color="currentColor"
                                     className="mr-2"
                                   />
                                   Reject Candidate

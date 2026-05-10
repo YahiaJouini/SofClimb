@@ -87,8 +87,7 @@ export function MyEnrollmentsContent({
               <div className="bg-muted flex h-14 w-14 items-center justify-center rounded-2xl">
                 <ArchiveBook
                   size="28"
-                  variant="Outline"
-                  color="currentColor"
+                  variant="Outline" color="currentColor"
                   className="text-muted-foreground"
                 />
               </div>

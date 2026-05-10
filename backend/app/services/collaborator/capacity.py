@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database.models.collaborator import Collaborator, ProjectAssignment
 from app.database.models.enum import ProjectNeedStatus, ProjectStatus
 from app.database.models.project import Project, ProjectRole
+from app.database.models.user import User
 from app.schemas.auth import Claims
 from app.schemas.collaborator.capacity import (
     CapacityDashboardOut,
@@ -49,6 +50,20 @@ class CollaboratorCapacityService:
         engagements_result = await self.db.execute(engagements_stmt)
         engagements_rows = engagements_result.all()
 
+        # Batch-load lead names for all engagement projects
+        project_ids = list({row[2].id for row in engagements_rows})
+        lead_name_map: dict[uuid.UUID, str | None] = {}
+        if project_ids:
+            lead_stmt = (
+                select(Project.id, User.first_name, User.last_name)
+                .join(Collaborator, Project.lead_id == Collaborator.id)
+                .join(User, Collaborator.id == User.id)
+                .where(Project.id.in_(project_ids))
+            )
+            lead_result = await self.db.execute(lead_stmt)
+            for row in lead_result.all():
+                lead_name_map[row[0]] = f"{row[1] or ''} {row[2] or ''}".strip() or None
+
         active_engagements: list[EngagementOut] = []
         allocated_hours = 0
 
@@ -64,6 +79,7 @@ class CollaboratorCapacityService:
                     start_date=role.start_date,
                     end_date=role.end_date,
                     project_status=project.status,
+                    lead_name=lead_name_map.get(project.id),
                 )
             )
 

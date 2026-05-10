@@ -121,8 +121,7 @@ export function EditContactDialog({
                   icon={
                     <Location
                       size="18"
-                      variant="Outline"
-                      color="currentColor"
+                      variant="Outline" color="currentColor"
                     />
                   }
                   hasError={!!fieldState.error}
@@ -143,8 +142,7 @@ export function EditContactDialog({
                     icon={
                       <Building
                         size="18"
-                        variant="Outline"
-                        color="currentColor"
+                        variant="Outline" color="currentColor"
                       />
                     }
                     hasError={!!fieldState.error}
@@ -164,8 +162,7 @@ export function EditContactDialog({
                     icon={
                       <Global
                         size="18"
-                        variant="Outline"
-                        color="currentColor"
+                        variant="Outline" color="currentColor"
                       />
                     }
                     hasError={!!fieldState.error}

@@ -353,8 +353,7 @@ const skillsCategoryName = isUpdate
               <div className="bg-primary/5 border-primary/15 flex gap-3 rounded-lg border px-4 py-3">
                 <Information
                   size="18"
-                  variant="Bold"
-                  color="currentColor"
+                  variant="Bold" color="currentColor"
                   className="text-primary mt-0.5 shrink-0"
                 />
                 <div className="min-w-0 space-y-1">

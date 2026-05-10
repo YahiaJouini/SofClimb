@@ -1,10 +1,13 @@
 import { create } from "zustand"
 import type { ProjectRole } from "@/types/project"
+import type { CollaboratorTiny } from "@/types/collaborator"
+import type { RosterMember } from "@/types/hr/project"
 
 type ProjectUIState = {
   // Modal visibility
   showRoleDialog: boolean
   showArchiveConfirm: boolean
+  showTeamRoster: boolean
 
   // Active entities being acted upon
   activeRole: ProjectRole | null
@@ -13,6 +16,15 @@ type ProjectUIState = {
   viewingAppsRole: ProjectRole | null
   cancellingRoleId: number | null
 
+  // Unassign state (from role card or roster)
+  unassigningInfo: {
+    roleId: number
+    collaborator: CollaboratorTiny
+  } | null
+
+  // Unassign from roster (includes assignment_id)
+  unassigningRosterMember: RosterMember | null
+
   // Actions
   openCreateRole: () => void
   openEditRole: (role: ProjectRole) => void
@@ -20,6 +32,9 @@ type ProjectUIState = {
   openApplications: (role: ProjectRole) => void
   openCancelConfirm: (roleId: number) => void
   openArchiveConfirm: () => void
+  openUnassignConfirm: (roleId: number, collaborator: CollaboratorTiny) => void
+  openRosterUnassign: (member: RosterMember) => void
+  openTeamRoster: () => void
 
   closeAll: () => void
   onOpenChangeRoleDialog: (open: boolean) => void
@@ -29,12 +44,15 @@ type ProjectUIState = {
 export const useProjectUIStore = create<ProjectUIState>((set) => ({
   showRoleDialog: false,
   showArchiveConfirm: false,
+  showTeamRoster: false,
 
   activeRole: null,
   editingRole: null,
   assigningRole: null,
   viewingAppsRole: null,
   cancellingRoleId: null,
+  unassigningInfo: null,
+  unassigningRosterMember: null,
 
   openCreateRole: () => set({ showRoleDialog: true, editingRole: null }),
 
@@ -48,15 +66,26 @@ export const useProjectUIStore = create<ProjectUIState>((set) => ({
 
   openArchiveConfirm: () => set({ showArchiveConfirm: true }),
 
+  openUnassignConfirm: (roleId, collaborator) =>
+    set({ unassigningInfo: { roleId, collaborator } }),
+
+  openRosterUnassign: (member) =>
+    set({ unassigningRosterMember: member }),
+
+  openTeamRoster: () => set({ showTeamRoster: true }),
+
   closeAll: () =>
     set({
       showRoleDialog: false,
       showArchiveConfirm: false,
+      showTeamRoster: false,
       activeRole: null,
       editingRole: null,
       assigningRole: null,
       viewingAppsRole: null,
       cancellingRoleId: null,
+      unassigningInfo: null,
+      unassigningRosterMember: null,
     }),
 
   onOpenChangeRoleDialog: (open) =>

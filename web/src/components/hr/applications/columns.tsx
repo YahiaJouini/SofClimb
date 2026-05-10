@@ -133,8 +133,7 @@ export function getApplicationColumns({
                     <span className="sr-only">Open menu</span>
                     <More
                       size="16"
-                      variant="Outline"
-                      color="currentColor"
+                      variant="Outline" color="currentColor"
                     />
                   </Button>
                 </DropdownMenuTrigger>
@@ -149,8 +148,7 @@ export function getApplicationColumns({
                   >
                     <User
                       size="16"
-                      variant="Outline"
-                      color="currentColor"
+                      variant="Outline" color="currentColor"
                       className="text-muted-foreground mr-2.5"
                     />
                     <span className="text-sm font-medium">
@@ -170,8 +168,7 @@ export function getApplicationColumns({
                         >
                           <SearchStatus1
                             size="16"
-                            variant="Outline"
-                            color="currentColor"
+                            variant="Outline" color="currentColor"
                             className="text-muted-foreground mr-2.5"
                           />
                           <span className="text-sm font-medium">
@@ -185,8 +182,7 @@ export function getApplicationColumns({
                       >
                         <TickCircle
                           size="16"
-                          variant="Outline"
-                          color="currentColor"
+                          variant="Outline" color="currentColor"
                           className="mr-2.5"
                         />
                         <span className="text-sm font-medium">
@@ -199,8 +195,7 @@ export function getApplicationColumns({
                       >
                         <CloseCircle
                           size="16"
-                          variant="Outline"
-                          color="currentColor"
+                          variant="Outline" color="currentColor"
                           className="mr-2.5"
                         />
                         <span className="text-sm font-medium">

@@ -7,8 +7,8 @@ export const ProjectSchema = z.object({
   end_date: z.string().optional(),
   lead_id: z
     .string()
-    .uuid("A project lead is required")
-    .nonempty("A project lead is required"),
+    .min(1, "A project lead is required")
+    .uuid("Invalid lead ID"),
 })
 
 export type ProjectType = z.infer<typeof ProjectSchema>
@@ -31,6 +31,11 @@ export const RoleSchema = z.object({
     .int()
     .min(1, "Min 1 hour")
     .max(40, "Max 40 hours"),
+  headcount: z.coerce
+    .number({ error: "Must be a number" })
+    .int()
+    .min(1, "Min 1 slot")
+    .max(5, "Max 5 slots"),
   skill_ids: z.array(z.number()).min(1, "At least one skill is required"),
 })
 
@@ -42,5 +47,6 @@ export const ROLE_INITIAL_VALUES: RoleType = {
   start_date: "",
   end_date: "",
   hours_per_week: 0,
+  headcount: 1,
   skill_ids: [],
 }

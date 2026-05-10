@@ -38,6 +38,7 @@ class ProjectRoleCreate(BaseModel):
     start_date: date
     end_date: date | None = None
     hours_per_week: int = Field(..., ge=1, le=40)
+    headcount: int = Field(1, ge=1, le=5)
 
 
 class ProjectRoleUpdate(BaseModel):
@@ -47,6 +48,7 @@ class ProjectRoleUpdate(BaseModel):
     start_date: date | None = None
     end_date: date | None = None
     hours_per_week: int | None = Field(None, ge=1, le=40)
+    headcount: int | None = Field(None, ge=1, le=5)
 
 
 class PublishToggleRequest(BaseModel):

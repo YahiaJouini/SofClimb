@@ -119,8 +119,7 @@ export function getApplicationColumns(
                 >
                   <More
                     size="16"
-                    variant="Outline"
-                    color="currentColor"
+                    variant="Outline" color="currentColor"
                     className="text-muted-foreground"
                   />
                   <span className="sr-only">Open menu</span>
@@ -138,8 +137,7 @@ export function getApplicationColumns(
                 >
                   <Eye
                     size="16"
-                    variant="Outline"
-                    color="currentColor"
+                    variant="Outline" color="currentColor"
                     className="text-muted-foreground mr-2.5"
                   />
                   <span className="text-sm font-medium">View Details</span>
@@ -154,8 +152,7 @@ export function getApplicationColumns(
                     >
                       <CloseCircle
                         size="16"
-                        variant="Outline"
-                        color="currentColor"
+                        variant="Outline" color="currentColor"
                         className="mr-2.5"
                       />
                       <span className="text-sm font-medium">Withdraw</span>

@@ -67,22 +67,19 @@ export function MediaAttachmentTile({
         ) : kind === "pdf" ? (
           <DocumentText
             size="32"
-            color="currentColor"
-            variant="Outline"
+            variant="Outline" color="currentColor"
             className="text-destructive"
           />
         ) : kind === "link" ? (
           <Link21
             size="32"
-            color="currentColor"
-            variant="Outline"
+            variant="Outline" color="currentColor"
             className="text-primary"
           />
         ) : (
           <ImageIcon
             size="32"
-            color="currentColor"
-            variant="Outline"
+            variant="Outline" color="currentColor"
             className="text-success"
           />
         )}
@@ -93,15 +90,13 @@ export function MediaAttachmentTile({
             {kind === "image" || kind === "pdf" ? (
               <Maximize4
                 size="28"
-                color="currentColor"
-                variant="Outline"
+                variant="Outline" color="currentColor"
                 className="text-background"
               />
             ) : (
               <ExportSquare
                 size="28"
-                color="currentColor"
-                variant="Outline"
+                variant="Outline" color="currentColor"
                 className="text-background"
               />
             )}

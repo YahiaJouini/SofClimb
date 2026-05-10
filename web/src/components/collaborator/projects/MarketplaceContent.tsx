@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router"
-import { Briefcase, Danger, Filter, SearchNormal1 } from "iconsax-react"
+import { Briefcase, Danger, Filter, SearchNormal1, Clock } from "iconsax-react"
 import { useState } from "react"
 
 import { CategorizedResourceLayout } from "@/components/global/CategorizedResourceLayout"
@@ -9,6 +9,7 @@ import { MarketplaceProjectSkeleton } from "@/components/skeleton/MarketplacePro
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { useMarketplaceProjects } from "@/hooks/query/collaborator/useMarketplace"
+import { useCapacityDashboard } from "@/hooks/query/collaborator/useCapacity"
 import type { FiltersType } from "@/schema/filters"
 
 import { MarketplaceProjectCard } from "./MarketplaceProjectCard"
@@ -24,6 +25,7 @@ export function MarketplaceContent({ search, onSearchChange }: Props) {
   const [previewProjectId, setPreviewProjectId] = useState<string | null>(null)
 
   const { data, isFetching, isError } = useMarketplaceProjects(search)
+  const { data: capacity } = useCapacityDashboard()
 
   // Filter for >80% skill fit
   const projects = (data?.items ?? []).filter((p) => {
@@ -47,7 +49,7 @@ export function MarketplaceContent({ search, onSearchChange }: Props) {
       <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-center">
         <div>
           <h2 className="text-foreground text-2xl font-bold tracking-tight">
-            Project Marketplace
+            Published Projects
           </h2>
           <p className="text-muted-foreground mt-1 text-sm">
             Discover open roles that match your skills. Apply to projects and
@@ -101,6 +103,34 @@ export function MarketplaceContent({ search, onSearchChange }: Props) {
                   onCheckedChange={setHighFitOnly}
                 />
               </div>
+
+              {/* Capacity Awareness */}
+              {capacity && (
+                <div className="border-border/50 space-y-3 border-t pt-4">
+                  <div className="flex items-center gap-2">
+                    <Clock
+                      size="16"
+                      variant="Outline"
+                      color="currentColor"
+                      className="text-muted-foreground"
+                    />
+                    <span className="text-sidebar-foreground text-xs font-semibold">
+                      My Capacity
+                    </span>
+                  </div>
+                  <div className="bg-muted/50 rounded-lg p-3">
+                    <p className="text-foreground text-lg font-bold tabular-nums">
+                      {capacity.available_hours}
+                      <span className="text-muted-foreground ml-1 text-xs font-medium">
+                        h/week available
+                      </span>
+                    </p>
+                    <p className="text-muted-foreground mt-0.5 text-[10px]">
+                      {capacity.allocated_hours}h allocated of {capacity.total_hours}h total
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         }
@@ -132,10 +162,10 @@ export function MarketplaceContent({ search, onSearchChange }: Props) {
           ) : isError ? (
             <div className="flex h-64 flex-col items-center justify-center gap-3">
               <div className="bg-destructive/10 rounded-full p-3">
-                <Danger size="24" className="text-destructive" variant="Bulk" />
+                <Danger size="24" className="text-destructive" variant="Bulk" color="currentColor" />
               </div>
               <p className="text-sm font-semibold">
-                Failed to load marketplace.
+                Failed to load projects.
               </p>
               <p className="text-muted-foreground text-xs">
                 Please try refreshing the page.
@@ -180,7 +210,7 @@ function EmptyState() {
   return (
     <div className="border-border bg-muted/10 flex h-full min-h-64 flex-col items-center justify-center rounded-xl border border-dashed px-6 text-center">
       <div className="bg-muted mb-5 rounded-full p-4">
-        <Briefcase size="32" className="text-muted-foreground" variant="Bulk" />
+        <Briefcase size="32" className="text-muted-foreground" variant="Bulk" color="currentColor" />
       </div>
       <h3 className="text-foreground text-lg font-semibold tracking-tight">
         No open projects right now

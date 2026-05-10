@@ -103,6 +103,8 @@ class HRRosterService:
 
             members.append(
                 RosterMemberOut(
+                    assignment_id=assignment.id,
+                    role_id=role.id,
                     collaborator=CollaboratorTinyOut(
                         id=collab.id,
                         first_name=user.first_name,

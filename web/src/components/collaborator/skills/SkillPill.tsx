@@ -35,7 +35,7 @@ export function SkillPill({
       subtitle={
         isOwned ? (
           <span className="inline-flex items-center gap-1 text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
-            <TickCircle size="12" variant="Bold" className="text-success" />
+            <TickCircle size="12" variant="Bold" color="currentColor" className="text-success" />
             Already Owned
           </span>
         ) : isSelected ? (

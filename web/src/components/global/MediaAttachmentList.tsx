@@ -66,8 +66,7 @@ export default function MediaAttachmentList({ attachments }: Props) {
               ) : kind === "pdf" ? (
                 <DocumentText
                   size="20"
-                  variant="Outline"
-                  color="currentColor"
+                  variant="Outline" color="currentColor"
                 />
               ) : (
                 <Link21 size="20" variant="Outline" color="currentColor" />
@@ -87,9 +86,9 @@ export default function MediaAttachmentList({ attachments }: Props) {
             {/* Right Action Icon (Revealed on Hover) */}
             <div className="text-muted-foreground group-hover:text-foreground flex shrink-0 items-center justify-center pr-2 opacity-0 transition-all duration-200 group-hover:opacity-100">
               {isPreviewable ? (
-                <Maximize4 size="16" variant="Outline" />
+                <Maximize4 size="16" variant="Outline" color="currentColor" />
               ) : (
-                <ExportSquare size="16" variant="Outline" />
+                <ExportSquare size="16" variant="Outline" color="currentColor" />
               )}
             </div>
           </button>

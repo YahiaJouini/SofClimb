@@ -3,7 +3,7 @@ import uuid
 from pydantic import BaseModel, ConfigDict
 
 from app.database.models.enum import ApplicationStatus, ProjectNeedStatus, ProjectStatus
-from app.schemas.collaborator.collaborator import CollaboratorTinyOut
+from app.schemas.hr.collaborator import CollaboratorTinyOut
 from app.schemas.skill import SkillTinyOut
 
 
@@ -44,9 +44,10 @@ class ProjectRoleOut(BaseModel):
     status: ProjectNeedStatus
     is_published: bool
     hours_per_week: int
+    headcount: int
     start_date: date
     end_date: date | None
-    assigned_collaborator: CollaboratorTinyOut | None = None
+    assigned_collaborators: list[CollaboratorTinyOut] = []
     applications_count: int = 0
 
     model_config = ConfigDict(from_attributes=True)

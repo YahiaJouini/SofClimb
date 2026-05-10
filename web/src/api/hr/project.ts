@@ -137,6 +137,26 @@ export const directAssign = async (
   return extractData(data)
 }
 
+export const unassignFromRole = async (
+  roleId: number,
+  assignmentId: number,
+): Promise<ProjectRole> => {
+  const { data } = await apiClient.delete<ApiResponse<ProjectRole>>(
+    `/hr/projects/roles/${roleId}/assignments/${assignmentId}`,
+  )
+  return extractData(data)
+}
+
+export const unassignByCollaborator = async (
+  roleId: number,
+  collaboratorId: string,
+): Promise<ProjectRole> => {
+  const { data } = await apiClient.delete<ApiResponse<ProjectRole>>(
+    `/hr/projects/roles/${roleId}/assignments/by-collaborator/${collaboratorId}`,
+  )
+  return extractData(data)
+}
+
 // ---------------------------------------------------------------------------
 // Applications
 // ---------------------------------------------------------------------------

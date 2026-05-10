@@ -80,6 +80,9 @@ class ProjectRole(Base):
         Boolean, default=False, server_default="false", nullable=False
     )
     hours_per_week: Mapped[int] = mapped_column(Integer, nullable=False)
+    headcount: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=1, server_default="1"
+    )
     start_date: Mapped[date] = mapped_column(Date, nullable=False)
     end_date: Mapped[date | None] = mapped_column(Date, nullable=True)
     created_at: Mapped[datetime] = mapped_column(

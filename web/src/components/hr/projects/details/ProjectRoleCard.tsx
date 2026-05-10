@@ -3,10 +3,12 @@ import {
   Clock,
   Globe,
   MoreHorizontal,
+  Pencil,
   UserPlus,
   Users,
   XCircle,
   AlertCircle,
+  UserMinus,
 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -14,11 +16,18 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { UserAvatar } from "@/components/global/UserAvatar"
 import { ROLE_STATUS_VARIANT } from "@/config/constants"
 import type { ProjectRole } from "@/types/project"
+import type { CollaboratorTiny } from "@/types/collaborator"
 
 const STATUS_CONFIG: Record<
   ProjectRole["status"],
@@ -37,28 +46,35 @@ const STATUS_CONFIG: Record<
 type ProjectRoleCardProps = {
   role: ProjectRole
   onAssign: () => void
+  onUnassign: (collaborator: CollaboratorTiny) => void
   onPublish: () => void
   onUnpublish: () => void
   onViewApplications: () => void
   onEdit: () => void
   onCancel: () => void
+  onViewProfile: (collaboratorId: string) => void
 }
 
 export function ProjectRoleCard({
   role,
   onAssign,
+  onUnassign,
   onPublish,
   onUnpublish,
   onViewApplications,
   onEdit,
   onCancel,
+  onViewProfile,
 }: ProjectRoleCardProps) {
   const config = STATUS_CONFIG[role.status]
   const StatusIcon = config.icon
-  const isFulfilled = role.status === "FULFILLED"
+  const isCancelled = role.status === "CANCELLED"
   const isDraft = role.status === "DRAFT"
   const isOpen = role.status === "OPEN"
-  const isCancelled = role.status === "CANCELLED"
+
+  const activeCount = role.assigned_collaborators.length
+  const isAtCapacity = activeCount >= role.headcount
+  const canAssign = !isCancelled && !isAtCapacity
 
   return (
     <div className="group border-border bg-card hover:border-border/80 overflow-hidden rounded-xl border transition-all duration-200 hover:shadow-md">
@@ -86,33 +102,29 @@ export function ProjectRoleCard({
             )}
           </div>
 
-          {!isFulfilled && !isCancelled && (
+          {!isCancelled && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
                   variant="ghost"
-
                   className="text-muted-foreground hover:text-foreground hover:bg-muted h-8 w-8 shrink-0 p-0"
                 >
                   <MoreHorizontal className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48">
+                {/* Status-specific actions */}
+                {canAssign && (
+                  <DropdownMenuItem onClick={onAssign} className="gap-2">
+                    <UserPlus className="h-4 w-4" />
+                    Direct Assign
+                  </DropdownMenuItem>
+                )}
                 {isDraft && (
-                  <>
-                    <DropdownMenuItem onClick={onAssign} className="gap-2">
-                      <UserPlus className="h-4 w-4" />
-                      Direct Assign
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={onPublish} className="gap-2">
-                      <Globe className="h-4 w-4" />
-                      Publish to Marketplace
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={onEdit} className="gap-2">
-                      <AlertCircle className="h-4 w-4" />
-                      Edit Role
-                    </DropdownMenuItem>
-                  </>
+                  <DropdownMenuItem onClick={onPublish} className="gap-2">
+                    <Globe className="h-4 w-4" />
+                    Publish to Marketplace
+                  </DropdownMenuItem>
                 )}
                 {isOpen && (
                   <>
@@ -133,6 +145,32 @@ export function ProjectRoleCard({
                     </DropdownMenuItem>
                   </>
                 )}
+
+                <DropdownMenuSeparator />
+
+                {/* Edit — always visible, disabled for OPEN with tooltip */}
+                {isOpen ? (
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <div>
+                        <DropdownMenuItem disabled className="gap-2">
+                          <Pencil className="h-4 w-4" />
+                          Edit Role
+                        </DropdownMenuItem>
+                      </div>
+                    </TooltipTrigger>
+                    <TooltipContent side="left">
+                      <p>Revert to Draft to edit</p>
+                    </TooltipContent>
+                  </Tooltip>
+                ) : (
+                  <DropdownMenuItem onClick={onEdit} className="gap-2">
+                    <Pencil className="h-4 w-4" />
+                    Edit Role
+                  </DropdownMenuItem>
+                )}
+
+                {/* Cancel — always available for non-cancelled roles */}
                 <DropdownMenuItem
                   onClick={onCancel}
                   className="text-destructive focus:text-destructive focus:bg-destructive/10 gap-2"
@@ -151,6 +189,13 @@ export function ProjectRoleCard({
         <div className="text-muted-foreground flex items-center gap-1.5">
           <Clock className="h-4 w-4" />
           <span className="font-medium">{role.hours_per_week}h/week</span>
+        </div>
+
+        <div className="text-muted-foreground flex items-center gap-1.5">
+          <Users className="h-4 w-4" />
+          <span className="font-medium">
+            {activeCount}/{role.headcount} filled
+          </span>
         </div>
 
         <div className="text-muted-foreground flex items-center gap-1.5">
@@ -190,26 +235,45 @@ export function ProjectRoleCard({
         </div>
       )}
 
-      {/* Fulfillment Info */}
-      {isFulfilled && role.assigned_collaborator && (
+      {/* Assigned Collaborators */}
+      {activeCount > 0 && (
         <div className="border-t border-green-200/50 bg-green-50/50 px-5 py-3 dark:border-green-800/50 dark:bg-green-900/20">
-          <div className="flex items-center gap-3">
-            <div className="h-8 w-8 shrink-0 overflow-hidden rounded-full ring-2 ring-green-200 dark:ring-green-800">
-              <UserAvatar
-                imageUrl={role.assigned_collaborator.image_url}
-                firstName={role.assigned_collaborator.first_name}
-                lastName={role.assigned_collaborator.last_name}
-              />
-            </div>
-            <div className="min-w-0">
-              <p className="text-xs font-semibold text-green-900 dark:text-green-300">
-                {role.assigned_collaborator.first_name}{" "}
-                {role.assigned_collaborator.last_name}
-              </p>
-              <p className="text-xs text-green-700 dark:text-green-400">
-                Assigned
-              </p>
-            </div>
+          <p className="text-muted-foreground mb-2 text-xs font-medium">
+            Assigned ({activeCount}/{role.headcount})
+          </p>
+          <div className="flex flex-col gap-2">
+            {role.assigned_collaborators.map((collab) => (
+              <div
+                key={collab.id}
+                className="flex items-center justify-between gap-2"
+              >
+                <div className="flex items-center gap-2 min-w-0">
+                  <div className="h-6 w-6 shrink-0 overflow-hidden rounded-full ring-2 ring-green-200 dark:ring-green-800">
+                    <UserAvatar
+                      imageUrl={collab.image_url}
+                      firstName={collab.first_name}
+                      lastName={collab.last_name}
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onViewProfile(collab.id)}
+                    className="text-xs font-semibold text-green-900 dark:text-green-300 truncate hover:underline cursor-pointer"
+                    title="View profile"
+                  >
+                    {collab.first_name} {collab.last_name}
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onUnassign(collab)}
+                  className="text-muted-foreground hover:text-destructive shrink-0 p-0.5 transition-colors"
+                  title="Remove assignment"
+                >
+                  <UserMinus className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            ))}
           </div>
         </div>
       )}

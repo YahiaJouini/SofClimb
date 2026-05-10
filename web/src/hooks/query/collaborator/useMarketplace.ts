@@ -18,10 +18,13 @@ export const useMarketplaceProjects = (params: {
   })
 }
 
-export const useMarketplaceProject = (id: UUID) => {
+export const useMarketplaceProject = (
+  id: UUID,
+  options?: { enabled?: boolean },
+) => {
   return useQuery({
     queryKey: marketplaceKeys.detail(id),
     queryFn: () => getMarketplaceProject(id),
-    enabled: !!id,
+    enabled: (options?.enabled ?? true) && !!id,
   })
 }
