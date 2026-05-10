@@ -125,7 +125,7 @@ function EmptyState() {
         No applications yet
       </h3>
       <p className="text-muted-foreground mt-1 mb-6 max-w-sm text-sm leading-relaxed">
-        Browse the marketplace and apply to projects that match your skills and
+        Browse published projects and apply to roles that match your skills and
         interests.
       </p>
     </div>

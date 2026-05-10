@@ -106,8 +106,7 @@ function SubcategoryNode({
           ) : null}
           <MedalStar
             size="18"
-            variant="Bulk"
-            color="currentColor"
+            variant="Bulk" color="currentColor"
             className="text-primary/60 shrink-0"
           />
         </div>
@@ -383,8 +382,7 @@ export function CategoryCard({
                 <div className="text-muted-foreground flex flex-col items-center justify-center gap-2 py-8">
                   <Layer
                     size="28"
-                    variant="Bulk"
-                    color="currentColor"
+                    variant="Bulk" color="currentColor"
                     className="opacity-30"
                   />
                   <p className="text-xs font-medium">No subcategories yet</p>

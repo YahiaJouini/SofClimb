@@ -13,6 +13,8 @@ from app.schemas.hr.collaborator import CollaboratorTinyOut
 class RosterMemberOut(BaseModel):
     """A single team member on the project roster."""
 
+    assignment_id: int
+    role_id: int
     collaborator: CollaboratorTinyOut
     role_title: str
     hours_per_week: int

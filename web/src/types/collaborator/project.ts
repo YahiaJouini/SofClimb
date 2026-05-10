@@ -5,6 +5,18 @@ import type { ApplicationStatus, ProjectStatus } from "../project"
 import type { SystemRole } from "../user"
 
 // ---------------------------------------------------------------------------
+// Team Members (shared across marketplace + applications)
+// ---------------------------------------------------------------------------
+
+export type TeamMemberTiny = {
+  id: string
+  first_name: string | null
+  last_name: string | null
+  image_url: string | null
+  role_title: string
+}
+
+// ---------------------------------------------------------------------------
 // Marketplace
 // ---------------------------------------------------------------------------
 
@@ -41,6 +53,7 @@ export type MarketplaceProjectDetail = Omit<
 > & {
   roles: MarketplaceRole[]
   remaining_capacity: number
+  team_members: TeamMemberTiny[]
 }
 
 export type Reviewer = {
@@ -66,4 +79,6 @@ export type MyApplication = {
   project_name: string
   project_id: string
   reviewed_by: Reviewer | null
+  lead: CollaboratorTiny | null
+  team_members: TeamMemberTiny[]
 }

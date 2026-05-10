@@ -52,9 +52,10 @@ export type ProjectRole = {
   status: ProjectRoleStatus
   is_published: boolean
   hours_per_week: number
+  headcount: number
   start_date: ISODateString
   end_date: ISODateString | null
-  assigned_collaborator: CollaboratorTiny | null
+  assigned_collaborators: CollaboratorTiny[]
   applications_count: number
 }
 

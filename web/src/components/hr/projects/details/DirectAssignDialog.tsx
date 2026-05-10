@@ -53,7 +53,7 @@ export function DirectAssignDialog({
       open={open}
       onOpenChange={loading ? () => null : onOpenChange}
       title="Direct Assignment"
-      description={`Assign a collaborator to "${roleTitle}". This will immediately fulfill the role.`}
+      description={`Assign a collaborator to "${roleTitle}". The role will be fulfilled once all slots are filled.`}
       footer={
         <DialogFormActions
           formId={FORM_ID}

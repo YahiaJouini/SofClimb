@@ -53,8 +53,7 @@ export function StepIndicator() {
                   {isDone ? (
                     <TickCircle
                       size={16}
-                      variant="Bold"
-                      color="currentColor"
+                      variant="Bold" color="currentColor"
                     />
                   ) : (
                     i + 1

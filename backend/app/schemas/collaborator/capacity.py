@@ -21,6 +21,7 @@ class EngagementOut(BaseModel):
     start_date: date
     end_date: date | None
     project_status: ProjectStatus
+    lead_name: str | None = None
 
     model_config = ConfigDict(from_attributes=True)
 

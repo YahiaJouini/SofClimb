@@ -56,11 +56,11 @@ export function ApplicationDetailsDialog({
           </div>
           <div className="bg-background text-primary flex h-10 w-10 items-center justify-center rounded-full border shadow-sm">
             {status === "ASSIGNED" ? (
-              <Task size="24" variant="Bold" className="text-primary" />
+              <Task size="24" variant="Bold" color="currentColor" className="text-primary" />
             ) : isApproved ? (
-              <TickCircle size="24" variant="Bold" className="text-green-500" />
+              <TickCircle size="24" variant="Bold" color="currentColor" className="text-green-500" />
             ) : isRejected ? (
-              <Danger size="24" variant="Bold" className="text-destructive" />
+              <Danger size="24" variant="Bold" color="currentColor" className="text-destructive" />
             ) : (
               <Clock size="24" variant="Outline" color="currentColor" />
             )}
@@ -98,6 +98,72 @@ export function ApplicationDetailsDialog({
             </div>
           </div>
         </section>
+
+        {/* Project Context: Lead + Team */}
+        {(application.lead || application.team_members.length > 0) && (
+          <section className="space-y-4">
+            <div className="flex items-center gap-2">
+              <User size="16" variant="Outline" color="currentColor" className="text-primary" />
+              <h4 className="text-foreground text-xs font-bold tracking-widest uppercase">
+                Project Team
+              </h4>
+            </div>
+
+            <div className="space-y-3">
+              {/* Lead */}
+              {application.lead && (
+                <div className="bg-primary/5 border-primary/10 flex items-center gap-3 rounded-lg border p-3">
+                  <UserAvatar
+                    imageUrl={application.lead.image_url}
+                    firstName={application.lead.first_name}
+                    lastName={application.lead.last_name}
+                    className="h-9 w-9"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-foreground text-sm font-semibold truncate">
+                      {application.lead.first_name} {application.lead.last_name}
+                    </p>
+                    <p className="text-primary/70 text-[10px] font-bold tracking-widest uppercase">
+                      Project Lead
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {/* Team Members */}
+              {application.team_members.length > 0 && (
+                <div className="bg-muted/10 border-border/50 rounded-lg border p-3">
+                  <p className="text-muted-foreground mb-2 text-[10px] font-bold tracking-widest uppercase">
+                    Assigned Members ({application.team_members.length})
+                  </p>
+                  <div className="flex flex-col gap-2">
+                    {application.team_members.map((member) => (
+                      <div
+                        key={member.id}
+                        className="flex items-center gap-2.5"
+                      >
+                        <UserAvatar
+                          imageUrl={member.image_url}
+                          firstName={member.first_name}
+                          lastName={member.last_name}
+                          className="h-7 w-7"
+                        />
+                        <div className="min-w-0">
+                          <p className="text-foreground text-xs font-medium truncate">
+                            {member.first_name} {member.last_name}
+                          </p>
+                          <p className="text-muted-foreground text-[10px] truncate">
+                            {member.role_title}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
 
         {/* Timeline */}
         <section className="space-y-4">

@@ -29,12 +29,6 @@ class CvOut(BaseModel):
     is_cv_public: bool
 
 
-class ManagerOut(BaseModel):
-    first_name: str | None
-    last_name: str | None
-    image_url: str | None
-
-
 class CollaboratorMeOut(BaseModel):
     # user fields
     id: uuid.UUID
@@ -51,9 +45,6 @@ class CollaboratorMeOut(BaseModel):
     is_public: bool
     cv_url: str | None
     is_cv_public: bool
-
-    # manager
-    manager: ManagerOut | None = None
 
     # contact info
     phone_number: str | None = None

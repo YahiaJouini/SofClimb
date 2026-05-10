@@ -159,16 +159,14 @@ function ItemCard({
             {validation.valid ? (
               <TickCircle
                 size={13}
-                variant="Bold"
+                variant="Bold" color="currentColor"
                 className="shrink-0 text-green-500"
-                color="currentColor"
               />
             ) : (
               <Warning2
                 size={13}
-                variant="Bold"
+                variant="Bold" color="currentColor"
                 className="text-destructive shrink-0"
-                color="currentColor"
               />
             )}
             <p
@@ -185,8 +183,7 @@ function ItemCard({
             <div className="text-muted-foreground ml-5 flex items-center gap-1.5 text-xs font-medium">
               <Building
                 size={13}
-                variant="Outline"
-                color="currentColor"
+                variant="Outline" color="currentColor"
               />
               <span className="text-foreground/90 truncate">{secondary}</span>
             </div>
@@ -197,8 +194,7 @@ function ItemCard({
             <div className="text-muted-foreground ml-5 flex items-center gap-1.5 text-xs">
               <Calendar
                 size={13}
-                variant="Outline"
-                color="currentColor"
+                variant="Outline" color="currentColor"
               />
               <span className="font-mono text-[11px] tracking-tight">
                 {meta}

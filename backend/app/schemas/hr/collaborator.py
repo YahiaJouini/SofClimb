@@ -15,6 +15,13 @@ class CollaboratorTinyOut(BaseOut):
     model_config = ConfigDict(from_attributes=True)
 
 
+class CollaboratorSummaryOut(CollaboratorTinyOut):
+    """Extended schema for the HR Talent Pool list — includes mobility_status."""
+
+    mobility_status: str | None = None
+    model_config = ConfigDict(from_attributes=True)
+
+
 class CollaboratorProfileOut(CollaboratorMeOut):
     """Full profile returned to HR when clicking on a candidate in the staffing funnel."""
     

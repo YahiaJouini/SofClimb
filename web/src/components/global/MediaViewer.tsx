@@ -33,8 +33,7 @@ export function MediaViewer({ open, onOpenChange, url, title, type }: Props) {
           <Button variant="default" type="button">
             <DocumentDownload
               size="16"
-              variant="Outline"
-              color="currentColor"
+              variant="Outline" color="currentColor"
             />
             Download
           </Button>
@@ -54,7 +53,7 @@ export function MediaViewer({ open, onOpenChange, url, title, type }: Props) {
             <div className="text-muted-foreground flex flex-col items-center gap-2">
               <Warning2
                 size="32"
-                variant="Outline"
+                variant="Outline" color="currentColor"
                 className="text-destructive"
               />
               <p className="text-foreground text-sm font-semibold">

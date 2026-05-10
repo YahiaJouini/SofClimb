@@ -199,8 +199,7 @@ export function DataTable<
           >
             <DocumentDownload
               size="16"
-              variant="Outline"
-              color="currentColor"
+              variant="Outline" color="currentColor"
             />
             Export CSV
           </Button>

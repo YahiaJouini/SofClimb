@@ -14,6 +14,7 @@ export type EngagementOut = {
   start_date: ISODateString
   end_date: ISODateString | null
   project_status: ProjectStatus
+  lead_name: string | null
 }
 
 export type LedProjectOut = {

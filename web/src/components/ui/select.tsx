@@ -51,8 +51,7 @@ function SelectTrigger({
       {children}
       <SelectPrimitive.Icon asChild>
         <ArrowDown2
-          variant="Outline"
-          color="currentColor"
+          variant="Outline" color="currentColor"
           className="text-muted-foreground pointer-events-none size-4 shrink-0 opacity-50"
         />
       </SelectPrimitive.Icon>
@@ -132,8 +131,7 @@ function SelectItem({
       <span className="absolute right-2 flex h-3.5 w-3.5 items-center justify-center">
         <SelectPrimitive.ItemIndicator>
           <TickCircle
-            variant="Bold"
-            color="currentColor"
+            variant="Bold" color="currentColor"
             className="text-primary pointer-events-none size-4"
           />
         </SelectPrimitive.ItemIndicator>

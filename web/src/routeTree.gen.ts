@@ -34,6 +34,7 @@ import { Route as ProtectedCollaboratorCollaboratorSkillsRouteImport } from './r
 import { Route as ProtectedCollaboratorCollaboratorProjectsRouteImport } from './routes/_protected/_collaborator/collaborator/projects'
 import { Route as ProtectedCollaboratorCollaboratorProfileRouteImport } from './routes/_protected/_collaborator/collaborator/profile'
 import { Route as ProtectedCollaboratorCollaboratorOverviewRouteImport } from './routes/_protected/_collaborator/collaborator/overview'
+import { Route as ProtectedCollaboratorCollaboratorMyProjectsRouteImport } from './routes/_protected/_collaborator/collaborator/my-projects'
 import { Route as ProtectedAdminAdminUsersRouteImport } from './routes/_protected/_admin/admin/users'
 import { Route as ProtectedAdminAdminPositionsRouteImport } from './routes/_protected/_admin/admin/positions'
 import { Route as ProtectedAdminAdminDepartmentsRouteImport } from './routes/_protected/_admin/admin/departments'
@@ -170,6 +171,12 @@ const ProtectedCollaboratorCollaboratorOverviewRoute =
     path: '/collaborator/overview',
     getParentRoute: () => ProtectedCollaboratorRoute,
   } as any)
+const ProtectedCollaboratorCollaboratorMyProjectsRoute =
+  ProtectedCollaboratorCollaboratorMyProjectsRouteImport.update({
+    id: '/collaborator/my-projects',
+    path: '/collaborator/my-projects',
+    getParentRoute: () => ProtectedCollaboratorRoute,
+  } as any)
 const ProtectedAdminAdminUsersRoute =
   ProtectedAdminAdminUsersRouteImport.update({
     id: '/admin/users',
@@ -223,6 +230,7 @@ export interface FileRoutesByFullPath {
   '/admin/departments': typeof ProtectedAdminAdminDepartmentsRoute
   '/admin/positions': typeof ProtectedAdminAdminPositionsRoute
   '/admin/users': typeof ProtectedAdminAdminUsersRoute
+  '/collaborator/my-projects': typeof ProtectedCollaboratorCollaboratorMyProjectsRoute
   '/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
   '/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
   '/collaborator/projects': typeof ProtectedCollaboratorCollaboratorProjectsRouteWithChildren
@@ -251,6 +259,7 @@ export interface FileRoutesByTo {
   '/admin/departments': typeof ProtectedAdminAdminDepartmentsRoute
   '/admin/positions': typeof ProtectedAdminAdminPositionsRoute
   '/admin/users': typeof ProtectedAdminAdminUsersRoute
+  '/collaborator/my-projects': typeof ProtectedCollaboratorCollaboratorMyProjectsRoute
   '/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
   '/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
   '/collaborator/projects': typeof ProtectedCollaboratorCollaboratorProjectsRouteWithChildren
@@ -286,6 +295,7 @@ export interface FileRoutesById {
   '/_protected/_admin/admin/departments': typeof ProtectedAdminAdminDepartmentsRoute
   '/_protected/_admin/admin/positions': typeof ProtectedAdminAdminPositionsRoute
   '/_protected/_admin/admin/users': typeof ProtectedAdminAdminUsersRoute
+  '/_protected/_collaborator/collaborator/my-projects': typeof ProtectedCollaboratorCollaboratorMyProjectsRoute
   '/_protected/_collaborator/collaborator/overview': typeof ProtectedCollaboratorCollaboratorOverviewRoute
   '/_protected/_collaborator/collaborator/profile': typeof ProtectedCollaboratorCollaboratorProfileRoute
   '/_protected/_collaborator/collaborator/projects': typeof ProtectedCollaboratorCollaboratorProjectsRouteWithChildren
@@ -316,6 +326,7 @@ export interface FileRouteTypes {
     | '/admin/departments'
     | '/admin/positions'
     | '/admin/users'
+    | '/collaborator/my-projects'
     | '/collaborator/overview'
     | '/collaborator/profile'
     | '/collaborator/projects'
@@ -344,6 +355,7 @@ export interface FileRouteTypes {
     | '/admin/departments'
     | '/admin/positions'
     | '/admin/users'
+    | '/collaborator/my-projects'
     | '/collaborator/overview'
     | '/collaborator/profile'
     | '/collaborator/projects'
@@ -378,6 +390,7 @@ export interface FileRouteTypes {
     | '/_protected/_admin/admin/departments'
     | '/_protected/_admin/admin/positions'
     | '/_protected/_admin/admin/users'
+    | '/_protected/_collaborator/collaborator/my-projects'
     | '/_protected/_collaborator/collaborator/overview'
     | '/_protected/_collaborator/collaborator/profile'
     | '/_protected/_collaborator/collaborator/projects'
@@ -582,6 +595,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedCollaboratorCollaboratorOverviewRouteImport
       parentRoute: typeof ProtectedCollaboratorRoute
     }
+    '/_protected/_collaborator/collaborator/my-projects': {
+      id: '/_protected/_collaborator/collaborator/my-projects'
+      path: '/collaborator/my-projects'
+      fullPath: '/collaborator/my-projects'
+      preLoaderRoute: typeof ProtectedCollaboratorCollaboratorMyProjectsRouteImport
+      parentRoute: typeof ProtectedCollaboratorRoute
+    }
     '/_protected/_admin/admin/users': {
       id: '/_protected/_admin/admin/users'
       path: '/admin/users'
@@ -693,6 +713,7 @@ const ProtectedCollaboratorCollaboratorProjectsRouteWithChildren =
   )
 
 interface ProtectedCollaboratorRouteChildren {
+  ProtectedCollaboratorCollaboratorMyProjectsRoute: typeof ProtectedCollaboratorCollaboratorMyProjectsRoute
   ProtectedCollaboratorCollaboratorOverviewRoute: typeof ProtectedCollaboratorCollaboratorOverviewRoute
   ProtectedCollaboratorCollaboratorProfileRoute: typeof ProtectedCollaboratorCollaboratorProfileRoute
   ProtectedCollaboratorCollaboratorProjectsRoute: typeof ProtectedCollaboratorCollaboratorProjectsRouteWithChildren
@@ -701,6 +722,8 @@ interface ProtectedCollaboratorRouteChildren {
 }
 
 const ProtectedCollaboratorRouteChildren: ProtectedCollaboratorRouteChildren = {
+  ProtectedCollaboratorCollaboratorMyProjectsRoute:
+    ProtectedCollaboratorCollaboratorMyProjectsRoute,
   ProtectedCollaboratorCollaboratorOverviewRoute:
     ProtectedCollaboratorCollaboratorOverviewRoute,
   ProtectedCollaboratorCollaboratorProfileRoute:

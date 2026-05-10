@@ -15,7 +15,6 @@ from app.schemas.collaborator.collaborator import (
     CvOut,
     CollaboratorUpdateRequest,
     ContactInfoUpdateRequest,
-    ManagerOut,
 )
 from app.services.upload import UploadService
 
@@ -41,7 +40,6 @@ class CollaboratorProfileService:
             .options(
                 joinedload(Collaborator.user),
                 joinedload(Collaborator.contact_info),
-                joinedload(Collaborator.manager),
             )
             .where(Collaborator.id == user_id)
         )
@@ -52,7 +50,6 @@ class CollaboratorProfileService:
 
         user = collaborator.user
         contact_info = collaborator.contact_info
-        manager = collaborator.manager
 
         return CollaboratorMeOut(
             id=user.id,
@@ -67,13 +64,6 @@ class CollaboratorProfileService:
             is_public=user.is_public,
             cv_url=collaborator.cv_url,
             is_cv_public=collaborator.is_cv_public,
-            manager=ManagerOut(
-                first_name=manager.first_name,
-                last_name=manager.last_name,
-                image_url=manager.image_url,
-            )
-            if manager
-            else None,
             phone_number=contact_info.phone_number if contact_info else None,
             linkedin_url=contact_info.linkedin_url if contact_info else None,
             github_url=contact_info.github_url if contact_info else None,

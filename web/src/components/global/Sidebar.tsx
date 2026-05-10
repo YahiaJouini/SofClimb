@@ -75,6 +75,23 @@ export function Sidebar() {
                         typeof item.href === "string" &&
                         location.pathname.startsWith(item.href + "/"))
 
+                    if (item.disabled) {
+                      return (
+                        <SidebarMenuItem key={item.href + item.label}>
+                          <SidebarMenuButton
+                            tooltip={`${item.label} — Coming Soon`}
+                            className="pointer-events-none py-2 font-medium opacity-40"
+                          >
+                            <item.icon
+                              className="h-5 w-5 shrink-0"
+                              color="currentColor"
+                            />
+                            <span className="text-sm">{item.label}</span>
+                          </SidebarMenuButton>
+                        </SidebarMenuItem>
+                      )
+                    }
+
                     return (
                       <SidebarMenuItem key={item.href}>
                         <SidebarMenuButton

@@ -13,7 +13,7 @@ export type ProjectUpdate = Partial<
 
 export type ProjectRoleCreate = Pick<
   ProjectRole,
-  "title" | "start_date" | "hours_per_week"
+  "title" | "start_date" | "hours_per_week" | "headcount"
 > &
   Partial<Pick<ProjectRole, "description" | "end_date">> & {
     skill_ids: number[]
@@ -22,7 +22,7 @@ export type ProjectRoleCreate = Pick<
 export type ProjectRoleUpdate = Partial<
   Pick<
     ProjectRole,
-    "title" | "description" | "start_date" | "end_date" | "hours_per_week"
+    "title" | "description" | "start_date" | "end_date" | "hours_per_week" | "headcount"
   >
 > & {
   skill_ids?: number[]
@@ -30,6 +30,11 @@ export type ProjectRoleUpdate = Partial<
 
 export type DirectAssignPayload = {
   collaborator_id: string
+}
+
+export type UnassignPayload = {
+  roleId: number
+  assignmentId: number
 }
 
 export type ApplicationReviewPayload = {
@@ -50,6 +55,8 @@ import type { CollaboratorTiny } from "../collaborator"
 import type { CapacityStatus } from "../collaborator/capacity"
 
 export type RosterMember = {
+  assignment_id: number
+  role_id: number
   collaborator: CollaboratorTiny
   role_title: string
   hours_per_week: number

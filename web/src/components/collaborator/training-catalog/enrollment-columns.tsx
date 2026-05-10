@@ -161,8 +161,7 @@ export function getEnrollmentColumns(
               >
                 <DocumentUpload
                   size="14"
-                  variant="Outline"
-                  color="currentColor"
+                  variant="Outline" color="currentColor"
                 />
                 Submit Certificate
               </Button>
@@ -176,8 +175,7 @@ export function getEnrollmentColumns(
               >
                 <RefreshCircle
                   size="14"
-                  variant="Outline"
-                  color="currentColor"
+                  variant="Outline" color="currentColor"
                 />
                 {status === "REJECTED" ? "Re-submit" : "Edit Submission"}
               </Button>

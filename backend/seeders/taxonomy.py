@@ -2,7 +2,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database.models.category import Category
 from app.database.models.skill import Skill
 from seeders.constants import ADMIN_ID
-from datetime import datetime
+from datetime import datetime, UTC
 
 async def seed_taxonomy(session: AsyncSession) -> dict[str, int]:
     """Seeds categories and skills. Returns a mapping of skill names to their IDs."""
@@ -68,8 +68,8 @@ async def seed_taxonomy(session: AsyncSession) -> dict[str, int]:
             slug=skill_info["slug"],
             category_id=skill_info["category_id"],
             created_by_id=ADMIN_ID,
-            created_at=datetime.utcnow(),
-            updated_at=datetime.utcnow()
+            created_at=datetime.now(UTC),
+            updated_at=datetime.now(UTC)
         )
         session.add(skill)
         await session.flush()

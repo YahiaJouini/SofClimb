@@ -1,6 +1,6 @@
 from datetime import date, datetime
 import uuid
-from typing import TYPE_CHECKING, Optional, List
+from typing import TYPE_CHECKING, List, Optional
 from sqlalchemy import (
     Boolean,
     CheckConstraint,
@@ -52,15 +52,9 @@ class Collaborator(Base):
     weekly_capacity_hours: Mapped[int] = mapped_column(
         Integer, nullable=False, default=40, server_default="40"
     )
-    manager_id: Mapped[Optional[uuid.UUID]] = mapped_column(
-        ForeignKey("users.id"), nullable=True
-    )
 
     user: Mapped["User"] = relationship(
         back_populates="collaborator", foreign_keys=[id], lazy="raise"
-    )
-    manager: Mapped[Optional["User"]] = relationship(
-        foreign_keys=[manager_id], lazy="raise"
     )
 
 

@@ -30,7 +30,7 @@ export function DialogFormActions({
         Cancel
       </Button>
 
-      <Button form={formId} type="submit" disabled={disabled || loading}>
+      <Button form={formId} type="submit" disabled={disabled || loading} className="relative">
         <div
           className={cn(
             "flex items-center gap-2 transition-opacity",

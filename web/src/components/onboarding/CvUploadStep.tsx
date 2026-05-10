@@ -141,9 +141,8 @@ export function CvUploadStep() {
             <div className="text-primary flex size-10 animate-pulse items-center justify-center">
               <DocumentUpload
                 size={40}
-                variant="Bulk"
+                variant="Bulk" color="currentColor"
                 className="animate-bounce"
-                color="currentColor"
               />
             </div>
             <p className="text-sm font-medium">Extracting profile data…</p>
@@ -155,9 +154,8 @@ export function CvUploadStep() {
           <>
             <DocumentText1
               size={40}
-              variant="Bold"
+              variant="Bold" color="currentColor"
               className="text-green-600 dark:text-green-400"
-              color="currentColor"
             />
             <p className="text-sm font-medium text-green-700 dark:text-green-300">
               CV parsed successfully!
@@ -170,9 +168,8 @@ export function CvUploadStep() {
               <div className="flex flex-col items-center gap-2">
                 <CloseCircle
                   size={40}
-                  variant="Bold"
+                  variant="Bold" color="currentColor"
                   className="text-destructive"
-                  color="currentColor"
                 />
                 <p className="text-destructive max-w-xs text-sm font-medium">
                   {errorMessage || "Failed to parse CV"}
@@ -189,9 +186,8 @@ export function CvUploadStep() {
               <>
                 <DocumentUpload
                   size={40}
-                  variant="Bulk"
+                  variant="Bulk" color="currentColor"
                   className="text-muted-foreground/50"
-                  color="currentColor"
                 />
                 <div>
                   <p className="text-sm font-medium">

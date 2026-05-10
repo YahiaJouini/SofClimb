@@ -52,8 +52,7 @@ export function SearchInput({
     <div className={cn("relative w-xs max-w-md text-sm", className)}>
       <SearchNormal
         size="18"
-        variant="Outline"
-        color="currentColor"
+        variant="Outline" color="currentColor"
         className="text-muted-foreground absolute top-1/2 left-3.5 -translate-y-1/2"
       />
       <Input

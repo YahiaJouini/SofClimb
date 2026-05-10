@@ -309,9 +309,12 @@ class HRProjectService(HRProjectBaseService):
             )
             app_count = (await self.db.execute(app_count_stmt)).scalar_one()
 
-            assigned = None
-            if role.assignments:
-                assigned = self._collaborator_tiny(role.assignments[0].collaborator)
+            # Collect all active (non-ended) assigned collaborators
+            assigned = [
+                self._collaborator_tiny(a.collaborator)
+                for a in role.assignments
+                if a.end_date is None
+            ]
 
             items.append(
                 ProjectRoleOut(
@@ -327,10 +330,12 @@ class HRProjectService(HRProjectBaseService):
                     status=role.status,
                     is_published=role.is_published,
                     hours_per_week=role.hours_per_week,
+                    headcount=role.headcount,
                     start_date=role.start_date,
                     end_date=role.end_date,
-                    assigned_collaborator=assigned,
+                    assigned_collaborators=assigned,
                     applications_count=app_count,
                 )
             )
         return items
+

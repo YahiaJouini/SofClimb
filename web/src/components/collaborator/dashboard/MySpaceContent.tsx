@@ -2,8 +2,6 @@ import { StatusUp, Briefcase, FolderCross } from "iconsax-react"
 import { PageHeader } from "@/components/global/PageHeader"
 import { useCapacityDashboard } from "@/hooks/query/collaborator/useCapacity"
 import { CapacityRing } from "./CapacityRing"
-import { EngagementCard } from "./EngagementCard"
-import { LedProjectCard } from "./LedProjectCard"
 import { Skeleton } from "@/components/ui/skeleton"
 
 export function MySpaceContent() {
@@ -13,8 +11,8 @@ export function MySpaceContent() {
     return (
       <div className="min-h-content-area flex flex-col gap-6">
         <PageHeader
-          title="My Space"
-          description="Your capacity overview and active engagements."
+          title="Dashboard"
+          description="Your capacity overview at a glance."
           icon={StatusUp}
         />
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -35,8 +33,8 @@ export function MySpaceContent() {
     return (
       <div className="min-h-content-area flex flex-col gap-6">
         <PageHeader
-          title="My Space"
-          description="Your capacity overview and active engagements."
+          title="Dashboard"
+          description="Your capacity overview at a glance."
           icon={StatusUp}
         />
         <div className="flex-center border-border rounded-xl border border-dashed py-16">
@@ -48,14 +46,11 @@ export function MySpaceContent() {
     )
   }
 
-  const hasEngagements = data.active_engagements.length > 0
-  const hasLedProjects = data.led_projects.length > 0
-
   return (
     <div className="min-h-content-area flex flex-col gap-6">
       <PageHeader
-        title="My Space"
-        description="Your capacity overview and active engagements."
+        title="Dashboard"
+        description="Your capacity overview at a glance."
         icon={StatusUp}
       />
 
@@ -77,92 +72,23 @@ export function MySpaceContent() {
           <StatCard
             label="Active Missions"
             value={data.active_engagements.length}
-            icon={<Briefcase size="20" variant="Bold" className="text-primary" />}
+            icon={<Briefcase size="20" variant="Bold" color="currentColor" className="text-primary" />}
             bgClass="bg-primary/10"
           />
           <StatCard
             label="Projects Led"
             value={data.led_projects.length}
-            icon={<FolderCross size="20" variant="Bold" className="text-warning" />}
+            icon={<FolderCross size="20" variant="Bold" color="currentColor" className="text-warning" />}
             bgClass="bg-warning/10"
           />
           <StatCard
             label="Hours Available"
             value={data.available_hours}
             suffix="h/week"
-            icon={<StatusUp size="20" variant="Bold" className="text-success" />}
+            icon={<StatusUp size="20" variant="Bold" color="currentColor" className="text-success" />}
             bgClass="bg-success/10"
           />
         </div>
-      </div>
-
-      {/* Content sections */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {/* Active Missions */}
-        <section>
-          <h3 className="text-foreground mb-3 flex items-center gap-2 text-sm font-bold tracking-tight">
-            <Briefcase
-              size="16"
-              variant="Outline"
-              color="currentColor"
-              className="text-primary"
-            />
-            My Active Missions
-          </h3>
-
-          {hasEngagements ? (
-            <div className="flex flex-col gap-3">
-              {data.active_engagements.map((e) => (
-                <EngagementCard key={e.assignment_id} engagement={e} />
-              ))}
-            </div>
-          ) : (
-            <EmptySection
-              message="No active missions yet. Browse the marketplace to find your next project."
-              icon={
-                <Briefcase
-                  size="24"
-                  variant="Outline"
-                  color="currentColor"
-                  className="text-muted-foreground"
-                />
-              }
-            />
-          )}
-        </section>
-
-        {/* Projects I Lead */}
-        <section>
-          <h3 className="text-foreground mb-3 flex items-center gap-2 text-sm font-bold tracking-tight">
-            <FolderCross
-              size="16"
-              variant="Outline"
-              color="currentColor"
-              className="text-warning"
-            />
-            Projects I Lead
-          </h3>
-
-          {hasLedProjects ? (
-            <div className="flex flex-col gap-3">
-              {data.led_projects.map((p) => (
-                <LedProjectCard key={p.project_id} project={p} />
-              ))}
-            </div>
-          ) : (
-            <EmptySection
-              message="You're not currently leading any projects."
-              icon={
-                <FolderCross
-                  size="24"
-                  variant="Outline"
-                  color="currentColor"
-                  className="text-muted-foreground"
-                />
-              }
-            />
-          )}
-        </section>
       </div>
     </div>
   )
@@ -205,23 +131,6 @@ function StatCard({
           )}
         </p>
       </div>
-    </div>
-  )
-}
-
-function EmptySection({
-  message,
-  icon,
-}: {
-  message: string
-  icon: React.ReactNode
-}) {
-  return (
-    <div className="border-border bg-muted/10 flex flex-col items-center justify-center rounded-xl border border-dashed px-6 py-12 text-center">
-      <div className="bg-muted mb-3 rounded-full p-3">{icon}</div>
-      <p className="text-muted-foreground max-w-xs text-sm leading-relaxed">
-        {message}
-      </p>
     </div>
   )
 }

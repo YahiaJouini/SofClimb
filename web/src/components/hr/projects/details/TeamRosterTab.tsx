@@ -1,13 +1,16 @@
 import { People, TickCircle, Warning2, InfoCircle, Clock } from "iconsax-react"
+import { UserMinus } from "lucide-react"
 import { Skeleton } from "@/components/ui/skeleton"
 import { UserAvatar } from "@/components/global/UserAvatar"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { useProjectRoster } from "@/hooks/query/hr/useRoster"
 import type { UUID } from "@/types/global"
 import type { RosterMember } from "@/types/hr/project"
 
 type Props = {
   projectId: UUID
+  onUnassign?: (member: RosterMember) => void
 }
 
 const CAPACITY_CONFIG: Record<
@@ -39,7 +42,7 @@ const CAPACITY_CONFIG: Record<
   },
 }
 
-export function TeamRosterTab({ projectId }: Props) {
+export function TeamRosterTab({ projectId, onUnassign }: Props) {
   const { data, isLoading, isError } = useProjectRoster(projectId)
 
   if (isLoading) {
@@ -68,8 +71,7 @@ export function TeamRosterTab({ projectId }: Props) {
         <div className="bg-muted mb-4 rounded-full p-4">
           <People
             size="28"
-            variant="Outline"
-            color="currentColor"
+            variant="Outline" color="currentColor"
             className="text-muted-foreground"
           />
         </div>
@@ -90,8 +92,7 @@ export function TeamRosterTab({ projectId }: Props) {
         <div className="flex items-center gap-2">
           <People
             size="16"
-            variant="Outline"
-            color="currentColor"
+            variant="Outline" color="currentColor"
             className="text-primary"
           />
           <span className="text-sm font-semibold">
@@ -102,8 +103,7 @@ export function TeamRosterTab({ projectId }: Props) {
         <div className="flex items-center gap-1.5 text-sm">
           <Clock
             size="14"
-            variant="Outline"
-            color="currentColor"
+            variant="Outline" color="currentColor"
             className="text-muted-foreground"
           />
           <span className="text-muted-foreground font-medium tabular-nums">
@@ -114,15 +114,25 @@ export function TeamRosterTab({ projectId }: Props) {
 
       {/* Member cards */}
       <div className="flex flex-col gap-3">
-        {data.members.map((member, idx) => (
-          <RosterMemberCard key={idx} member={member} />
+        {data.members.map((member) => (
+          <RosterMemberCard
+            key={member.assignment_id}
+            member={member}
+            onUnassign={onUnassign}
+          />
         ))}
       </div>
     </div>
   )
 }
 
-function RosterMemberCard({ member }: { member: RosterMember }) {
+function RosterMemberCard({
+  member,
+  onUnassign,
+}: {
+  member: RosterMember
+  onUnassign?: (member: RosterMember) => void
+}) {
   const config = CAPACITY_CONFIG[member.capacity_status] ?? CAPACITY_CONFIG.NORMAL
   const StatusIcon = config.icon
 
@@ -160,7 +170,7 @@ function RosterMemberCard({ member }: { member: RosterMember }) {
       <div className="flex shrink-0 items-center gap-2">
         <StatusIcon
           size="18"
-          variant="Bold"
+          variant="Bold" color="currentColor"
           className={config.className}
         />
         <div className="hidden flex-col items-end md:flex">
@@ -175,6 +185,19 @@ function RosterMemberCard({ member }: { member: RosterMember }) {
           {config.label}
         </Badge>
       </div>
+
+      {/* Unassign button */}
+      {onUnassign && (
+        <Button
+          variant="ghost"
+          size="icon"
+          className="text-muted-foreground hover:text-destructive hover:bg-destructive/10 h-8 w-8 shrink-0"
+          onClick={() => onUnassign(member)}
+          title="Remove from project"
+        >
+          <UserMinus className="h-4 w-4" />
+        </Button>
+      )}
     </div>
   )
 }

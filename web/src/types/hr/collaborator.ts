@@ -11,6 +11,7 @@ export type CollaboratorTiny = {
   last_name: string | null
   image_url: string | null
   current_position_title: string | null
+  mobility_status?: string | null
 }
 
 export type CollaboratorProfile = Collaborator & {
