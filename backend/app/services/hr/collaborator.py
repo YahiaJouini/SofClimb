@@ -15,12 +15,11 @@ from app.database.models.collaborator import CollaboratorSkill
 from app.schemas.collaborator.certification import CertificationOut
 from app.schemas.collaborator.education import EducationOut
 from app.schemas.collaborator.work_experience import WorkExperienceOut
-from app.schemas.hr.collaborator import CollaboratorProfileOut
+from app.schemas.hr.collaborator import CollaboratorProfileOut, CollaboratorSummaryOut, ProfilePreviewOut
 from app.schemas.collaborator.skill import CollaboratorSkillOut, CategoryOut
 from app.database.models.skill import Skill
 from app.database.models.collaborator import Collaborator
 from app.database.models.user import User
-from app.schemas.hr.collaborator import CollaboratorSummaryOut
 from app.schemas.pagination import PaginatedResponse
 
 
@@ -170,6 +169,48 @@ class CollaboratorManagementService:
             work_experiences=experiences,
             educations=educations,
             certifications=certifications,
+        )
+
+    # ------------------------------------------------------------------
+    # Tiny preview (popup dialogs)
+    # ------------------------------------------------------------------
+
+    async def get_collaborator_tiny(
+        self,
+        collaborator_id: uuid.UUID,
+    ) -> ProfilePreviewOut:
+        stmt = (
+            select(Collaborator)
+            .join(Collaborator.user)
+            .options(
+                joinedload(Collaborator.user).joinedload(User.job_position),
+                selectinload(Collaborator.skills),
+            )
+            .where(Collaborator.id == collaborator_id)
+        )
+        result = await self.db.execute(stmt)
+        collab = result.scalar_one_or_none()
+
+        if not collab:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Collaborator not found",
+            )
+
+        user = collab.user
+        position_title = user.job_position.title if user.job_position else None
+
+        return ProfilePreviewOut(
+            id=collab.id,
+            first_name=user.first_name,
+            last_name=user.last_name,
+            image_url=user.image_url,
+            email=user.email,
+            current_position_title=position_title,
+            mobility_status=collab.mobility_status.value if collab.mobility_status else None,
+            bio=collab.bio,
+            years_of_experience=collab.years_of_experience,
+            skills_count=len(collab.skills),
         )
 
     # ------------------------------------------------------------------

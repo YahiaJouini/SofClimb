@@ -2,7 +2,7 @@ import apiClient from "@/lib/axios"
 import { extractData } from "@/lib/helpers"
 import type { ApiResponse, Paginated, QueryKeyFactory } from "@/types/global"
 import type { CollaboratorTiny } from "@/types/collaborator"
-import type { CollaboratorProfile } from "@/types/hr/collaborator"
+import type { ProfileFull } from "@/types/profile"
 
 export const collaboratorKeys: QueryKeyFactory<string> = {
   all: ["collaborators"],
@@ -23,8 +23,8 @@ export async function getCollaborators(params: {
 
 export async function getCollaboratorProfile(
   id: string,
-): Promise<CollaboratorProfile> {
-  const { data } = await apiClient.get<ApiResponse<CollaboratorProfile>>(
+): Promise<ProfileFull> {
+  const { data } = await apiClient.get<ApiResponse<ProfileFull>>(
     `/hr/collaborators/${id}`,
   )
   return extractData(data)

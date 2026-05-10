@@ -52,7 +52,8 @@ export type PublishTogglePayload = {
 // ---------------------------------------------------------------------------
 
 import type { CollaboratorTiny } from "../collaborator"
-import type { CapacityStatus } from "../collaborator/capacity"
+
+export type CapacityStatus = "NORMAL" | "OVER_ALLOCATED" | "UNDER_UTILIZED"
 
 export type RosterMember = {
   assignment_id: number

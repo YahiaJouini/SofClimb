@@ -9,7 +9,7 @@ import { MarketplaceProjectSkeleton } from "@/components/skeleton/MarketplacePro
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { useMarketplaceProjects } from "@/hooks/query/collaborator/useMarketplace"
-import { useCapacityDashboard } from "@/hooks/query/collaborator/useCapacity"
+import { useMyProjects } from "@/hooks/query/collaborator/useMyProjects"
 import type { FiltersType } from "@/schema/filters"
 
 import { MarketplaceProjectCard } from "./MarketplaceProjectCard"
@@ -25,7 +25,7 @@ export function MarketplaceContent({ search, onSearchChange }: Props) {
   const [previewProjectId, setPreviewProjectId] = useState<string | null>(null)
 
   const { data, isFetching, isError } = useMarketplaceProjects(search)
-  const { data: capacity } = useCapacityDashboard()
+  const { data: myProjects } = useMyProjects()
 
   // Filter for >80% skill fit
   const projects = (data?.items ?? []).filter((p) => {
@@ -105,7 +105,7 @@ export function MarketplaceContent({ search, onSearchChange }: Props) {
               </div>
 
               {/* Capacity Awareness */}
-              {capacity && (
+              {myProjects && (
                 <div className="border-border/50 space-y-3 border-t pt-4">
                   <div className="flex items-center gap-2">
                     <Clock
@@ -120,13 +120,13 @@ export function MarketplaceContent({ search, onSearchChange }: Props) {
                   </div>
                   <div className="bg-muted/50 rounded-lg p-3">
                     <p className="text-foreground text-lg font-bold tabular-nums">
-                      {capacity.available_hours}
+                      {Math.max(0, myProjects.weekly_capacity_hours - myProjects.total_allocated_hours)}
                       <span className="text-muted-foreground ml-1 text-xs font-medium">
                         h/week available
                       </span>
                     </p>
                     <p className="text-muted-foreground mt-0.5 text-[10px]">
-                      {capacity.allocated_hours}h allocated of {capacity.total_hours}h total
+                      {myProjects.total_allocated_hours}h allocated of {myProjects.weekly_capacity_hours}h total
                     </p>
                   </div>
                 </div>

@@ -38,6 +38,18 @@ export type SidebarLink = {
 export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
   COLLABORATOR: [
     {
+      label: "Overview",
+      href: "/collaborator/overview",
+      icon: Chart21,
+      section: "Workspace",
+    },
+    {
+      label: "My Projects",
+      href: "/collaborator/my-projects",
+      icon: Briefcase,
+      section: "Workspace",
+    },
+    {
       label: "My Profile",
       href: "/collaborator/profile",
       icon: ProfileCircle,
@@ -55,18 +67,6 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
       icon: Data,
       section: "Identity",
       disabled: true,
-    },
-    {
-      label: "Dashboard",
-      href: "/collaborator/overview",
-      icon: Chart21,
-      section: "Workspace",
-    },
-    {
-      label: "My Projects",
-      href: "/collaborator/my-projects",
-      icon: Briefcase,
-      section: "Workspace",
     },
     {
       label: "Published Projects",

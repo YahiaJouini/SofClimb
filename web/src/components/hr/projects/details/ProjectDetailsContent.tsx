@@ -12,7 +12,7 @@ import { ProjectDetailHeader } from "./ProjectDetailHeader"
 import { ProjectRolesList } from "./ProjectRolesList"
 import { RoleDialog } from "./RoleDialog"
 import { TeamRosterDialog } from "./TeamRosterDialog"
-import { CandidateProfileDialog } from "@/components/hr/collaborators/CandidateProfileDialog"
+import { CollaboratorPreviewDialog } from "@/components/global/CollaboratorPreviewDialog"
 
 import Loader from "@/components/svg/Loader"
 import {
@@ -295,7 +295,7 @@ export function ProjectDetailsContent({ projectId }: Props) {
       />
 
       {/* Global Collaborator Profile Dialog */}
-      <CandidateProfileDialog
+      <CollaboratorPreviewDialog
         collaboratorId={viewingProfileId}
         open={viewingProfileId !== null}
         onOpenChange={(open) => !open && setViewingProfileId(null)}
