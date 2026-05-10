@@ -81,8 +81,8 @@ async def parse_cv(
     except ModelAPIError as exc:
         logger.warning("cv_pipeline.llm_provider_error", exc_info=True)
         raise HTTPException(
-            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-            detail="AI provider rate limit reached. Please wait a moment and try again.",
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="AI model is unavailable. Ensure Ollama is running and the model is loaded.",
         ) from exc
     except Exception:
         logger.exception("cv_pipeline.unexpected_error")
