@@ -125,6 +125,8 @@ class HRProjectRoleService(HRProjectBaseService):
     async def direct_assign(
         self, role_id: int, payload: DirectAssignRequest, requester: Claims
     ) -> ProjectRoleOut:
+        from sqlalchemy import func
+
         role = await self._get_role_or_404(role_id)
 
         if role.status == ProjectNeedStatus.OPEN:
@@ -139,6 +141,30 @@ class HRProjectRoleService(HRProjectBaseService):
             )
 
         collaborator = await self._get_collaborator_or_404(payload.collaborator_id)
+
+        # Capacity check
+        max_hours = collaborator.weekly_capacity_hours
+        capacity_stmt = (
+            select(func.coalesce(func.sum(ProjectRole.hours_per_week), 0))
+            .select_from(ProjectAssignment)
+            .join(ProjectRole, ProjectAssignment.project_role_id == ProjectRole.id)
+            .where(
+                ProjectAssignment.collaborator_id == collaborator.id,
+                ProjectAssignment.end_date.is_(None),
+                ProjectRole.status == ProjectNeedStatus.FULFILLED,
+            )
+        )
+        current_hours = int((await self.db.execute(capacity_stmt)).scalar_one())
+
+        if current_hours + role.hours_per_week > max_hours:
+            remaining = max(0, max_hours - current_hours)
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail=(
+                    f"Insufficient capacity. Collaborator has {remaining}h/week available "
+                    f"but this role requires {role.hours_per_week}h/week."
+                ),
+            )
 
         assignment = ProjectAssignment(
             collaborator_id=collaborator.id,

@@ -59,19 +59,17 @@ class DirectAssignRequest(BaseModel):
 
 class ApplicationReviewRequest(BaseModel):
     """
-    HR action to transition an application through the staffing pipeline.
+    HR action to transition an application through the internal mobility pipeline.
 
-    - REVIEWING / INTERVIEWING / OFFER_EXTENDED: intermediate states, no assignment.
-    - ACCEPTED: triggers capacity check and creates a ProjectAssignment.
+    - UNDER_REVIEW: HR is evaluating fit.
+    - APPROVED: Selected for mission — triggers capacity check and creates assignment.
     - REJECTED: requires rejection_category; optional internal_notes.
     - WITHDRAWN must be triggered by the collaborator, not HR.
     """
 
     status: Literal[
-        ApplicationStatus.REVIEWING,
-        ApplicationStatus.INTERVIEWING,
-        ApplicationStatus.OFFER_EXTENDED,
-        ApplicationStatus.ACCEPTED,
+        ApplicationStatus.UNDER_REVIEW,
+        ApplicationStatus.APPROVED,
         ApplicationStatus.REJECTED,
     ]
     rejection_category: RejectionCategory | None = None

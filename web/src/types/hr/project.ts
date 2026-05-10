@@ -41,3 +41,25 @@ export type ApplicationReviewPayload = {
 export type PublishTogglePayload = {
   is_published: boolean
 }
+
+// ---------------------------------------------------------------------------
+// Team Roster
+// ---------------------------------------------------------------------------
+
+import type { CollaboratorTiny } from "../collaborator"
+import type { CapacityStatus } from "../collaborator/capacity"
+
+export type RosterMember = {
+  collaborator: CollaboratorTiny
+  role_title: string
+  hours_per_week: number
+  assigned_at: string
+  capacity_status: CapacityStatus
+  total_allocated_hours: number
+  available_hours: number
+}
+
+export type TeamRoster = {
+  members: RosterMember[]
+  total_allocated_hours: number
+}

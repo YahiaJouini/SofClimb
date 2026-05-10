@@ -1,8 +1,8 @@
 """init
 
-Revision ID: 576090c929a8
+Revision ID: 0fa5071f790c
 Revises: 
-Create Date: 2026-05-09 02:48:15.345918
+Create Date: 2026-05-09 19:25:09.263750
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '576090c929a8'
+revision: str = '0fa5071f790c'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -67,8 +67,8 @@ def upgrade() -> None:
     sa.Column('job_position_id', sa.Integer(), nullable=True),
     sa.Column('created_at', sa.TIMESTAMP(timezone=True), server_default=sa.text('now()'), nullable=False),
     sa.Column('updated_at', sa.TIMESTAMP(timezone=True), server_default=sa.text('now()'), nullable=False),
-    sa.ForeignKeyConstraint(['department_id'], ['departments.id'], ),
-    sa.ForeignKeyConstraint(['job_position_id'], ['positions.id'], ),
+    sa.ForeignKeyConstraint(['department_id'], ['departments.id'], ondelete='SET NULL'),
+    sa.ForeignKeyConstraint(['job_position_id'], ['positions.id'], ondelete='SET NULL'),
     sa.PrimaryKeyConstraint('id')
     )
     op.create_index(op.f('ix_users_email'), 'users', ['email'], unique=True)
@@ -79,6 +79,7 @@ def upgrade() -> None:
     sa.Column('cv_url', sa.Text(), nullable=True),
     sa.Column('is_cv_public', sa.Boolean(), server_default='false', nullable=False),
     sa.Column('mobility_status', sa.Enum('NO_STATUS', 'NOT_OPEN', 'OPEN', name='mobilitystatus'), nullable=True),
+    sa.Column('weekly_capacity_hours', sa.Integer(), server_default='40', nullable=False),
     sa.Column('manager_id', sa.UUID(), nullable=True),
     sa.ForeignKeyConstraint(['id'], ['users.id'], onupdate='CASCADE', ondelete='CASCADE'),
     sa.ForeignKeyConstraint(['manager_id'], ['users.id'], ),
@@ -312,7 +313,7 @@ def upgrade() -> None:
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
     sa.Column('project_role_id', sa.Integer(), nullable=False),
     sa.Column('collaborator_id', sa.UUID(), nullable=False),
-    sa.Column('status', sa.Enum('PENDING', 'REVIEWING', 'INTERVIEWING', 'OFFER_EXTENDED', 'ACCEPTED', 'REJECTED', 'WITHDRAWN', name='applicationstatus'), nullable=False),
+    sa.Column('status', sa.Enum('PENDING', 'UNDER_REVIEW', 'APPROVED', 'REJECTED', 'WITHDRAWN', 'ASSIGNED', name='applicationstatus'), nullable=False),
     sa.Column('applied_at', sa.TIMESTAMP(timezone=True), server_default=sa.text('now()'), nullable=False),
     sa.Column('reviewed_at', sa.TIMESTAMP(timezone=True), nullable=True),
     sa.Column('reviewed_by_id', sa.UUID(), nullable=True),
@@ -348,8 +349,8 @@ def upgrade() -> None:
     sa.Column('application_id', sa.Integer(), nullable=False),
     sa.Column('changed_by_id', sa.UUID(), nullable=True),
     sa.Column('changed_at', sa.TIMESTAMP(timezone=True), server_default=sa.text('now()'), nullable=False),
-    sa.Column('old_status', sa.Enum('PENDING', 'REVIEWING', 'INTERVIEWING', 'OFFER_EXTENDED', 'ACCEPTED', 'REJECTED', 'WITHDRAWN', name='applicationstatus'), nullable=True),
-    sa.Column('new_status', sa.Enum('PENDING', 'REVIEWING', 'INTERVIEWING', 'OFFER_EXTENDED', 'ACCEPTED', 'REJECTED', 'WITHDRAWN', name='applicationstatus'), nullable=False),
+    sa.Column('old_status', sa.Enum('PENDING', 'UNDER_REVIEW', 'APPROVED', 'REJECTED', 'WITHDRAWN', 'ASSIGNED', name='applicationstatus'), nullable=True),
+    sa.Column('new_status', sa.Enum('PENDING', 'UNDER_REVIEW', 'APPROVED', 'REJECTED', 'WITHDRAWN', 'ASSIGNED', name='applicationstatus'), nullable=False),
     sa.ForeignKeyConstraint(['application_id'], ['project_applications.id'], ondelete='CASCADE'),
     sa.ForeignKeyConstraint(['changed_by_id'], ['users.id'], ),
     sa.PrimaryKeyConstraint('id')

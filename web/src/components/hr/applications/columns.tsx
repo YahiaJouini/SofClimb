@@ -1,14 +1,12 @@
 import type { ColumnDef } from "@tanstack/react-table"
 import { format } from "date-fns"
 import {
-  MoreHorizontal,
+  SearchStatus1,
+  TickCircle,
+  CloseCircle,
+  More,
   User,
-  UserSearch,
-  CalendarDays,
-  Send,
-  Ban,
-  UserCheck,
-} from "lucide-react"
+} from "iconsax-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -119,6 +117,13 @@ export function getApplicationColumns({
         const app = row.original
         const status = app.status
 
+        // Terminal states: no actions possible
+        const isTerminal =
+          status === "APPROVED" ||
+          status === "ASSIGNED" ||
+          status === "REJECTED" ||
+          status === "WITHDRAWN"
+
         return (
           <TableCell>
             <div className="flex justify-end">
@@ -126,7 +131,11 @@ export function getApplicationColumns({
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="h-8 w-8 p-0">
                     <span className="sr-only">Open menu</span>
-                    <MoreHorizontal className="h-4 w-4" />
+                    <More
+                      size="16"
+                      variant="Outline"
+                      color="currentColor"
+                    />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-56">
@@ -138,73 +147,68 @@ export function getApplicationColumns({
                     onClick={() => onViewProfile(app.collaborator.id)}
                     className="flex cursor-pointer items-center py-2"
                   >
-                    <User className="text-muted-foreground mr-2.5 h-4 w-4" />
+                    <User
+                      size="16"
+                      variant="Outline"
+                      color="currentColor"
+                      className="text-muted-foreground mr-2.5"
+                    />
                     <span className="text-sm font-medium">
                       View Candidate Profile
                     </span>
                   </DropdownMenuItem>
 
-                  {status !== "ACCEPTED" &&
-                    status !== "REJECTED" &&
-                    status !== "WITHDRAWN" && (
-                      <>
-                        <DropdownMenuSeparator />
-                        {status === "PENDING" && (
-                          <DropdownMenuItem
-                            onClick={() => onChangeStatus(app, "REVIEWING")}
-                            className="flex cursor-pointer items-center py-2"
-                          >
-                            <UserSearch className="text-muted-foreground mr-2.5 h-4 w-4" />
-                            <span className="text-sm font-medium">
-                              Move to Reviewing
-                            </span>
-                          </DropdownMenuItem>
-                        )}
-                        {(status === "PENDING" || status === "REVIEWING") && (
-                          <DropdownMenuItem
-                            onClick={() => onChangeStatus(app, "INTERVIEWING")}
-                            className="flex cursor-pointer items-center py-2"
-                          >
-                            <CalendarDays className="text-muted-foreground mr-2.5 h-4 w-4" />
-                            <span className="text-sm font-medium">
-                              Move to Interviewing
-                            </span>
-                          </DropdownMenuItem>
-                        )}
-                        {(status === "INTERVIEWING" ||
-                          status === "REVIEWING") && (
-                          <DropdownMenuItem
-                            onClick={() =>
-                              onChangeStatus(app, "OFFER_EXTENDED")
-                            }
-                            className="flex cursor-pointer items-center py-2"
-                          >
-                            <Send className="text-muted-foreground mr-2.5 h-4 w-4" />
-                            <span className="text-sm font-medium">
-                              Extend Offer
-                            </span>
-                          </DropdownMenuItem>
-                        )}
+                  {!isTerminal && (
+                    <>
+                      <DropdownMenuSeparator />
+                      {status === "PENDING" && (
                         <DropdownMenuItem
-                          className="flex cursor-pointer items-center py-2 text-green-600 focus:bg-green-50 focus:text-green-700"
-                          onClick={() => onChangeStatus(app, "ACCEPTED")}
+                          onClick={() =>
+                            onChangeStatus(app, "UNDER_REVIEW")
+                          }
+                          className="flex cursor-pointer items-center py-2"
                         >
-                          <UserCheck className="mr-2.5 h-4 w-4" />
+                          <SearchStatus1
+                            size="16"
+                            variant="Outline"
+                            color="currentColor"
+                            className="text-muted-foreground mr-2.5"
+                          />
                           <span className="text-sm font-medium">
-                            Accept Candidate
+                            Start Review
                           </span>
                         </DropdownMenuItem>
-                        <DropdownMenuItem
-                          className="text-destructive focus:bg-destructive/10 focus:text-destructive flex cursor-pointer items-center py-2"
-                          onClick={() => onChangeStatus(app, "REJECTED")}
-                        >
-                          <Ban className="mr-2.5 h-4 w-4" />
-                          <span className="text-sm font-medium">
-                            Reject Candidate
-                          </span>
-                        </DropdownMenuItem>
-                      </>
-                    )}
+                      )}
+                      <DropdownMenuItem
+                        className="flex cursor-pointer items-center py-2 text-green-600 focus:bg-green-50 focus:text-green-700"
+                        onClick={() => onChangeStatus(app, "APPROVED")}
+                      >
+                        <TickCircle
+                          size="16"
+                          variant="Outline"
+                          color="currentColor"
+                          className="mr-2.5"
+                        />
+                        <span className="text-sm font-medium">
+                          Approve & Assign
+                        </span>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        className="text-destructive focus:bg-destructive/10 focus:text-destructive flex cursor-pointer items-center py-2"
+                        onClick={() => onChangeStatus(app, "REJECTED")}
+                      >
+                        <CloseCircle
+                          size="16"
+                          variant="Outline"
+                          color="currentColor"
+                          className="mr-2.5"
+                        />
+                        <span className="text-sm font-medium">
+                          Reject Candidate
+                        </span>
+                      </DropdownMenuItem>
+                    </>
+                  )}
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>

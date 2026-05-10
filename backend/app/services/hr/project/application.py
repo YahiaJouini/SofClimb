@@ -154,11 +154,14 @@ class HRApplicationService(HRProjectBaseService):
                 detail="Application not found",
             )
 
-        if application.status in (
-            ApplicationStatus.ACCEPTED,
+        # Terminal states: no further transitions allowed
+        terminal_states = (
+            ApplicationStatus.APPROVED,
+            ApplicationStatus.ASSIGNED,
             ApplicationStatus.REJECTED,
             ApplicationStatus.WITHDRAWN,
-        ):
+        )
+        if application.status in terminal_states:
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
                 detail=f"Application is already in a terminal state: {application.status.value}",
@@ -179,20 +182,30 @@ class HRApplicationService(HRProjectBaseService):
         application.reviewed_at = now
         application.reviewed_by_id = requester.user_id
 
-        if payload.status == ApplicationStatus.ACCEPTED:
+        if payload.status == ApplicationStatus.APPROVED:
+            # Load collaborator to get per-user capacity
+            collab_stmt = select(Collaborator).where(
+                Collaborator.id == application.collaborator_id
+            )
+            collab_result = await self.db.execute(collab_stmt)
+            collaborator = collab_result.scalar_one()
+            max_hours = collaborator.weekly_capacity_hours
+
+            # Capacity check: only count active (non-ended) assignments
             capacity_stmt = (
                 select(func.coalesce(func.sum(ProjectRole.hours_per_week), 0))
                 .select_from(ProjectAssignment)
                 .join(ProjectRole, ProjectAssignment.project_role_id == ProjectRole.id)
                 .where(
                     ProjectAssignment.collaborator_id == application.collaborator_id,
+                    ProjectAssignment.end_date.is_(None),
                     ProjectRole.status == ProjectNeedStatus.FULFILLED,
                 )
             )
             current_hours = int((await self.db.execute(capacity_stmt)).scalar_one())
 
-            if current_hours + role.hours_per_week > 40:
-                remaining = max(0, 40 - current_hours)
+            if current_hours + role.hours_per_week > max_hours:
+                remaining = max(0, max_hours - current_hours)
                 raise HTTPException(
                     status_code=status.HTTP_409_CONFLICT,
                     detail=(
@@ -201,7 +214,9 @@ class HRApplicationService(HRProjectBaseService):
                     ),
                 )
 
-            # Assign to role
+            # Assign to role and transition to ASSIGNED atomically
+            application.status = ApplicationStatus.ASSIGNED
+
             assignment = ProjectAssignment(
                 collaborator_id=application.collaborator_id,
                 project_role_id=role.id,
@@ -212,16 +227,14 @@ class HRApplicationService(HRProjectBaseService):
             role.status = ProjectNeedStatus.FULFILLED
             role.is_published = False
 
-            # Auto-reject other pending/in-progress applications
+            # Auto-reject other pending/in-progress applications for this role
             other_apps_stmt = select(ProjectApplication).where(
                 ProjectApplication.project_role_id == role.id,
                 ProjectApplication.id != application_id,
                 ProjectApplication.status.in_(
                     [
                         ApplicationStatus.PENDING,
-                        ApplicationStatus.REVIEWING,
-                        ApplicationStatus.INTERVIEWING,
-                        ApplicationStatus.OFFER_EXTENDED,
+                        ApplicationStatus.UNDER_REVIEW,
                     ]
                 ),
             )

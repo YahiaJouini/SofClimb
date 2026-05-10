@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import uuid
+from datetime import date, datetime, timezone
 
 from fastapi import HTTPException, status
 from fastapi_pagination import Params
@@ -8,7 +9,10 @@ from fastapi_pagination.ext.sqlalchemy import paginate
 from sqlalchemy import case, func, select
 from sqlalchemy.orm import joinedload, selectinload
 
-from app.database.models.application import ProjectApplication
+from app.database.models.application import (
+    ProjectApplication,
+    ProjectApplicationHistory,
+)
 from app.database.models.collaborator import Collaborator, ProjectAssignment
 from app.database.models.user import User
 from app.database.models.enum import (
@@ -182,8 +186,74 @@ class HRProjectService(HRProjectBaseService):
         return await self.get_project_detail(project_id)
 
     async def archive_project(self, project_id: uuid.UUID) -> None:
+        """Archive a project with full capacity release.
+
+        Side-effects:
+        1. All active assignments get their end_date set (capacity release).
+        2. All non-cancelled roles are marked CANCELLED.
+        3. All pending/under-review applications are auto-rejected.
+        """
         project = await self._load_project_with_lead(project_id)
         project.status = ProjectStatus.ARCHIVED
+
+        now = date.today()
+        now_ts = datetime.now(timezone.utc)
+
+        # 1. Release capacity: set end_date on all active assignments
+        assignments_stmt = (
+            select(ProjectAssignment)
+            .join(ProjectRole)
+            .where(
+                ProjectRole.project_id == project_id,
+                ProjectAssignment.end_date.is_(None),
+            )
+        )
+        assignments_result = await self.db.execute(assignments_stmt)
+        for assignment in assignments_result.scalars().all():
+            assignment.end_date = now
+
+        # 2. Mark all non-cancelled roles as CANCELLED
+        roles_stmt = select(ProjectRole).where(
+            ProjectRole.project_id == project_id,
+            ProjectRole.status != ProjectNeedStatus.CANCELLED,
+        )
+        roles_result = await self.db.execute(roles_stmt)
+        for role in roles_result.scalars().all():
+            role.status = ProjectNeedStatus.CANCELLED
+            role.is_published = False
+
+        # 3. Auto-reject all pending/under-review applications
+        apps_stmt = (
+            select(ProjectApplication)
+            .join(ProjectRole)
+            .where(
+                ProjectRole.project_id == project_id,
+                ProjectApplication.status.in_(
+                    [
+                        ApplicationStatus.PENDING,
+                        ApplicationStatus.UNDER_REVIEW,
+                    ]
+                ),
+            )
+        )
+        apps_result = await self.db.execute(apps_stmt)
+        for app in apps_result.scalars().all():
+            old_status = app.status
+            app.status = ApplicationStatus.REJECTED
+            app.reviewed_at = now_ts
+            app.rejection_reason = "PROJECT_ARCHIVED"
+            app.internal_notes = (
+                "Auto-rejected because the project was archived."
+            )
+
+            history_record = ProjectApplicationHistory(
+                application_id=app.id,
+                changed_at=now_ts,
+                old_status=old_status,
+                new_status=ApplicationStatus.REJECTED,
+            )
+            self.db.add(history_record)
+
         await self.db.commit()
 
     # --- Private Project Data Loaders ---

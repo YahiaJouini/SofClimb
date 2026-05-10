@@ -1,4 +1,4 @@
-import { ArchiveBook, More, User } from "iconsax-react"
+import { ArchiveBook, More, User, SearchStatus1, TickCircle, CloseCircle } from "iconsax-react"
 import { useMemo, useState } from "react"
 import { toast } from "react-hot-toast"
 
@@ -182,119 +182,110 @@ export function ApplicationsDialog({
               </div>
             ) : (
               <div className="flex flex-col gap-3">
-                {selectedApplications.map((app) => (
-                  <div
-                    key={app.id}
-                    className="bg-card border-border hover:bg-muted/30 flex items-center justify-between gap-4 rounded-xl border p-4 transition-colors"
-                  >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <div className="h-10 w-10 shrink-0">
-                        <UserAvatar
-                          imageUrl={app.collaborator.image_url}
-                          firstName={app.collaborator.first_name}
-                          lastName={app.collaborator.last_name}
-                        />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="text-sm font-semibold truncate">
-                          {app.collaborator.first_name}{" "}
-                          {app.collaborator.last_name}
+                {selectedApplications.map((app) => {
+                  const isTerminal =
+                    app.status === "APPROVED" ||
+                    app.status === "ASSIGNED" ||
+                    app.status === "REJECTED" ||
+                    app.status === "WITHDRAWN"
+
+                  return (
+                    <div
+                      key={app.id}
+                      className="bg-card border-border hover:bg-muted/30 flex items-center justify-between gap-4 rounded-xl border p-4 transition-colors"
+                    >
+                      <div className="flex min-w-0 items-center gap-3">
+                        <div className="h-10 w-10 shrink-0">
+                          <UserAvatar
+                            imageUrl={app.collaborator.image_url}
+                            firstName={app.collaborator.first_name}
+                            lastName={app.collaborator.last_name}
+                          />
                         </div>
-                        <div className="text-muted-foreground truncate text-xs">
-                          {app.collaborator.current_position_title ??
-                            "No current position"}
+                        <div className="min-w-0">
+                          <div className="text-sm font-semibold truncate">
+                            {app.collaborator.first_name}{" "}
+                            {app.collaborator.last_name}
+                          </div>
+                          <div className="text-muted-foreground truncate text-xs">
+                            {app.collaborator.current_position_title ??
+                              "No current position"}
+                          </div>
                         </div>
                       </div>
-                    </div>
 
-                    <div className="text-muted-foreground hidden shrink-0 text-sm md:block">
-                      {format(new Date(app.applied_at), "PP")}
-                    </div>
+                      <div className="text-muted-foreground hidden shrink-0 text-sm md:block">
+                        {format(new Date(app.applied_at), "PP")}
+                      </div>
 
-                    <div className="flex shrink-0 items-center gap-2">
-                      <Badge variant="secondary">
-                        {APPLICATION_STATUS_LABELS[app.status]}
-                      </Badge>
-                      <Button
-                        variant="outline"
-                        className="h-9"
-                        onClick={() => setProfileId(app.collaborator.id)}
-                      >
-                        View profile
-                      </Button>
+                      <div className="flex shrink-0 items-center gap-2">
+                        <Badge variant="secondary">
+                          {APPLICATION_STATUS_LABELS[app.status]}
+                        </Badge>
+                        <Button
+                          variant="outline"
+                          className="h-9"
+                          onClick={() => setProfileId(app.collaborator.id)}
+                        >
+                          View profile
+                        </Button>
 
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" className="h-9 w-9 p-0">
-                            <span className="sr-only">Open actions</span>
-                            <More
-                              size="16"
-                              variant="Outline"
-                              color="currentColor"
-                            />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" className="w-56">
-                          <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                          <DropdownMenuItem
-                            onClick={() => setProfileId(app.collaborator.id)}
-                          >
-                            <User
-                              size="16"
-                              variant="Outline"
-                              color="currentColor"
-                              className="mr-2"
-                            />
-                            View Candidate Profile
-                          </DropdownMenuItem>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" className="h-9 w-9 p-0">
+                              <span className="sr-only">Open actions</span>
+                              <More
+                                size="16"
+                                variant="Outline"
+                                color="currentColor"
+                              />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="w-56">
+                            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                            <DropdownMenuItem
+                              onClick={() => setProfileId(app.collaborator.id)}
+                            >
+                              <User
+                                size="16"
+                                variant="Outline"
+                                color="currentColor"
+                                className="mr-2"
+                              />
+                              View Candidate Profile
+                            </DropdownMenuItem>
 
-                          {app.status !== "ACCEPTED" &&
-                            app.status !== "REJECTED" &&
-                            app.status !== "WITHDRAWN" && (
+                            {!isTerminal && (
                               <>
                                 <DropdownMenuSeparator />
                                 {app.status === "PENDING" && (
                                   <DropdownMenuItem
                                     onClick={() =>
-                                      handleStatusChange(app, "REVIEWING")
+                                      handleStatusChange(app, "UNDER_REVIEW")
                                     }
                                   >
-                                    Move to Reviewing
-                                  </DropdownMenuItem>
-                                )}
-                                {(app.status === "PENDING" ||
-                                  app.status === "REVIEWING") && (
-                                  <DropdownMenuItem
-                                    onClick={() =>
-                                      handleStatusChange(
-                                        app,
-                                        "INTERVIEWING",
-                                      )
-                                    }
-                                  >
-                                    Move to Interviewing
-                                  </DropdownMenuItem>
-                                )}
-                                {(app.status === "INTERVIEWING" ||
-                                  app.status === "REVIEWING") && (
-                                  <DropdownMenuItem
-                                    onClick={() =>
-                                      handleStatusChange(
-                                        app,
-                                        "OFFER_EXTENDED",
-                                      )
-                                    }
-                                  >
-                                    Extend Offer
+                                    <SearchStatus1
+                                      size="16"
+                                      variant="Outline"
+                                      color="currentColor"
+                                      className="mr-2"
+                                    />
+                                    Start Review
                                   </DropdownMenuItem>
                                 )}
                                 <DropdownMenuItem
                                   className="text-green-600"
                                   onClick={() =>
-                                    handleStatusChange(app, "ACCEPTED")
+                                    handleStatusChange(app, "APPROVED")
                                   }
                                 >
-                                  Accept Candidate
+                                  <TickCircle
+                                    size="16"
+                                    variant="Outline"
+                                    color="currentColor"
+                                    className="mr-2"
+                                  />
+                                  Approve & Assign
                                 </DropdownMenuItem>
                                 <DropdownMenuItem
                                   className="text-destructive"
@@ -302,15 +293,22 @@ export function ApplicationsDialog({
                                     handleStatusChange(app, "REJECTED")
                                   }
                                 >
+                                  <CloseCircle
+                                    size="16"
+                                    variant="Outline"
+                                    color="currentColor"
+                                    className="mr-2"
+                                  />
                                   Reject Candidate
                                 </DropdownMenuItem>
                               </>
                             )}
-                        </DropdownMenuContent>
-                      </DropdownMenu>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  )
+                })}
               </div>
             )}
           </div>
