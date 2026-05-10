@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react"
-import { Filter, Inbox, Users } from "lucide-react"
+import { DirectInbox, People } from "iconsax-react"
+import { Filter } from "lucide-react"
 import { useNavigate } from "@tanstack/react-router"
 import { PageHeader } from "@/components/global/PageHeader"
 import { toast } from "react-hot-toast"
@@ -62,7 +63,7 @@ export function StaffingFunnelContent({
     null,
   )
   const [statusFilters, setStatusFilters] = useState<Set<ApplicationStatus>>(
-    new Set(["PENDING", "REVIEWING", "INTERVIEWING", "OFFER_EXTENDED"]),
+    new Set(["PENDING", "UNDER_REVIEW"]),
   )
 
   const statusParam = useMemo(
@@ -157,7 +158,7 @@ export function StaffingFunnelContent({
       <PageHeader
         title="Talent Pipeline"
         description="Bird's-eye view of all applications across all projects."
-        icon={Users}
+        icon={People}
       />
 
       {/* Table Container */}
@@ -186,7 +187,12 @@ export function StaffingFunnelContent({
             emptyState={
               <div className="flex flex-1 flex-col items-center justify-center py-12 text-center">
                 <div className="bg-muted mb-3 flex h-16 w-16 items-center justify-center rounded-full">
-                  <Inbox className="text-muted-foreground h-8 w-8" />
+                  <DirectInbox
+                    size="32"
+                    variant="Outline"
+                    color="currentColor"
+                    className="text-muted-foreground"
+                  />
                 </div>
                 <h3 className="text-lg font-semibold tracking-tight">
                   No applications found

@@ -105,7 +105,7 @@ export function RejectionDialog({
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             disabled={isLoading}
-            className="min-h-30 resize-none"
+            className="min-h-30 resize-none bg-input/60 p-2 rounded-md"
           />
         </div>
       </form>

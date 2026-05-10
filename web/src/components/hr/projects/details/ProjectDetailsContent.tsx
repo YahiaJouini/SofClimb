@@ -10,6 +10,9 @@ import { DirectAssignDialog } from "./DirectAssignDialog"
 import { ProjectDetailHeader } from "./ProjectDetailHeader"
 import { ProjectRolesList } from "./ProjectRolesList"
 import { RoleDialog } from "./RoleDialog"
+import { TeamRosterTab } from "./TeamRosterTab"
+
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 import Loader from "@/components/svg/Loader"
 import {
@@ -95,45 +98,59 @@ export function ProjectDetailsContent({ projectId }: Props) {
           onArchive={ui.openArchiveConfirm}
         />
 
-        <ProjectRolesList
-          project={project}
-          onAddRole={ui.openCreateRole}
-          onAssignRole={ui.openAssignRole}
-          onPublishRole={async (role) => {
-            const toastId = toast.loading("Publishing…")
-            try {
-              await togglePublish({
-                roleId: role.id,
-                payload: { is_published: true },
-              })
-              toast.success("Role published to marketplace!", { id: toastId })
-            } catch (err: any) {
-              toast.error(err?.response?.data?.message ?? "Failed to publish", {
-                id: toastId,
-              })
-            }
-          }}
-          onUnpublishRole={async (role) => {
-            const toastId = toast.loading("Unpublishing…")
-            try {
-              await togglePublish({
-                roleId: role.id,
-                payload: { is_published: false },
-              })
-              toast.success("Role unpublished", { id: toastId })
-            } catch (err: any) {
-              toast.error(
-                err?.response?.data?.message ?? "Failed to unpublish",
-                {
-                  id: toastId,
-                },
-              )
-            }
-          }}
-          onViewApplications={ui.openApplications}
-          onEditRole={ui.openEditRole}
-          onCancelRole={ui.openCancelConfirm}
-        />
+        {/* Tabbed content: Roles + Team Roster */}
+        <Tabs defaultValue="roles" className="w-full">
+          <TabsList className="mb-4">
+            <TabsTrigger value="roles">Roles & Applications</TabsTrigger>
+            <TabsTrigger value="roster">Team Roster</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="roles">
+            <ProjectRolesList
+              project={project}
+              onAddRole={ui.openCreateRole}
+              onAssignRole={ui.openAssignRole}
+              onPublishRole={async (role) => {
+                const toastId = toast.loading("Publishing…")
+                try {
+                  await togglePublish({
+                    roleId: role.id,
+                    payload: { is_published: true },
+                  })
+                  toast.success("Role published to marketplace!", { id: toastId })
+                } catch (err: any) {
+                  toast.error(err?.response?.data?.message ?? "Failed to publish", {
+                    id: toastId,
+                  })
+                }
+              }}
+              onUnpublishRole={async (role) => {
+                const toastId = toast.loading("Unpublishing…")
+                try {
+                  await togglePublish({
+                    roleId: role.id,
+                    payload: { is_published: false },
+                  })
+                  toast.success("Role unpublished", { id: toastId })
+                } catch (err: any) {
+                  toast.error(
+                    err?.response?.data?.message ?? "Failed to unpublish",
+                    {
+                      id: toastId,
+                    },
+                  )
+                }
+              }}
+              onViewApplications={ui.openApplications}
+              onEditRole={ui.openEditRole}
+              onCancelRole={ui.openCancelConfirm}
+            />
+          </TabsContent>
+
+          <TabsContent value="roster">
+            <TeamRosterTab projectId={projectId} />
+          </TabsContent>
+        </Tabs>
       </div>
 
       {/* Modals and Drawers */}
@@ -211,7 +228,7 @@ export function ProjectDetailsContent({ projectId }: Props) {
         onOpenChange={ui.onOpenChangeArchiveConfirm}
         resourceName="Project"
         title="Archive project?"
-        description="The project will be hidden from active views but all data will be preserved."
+        description="The project will be hidden from active views but all data will be preserved. All active assignments will be released and pending applications will be rejected."
         confirmText="Archive Project"
         successMessage="Project archived successfully"
         onConfirm={async () => {

@@ -6,12 +6,11 @@ export type ProjectStatus = "ACTIVE" | "COMPLETED" | "ARCHIVED"
 export type ProjectRoleStatus = "DRAFT" | "OPEN" | "FULFILLED" | "CANCELLED"
 export type ApplicationStatus =
   | "PENDING"
-  | "REVIEWING"
-  | "INTERVIEWING"
-  | "OFFER_EXTENDED"
-  | "ACCEPTED"
+  | "UNDER_REVIEW"
+  | "APPROVED"
   | "REJECTED"
   | "WITHDRAWN"
+  | "ASSIGNED"
 
 export type RejectionCategory =
   | "SKILL_MISMATCH"
@@ -21,10 +20,8 @@ export type RejectionCategory =
   | "OTHER"
 
 export type ApplicationReviewStatus =
-  | "REVIEWING"
-  | "INTERVIEWING"
-  | "OFFER_EXTENDED"
-  | "ACCEPTED"
+  | "UNDER_REVIEW"
+  | "APPROVED"
   | "REJECTED"
 
 type ProjectBase = {

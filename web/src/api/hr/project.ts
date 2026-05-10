@@ -186,3 +186,22 @@ export const reviewApplication = async (
   )
   return extractData(data)
 }
+
+// ---------------------------------------------------------------------------
+// Team Roster
+// ---------------------------------------------------------------------------
+export const rosterKeys = {
+  all: ["hr-project-roster"] as const,
+  detail: (projectId: UUID) =>
+    [...rosterKeys.all, "detail", projectId] as const,
+}
+
+export const getProjectRoster = async (
+  projectId: UUID,
+): Promise<import("@/types/hr/project").TeamRoster> => {
+  const { data } = await apiClient.get<
+    ApiResponse<import("@/types/hr/project").TeamRoster>
+  >(`/hr/projects/${projectId}/roster`)
+  return extractData(data)
+}
+

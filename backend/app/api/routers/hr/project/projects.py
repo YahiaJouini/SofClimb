@@ -9,9 +9,11 @@ from app.database.database import get_session
 from app.schemas.auth import Claims
 from app.schemas.hr.project.crud import ProjectCreate, ProjectUpdate
 from app.schemas.hr.project.read import ProjectDetailOut, ProjectOut
+from app.schemas.hr.project.roster import TeamRosterOut
 from app.schemas.pagination import PaginatedResponse
 from app.schemas.response import ResponseSchema
 from app.services.hr.project import HRProjectService
+from app.services.hr.project.roster import HRRosterService
 
 router = APIRouter(tags=["HR Projects"])
 
@@ -20,6 +22,12 @@ async def get_project_service(
     db: AsyncSession = Depends(get_session),
 ) -> HRProjectService:
     return HRProjectService(db)
+
+
+async def get_roster_service(
+    db: AsyncSession = Depends(get_session),
+) -> HRRosterService:
+    return HRRosterService(db)
 
 
 @router.post("/", response_model=ResponseSchema[ProjectOut], status_code=201)
@@ -69,3 +77,16 @@ async def archive_project(
 ):
     await service.archive_project(project_id)
     return ResponseSchema[None](data=None, message="Project archived successfully")
+
+
+@router.get(
+    "/{project_id}/roster",
+    response_model=ResponseSchema[TeamRosterOut],
+)
+async def get_project_roster(
+    project_id: uuid.UUID,
+    service: HRRosterService = Depends(get_roster_service),
+):
+    roster = await service.get_roster(project_id)
+    return ResponseSchema(data=roster, message="Team roster retrieved successfully")
+

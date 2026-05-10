@@ -49,6 +49,9 @@ class Collaborator(Base):
     mobility_status: Mapped[Optional[MobilityStatus]] = mapped_column(
         Enum(MobilityStatus), nullable=True
     )
+    weekly_capacity_hours: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=40, server_default="40"
+    )
     manager_id: Mapped[Optional[uuid.UUID]] = mapped_column(
         ForeignKey("users.id"), nullable=True
     )

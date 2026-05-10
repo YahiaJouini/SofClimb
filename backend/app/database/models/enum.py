@@ -27,15 +27,27 @@ class ProjectNeedStatus(str, enum.Enum):
 
 
 class ApplicationStatus(str, enum.Enum):
-    """Full staffing pipeline status for a project application."""
+    """Internal mobility application lifecycle.
+
+    PENDING → UNDER_REVIEW → APPROVED → ASSIGNED (terminal)
+                           ↘ REJECTED (terminal)
+    WITHDRAWN can occur from any non-terminal state.
+    """
 
     PENDING = "PENDING"
-    REVIEWING = "REVIEWING"
-    INTERVIEWING = "INTERVIEWING"
-    OFFER_EXTENDED = "OFFER_EXTENDED"
-    ACCEPTED = "ACCEPTED"
+    UNDER_REVIEW = "UNDER_REVIEW"
+    APPROVED = "APPROVED"
     REJECTED = "REJECTED"
     WITHDRAWN = "WITHDRAWN"
+    ASSIGNED = "ASSIGNED"
+
+
+class CapacityStatus(str, enum.Enum):
+    """Visual indicator for collaborator workload health."""
+
+    NORMAL = "NORMAL"
+    OVER_ALLOCATED = "OVER_ALLOCATED"
+    UNDER_UTILIZED = "UNDER_UTILIZED"
 
 
 class RejectionCategory(str, enum.Enum):
@@ -89,4 +101,3 @@ class SkillRequestStatus(str, enum.Enum):
     PENDING = "PENDING"
     APPROVED = "APPROVED"
     REJECTED = "REJECTED"
-

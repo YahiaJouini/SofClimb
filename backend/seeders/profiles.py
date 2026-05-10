@@ -6,7 +6,7 @@ from app.database.models.attachment import Attachment
 from app.database.models.collaborator import CollaboratorSkill
 from app.database.models.enum import AttachmentType
 from seeders.constants import (
-    COLLAB_KARIM_ID, COLLAB_INES_ID, 
+    COLLAB_KARIM_ID, COLLAB_INES_ID, COLLAB_YOUSSEF_ID,
     IMG_DEGREE_ESPRIT, IMG_CERT_AWS, IMG_CERT_GOOGLE, IMG_WORK_SAMPLES
 )
 from datetime import date
@@ -15,7 +15,10 @@ import uuid
 async def seed_profiles(session: AsyncSession, skill_map: dict[str, int]):
     print("Seeding Deep Profiles (Education, Experience, Certs, Skills)...")
 
+    # ═══════════════════════════════════════════════════════════════════════
     # 1. Karim's Profile
+    # ═══════════════════════════════════════════════════════════════════════
+
     # Education
     karim_edu = Education(
         id=uuid.uuid4(),
@@ -90,7 +93,10 @@ async def seed_profiles(session: AsyncSession, skill_map: dict[str, int]):
     for ks in karim_skills:
         session.add(ks)
 
+    # ═══════════════════════════════════════════════════════════════════════
     # 2. Ines's Profile
+    # ═══════════════════════════════════════════════════════════════════════
+
     # Education
     ines_edu = Education(
         id=uuid.uuid4(),
@@ -163,4 +169,41 @@ async def seed_profiles(session: AsyncSession, skill_map: dict[str, int]):
     ]
     for att in ines_attachments:
         session.add(att)
+
+    # ═══════════════════════════════════════════════════════════════════════
+    # 3. Youssef's Profile (Cloud/DevOps specialist, part-time 32h)
+    # ═══════════════════════════════════════════════════════════════════════
+
+    youssef_edu = Education(
+        id=uuid.uuid4(),
+        collaborator_id=COLLAB_YOUSSEF_ID,
+        degree="Master's in Cloud Computing & Distributed Systems",
+        institution="ENIT",
+        start_date=date(2014, 9, 1),
+        end_date=date(2019, 6, 30),
+        is_current=False,
+        description="Research focus on container orchestration and fault-tolerant distributed systems."
+    )
+    session.add(youssef_edu)
+
+    youssef_exp = WorkExperience(
+        id=uuid.uuid4(),
+        collaborator_id=COLLAB_YOUSSEF_ID,
+        role="DevOps Lead",
+        company="Sofrecom Tunisia",
+        start_date=date(2019, 9, 1),
+        is_current=True,
+        description="Leading infrastructure automation and CI/CD pipelines for Orange Group internal services."
+    )
+    session.add(youssef_exp)
+
+    youssef_skills = [
+        CollaboratorSkill(collaborator_id=COLLAB_YOUSSEF_ID, skill_id=skill_map["Kubernetes"], proficiency_level=5),
+        CollaboratorSkill(collaborator_id=COLLAB_YOUSSEF_ID, skill_id=skill_map["Docker"], proficiency_level=5),
+        CollaboratorSkill(collaborator_id=COLLAB_YOUSSEF_ID, skill_id=skill_map["AWS"], proficiency_level=4),
+        CollaboratorSkill(collaborator_id=COLLAB_YOUSSEF_ID, skill_id=skill_map["Python"], proficiency_level=3),
+    ]
+    for ks in youssef_skills:
+        session.add(ks)
+
     print("Deep profiles seeded.")

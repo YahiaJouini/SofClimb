@@ -7,22 +7,13 @@ import {
   Danger,
   Clock,
   ArrowRight2,
+  Task,
 } from "iconsax-react"
 import { BaseDialog } from "@/components/global/BaseDialog"
 import { Badge } from "@/components/ui/badge"
-import { APPLICATION_STATUS_VARIANT } from "@/config/constants"
+import { APPLICATION_STATUS_VARIANT, APPLICATION_STATUS_LABELS } from "@/config/constants"
 import type { MyApplication } from "@/types/collaborator/project"
 import { UserAvatar } from "@/components/global/UserAvatar"
-
-const APPLICATION_STATUS_LABELS: Record<string, string> = {
-  PENDING: "Pending Review",
-  REVIEWING: "In Review",
-  INTERVIEWING: "Interviewing",
-  OFFER_EXTENDED: "Offer Extended",
-  ACCEPTED: "Accepted",
-  REJECTED: "Rejected",
-  WITHDRAWN: "Withdrawn",
-}
 
 type Props = {
   application: MyApplication | null
@@ -39,7 +30,7 @@ export function ApplicationDetailsDialog({
 
   const status = application.status
   const isRejected = status === "REJECTED"
-  const isAccepted = status === "ACCEPTED"
+  const isApproved = status === "APPROVED" || status === "ASSIGNED"
   const isReviewed = !!application.reviewed_at
 
   return (
@@ -64,7 +55,9 @@ export function ApplicationDetailsDialog({
             </Badge>
           </div>
           <div className="bg-background text-primary flex h-10 w-10 items-center justify-center rounded-full border shadow-sm">
-            {isAccepted ? (
+            {status === "ASSIGNED" ? (
+              <Task size="24" variant="Bold" className="text-primary" />
+            ) : isApproved ? (
               <TickCircle size="24" variant="Bold" className="text-green-500" />
             ) : isRejected ? (
               <Danger size="24" variant="Bold" className="text-destructive" />

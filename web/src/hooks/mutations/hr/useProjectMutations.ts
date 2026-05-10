@@ -8,13 +8,14 @@ import {
   projectKeys,
   projectRoleKeys,
   applicationKeys,
+  rosterKeys,
   reviewApplication,
   togglePublish,
   updateRole,
   updateProject,
 } from "@/api/hr/project"
+import { capacityKeys } from "@/api/collaborator/capacity"
 
-// Wait, I should just replace the `useReviewApplication` hook and add `applicationKeys` to the import.
 import type { UUID } from "@/types/global"
 import type {
   ApplicationReviewPayload,
@@ -58,6 +59,7 @@ export const useArchiveProject = () => {
     mutationFn: (id: UUID) => archiveProject(id),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: projectKeys.all })
+      qc.invalidateQueries({ queryKey: capacityKeys.all })
     },
   })
 }
@@ -138,6 +140,8 @@ export const useDirectAssign = (projectId: UUID) => {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: projectKeys.detail(projectId) })
       qc.invalidateQueries({ queryKey: projectKeys.all })
+      qc.invalidateQueries({ queryKey: rosterKeys.detail(projectId) })
+      qc.invalidateQueries({ queryKey: capacityKeys.all })
     },
   })
 }
@@ -163,6 +167,8 @@ export const useReviewApplication = (roleId: number, projectId: UUID) => {
       qc.invalidateQueries({ queryKey: projectKeys.detail(projectId) })
       qc.invalidateQueries({ queryKey: projectKeys.all })
       qc.invalidateQueries({ queryKey: applicationKeys.all })
+      qc.invalidateQueries({ queryKey: rosterKeys.detail(projectId) })
+      qc.invalidateQueries({ queryKey: capacityKeys.all })
     },
   })
 }
