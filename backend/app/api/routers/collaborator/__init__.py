@@ -14,7 +14,7 @@ from .marketplace import router as marketplace_router
 from .applications import router as applications_router
 from .training_catalog import router as training_catalog_router
 from .cv_parse import router as cv_parse_router
-from .capacity import router as capacity_router
+from .my_projects import router as my_projects_router
 
 router = APIRouter(
     dependencies=[Depends(require_auth(SystemRole.COLLABORATOR))],
@@ -63,9 +63,9 @@ router.include_router(
     tags=["Collaborator CV Parse"],
 )
 
-# --- Capacity Dashboard ---
+# --- My Projects ---
 router.include_router(
-    capacity_router,
-    prefix="/capacity",
-    tags=["Collaborator Capacity"],
+    my_projects_router,
+    prefix="/my-projects",
+    tags=["Collaborator My Projects"],
 )

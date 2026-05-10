@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { filtersSchema } from "@/schema/filters"
-import { MyApplicationsContent } from "@/components/collaborator/projects/MyApplicationsContent"
+import { MyApplicationsContent } from "@/components/collaborator/projects/applications/MyApplicationsContent"
 
 export const Route = createFileRoute(
   "/_protected/_collaborator/collaborator/projects/applications",

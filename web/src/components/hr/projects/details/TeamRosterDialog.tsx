@@ -6,7 +6,7 @@ import { UserAvatar } from "@/components/global/UserAvatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { BaseDialog } from "@/components/global/BaseDialog"
-import { CandidateProfileDialog } from "@/components/hr/collaborators/CandidateProfileDialog"
+import { CollaboratorPreviewDialog } from "@/components/global/CollaboratorPreviewDialog"
 import { useProjectRoster } from "@/hooks/query/hr/useRoster"
 import type { UUID } from "@/types/global"
 import type { RosterMember } from "@/types/hr/project"
@@ -245,7 +245,7 @@ export function TeamRosterDialog({
     </BaseDialog>
 
     {/* Profile drill-down */}
-    <CandidateProfileDialog
+    <CollaboratorPreviewDialog
       collaboratorId={viewingProfileId}
       open={viewingProfileId !== null}
       onOpenChange={(open) => !open && setViewingProfileId(null)}

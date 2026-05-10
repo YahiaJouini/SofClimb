@@ -28,7 +28,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { CandidateProfileDialog } from "@/components/hr/collaborators/CandidateProfileDialog"
+import { CollaboratorPreviewDialog } from "@/components/global/CollaboratorPreviewDialog"
 import {
   RejectionDialog,
   type RejectionData,
@@ -267,7 +267,7 @@ export function StaffingFunnelContent({
         </div>
       </>
 
-      <CandidateProfileDialog
+      <CollaboratorPreviewDialog
         collaboratorId={profileId}
         open={!!profileId}
         onOpenChange={(open) => !open && setProfileId(null)}

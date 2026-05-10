@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { MySpaceContent } from "@/components/collaborator/dashboard/MySpaceContent"
 
 export const Route = createFileRoute(
   "/_protected/_collaborator/collaborator/overview",
@@ -9,5 +8,5 @@ export const Route = createFileRoute(
 })
 
 function RouteComponent() {
-  return <MySpaceContent />
+  return <div>Hello "/_protected/_collaborator/collaborator/overview"!</div>
 }

@@ -14,6 +14,10 @@ import Loader from "@/components/svg/Loader"
 import { useMarketplaceProject } from "@/hooks/query/collaborator/useMarketplace"
 import { useApplyToRole } from "@/hooks/mutations/collaborator/useApplicationMutations"
 import type { UUID } from "@/types/global"
+import {
+  CollaboratorPreviewDialog,
+  useCollaboratorPreview,
+} from "@/components/global/CollaboratorPreviewDialog"
 
 type Props = {
   projectId: UUID
@@ -22,6 +26,7 @@ type Props = {
 export function MarketplaceDetailContent({ projectId }: Props) {
   const { data: project, isLoading } = useMarketplaceProject(projectId)
   const { mutateAsync: applyToRole } = useApplyToRole(projectId)
+  const { previewDialogProps, openPreview } = useCollaboratorPreview()
 
   if (isLoading) {
     return (
@@ -99,7 +104,14 @@ export function MarketplaceDetailContent({ projectId }: Props) {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation()
+              openPreview(project.lead.id)
+            }}
+            className="flex items-center gap-3 rounded-lg p-1.5 transition-colors hover:bg-muted/40 cursor-pointer"
+          >
             <div className="ring-border h-10 w-10 shrink-0 overflow-hidden rounded-full ring-2">
               <UserAvatar
                 imageUrl={project.lead.image_url}
@@ -107,13 +119,13 @@ export function MarketplaceDetailContent({ projectId }: Props) {
                 lastName={project.lead.last_name}
               />
             </div>
-            <div>
+            <div className="text-left">
               <p className="text-foreground text-sm font-semibold">
                 {project.lead.first_name} {project.lead.last_name}
               </p>
               <p className="text-muted-foreground text-xs">Project Lead</p>
             </div>
-          </div>
+          </button>
         </div>
       </div>
 
@@ -154,9 +166,11 @@ export function MarketplaceDetailContent({ projectId }: Props) {
           </div>
           <div className="flex flex-col gap-2">
             {project.team_members.map((member) => (
-              <div
+              <button
                 key={member.id}
-                className="hover:bg-muted/30 flex items-center gap-3 rounded-lg p-2 transition-colors"
+                type="button"
+                onClick={() => openPreview(member.id)}
+                className="hover:bg-muted/30 flex items-center gap-3 rounded-lg p-2 transition-colors cursor-pointer w-full"
               >
                 <div className="h-8 w-8 shrink-0 overflow-hidden rounded-full">
                   <UserAvatar
@@ -165,7 +179,7 @@ export function MarketplaceDetailContent({ projectId }: Props) {
                     lastName={member.last_name}
                   />
                 </div>
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 text-left">
                   <p className="text-foreground text-sm font-medium truncate">
                     {member.first_name} {member.last_name}
                   </p>
@@ -173,7 +187,7 @@ export function MarketplaceDetailContent({ projectId }: Props) {
                     {member.role_title}
                   </p>
                 </div>
-              </div>
+              </button>
             ))}
           </div>
         </div>
@@ -208,6 +222,7 @@ export function MarketplaceDetailContent({ projectId }: Props) {
           </div>
         )}
       </div>
+      <CollaboratorPreviewDialog {...previewDialogProps} />
     </div>
   )
 }

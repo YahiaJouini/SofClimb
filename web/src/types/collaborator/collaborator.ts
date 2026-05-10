@@ -63,4 +63,5 @@ export type CollaboratorTiny = Pick<
   "id" | "first_name" | "last_name" | "image_url" | "email"
 > & {
   current_position_title: string | null
+  mobility_status?: string | null
 }
