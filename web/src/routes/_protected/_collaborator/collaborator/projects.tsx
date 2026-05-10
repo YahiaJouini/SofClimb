@@ -4,7 +4,7 @@ import {
   useChildMatches,
 } from "@tanstack/react-router"
 import { filtersSchema, type FiltersType } from "@/schema/filters"
-import { MarketplaceContent } from "@/components/collaborator/projects/MarketplaceContent"
+import { MarketplaceContent } from "@/components/collaborator/projects/marketplace/MarketplaceContent"
 
 export const Route = createFileRoute(
   "/_protected/_collaborator/collaborator/projects",

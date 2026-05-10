@@ -28,49 +28,53 @@ export function CollaboratorSelect({
       isLoading={isLoading}
       searchQuery={query}
       onSearchChange={setQuery}
-      getOptionValue={(c) => c.id.toString()}
+      getOptionValue={(c) => c.id}
       placeholder="Search by name or email…"
       className="h-auto py-2"
       renderSelected={(c) => (
-        <div className="flex items-center gap-3 text-left">
-          <div className="h-8 w-8 shrink-0">
-            <UserAvatar
-              imageUrl={c.image_url}
-              firstName={c.first_name}
-              lastName={c.last_name}
-            />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="text-foreground truncate text-sm font-medium">
-              {c.first_name} {c.last_name}
-            </p>
-            <p className="text-muted-foreground truncate text-xs">{c.email}</p>
-          </div>
+        <div className="flex items-center gap-2.5 text-left">
+          <UserAvatar
+            imageUrl={c.image_url}
+            firstName={c.first_name}
+            lastName={c.last_name}
+            className="h-7 w-7"
+          />
+          <span className="text-foreground truncate text-sm font-medium">
+            {c.first_name} {c.last_name}
+            {c.current_position_title && (
+              <span className="text-muted-foreground ml-1 font-normal">
+                — {c.current_position_title}
+              </span>
+            )}
+          </span>
         </div>
       )}
       renderItem={(c) => (
         <div className="flex items-center gap-3">
-          <div className="h-8 w-8 shrink-0">
-            <UserAvatar
-              imageUrl={c.image_url}
-              firstName={c.first_name}
-              lastName={c.last_name}
-            />
-          </div>
+          <UserAvatar
+            imageUrl={c.image_url}
+            firstName={c.first_name}
+            lastName={c.last_name}
+            className="h-9 w-9"
+          />
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
               <p className="text-foreground truncate text-sm font-medium">
                 {c.first_name} {c.last_name}
               </p>
-              {(c as any).mobility_status === "OPEN" && (
+              {c.mobility_status === "OPEN" && (
                 <Badge className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 shrink-0 px-1.5 py-0 text-[10px] font-semibold">
-                  Open to mobility
+                  Open
                 </Badge>
               )}
             </div>
-            <p className="text-muted-foreground truncate text-xs">
+            {c.current_position_title && (
+              <p className="text-muted-foreground truncate text-xs">
+                {c.current_position_title}
+              </p>
+            )}
+            <p className="text-muted-foreground/70 truncate text-[11px]">
               {c.email}
-              {c.current_position_title && ` · ${c.current_position_title}`}
             </p>
           </div>
         </div>

@@ -297,3 +297,13 @@
         @apply pr-10;
     }
 }
+
+/* NProgress — must live outside @layer to beat nprogress.css specificity */
+#nprogress .bar {
+    background: #ff6900;
+    height: 3px;
+}
+
+#nprogress .peg {
+    box-shadow: 0 0 10px #ff6900, 0 0 5px #ff6900;
+}

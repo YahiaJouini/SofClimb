@@ -1,23 +1,9 @@
-import type { Collaborator } from "../collaborator/collaborator"
-import type { CollaboratorSkill } from "../collaborator/collaborator-skill"
-import type { Experience } from "../collaborator/experience"
-import type { Education } from "../collaborator/education"
-import type { Certification } from "../collaborator/certification"
-
-export type CollaboratorTiny = {
-  id: string
-  email: string
-  first_name: string | null
-  last_name: string | null
-  image_url: string | null
-  current_position_title: string | null
-  mobility_status?: string | null
-}
-
-export type CollaboratorProfile = Collaborator & {
-  current_position_title: string | null
-  skills: CollaboratorSkill[]
-  work_experiences: Experience[]
-  educations: Education[]
-  certifications: Certification[]
-}
+/**
+ * HR-specific re-exports of shared profile types.
+ *
+ * CollaboratorTiny and CollaboratorProfile previously lived here but are now
+ * consolidated in @/types/profile.ts. These re-exports preserve backward
+ * compatibility for any HR-specific code that hasn't migrated yet.
+ */
+export type { ProfilePreview as CollaboratorTiny } from "../profile"
+export type { ProfileFull as CollaboratorProfile } from "../profile"

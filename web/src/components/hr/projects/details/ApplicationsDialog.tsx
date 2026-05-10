@@ -2,7 +2,7 @@ import { ArchiveBook, More, User, SearchStatus1, TickCircle, CloseCircle } from 
 import { useMemo, useState } from "react"
 import { toast } from "react-hot-toast"
 
-import { CandidateProfileDialog } from "@/components/hr/collaborators/CandidateProfileDialog"
+import { CollaboratorPreviewDialog } from "@/components/global/CollaboratorPreviewDialog"
 import { UserAvatar } from "@/components/global/UserAvatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -317,7 +317,7 @@ export function ApplicationsDialog({
         )}
       </div>
 
-      <CandidateProfileDialog
+      <CollaboratorPreviewDialog
         collaboratorId={profileId}
         open={!!profileId}
         onOpenChange={(open) => !open && setProfileId(null)}

@@ -3,7 +3,7 @@ from fastapi_pagination import Params
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.database import get_session
-from app.schemas.hr.collaborator import CollaboratorTinyOut
+from app.schemas.hr.collaborator import CollaboratorSummaryOut
 from app.schemas.pagination import PaginatedResponse
 from app.schemas.response import ResponseSchema
 from app.services.hr.collaborator import CollaboratorManagementService
@@ -20,7 +20,7 @@ async def get_service(
     return CollaboratorManagementService(db)
 
 
-@router.get("", response_model=ResponseSchema[PaginatedResponse[CollaboratorTinyOut]])
+@router.get("", response_model=ResponseSchema[PaginatedResponse[CollaboratorSummaryOut]])
 async def search_collaborators(
     params: Params = Depends(),
     q: str | None = Query(None, description="Search by name or email"),

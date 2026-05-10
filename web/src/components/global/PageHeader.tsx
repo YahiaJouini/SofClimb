@@ -31,7 +31,6 @@ export function PageHeader({
         <div className="mb-2">
           <Button
             variant="ghost"
-            size="sm"
             className="text-muted-foreground hover:text-foreground -ml-2 gap-1.5 px-3 text-sm font-medium"
             onClick={() => navigate({ to: ".." })}
           >

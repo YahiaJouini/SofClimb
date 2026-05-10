@@ -22,6 +22,15 @@ class CollaboratorSummaryOut(CollaboratorTinyOut):
     model_config = ConfigDict(from_attributes=True)
 
 
+class ProfilePreviewOut(CollaboratorSummaryOut):
+    """Enriched preview for popup dialogs — enough context to avoid page navigation."""
+
+    bio: str | None = None
+    years_of_experience: int | None = None
+    skills_count: int = 0
+    model_config = ConfigDict(from_attributes=True)
+
+
 class CollaboratorProfileOut(CollaboratorMeOut):
     """Full profile returned to HR when clicking on a candidate in the staffing funnel."""
     

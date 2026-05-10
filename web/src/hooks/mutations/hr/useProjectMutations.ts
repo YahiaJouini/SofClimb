@@ -16,7 +16,7 @@ import {
   updateRole,
   updateProject,
 } from "@/api/hr/project"
-import { capacityKeys } from "@/api/collaborator/capacity"
+import { myProjectsKeys } from "@/api/collaborator/my-projects"
 
 import type { UUID } from "@/types/global"
 import type {
@@ -61,7 +61,7 @@ export const useArchiveProject = () => {
     mutationFn: (id: UUID) => archiveProject(id),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: projectKeys.all })
-      qc.invalidateQueries({ queryKey: capacityKeys.all })
+      qc.invalidateQueries({ queryKey: myProjectsKeys.all })
     },
   })
 }
@@ -143,7 +143,7 @@ export const useDirectAssign = (projectId: UUID) => {
       qc.invalidateQueries({ queryKey: projectKeys.detail(projectId) })
       qc.invalidateQueries({ queryKey: projectKeys.all })
       qc.invalidateQueries({ queryKey: rosterKeys.detail(projectId) })
-      qc.invalidateQueries({ queryKey: capacityKeys.all })
+      qc.invalidateQueries({ queryKey: myProjectsKeys.all })
     },
   })
 }
@@ -170,7 +170,7 @@ export const useReviewApplication = (roleId: number, projectId: UUID) => {
       qc.invalidateQueries({ queryKey: projectKeys.all })
       qc.invalidateQueries({ queryKey: applicationKeys.all })
       qc.invalidateQueries({ queryKey: rosterKeys.detail(projectId) })
-      qc.invalidateQueries({ queryKey: capacityKeys.all })
+      qc.invalidateQueries({ queryKey: myProjectsKeys.all })
     },
   })
 }
@@ -189,7 +189,7 @@ export const useUnassign = (projectId: UUID) => {
       qc.invalidateQueries({ queryKey: projectKeys.detail(projectId) })
       qc.invalidateQueries({ queryKey: projectKeys.all })
       qc.invalidateQueries({ queryKey: rosterKeys.detail(projectId) })
-      qc.invalidateQueries({ queryKey: capacityKeys.all })
+      qc.invalidateQueries({ queryKey: myProjectsKeys.all })
     },
   })
 }
@@ -208,7 +208,7 @@ export const useUnassignByCollaborator = (projectId: UUID) => {
       qc.invalidateQueries({ queryKey: projectKeys.detail(projectId) })
       qc.invalidateQueries({ queryKey: projectKeys.all })
       qc.invalidateQueries({ queryKey: rosterKeys.detail(projectId) })
-      qc.invalidateQueries({ queryKey: capacityKeys.all })
+      qc.invalidateQueries({ queryKey: myProjectsKeys.all })
     },
   })
 }

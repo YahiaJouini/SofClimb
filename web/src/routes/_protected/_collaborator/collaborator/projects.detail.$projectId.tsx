@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { MarketplaceDetailContent } from "@/components/collaborator/projects/MarketplaceDetailContent"
+import { MarketplaceDetailContent } from "@/components/collaborator/projects/marketplace/MarketplaceDetailContent"
 
 export const Route = createFileRoute(
   "/_protected/_collaborator/collaborator/projects/detail/$projectId",
