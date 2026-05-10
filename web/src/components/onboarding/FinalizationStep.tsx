@@ -143,9 +143,8 @@ export function FinalizationStep() {
       <div className="flex items-start gap-3 rounded-lg border border-green-200 bg-green-50/50 p-3 dark:border-green-900/50 dark:bg-green-950/10">
         <TickCircle
           size={16}
-          variant="Bold"
+          variant="Bold" color="currentColor"
           className="mt-0.5 shrink-0 text-green-600 dark:text-green-400"
-          color="currentColor"
         />
         <div className="text-xs leading-relaxed text-green-800 dark:text-green-300">
           <p className="font-medium">

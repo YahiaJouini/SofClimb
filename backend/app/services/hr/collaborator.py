@@ -13,7 +13,6 @@ from fastapi import HTTPException, status
 from sqlalchemy.orm import selectinload
 from app.database.models.collaborator import CollaboratorSkill
 from app.schemas.collaborator.certification import CertificationOut
-from app.schemas.collaborator.collaborator import ManagerOut
 from app.schemas.collaborator.education import EducationOut
 from app.schemas.collaborator.work_experience import WorkExperienceOut
 from app.schemas.hr.collaborator import CollaboratorProfileOut
@@ -21,7 +20,7 @@ from app.schemas.collaborator.skill import CollaboratorSkillOut, CategoryOut
 from app.database.models.skill import Skill
 from app.database.models.collaborator import Collaborator
 from app.database.models.user import User
-from app.schemas.hr.collaborator import CollaboratorTinyOut
+from app.schemas.hr.collaborator import CollaboratorSummaryOut
 from app.schemas.pagination import PaginatedResponse
 
 
@@ -33,11 +32,12 @@ class CollaboratorManagementService:
         self,
         params: Params,
         query: str | None = None,
-    ) -> PaginatedResponse[CollaboratorTinyOut]:
+    ) -> PaginatedResponse[CollaboratorSummaryOut]:
         # Always join User since we need it for ordering and searching
         stmt = (
             select(Collaborator)
             .join(Collaborator.user)
+            .where(User.is_onboarded.is_(True))
             .options(
                 joinedload(Collaborator.user).joinedload(User.job_position),
             )
@@ -60,25 +60,26 @@ class CollaboratorManagementService:
             result = await self.db.execute(stmt)
             collaborators = result.unique().scalars().all()
 
-            items: list[CollaboratorTinyOut] = []
+            items: list[CollaboratorSummaryOut] = []
             for collab in collaborators:
                 user = collab.user
                 position_title = (
                     user.job_position.title if user.job_position else None
                 )
                 items.append(
-                    CollaboratorTinyOut(
+                    CollaboratorSummaryOut(
                         id=collab.id,
                         first_name=user.first_name,
                         last_name=user.last_name,
                         image_url=user.image_url,
                         email=user.email,
                         current_position_title=position_title,
+                        mobility_status=collab.mobility_status.value if collab.mobility_status else None,
                     )
                 )
 
             total = len(items)
-            return PaginatedResponse[CollaboratorTinyOut](
+            return PaginatedResponse[CollaboratorSummaryOut](
                 items=items,
                 total=total,
                 page=1,
@@ -98,7 +99,6 @@ class CollaboratorManagementService:
             select(Collaborator)
             .options(
                 joinedload(Collaborator.user).joinedload(User.job_position),
-                joinedload(Collaborator.manager),
                 joinedload(Collaborator.contact_info),
                 selectinload(Collaborator.skills).joinedload(CollaboratorSkill.skill),
                 selectinload(Collaborator.skills)
@@ -120,9 +120,6 @@ class CollaboratorManagementService:
             )
 
         user = collab.user
-        manager_out = (
-            ManagerOut.model_validate(collab.manager) if collab.manager else None
-        )
         contact_info = collab.contact_info
 
         mapped_skills = [
@@ -160,7 +157,6 @@ class CollaboratorManagementService:
             is_public=user.is_public,
             cv_url=collab.cv_url,
             is_cv_public=collab.is_cv_public,
-            manager=manager_out,
             phone_number=contact_info.phone_number if contact_info else None,
             linkedin_url=contact_info.linkedin_url if contact_info else None,
             github_url=contact_info.github_url if contact_info else None,
@@ -182,25 +178,26 @@ class CollaboratorManagementService:
 
     def _map_to_strict_page(
         self, raw_page: Any
-    ) -> PaginatedResponse[CollaboratorTinyOut]:
-        items: list[CollaboratorTinyOut] = []
+    ) -> PaginatedResponse[CollaboratorSummaryOut]:
+        items: list[CollaboratorSummaryOut] = []
         for collab in raw_page.items:
             user = collab.user
             position_title = (
                 collab.user.job_position.title if collab.user.job_position else None
             )
             items.append(
-                CollaboratorTinyOut(
+                CollaboratorSummaryOut(
                     id=collab.id,
                     first_name=user.first_name,
                     last_name=user.last_name,
                     image_url=user.image_url,
                     email=user.email,
                     current_position_title=position_title,
+                    mobility_status=collab.mobility_status.value if collab.mobility_status else None,
                 )
             )
 
-        return PaginatedResponse[CollaboratorTinyOut](
+        return PaginatedResponse[CollaboratorSummaryOut](
             items=items,
             total=raw_page.total,
             page=raw_page.page,

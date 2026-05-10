@@ -122,8 +122,7 @@ export function VerificationReviewDialog({
                 <>
                   <TickCircle
                     size="16"
-                    variant="Bold"
-                    color="currentColor"
+                    variant="Bold" color="currentColor"
                     className="mr-1.5"
                   />
                   Approve & Grant Skills
@@ -132,8 +131,7 @@ export function VerificationReviewDialog({
                 <>
                   <CloseCircle
                     size="16"
-                    variant="Bold"
-                    color="currentColor"
+                    variant="Bold" color="currentColor"
                     className="mr-1.5"
                   />
                   Reject

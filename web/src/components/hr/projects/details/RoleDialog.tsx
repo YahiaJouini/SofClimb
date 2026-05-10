@@ -57,6 +57,7 @@ export function RoleDialog(props: Props) {
             start_date: defaultValues.start_date,
             end_date: defaultValues.end_date ?? "",
             hours_per_week: defaultValues.hours_per_week,
+            headcount: defaultValues.headcount ?? 1,
             skill_ids: defaultValues.skills?.map((s) => s.id) ?? [],
           }
         : ROLE_INITIAL_VALUES,
@@ -122,7 +123,7 @@ export function RoleDialog(props: Props) {
           </div>
 
           <div className="flex min-h-0 flex-1 flex-col gap-6">
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               <FormField
                 control={form.control}
                 name="title"
@@ -134,8 +135,7 @@ export function RoleDialog(props: Props) {
                     icon={
                       <Briefcase
                         size="18"
-                        variant="Outline"
-                        color="currentColor"
+                        variant="Outline" color="currentColor"
                       />
                     }
                     hasError={!!fieldState.error}
@@ -153,6 +153,21 @@ export function RoleDialog(props: Props) {
                     type="number"
                     label="Hours per Week (1-40)"
                     placeholder="e.g. 10, 20, 40"
+                    hasError={!!fieldState.error}
+                  />
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="headcount"
+                render={({ field, fieldState }) => (
+                  <InputField
+                    {...field}
+                    value={String(field.value)}
+                    type="number"
+                    label="Headcount (1-5)"
+                    placeholder="e.g. 1, 2, 3"
                     hasError={!!fieldState.error}
                   />
                 )}

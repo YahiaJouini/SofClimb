@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import uuid
+from datetime import date
 
 from fastapi import HTTPException, status
 from sqlalchemy import delete, func, select
@@ -39,6 +40,7 @@ class HRProjectRoleService(HRProjectBaseService):
             title=payload.title,
             description=payload.description,
             hours_per_week=payload.hours_per_week,
+            headcount=payload.headcount,
             start_date=payload.start_date,
             end_date=payload.end_date,
             status=ProjectNeedStatus.DRAFT,
@@ -70,6 +72,8 @@ class HRProjectRoleService(HRProjectBaseService):
             role.description = payload.description
         if payload.hours_per_week is not None:
             role.hours_per_week = payload.hours_per_week
+        if payload.headcount is not None:
+            role.headcount = payload.headcount
         if payload.start_date is not None:
             role.start_date = payload.start_date
         if payload.end_date is not None:
@@ -125,36 +129,30 @@ class HRProjectRoleService(HRProjectBaseService):
     async def direct_assign(
         self, role_id: int, payload: DirectAssignRequest, requester: Claims
     ) -> ProjectRoleOut:
-        from sqlalchemy import func
-
         role = await self._get_role_or_404(role_id)
 
-        if role.status == ProjectNeedStatus.OPEN:
+        if role.status == ProjectNeedStatus.CANCELLED:
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
-                detail="Cannot directly assign a published role. Unpublish it first.",
+                detail="Cannot assign to a cancelled role",
             )
-        if role.status == ProjectNeedStatus.FULFILLED:
+
+        # Count current active assignments
+        active_count = await self._active_assignment_count(role_id)
+        if active_count >= role.headcount:
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
-                detail="This role is already fulfilled",
+                detail=f"This role is at capacity ({active_count}/{role.headcount})",
             )
 
         collaborator = await self._get_collaborator_or_404(payload.collaborator_id)
 
+        # Duplicate guard: same collaborator cannot hold the same role twice simultaneously
+        await self._check_duplicate_assignment(collaborator.id, role_id)
+
         # Capacity check
         max_hours = collaborator.weekly_capacity_hours
-        capacity_stmt = (
-            select(func.coalesce(func.sum(ProjectRole.hours_per_week), 0))
-            .select_from(ProjectAssignment)
-            .join(ProjectRole, ProjectAssignment.project_role_id == ProjectRole.id)
-            .where(
-                ProjectAssignment.collaborator_id == collaborator.id,
-                ProjectAssignment.end_date.is_(None),
-                ProjectRole.status == ProjectNeedStatus.FULFILLED,
-            )
-        )
-        current_hours = int((await self.db.execute(capacity_stmt)).scalar_one())
+        current_hours = await self._total_allocated_hours(collaborator.id)
 
         if current_hours + role.hours_per_week > max_hours:
             remaining = max(0, max_hours - current_hours)
@@ -173,8 +171,70 @@ class HRProjectRoleService(HRProjectBaseService):
         )
         self.db.add(assignment)
 
-        role.status = ProjectNeedStatus.FULFILLED
-        role.is_published = False
+        # Check if role is now at headcount
+        new_count = active_count + 1
+        if new_count >= role.headcount:
+            role.status = ProjectNeedStatus.FULFILLED
+            role.is_published = False
+
+        await self.db.commit()
+        return await self._load_single_role_out(role_id)
+
+    async def unassign(
+        self, role_id: int, assignment_id: int
+    ) -> ProjectRoleOut:
+        """HR drops a collaborator from an active assignment, releasing capacity."""
+        role = await self._get_role_or_404(role_id)
+
+        stmt = select(ProjectAssignment).where(
+            ProjectAssignment.id == assignment_id,
+            ProjectAssignment.project_role_id == role_id,
+            ProjectAssignment.end_date.is_(None),
+        )
+        result = await self.db.execute(stmt)
+        assignment = result.scalar_one_or_none()
+
+        if not assignment:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Active assignment not found",
+            )
+
+        assignment.end_date = date.today()
+
+        # If role was fulfilled, reopen it since capacity was released
+        if role.status == ProjectNeedStatus.FULFILLED:
+            role.status = ProjectNeedStatus.OPEN
+            role.is_published = True
+
+        await self.db.commit()
+        return await self._load_single_role_out(role_id)
+
+    async def unassign_by_collaborator(
+        self, role_id: int, collaborator_id: uuid.UUID
+    ) -> ProjectRoleOut:
+        """HR drops a collaborator from a role by collaborator ID (used from role cards)."""
+        role = await self._get_role_or_404(role_id)
+
+        stmt = select(ProjectAssignment).where(
+            ProjectAssignment.collaborator_id == collaborator_id,
+            ProjectAssignment.project_role_id == role_id,
+            ProjectAssignment.end_date.is_(None),
+        )
+        result = await self.db.execute(stmt)
+        assignment = result.scalar_one_or_none()
+
+        if not assignment:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Active assignment not found for this collaborator",
+            )
+
+        assignment.end_date = date.today()
+
+        if role.status == ProjectNeedStatus.FULFILLED:
+            role.status = ProjectNeedStatus.OPEN
+            role.is_published = True
 
         await self.db.commit()
         return await self._load_single_role_out(role_id)
@@ -196,6 +256,51 @@ class HRProjectRoleService(HRProjectBaseService):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="One or more skill IDs are invalid",
+            )
+
+    async def _active_assignment_count(self, role_id: int) -> int:
+        """Count active (non-ended) assignments for a role."""
+        stmt = (
+            select(func.count())
+            .select_from(ProjectAssignment)
+            .where(
+                ProjectAssignment.project_role_id == role_id,
+                ProjectAssignment.end_date.is_(None),
+            )
+        )
+        return int((await self.db.execute(stmt)).scalar_one())
+
+    async def _total_allocated_hours(self, collaborator_id: uuid.UUID) -> int:
+        """Sum of hours_per_week across all active assignments for a collaborator."""
+        stmt = (
+            select(func.coalesce(func.sum(ProjectRole.hours_per_week), 0))
+            .select_from(ProjectAssignment)
+            .join(ProjectRole, ProjectAssignment.project_role_id == ProjectRole.id)
+            .where(
+                ProjectAssignment.collaborator_id == collaborator_id,
+                ProjectAssignment.end_date.is_(None),
+            )
+        )
+        return int((await self.db.execute(stmt)).scalar_one())
+
+    async def _check_duplicate_assignment(
+        self, collaborator_id: uuid.UUID, role_id: int
+    ) -> None:
+        """Enforce: a collaborator CANNOT be assigned to the exact same role twice simultaneously."""
+        stmt = (
+            select(func.count())
+            .select_from(ProjectAssignment)
+            .where(
+                ProjectAssignment.collaborator_id == collaborator_id,
+                ProjectAssignment.project_role_id == role_id,
+                ProjectAssignment.end_date.is_(None),
+            )
+        )
+        count = int((await self.db.execute(stmt)).scalar_one())
+        if count > 0:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="This collaborator is already assigned to this role",
             )
 
     async def _load_single_role_out(self, role_id: int) -> ProjectRoleOut:
@@ -227,9 +332,12 @@ class HRProjectRoleService(HRProjectBaseService):
         )
         app_count = (await self.db.execute(app_count_stmt)).scalar_one()
 
-        assigned = None
-        if role.assignments:
-            assigned = self._collaborator_tiny(role.assignments[0].collaborator)
+        # Collect all active (non-ended) assigned collaborators
+        assigned = [
+            self._collaborator_tiny(a.collaborator)
+            for a in role.assignments
+            if a.end_date is None
+        ]
 
         return ProjectRoleOut(
             id=role.id,
@@ -242,8 +350,9 @@ class HRProjectRoleService(HRProjectBaseService):
             status=role.status,
             is_published=role.is_published,
             hours_per_week=role.hours_per_week,
+            headcount=role.headcount,
             start_date=role.start_date,
             end_date=role.end_date,
-            assigned_collaborator=assigned,
+            assigned_collaborators=assigned,
             applications_count=app_count,
         )

@@ -114,7 +114,7 @@ export function SubmitCompletionDialog({
             <div className="border-destructive bg-secondary/30 flex items-start gap-3 border-l-2 p-3">
               <Warning2
                 size="20"
-                variant="Outline"
+                variant="Outline" color="currentColor"
                 className="text-destructive mt-0.5 shrink-0"
               />
               <div className="flex flex-col">

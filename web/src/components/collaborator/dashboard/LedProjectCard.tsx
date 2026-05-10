@@ -16,7 +16,7 @@ export function LedProjectCard({ project }: Props) {
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="bg-warning/10 text-warning flex h-10 w-10 shrink-0 items-center justify-center rounded-lg">
-            <FolderCross size="20" variant="Bold" />
+            <FolderCross size="20" variant="Bold" color="currentColor" />
           </div>
           <div className="min-w-0">
             <p className="text-foreground text-sm font-semibold leading-tight truncate">
@@ -34,8 +34,7 @@ export function LedProjectCard({ project }: Props) {
         <div className="flex items-center gap-1.5 text-xs">
           <People
             size="14"
-            variant="Outline"
-            color="currentColor"
+            variant="Outline" color="currentColor"
             className="text-muted-foreground"
           />
           <span className="text-foreground font-medium">
@@ -46,8 +45,7 @@ export function LedProjectCard({ project }: Props) {
         <div className="flex items-center gap-1.5 text-xs">
           <Clock
             size="14"
-            variant="Outline"
-            color="currentColor"
+            variant="Outline" color="currentColor"
             className="text-muted-foreground"
           />
           <span className="text-foreground font-medium tabular-nums">

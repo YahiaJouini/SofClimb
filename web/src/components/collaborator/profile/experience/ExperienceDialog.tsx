@@ -140,8 +140,7 @@ export function ExperienceDialog(
                   icon={
                     <Briefcase
                       size="18"
-                      variant="Outline"
-                      color="currentColor"
+                      variant="Outline" color="currentColor"
                     />
                   }
                   hasError={!!fieldState.error}
@@ -159,8 +158,7 @@ export function ExperienceDialog(
                   icon={
                     <Building
                       size="18"
-                      variant="Outline"
-                      color="currentColor"
+                      variant="Outline" color="currentColor"
                     />
                   }
                   hasError={!!fieldState.error}
@@ -256,8 +254,7 @@ export function ExperienceDialog(
                   icon={
                     <Location
                       size="18"
-                      variant="Outline"
-                      color="currentColor"
+                      variant="Outline" color="currentColor"
                     />
                   }
                   hasError={!!fieldState.error}
@@ -286,7 +283,7 @@ export function ExperienceDialog(
           {/* Media & Links section */}
           <div className="flex flex-col gap-4 mt-2">
             <div className="bg-blue-50/50 text-blue-800 flex items-start gap-3 rounded-lg border border-blue-100 p-3 text-xs leading-relaxed dark:bg-blue-950/20 dark:text-blue-300 dark:border-blue-900/50">
-              <InfoCircle size="16" variant="Bold" className="shrink-0 mt-0.5" />
+              <InfoCircle size="16" variant="Bold" color="currentColor" className="shrink-0 mt-0.5" />
               <p>
                 It is strictly forbidden to upload confidential documents/videos in order to display them on the space dedicated to uploading media.
               </p>

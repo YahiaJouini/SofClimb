@@ -81,3 +81,31 @@ async def direct_assign(
 ):
     role = await service.direct_assign(role_id, payload, claims)
     return ResponseSchema(data=role, message="Collaborator assigned successfully")
+
+
+@router.delete(
+    "/roles/{role_id}/assignments/{assignment_id}",
+    response_model=ResponseSchema[ProjectRoleOut],
+)
+async def unassign(
+    role_id: int,
+    assignment_id: int,
+    _claims: Claims = Depends(require_auth(SystemRole.HR)),
+    service: HRProjectRoleService = Depends(get_role_service),
+):
+    role = await service.unassign(role_id, assignment_id)
+    return ResponseSchema(data=role, message="Collaborator unassigned successfully")
+
+
+@router.delete(
+    "/roles/{role_id}/assignments/by-collaborator/{collaborator_id}",
+    response_model=ResponseSchema[ProjectRoleOut],
+)
+async def unassign_by_collaborator(
+    role_id: int,
+    collaborator_id: uuid.UUID,
+    _claims: Claims = Depends(require_auth(SystemRole.HR)),
+    service: HRProjectRoleService = Depends(get_role_service),
+):
+    role = await service.unassign_by_collaborator(role_id, collaborator_id)
+    return ResponseSchema(data=role, message="Collaborator unassigned successfully")

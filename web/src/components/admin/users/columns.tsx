@@ -203,8 +203,7 @@ export const getColumns = (
               >
                 <Edit2
                   size="16"
-                  variant="Outline"
-                  color="currentColor"
+                  variant="Outline" color="currentColor"
                   className="mr-2.5"
                 />
                 <span className="text-sm font-medium">Edit User</span>
@@ -216,8 +215,7 @@ export const getColumns = (
               >
                 <Trash
                   size="16"
-                  variant="Outline"
-                  color="currentColor"
+                  variant="Outline" color="currentColor"
                   className="mr-2.5"
                 />
                 <span className="text-sm font-medium">Delete User</span>

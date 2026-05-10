@@ -14,6 +14,7 @@ import {
   FolderCross,
   Data,
   Building3,
+  Global,
 } from "iconsax-react"
 import type { IconProps } from "iconsax-react"
 
@@ -21,7 +22,8 @@ export type SidebarSection =
   | "Workspace"
   | "Identity"
   | "Mobility"
-  | "Staffing"
+  | "Growth"
+  | "People"
   | "Taxonomy"
   | "System"
 
@@ -30,16 +32,11 @@ export type SidebarLink = {
   href: any // LinkProps["to"]
   icon: React.ComponentType<IconProps>
   section: SidebarSection
+  disabled?: boolean
 }
 
 export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
   COLLABORATOR: [
-    {
-      label: "Dashboard",
-      href: "/collaborator/overview",
-      icon: Chart21,
-      section: "Workspace",
-    },
     {
       label: "My Profile",
       href: "/collaborator/profile",
@@ -57,11 +54,24 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
       href: "/under-construction",
       icon: Data,
       section: "Identity",
+      disabled: true,
     },
     {
-      label: "Internal Market",
-      href: "/collaborator/projects",
+      label: "Dashboard",
+      href: "/collaborator/overview",
+      icon: Chart21,
+      section: "Workspace",
+    },
+    {
+      label: "My Projects",
+      href: "/collaborator/my-projects",
       icon: Briefcase,
+      section: "Workspace",
+    },
+    {
+      label: "Published Projects",
+      href: "/collaborator/projects",
+      icon: Global,
       section: "Mobility",
     },
     {
@@ -74,19 +84,21 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
       label: "Training Catalog",
       href: "/collaborator/training-catalog",
       icon: BookSaved,
-      section: "Mobility",
+      section: "Growth",
     },
     {
       label: "AI Insights",
       href: "/under-construction",
       icon: CpuCharge,
-      section: "Mobility",
+      section: "Growth",
+      disabled: true,
     },
     {
       label: "Settings",
       href: "/under-construction",
       icon: Setting2,
       section: "System",
+      disabled: true,
     },
   ],
   HR: [
@@ -100,25 +112,26 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
       label: "Talent Pool",
       href: "/hr/users",
       icon: People,
-      section: "Staffing",
+      section: "People",
     },
     {
       label: "Project Missions",
       href: "/hr/projects",
       icon: FolderCross,
-      section: "Staffing",
+      section: "People",
     },
     {
-      label: "Applicant Pipeline",
+      label: "Application Funnel",
       href: "/hr/applications",
       icon: DirectInbox,
-      section: "Staffing",
+      section: "People",
     },
     {
       label: "AI Matching",
       href: "/under-construction",
       icon: CpuCharge,
-      section: "Staffing",
+      section: "People",
+      disabled: true,
     },
     {
       label: "Categories",
@@ -127,7 +140,7 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
       section: "Taxonomy",
     },
     {
-      label: "Master Skills",
+      label: "Skills Registry",
       href: "/hr/skills",
       icon: Data,
       section: "Taxonomy",
@@ -149,6 +162,7 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
       href: "/under-construction",
       icon: Setting2,
       section: "System",
+      disabled: true,
     },
   ],
   ADMIN: [
@@ -181,6 +195,7 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
       href: "/under-construction",
       icon: Setting2,
       section: "System",
+      disabled: true,
     },
   ],
 }

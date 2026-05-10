@@ -146,9 +146,8 @@ function Calendar({
             return (
               <ArrowLeft2
                 size="16"
-                variant="Outline"
+                variant="Outline" color="currentColor"
                 className={cn(className)}
-                color="currentColor"
                 {...props}
               />
             )
@@ -157,9 +156,8 @@ function Calendar({
             return (
               <ArrowRight2
                 size="16"
-                variant="Outline"
+                variant="Outline" color="currentColor"
                 className={cn(className)}
-                color="currentColor"
                 {...props}
               />
             )
@@ -167,9 +165,8 @@ function Calendar({
           return (
             <ArrowDown2
               size="16"
-              variant="Outline"
+              variant="Outline" color="currentColor"
               className={cn(className)}
-              color="currentColor"
               {...props}
             />
           )

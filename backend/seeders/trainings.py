@@ -19,7 +19,7 @@ from seeders.constants import (
     COLLAB_INES_ID,
     HR_ID,
 )
-from datetime import datetime
+from datetime import datetime, UTC
 import uuid
 
 
@@ -66,7 +66,7 @@ async def seed_trainings_and_bridge(session: AsyncSession, skill_map: dict[str, 
         training_catalog_id=TRAINING_K8S_ID,
         collaborator_id=COLLAB_KARIM_ID,
         status=EnrollmentStatus.ENROLLED,
-        enrolled_at=datetime.utcnow()
+        enrolled_at=datetime.now(UTC)
     )
     session.add(karim_enrollment)
 
@@ -79,7 +79,7 @@ async def seed_trainings_and_bridge(session: AsyncSession, skill_map: dict[str, 
         project_role_id=k8s_role_id,
         collaborator_id=COLLAB_KARIM_ID,
         status=ApplicationStatus.PENDING,
-        applied_at=datetime.utcnow(),
+        applied_at=datetime.now(UTC),
         internal_notes="Candidate has a gap in Kubernetes (Current L2, Needs L4). However, they are currently enrolled in the Advanced K8s course."
     )
     session.add(karim_app)
@@ -110,9 +110,9 @@ async def seed_trainings_and_bridge(session: AsyncSession, skill_map: dict[str, 
         project_role_id=mlops_role_id,
         collaborator_id=COLLAB_INES_ID,
         status=ApplicationStatus.UNDER_REVIEW,
-        applied_at=datetime.utcnow(),
+        applied_at=datetime.now(UTC),
         reviewed_by_id=HR_ID,
-        reviewed_at=datetime.utcnow(),
+        reviewed_at=datetime.now(UTC),
         internal_notes="Strong Python/ML profile. Checking capacity availability before approving."
     )
     session.add(ines_app)

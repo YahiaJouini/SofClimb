@@ -5,6 +5,8 @@ import {
   createRole,
   createProject,
   directAssign,
+  unassignFromRole,
+  unassignByCollaborator,
   projectKeys,
   projectRoleKeys,
   applicationKeys,
@@ -167,6 +169,44 @@ export const useReviewApplication = (roleId: number, projectId: UUID) => {
       qc.invalidateQueries({ queryKey: projectKeys.detail(projectId) })
       qc.invalidateQueries({ queryKey: projectKeys.all })
       qc.invalidateQueries({ queryKey: applicationKeys.all })
+      qc.invalidateQueries({ queryKey: rosterKeys.detail(projectId) })
+      qc.invalidateQueries({ queryKey: capacityKeys.all })
+    },
+  })
+}
+
+export const useUnassign = (projectId: UUID) => {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: ({
+      roleId,
+      assignmentId,
+    }: {
+      roleId: number
+      assignmentId: number
+    }) => unassignFromRole(roleId, assignmentId),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: projectKeys.detail(projectId) })
+      qc.invalidateQueries({ queryKey: projectKeys.all })
+      qc.invalidateQueries({ queryKey: rosterKeys.detail(projectId) })
+      qc.invalidateQueries({ queryKey: capacityKeys.all })
+    },
+  })
+}
+
+export const useUnassignByCollaborator = (projectId: UUID) => {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: ({
+      roleId,
+      collaboratorId,
+    }: {
+      roleId: number
+      collaboratorId: string
+    }) => unassignByCollaborator(roleId, collaboratorId),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: projectKeys.detail(projectId) })
+      qc.invalidateQueries({ queryKey: projectKeys.all })
       qc.invalidateQueries({ queryKey: rosterKeys.detail(projectId) })
       qc.invalidateQueries({ queryKey: capacityKeys.all })
     },

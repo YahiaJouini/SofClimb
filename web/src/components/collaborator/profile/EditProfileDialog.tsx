@@ -178,8 +178,7 @@ export function EditProfileDialog({
                   icon={
                     <TextalignJustifycenter
                       size="18"
-                      variant="Outline"
-                      color="currentColor"
+                      variant="Outline" color="currentColor"
                     />
                   }
                   hasError={!!fieldState.error}

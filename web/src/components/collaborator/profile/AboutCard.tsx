@@ -1,12 +1,11 @@
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Briefcase, Edit2, ArrowSwapHorizontal, UserTick } from "iconsax-react"
+import { Briefcase, Edit2, ArrowSwapHorizontal } from "iconsax-react"
 import { EditAboutDialog } from "./EditAboutDialog"
 import ProfileSectionCard from "./ProfileSectionCard"
 import { useUpdateCollaboratorProfile } from "@/hooks/query/collaborator/useCollaborator"
 import type { Collaborator } from "@/types/collaborator"
 import { MOBILITY_STATUS_LABELS } from "@/types/collaborator"
-import { UserAvatar } from "@/components/global/UserAvatar"
 
 type AboutCardProps = {
   collaborator: Collaborator
@@ -64,30 +63,6 @@ export function AboutCard({ collaborator }: AboutCardProps) {
               <p className="text-foreground text-sm font-semibold">
                 {MOBILITY_STATUS_LABELS[collaborator.mobility_status]}
               </p>
-            </div>
-          </div>
-        )}
-
-        {collaborator.manager && (
-          <div className="flex items-center gap-3">
-            <div className="bg-primary/10 text-primary flex h-9 w-9 shrink-0 items-center justify-center rounded-lg">
-              <UserTick size="18" variant="Outline" color="currentColor" />
-            </div>
-            <div>
-              <p className="text-muted-foreground text-xs font-medium">Manager</p>
-              <div className="mt-0.5 flex items-center gap-2">
-                <div className="h-5 w-5">
-                  <UserAvatar
-                    imageUrl={collaborator.manager.image_url}
-                    firstName={collaborator.manager.first_name}
-                    lastName={collaborator.manager.last_name}
-                  />
-                </div>
-                <p className="text-foreground text-sm font-semibold">
-                  {collaborator.manager.first_name || "New Manager"}{" "}
-                  {collaborator.manager.last_name || ""}
-                </p>
-              </div>
             </div>
           </div>
         )}

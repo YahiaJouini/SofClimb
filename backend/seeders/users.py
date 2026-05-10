@@ -152,7 +152,6 @@ async def seed_users(session: AsyncSession):
         is_cv_public=True,
         mobility_status=MobilityStatus.OPEN,
         weekly_capacity_hours=40,
-        manager_id=HR_ID,
     )
     session.add(karim_profile)
 
@@ -163,7 +162,6 @@ async def seed_users(session: AsyncSession):
         is_cv_public=True,
         mobility_status=MobilityStatus.OPEN,
         weekly_capacity_hours=40,
-        manager_id=HR_ID,
     )
     session.add(ines_profile)
 
@@ -174,7 +172,6 @@ async def seed_users(session: AsyncSession):
         is_cv_public=True,
         mobility_status=MobilityStatus.OPEN,
         weekly_capacity_hours=32,  # Part-time
-        manager_id=HR_ID,
     )
     session.add(youssef_profile)
 

@@ -145,8 +145,7 @@ export function CategoryDialog(props: Props) {
             <div className="bg-accent/50 border-border flex items-center gap-3 rounded-lg border px-4 py-3">
               <Folder2
                 size="20"
-                variant="Bulk"
-                color="currentColor"
+                variant="Bulk" color="currentColor"
                 className="text-primary shrink-0"
               />
               <div className="min-w-0 flex-1">

@@ -41,3 +41,15 @@ class CollaboratorProjectBaseService:
             email=user.email,
             current_position_title=position_title,
         )
+
+    @staticmethod
+    def _collaborator_tiny_from_row(row: object) -> CollaboratorTinyOut:
+        """Build CollaboratorTinyOut from a raw SQL row with user_id, first_name, last_name, image_url, email."""
+        return CollaboratorTinyOut(
+            id=row.user_id,  # type: ignore[attr-defined]
+            first_name=row.first_name,  # type: ignore[attr-defined]
+            last_name=row.last_name,  # type: ignore[attr-defined]
+            image_url=row.image_url,  # type: ignore[attr-defined]
+            email=row.email,  # type: ignore[attr-defined]
+            current_position_title=None,
+        )

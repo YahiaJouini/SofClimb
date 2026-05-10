@@ -6,6 +6,7 @@ To eliminate token waste and prevent context hallucination, you MUST prioritize 
 1. **API Logic:** Analyze `API_SPEC.md` for all API definitions, endpoints, request/response schemas, and status codes. Do not scan `routes/` or `main.py` to guess routing logic.
 2. **Database & Relationships:** Analyze `SCHEMA.md` for all SQLAlchemy models, table relationships (1:N, M:N), and cascade constraints. Before proposing or modifying a model, verify its architectural fit to avoid redundancy and data normalization violations.
 3. **Reusable Logic:** Refer to `COMPONENTS.md` before generating any new frontend UI elements. **The "Never Invent" protocol is absolute.**
+4. **Never write alembic migrations** i will handle that myself
 
 ## 1. Hierarchy & Data Governance
 - **Categories (HR):** Infrastructural taxonomy. High-level grouping for skills. Exclusively managed by HR (creation, edits, and AI-assisted expansion). System Admin does not govern this business logic.

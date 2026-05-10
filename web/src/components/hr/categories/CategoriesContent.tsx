@@ -165,8 +165,7 @@ export function CategoriesContent({
             <div className="bg-muted flex h-14 w-14 items-center justify-center rounded-2xl">
               <FolderOpen
                 size="28"
-                variant="Bulk"
-                color="currentColor"
+                variant="Bulk" color="currentColor"
                 className="text-muted-foreground"
               />
             </div>

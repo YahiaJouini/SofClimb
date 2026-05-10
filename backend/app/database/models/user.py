@@ -67,6 +67,4 @@ class User(Base):
     hr: Mapped[HR | None] = relationship(
         back_populates="user", uselist=False, foreign_keys="[HR.id]", lazy="raise"
     )
-    managed_collaborators: Mapped[list["Collaborator"]] = relationship(
-        foreign_keys="[Collaborator.manager_id]", lazy="raise"
-    )
+

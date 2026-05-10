@@ -11,8 +11,9 @@ from app.database.models.application import ProjectApplication
 from app.database.models.collaborator import Collaborator, ProjectAssignment
 from app.database.models.enum import ApplicationStatus, ProjectNeedStatus
 from app.database.models.project import Project, ProjectRole
+from app.database.models.user import User
 from app.schemas.auth import Claims
-from app.schemas.collaborator.project.read import MyApplicationOut
+from app.schemas.collaborator.project.read import MyApplicationOut, TeamMemberTinyOut
 from app.schemas.pagination import PaginatedResponse
 from ._base import CollaboratorProjectBaseService
 
@@ -208,6 +209,63 @@ class CollaboratorApplicationService(CollaboratorProjectBaseService):
 
         raw_page = await paginate(self.db, query=stmt, params=params)
 
+        # Batch-fetch lead + team for all projects in the page
+        project_ids = list({app.project_role.project.id for app in raw_page.items})
+        lead_map: dict = {}
+        team_map: dict = {}
+
+        if project_ids:
+            # Leads
+            lead_stmt = (
+                select(
+                    Project.id.label("project_id"),
+                    User.id.label("user_id"),
+                    User.first_name,
+                    User.last_name,
+                    User.image_url,
+                    User.email,
+                )
+                .join(Collaborator, Project.lead_id == Collaborator.id)
+                .join(User, Collaborator.id == User.id)
+                .where(Project.id.in_(project_ids))
+            )
+            lead_result = await self.db.execute(lead_stmt)
+            for row in lead_result.all():
+                lead_map[row.project_id] = self._collaborator_tiny_from_row(row)
+
+            # Team members
+            team_stmt = (
+                select(
+                    ProjectRole.project_id,
+                    User.id,
+                    User.first_name,
+                    User.last_name,
+                    User.image_url,
+                    ProjectRole.title.label("role_title"),
+                )
+                .select_from(ProjectAssignment)
+                .join(ProjectRole, ProjectAssignment.project_role_id == ProjectRole.id)
+                .join(Collaborator, ProjectAssignment.collaborator_id == Collaborator.id)
+                .join(User, Collaborator.id == User.id)
+                .where(
+                    ProjectRole.project_id.in_(project_ids),
+                    ProjectAssignment.end_date.is_(None),
+                )
+            )
+            team_result = await self.db.execute(team_stmt)
+            for row in team_result.all():
+                if row.project_id not in team_map:
+                    team_map[row.project_id] = []
+                team_map[row.project_id].append(
+                    TeamMemberTinyOut(
+                        id=row.id,
+                        first_name=row.first_name,
+                        last_name=row.last_name,
+                        image_url=row.image_url,
+                        role_title=row.role_title,
+                    )
+                )
+
         items = [
             MyApplicationOut(
                 id=app.id,
@@ -220,6 +278,8 @@ class CollaboratorApplicationService(CollaboratorProjectBaseService):
                 project_name=app.project_role.project.name,
                 project_id=app.project_role.project.id,
                 reviewed_by=app.reviewed_by,
+                lead=lead_map.get(app.project_role.project.id),
+                team_members=team_map.get(app.project_role.project.id, []),
             )
             for app in raw_page.items
         ]

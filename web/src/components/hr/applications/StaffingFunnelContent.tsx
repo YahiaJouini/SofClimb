@@ -189,8 +189,7 @@ export function StaffingFunnelContent({
                 <div className="bg-muted mb-3 flex h-16 w-16 items-center justify-center rounded-full">
                   <DirectInbox
                     size="32"
-                    variant="Outline"
-                    color="currentColor"
+                    variant="Outline" color="currentColor"
                     className="text-muted-foreground"
                   />
                 </div>

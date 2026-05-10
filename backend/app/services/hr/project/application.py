@@ -3,10 +3,10 @@ from __future__ import annotations
 from datetime import datetime, timezone
 
 from fastapi import HTTPException, status
-from sqlalchemy import or_, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import joinedload
 
-from app.database.models.application import ProjectApplication
+from app.database.models.application import ProjectApplication, ProjectApplicationHistory
 from app.database.models.collaborator import Collaborator, ProjectAssignment
 from app.database.models.enum import ApplicationStatus, ProjectNeedStatus
 from app.database.models.project import ProjectRole
@@ -132,9 +132,6 @@ class HRApplicationService(HRProjectBaseService):
         payload: ApplicationReviewRequest,
         requester: Claims,
     ) -> ApplicationOut:
-        from sqlalchemy import func
-        from app.database.models.application import ProjectApplicationHistory
-
         stmt = (
             select(ProjectApplication)
             .options(
@@ -171,10 +168,13 @@ class HRApplicationService(HRProjectBaseService):
         old_status = application.status
         role = application.project_role
 
-        if role.status == ProjectNeedStatus.FULFILLED:
+        # Count current active assignments
+        active_count = await self._active_assignment_count(role.id)
+
+        if active_count >= role.headcount:
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
-                detail="This role is already fulfilled",
+                detail=f"This role is at capacity ({active_count}/{role.headcount})",
             )
 
         # Handle the state transition
@@ -192,17 +192,7 @@ class HRApplicationService(HRProjectBaseService):
             max_hours = collaborator.weekly_capacity_hours
 
             # Capacity check: only count active (non-ended) assignments
-            capacity_stmt = (
-                select(func.coalesce(func.sum(ProjectRole.hours_per_week), 0))
-                .select_from(ProjectAssignment)
-                .join(ProjectRole, ProjectAssignment.project_role_id == ProjectRole.id)
-                .where(
-                    ProjectAssignment.collaborator_id == application.collaborator_id,
-                    ProjectAssignment.end_date.is_(None),
-                    ProjectRole.status == ProjectNeedStatus.FULFILLED,
-                )
-            )
-            current_hours = int((await self.db.execute(capacity_stmt)).scalar_one())
+            current_hours = await self._total_allocated_hours(application.collaborator_id)
 
             if current_hours + role.hours_per_week > max_hours:
                 remaining = max(0, max_hours - current_hours)
@@ -214,6 +204,9 @@ class HRApplicationService(HRProjectBaseService):
                     ),
                 )
 
+            # Duplicate guard: same collaborator cannot hold the same role twice
+            await self._check_duplicate_assignment(application.collaborator_id, role.id)
+
             # Assign to role and transition to ASSIGNED atomically
             application.status = ApplicationStatus.ASSIGNED
 
@@ -224,38 +217,41 @@ class HRApplicationService(HRProjectBaseService):
             )
             self.db.add(assignment)
 
-            role.status = ProjectNeedStatus.FULFILLED
-            role.is_published = False
+            # Only fulfill + auto-reject if headcount is now met
+            new_count = active_count + 1
+            if new_count >= role.headcount:
+                role.status = ProjectNeedStatus.FULFILLED
+                role.is_published = False
 
-            # Auto-reject other pending/in-progress applications for this role
-            other_apps_stmt = select(ProjectApplication).where(
-                ProjectApplication.project_role_id == role.id,
-                ProjectApplication.id != application_id,
-                ProjectApplication.status.in_(
-                    [
-                        ApplicationStatus.PENDING,
-                        ApplicationStatus.UNDER_REVIEW,
-                    ]
-                ),
-            )
-            other_result = await self.db.execute(other_apps_stmt)
-            for other_app in other_result.scalars().all():
-                history_record = ProjectApplicationHistory(
-                    application_id=other_app.id,
-                    changed_by_id=requester.user_id,
-                    changed_at=now,
-                    old_status=other_app.status,
-                    new_status=ApplicationStatus.REJECTED,
+                # Auto-reject other pending/in-progress applications for this role
+                other_apps_stmt = select(ProjectApplication).where(
+                    ProjectApplication.project_role_id == role.id,
+                    ProjectApplication.id != application_id,
+                    ProjectApplication.status.in_(
+                        [
+                            ApplicationStatus.PENDING,
+                            ApplicationStatus.UNDER_REVIEW,
+                        ]
+                    ),
                 )
-                self.db.add(history_record)
+                other_result = await self.db.execute(other_apps_stmt)
+                for other_app in other_result.scalars().all():
+                    history_record = ProjectApplicationHistory(
+                        application_id=other_app.id,
+                        changed_by_id=requester.user_id,
+                        changed_at=now,
+                        old_status=other_app.status,
+                        new_status=ApplicationStatus.REJECTED,
+                    )
+                    self.db.add(history_record)
 
-                other_app.status = ApplicationStatus.REJECTED
-                other_app.reviewed_at = now
-                other_app.reviewed_by_id = requester.user_id
-                other_app.rejection_reason = "POSITION_FILLED"
-                other_app.internal_notes = (
-                    "Auto-rejected because the role was filled by another candidate."
-                )
+                    other_app.status = ApplicationStatus.REJECTED
+                    other_app.reviewed_at = now
+                    other_app.reviewed_by_id = requester.user_id
+                    other_app.rejection_reason = "POSITION_FILLED"
+                    other_app.internal_notes = (
+                        "Auto-rejected because the role was filled by another candidate."
+                    )
 
         elif payload.status == ApplicationStatus.REJECTED:
             application.rejection_reason = (
@@ -284,3 +280,50 @@ class HRApplicationService(HRProjectBaseService):
             rejection_reason=application.rejection_reason,
             internal_notes=application.internal_notes,
         )
+
+    # --- Private Utilities ---
+
+    async def _active_assignment_count(self, role_id: int) -> int:
+        """Count active (non-ended) assignments for a role."""
+        stmt = (
+            select(func.count())
+            .select_from(ProjectAssignment)
+            .where(
+                ProjectAssignment.project_role_id == role_id,
+                ProjectAssignment.end_date.is_(None),
+            )
+        )
+        return int((await self.db.execute(stmt)).scalar_one())
+
+    async def _total_allocated_hours(self, collaborator_id: object) -> int:
+        """Sum of hours_per_week across all active assignments for a collaborator."""
+        stmt = (
+            select(func.coalesce(func.sum(ProjectRole.hours_per_week), 0))
+            .select_from(ProjectAssignment)
+            .join(ProjectRole, ProjectAssignment.project_role_id == ProjectRole.id)
+            .where(
+                ProjectAssignment.collaborator_id == collaborator_id,
+                ProjectAssignment.end_date.is_(None),
+            )
+        )
+        return int((await self.db.execute(stmt)).scalar_one())
+
+    async def _check_duplicate_assignment(
+        self, collaborator_id: object, role_id: int
+    ) -> None:
+        """Enforce: a collaborator CANNOT be assigned to the same role twice simultaneously."""
+        stmt = (
+            select(func.count())
+            .select_from(ProjectAssignment)
+            .where(
+                ProjectAssignment.collaborator_id == collaborator_id,
+                ProjectAssignment.project_role_id == role_id,
+                ProjectAssignment.end_date.is_(None),
+            )
+        )
+        count = int((await self.db.execute(stmt)).scalar_one())
+        if count > 0:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="This collaborator is already assigned to this role",
+            )

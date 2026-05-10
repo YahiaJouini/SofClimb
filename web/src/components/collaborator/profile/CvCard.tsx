@@ -107,8 +107,7 @@ export function CvCard({ collaborator }: CvCardProps) {
             >
               <DocumentUpload
                 size="18"
-                variant="Outline"
-                color="currentColor"
+                variant="Outline" color="currentColor"
               />
             </Button>
             <Button

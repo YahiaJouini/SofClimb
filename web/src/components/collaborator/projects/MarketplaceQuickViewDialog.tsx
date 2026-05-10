@@ -78,8 +78,7 @@ export function MarketplaceQuickViewDialog({
                 Full Project Dashboard{" "}
                 <ExportSquare
                   size="16"
-                  variant="Bold"
-                  color="currentColor"
+                  variant="Bold" color="currentColor"
                   className="ml-2"
                 />
               </Link>
@@ -129,8 +128,7 @@ export function MarketplaceQuickViewDialog({
                 <div className="flex items-center gap-1.5">
                   <Profile2User
                     size="16"
-                    variant="Outline"
-                    color="currentColor"
+                    variant="Outline" color="currentColor"
                   />
                   <span>{renderProject.roles.length} Open Roles</span>
                 </div>
@@ -185,8 +183,7 @@ export function MarketplaceQuickViewDialog({
                 <h4 className="text-muted-foreground flex items-center gap-2 text-xs font-bold tracking-widest uppercase">
                   <ShieldTick
                     size="12"
-                    variant="Outline"
-                    color="currentColor"
+                    variant="Outline" color="currentColor"
                   />{" "}
                   Available Positions
                 </h4>
@@ -214,8 +211,7 @@ export function MarketplaceQuickViewDialog({
           <div className="bg-muted flex h-12 w-12 items-center justify-center rounded-full">
             <Profile2User
               size="24"
-              variant="Outline"
-              color="currentColor"
+              variant="Outline" color="currentColor"
               className="text-muted-foreground"
             />
           </div>
@@ -223,7 +219,7 @@ export function MarketplaceQuickViewDialog({
             Project not found or no longer active.
           </p>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Back to Marketplace
+            Back to Projects
           </Button>
         </div>
       )}
