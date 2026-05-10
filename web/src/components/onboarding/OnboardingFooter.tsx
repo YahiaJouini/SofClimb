@@ -112,7 +112,6 @@ export function OnboardingFooter({
         {showBack ? (
           <Button
             variant="ghost"
-            size="sm"
             onClick={handleBack}
             disabled={disabled}
             className="gap-1"
@@ -129,7 +128,6 @@ export function OnboardingFooter({
           {showDiscard && (
             <Button
               variant="outline"
-              size="sm"
               onClick={() => setDiscardOpen(true)}
               disabled={disabled}
               className="text-xs"
@@ -138,7 +136,6 @@ export function OnboardingFooter({
             </Button>
           )}
           <Button
-            size="sm"
             onClick={onNext}
             disabled={!canContinue || disabled}
             className="gap-1"
