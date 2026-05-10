@@ -63,7 +63,7 @@
 | cv_url | TEXT | True | False |  |
 | is_cv_public | BOOLEAN | False | False |  |
 | mobility_status | Enum(MobilityStatus) | True | False |  |
-| manager_id | UUID | True | False | users.id |
+| weekly_capacity_hours | INTEGER | False | False |  |
 
 ## contact_information
 | Column | Type | Nullable | PK | FK |
@@ -179,6 +179,7 @@
 | status | Enum(ProjectNeedStatus) | False | False |  |
 | is_published | BOOLEAN | False | False |  |
 | hours_per_week | INTEGER | False | False |  |
+| headcount | INTEGER | False | False |  |
 | start_date | DATE | False | False |  |
 | end_date | DATE | True | False |  |
 | created_at | TIMESTAMP | False | False |  |
@@ -301,10 +302,13 @@
 Reference these values for all status-based logic and frontend selects.
 
 ### ApplicationStatus
-`PENDING`, `REVIEWING`, `INTERVIEWING`, `OFFER_EXTENDED`, `ACCEPTED`, `REJECTED`, `WITHDRAWN`
+`PENDING`, `UNDER_REVIEW`, `APPROVED`, `REJECTED`, `WITHDRAWN`, `ASSIGNED`
 
 ### AttachmentType
 `FILE`, `LINK`
+
+### CapacityStatus
+`NORMAL`, `OVER_ALLOCATED`, `UNDER_UTILIZED`
 
 ### EnrollmentStatus
 `ENROLLED`, `PENDING_VERIFICATION`, `APPROVED`, `REJECTED`

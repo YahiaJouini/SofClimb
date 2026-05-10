@@ -231,6 +231,34 @@
 
 ---
 
+## GET `/api/v1/profiles/{collaborator_id}`
+**Summary:** Get Profile
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| collaborator_id | path | string | True |
+| Authorization | header | any | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/profiles/{collaborator_id}/tiny`
+**Summary:** Get Profile Tiny
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| collaborator_id | path | string | True |
+| Authorization | header | any | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
 ## GET `/api/v1/collaborator/skills`
 **Summary:** Get My Skills
 
@@ -781,6 +809,19 @@
 
 ---
 
+## GET `/api/v1/collaborator/my-projects`
+**Summary:** Get My Projects
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
 ## GET `/api/v1/admin/users`
 **Summary:** List Users
 
@@ -1098,6 +1139,20 @@
 
 ---
 
+## GET `/api/v1/hr/projects/{project_id}/roster`
+**Summary:** Get Project Roster
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| project_id | path | string | True |
+| Authorization | header | any | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
 ## POST `/api/v1/hr/projects/{project_id}/roles`
 **Summary:** Create Role
 
@@ -1169,6 +1224,36 @@
 | Authorization | header | any | False |
 
 **Request Body (application/json):** `DirectAssignRequest`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## DELETE `/api/v1/hr/projects/roles/{role_id}/assignments/{assignment_id}`
+**Summary:** Unassign
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| role_id | path | integer | True |
+| assignment_id | path | integer | True |
+| Authorization | header | any | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## DELETE `/api/v1/hr/projects/roles/{role_id}/assignments/by-collaborator/{collaborator_id}`
+**Summary:** Unassign By Collaborator
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| role_id | path | integer | True |
+| collaborator_id | path | string | True |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
