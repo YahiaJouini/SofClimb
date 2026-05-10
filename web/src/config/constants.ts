@@ -40,30 +40,27 @@ export const APPLICATION_STATUS_VARIANT: Record<
   "default" | "secondary" | "destructive" | "outline"
 > = {
   PENDING: "outline",
-  REVIEWING: "secondary",
-  INTERVIEWING: "secondary",
-  OFFER_EXTENDED: "default",
-  ACCEPTED: "default",
+  UNDER_REVIEW: "secondary",
+  APPROVED: "default",
+  ASSIGNED: "default",
   REJECTED: "destructive",
   WITHDRAWN: "outline",
 }
 
 export const APPLICATION_STATUS_LABELS: Record<ApplicationStatus, string> = {
-  PENDING: "Pending",
-  REVIEWING: "Reviewing",
-  INTERVIEWING: "Interviewing",
-  OFFER_EXTENDED: "Offer Extended",
-  ACCEPTED: "Accepted",
+  PENDING: "Applied",
+  UNDER_REVIEW: "Under Review",
+  APPROVED: "Approved",
+  ASSIGNED: "Assigned",
   REJECTED: "Rejected",
   WITHDRAWN: "Withdrawn",
 }
 
 export const APPLICATION_STATUS_ORDER: ApplicationStatus[] = [
   "PENDING",
-  "REVIEWING",
-  "INTERVIEWING",
-  "OFFER_EXTENDED",
-  "ACCEPTED",
+  "UNDER_REVIEW",
+  "APPROVED",
+  "ASSIGNED",
   "REJECTED",
   "WITHDRAWN",
 ]
@@ -108,4 +105,3 @@ export const ENROLLMENT_STATUS_VARIANT: Record<
   APPROVED: "default",
   REJECTED: "destructive",
 }
-

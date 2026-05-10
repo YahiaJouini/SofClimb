@@ -8,16 +8,13 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.orm import joinedload
 
 from app.database.models.application import ProjectApplication
-from app.database.models.collaborator import ProjectAssignment
+from app.database.models.collaborator import Collaborator, ProjectAssignment
 from app.database.models.enum import ApplicationStatus, ProjectNeedStatus
 from app.database.models.project import Project, ProjectRole
 from app.schemas.auth import Claims
 from app.schemas.collaborator.project.read import MyApplicationOut
 from app.schemas.pagination import PaginatedResponse
 from ._base import CollaboratorProjectBaseService
-
-
-MAX_WEEKLY_HOURS = 40
 
 
 class CollaboratorApplicationService(CollaboratorProjectBaseService):
@@ -74,20 +71,26 @@ class CollaboratorApplicationService(CollaboratorProjectBaseService):
                 detail="You are already assigned to this role",
             )
 
-        # 5. Capacity check: sum hours_per_week from FULFILLED assignments
+        # 5. Capacity check: sum hours from active (non-ended) FULFILLED assignments
+        collab_stmt = select(Collaborator.weekly_capacity_hours).where(
+            Collaborator.id == claims.user_id
+        )
+        max_hours = (await self.db.execute(collab_stmt)).scalar_one()
+
         capacity_stmt = (
             select(func.coalesce(func.sum(ProjectRole.hours_per_week), 0))
             .select_from(ProjectAssignment)
             .join(ProjectRole, ProjectAssignment.project_role_id == ProjectRole.id)
             .where(
                 ProjectAssignment.collaborator_id == claims.user_id,
+                ProjectAssignment.end_date.is_(None),
                 ProjectRole.status == ProjectNeedStatus.FULFILLED,
             )
         )
         current_hours = int((await self.db.execute(capacity_stmt)).scalar_one())
 
-        if current_hours + role.hours_per_week > MAX_WEEKLY_HOURS:
-            remaining = max(0, MAX_WEEKLY_HOURS - current_hours)
+        if current_hours + role.hours_per_week > max_hours:
+            remaining = max(0, max_hours - current_hours)
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
                 detail=(
@@ -145,7 +148,14 @@ class CollaboratorApplicationService(CollaboratorProjectBaseService):
                 detail="You can only withdraw your own applications",
             )
 
-        if application.status in (ApplicationStatus.ACCEPTED, ApplicationStatus.REJECTED, ApplicationStatus.WITHDRAWN):
+        # Terminal states: cannot withdraw
+        terminal_states = (
+            ApplicationStatus.APPROVED,
+            ApplicationStatus.ASSIGNED,
+            ApplicationStatus.REJECTED,
+            ApplicationStatus.WITHDRAWN,
+        )
+        if application.status in terminal_states:
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
                 detail="Only active applications can be withdrawn",

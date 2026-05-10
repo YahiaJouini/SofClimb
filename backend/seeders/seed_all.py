@@ -1,3 +1,15 @@
+"""
+SOFCLIMB HIGH-FIDELITY SEEDER
+═══════════════════════════════
+Produces a realistic demo environment with:
+  • 6 users (1 Admin, 1 HR, 3 Collaborators, 1 Pending Onboard)
+  • 11 skills across 4 categories
+  • 3 active projects with mixed role states
+  • 2 active assignments (Karim 25h on DataPipe, Youssef 20h on GreenConnect)
+  • 2 applications (PENDING + UNDER_REVIEW) with audit trail
+  • 2 training catalog entries + 1 enrollment
+"""
+
 import asyncio
 import os
 import sys
@@ -53,9 +65,9 @@ async def clear_database(session):
     print("Database cleared completely.")
 
 async def seed_all():
-    print("===========================================")
+    print("═══════════════════════════════════════════")
     print("      SOFCLIMB HIGH-FIDELITY SEEDER")
-    print("===========================================")
+    print("═══════════════════════════════════════════")
 
     async with SessionLocal() as session:
         try:
@@ -74,7 +86,7 @@ async def seed_all():
             await seed_profiles(session, skill_map)
             await session.commit()
 
-            # 5. Projects
+            # 5. Projects & Assignments
             k8s_role_id = await seed_projects(session, skill_map)
             await session.commit()
 
@@ -82,9 +94,19 @@ async def seed_all():
             await seed_trainings_and_bridge(session, skill_map, k8s_role_id)
             await session.commit()
 
-            print("\n===========================================")
+            print("\n═══════════════════════════════════════════")
             print("      ALL SEEDERS COMPLETED SUCCESSFULLY")
-            print("===========================================")
+            print("═══════════════════════════════════════════")
+            print()
+            print("  Demo Capacity State:")
+            print("  ├─ Karim:   25h / 40h (assigned to DataPipe ETL)")
+            print("  ├─ Youssef: 20h / 32h (assigned to GreenConnect IoT)")
+            print("  ├─ Ines:     0h / 40h (fully available)")
+            print("  │")
+            print("  Pipeline:")
+            print("  ├─ Karim → GreenConnect K8s role:   PENDING")
+            print("  └─ Ines  → AIFlow MLOps role:       UNDER_REVIEW")
+            print()
 
         except Exception as e:
             await session.rollback()

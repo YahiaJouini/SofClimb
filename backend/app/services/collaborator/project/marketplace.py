@@ -265,8 +265,14 @@ class CollaboratorMarketplaceService(CollaboratorProjectBaseService):
         )
 
     async def _compute_remaining_capacity(self, collaborator_id: uuid.UUID) -> int:
-        """Sum hours_per_week from all FULFILLED assignments, return 40 - total."""
-        from app.database.models.collaborator import ProjectAssignment
+        """Sum hours_per_week from all active FULFILLED assignments, return capacity - total."""
+        from app.database.models.collaborator import Collaborator, ProjectAssignment
+
+        # Get per-collaborator capacity
+        cap_stmt = select(Collaborator.weekly_capacity_hours).where(
+            Collaborator.id == collaborator_id
+        )
+        max_hours = (await self.db.execute(cap_stmt)).scalar_one()
 
         stmt = (
             select(func.coalesce(func.sum(ProjectRole.hours_per_week), 0))
@@ -274,8 +280,10 @@ class CollaboratorMarketplaceService(CollaboratorProjectBaseService):
             .join(ProjectRole, ProjectAssignment.project_role_id == ProjectRole.id)
             .where(
                 ProjectAssignment.collaborator_id == collaborator_id,
+                ProjectAssignment.end_date.is_(None),
                 ProjectRole.status == ProjectNeedStatus.FULFILLED,
             )
         )
         total = (await self.db.execute(stmt)).scalar_one()
-        return max(0, 40 - int(total))
+        return max(0, max_hours - int(total))
+

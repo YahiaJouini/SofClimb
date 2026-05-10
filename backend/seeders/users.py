@@ -11,8 +11,10 @@ from seeders.constants import (
     HR_ID,
     COLLAB_KARIM_ID,
     COLLAB_INES_ID,
+    COLLAB_YOUSSEF_ID,
     AVATAR_KARIM,
     AVATAR_INES,
+    AVATAR_YOUSSEF,
     AVATAR_HR,
     AVATAR_ADMIN,
     COLLAB_ONBOARD,
@@ -45,6 +47,7 @@ async def seed_users(session: AsyncSession):
         {"title": "Machine Learning Engineer", "description": "Develops and deploys ML models for production workloads."},
         {"title": "Cloud Infrastructure Architect", "description": "Designs and operates cloud-native infrastructure and CI/CD pipelines."},
         {"title": "Junior Software Developer", "description": "Entry-level development role with mentorship track."},
+        {"title": "Data Engineer", "description": "Designs and maintains data pipelines and warehousing infrastructure."},
     ]
     pos_map: dict[str, int] = {}
     for pos_info in positions_data:
@@ -104,6 +107,18 @@ async def seed_users(session: AsyncSession):
             "job_position_id": pos_map["Machine Learning Engineer"],
         },
         {
+            "id": COLLAB_YOUSSEF_ID,
+            "first_name": "Youssef",
+            "last_name": "Chahed",
+            "email": "collaborator3@sofrecom.com",
+            "system_role": SystemRole.COLLABORATOR,
+            "image_url": AVATAR_YOUSSEF,
+            "is_onboarded": True,
+            "is_public": True,
+            "department_id": dept_map["Infrastructure & Cloud"],
+            "job_position_id": pos_map["Cloud Infrastructure Architect"],
+        },
+        {
             "id": COLLAB_ONBOARD,
             "first_name": "Pending",
             "last_name": "Collaborator",
@@ -129,12 +144,14 @@ async def seed_users(session: AsyncSession):
     session.add(hr_profile)
 
     # Collaborator Profiles
+    # Karim: full-time 40h, Ines: full-time 40h, Youssef: part-time 32h
     karim_profile = Collaborator(
         id=COLLAB_KARIM_ID,
         bio="Senior Fullstack Developer with 8 years of experience in building scalable web applications. Passionate about React, TypeScript, and cloud architecture.",
         years_of_experience=8,
         is_cv_public=True,
         mobility_status=MobilityStatus.OPEN,
+        weekly_capacity_hours=40,
         manager_id=HR_ID,
     )
     session.add(karim_profile)
@@ -145,9 +162,22 @@ async def seed_users(session: AsyncSession):
         years_of_experience=5,
         is_cv_public=True,
         mobility_status=MobilityStatus.OPEN,
+        weekly_capacity_hours=40,
         manager_id=HR_ID,
     )
     session.add(ines_profile)
+
+    youssef_profile = Collaborator(
+        id=COLLAB_YOUSSEF_ID,
+        bio="Cloud Infrastructure Architect specialized in Kubernetes, Terraform, and AWS. Building resilient systems at scale.",
+        years_of_experience=6,
+        is_cv_public=True,
+        mobility_status=MobilityStatus.OPEN,
+        weekly_capacity_hours=32,  # Part-time
+        manager_id=HR_ID,
+    )
+    session.add(youssef_profile)
+
     onboard_profile = Collaborator(id=COLLAB_ONBOARD)
     session.add(onboard_profile)
 
@@ -169,6 +199,14 @@ async def seed_users(session: AsyncSession):
             linkedin_url="https://linkedin.com/in/itrabelsi",
             github_url="https://github.com/ines-trabelsi",
             city="Ariana",
+            country="Tunisia",
+        ),
+        ContactInformation(
+            collaborator_id=COLLAB_YOUSSEF_ID,
+            phone_number="+216 98 456 789",
+            linkedin_url="https://linkedin.com/in/ychahed",
+            github_url="https://github.com/youssef-chahed",
+            city="Sousse",
             country="Tunisia",
         ),
     ]

@@ -2,9 +2,9 @@ import type { ColumnDef } from "@tanstack/react-table"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { TableCell } from "@/components/global/TableCell"
-import { APPLICATION_STATUS_VARIANT } from "@/config/constants"
+import { APPLICATION_STATUS_VARIANT, APPLICATION_STATUS_LABELS } from "@/config/constants"
 import type { MyApplication } from "@/types/collaborator/project"
-import { Eye, MoreHorizontal, XCircle } from "lucide-react"
+import { Eye, More, CloseCircle } from "iconsax-react"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,16 +13,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-
-const APPLICATION_STATUS_LABELS: Record<string, string> = {
-  PENDING: "Pending",
-  REVIEWING: "Reviewing",
-  INTERVIEWING: "Interviewing",
-  OFFER_EXTENDED: "Offer Extended",
-  ACCEPTED: "Accepted",
-  REJECTED: "Rejected",
-  WITHDRAWN: "Withdrawn",
-}
 
 export function getApplicationColumns(
   onViewDetails: (application: MyApplication) => void,
@@ -115,7 +105,8 @@ export function getApplicationColumns(
       header: () => <div className="pr-4 text-right">Actions</div>,
       cell: ({ row }) => {
         const app = row.original
-        const isWithdrawEnabled = app.status === "PENDING"
+        const isWithdrawEnabled =
+          app.status === "PENDING" || app.status === "UNDER_REVIEW"
 
         return (
           <div className="flex justify-end pr-2">
@@ -126,7 +117,12 @@ export function getApplicationColumns(
                   size="icon"
                   className="hover:bg-muted h-8 w-8 transition-colors"
                 >
-                  <MoreHorizontal className="text-muted-foreground h-4 w-4" />
+                  <More
+                    size="16"
+                    variant="Outline"
+                    color="currentColor"
+                    className="text-muted-foreground"
+                  />
                   <span className="sr-only">Open menu</span>
                 </Button>
               </DropdownMenuTrigger>
@@ -140,7 +136,12 @@ export function getApplicationColumns(
                   className="flex cursor-pointer items-center py-2"
                   onClick={() => onViewDetails(app)}
                 >
-                  <Eye className="text-muted-foreground mr-2.5 h-4 w-4" />
+                  <Eye
+                    size="16"
+                    variant="Outline"
+                    color="currentColor"
+                    className="text-muted-foreground mr-2.5"
+                  />
                   <span className="text-sm font-medium">View Details</span>
                 </DropdownMenuItem>
 
@@ -151,7 +152,12 @@ export function getApplicationColumns(
                       className="text-destructive focus:bg-destructive/10 focus:text-destructive flex cursor-pointer items-center py-2"
                       onClick={() => onWithdraw(app)}
                     >
-                      <XCircle className="mr-2.5 h-4 w-4" />
+                      <CloseCircle
+                        size="16"
+                        variant="Outline"
+                        color="currentColor"
+                        className="mr-2.5"
+                      />
                       <span className="text-sm font-medium">Withdraw</span>
                     </DropdownMenuItem>
                   </>
