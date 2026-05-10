@@ -23,6 +23,7 @@ from typing import Sequence
 
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent
+from pydantic_ai.output import NativeOutput
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -120,7 +121,7 @@ async def _llm_fuzzy_match(
     canonical_skills:
         Full list of (id, name) from the skills table.
     model:
-        LLM model identifier (e.g. ``"groq:llama-3.3-70b-versatile"``).
+        LLM model identifier (e.g. ``"ollama:llama3.1:8b-instruct-q4_K_M"``).
 
     Returns
     -------
@@ -136,7 +137,7 @@ async def _llm_fuzzy_match(
 
     agent: Agent[None, _LLMSkillMatchResult] = Agent(
         model=model,
-        output_type=_LLMSkillMatchResult,
+        output_type=NativeOutput(_LLMSkillMatchResult),
         system_prompt=(
             "You are a skill taxonomy matcher. Given a list of extracted skill names "
             "and a canonical list, find the best match for each extracted name. "

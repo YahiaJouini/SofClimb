@@ -50,9 +50,9 @@ async def run_cv_pipeline(
         Active async database session for skill mapping queries.
     model:
         Full PydanticAI model identifier with provider prefix
-        (e.g. ``"groq:llama-3.3-70b-versatile"``, ``"google-gla:gemini-2.0-flash"``).
-        PydanticAI resolves the provider and reads the appropriate
-        API key from the environment automatically.
+        (e.g. ``"ollama:llama3.1:8b-instruct-q4_K_M"``).
+        PydanticAI resolves the provider and reads ``OLLAMA_BASE_URL``
+        from the environment automatically.
 
     Returns
     -------
