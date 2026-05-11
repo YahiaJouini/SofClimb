@@ -1,12 +1,17 @@
+import { useState, useMemo, useCallback } from "react"
 import {
   TickCircle,
   CloseCircle,
   Danger,
   Send2,
+  Flash,
+  InfoCircle,
+  Clock,
 } from "iconsax-react"
 
 import { useOnboardingStore } from "@/store/onboarding"
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import { OnboardingFooter } from "@/components/onboarding/OnboardingFooter"
 import Header from "@/components/auth/Header"
 
@@ -21,44 +26,107 @@ const PROFICIENCY_LEVELS = [
 export function SkillMappingStep() {
   const store = useOnboardingStore()
 
+  // ── Unmapped selection state ───────────────────────────────────────────────
+  const [selected, setSelected] = useState<Set<string>>(new Set())
+
+  const pendingUnmapped = useMemo(
+    () => store.unmappedSkills.filter((u) => u.action === "pending"),
+    [store.unmappedSkills],
+  )
+
+  const allPendingSelected =
+    pendingUnmapped.length > 0 &&
+    pendingUnmapped.every((u) => selected.has(u.name))
+
+  const somePendingSelected =
+    pendingUnmapped.some((u) => selected.has(u.name)) && !allPendingSelected
+
+  const selectedCount = useMemo(
+    () => pendingUnmapped.filter((u) => selected.has(u.name)).length,
+    [pendingUnmapped, selected],
+  )
+
+  const toggleOne = useCallback((name: string) => {
+    setSelected((prev) => {
+      const next = new Set(prev)
+      if (next.has(name)) {
+        next.delete(name)
+      } else {
+        next.add(name)
+      }
+      return next
+    })
+  }, [])
+
+  const toggleAll = useCallback(() => {
+    setSelected((prev) => {
+      if (pendingUnmapped.every((u) => prev.has(u.name))) {
+        // Deselect all pending
+        const next = new Set(prev)
+        for (const u of pendingUnmapped) next.delete(u.name)
+        return next
+      }
+      // Select all pending
+      const next = new Set(prev)
+      for (const u of pendingUnmapped) next.add(u.name)
+      return next
+    })
+  }, [pendingUnmapped])
+
+  const handleBulkRequest = useCallback(() => {
+    for (const name of selected) {
+      store.resolveUnmapped(name, "request")
+    }
+    setSelected(new Set())
+  }, [selected, store])
+
   const allUnmappedResolved = store.unmappedSkills.every(
     (u) => u.action !== "pending",
   )
 
-  const canContinue =
-    store.mappedSkills.length > 0 || allUnmappedResolved
+  const canContinue = store.mappedSkills.length > 0 || allUnmappedResolved
 
   return (
-    <div className="mx-auto flex w-full flex-col gap-5">
+    <div className="flex flex-1 flex-col gap-6">
       <Header
         title="Map Your Skills"
-        subtitle="Set your proficiency level for matched skills and resolve any unrecognised ones."
+        subtitle="Set proficiency levels for skills matched from your CV, and decide what to do with any that aren't yet in the company catalog."
+        align="left"
+        icon={<Flash size={22} variant="Bold" color="currentColor" />}
       />
 
       {/* ── Mapped Skills ───────────────────────────────────────────── */}
       {store.mappedSkills.length > 0 && (
-        <div className="rounded-lg border p-4">
+        <div className="rounded-xl border p-4">
           <div className="mb-3 flex items-center gap-2">
-            <TickCircle size={16} variant="Bold" className="text-primary" color="currentColor" />
-            <h3 className="text-sm font-semibold">Matched Skills</h3>
+            <div className="bg-primary/10 flex size-7 items-center justify-center rounded-lg">
+              <TickCircle size={14} variant="Bold" className="text-primary" color="currentColor" />
+            </div>
+            <h3 className="text-sm font-bold">Matched Skills</h3>
             <span className="bg-primary/10 text-primary rounded-full px-2 py-0.5 text-[10px] font-semibold">
               {store.mappedSkills.length}
             </span>
           </div>
 
-          <div className="flex flex-col gap-3">
+          <p className="text-muted-foreground mb-3 text-xs">
+            These skills were automatically matched to the company taxonomy. Set your proficiency level for each.
+          </p>
+
+          {/* Scrollable container */}
+          <div className="flex max-h-[320px] flex-col gap-2 overflow-y-auto pr-1" style={{ scrollbarWidth: "thin" }}>
             {store.mappedSkills.map((skill) => (
               <div
                 key={skill.skill_id}
-                className="bg-muted/30 flex items-center gap-3 rounded-md px-3 py-2.5"
+                className="bg-muted/30 flex items-center gap-3 rounded-lg px-3 py-2.5"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
+                    <Flash size={12} variant="Bold" color="currentColor" className="text-primary shrink-0" />
                     <p className="truncate text-sm font-medium">
                       {skill.skill_name}
                     </p>
                     {skill.extracted_name !== skill.skill_name && (
-                      <span className="text-muted-foreground text-[10px]">
+                      <span className="text-muted-foreground shrink-0 text-[10px]">
                         (from &quot;{skill.extracted_name}&quot;)
                       </span>
                     )}
@@ -74,7 +142,7 @@ export function SkillMappingStep() {
                         }
                         className={`rounded-full px-2 py-0.5 text-[10px] font-medium transition-colors ${
                           skill.proficiency_level === value
-                            ? "bg-primary text-primary-foreground"
+                            ? "bg-primary text-primary-foreground shadow-sm"
                             : "bg-muted text-muted-foreground hover:bg-muted-foreground/10"
                         }`}
                         title={label}
@@ -87,7 +155,7 @@ export function SkillMappingStep() {
                 <button
                   type="button"
                   onClick={() => store.removeMapping(skill.skill_id)}
-                  className="text-muted-foreground hover:text-destructive shrink-0 rounded p-1"
+                  className="text-muted-foreground hover:text-destructive shrink-0 rounded p-1 transition-colors"
                   title="Remove skill"
                 >
                   <CloseCircle size={14} color="currentColor" />
@@ -100,63 +168,122 @@ export function SkillMappingStep() {
 
       {/* ── Unmapped Skills ──────────────────────────────────────────── */}
       {store.unmappedSkills.length > 0 && (
-        <div className="rounded-lg border border-amber-200 p-4 dark:border-amber-900/50">
-          <div className="mb-3 flex items-center gap-2">
-            <Danger size={16} variant="Bold" className="text-amber-500" color="currentColor" />
-            <h3 className="text-sm font-semibold">Unrecognised Skills</h3>
-            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:bg-amber-950/30 dark:text-amber-400">
-              {store.unmappedSkills.length}
-            </span>
-          </div>
-          <p className="text-muted-foreground mb-3 text-xs">
-            These skills could not be matched to the company taxonomy. You can
-            request HR to add them.
-          </p>
-
-          <div className="flex flex-col gap-1.5">
-            {store.unmappedSkills.map((skill) => (
-              <div
-                key={skill.name}
-                className="bg-muted/30 flex items-center justify-between rounded-md px-3 py-2"
-              >
-                <span className="text-sm">{skill.name}</span>
-                <div className="flex items-center gap-1.5">
-                  {skill.action === "request" ? (
-                    <span className="text-primary flex items-center gap-1 text-[10px] font-medium">
-                      <Send2 size={12} color="currentColor" />
-                      Requested
-                    </span>
-                  ) : (
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      className="h-6 gap-1 text-[10px]"
-                      onClick={() =>
-                        store.resolveUnmapped(skill.name, "request")
-                      }
-                    >
-                      <Send2 size={12} color="currentColor" />
-                      Request
-                    </Button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() =>
-                      store.setUnmappedSkills(
-                        store.unmappedSkills.filter(
-                          (u) => u.name !== skill.name,
-                        ),
-                      )
-                    }
-                    className="text-muted-foreground hover:text-destructive rounded p-1"
-                    title="Dismiss"
-                  >
-                    <CloseCircle size={14} color="currentColor" />
-                  </button>
-                </div>
+        <div className="rounded-xl border border-amber-200 p-4 dark:border-amber-900/50">
+          {/* Header with bulk actions */}
+          <div className="mb-2 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <div className="flex size-7 items-center justify-center rounded-lg bg-amber-100 dark:bg-amber-950/40">
+                <Danger size={14} variant="Bold" className="text-amber-500" color="currentColor" />
               </div>
-            ))}
+              <h3 className="text-sm font-bold">Unrecognised Skills</h3>
+              <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:bg-amber-950/30 dark:text-amber-400">
+                {store.unmappedSkills.length}
+              </span>
+            </div>
+
+            {/* Bulk request button */}
+            {selectedCount > 0 && (
+              <Button
+                type="button"
+                size="sm"
+                onClick={handleBulkRequest}
+                className="h-7 gap-1.5 text-xs"
+              >
+                <Send2 size={12} color="currentColor" />
+                Request Selected ({selectedCount})
+              </Button>
+            )}
+          </div>
+
+          {/* Explanation banner */}
+          <div className="bg-amber-50/50 mb-3 flex items-start gap-2 rounded-lg border border-amber-200/50 px-3 py-2 dark:border-amber-900/30 dark:bg-amber-950/10">
+            <InfoCircle size={14} color="currentColor" className="mt-px shrink-0 text-amber-600 dark:text-amber-400" />
+            <p className="text-xs leading-relaxed text-amber-800 dark:text-amber-300">
+              These skills weren't found in the company catalog. You can <strong>request HR to review</strong> them — if approved, they'll be added to the taxonomy and <strong>automatically appear on your profile</strong>.
+            </p>
+          </div>
+
+          {/* Select All bar */}
+          {pendingUnmapped.length > 0 && (
+            <div className="bg-muted/40 mb-2 flex items-center gap-2.5 rounded-lg px-3 py-2">
+              <Checkbox
+                checked={allPendingSelected ? true : somePendingSelected ? "indeterminate" : false}
+                onCheckedChange={toggleAll}
+              />
+              <span className="text-xs font-medium">
+                {allPendingSelected
+                  ? "Deselect all"
+                  : `Select all pending (${pendingUnmapped.length})`}
+              </span>
+            </div>
+          )}
+
+          {/* Scrollable container */}
+          <div className="flex max-h-[320px] flex-col gap-1.5 overflow-y-auto pr-1" style={{ scrollbarWidth: "thin" }}>
+            {store.unmappedSkills.map((skill) => {
+              const isPending = skill.action === "pending"
+              const isRequested = skill.action === "request"
+              const isSelected = selected.has(skill.name)
+
+              return (
+                <div
+                  key={skill.name}
+                  className={`flex items-center gap-3 rounded-lg px-3 py-2 transition-colors ${
+                    isSelected
+                      ? "bg-primary/5 ring-primary/20 ring-1"
+                      : "bg-muted/30"
+                  }`}
+                >
+                  {/* Selection checkbox (only for pending) */}
+                  {isPending ? (
+                    <Checkbox
+                      checked={isSelected}
+                      onCheckedChange={() => toggleOne(skill.name)}
+                    />
+                  ) : (
+                    <div className="size-4" /> /* spacer for alignment */
+                  )}
+
+                  <span className="min-w-0 flex-1 truncate text-sm">{skill.name}</span>
+
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    {isRequested ? (
+                      <span className="text-primary flex items-center gap-1.5 text-[10px] font-medium">
+                        <Clock size={12} color="currentColor" />
+                        Pending HR Approval
+                      </span>
+                    ) : (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="h-6 gap-1 text-[10px]"
+                        onClick={() =>
+                          store.resolveUnmapped(skill.name, "request")
+                        }
+                      >
+                        <Send2 size={12} color="currentColor" />
+                        Request
+                      </Button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        store.setUnmappedSkills(
+                          store.unmappedSkills.filter(
+                            (u) => u.name !== skill.name,
+                          ),
+                        )
+                      }
+                      className="text-muted-foreground hover:text-destructive rounded p-1 transition-colors"
+                      title="Dismiss"
+                    >
+                      <CloseCircle size={14} color="currentColor" />
+                    </button>
+                  </div>
+                </div>
+              )
+            })}
           </div>
         </div>
       )}
@@ -164,8 +291,16 @@ export function SkillMappingStep() {
       {/* Empty state */}
       {store.mappedSkills.length === 0 &&
         store.unmappedSkills.length === 0 && (
-          <div className="text-muted-foreground py-8 text-center text-sm">
-            No skills were extracted from your CV.
+          <div className="flex flex-col items-center gap-3 py-10">
+            <div className="bg-muted/60 flex size-14 items-center justify-center rounded-2xl">
+              <Flash size={28} variant="Bulk" color="currentColor" className="text-muted-foreground/40" />
+            </div>
+            <div className="text-center">
+              <p className="text-sm font-medium">No skills extracted</p>
+              <p className="text-muted-foreground mt-1 text-xs">
+                No skills were found in your CV. You can add them later from your dashboard.
+              </p>
+            </div>
           </div>
         )}
 

@@ -14,7 +14,7 @@ import { ArrowLeft2, ArrowRight2 } from "iconsax-react"
 
 import {
   useOnboardingStore,
-  ONBOARDING_STEPS,
+  getVisibleSteps,
   type OnboardingStep,
 } from "@/store/onboarding"
 import { useAuthStore } from "@/store/auth"
@@ -56,11 +56,12 @@ type OnboardingFooterProps = {
 export function OnboardingFooter({
   canContinue,
   onNext,
-  nextLabel = "Next",
+  nextLabel = "Save and continue",
   onBeforeBack,
   disabled = false,
 }: OnboardingFooterProps) {
   const step = useOnboardingStore((s) => s.step)
+  const setupMode = useOnboardingStore((s) => s.setupMode)
   const setStep = useOnboardingStore((s) => s.setStep)
   const basicInfo = useOnboardingStore((s) => s.basicInfo)
   const resetCvData = useOnboardingStore((s) => s.resetCvData)
@@ -73,12 +74,13 @@ export function OnboardingFooter({
   const showBack = !NO_BACK_STEPS.has(step)
   const showDiscard = DISCARD_STEPS.has(step)
 
-  // ── Compute previous step from the ordered array ─────────────────────────
+  // ── Compute previous step from the visible (mode-aware) array ────────────
   const handleBack = () => {
     onBeforeBack?.()
-    const idx = ONBOARDING_STEPS.indexOf(step)
+    const visible = getVisibleSteps(setupMode)
+    const idx = visible.indexOf(step)
     if (idx > 0) {
-      setStep(ONBOARDING_STEPS[idx - 1])
+      setStep(visible[idx - 1])
     }
   }
 
@@ -107,16 +109,17 @@ export function OnboardingFooter({
 
   return (
     <>
-      <div className="flex items-center justify-between border-t pt-4">
+      <div className="mt-auto flex items-center justify-between border-t border-border/40 pt-6 pb-2">
         {/* Back */}
         {showBack ? (
           <Button
+            type="button"
             variant="ghost"
             onClick={handleBack}
             disabled={disabled}
-            className="gap-1"
+            className="text-muted-foreground hover:text-foreground gap-2 font-semibold px-0 hover:bg-transparent"
           >
-            <ArrowLeft2 size={16} color="currentColor" />
+            <ArrowLeft2 size={18} color="currentColor" />
             Back
           </Button>
         ) : (
@@ -124,21 +127,23 @@ export function OnboardingFooter({
         )}
 
         {/* Right cluster */}
-        <div className="flex gap-2">
+        <div className="flex gap-4">
           {showDiscard && (
             <Button
+              type="button"
               variant="outline"
               onClick={() => setDiscardOpen(true)}
               disabled={disabled}
-              className="text-xs"
+              className="text-sm font-semibold text-muted-foreground"
             >
               Discard & Continue Manually
             </Button>
           )}
           <Button
+            type="button"
             onClick={onNext}
             disabled={!canContinue || disabled}
-            className="gap-1"
+            className="gap-2 px-6 font-semibold"
           >
             {nextLabel}
             {nextLabel !== "Complete Setup" && <ArrowRight2 size={16} color="currentColor" />}

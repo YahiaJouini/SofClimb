@@ -1,15 +1,17 @@
 import { createFileRoute, redirect } from "@tanstack/react-router"
 import { useAuthStore } from "@/store/auth"
-import { useOnboardingStore } from "@/store/onboarding"
+import {
+  useOnboardingStore,
+  getVisibleSteps,
+  type OnboardingStep,
+} from "@/store/onboarding"
 
-import { StepIndicator } from "@/components/onboarding/StepIndicator"
 import { BasicInfoStep } from "@/components/onboarding/BasicInfoStep"
 import { SetupChoiceStep } from "@/components/onboarding/SetupChoiceStep"
 import { CvUploadStep } from "@/components/onboarding/CvUploadStep"
 import { ProfileReviewStep } from "@/components/onboarding/ProfileReviewStep"
 import { SkillMappingStep } from "@/components/onboarding/SkillMappingStep"
 import { FinalizationStep } from "@/components/onboarding/FinalizationStep"
-import type { OnboardingStep } from "@/store/onboarding"
 
 export const Route = createFileRoute("/_onboarding/onboarding")({
   beforeLoad: () => {
@@ -40,14 +42,28 @@ const STEP_COMPONENTS: Record<OnboardingStep, React.FC> = {
 
 function Onboarding() {
   const step = useOnboardingStore((s) => s.step)
+  const setupMode = useOnboardingStore((s) => s.setupMode)
   const StepComponent = STEP_COMPONENTS[step]
 
+  const visibleSteps = getVisibleSteps(setupMode)
+  const currentIndex = visibleSteps.indexOf(step)
+
   return (
-    <div className="flex flex-col gap-8">
-      <StepIndicator />
-      <div className="bg-card rounded-2xl border p-6 shadow-sm sm:p-8">
+    <div className="flex min-h-full flex-col">
+      {/* Step counter label */}
+      {visibleSteps.length > 1 && (
+        <p className="text-primary mb-3 text-[11px] font-bold uppercase tracking-widest">
+          {currentIndex === visibleSteps.length - 1
+            ? "Last Step"
+            : `Step ${currentIndex + 1} of ${visibleSteps.length}`}
+        </p>
+      )}
+
+      {/* Step content */}
+      <div className="flex flex-1 flex-col">
         <StepComponent />
       </div>
     </div>
   )
 }
+
