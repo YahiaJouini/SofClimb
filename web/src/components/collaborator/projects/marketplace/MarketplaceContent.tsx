@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router"
-import { Briefcase, Danger, Filter, SearchNormal1, Clock } from "iconsax-react"
+import { Briefcase, Danger, Filter, SearchNormal1, Clock, Global } from "iconsax-react"
 import { useState } from "react"
 
 import { CategorizedResourceLayout } from "@/components/global/CategorizedResourceLayout"
+import { PageHeader } from "@/components/global/PageHeader"
 import Pagination from "@/components/global/Pagination"
 import { SearchInput } from "@/components/global/SearchInput"
 import { MarketplaceProjectSkeleton } from "@/components/skeleton/MarketplaceProjectSkeleton"
@@ -44,30 +45,24 @@ export function MarketplaceContent({ search, onSearchChange }: Props) {
   const isEmpty = projects.length === 0 && !search.search
 
   return (
-    <div className="flex flex-col">
-      {/* Header */}
-      <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-center">
-        <div>
-          <h2 className="text-foreground text-2xl font-bold tracking-tight">
-            Published Projects
-          </h2>
-          <p className="text-muted-foreground mt-1 text-sm">
-            Discover open roles that match your skills. Apply to projects and
-            grow your career.
-          </p>
-        </div>
-
-        <Link
-          to="/collaborator/projects/applications"
-          search={{ page: 1, size: 14, search: null }}
-          className="shrink-0"
-        >
-          <Button variant="outline" className="gap-2">
-            <Briefcase size="18" color="currentColor" />
-            My Applications
-          </Button>
-        </Link>
-      </div>
+    <div className="flex flex-col h-full">
+      <PageHeader
+        title="Published Projects"
+        description="Discover open roles that match your skills. Apply to projects and grow your career."
+        icon={Global}
+        actions={
+          <Link
+            to="/collaborator/projects/applications"
+            search={{ page: 1, size: 14, search: null }}
+            className="shrink-0"
+          >
+            <Button variant="outline" className="gap-2">
+              <Briefcase size="18" color="currentColor" />
+              My Applications
+            </Button>
+          </Link>
+        }
+      />
 
       {/* Main Content with Layout */}
       <CategorizedResourceLayout

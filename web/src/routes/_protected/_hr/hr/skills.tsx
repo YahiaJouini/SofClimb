@@ -54,7 +54,7 @@ function HRSkillsPage() {
     navigate({ to: ".", search: (prev: any) => ({ ...prev, ...patch }) })
   }
   return (
-    <div className="min-h-content-area flex w-full flex-col overflow-hidden">
+    <div className="flex w-full flex-col overflow-hidden">
       <PageHeader
         title="Skills TaxonomySkills Taxonomy"
         description="Manage the master list of technical and soft skills for the platform."

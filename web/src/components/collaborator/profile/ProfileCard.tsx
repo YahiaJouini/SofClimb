@@ -27,7 +27,7 @@ export function ProfileCard({ collaborator }: ProfileCardProps) {
         <Edit2 size="18" variant="Outline" color="currentColor" />
       </Button>
 
-      <div className="h-28 w-28">
+      <div className="h-28 w-28 text-3xl">
         <UserAvatar
           imageUrl={collaborator.image_url}
           firstName={collaborator.first_name}

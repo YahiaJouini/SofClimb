@@ -52,7 +52,7 @@ function HRTrainingCatalogPage() {
   }
 
   return (
-    <div className="min-h-content-area flex w-full flex-col overflow-hidden">
+    <div className="flex w-full flex-col overflow-hidden">
       <PageHeader
         title="Training Catalog"
         description="Manage the catalog of available trainings and their skill mappings."
