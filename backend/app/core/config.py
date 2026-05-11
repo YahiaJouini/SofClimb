@@ -45,8 +45,8 @@ class Settings(BaseSettings):
     EMAIL_PASS: str
     OTP_EXPIRY_MINUTES: int = 5
 
-    # cv pipeline (agentic — Ollama local)
-    LLM_MODEL: str = "ollama:llama3.1:8b-instruct-q4_K_M"
+    # cv pipeline (agentic — local Ollama for dev, cloud API for prod)
+    LLM_MODEL: str = "llama3.1:8b-instruct-q4_K_M"
     OLLAMA_BASE_URL: str = "http://host.docker.internal:11434/v1"
     CV_MAX_SIZE_MB: int = 10
 
