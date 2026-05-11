@@ -58,11 +58,3 @@ export const uploadCv = async (file: File): Promise<Cv> => {
 export const deleteCv = async (): Promise<void> => {
   await apiClient.delete("/collaborator/profile/cv")
 }
-
-export const updateCvPrivacy = async (is_cv_public: boolean): Promise<Cv> => {
-  const res = await apiClient.patch<ApiResponse<Cv>>(
-    "/collaborator/profile/cv/privacy",
-    { is_cv_public },
-  )
-  return extractData(res.data)
-}

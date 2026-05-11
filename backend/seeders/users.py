@@ -66,7 +66,6 @@ async def seed_users(session: AsyncSession):
             "system_role": SystemRole.ADMIN,
             "image_url": AVATAR_ADMIN,
             "is_onboarded": True,
-            "is_public": False,
             "department_id": dept_map["Infrastructure & Cloud"],
             "job_position_id": pos_map["System Administrator"],
         },
@@ -78,7 +77,6 @@ async def seed_users(session: AsyncSession):
             "system_role": SystemRole.HR,
             "image_url": AVATAR_HR,
             "is_onboarded": True,
-            "is_public": True,
             "department_id": dept_map["Talent Mobility & Career Development"],
             "job_position_id": pos_map["HR Business Partner"],
         },
@@ -90,7 +88,6 @@ async def seed_users(session: AsyncSession):
             "system_role": SystemRole.COLLABORATOR,
             "image_url": AVATAR_KARIM,
             "is_onboarded": True,
-            "is_public": True,
             "department_id": dept_map["Software Engineering"],
             "job_position_id": pos_map["Senior Fullstack Developer"],
         },
@@ -102,7 +99,6 @@ async def seed_users(session: AsyncSession):
             "system_role": SystemRole.COLLABORATOR,
             "image_url": AVATAR_INES,
             "is_onboarded": True,
-            "is_public": True,
             "department_id": dept_map["Data & AI"],
             "job_position_id": pos_map["Machine Learning Engineer"],
         },
@@ -114,7 +110,6 @@ async def seed_users(session: AsyncSession):
             "system_role": SystemRole.COLLABORATOR,
             "image_url": AVATAR_YOUSSEF,
             "is_onboarded": True,
-            "is_public": True,
             "department_id": dept_map["Infrastructure & Cloud"],
             "job_position_id": pos_map["Cloud Infrastructure Architect"],
         },
@@ -126,7 +121,6 @@ async def seed_users(session: AsyncSession):
             "system_role": SystemRole.COLLABORATOR,
             "image_url": None,
             "is_onboarded": False,
-            "is_public": False,
             # No department/position yet — pending onboarding
         },
     ]
@@ -149,7 +143,6 @@ async def seed_users(session: AsyncSession):
         id=COLLAB_KARIM_ID,
         bio="Senior Fullstack Developer with 8 years of experience in building scalable web applications. Passionate about React, TypeScript, and cloud architecture.",
         years_of_experience=8,
-        is_cv_public=True,
         mobility_status=MobilityStatus.OPEN,
         weekly_capacity_hours=40,
     )
@@ -159,7 +152,6 @@ async def seed_users(session: AsyncSession):
         id=COLLAB_INES_ID,
         bio="Machine Learning Engineer focused on Computer Vision and MLOps. Experienced in deploying models to production using MLflow and Kubernetes.",
         years_of_experience=5,
-        is_cv_public=True,
         mobility_status=MobilityStatus.OPEN,
         weekly_capacity_hours=40,
     )
@@ -169,7 +161,6 @@ async def seed_users(session: AsyncSession):
         id=COLLAB_YOUSSEF_ID,
         bio="Cloud Infrastructure Architect specialized in Kubernetes, Terraform, and AWS. Building resilient systems at scale.",
         years_of_experience=6,
-        is_cv_public=True,
         mobility_status=MobilityStatus.OPEN,
         weekly_capacity_hours=32,  # Part-time
     )
