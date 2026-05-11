@@ -1,7 +1,10 @@
-import { createFileRoute, Outlet, redirect } from "@tanstack/react-router"
+import { createFileRoute, Outlet, redirect, useNavigate } from "@tanstack/react-router"
 import { useAuthStore } from "@/store/auth"
 import { Logo } from "@/components/global/Logo"
 import { ThemeToggle } from "@/components/global/ThemeToggle"
+import { Logout } from "iconsax-react"
+import { Button } from "@/components/ui/button"
+import { OnboardingSidebar } from "@/components/onboarding/OnboardingSidebar"
 
 export const Route = createFileRoute("/_onboarding")({
   component: OnboardingLayout,
@@ -24,20 +27,57 @@ export const Route = createFileRoute("/_onboarding")({
 })
 
 function OnboardingLayout() {
+  const navigate = useNavigate()
+  const user = useAuthStore((s) => s.user)
+  const logout = useAuthStore((s) => s.logout)
+
+  const handleSignOut = async () => {
+    await logout()
+    navigate({ to: "/sign-in" })
+  }
+
   return (
-    <div className="bg-background relative flex min-h-screen flex-col">
-      {/* Header */}
-      <header className="border-border/40 flex items-center justify-between border-b px-6 py-4">
-        <Logo className="scale-110" />
-        <ThemeToggle />
+    <div className="bg-background flex h-screen w-full flex-col overflow-hidden">
+      {/* Top bar — full-width, flush, white surface */}
+      <header className="bg-sidebar border-border/50 flex h-[64px] shrink-0 items-center justify-between border-b px-8 z-10">
+        <Logo />
+        <div className="flex items-center gap-2">
+          {user?.email && (
+            <span className="text-muted-foreground text-xs">
+              Login as {user.email}
+            </span>
+          )}
+          <div className="bg-border/60 mx-1 h-4 w-px" />
+          <ThemeToggle />
+          <Button
+            variant="ghost"
+            onClick={handleSignOut}
+            className="gap-1.5 text-xs"
+          >
+            <Logout size={14} color="currentColor" />
+            <span>Log out</span>
+          </Button>
+        </div>
       </header>
 
-      {/* Content — vertically centered */}
-      <main className="flex min-h-[80vh] flex-1 items-center justify-center px-4 pb-8">
-        <div className="w-full max-w-3xl">
-          <Outlet />
-        </div>
-      </main>
+      {/* Two-panel body — padded on all sides */}
+      <div className="flex flex-1 gap-5 overflow-hidden p-8">
+        {/* Sidebar — rounded floating panel with distinct tint */}
+        <aside className="w-[25%] min-w-[350px] shrink-0 rounded-2xl bg-sidebar border border-sidebar-border overflow-y-auto flex flex-col">
+          <OnboardingSidebar />
+        </aside>
+
+        {/* Content — full width, scroll via absolute inset fill */}
+        <main className="relative flex-1">
+          <div className="absolute inset-0 overflow-y-auto px-10 py-8">
+            <div className="flex min-h-full flex-col">
+              <Outlet />
+            </div>
+          </div>
+        </main>
+      </div>
     </div>
   )
 }
+
+

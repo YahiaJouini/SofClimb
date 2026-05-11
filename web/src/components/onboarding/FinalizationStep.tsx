@@ -8,6 +8,7 @@ import {
   Flash,
   Send2,
   TickCircle,
+  Magicpen,
 } from "iconsax-react"
 import { toast } from "react-hot-toast"
 import axios from "axios"
@@ -117,42 +118,45 @@ export function FinalizationStep() {
   ]
 
   return (
-    <div className="mx-auto flex w-full flex-col gap-6">
+    <div className="flex flex-1 flex-col gap-6">
       <Header
-        title="You're All Set!"
-        subtitle="Review your profile summary, then confirm to complete onboarding."
+        title="You're Almost Done!"
+        subtitle="Review your profile summary below — once you confirm, everything is saved and you'll be taken to your dashboard."
+        align="left"
+        icon={<Magicpen size={22} variant="Bold" color="currentColor" />}
       />
 
       {/* Summary grid */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-3 gap-3">
         {stats.map(({ icon: Icon, label, count }) => (
           <div
             key={label}
-            className="flex items-center gap-2.5 rounded-lg border px-3 py-2.5"
+            className="flex items-center gap-3 rounded-xl border bg-muted/20 px-4 py-4"
           >
-            <Icon size={16} variant="Bold" className="text-primary shrink-0" color="currentColor" />
+            <div className="bg-primary/10 text-primary flex size-10 shrink-0 items-center justify-center rounded-xl">
+              <Icon size={20} variant="Bold" color="currentColor" />
+            </div>
             <div>
-              <p className="text-lg font-bold leading-none">{count}</p>
-              <p className="text-muted-foreground text-[10px]">{label}</p>
+              <p className="text-2xl font-bold leading-none">{count}</p>
+              <p className="text-muted-foreground mt-1 text-xs font-medium">{label}</p>
             </div>
           </div>
         ))}
       </div>
 
       {/* Success preview */}
-      <div className="flex items-start gap-3 rounded-lg border border-green-200 bg-green-50/50 p-3 dark:border-green-900/50 dark:bg-green-950/10">
+      <div className="flex items-start gap-3 rounded-xl border border-green-200 bg-green-50/60 px-4 py-4 dark:border-green-900/50 dark:bg-green-950/10">
         <TickCircle
-          size={16}
+          size={18}
           variant="Bold" color="currentColor"
           className="mt-0.5 shrink-0 text-green-600 dark:text-green-400"
         />
-        <div className="text-xs leading-relaxed text-green-800 dark:text-green-300">
-          <p className="font-medium">
-            Hi {store.basicInfo.first_name}, everything looks good!
+        <div className="text-sm leading-relaxed text-green-800 dark:text-green-300">
+          <p className="font-semibold">
+            Hi {store.basicInfo.first_name}, everything looks great!
           </p>
-          <p className="mt-1">
-            All data will be saved in one go. You can always update your profile
-            later from your dashboard.
+          <p className="mt-1.5 text-xs text-green-700 dark:text-green-400">
+            All your profile data will be saved in a single operation. Once submitted, you'll be redirected to your personal dashboard where you can view project matches, track skill gaps, and manage your career trajectory.
           </p>
         </div>
       </div>
