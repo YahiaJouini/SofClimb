@@ -67,7 +67,7 @@ function CollaboratorTrainingCatalogPage() {
   }
 
   return (
-    <div className="min-h-content-area flex w-full flex-col overflow-hidden">
+    <div className="flex w-full flex-col overflow-hidden">
       <CategorizedResourceLayout
         sidebar={
           <CategorySidebar

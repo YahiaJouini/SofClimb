@@ -166,6 +166,7 @@ export function FinalizationStep() {
         onNext={handleSubmit}
         nextLabel="Complete Setup"
         disabled={submitting}
+        loading={submitting}
       />
     </div>
   )

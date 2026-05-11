@@ -20,6 +20,8 @@ import {
 import { useAuthStore } from "@/store/auth"
 import { Button } from "@/components/ui/button"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
+import { cn } from "@/lib/utils"
+import Loader from "@/components/svg/Loader"
 import apiClient from "@/lib/axios"
 import type { User } from "@/types/user"
 
@@ -40,7 +42,7 @@ type OnboardingFooterProps = {
   /** Handler for the Next/Submit action. */
   onNext: () => void
 
-  /** Custom label for the Next button. Defaults to "Next". */
+  /** Custom label for the Next button. Defaults to "Save and continue". */
   nextLabel?: string
 
   /**
@@ -51,6 +53,9 @@ type OnboardingFooterProps = {
 
   /** Disables the entire footer (e.g. during submission). */
   disabled?: boolean
+
+  /** Shows a loading spinner on the Next button. */
+  loading?: boolean
 }
 
 export function OnboardingFooter({
@@ -59,6 +64,7 @@ export function OnboardingFooter({
   nextLabel = "Save and continue",
   onBeforeBack,
   disabled = false,
+  loading = false,
 }: OnboardingFooterProps) {
   const step = useOnboardingStore((s) => s.step)
   const setupMode = useOnboardingStore((s) => s.setupMode)
@@ -109,17 +115,17 @@ export function OnboardingFooter({
 
   return (
     <>
-      <div className="mt-auto flex items-center justify-between border-t border-border/40 pt-6 pb-2">
+      <div className="mt-auto flex items-center justify-between pt-8">
         {/* Back */}
         {showBack ? (
           <Button
             type="button"
             variant="ghost"
             onClick={handleBack}
-            disabled={disabled}
-            className="text-muted-foreground hover:text-foreground gap-2 font-semibold px-0 hover:bg-transparent"
+            disabled={disabled || loading}
+            className="text-muted-foreground hover:text-foreground gap-2 px-0 hover:bg-transparent"
           >
-            <ArrowLeft2 size={18} color="currentColor" />
+            <ArrowLeft2 size={16} color="currentColor" />
             Back
           </Button>
         ) : (
@@ -127,14 +133,14 @@ export function OnboardingFooter({
         )}
 
         {/* Right cluster */}
-        <div className="flex gap-4">
+        <div className="flex items-center gap-3">
           {showDiscard && (
             <Button
               type="button"
               variant="outline"
               onClick={() => setDiscardOpen(true)}
-              disabled={disabled}
-              className="text-sm font-semibold text-muted-foreground"
+              disabled={disabled || loading}
+              className="text-sm text-muted-foreground"
             >
               Discard & Continue Manually
             </Button>
@@ -142,11 +148,23 @@ export function OnboardingFooter({
           <Button
             type="button"
             onClick={onNext}
-            disabled={!canContinue || disabled}
-            className="gap-2 px-6 font-semibold"
+            disabled={!canContinue || disabled || loading}
+            className="relative gap-2 px-6"
           >
-            {nextLabel}
-            {nextLabel !== "Complete Setup" && <ArrowRight2 size={16} color="currentColor" />}
+            <div
+              className={cn(
+                "flex items-center gap-2 transition-opacity",
+                loading && "invisible",
+              )}
+            >
+              <span>{nextLabel}</span>
+              {nextLabel !== "Complete Setup" && <ArrowRight2 size={16} color="currentColor" />}
+            </div>
+            {loading && (
+              <div className="absolute inset-0 flex items-center justify-center">
+                <Loader className="h-4 w-4" />
+              </div>
+            )}
           </Button>
         </div>
       </div>
@@ -169,3 +187,4 @@ export function OnboardingFooter({
     </>
   )
 }
+
