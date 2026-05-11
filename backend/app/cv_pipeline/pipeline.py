@@ -39,6 +39,7 @@ async def run_cv_pipeline(
     pdf_bytes: bytes,
     db: AsyncSession,
     model: str,
+    base_url: str,
 ) -> CVParseResult:
     """Execute the full agentic CV extraction pipeline.
 
@@ -49,10 +50,10 @@ async def run_cv_pipeline(
     db:
         Active async database session for skill mapping queries.
     model:
-        Full PydanticAI model identifier with provider prefix
-        (e.g. ``"ollama:llama3.1:8b-instruct-q4_K_M"``).
-        PydanticAI resolves the provider and reads ``OLLAMA_BASE_URL``
-        from the environment automatically.
+        LLM model name (e.g. ``"llama3.1:8b-instruct-q4_K_M"``).
+    base_url:
+        Ollama server OpenAI-compatible endpoint
+        (e.g. ``"http://host.docker.internal:11434/v1"``).
 
     Returns
     -------
@@ -77,7 +78,7 @@ async def run_cv_pipeline(
 
     # ── Stage 2: chunks → structured extraction (PydanticAI) ─────────────────
     t = time.perf_counter()
-    agent = create_cv_agent(model)
+    agent = create_cv_agent(model, base_url)
 
     if len(chunks) == 1:
         # Single chunk — run directly
@@ -121,6 +122,7 @@ async def run_cv_pipeline(
         raw_extraction.raw_skills,
         db,
         model,
+        base_url,
     )
     logger.info(
         "cv_pipeline.skill_map.done",

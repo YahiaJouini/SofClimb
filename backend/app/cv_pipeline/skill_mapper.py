@@ -23,7 +23,10 @@ from typing import Sequence
 
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent
+from pydantic_ai.models.ollama import OllamaModel
 from pydantic_ai.output import NativeOutput
+from pydantic_ai.providers.ollama import OllamaProvider
+from pydantic_ai.settings import ModelSettings
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -94,7 +97,9 @@ async def _trigram_match(
 class _LLMSkillMatch(BaseModel):
     """Single LLM-suggested mapping."""
 
-    extracted_name: str
+    extracted_name: str = Field(
+        description="The original extracted skill name.",
+    )
     canonical_name: str | None = Field(
         default=None,
         description="The exact canonical skill name from the provided list, or null if no match.",
@@ -104,13 +109,16 @@ class _LLMSkillMatch(BaseModel):
 class _LLMSkillMatchResult(BaseModel):
     """Container for LLM fuzzy match results."""
 
-    matches: list[_LLMSkillMatch]
+    matches: list[_LLMSkillMatch] = Field(
+        description="One entry per extracted skill, with the best canonical match or null.",
+    )
 
 
 async def _llm_fuzzy_match(
     unmatched: list[str],
     canonical_skills: Sequence[tuple[int, str]],
     model: str,
+    base_url: str,
 ) -> tuple[list[MappedSkill], list[str]]:
     """Use an LLM to attempt fuzzy matching of remaining skills.
 
@@ -121,7 +129,9 @@ async def _llm_fuzzy_match(
     canonical_skills:
         Full list of (id, name) from the skills table.
     model:
-        LLM model identifier (e.g. ``"ollama:llama3.1:8b-instruct-q4_K_M"``).
+        Ollama model name (e.g. ``"llama3.1:8b-instruct-q4_K_M"``).
+    base_url:
+        Ollama server OpenAI-compatible endpoint.
 
     Returns
     -------
@@ -135,8 +145,13 @@ async def _llm_fuzzy_match(
     canonical_names = [name for _, name in canonical_skills]
     canonical_lookup = {name.lower(): skill_id for skill_id, name in canonical_skills}
 
+    ollama_model = OllamaModel(
+        model,
+        provider=OllamaProvider(base_url=base_url),
+    )
+
     agent: Agent[None, _LLMSkillMatchResult] = Agent(
-        model=model,
+        model=ollama_model,
         output_type=NativeOutput(_LLMSkillMatchResult),
         system_prompt=(
             "You are a skill taxonomy matcher. Given a list of extracted skill names "
@@ -147,6 +162,7 @@ async def _llm_fuzzy_match(
             "If no confident match exists, set canonical_name to null."
         ),
         retries=1,
+        model_settings=ModelSettings(temperature=0.0),
     )
 
     prompt = (
@@ -188,6 +204,7 @@ async def map_skills(
     extracted_skills: list[str],
     db: AsyncSession,
     model: str,
+    base_url: str,
 ) -> tuple[list[MappedSkill], list[str]]:
     """Run the two-pass skill mapping pipeline.
 
@@ -198,7 +215,9 @@ async def map_skills(
     db:
         Active async database session (must have pg_trgm enabled).
     model:
-        LLM model identifier for the fuzzy match pass.
+        Ollama model name for the fuzzy match pass.
+    base_url:
+        Ollama server OpenAI-compatible endpoint.
 
     Returns
     -------
@@ -225,7 +244,9 @@ async def map_skills(
     canonical_skills = [(row.id, row.name) for row in result.fetchall()]
 
     # Pass 2: LLM fuzzy
-    llm_matched, unmapped = await _llm_fuzzy_match(remaining, canonical_skills, model)
+    llm_matched, unmapped = await _llm_fuzzy_match(
+        remaining, canonical_skills, model, base_url
+    )
 
     all_matched = trigram_matched + llm_matched
     return _deduplicate_mapped(all_matched), unmapped

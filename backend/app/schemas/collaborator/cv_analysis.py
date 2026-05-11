@@ -16,72 +16,169 @@ from pydantic import BaseModel, Field
 
 
 class ExtractedEducation(BaseModel):
-    """Mirrors EducationCreate sans attachments."""
+    """A single education entry from the CV (degree, school, dates)."""
 
-    degree: str
-    institution: str
-    start_date: date
-    end_date: date | None = None
-    is_current: bool = False
-    description: str | None = None
+    degree: str = Field(
+        default="",
+        description="Full degree name exactly as written, e.g. 'Master en Informatique', 'Bachelor of Science in Computer Science'.",
+    )
+    institution: str = Field(
+        default="",
+        description="University or school name exactly as written.",
+    )
+    start_date: date | None = Field(
+        default=None,
+        description="Start date in ISO format YYYY-MM-DD. Year only → YYYY-01-01. Month+year → YYYY-MM-01. null if not found.",
+    )
+    end_date: date | None = Field(
+        default=None,
+        description="End date in ISO format YYYY-MM-DD. null if not found or ongoing.",
+    )
+    is_current: bool = Field(
+        default=False,
+        description="true ONLY if text says 'Present', 'Current', 'En cours', 'Aujourd'hui', or 'Actuel'. false otherwise.",
+    )
+    description: str | None = Field(
+        default=None,
+        description="Additional details like thesis topic, GPA, honours. null if none.",
+    )
 
 
 class ExtractedExperience(BaseModel):
-    """Mirrors WorkExperienceCreate sans attachments."""
+    """A single work experience entry from the CV (job title, company, dates, duties)."""
 
-    role: str
-    company: str
-    start_date: date
-    end_date: date | None = None
-    is_current: bool = False
-    description: str | None = None
-    company_address: str | None = None
-    company_website: str | None = None
+    role: str = Field(
+        default="",
+        description="Exact job title as written in the CV, e.g. 'Développeur Full Stack', 'Software Engineer Intern'.",
+    )
+    company: str = Field(
+        default="",
+        description="Exact company or organisation name as written.",
+    )
+    start_date: date | None = Field(
+        default=None,
+        description="Start date in ISO format YYYY-MM-DD. Year only → YYYY-01-01. Month+year → YYYY-MM-01. null if not found.",
+    )
+    end_date: date | None = Field(
+        default=None,
+        description="End date in ISO format YYYY-MM-DD. null if not found or if current job.",
+    )
+    is_current: bool = Field(
+        default=False,
+        description="true ONLY if text says 'Present', 'Current', 'En cours', 'Aujourd'hui', or 'Actuel'. false otherwise.",
+    )
+    description: str | None = Field(
+        default=None,
+        description="Job duties and achievements. Combine bullet points into one paragraph. null if none.",
+    )
+    company_address: str | None = Field(
+        default=None,
+        description="Company address or city if mentioned. null if not found.",
+    )
+    company_website: str | None = Field(
+        default=None,
+        description="Company website URL if mentioned. null if not found.",
+    )
 
 
 class ExtractedCertification(BaseModel):
-    """Mirrors CertificationCreate sans attachments."""
+    """A single certification from the CV (title, issuer, dates)."""
 
-    title: str
-    issuer: str
-    issue_date: date
-    expiration_date: date | None = None
+    title: str = Field(
+        default="",
+        description="Certification name exactly as written, e.g. 'AWS Solutions Architect Associate'.",
+    )
+    issuer: str = Field(
+        default="",
+        description="Issuing organisation, e.g. 'Amazon Web Services', 'Microsoft'. NOT the person's name.",
+    )
+    issue_date: date | None = Field(
+        default=None,
+        description="Date issued in ISO format YYYY-MM-DD. null if not found.",
+    )
+    expiration_date: date | None = Field(
+        default=None,
+        description="Expiration date in ISO format YYYY-MM-DD. null if not found or does not expire.",
+    )
 
 
 class ExtractedTraining(BaseModel):
-    """Mirrors TrainingCreate."""
+    """A single training course from the CV (title, location, dates)."""
 
-    title: str
-    location: str | None = None
-    start_date: date
-    end_date: date | None = None
-    description: str | None = None
+    title: str = Field(
+        default="",
+        description="Training or course name exactly as written.",
+    )
+    location: str | None = Field(
+        default=None,
+        description="Where the training took place. null if not mentioned.",
+    )
+    start_date: date | None = Field(
+        default=None,
+        description="Start date in ISO format YYYY-MM-DD. null if not found.",
+    )
+    end_date: date | None = Field(
+        default=None,
+        description="End date in ISO format YYYY-MM-DD. null if not found.",
+    )
+    description: str | None = Field(
+        default=None,
+        description="Details about the training. null if none.",
+    )
 
 
 # ── Raw extraction (PydanticAI agent output — before skill mapping) ───────────
 
 
 class CVRawExtraction(BaseModel):
-    """Intermediate schema produced by the PydanticAI agent.
+    """Structured data extracted from a CV/resume document.
 
-    Contains raw skill strings that have NOT yet been cross-referenced
-    against the HR master skills table.
+    Each field maps to a specific section of the CV.
+    Only include information explicitly present in the text.
+    Never invent, guess, or infer information that is not written.
     """
 
-    first_name: str = ""
-    last_name: str = ""
-    email: str = ""
-    phone: str = ""
-    bio: str = ""
+    first_name: str = Field(
+        default="",
+        description="First name (prénom) from the CV header/contact section. Empty string if not found.",
+    )
+    last_name: str = Field(
+        default="",
+        description="Last name (nom de famille) from the CV header/contact section. Empty string if not found.",
+    )
+    email: str = Field(
+        default="",
+        description="Email address from the CV contact section. Empty string if not found.",
+    )
+    phone: str = Field(
+        default="",
+        description="Phone number from the CV contact section, including country code if present. Empty string if not found.",
+    )
+    bio: str = Field(
+        default="",
+        description="1-2 sentence professional summary from 'About', 'Summary', 'Profil', or 'Objectif' section. Empty string if no such section exists.",
+    )
 
-    educations: list[ExtractedEducation] = []
-    experiences: list[ExtractedExperience] = []
-    certifications: list[ExtractedCertification] = []
-    trainings: list[ExtractedTraining] = []
+    educations: list[ExtractedEducation] = Field(
+        default_factory=list,
+        description="All education entries from 'Education', 'Formation', 'Études' sections.",
+    )
+    experiences: list[ExtractedExperience] = Field(
+        default_factory=list,
+        description="All work experience entries from 'Experience', 'Expérience Professionnelle', 'Parcours' sections.",
+    )
+    certifications: list[ExtractedCertification] = Field(
+        default_factory=list,
+        description="All certifications from 'Certifications', 'Certificats' sections. NOT education degrees.",
+    )
+    trainings: list[ExtractedTraining] = Field(
+        default_factory=list,
+        description="All training courses from 'Training', 'Formations Continues', 'Courses' sections. NOT degree programs.",
+    )
 
     raw_skills: list[str] = Field(
         default_factory=list,
-        description="All skill names extracted verbatim from the CV.",
+        description="ALL skill names extracted from ANYWHERE in the CV: 'Skills', 'Compétences', 'Technologies', and also from experience descriptions. Include programming languages, frameworks, tools, soft skills, methodologies.",
     )
 
 
