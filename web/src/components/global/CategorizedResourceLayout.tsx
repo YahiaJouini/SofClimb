@@ -18,7 +18,7 @@ export function CategorizedResourceLayout({
   return (
     <div
       className={cn(
-        "min-h-content-area border-border bg-card flex w-full rounded-xl border shadow-sm",
+        "h-full border-border bg-card flex w-full rounded-xl border shadow-sm",
         className,
       )}
     >

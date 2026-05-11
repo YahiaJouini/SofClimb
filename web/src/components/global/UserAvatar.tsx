@@ -26,7 +26,7 @@ export function UserAvatar({
         alt={initials}
         className="object-cover"
       />
-      <AvatarFallback className="bg-primary/10 text-primary m-auto flex items-center justify-center text-xs leading-none font-medium uppercase">
+      <AvatarFallback className="bg-primary/10 text-primary m-auto flex items-center justify-center leading-none font-medium uppercase text-[length:inherit]">
         {initials}
       </AvatarFallback>
     </Avatar>

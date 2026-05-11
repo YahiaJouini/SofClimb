@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react"
 import { AlertCircle, ClipboardList } from "lucide-react"
+import { DirectInbox } from "iconsax-react"
 
-
+import { PageHeader } from "@/components/global/PageHeader"
 import { DataTable } from "@/components/ui/data-table"
 import { SearchInput } from "@/components/global/SearchInput"
 import { getApplicationColumns } from "./columns"
@@ -41,17 +42,11 @@ export function MyApplicationsContent({
 
   return (
     <div className="min-h-content-area flex flex-col">
-      {/* Header */}
-      <div className="mb-6">
-        <div>
-          <h2 className="text-foreground text-2xl font-bold tracking-tight">
-            My Applications
-          </h2>
-          <p className="text-muted-foreground mt-1 text-sm">
-            Track the status of your project applications and view feedback.
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        title="My Applications"
+        description="Track the status of your project applications and view feedback."
+        icon={DirectInbox}
+      />
 
       {/* Main Content Area */}
       <div className="border-border bg-card flex flex-1 flex-col overflow-hidden rounded-xl border shadow-sm">
@@ -117,14 +112,14 @@ export function MyApplicationsContent({
 
 function EmptyState() {
   return (
-    <div className="border-border bg-muted/10 flex h-full min-h-64 flex-col items-center justify-center rounded-xl border border-dashed px-6 text-center">
+    <div className="bg-muted/10 flex h-full flex-col items-center justify-center text-center">
       <div className="bg-muted mb-5 rounded-full p-4">
         <ClipboardList className="text-muted-foreground h-8 w-8" />
       </div>
       <h3 className="text-foreground text-lg font-semibold tracking-tight">
         No applications yet
       </h3>
-      <p className="text-muted-foreground mt-1 mb-6 max-w-sm text-sm leading-relaxed">
+      <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
         Browse published projects and apply to roles that match your skills and
         interests.
       </p>

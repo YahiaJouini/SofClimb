@@ -37,6 +37,18 @@ export function Sidebar() {
 
   if (!user) return null
 
+  // Find the single best (longest) matching href so only one link is active
+  const bestMatchHref = roleLinks.reduce<string | null>((best, item) => {
+    if (typeof item.href !== "string") return best
+    const href = item.href
+    const matches =
+      location.pathname === href ||
+      location.pathname.startsWith(href + "/")
+    if (!matches) return best
+    if (best === null || href.length > best.length) return href
+    return best
+  }, null)
+
   return (
     <ShadcnSidebar className="bg-sidebar" collapsible="icon">
       <SidebarHeader>
@@ -70,10 +82,8 @@ export function Sidebar() {
                 <SidebarMenu className="gap-2">
                   {links.map((item) => {
                     const isActive =
-                      item.href === location.pathname ||
-                      (item.href !== defaultHref &&
-                        typeof item.href === "string" &&
-                        location.pathname.startsWith(item.href + "/"))
+                      typeof item.href === "string" &&
+                      item.href === bestMatchHref
 
                     if (item.disabled) {
                       return (

@@ -149,6 +149,7 @@ export function BasicInfoStep() {
           onNext={form.handleSubmit(onSubmit)}
           nextLabel={isManual ? "Complete Setup" : "Continue"}
           disabled={submitting}
+          loading={submitting}
         />
       </form>
     </Form>
