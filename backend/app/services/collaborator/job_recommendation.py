@@ -20,6 +20,8 @@ from tenacity import (  # type: ignore[import-untyped]
     wait_exponential,
 )
 
+from app.core.job_cache import hash_profile, job_cache
+
 from app.schemas.collaborator.job_recommendation import (
     CandidateSkills,
     JobExplanationResponse,
@@ -32,7 +34,7 @@ from app.schemas.collaborator.job_recommendation import (
 
 logger = logging.getLogger(__name__)
 
-_TEMPERATURE = 0.15          # Slight creativity, still deterministic enough
+_TEMPERATURE = 0.0           # Fully deterministic — identical prompt → identical output
 _MAX_RETRIES = 3
 _MAX_JOBS = 5
 
@@ -363,22 +365,52 @@ class JobRecommendationService:
     async def recommend(
         self, req: JobRecommendationRequest
     ) -> JobRecommendationResponse:
-        # Step 1
+        # ── Build cache key from the profile (excludes force_refresh) ──────────
+        profile_dict = {
+            "skills": req.skills.model_dump(),
+            "experience_years": req.experience_years,
+            "summary": req.summary,
+        }
+        cache_key = hash_profile(profile_dict)
+
+        # ── Cache lookup ───────────────────────────────────────────────────────
+        if not req.force_refresh and job_cache.has(cache_key):
+            cached: JobRecommendationResponse = job_cache.get(cache_key)
+            logger.info("job_cache.hit key=%s", cache_key[:12])
+            # Return a copy with cache_hit=True so callers know the source
+            return cached.model_copy(update={"cache_hit": True})
+
+        if req.force_refresh:
+            logger.info("job_cache.force_refresh key=%s", cache_key[:12])
+            job_cache.invalidate(cache_key)
+
+        # ── Step 1: Profile analysis ────────────────────────────────────────
         profile = _analyse_profile(req, self._key, self._model)
         logger.info("Profile analysed: seniority=%s domains=%s", profile.seniority, profile.domains)
 
-        # Step 2
+        # ── Step 2: Job generation ──────────────────────────────────────────
         raw_jobs = _generate_jobs(req, profile, self._key, self._model)
         logger.info("Generated %d raw jobs", len(raw_jobs))
 
-        # Step 3
+        # ── Step 3: Scoring ─────────────────────────────────────────────────
         scored = sorted(
             [_score_job(req, profile, j) for j in raw_jobs],
             key=lambda j: j.score,
             reverse=True,
         )
 
-        return JobRecommendationResponse(profile=profile, jobs=scored)
+        result = JobRecommendationResponse(
+            profile=profile,
+            jobs=scored,
+            cache_hit=False,
+            profile_hash=cache_key,
+        )
+
+        # ── Store in cache ──────────────────────────────────────────────────
+        job_cache.set(cache_key, result)
+        logger.info("job_cache.stored key=%s jobs=%d", cache_key[:12], len(scored))
+
+        return result
 
     async def explain(
         self,

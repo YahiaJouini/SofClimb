@@ -51,9 +51,10 @@ async def recommend_jobs(
     service: JobRecommendationService = Depends(_get_service),
 ) -> ResponseSchema[JobRecommendationResponse]:
     result = await service.recommend(payload)
+    source = "cache" if result.cache_hit else "Groq AI"
     return ResponseSchema(
         data=result,
-        message=f"Generated {len(result.jobs)} personalised job recommendations.",
+        message=f"Generated {len(result.jobs)} personalised job recommendations (source: {source}).",
     )
 
 

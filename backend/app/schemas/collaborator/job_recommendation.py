@@ -18,6 +18,10 @@ class JobRecommendationRequest(BaseModel):
     skills: CandidateSkills
     experience_years: float = Field(ge=0, le=60)
     summary: str = Field(default="", max_length=2000)
+    force_refresh: bool = Field(
+        default=False,
+        description="Set to true to bypass the cache and regenerate results.",
+    )
 
 
 class JobExplanationRequest(BaseModel):
@@ -65,6 +69,15 @@ class ScoredJob(BaseModel):
 class JobRecommendationResponse(BaseModel):
     profile: ProfileAnalysis
     jobs: list[ScoredJob]
+    # Cache metadata — included for transparency / debugging
+    cache_hit: bool = Field(
+        default=False,
+        description="True when this result was served from the cache.",
+    )
+    profile_hash: str = Field(
+        default="",
+        description="SHA-256 hash of the normalised candidate profile used as cache key.",
+    )
 
 
 class JobExplanationResponse(BaseModel):
