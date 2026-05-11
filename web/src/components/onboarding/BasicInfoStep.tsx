@@ -2,7 +2,7 @@ import { useState } from "react"
 import { useNavigate, useRouter } from "@tanstack/react-router"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { User } from "iconsax-react"
+import { User, InfoCircle, TickCircle } from "iconsax-react"
 import { toast } from "react-hot-toast"
 import axios from "axios"
 
@@ -82,15 +82,17 @@ export function BasicInfoStep() {
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="mx-auto flex w-full flex-col gap-5"
+        className="flex flex-1 flex-col gap-5"
       >
         <Header
           title={isManual ? "What's Your Name?" : "Confirm Your Name"}
           subtitle={
             isManual
-              ? "Enter your first and last name to set up your profile."
-              : "We extracted this from your CV. Correct anything that's wrong."
+              ? "Enter your first and last name to activate your account. You can add skills, experience, and more from your dashboard anytime."
+              : "We pre-filled your name from your CV — verify it's correct before continuing to your extracted profile review."
           }
+          align="left"
+          icon={<User size={22} variant="Bold" color="currentColor" />}
         />
 
         <div className="flex gap-4">
@@ -122,6 +124,24 @@ export function BasicInfoStep() {
               />
             )}
           />
+        </div>
+
+        {/* Contextual callout */}
+        <div className={`flex items-start gap-3 rounded-xl border px-4 py-3.5 ${
+          isManual
+            ? "border-green-200 bg-green-50/50 dark:border-green-900/30 dark:bg-green-950/10"
+            : "border-border bg-muted/30"
+        }`}>
+          {isManual
+            ? <TickCircle size={16} variant="Bold" color="currentColor" className="mt-0.5 shrink-0 text-green-600 dark:text-green-400" />
+            : <InfoCircle size={16} color="currentColor" className="text-muted-foreground mt-0.5 shrink-0" />
+          }
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            {isManual
+              ? <><strong className="text-foreground">One step and you're in.</strong> Your profile will be created with your name. You can add skills, experience, certifications and more later from your dashboard.</>            
+              : <><strong className="text-foreground">Next:</strong> You'll review the education, experience, certifications, and skills we extracted from your CV — and edit anything that needs correcting.</>
+            }
+          </p>
         </div>
 
         <OnboardingFooter

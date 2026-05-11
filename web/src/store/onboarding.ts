@@ -106,6 +106,22 @@ type OnboardingState = {
 /** Convert ISO date string (YYYY-MM-DD) to the string format expected by Zod schemas */
 const toDateStr = (d?: string | null): string => d ?? ""
 
+/**
+ * Returns the steps visible for a given setup mode.
+ * Manual path only sees "setup-choice" and "basic-info".
+ * CV path (or null/undecided) sees all steps.
+ */
+export function getVisibleSteps(
+  setupMode: "cv" | "manual" | null,
+): readonly OnboardingStep[] {
+  return ONBOARDING_STEPS.filter((s): s is OnboardingStep => {
+    if (setupMode === "manual") {
+      return s === "setup-choice" || s === "basic-info"
+    }
+    return true
+  })
+}
+
 function mapCvToFormData(result: CVParseResult) {
   const educations: EducationType[] = result.educations.map((e) => ({
     degree: e.degree,
@@ -192,19 +208,19 @@ export const useOnboardingStore = create<OnboardingState>((set, get) => ({
 
   goNext: () => {
     const { step, setupMode } = get()
-    const idx = ONBOARDING_STEPS.indexOf(step)
-    // Skip cv-upload for manual path
-    if (step === "setup-choice" && setupMode === "manual") return
-    if (idx < ONBOARDING_STEPS.length - 1) {
-      set({ step: ONBOARDING_STEPS[idx + 1] })
+    const visible = getVisibleSteps(setupMode)
+    const idx = visible.indexOf(step)
+    if (idx >= 0 && idx < visible.length - 1) {
+      set({ step: visible[idx + 1] })
     }
   },
 
   goBack: () => {
-    const { step } = get()
-    const idx = ONBOARDING_STEPS.indexOf(step)
+    const { step, setupMode } = get()
+    const visible = getVisibleSteps(setupMode)
+    const idx = visible.indexOf(step)
     if (idx > 0) {
-      set({ step: ONBOARDING_STEPS[idx - 1] })
+      set({ step: visible[idx - 1] })
     }
   },
 

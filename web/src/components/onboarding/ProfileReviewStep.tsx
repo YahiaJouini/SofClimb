@@ -11,6 +11,7 @@ import {
   TickCircle,
   Building,
   Calendar,
+  Eye,
 } from "iconsax-react"
 
 import { useOnboardingStore } from "@/store/onboarding"
@@ -310,10 +311,12 @@ export function ProfileReviewStep() {
   }
 
   return (
-    <div className="mx-auto flex w-full flex-col gap-5">
+    <div className="flex flex-1 flex-col gap-6">
       <Header
         title="Review Your Profile"
-        subtitle="We extracted the following from your CV. Edit or add anything that's missing."
+        subtitle="Everything extracted from your CV is listed below. Edit any entry, remove inaccuracies, or add missing items before moving to skills."
+        align="left"
+        icon={<Eye size={22} variant="Bold" color="currentColor" />}
       />
 
       <div className="flex flex-col gap-4">
