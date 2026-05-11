@@ -5,7 +5,6 @@ import {
   updateContactInfo,
   uploadCv,
   deleteCv,
-  updateCvPrivacy,
 } from "@/api/collaborator/profile"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
@@ -50,16 +49,6 @@ export function useDeleteCv() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: deleteCv,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: collaboratorKeys.detail("me") })
-    },
-  })
-}
-
-export function useUpdateCvPrivacy() {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: updateCvPrivacy,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: collaboratorKeys.detail("me") })
     },

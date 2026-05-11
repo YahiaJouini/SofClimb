@@ -2,7 +2,6 @@ from datetime import date, datetime
 import uuid
 from typing import TYPE_CHECKING, List, Optional
 from sqlalchemy import (
-    Boolean,
     CheckConstraint,
     Text,
     UUID,
@@ -43,9 +42,6 @@ class Collaborator(Base):
     bio: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     years_of_experience: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
     cv_url: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
-    is_cv_public: Mapped[bool] = mapped_column(
-        Boolean, default=False, server_default="false", nullable=False
-    )
     mobility_status: Mapped[Optional[MobilityStatus]] = mapped_column(
         Enum(MobilityStatus), nullable=True
     )

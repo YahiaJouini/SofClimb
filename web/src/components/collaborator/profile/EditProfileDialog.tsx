@@ -5,8 +5,6 @@ import { toast } from "react-hot-toast"
 import { User, TextalignJustifycenter } from "iconsax-react"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Switch } from "@/components/ui/switch"
-import { Label } from "@/components/ui/label"
 import { Form, FormField } from "@/components/ui/form"
 import InputField from "@/components/global/InputField"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
@@ -31,7 +29,6 @@ export function EditProfileDialog({
 }: Props) {
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [previewImage, setPreviewImage] = useState<string | null>(null)
-  const [isPublic, setIsPublic] = useState(defaultValues.is_public)
 
   const form = useForm<ProfileSchemaType>({
     mode: "onSubmit",
@@ -52,7 +49,6 @@ export function EditProfileDialog({
       })
       setSelectedFile(null)
       setPreviewImage(null)
-      setIsPublic(defaultValues.is_public)
     }
   }, [open])
 
@@ -78,7 +74,6 @@ export function EditProfileDialog({
         first_name: values.first_name,
         last_name: values.last_name,
         image_url: imageUrl,
-        is_public: isPublic,
       })
 
       toast.success("Profile updated!", { id: toastId })
@@ -184,23 +179,6 @@ export function EditProfileDialog({
                   hasError={!!fieldState.error}
                 />
               )}
-            />
-          </div>
-
-          {/* Privacy Toggle */}
-          <div className="bg-muted/50 flex items-center justify-between rounded-md border p-3">
-            <div className="space-y-0.5">
-              <Label htmlFor="privacy-toggle" className="text-sm font-medium">
-                Public Profile
-              </Label>
-              <p className="text-muted-foreground text-xs">
-                Allow others to view your profile
-              </p>
-            </div>
-            <Switch
-              id="privacy-toggle"
-              checked={isPublic}
-              onCheckedChange={setIsPublic}
             />
           </div>
         </form>

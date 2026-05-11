@@ -1,12 +1,9 @@
 import { useState, useRef } from "react"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   DocumentText,
   DocumentUpload,
   Trash,
-  Global,
-  EyeSlash,
 } from "iconsax-react"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import { MediaViewer } from "@/components/global/MediaViewer"
@@ -14,7 +11,6 @@ import ProfileSectionCard from "./ProfileSectionCard"
 import {
   useUploadCv,
   useDeleteCv,
-  useUpdateCvPrivacy,
 } from "@/hooks/query/collaborator/useCollaborator"
 import { toast } from "react-hot-toast"
 import type { Collaborator } from "@/types/collaborator"
@@ -30,7 +26,6 @@ export function CvCard({ collaborator }: CvCardProps) {
 
   const uploadCv = useUploadCv()
   const deleteCv = useDeleteCv()
-  const updateCvPrivacy = useUpdateCvPrivacy()
 
   const hasCv = !!collaborator.cv_url
 
@@ -56,19 +51,6 @@ export function CvCard({ collaborator }: CvCardProps) {
       toast.success("CV removed")
     } catch {
       toast.error("Failed to remove CV")
-    }
-  }
-
-  const handlePrivacyToggle = async () => {
-    const toastId = toast.loading("Updating CV privacy…")
-    try {
-      await updateCvPrivacy.mutateAsync(!collaborator.is_cv_public)
-      toast.success(
-        collaborator.is_cv_public ? "CV is now private" : "CV is now public",
-        { id: toastId },
-      )
-    } catch {
-      toast.error("Failed to update CV privacy", { id: toastId })
     }
   }
 
@@ -139,22 +121,6 @@ export function CvCard({ collaborator }: CvCardProps) {
           </Button>
         </div>
       )}
-
-      {/* Privacy badge (always visible) */}
-      <div className="flex items-center justify-end">
-        <Badge
-          variant={collaborator.is_cv_public ? "default" : "secondary"}
-          className="cursor-pointer gap-1.5 px-3 py-1 text-xs font-semibold transition-all hover:opacity-80"
-          onClick={handlePrivacyToggle}
-        >
-          {collaborator.is_cv_public ? (
-            <Global size="14" variant="Bold" color="currentColor" />
-          ) : (
-            <EyeSlash size="14" variant="Bold" color="currentColor" />
-          )}
-          {collaborator.is_cv_public ? "Public" : "Private"}
-        </Badge>
-      </div>
 
       {/* Hidden file input */}
       <input

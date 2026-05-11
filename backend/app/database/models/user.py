@@ -35,9 +35,6 @@ class User(Base):
     )
     image_url: Mapped[str | None] = mapped_column(Text, nullable=True)
     system_role: Mapped[SystemRole] = mapped_column(Enum(SystemRole), nullable=False)
-    is_public: Mapped[bool] = mapped_column(
-        Boolean, default=True, server_default="true", nullable=False
-    )
     department_id: Mapped[int | None] = mapped_column(
         Integer, ForeignKey("departments.id", ondelete="SET NULL"), nullable=True
     )
