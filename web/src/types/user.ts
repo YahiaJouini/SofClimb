@@ -9,7 +9,6 @@ export type User = {
   email: string
   system_role: SystemRole
   image_url?: string
-  is_public: boolean
   is_onboarded: boolean
 }
 
@@ -19,5 +18,5 @@ export type UserTinyOut = Pick<
 >
 
 export type UpdateUser = Partial<
-  Pick<User, "first_name" | "last_name" | "image_url" | "is_public">
+  Pick<User, "first_name" | "last_name" | "image_url">
 >

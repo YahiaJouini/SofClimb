@@ -61,9 +61,7 @@ class CollaboratorProfileService:
             bio=collaborator.bio,
             years_of_experience=collaborator.years_of_experience,
             mobility_status=collaborator.mobility_status,
-            is_public=user.is_public,
             cv_url=collaborator.cv_url,
-            is_cv_public=collaborator.is_cv_public,
             phone_number=contact_info.phone_number if contact_info else None,
             linkedin_url=contact_info.linkedin_url if contact_info else None,
             github_url=contact_info.github_url if contact_info else None,
@@ -109,10 +107,7 @@ class CollaboratorProfileService:
         await self.db.commit()
         await self.db.refresh(collaborator)
 
-        return CvOut(
-            cv_url=collaborator.cv_url,
-            is_cv_public=collaborator.is_cv_public,
-        )
+        return CvOut(cv_url=collaborator.cv_url)
 
     async def delete_cv(self, user_id: UUID) -> None:
         collaborator = await self._get_collaborator(user_id)
@@ -124,18 +119,6 @@ class CollaboratorProfileService:
 
         collaborator.cv_url = None
         await self.db.commit()
-
-    async def update_cv_privacy(self, user_id: UUID, is_cv_public: bool) -> CvOut:
-        collaborator = await self._get_collaborator(user_id)
-
-        collaborator.is_cv_public = is_cv_public
-        await self.db.commit()
-        await self.db.refresh(collaborator)
-
-        return CvOut(
-            cv_url=collaborator.cv_url,
-            is_cv_public=collaborator.is_cv_public,
-        )
 
     async def update_contact_info(
         self, user_id: UUID, update_data: ContactInfoUpdateRequest

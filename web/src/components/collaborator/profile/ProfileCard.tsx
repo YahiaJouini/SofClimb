@@ -1,8 +1,7 @@
 import { useState } from "react"
 import { UserAvatar } from "@/components/global/UserAvatar"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Edit2, Eye, EyeSlash } from "iconsax-react"
+import { Edit2 } from "iconsax-react"
 import ProfileSectionCard from "./ProfileSectionCard"
 import { EditProfileDialog } from "./EditProfileDialog"
 import { useUpdateUser } from "@/hooks/query/useUser"
@@ -43,18 +42,6 @@ export function ProfileCard({ collaborator }: ProfileCardProps) {
           {collaborator.system_role.toLowerCase()}
         </p>
       </div>
-
-      <Badge
-        variant={collaborator.is_public ? "default" : "secondary"}
-        className="gap-1.5 px-3 py-1 text-xs font-semibold"
-      >
-        {collaborator.is_public ? (
-          <Eye size="14" variant="Bold" color="currentColor" />
-        ) : (
-          <EyeSlash size="14" variant="Bold" color="currentColor" />
-        )}
-        {collaborator.is_public ? "Public Profile" : "Private Profile"}
-      </Badge>
 
       <EditProfileDialog
         mode="update"

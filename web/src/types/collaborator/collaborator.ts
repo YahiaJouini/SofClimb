@@ -25,9 +25,7 @@ export type Collaborator = Pick<
   | "last_name"
   | "system_role"
   | "image_url"
-  | "is_public"
 > & {
-  is_cv_public: boolean
   bio?: string
   years_of_experience?: number
   mobility_status?: MobilityStatus
@@ -40,7 +38,7 @@ export type Collaborator = Pick<
   country?: string
 }
 
-export type Cv = Pick<Collaborator, "cv_url" | "is_cv_public">
+export type Cv = Pick<Collaborator, "cv_url">
 
 export type UpdateCollaboratorProfile = Partial<
   Pick<Collaborator, "bio" | "years_of_experience" | "mobility_status">

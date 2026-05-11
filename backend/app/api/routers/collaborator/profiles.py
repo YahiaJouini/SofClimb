@@ -9,7 +9,6 @@ from app.schemas.collaborator.collaborator import (
     CollaboratorUpdateRequest,
     ContactInfoUpdateRequest,
     CvOut,
-    UpdateCvPrivacyRequest,
 )
 from app.schemas.response import ResponseSchema
 from app.services.collaborator.profile import CollaboratorProfileService
@@ -70,13 +69,3 @@ async def delete_cv(
 ):
     await service.delete_cv(claims.user_id)
     return ResponseSchema(data=None, message="CV deleted successfully")
-
-
-@router.patch("/cv/privacy", response_model=ResponseSchema[CvOut])
-async def update_cv_privacy(
-    payload: UpdateCvPrivacyRequest,
-    claims: Claims = Depends(require_auth()),
-    service: CollaboratorProfileService = Depends(get_collaborator_profile_service),
-):
-    cv = await service.update_cv_privacy(claims.user_id, payload.is_cv_public)
-    return ResponseSchema(data=cv, message="CV privacy updated successfully")
