@@ -31,13 +31,14 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.schemas.collaborator.cv_analysis import MappedSkill
+from app.services.common.skill_matching import (
+    trigram_match_skills,
+    normalise_skill_name,
+    deduplicate_matches,
+    MatchedSkill,
+)
 
 logger = logging.getLogger(__name__)
-
-# ── Constants ─────────────────────────────────────────────────────────────────
-
-_TRIGRAM_THRESHOLD: float = 0.35  # pg_trgm similarity threshold
-_HIGH_CONFIDENCE_THRESHOLD: float = 0.80  # above this, auto-accept the match
 
 
 # ── Pass 1: Trigram ───────────────────────────────────────────────────────────
@@ -48,47 +49,22 @@ async def _trigram_match(
 ) -> tuple[list[MappedSkill], list[str]]:
     """Match extracted skill names against DB using trigram similarity.
 
+    Delegates to the shared ``skill_matching`` module.
     Returns (matched, remaining_unmatched).
     """
-    if not extracted_skills:
-        return [], []
+    shared_matched, unmatched = await trigram_match_skills(extracted_skills, db)
 
-    matched: list[MappedSkill] = []
-    unmatched: list[str] = []
-
-    for raw_name in extracted_skills:
-        normalised = _normalise(raw_name)
-        if not normalised:
-            continue
-
-        # Query the best trigram match
-        result = await db.execute(
-            text(
-                """
-                SELECT id, name, similarity(LOWER(name), :input) AS sim
-                FROM skills
-                WHERE similarity(LOWER(name), :input) > :threshold
-                ORDER BY sim DESC
-                LIMIT 1
-                """
-            ),
-            {"input": normalised, "threshold": _TRIGRAM_THRESHOLD},
+    # Convert shared MatchedSkill → pipeline MappedSkill (Pydantic schema)
+    mapped: list[MappedSkill] = [
+        MappedSkill(
+            skill_id=m.skill_id,
+            skill_name=m.skill_name,
+            extracted_name=m.extracted_name,
+            confidence=m.confidence,
         )
-        row = result.first()
-
-        if row is not None:
-            matched.append(
-                MappedSkill(
-                    skill_id=row.id,
-                    skill_name=row.name,
-                    extracted_name=raw_name,
-                    confidence=round(float(row.sim), 3),
-                )
-            )
-        else:
-            unmatched.append(raw_name)
-
-    return matched, unmatched
+        for m in shared_matched
+    ]
+    return mapped, unmatched
 
 
 # ── Pass 2: LLM Fuzzy Match ──────────────────────────────────────────────────
@@ -228,7 +204,7 @@ async def map_skills(
     seen: set[str] = set()
     unique_skills: list[str] = []
     for s in extracted_skills:
-        key = _normalise(s)
+        key = normalise_skill_name(s)
         if key and key not in seen:
             seen.add(key)
             unique_skills.append(s.strip())
@@ -253,11 +229,8 @@ async def map_skills(
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
-
-
-def _normalise(text: str) -> str:
-    """Lowercase and collapse whitespace for comparison."""
-    return re.sub(r"\s+", " ", text.lower().strip())
+# _normalise and _deduplicate_mapped are now in app.services.common.skill_matching
+# Kept as thin wrappers for backwards compatibility within this module.
 
 
 def _deduplicate_mapped(skills: list[MappedSkill]) -> list[MappedSkill]:

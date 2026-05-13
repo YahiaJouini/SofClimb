@@ -37,7 +37,7 @@ export const skillsFiltersSchema = filtersSchema.extend({
 export type SkillsFiltersType = z.infer<typeof skillsFiltersSchema>
 
 export const collaboratorSkillsFiltersSchema = skillsFiltersSchema.extend({
-  tab: z.enum(["my-skills", "browse"]).catch("my-skills").default("browse"),
+  tab: z.enum(["my-skills", "browse", "recommendations"]).catch("my-skills").default("browse"),
   size: z.coerce
     .number()
     .catch(SKILL_GRID_PAGE_SIZE)

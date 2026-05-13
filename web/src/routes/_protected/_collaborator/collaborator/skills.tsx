@@ -1,7 +1,7 @@
 import { collaboratorSkillsFiltersSchema } from "@/schema/filters"
 import { createFileRoute } from "@tanstack/react-router"
 import { useNavigate } from "@tanstack/react-router"
-import { Discover, Layer } from "iconsax-react"
+import { Discover, Layer, Magicpen } from "iconsax-react"
 
 import { CategorizedResourceLayout } from "@/components/global/CategorizedResourceLayout"
 import CategorySidebar from "@/components/global/CategorySidebar"
@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 
 import { BrowseGrid } from "@/components/collaborator/skills/BrowseGrid"
 import { MySkillsTab } from "@/components/collaborator/skills/MySkillsTab"
+import { RecommendationsTab } from "@/components/collaborator/skills/RecommendationsTab"
 import CategoryBreadcrumb from "@/components/global/CategoryBreadcrumb"
 import type { CollaboratorSkillsFiltersType } from "@/schema/filters"
 import { useCollaboratorSkillsStore } from "@/store/useCollaboratorSkillsStore"
@@ -25,6 +26,8 @@ function CollaboratorSkillsPage() {
   const search = Route.useSearch()
   const navigate = useNavigate()
   const clearSkills = useCollaboratorSkillsStore((s) => s.clear)
+
+  const isRecommendationsTab = search.tab === "recommendations"
 
   const updateSearch = (patch: Partial<CollaboratorSkillsFiltersType>) => {
     navigate({
@@ -51,7 +54,7 @@ function CollaboratorSkillsPage() {
           onSelect={(cat) =>
             updateSearch({ categoryId: cat !== null ? cat.id : null, page: 1 })
           }
-          disabled={false}
+          disabled={isRecommendationsTab}
           showCount={search.tab === "browse"}
         />
       }
@@ -74,13 +77,21 @@ function CollaboratorSkillsPage() {
               <Discover size="18" variant="Outline" color="currentColor" />
               Browse Library
             </Button>
+            <Button
+              variant={isRecommendationsTab ? "default" : "ghost"}
+              onClick={() => handleTabChange("recommendations")}
+              className="gap-2"
+            >
+              <Magicpen size="18" variant="Outline" color="currentColor" />
+              AI Recommendations
+            </Button>
           </div>
         </div>
       }
     >
       <div className="flex h-full flex-1 flex-col gap-4">
         {/* Externalized Breadcrumb */}
-        {search.categoryId && (
+        {search.categoryId && !isRecommendationsTab && (
           <div className="shrink-0">
             <CategoryBreadcrumb
               selectedId={search.categoryId}
@@ -102,6 +113,8 @@ function CollaboratorSkillsPage() {
                 updateSearch({ search: value, page: 1 })
               }
             />
+          ) : isRecommendationsTab ? (
+            <RecommendationsTab />
           ) : search.categoryId ? (
             <BrowseGrid
               params={search}
