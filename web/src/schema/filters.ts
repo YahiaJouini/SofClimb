@@ -45,6 +45,11 @@ export const collaboratorSkillsFiltersSchema = skillsFiltersSchema.extend({
     .number()
     .catch(SKILL_GRID_PAGE_SIZE)
     .default(SKILL_GRID_PAGE_SIZE),
+  requestStatus: z
+    .enum(["PENDING", "APPROVED", "REJECTED"])
+    .nullable()
+    .catch(null)
+    .default(null),
 })
 
 export type CollaboratorSkillsFiltersType = z.infer<

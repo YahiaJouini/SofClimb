@@ -102,6 +102,8 @@
 }
 
 @theme inline {
+    --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+
     /* Radius Scaling */
     --radius-xs: calc(var(--radius) - 6px);
     --radius-sm: calc(var(--radius) - 4px);

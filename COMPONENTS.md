@@ -40,6 +40,7 @@ web/src/components/collaborator/projects/my-projects/LedProjectCard.tsx
 web/src/components/collaborator/projects/my-projects/SummaryBar.tsx
 web/src/components/collaborator/skills/SelectionChipBar.tsx
 web/src/components/collaborator/skills/my-skills-columns.tsx
+web/src/components/collaborator/skills/requested-skills-columns.tsx
 web/src/components/collaborator/skills/ProficiencyDrawer.tsx
 web/src/components/collaborator/skills/SkillPillBase.tsx
 web/src/components/collaborator/skills/BrowseGrid.tsx

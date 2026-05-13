@@ -3,6 +3,8 @@ from __future__ import annotations
 from uuid import UUID
 
 from fastapi import HTTPException, status
+from fastapi_pagination import Page, Params
+from fastapi_pagination.ext.sqlalchemy import paginate
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -10,20 +12,39 @@ from app.database.models.enum import SkillRequestStatus
 from app.database.models.skill import Skill
 from app.database.models.skill_request import SkillRequest
 from app.schemas.collaborator.skill_request import SkillRequestOut, SkillRequestSubmit
+from app.schemas.pagination import PaginatedResponse
 
 
 class CollaboratorSkillRequestService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    async def list_mine(self, user_id: UUID) -> list[SkillRequestOut]:
-        result = await self.db.execute(
+    async def list_mine(
+        self,
+        user_id: UUID,
+        params: Params,
+        status_filter: SkillRequestStatus | None,
+        search: str | None,
+    ) -> PaginatedResponse[SkillRequestOut]:
+        stmt = (
             select(SkillRequest)
             .where(SkillRequest.collaborator_id == user_id)
             .order_by(SkillRequest.created_at.desc())
         )
-        rows = result.scalars().all()
-        return [SkillRequestOut.model_validate(r) for r in rows]
+        if status_filter is not None:
+            stmt = stmt.where(SkillRequest.status == status_filter)
+        if search and (q := search.strip()):
+            stmt = stmt.where(SkillRequest.skill_name.ilike(f"%{q}%"))
+
+        raw_page: Page[SkillRequest] = await paginate(self.db, stmt, params=params)
+        items = [SkillRequestOut.model_validate(r) for r in raw_page.items]
+        return PaginatedResponse[SkillRequestOut](
+            items=items,
+            total=raw_page.total,
+            page=raw_page.page,
+            size=raw_page.size,
+            pages=raw_page.pages,
+        )
 
     async def create(self, user_id: UUID, payload: SkillRequestSubmit) -> SkillRequestOut:
         name = payload.skill_name
