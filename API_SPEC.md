@@ -322,6 +322,58 @@
 
 ---
 
+## GET `/api/v1/collaborator/skill-requests`
+**Summary:** List the signed-in collaborator's skill requests (paginated).
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| page | query | integer | False |
+| size | query | integer | False |
+| search | query | string | False |
+| status | query | string (`PENDING`, `APPROVED`, `REJECTED`) | False |
+| Authorization | header | string | True |
+
+**Response `data`:** `PaginatedResponse` of `SkillRequestOut` (`items`, `total`, `page`, `size`, `pages`).
+
+**Responses:**
+- `200`: Successful Response
+- `401`: Unauthorized
+- `422`: Validation Error
+
+---
+
+## POST `/api/v1/collaborator/skill-requests`
+**Summary:** Submit a new skill request
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | string | True |
+
+**Request Body (application/json):** `SkillRequestSubmit` (`skill_name`)
+
+**Responses:**
+- `201`: Created
+- `400` / `409`: Business rule violation
+- `401`: Unauthorized
+- `422`: Validation Error
+
+---
+
+## DELETE `/api/v1/collaborator/skill-requests/{request_id}`
+**Summary:** Cancel a pending skill request owned by the collaborator
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| request_id | path | integer | True |
+| Authorization | header | string | True |
+
+**Responses:**
+- `200`: Successful Response
+- `403` / `404`: Not deletable or not found
+- `401`: Unauthorized
+
+---
+
 ## GET `/api/v1/collaborator/certification`
 **Summary:** Get All
 

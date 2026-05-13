@@ -1,29 +1,23 @@
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { format } from "date-fns"
 import {
   AddSquare,
-  Calendar2,
-  Clock,
   CloseCircle,
   DocumentText,
-  InfoCircle,
+  FilterSearch,
   MessageQuestion,
   Note1,
-  Refresh2,
   SearchNormal1,
-  TickCircle,
-  Trash,
 } from "iconsax-react"
 import { toast } from "react-hot-toast"
 
 import { BaseDialog } from "@/components/global/BaseDialog"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
 import InputField from "@/components/global/InputField"
-import { Badge } from "@/components/ui/badge"
+import { SearchInput } from "@/components/global/SearchInput"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
+import { DataTable } from "@/components/ui/data-table"
 import {
   Form,
   FormControl,
@@ -31,53 +25,58 @@ import {
   FormItem,
   FormMessage,
 } from "@/components/ui/form"
+import { Label } from "@/components/ui/label"
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { getApiErrorMessage } from "@/lib/api-error"
 import {
   collaboratorSkillRequestFormSchema,
   type CollaboratorSkillRequestFormValues,
 } from "@/schema/skill-request"
+import type { CollaboratorSkillsFiltersType } from "@/schema/filters"
 import {
   useCancelSkillRequest,
   useCreateSkillRequest,
   useSkillRequests,
 } from "@/hooks/query/collaborator/useSkillRequests"
-import type { SkillRequestStatus } from "@/types/collaborator/skill-request"
+import { getRequestedSkillsColumns } from "./requested-skills-columns"
 
 const REQUEST_FORM_ID = "collaborator-skill-request-form"
 
-const STATUS_VARIANT: Record<
-  SkillRequestStatus,
-  "default" | "secondary" | "destructive" | "outline"
-> = {
-  PENDING: "secondary",
-  APPROVED: "default",
-  REJECTED: "destructive",
+type Props = {
+  page: number
+  size: number
+  search: string | null
+  requestStatus: CollaboratorSkillsFiltersType["requestStatus"]
+  onPageChange: (page: number) => void
+  onPageSizeChange: (size: number) => void
+  onSearchChange: (search: string | null) => void
+  onRequestStatusChange: (
+    status: CollaboratorSkillsFiltersType["requestStatus"],
+  ) => void
 }
 
-function StatusBadge({ status }: { status: SkillRequestStatus }) {
-  const icon =
-    status === "APPROVED" ? (
-      <TickCircle size={14} variant="Bold" color="currentColor" className="shrink-0" />
-    ) : status === "REJECTED" ? (
-      <CloseCircle size={14} variant="Bold" color="currentColor" className="shrink-0" />
-    ) : (
-      <Clock size={14} variant="Bold" color="currentColor" className="shrink-0" />
-    )
-  return (
-    <Badge variant={STATUS_VARIANT[status]} className="gap-1.5 pr-2.5 font-medium">
-      {icon}
-      {status}
-    </Badge>
-  )
-}
-
-export function RequestedSkillsTab() {
-  const { data: requests, isFetching, isError } = useSkillRequests()
+export function RequestedSkillsTab({
+  page,
+  size,
+  search,
+  requestStatus,
+  onPageChange,
+  onPageSizeChange,
+  onSearchChange,
+  onRequestStatusChange,
+}: Props) {
+  const { data: pageData, isFetching, isError } = useSkillRequests({
+    page,
+    size,
+    search,
+    status: requestStatus,
+  })
   const { mutateAsync: createRequest, isPending: isCreating } =
     useCreateSkillRequest()
   const { mutateAsync: cancelRequest, isPending: isCanceling } =
@@ -114,17 +113,27 @@ export function RequestedSkillsTab() {
     }
   }
 
-  const handleCancel = async (id: number) => {
-    const toastId = toast.loading("Removing request…")
-    try {
-      await cancelRequest(id)
-      toast.success("Request removed.", { id: toastId })
-    } catch (err: unknown) {
-      toast.error(getApiErrorMessage(err, "Could not remove request."), {
-        id: toastId,
-      })
-    }
-  }
+  const handleCancel = useCallback(
+    async (id: number) => {
+      const toastId = toast.loading("Removing request…")
+      try {
+        await cancelRequest(id)
+        toast.success("Request removed.", { id: toastId })
+      } catch (err: unknown) {
+        toast.error(getApiErrorMessage(err, "Could not remove request."), {
+          id: toastId,
+        })
+      }
+    },
+    [cancelRequest],
+  )
+
+  const columns = useMemo(
+    () => getRequestedSkillsColumns(handleCancel, isCanceling),
+    [handleCancel, isCanceling],
+  )
+
+  const rows = pageData?.items ?? []
 
   if (isError) {
     return (
@@ -137,8 +146,6 @@ export function RequestedSkillsTab() {
       </div>
     )
   }
-
-  const list = requests ?? []
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-5">
@@ -168,113 +175,77 @@ export function RequestedSkillsTab() {
         </Button>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto">
-        {isFetching && list.length === 0 ? (
-          <div className="text-muted-foreground flex flex-1 flex-col items-center justify-center gap-3 py-16">
-            <Refresh2
-              size={36}
-              variant="Bulk"
-              color="currentColor"
-              className="animate-spin"
-            />
-            <p className="text-sm font-medium">Loading your requests…</p>
-          </div>
-        ) : list.length === 0 ? (
-          <div className="border-border bg-muted/20 flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed px-6 py-14 text-center">
-            <div className="bg-muted flex h-16 w-16 items-center justify-center rounded-2xl">
-              <SearchNormal1
-                size={36}
-                variant="Bulk"
-                color="currentColor"
-                className="text-muted-foreground"
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <DataTable
+          columns={columns}
+          data={rows}
+          total={pageData?.total ?? 0}
+          page={pageData?.page ?? page}
+          pageSize={pageData?.size ?? size}
+          pages={pageData?.pages ?? 0}
+          onPageChange={onPageChange}
+          onPageSizeChange={onPageSizeChange}
+          isLoading={isFetching}
+          enableRowSelection={false}
+          toolbarSlot={
+            <div className="flex w-full flex-wrap items-center gap-3">
+              <SearchInput
+                value={search}
+                onSearchChange={onSearchChange}
+                placeholder="Search requested skills…"
               />
+              <div className="flex min-w-[12rem] flex-col gap-1.5">
+                <Label
+                  htmlFor="collab-skill-request-status"
+                  className="text-muted-foreground flex items-center gap-1.5 text-xs font-medium"
+                >
+                  <FilterSearch size={14} variant="Bold" color="currentColor" />
+                  Status
+                </Label>
+                <Select
+                  value={requestStatus ?? "ALL"}
+                  onValueChange={(v) => {
+                    if (v === "ALL") {
+                      onRequestStatusChange(null)
+                    } else if (v === "PENDING" || v === "APPROVED" || v === "REJECTED") {
+                      onRequestStatusChange(v)
+                    }
+                  }}
+                >
+                  <SelectTrigger id="collab-skill-request-status" className="h-9 gap-2">
+                    <SelectValue placeholder="Status" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="ALL">All statuses</SelectItem>
+                    <SelectItem value="PENDING">Pending</SelectItem>
+                    <SelectItem value="APPROVED">Approved</SelectItem>
+                    <SelectItem value="REJECTED">Rejected</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
-            <div className="space-y-1">
-              <p className="text-foreground text-sm font-semibold">No requests yet</p>
-              <p className="text-muted-foreground mx-auto max-w-sm text-xs leading-relaxed">
-                When a capability is not in the library, open{" "}
-                <span className="text-foreground font-medium">Request skill</span> and
-                describe it clearly for HR.
-              </p>
+          }
+          emptyState={
+            <div className="flex h-full flex-col items-center justify-center gap-4 py-10">
+              <div className="bg-muted flex h-16 w-16 items-center justify-center rounded-2xl">
+                <SearchNormal1
+                  size={36}
+                  variant="Bulk"
+                  color="currentColor"
+                  className="text-muted-foreground"
+                />
+              </div>
+              <div className="space-y-1 text-center">
+                <p className="text-foreground text-sm font-semibold">No requests match</p>
+                <p className="text-muted-foreground mx-auto max-w-sm text-xs leading-relaxed">
+                  {search || requestStatus
+                    ? "Try clearing search or status filters."
+                    : 'When a capability is not in the library, use "Request skill" and describe it clearly for HR.'}
+                </p>
+              </div>
             </div>
-          </div>
-        ) : (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {list.map((req) => (
-              <Card
-                key={req.id}
-                className="border-border hover:border-primary/25 group overflow-hidden transition-colors"
-              >
-                <CardContent className="flex flex-col gap-3 p-4">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex min-w-0 items-start gap-2">
-                      <DocumentText
-                        size={18}
-                        variant="Bold"
-                        color="currentColor"
-                        className="text-primary mt-0.5 shrink-0"
-                      />
-                      <span className="text-foreground leading-snug font-medium">
-                        {req.skill_name}
-                      </span>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-0.5">
-                      {req.status === "PENDING" && (
-                        <Tooltip>
-                          <TooltipTrigger asChild>
-                            <Button
-                              type="button"
-                              variant="ghost"
-                              size="icon"
-                              className="text-muted-foreground hover:text-destructive hover:bg-destructive/10 h-8 w-8"
-                              disabled={isCanceling}
-                              onClick={() => handleCancel(req.id)}
-                              aria-label="Remove pending request"
-                            >
-                              <Trash size={18} variant="Outline" color="currentColor" />
-                            </Button>
-                          </TooltipTrigger>
-                          <TooltipContent side="left">Remove this pending request</TooltipContent>
-                        </Tooltip>
-                      )}
-                      {req.status === "REJECTED" && (
-                        <Tooltip>
-                          <TooltipTrigger asChild>
-                            <Button
-                              type="button"
-                              variant="ghost"
-                              size="icon"
-                              className="text-muted-foreground hover:bg-muted h-8 w-8"
-                              aria-label="View rejection reason"
-                            >
-                              <InfoCircle
-                                size={18}
-                                variant="Bold"
-                                color="currentColor"
-                              />
-                            </Button>
-                          </TooltipTrigger>
-                          <TooltipContent side="left" className="max-w-xs text-left">
-                            {req.rejection_reason?.trim()
-                              ? req.rejection_reason
-                              : "No reason was provided."}
-                          </TooltipContent>
-                        </Tooltip>
-                      )}
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <StatusBadge status={req.status} />
-                    <span className="text-muted-foreground flex items-center gap-1.5 text-xs">
-                      <Calendar2 size={14} variant="Linear" color="currentColor" />
-                      {format(new Date(req.created_at), "MMM d, yyyy")}
-                    </span>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        )}
+          }
+        />
       </div>
 
       <BaseDialog

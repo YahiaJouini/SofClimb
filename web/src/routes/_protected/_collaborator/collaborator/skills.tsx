@@ -46,6 +46,7 @@ function CollaboratorSkillsPage() {
       page: 1,
       size: tab === "my-skills" || tab === "requested" ? 10 : 20,
       categoryId: tab === "browse" ? search.categoryId : null,
+      requestStatus: tab === "requested" ? search.requestStatus : null,
     })
   }
 
@@ -125,7 +126,20 @@ function CollaboratorSkillsPage() {
               }
             />
           ) : isRequestedTab ? (
-            <RequestedSkillsTab />
+            <RequestedSkillsTab
+              page={search.page}
+              size={search.size}
+              search={search.search}
+              requestStatus={search.requestStatus}
+              onPageChange={(page) => updateSearch({ page })}
+              onPageSizeChange={(size) => updateSearch({ size, page: 1 })}
+              onSearchChange={(value) =>
+                updateSearch({ search: value, page: 1 })
+              }
+              onRequestStatusChange={(requestStatus) =>
+                updateSearch({ requestStatus, page: 1 })
+              }
+            />
           ) : isRecommendationsTab ? (
             <RecommendationsTab />
           ) : search.categoryId ? (
