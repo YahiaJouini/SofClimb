@@ -4,6 +4,7 @@ import { MessageQuestion } from "iconsax-react"
 
 import { PageHeader } from "@/components/global/PageHeader"
 import { SkillRequestsContent } from "@/components/hr/skill-requests/SkillRequestsContent"
+import { isPlainRecord } from "@/lib/api-error"
 import type { HrSkillRequestFiltersType } from "@/schema/filters"
 
 export const Route = createFileRoute("/_protected/_hr/hr/skill-requests")({
@@ -12,6 +13,18 @@ export const Route = createFileRoute("/_protected/_hr/hr/skill-requests")({
   component: HrSkillRequestsPage,
 })
 
+function mergeHrSkillRequestSearch(
+  prev: unknown,
+  patch: Partial<HrSkillRequestFiltersType>,
+): HrSkillRequestFiltersType {
+  const merged: Record<string, unknown> = isPlainRecord(prev)
+    ? { ...prev, ...patch }
+    : { ...patch }
+  const parsed = hrSkillRequestFiltersSchema.safeParse(merged)
+  if (parsed.success) return parsed.data
+  return hrSkillRequestFiltersSchema.parse(merged)
+}
+
 function HrSkillRequestsPage() {
   const search = Route.useSearch()
   const navigate = useNavigate()
@@ -19,10 +32,7 @@ function HrSkillRequestsPage() {
   const updateSearch = (patch: Partial<HrSkillRequestFiltersType>) => {
     navigate({
       to: ".",
-      search: (prev: Record<string, unknown>) => ({
-        ...prev,
-        ...patch,
-      }),
+      search: (prev) => mergeHrSkillRequestSearch(prev, patch),
     })
   }
 
