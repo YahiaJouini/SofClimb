@@ -45,7 +45,7 @@ function Onboarding() {
   const setupMode = useOnboardingStore((s) => s.setupMode)
   const StepComponent = STEP_COMPONENTS[step]
 
-  const visibleSteps = getVisibleSteps(setupMode, "onboarding")
+  const visibleSteps = getVisibleSteps(setupMode)
   const currentIndex = visibleSteps.indexOf(step)
 
   return (

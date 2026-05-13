@@ -56,8 +56,7 @@ const STEP_META: Record<
 export function OnboardingSidebar() {
   const step = useOnboardingStore((s) => s.step)
   const setupMode = useOnboardingStore((s) => s.setupMode)
-  const mode = useOnboardingStore((s) => s.mode)
-  const visibleSteps = getVisibleSteps(setupMode, mode)
+  const visibleSteps = getVisibleSteps(setupMode)
   const currentIndex = visibleSteps.indexOf(step)
 
   return (

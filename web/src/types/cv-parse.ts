@@ -16,6 +16,8 @@ export type CVParseResult = {
   email: string
   phone: string
   bio: string
+  linkedin_url: string
+  github_url: string
   educations: CreateEducation[]
   experiences: CreateExperience[]
   certifications: CreateCertification[]

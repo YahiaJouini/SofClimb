@@ -68,7 +68,6 @@ export function OnboardingFooter({
 }: OnboardingFooterProps) {
   const step = useOnboardingStore((s) => s.step)
   const setupMode = useOnboardingStore((s) => s.setupMode)
-  const mode = useOnboardingStore((s) => s.mode)
   const setStep = useOnboardingStore((s) => s.setStep)
   const basicInfo = useOnboardingStore((s) => s.basicInfo)
   const resetCvData = useOnboardingStore((s) => s.resetCvData)
@@ -79,12 +78,12 @@ export function OnboardingFooter({
   const [discardOpen, setDiscardOpen] = useState(false)
 
   const showBack = !NO_BACK_STEPS.has(step)
-  const showDiscard = mode === "onboarding" && DISCARD_STEPS.has(step)
+  const showDiscard = DISCARD_STEPS.has(step)
 
   // ── Compute previous step from the visible (mode-aware) array ────────────
   const handleBack = () => {
     onBeforeBack?.()
-    const visible = getVisibleSteps(setupMode, mode)
+    const visible = getVisibleSteps(setupMode)
     const idx = visible.indexOf(step)
     if (idx > 0) {
       setStep(visible[idx - 1])

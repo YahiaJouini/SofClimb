@@ -39,6 +39,10 @@ class OnboardingService:
         user_id: UUID,
         first_name: str,
         last_name: str,
+        phone: str | None,
+        bio: str | None,
+        linkedin_url: str | None,
+        github_url: str | None,
         cv_url: str | None,
         educations: list[ExtractedEducation],
         experiences: list[ExtractedExperience],
@@ -63,14 +67,22 @@ class OnboardingService:
         user.last_name = last_name
         user.is_onboarded = True
 
-        # ── 1b. Persist CV URL on collaborator row ───────────────────────────
-        if cv_url:
-            collaborator = await self.db.execute(
-                select(Collaborator).where(Collaborator.id == user_id)
-            )
-            collab = collaborator.scalar_one_or_none()
-            if collab:
+        # ── 1b. Persist Contact & CV URL on collaborator row ───────────────────────────
+        collaborator = await self.db.execute(
+            select(Collaborator).where(Collaborator.id == user_id)
+        )
+        collab = collaborator.scalar_one_or_none()
+        if collab:
+            if cv_url:
                 collab.cv_url = cv_url
+            if phone:
+                collab.phone = phone
+            if bio:
+                collab.bio = bio
+            if linkedin_url:
+                collab.linkedin_url = linkedin_url
+            if github_url:
+                collab.github_url = github_url
 
         # ── 2. Bulk-insert educations ────────────────────────────────────────
         for edu in educations:

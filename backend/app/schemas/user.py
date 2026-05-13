@@ -37,6 +37,12 @@ class OnboardRequest(BaseModel):
     first_name: str
     last_name: str
 
+    # Contact and Bio
+    phone: str | None = None
+    bio: str | None = None
+    linkedin_url: str | None = None
+    github_url: str | None = None
+
     # CV file URL (persisted via generic upload before finalization)
     cv_url: str | None = None
 
