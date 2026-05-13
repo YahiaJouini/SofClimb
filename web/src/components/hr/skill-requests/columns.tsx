@@ -1,12 +1,68 @@
-import type { ColumnDef } from "@tanstack/react-table"
-import { TickCircle } from "iconsax-react"
+import type { ColumnDef, Row } from "@tanstack/react-table"
+import {
+  Calendar,
+  Clock,
+  CloseCircle,
+  Flash,
+  MessageText,
+  People,
+  TickCircle,
+} from "iconsax-react"
 import { format } from "date-fns"
 
 import { Checkbox } from "@/components/ui/checkbox"
 import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
 import { TableCell } from "@/components/global/TableCell"
 import { UserAvatar } from "@/components/global/UserAvatar"
+import { cn } from "@/lib/utils"
 import type { HrSkillRequestRow } from "@/types/hr/skill-request"
+
+function StatusBadge({ row }: { row: Row<HrSkillRequestRow> }) {
+  const status = row.original.status
+  const reason = row.original.rejection_reason
+
+  if (status === "PENDING") {
+    return (
+      <Badge variant="outline" className="border-warning/40 text-warning gap-1.5 pr-2.5">
+        <Clock size={14} variant="Bold" color="currentColor" />
+        Pending
+      </Badge>
+    )
+  }
+
+  if (status === "APPROVED") {
+    return (
+      <Badge
+        variant="outline"
+        className="border-success/40 text-success gap-1.5 pr-2.5"
+      >
+        <TickCircle size={14} variant="Bold" color="currentColor" />
+        Approved
+      </Badge>
+    )
+  }
+
+  return (
+    <div className="flex min-w-0 max-w-[14rem] flex-col items-start gap-1">
+      <Badge variant="destructive" className="gap-1.5 pr-2.5">
+        <CloseCircle size={14} variant="Bold" color="currentColor" />
+        Rejected
+      </Badge>
+      {reason != null && reason.trim().length > 0 ? (
+        <span className="text-muted-foreground flex items-start gap-1 text-xs leading-snug">
+          <MessageText
+            size={12}
+            variant="Linear"
+            color="currentColor"
+            className="mt-0.5 shrink-0"
+          />
+          <span className="line-clamp-2">{reason.trim()}</span>
+        </span>
+      ) : null}
+    </div>
+  )
+}
 
 export function getSkillRequestColumns(
   onApprove: (row: HrSkillRequestRow) => void,
@@ -58,16 +114,34 @@ export function getSkillRequestColumns(
     },
     {
       accessorKey: "skill_name",
-      header: "Skill name",
+      header: () => (
+        <span className="text-muted-foreground flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase">
+          <Flash size={14} variant="Bold" color="currentColor" />
+          Skill name
+        </span>
+      ),
       cell: ({ row }) => (
         <TableCell className="text-foreground font-medium">
-          {row.original.skill_name}
+          <span className="flex items-center gap-2">
+            <Flash
+              size={16}
+              variant="Linear"
+              color="currentColor"
+              className="text-muted-foreground shrink-0"
+            />
+            {row.original.skill_name}
+          </span>
         </TableCell>
       ),
     },
     {
       id: "collaborator",
-      header: "Collaborator",
+      header: () => (
+        <span className="text-muted-foreground flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase">
+          <People size={14} variant="Bold" color="currentColor" />
+          Collaborator
+        </span>
+      ),
       cell: ({ row }) => {
         const c = row.original.collaborator
         const displayName =
@@ -98,11 +172,39 @@ export function getSkillRequestColumns(
       },
     },
     {
+      id: "status",
+      header: () => (
+        <span className="text-muted-foreground flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase">
+          <MessageText size={14} variant="Bold" color="currentColor" />
+          Status
+        </span>
+      ),
+      cell: ({ row }) => (
+        <TableCell>
+          <StatusBadge row={row} />
+        </TableCell>
+      ),
+      enableSorting: false,
+    },
+    {
       accessorKey: "created_at",
-      header: "Date",
+      header: () => (
+        <span className="text-muted-foreground flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase">
+          <Calendar size={14} variant="Bold" color="currentColor" />
+          Date
+        </span>
+      ),
       cell: ({ row }) => (
         <TableCell className="text-muted-foreground text-sm">
-          {format(new Date(row.original.created_at), "MMM d, yyyy HH:mm")}
+          <span className="inline-flex items-center gap-1.5">
+            <Calendar
+              size={14}
+              variant="Linear"
+              color="currentColor"
+              className="shrink-0 opacity-70"
+            />
+            {format(new Date(row.original.created_at), "MMM d, yyyy HH:mm")}
+          </span>
         </TableCell>
       ),
     },
@@ -117,7 +219,10 @@ export function getSkillRequestColumns(
               type="button"
               size="icon"
               variant="ghost"
-              className="text-success hover:bg-success/10 hover:text-success"
+              className={cn(
+                "text-success hover:bg-success/10 hover:text-success",
+                !pending && "pointer-events-none opacity-40",
+              )}
               disabled={!pending}
               aria-label="Approve skill request"
               onClick={(e) => {

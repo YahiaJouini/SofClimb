@@ -17,6 +17,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form"
+import { getApiErrorMessage } from "@/lib/api-error"
 import { generateSlug } from "@/lib/helpers"
 import type {
   HrSkillRequestRow,
@@ -105,10 +106,7 @@ export function ApproveSkillDialog({
       })
       onOpenChange(false)
     } catch (err: unknown) {
-      const msg =
-        (err as { response?: { data?: { message?: string } } })?.response?.data
-          ?.message ?? "Approval failed."
-      toast.error(msg, { id: toastId })
+      toast.error(getApiErrorMessage(err, "Approval failed."), { id: toastId })
     }
   }
 
