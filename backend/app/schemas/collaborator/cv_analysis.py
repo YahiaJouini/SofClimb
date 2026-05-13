@@ -158,6 +158,14 @@ class CVRawExtraction(BaseModel):
         default="",
         description="1-2 sentence professional summary from 'About', 'Summary', 'Profil', or 'Objectif' section. Empty string if no such section exists.",
     )
+    linkedin_url: str = Field(
+        default="",
+        description="LinkedIn profile URL from the CV contact section. Empty string if not found.",
+    )
+    github_url: str = Field(
+        default="",
+        description="GitHub profile URL from the CV contact section. Empty string if not found.",
+    )
 
     educations: list[ExtractedEducation] = Field(
         default_factory=list,
@@ -209,6 +217,8 @@ class CVParseResult(BaseModel):
     email: str = ""
     phone: str = ""
     bio: str = ""
+    linkedin_url: str = ""
+    github_url: str = ""
 
     educations: list[ExtractedEducation] = []
     experiences: list[ExtractedExperience] = []

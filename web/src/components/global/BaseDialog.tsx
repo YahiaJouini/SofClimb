@@ -2,7 +2,7 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogFooter, // Add this import
+  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
@@ -14,8 +14,9 @@ type Props = {
   title: string
   description?: string
   children: React.ReactNode
-  footer?: React.ReactNode // New prop
+  footer?: React.ReactNode
   className?: string
+  onInteractOutside?: (e: Event) => void
 }
 
 export function BaseDialog({
@@ -26,10 +27,12 @@ export function BaseDialog({
   children,
   footer,
   className,
+  onInteractOutside,
 }: Props) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
+        onInteractOutside={onInteractOutside}
         className={cn(
           "border-border flex max-h-[90vh] max-w-[60%] flex-col gap-0 overflow-hidden border p-0 lg:max-w-200",
           className,
