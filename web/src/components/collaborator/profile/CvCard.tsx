@@ -16,6 +16,7 @@ import {
 import { toast } from "react-hot-toast"
 import type { Collaborator } from "@/types/collaborator"
 import { CvUpdateModal } from "./CvUpdateModal"
+import { useCvProfileUpdateStore } from "@/store/cvProfileUpdate"
 
 type CvCardProps = {
   collaborator: Collaborator
@@ -24,8 +25,9 @@ type CvCardProps = {
 export function CvCard({ collaborator }: CvCardProps) {
   const [deleteOpen, setDeleteOpen] = useState(false)
   const [viewingCv, setViewingCv] = useState(false)
-  const [updateModalOpen, setUpdateModalOpen] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
+  
+  const setUpdateModalOpen = useCvProfileUpdateStore((s) => s.setIsOpen)
 
   const uploadCv = useUploadCv()
   const deleteCv = useDeleteCv()
@@ -167,10 +169,7 @@ export function CvCard({ collaborator }: CvCardProps) {
       )}
 
       {/* CV Update Modal */}
-      <CvUpdateModal
-        open={updateModalOpen}
-        onOpenChange={setUpdateModalOpen}
-      />
+      <CvUpdateModal />
     </ProfileSectionCard>
   )
 }

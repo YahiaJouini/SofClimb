@@ -6,8 +6,7 @@ import { User, InfoCircle, TickCircle } from "iconsax-react"
 import { toast } from "react-hot-toast"
 import axios from "axios"
 
-import { Form, FormField } from "@/components/ui/form"
-import InputField from "@/components/global/InputField"
+import { Form } from "@/components/ui/form"
 import { OnboardingSchema, type OnboardingType } from "@/schema/onboarding"
 import { useOnboardingStore } from "@/store/onboarding"
 import { useAuthStore } from "@/store/auth"
@@ -15,6 +14,7 @@ import { OnboardingFooter } from "@/components/onboarding/OnboardingFooter"
 import Header from "@/components/auth/Header"
 import apiClient from "@/lib/axios"
 import type { User as UserType } from "@/types/user"
+import { CvBasicInfoFormBody } from "@/components/global/CvBasicInfoFormBody"
 
 export function BasicInfoStep() {
   const { basicInfo, setBasicInfo, setStep, setupMode, reset } =
@@ -95,36 +95,7 @@ export function BasicInfoStep() {
           icon={<User size={22} variant="Bold" color="currentColor" />}
         />
 
-        <div className="flex gap-4">
-          <FormField
-            control={form.control}
-            name="first_name"
-            render={({ field, fieldState }) => (
-              <InputField
-                {...field}
-                label="First Name"
-                placeholder="John"
-                type="text"
-                icon={<User size={20} color="currentColor" />}
-                hasError={!!fieldState.error}
-              />
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="last_name"
-            render={({ field, fieldState }) => (
-              <InputField
-                {...field}
-                label="Last Name"
-                placeholder="Doe"
-                type="text"
-                icon={<User size={20} color="currentColor" />}
-                hasError={!!fieldState.error}
-              />
-            )}
-          />
-        </div>
+        <CvBasicInfoFormBody form={form} showExtraFields={!isManual} />
 
         {/* Contextual callout */}
         <div className={`flex items-start gap-3 rounded-xl border px-4 py-3.5 ${
