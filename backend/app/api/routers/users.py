@@ -33,6 +33,7 @@ async def onboard_me(
         user_id=claims.user_id,
         first_name=payload.first_name,
         last_name=payload.last_name,
+        cv_url=payload.cv_url,
         educations=payload.educations,
         experiences=payload.experiences,
         certifications=payload.certifications,

@@ -17,6 +17,7 @@ import axios from "axios"
 
 import { useOnboardingStore } from "@/store/onboarding"
 import { parseCv } from "@/api/collaborator/cv-parse"
+import { uploadFile } from "@/lib/upload"
 import { OnboardingFooter } from "@/components/onboarding/OnboardingFooter"
 import Header from "@/components/auth/Header"
 import { Progress } from "@/components/ui/progress"
@@ -47,7 +48,7 @@ const LOADING_PHASES = [
 ] as const
 
 export function CvUploadStep() {
-  const { setCvParseResult, setStep } = useOnboardingStore()
+  const { setCvParseResult, setCvUrl, setStep, mode } = useOnboardingStore()
 
   const [file, setFile] = useState<File | null>(null)
   const [uploadState, setUploadState] = useState<UploadState>("idle")
@@ -86,6 +87,9 @@ export function CvUploadStep() {
     }
   }, [uploadState])
 
+  // Determine the next step after CV upload based on mode
+  const nextStep = mode === "update" ? "profile-review" : "basic-info"
+
   const handleFile = useCallback(
     async (selectedFile: File) => {
       if (selectedFile.type !== "application/pdf") {
@@ -108,13 +112,19 @@ export function CvUploadStep() {
       setErrorMessage("")
 
       try {
-        const result = await parseCv(selectedFile, controller.signal)
-        setCvParseResult(result)
+        // Run file persistence and AI parse concurrently
+        const [fileUrl, parseResult] = await Promise.all([
+          uploadFile(selectedFile),
+          parseCv(selectedFile, controller.signal),
+        ])
+
+        setCvUrl(fileUrl)
+        setCvParseResult(parseResult)
         setUploadState("done")
         toast.success("CV parsed successfully!")
 
         // Auto-advance after a brief delay
-        setTimeout(() => setStep("basic-info"), 800)
+        setTimeout(() => setStep(nextStep), 800)
       } catch (err) {
         // Gracefully handle abort
         if (
@@ -137,7 +147,7 @@ export function CvUploadStep() {
         toast.error(msg)
       }
     },
-    [setCvParseResult, setStep],
+    [setCvParseResult, setCvUrl, setStep, nextStep],
   )
 
   const handleDrop = useCallback(
@@ -349,7 +359,7 @@ export function CvUploadStep() {
 
       <OnboardingFooter
         canContinue={uploadState === "done"}
-        onNext={() => setStep("basic-info")}
+        onNext={() => setStep(nextStep)}
         onBeforeBack={abortParse}
       />
     </div>

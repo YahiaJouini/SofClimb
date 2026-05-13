@@ -1,15 +1,17 @@
 import { useState, useMemo, useEffect } from "react"
-import { Magicpen, Refresh, InfoCircle, Warning2 } from "iconsax-react"
+import { Magicpen, Refresh, InfoCircle, Warning2, Add } from "iconsax-react"
 import { toast } from "react-hot-toast"
 
 import { DataTable } from "@/components/ui/data-table"
 import { Button } from "@/components/ui/button"
 import { SearchInput } from "@/components/global/SearchInput"
 import { ProficiencyDrawer } from "./ProficiencyDrawer"
+import { SelectionChipBar } from "./SelectionChipBar"
 import {
   getRecommendationColumns,
   type RecommendationRow,
 } from "./recommendations-columns"
+import { useCollaboratorSkillsStore } from "@/store/useCollaboratorSkillsStore"
 
 import {
   useSkillRecommendations,
@@ -59,6 +61,9 @@ export function RecommendationsTab() {
   const [search, setSearch] = useState<string | null>(null)
   const [drawerRec, setDrawerRec] = useState<RecommendationRow | null>(null)
   const [addingSkillId, setAddingSkillId] = useState<number | null>(null)
+
+  const selectedSkills = useCollaboratorSkillsStore((s) => s.selectedSkills)
+  const clearSkills = useCollaboratorSkillsStore((s) => s.clear)
 
   const loadingMessage = useLoadingPhase(isFetching)
 
@@ -110,6 +115,29 @@ export function RecommendationsTab() {
       toast.error(message, { id: toastId })
     } finally {
       setAddingSkillId(null)
+    }
+  }
+
+  const handleBulkAdd = async () => {
+    const selectedItems = Object.values(selectedSkills)
+    if (selectedItems.length === 0) return
+
+    const toastId = toast.loading("Adding skills...")
+    try {
+      const payload = selectedItems.map((s) => ({
+        skill_id: s.id,
+        proficiency_level: s.proficiency,
+      }))
+
+      await addSkills({ skills: payload })
+      toast.success(`${selectedItems.length} skill(s) added to your profile!`, {
+        id: toastId,
+      })
+      clearSkills()
+      invalidate()
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Failed to add skills."
+      toast.error(message, { id: toastId })
     }
   }
 
@@ -234,7 +262,7 @@ export function RecommendationsTab() {
         page={1}
         pages={1}
         onPageChange={() => {}}
-        enableRowSelection={false}
+        enableRowSelection={true}
         toolbarSlot={
           <>
             <SearchInput
@@ -263,13 +291,13 @@ export function RecommendationsTab() {
                 className="text-muted-foreground/60"
               />
             </div>
-            <div className="text-center">
+            <div className="text-cente">
               <p className="text-foreground text-base font-semibold">
                 {search
                   ? "No recommendations match your filter"
                   : "No new skill recommendations"}
               </p>
-              <p className="text-muted-foreground mt-1 max-w-sm text-sm">
+              <p className="text-muted-foreground mt-1 text-sm">
                 {search
                   ? "Try adjusting your search term."
                   : "You've already added all recommended skills, or try refreshing to generate new ones."}
@@ -278,6 +306,32 @@ export function RecommendationsTab() {
           </div>
         }
       />
+
+      {/* Bulk Add Action Bar */}
+      <div className="mt-auto flex shrink-0 flex-col">
+        {Object.keys(selectedSkills).length > 0 && (
+          <div className="border-border bg-card/95 flex items-center justify-between border-t px-5 py-2.5 backdrop-blur-sm gap-4">
+            <SelectionChipBar />
+            <div className="flex shrink-0 items-center gap-2">
+              <Button
+                variant="ghost"
+                onClick={() => clearSkills()}
+                disabled={addingSkillId !== null}
+              >
+                Clear All
+              </Button>
+              <Button
+                onClick={handleBulkAdd}
+                disabled={addingSkillId !== null}
+                className="gap-2"
+              >
+                <Add size="18" variant="Outline" color="currentColor" />
+                {addingSkillId !== null ? "Adding..." : `Add Selected`}
+              </Button>
+            </div>
+          </div>
+        )}
+      </div>
 
       {/* Proficiency Drawer — reused from existing skill components */}
       <ProficiencyDrawer
