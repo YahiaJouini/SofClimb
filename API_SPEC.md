@@ -509,21 +509,6 @@
 
 ---
 
-## PATCH `/api/v1/collaborator/profile/cv/privacy`
-**Summary:** Update Cv Privacy
-
-| Name | In | Type | Required |
-| --- | --- | --- | --- |
-| Authorization | header | any | False |
-
-**Request Body (application/json):** `UpdateCvPrivacyRequest`
-
-**Responses:**
-- `200`: Successful Response
-- `422`: Validation Error
-
----
-
 ## GET `/api/v1/collaborator/training`
 **Summary:** Get All
 
@@ -811,6 +796,19 @@
 
 ## GET `/api/v1/collaborator/my-projects`
 **Summary:** Get My Projects
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/collaborator/recommendations/skills`
+**Summary:** Get Skill Recommendations
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
