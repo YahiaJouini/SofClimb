@@ -1,6 +1,14 @@
 import { useMemo, useState } from "react"
 import { toast } from "react-hot-toast"
-import { InfoCircle } from "iconsax-react"
+import {
+  CloseCircle,
+  Danger,
+  DocumentText,
+  FilterSearch,
+  InfoCircle,
+  Refresh2,
+  SmsTracking,
+} from "iconsax-react"
 
 import { DataTable } from "@/components/ui/data-table"
 import { BaseDialog } from "@/components/global/BaseDialog"
@@ -21,6 +29,7 @@ import {
   useApproveSkillRequest,
   useBulkDeclineSkillRequests,
 } from "@/hooks/mutations/hr/useSkillRequestMutations"
+import { getApiErrorMessage } from "@/lib/api-error"
 import type { HrSkillRequestFiltersType } from "@/schema/filters"
 import type { HrSkillRequestRow } from "@/types/hr/skill-request"
 
@@ -29,6 +38,14 @@ type Props = {
   onPageChange: (page: number) => void
   onPageSizeChange: (size: number) => void
   onStatusChange: (status: HrSkillRequestFiltersType["status"]) => void
+}
+
+type HrSkillRequestStatus = NonNullable<HrSkillRequestFiltersType["status"]>
+
+function isApprovedOrRejectedStatus(
+  v: string,
+): v is Exclude<HrSkillRequestStatus, "PENDING"> {
+  return v === "APPROVED" || v === "REJECTED"
 }
 
 export function SkillRequestsContent({
@@ -67,18 +84,18 @@ export function SkillRequestsContent({
       setSelectedIds([])
       setTableResetKey((k) => k + 1)
     } catch (err: unknown) {
-      const msg =
-        (err as { response?: { data?: { message?: string } } })?.response?.data
-          ?.message ?? "Decline failed."
-      toast.error(msg, { id: toastId })
+      toast.error(getApiErrorMessage(err, "Decline failed."), { id: toastId })
     }
   }
 
   if (isError) {
     return (
-      <div className="text-destructive flex flex-1 flex-col items-center justify-center gap-2">
-        <InfoCircle size="24" variant="Outline" color="currentColor" />
+      <div className="text-destructive border-destructive/30 bg-destructive/5 flex flex-1 flex-col items-center justify-center gap-3 rounded-xl border p-10 text-center">
+        <CloseCircle size={40} variant="Bulk" color="currentColor" />
         <span className="text-sm font-medium">Failed to load skill requests.</span>
+        <p className="text-muted-foreground max-w-sm text-xs">
+          Refresh the page or try again shortly.
+        </p>
       </div>
     )
   }
@@ -100,7 +117,11 @@ export function SkillRequestsContent({
         toolbarSlot={
           <div className="flex w-full flex-wrap items-center gap-3">
             <div className="flex min-w-[12rem] flex-col gap-1.5">
-              <Label htmlFor="skill-request-status" className="text-xs">
+              <Label
+                htmlFor="skill-request-status"
+                className="text-muted-foreground flex items-center gap-1.5 text-xs font-medium"
+              >
+                <FilterSearch size={14} variant="Bold" color="currentColor" />
                 Status
               </Label>
               <Select
@@ -108,12 +129,12 @@ export function SkillRequestsContent({
                 onValueChange={(v) => {
                   if (v === "PENDING") {
                     onStatusChange(null)
-                  } else {
-                    onStatusChange(v as HrSkillRequestFiltersType["status"])
+                  } else if (isApprovedOrRejectedStatus(v)) {
+                    onStatusChange(v)
                   }
                 }}
               >
-                <SelectTrigger id="skill-request-status" className="h-9">
+                <SelectTrigger id="skill-request-status" className="h-9 gap-2">
                   <SelectValue placeholder="Status" />
                 </SelectTrigger>
                 <SelectContent>
@@ -127,22 +148,39 @@ export function SkillRequestsContent({
               type="button"
               variant="destructive"
               size="sm"
-              className="mt-auto"
+              className="mt-auto gap-2"
               disabled={selectedIds.length === 0}
               onClick={() => setDeclineOpen(true)}
             >
+              <Danger size={18} variant="Bold" color="currentColor" />
               Decline selected
             </Button>
           </div>
         }
         emptyState={
-          <div className="flex flex-col items-center justify-center gap-3 py-8">
-            <p className="text-muted-foreground text-sm">
+          <div className="flex flex-col items-center justify-center gap-4 py-10">
+            <div className="bg-muted flex h-14 w-14 items-center justify-center rounded-2xl">
+              <DocumentText
+                size={28}
+                variant="Bulk"
+                color="currentColor"
+                className="text-muted-foreground"
+              />
+            </div>
+            <p className="text-muted-foreground flex items-center gap-2 text-sm">
+              <InfoCircle size={18} variant="Linear" color="currentColor" />
               No skill requests match this filter.
             </p>
           </div>
         }
       />
+
+      {isFetching && (data?.items?.length ?? 0) > 0 && (
+        <div className="text-muted-foreground pointer-events-none fixed bottom-6 right-6 z-40 flex items-center gap-2 rounded-full border border-border bg-card/95 px-3 py-2 text-xs shadow-lg backdrop-blur-sm">
+          <Refresh2 size={16} variant="Bold" color="currentColor" className="animate-spin" />
+          Updating…
+        </div>
+      )}
 
       <ApproveSkillDialog
         open={approveRow !== null}
@@ -165,26 +203,34 @@ export function SkillRequestsContent({
             <Button
               type="button"
               variant="outline"
+              className="gap-2"
               onClick={() => {
                 setDeclineOpen(false)
                 setDeclineReason("")
               }}
             >
+              <CloseCircle size={18} variant="Linear" color="currentColor" />
               Cancel
             </Button>
             <Button
               type="button"
               variant="destructive"
+              className="gap-2"
               disabled={isDeclining}
               onClick={handleBulkDecline}
             >
+              <SmsTracking size={18} variant="Bold" color="currentColor" />
               Decline
             </Button>
           </div>
         }
       >
         <div className="flex flex-col gap-2">
-          <Label htmlFor="decline-reason" className="text-sm">
+          <Label
+            htmlFor="decline-reason"
+            className="text-foreground flex items-center gap-2 text-sm font-medium"
+          >
+            <DocumentText size={16} variant="Bold" color="currentColor" />
             Rejection reason (optional)
           </Label>
           <Textarea
