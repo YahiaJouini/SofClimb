@@ -206,7 +206,6 @@ export function RequestedSkillsTab() {
             value={skillName}
             onChange={(v) => setSkillName(v)}
             hasError={false}
-            autoFocus
           />
         </form>
       </BaseDialog>

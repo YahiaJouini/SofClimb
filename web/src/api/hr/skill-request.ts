@@ -12,6 +12,7 @@ import type { HrSkillRequestFiltersType } from "@/schema/filters"
 export const hrSkillRequestKeys: QueryKeyFactory<number> = {
   all: ["hr", "skill-requests"] as const,
   list: (params?: unknown) => [...hrSkillRequestKeys.all, "list", params] as const,
+  detail: (id: number) => [...hrSkillRequestKeys.all, "detail", id] as const,
 }
 
 export const getHRSkillRequests = async (

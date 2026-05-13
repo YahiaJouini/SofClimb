@@ -17,7 +17,13 @@ function HrSkillRequestsPage() {
   const navigate = useNavigate()
 
   const updateSearch = (patch: Partial<HrSkillRequestFiltersType>) => {
-    navigate({ to: ".", search: (prev: unknown) => ({ ...prev, ...patch }) })
+    navigate({
+      to: ".",
+      search: (prev: Record<string, unknown>) => ({
+        ...prev,
+        ...patch,
+      }),
+    })
   }
 
   return (

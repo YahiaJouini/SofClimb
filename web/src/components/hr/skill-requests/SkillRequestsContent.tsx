@@ -149,7 +149,9 @@ export function SkillRequestsContent({
         onOpenChange={(open) => !open && setApproveRow(null)}
         row={approveRow}
         isSubmitting={isApproving}
-        onApprove={(requestId, payload) => approve({ requestId, payload })}
+        onApprove={async (requestId, payload) => {
+          await approve({ requestId, payload })
+        }}
       />
 
       <BaseDialog
