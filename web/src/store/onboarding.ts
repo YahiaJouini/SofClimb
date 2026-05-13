@@ -18,10 +18,15 @@ export const ONBOARDING_STEPS = [
 
 export type OnboardingStep = (typeof ONBOARDING_STEPS)[number]
 
+// ── Store mode ───────────────────────────────────────────────────────────────
+
+export type StoreMode = "onboarding" | "update"
+
 // ── Mapped skill with proficiency (user-editable) ────────────────────────────
 
 export type OnboardingMappedSkill = MappedSkill & {
   proficiency_level: number
+  alreadyOwned?: boolean
 }
 
 // ── Unmapped skill resolution ────────────────────────────────────────────────
@@ -38,9 +43,11 @@ export type OnboardingUnmappedSkill = {
 // ── Store shape ──────────────────────────────────────────────────────────────
 
 type OnboardingState = {
+  mode: StoreMode
   step: OnboardingStep
   basicInfo: { first_name: string; last_name: string }
   setupMode: "cv" | "manual" | null
+  cvUrl: string | null
 
   // CV-parsed data (populated after parse response)
   educations: EducationType[]
@@ -61,6 +68,8 @@ type OnboardingState = {
   setBasicInfo: (info: { first_name: string; last_name: string }) => void
   setSetupMode: (mode: "cv" | "manual") => void
   setCvParseResult: (result: CVParseResult) => void
+  setCvUrl: (url: string | null) => void
+  setMode: (mode: StoreMode) => void
 
   // Actions — profile sections CRUD
   setEducations: (items: EducationType[]) => void
@@ -98,6 +107,7 @@ type OnboardingState = {
 
   // Reset
   resetCvData: () => void
+  resetForUpdate: () => void
   reset: () => void
 }
 
@@ -107,13 +117,20 @@ type OnboardingState = {
 const toDateStr = (d?: string | null): string => d ?? ""
 
 /**
- * Returns the steps visible for a given setup mode.
- * Manual path only sees "setup-choice" and "basic-info".
- * CV path (or null/undecided) sees all steps.
+ * Returns the steps visible for a given setup mode and store mode.
+ *
+ * - **Onboarding + Manual**: setup-choice → basic-info
+ * - **Onboarding + CV**: all steps
+ * - **Update mode**: cv-upload → profile-review → skill-mapping → finalization
  */
 export function getVisibleSteps(
   setupMode: "cv" | "manual" | null,
+  mode: StoreMode = "onboarding",
 ): readonly OnboardingStep[] {
+  if (mode === "update") {
+    return ["cv-upload", "profile-review", "skill-mapping", "finalization"]
+  }
+
   return ONBOARDING_STEPS.filter((s): s is OnboardingStep => {
     if (setupMode === "manual") {
       return s === "setup-choice" || s === "basic-info"
@@ -164,6 +181,7 @@ function mapCvToFormData(result: CVParseResult) {
     (s) => ({
       ...s,
       proficiency_level: 1, // default — user sets this
+      alreadyOwned: s.already_owned,
     }),
   )
 
@@ -187,9 +205,11 @@ function mapCvToFormData(result: CVParseResult) {
 // ── Initial state ────────────────────────────────────────────────────────────
 
 const INITIAL_STATE = {
+  mode: "onboarding" as StoreMode,
   step: "setup-choice" as OnboardingStep,
   basicInfo: { first_name: "", last_name: "" },
   setupMode: null as "cv" | "manual" | null,
+  cvUrl: null as string | null,
   educations: [] as EducationType[],
   experiences: [] as ExperienceType[],
   certifications: [] as CertificationType[],
@@ -207,8 +227,8 @@ export const useOnboardingStore = create<OnboardingState>((set, get) => ({
   setStep: (step) => set({ step }),
 
   goNext: () => {
-    const { step, setupMode } = get()
-    const visible = getVisibleSteps(setupMode)
+    const { step, setupMode, mode } = get()
+    const visible = getVisibleSteps(setupMode, mode)
     const idx = visible.indexOf(step)
     if (idx >= 0 && idx < visible.length - 1) {
       set({ step: visible[idx + 1] })
@@ -216,8 +236,8 @@ export const useOnboardingStore = create<OnboardingState>((set, get) => ({
   },
 
   goBack: () => {
-    const { step, setupMode } = get()
-    const visible = getVisibleSteps(setupMode)
+    const { step, setupMode, mode } = get()
+    const visible = getVisibleSteps(setupMode, mode)
     const idx = visible.indexOf(step)
     if (idx > 0) {
       set({ step: visible[idx - 1] })
@@ -227,6 +247,8 @@ export const useOnboardingStore = create<OnboardingState>((set, get) => ({
   // Data setters
   setBasicInfo: (info) => set({ basicInfo: info }),
   setSetupMode: (mode) => set({ setupMode: mode }),
+  setCvUrl: (url) => set({ cvUrl: url }),
+  setMode: (mode) => set({ mode }),
 
   setCvParseResult: (result) => {
     const data = mapCvToFormData(result)
@@ -329,7 +351,17 @@ export const useOnboardingStore = create<OnboardingState>((set, get) => ({
       trainings: [],
       mappedSkills: [],
       unmappedSkills: [],
+      cvUrl: null,
+    }),
+
+  resetForUpdate: () =>
+    set({
+      ...INITIAL_STATE,
+      mode: "update",
+      step: "cv-upload",
+      setupMode: "cv",
     }),
 
   reset: () => set(INITIAL_STATE),
 }))
+

@@ -4,6 +4,7 @@ import {
   DocumentText,
   DocumentUpload,
   Trash,
+  Magicpen,
 } from "iconsax-react"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import { MediaViewer } from "@/components/global/MediaViewer"
@@ -14,6 +15,7 @@ import {
 } from "@/hooks/query/collaborator/useCollaborator"
 import { toast } from "react-hot-toast"
 import type { Collaborator } from "@/types/collaborator"
+import { CvUpdateModal } from "./CvUpdateModal"
 
 type CvCardProps = {
   collaborator: Collaborator
@@ -22,6 +24,7 @@ type CvCardProps = {
 export function CvCard({ collaborator }: CvCardProps) {
   const [deleteOpen, setDeleteOpen] = useState(false)
   const [viewingCv, setViewingCv] = useState(false)
+  const [updateModalOpen, setUpdateModalOpen] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
 
   const uploadCv = useUploadCv()
@@ -122,6 +125,16 @@ export function CvCard({ collaborator }: CvCardProps) {
         </div>
       )}
 
+      {/* AI Update Profile button */}
+      <Button
+        variant="outline"
+        className="gap-2 w-full"
+        onClick={() => setUpdateModalOpen(true)}
+      >
+        <Magicpen size="16" variant="Bold" color="currentColor" />
+        Update Profile via CV
+      </Button>
+
       {/* Hidden file input */}
       <input
         ref={fileRef}
@@ -152,6 +165,12 @@ export function CvCard({ collaborator }: CvCardProps) {
           type="pdf"
         />
       )}
+
+      {/* CV Update Modal */}
+      <CvUpdateModal
+        open={updateModalOpen}
+        onOpenChange={setUpdateModalOpen}
+      />
     </ProfileSectionCard>
   )
 }

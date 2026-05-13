@@ -2,8 +2,10 @@ import type { ColumnDef } from "@tanstack/react-table"
 import { Add } from "iconsax-react"
 
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import { TableCell } from "@/components/global/TableCell"
 import type { SkillRecommendation } from "@/types/collaborator/recommendation"
+import { useCollaboratorSkillsStore } from "@/store/useCollaboratorSkillsStore"
 
 /**
  * Row type for the DataTable — extends SkillRecommendation with the
@@ -16,10 +18,59 @@ type ColumnFactoryOptions = {
   addingSkillId: number | null
 }
 
+const CheckboxCell = ({ row }: { row: any }) => {
+  const rec = row.original as RecommendationRow
+  const isSelected = useCollaboratorSkillsStore(
+    (s) => !!s.selectedSkills[rec.skill_id],
+  )
+  const toggleSkill = useCollaboratorSkillsStore((s) => s.toggleSkill)
+
+  return (
+    <div className="flex items-center px-1">
+      <Checkbox
+        checked={isSelected}
+        onCheckedChange={() => toggleSkill(rec.skill_id, rec.skill_name)}
+        aria-label="Select row"
+      />
+    </div>
+  )
+}
+
+const CheckboxHeader = ({ table }: { table: any }) => {
+  const selectedSkillsObj = useCollaboratorSkillsStore((s) => s.selectedSkills)
+  const setMultipleSkills = useCollaboratorSkillsStore((s) => s.setMultipleSkills)
+  
+  const currentRows = table.getRowModel().rows as { original: RecommendationRow }[]
+  const isAllSelected = currentRows.length > 0 && currentRows.every((row) => !!selectedSkillsObj[row.original.skill_id])
+  const isSomeSelected = currentRows.some((row) => !!selectedSkillsObj[row.original.skill_id])
+  
+  const handleToggleAll = (checked: boolean) => {
+    const skillsToToggle = currentRows.map((row) => ({ id: row.original.skill_id, name: row.original.skill_name }))
+    setMultipleSkills(skillsToToggle, checked)
+  }
+
+  return (
+    <div className="flex items-center px-1">
+      <Checkbox
+        checked={isAllSelected ? true : isSomeSelected ? "indeterminate" : false}
+        onCheckedChange={(v) => handleToggleAll(!!v)}
+        aria-label="Select all"
+      />
+    </div>
+  )
+}
+
 export const getRecommendationColumns = ({
   onAdd,
   addingSkillId,
 }: ColumnFactoryOptions): ColumnDef<RecommendationRow>[] => [
+  {
+    id: "select",
+    header: ({ table }) => <CheckboxHeader table={table} />,
+    cell: ({ row }) => <CheckboxCell row={row} />,
+    enableSorting: false,
+    enableHiding: false,
+  },
   {
     accessorKey: "skill_name",
     header: "Skill Name",

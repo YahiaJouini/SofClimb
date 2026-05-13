@@ -9,6 +9,7 @@ class CollaboratorUpdateRequest(BaseModel):
     bio: str | None = None
     years_of_experience: int | None = None
     mobility_status: MobilityStatus | None = None
+    cv_url: str | None = None
 
 
 class ContactInfoUpdateRequest(BaseModel):

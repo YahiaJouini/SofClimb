@@ -192,6 +192,7 @@ class MappedSkill(BaseModel):
     skill_name: str  # canonical name from skills table
     extracted_name: str  # raw text extracted from CV
     confidence: float = Field(ge=0.0, le=1.0)
+    already_owned: bool = False  # True if user already has this skill
 
 
 # ── Final API response ────────────────────────────────────────────────────────

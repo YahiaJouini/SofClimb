@@ -7,6 +7,7 @@ export type MappedSkill = {
   skill_name: string
   extracted_name: string
   confidence: number
+  already_owned: boolean
 }
 
 export type CVParseResult = {

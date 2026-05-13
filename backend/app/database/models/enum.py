@@ -101,3 +101,11 @@ class SkillRequestStatus(str, enum.Enum):
     PENDING = "PENDING"
     APPROVED = "APPROVED"
     REJECTED = "REJECTED"
+
+
+class SkillOrigin(str, enum.Enum):
+    """Tracks how a skill was added to a collaborator's profile."""
+
+    MANUAL = "MANUAL"
+    CV_EXTRACTION = "CV_EXTRACTION"
+    AI_RECOMMENDATION = "AI_RECOMMENDATION"
