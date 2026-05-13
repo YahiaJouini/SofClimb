@@ -37,7 +37,10 @@ export const skillsFiltersSchema = filtersSchema.extend({
 export type SkillsFiltersType = z.infer<typeof skillsFiltersSchema>
 
 export const collaboratorSkillsFiltersSchema = skillsFiltersSchema.extend({
-  tab: z.enum(["my-skills", "browse", "recommendations"]).catch("my-skills").default("browse"),
+  tab: z
+    .enum(["my-skills", "browse", "recommendations", "requested"])
+    .catch("browse")
+    .default("browse"),
   size: z.coerce
     .number()
     .catch(SKILL_GRID_PAGE_SIZE)
@@ -81,6 +84,16 @@ export const verificationFiltersSchema = paginationSchema.extend({
 export type VerificationFiltersType = z.infer<
   typeof verificationFiltersSchema
 >
+
+export const hrSkillRequestFiltersSchema = paginationSchema.extend({
+  status: z
+    .enum(["PENDING", "APPROVED", "REJECTED"])
+    .nullable()
+    .catch(null)
+    .default(null),
+})
+
+export type HrSkillRequestFiltersType = z.infer<typeof hrSkillRequestFiltersSchema>
 
 export const adminUsersFiltersSchema = filtersSchema.extend({
   role: z.string().nullable().default(null),

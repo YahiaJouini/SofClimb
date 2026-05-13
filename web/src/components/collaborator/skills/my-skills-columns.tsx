@@ -1,5 +1,5 @@
 import type { ColumnDef } from "@tanstack/react-table"
-import { Setting2, Trash, User, DocumentText, Magicpen } from "iconsax-react"
+import { Setting2, Trash, User, DocumentText, Magicpen, MessageQuestion } from "iconsax-react"
 
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -48,6 +48,11 @@ const ORIGIN_CONFIG: Record<SkillOrigin, { icon: React.ElementType; label: strin
     icon: Magicpen,
     label: "AI Recommended",
     color: "text-violet-500 dark:text-violet-400",
+  },
+  REQUESTED: {
+    icon: MessageQuestion,
+    label: "Requested from HR",
+    color: "text-amber-600 dark:text-amber-400",
   },
 }
 

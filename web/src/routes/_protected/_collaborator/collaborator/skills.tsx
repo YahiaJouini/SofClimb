@@ -1,7 +1,7 @@
 import { collaboratorSkillsFiltersSchema } from "@/schema/filters"
 import { createFileRoute } from "@tanstack/react-router"
 import { useNavigate } from "@tanstack/react-router"
-import { Discover, Layer, Magicpen } from "iconsax-react"
+import { Discover, Layer, Magicpen, MessageQuestion } from "iconsax-react"
 
 import { CategorizedResourceLayout } from "@/components/global/CategorizedResourceLayout"
 import CategorySidebar from "@/components/global/CategorySidebar"
@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { BrowseGrid } from "@/components/collaborator/skills/BrowseGrid"
 import { MySkillsTab } from "@/components/collaborator/skills/MySkillsTab"
 import { RecommendationsTab } from "@/components/collaborator/skills/RecommendationsTab"
+import { RequestedSkillsTab } from "@/components/collaborator/skills/RequestedSkillsTab"
 import CategoryBreadcrumb from "@/components/global/CategoryBreadcrumb"
 import type { CollaboratorSkillsFiltersType } from "@/schema/filters"
 import { useCollaboratorSkillsStore } from "@/store/useCollaboratorSkillsStore"
@@ -28,6 +29,8 @@ function CollaboratorSkillsPage() {
   const clearSkills = useCollaboratorSkillsStore((s) => s.clear)
 
   const isRecommendationsTab = search.tab === "recommendations"
+  const isRequestedTab = search.tab === "requested"
+  const sidebarDisabled = isRecommendationsTab || isRequestedTab
 
   const updateSearch = (patch: Partial<CollaboratorSkillsFiltersType>) => {
     navigate({
@@ -41,7 +44,7 @@ function CollaboratorSkillsPage() {
     updateSearch({
       tab: tab,
       page: 1,
-      size: tab === "my-skills" ? 10 : 20,
+      size: tab === "my-skills" || tab === "requested" ? 10 : 20,
       categoryId: tab === "browse" ? search.categoryId : null,
     })
   }
@@ -54,7 +57,7 @@ function CollaboratorSkillsPage() {
           onSelect={(cat) =>
             updateSearch({ categoryId: cat !== null ? cat.id : null, page: 1 })
           }
-          disabled={isRecommendationsTab}
+          disabled={sidebarDisabled}
           showCount={search.tab === "browse"}
         />
       }
@@ -85,13 +88,21 @@ function CollaboratorSkillsPage() {
               <Magicpen size="18" variant="Outline" color="currentColor" />
               AI Recommendations
             </Button>
+            <Button
+              variant={isRequestedTab ? "default" : "ghost"}
+              onClick={() => handleTabChange("requested")}
+              className="gap-2"
+            >
+              <MessageQuestion size="18" variant="Outline" color="currentColor" />
+              Requested Skills
+            </Button>
           </div>
         </div>
       }
     >
       <div className="flex h-full flex-1 flex-col gap-4">
         {/* Externalized Breadcrumb */}
-        {search.categoryId && !isRecommendationsTab && (
+        {search.categoryId && !sidebarDisabled && (
           <div className="shrink-0">
             <CategoryBreadcrumb
               selectedId={search.categoryId}
@@ -113,6 +124,8 @@ function CollaboratorSkillsPage() {
                 updateSearch({ search: value, page: 1 })
               }
             />
+          ) : isRequestedTab ? (
+            <RequestedSkillsTab />
           ) : isRecommendationsTab ? (
             <RecommendationsTab />
           ) : search.categoryId ? (

@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends
 from app.api.dependencies.auth import require_auth
 from app.database.models.enum import SystemRole
 from .skills import router as skills_router
+from .skill_requests import router as skill_requests_router
 from .certifications import router as certification_router
 from .educations import router as education_router
 from .profiles import router as profile_router
@@ -23,6 +24,11 @@ router = APIRouter(
 )
 
 router.include_router(skills_router, prefix="/skills", tags=["Collaborator Skills"])
+router.include_router(
+    skill_requests_router,
+    prefix="/skill-requests",
+    tags=["Collaborator Skill Requests"],
+)
 router.include_router(
     certification_router, prefix="/certification", tags=["Collaborator Certification"]
 )
