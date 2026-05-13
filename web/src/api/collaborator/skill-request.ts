@@ -6,6 +6,7 @@ import type { SkillRequest } from "@/types/collaborator/skill-request"
 export const collaboratorSkillRequestKeys: QueryKeyFactory<number> = {
   all: ["collaborator", "skill-requests"] as const,
   list: () => [...collaboratorSkillRequestKeys.all, "list"] as const,
+  detail: (id: number) => [...collaboratorSkillRequestKeys.all, "detail", id] as const,
 }
 
 export const listSkillRequests = async (): Promise<SkillRequest[]> => {
