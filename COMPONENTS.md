@@ -45,6 +45,8 @@ web/src/components/collaborator/skills/SkillPillBase.tsx
 web/src/components/collaborator/skills/BrowseGrid.tsx
 web/src/components/collaborator/skills/MySkillsTab.tsx
 web/src/components/collaborator/skills/SkillPill.tsx
+web/src/components/collaborator/skills/recommendations-columns.tsx
+web/src/components/collaborator/skills/RecommendationsTab.tsx
 web/src/components/collaborator/training-catalog/CatalogCard.tsx
 web/src/components/collaborator/training-catalog/CatalogBrowseContent.tsx
 web/src/components/collaborator/training-catalog/enrollment-columns.tsx
@@ -152,14 +154,14 @@ web/src/components/ui/calendar.tsx
 web/src/components/ui/data-table.tsx
 web/src/components/ui/select.tsx
 web/src/components/theme-provider.tsx
-web/src/components/onboarding/BasicInfoStep.tsx
-web/src/components/onboarding/SetupChoiceStep.tsx
-web/src/components/onboarding/SkillMappingStep.tsx
 web/src/components/onboarding/OnboardingFooter.tsx
+web/src/components/onboarding/OnboardingSidebar.tsx
 web/src/components/onboarding/CvUploadStep.tsx
 web/src/components/onboarding/FinalizationStep.tsx
 web/src/components/onboarding/ProfileReviewStep.tsx
-web/src/components/onboarding/StepIndicator.tsx
+web/src/components/onboarding/SetupChoiceStep.tsx
+web/src/components/onboarding/SkillMappingStep.tsx
+web/src/components/onboarding/BasicInfoStep.tsx
 web/src/components/admin/users/UsersContent.tsx
 web/src/components/admin/users/CsvImportDialog.tsx
 web/src/components/admin/users/UserDialog.tsx

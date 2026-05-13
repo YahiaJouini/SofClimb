@@ -61,7 +61,6 @@
 | bio | TEXT | True | False |  |
 | years_of_experience | INTEGER | True | False |  |
 | cv_url | TEXT | True | False |  |
-| is_cv_public | BOOLEAN | False | False |  |
 | mobility_status | Enum(MobilityStatus) | True | False |  |
 | weekly_capacity_hours | INTEGER | False | False |  |
 
@@ -276,7 +275,6 @@
 | is_onboarded | BOOLEAN | False | False |  |
 | image_url | TEXT | True | False |  |
 | system_role | Enum(SystemRole) | False | False |  |
-| is_public | BOOLEAN | False | False |  |
 | department_id | INTEGER | True | False | departments.id |
 | job_position_id | INTEGER | True | False | positions.id |
 | created_at | TIMESTAMP | False | False |  |
