@@ -8,10 +8,14 @@ from app.schemas.response import ResponseSchema
 from app.services.notification import NotificationService, manager
 from app.schemas.notification import NotificationResponse, NotificationDropdownResponse
 
-router = APIRouter()
+# WebSocket must NOT sit under a router with global Depends(require_auth()): browsers cannot
+# send the Authorization header on the upgrade request. Auth is first-frame JSON in manager.connect.
+ws_router = APIRouter(tags=["Notifications"])
+
+router = APIRouter(tags=["Notifications"])
 
 
-@router.websocket("/ws")
+@ws_router.websocket("/ws")
 async def websocket_endpoint(websocket: WebSocket):
     user_id = await manager.connect(websocket)
     if user_id is None:
@@ -19,9 +23,7 @@ async def websocket_endpoint(websocket: WebSocket):
 
     try:
         while True:
-            # We don't expect the client to send ongoing messages other than auth right now,
-            # but we need to keep the connection open and listen for disconnections.
-            # E.g., receiving ping/pong or a graceful close.
+            # Keep the connection open; client may send pings or graceful payloads.
             await websocket.receive_text()
     except WebSocketDisconnect:
         manager.disconnect(websocket, user_id)

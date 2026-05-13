@@ -9,12 +9,13 @@ from sqlalchemy.orm import joinedload
 
 from app.database.models.application import ProjectApplication
 from app.database.models.collaborator import Collaborator, ProjectAssignment
-from app.database.models.enum import ApplicationStatus, ProjectNeedStatus
+from app.database.models.enum import ApplicationStatus, NotificationType, ProjectNeedStatus
 from app.database.models.project import Project, ProjectRole
 from app.database.models.user import User
 from app.schemas.auth import Claims
 from app.schemas.collaborator.project.read import MyApplicationOut, TeamMemberTinyOut
 from app.schemas.pagination import PaginatedResponse
+from app.services.notification import NotificationPaths, NotificationService
 from ._base import CollaboratorProjectBaseService
 
 
@@ -107,6 +108,17 @@ class CollaboratorApplicationService(CollaboratorProjectBaseService):
             status=ApplicationStatus.PENDING,
         )
         self.db.add(application)
+        await NotificationService.notify(
+            self.db,
+            user_id=claims.user_id,
+            title="Application submitted",
+            message=(
+                f"You applied to “{role.title}” on project “{project.name}”. "
+                "HR will review your application."
+            ),
+            notif_type=NotificationType.ACTION_REQUIRED,
+            reference_url=NotificationPaths.PROJECT_APPLICATIONS,
+        )
         await self.db.commit()
         await self.db.refresh(application)
 
@@ -175,6 +187,15 @@ class CollaboratorApplicationService(CollaboratorProjectBaseService):
             new_status=ApplicationStatus.WITHDRAWN,
         )
         self.db.add(history_record)
+
+        await NotificationService.notify(
+            self.db,
+            user_id=claims.user_id,
+            title="Application withdrawn",
+            message="You withdrew a project application.",
+            notif_type=NotificationType.INFO,
+            reference_url=NotificationPaths.PROJECT_APPLICATIONS,
+        )
 
         await self.db.commit()
 

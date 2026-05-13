@@ -24,9 +24,7 @@ from app.database.models.training_catalog import TrainingCatalog, TrainingCatalo
 from app.database.models.training_enrollment import TrainingEnrollment
 from app.database.models.user import User
 from app.schemas.auth import Claims
-from app.services.notification import NotificationService
-from app.schemas.notification import NotificationCreate
-from app.database.models.enum import NotificationType
+from app.services.notification import NotificationPaths, NotificationService
 from app.schemas.category import CategoryTinyOut
 from app.schemas.hr.training_catalog import (
     EnrollmentCollaboratorOut,
@@ -166,6 +164,8 @@ class TrainingCatalogManagementService:
         if not catalog:
             raise TrainingCatalogNotFoundException()
 
+        was_published = catalog.is_published
+
         # Apply scalar updates
         if payload.title is not None:
             catalog.title = payload.title
@@ -208,6 +208,26 @@ class TrainingCatalogManagementService:
 
         await self.db.commit()
 
+        if payload.is_published is False and was_published:
+            uid_rows = await self.db.execute(
+                select(TrainingEnrollment.collaborator_id)
+                .where(TrainingEnrollment.training_catalog_id == catalog_id)
+                .distinct()
+            )
+            for uid in uid_rows.scalars().all():
+                await NotificationService.notify(
+                    self.db,
+                    user_id=uid,
+                    title="Training unpublished",
+                    message=(
+                        f"HR unpublished “{catalog.title}”. It no longer appears in the "
+                        "public catalog; your enrollment (if any) is unchanged."
+                    ),
+                    notif_type=NotificationType.WARNING,
+                    reference_url=NotificationPaths.TRAINING_CATALOG,
+                )
+            await self.db.commit()
+
         # Reload
         result = await self.db.execute(
             self._catalog_base_query().where(TrainingCatalog.id == catalog_id)
@@ -216,14 +236,34 @@ class TrainingCatalogManagementService:
 
     async def delete_catalog(self, catalog_id: UUID) -> None:
         result = await self.db.execute(
-            select(TrainingCatalog).where(TrainingCatalog.id == catalog_id)
+            select(TrainingCatalog)
+            .options(selectinload(TrainingCatalog.enrollments))
+            .where(TrainingCatalog.id == catalog_id)
         )
         catalog = result.scalar_one_or_none()
         if not catalog:
             raise TrainingCatalogNotFoundException()
 
+        title = catalog.title
+        affected_ids = {e.collaborator_id for e in (catalog.enrollments or [])}
+
         await self.db.delete(catalog)
         await self.db.commit()
+
+        for uid in affected_ids:
+            await NotificationService.notify(
+                self.db,
+                user_id=uid,
+                title="Training removed from catalog",
+                message=(
+                    f"The training “{title}” was removed by HR. "
+                    "Your enrollment record for it was deleted."
+                ),
+                notif_type=NotificationType.WARNING,
+                reference_url=NotificationPaths.TRAINING_CATALOG,
+            )
+        if affected_ids:
+            await self.db.commit()
 
     # ── Verification Dashboard ───────────────────────────────
 
@@ -395,26 +435,33 @@ class TrainingCatalogManagementService:
             enrollment.reviewed_by_id = requester.user_id
             enrollment.reviewed_at = now
 
-        # Single atomic commit — if any skill upsert fails, entire approval rolls back
+        title = (
+            "Training approved"
+            if payload.action == "APPROVE"
+            else "Training completion rejected"
+        )
+        action_word = "approved" if payload.action == "APPROVE" else "rejected"
+        msg = (
+            f"Your enrollment in “{enrollment.training_catalog.title}” was {action_word} by HR."
+        )
+        if payload.action == "REJECT" and payload.rejection_reason:
+            msg = f"{msg} Reason: {payload.rejection_reason}"
+        notif_type = (
+            NotificationType.SUCCESS
+            if payload.action == "APPROVE"
+            else NotificationType.ERROR
+        )
+        await NotificationService.notify(
+            self.db,
+            user_id=enrollment.collaborator_id,
+            title=title,
+            message=msg,
+            notif_type=notif_type,
+            reference_url=NotificationPaths.TRAINING_CATALOG,
+        )
+
         await self.db.commit()
         await self.db.refresh(enrollment)
-
-        # Dispatch Notification
-        title = "Training Approved" if payload.action == "APPROVE" else "Training Rejected"
-        message = f"Your enrollment for '{enrollment.training_catalog.title}' was {payload.action.lower()}."
-        notif_type = NotificationType.SUCCESS if payload.action == "APPROVE" else NotificationType.ERROR
-        
-        await NotificationService.create_notification(
-            self.db,
-            NotificationCreate(
-                user_id=enrollment.collaborator_id,
-                title=title,
-                message=message,
-                type=notif_type,
-                reference_url="/training-catalog",
-            )
-        )
-        await self.db.commit()
 
         # Reload for response
         result = await self.db.execute(

@@ -10,13 +10,15 @@ from .admin import router as admin_router
 from .hr import router as hr_router
 from .categories import router as category_router
 from .skills import router as skill_router
-from .notifications import router as notifications_router
+from .notifications import router as notifications_router, ws_router as notifications_ws_router
 from .profiles import router as profiles_router
 
 api_router = APIRouter()
 
 # Unprotected
 api_router.include_router(auth_router, prefix="/auth", tags=["Auth"])
+# Notifications WebSocket: cannot use global Bearer on handshake (browser limitation); auth in first frame.
+api_router.include_router(notifications_ws_router, prefix="/notifications")
 
 # General Authentication (any valid user)
 general_auth_router = APIRouter(dependencies=[Depends(require_auth())])

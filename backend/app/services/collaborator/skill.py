@@ -14,6 +14,7 @@ from app.core.exceptions import (
 )
 from app.database.models.category import Category
 from app.database.models.collaborator import CollaboratorSkill
+from app.database.models.enum import NotificationType
 from app.database.models.skill import Skill
 from app.schemas.collaborator.skill import (
     AddSkillsRequest,
@@ -23,6 +24,7 @@ from app.schemas.collaborator.skill import (
     UpdateProficiencyRequest,
 )
 from app.schemas.pagination import PaginatedResponse
+from app.services.notification import NotificationPaths, NotificationService
 
 
 class CollaboratorSkillsService:
@@ -129,6 +131,15 @@ class CollaboratorSkillsService:
             for s in skills_payload
         ]
         self.db.add_all(new_entries)
+        n = len(new_entries)
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="Skills added to your profile",
+            message=f"You added {n} skill(s) to your profile.",
+            notif_type=NotificationType.SUCCESS,
+            reference_url=NotificationPaths.SKILLS,
+        )
         await self.db.commit()
 
         stmt = (
@@ -179,6 +190,14 @@ class CollaboratorSkillsService:
             raise SkillNotFoundException(detail="Skill not assigned to your profile")
 
         cs.proficiency_level = payload.proficiency_level
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="Proficiency updated",
+            message=f"You updated proficiency for “{cs.skill.name}”.",
+            notif_type=NotificationType.INFO,
+            reference_url=NotificationPaths.SKILLS,
+        )
         await self.db.commit()
 
         return CollaboratorSkillOut(
@@ -205,9 +224,19 @@ class CollaboratorSkillsService:
             .returning(CollaboratorSkill.id)
         )
 
-        if not result.fetchall():
+        rows = result.fetchall()
+        if not rows:
             raise SkillNotFoundException(
                 detail="None of the specified skills were found on your profile"
             )
 
+        removed = len(rows)
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="Skills removed",
+            message=f"You removed {removed} skill(s) from your profile.",
+            notif_type=NotificationType.WARNING,
+            reference_url=NotificationPaths.SKILLS,
+        )
         await self.db.commit()

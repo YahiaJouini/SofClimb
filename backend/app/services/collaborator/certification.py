@@ -2,12 +2,14 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.exceptions import ResourceNotFoundException
+from app.database.models.enum import NotificationType
 from app.database.models.certification import Certification
 from app.database.models.attachment import Attachment
 from app.schemas.collaborator.certification import (
     CertificationCreate,
     CertificationUpdate,
 )
+from app.services.notification import NotificationPaths, NotificationService
 
 
 class CertificationService:
@@ -29,6 +31,14 @@ class CertificationService:
             new_certification.attachments.append(Attachment(**att))
             
         self.db.add(new_certification)
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="Certification added",
+            message="You added a certification to your profile.",
+            notif_type=NotificationType.SUCCESS,
+            reference_url=NotificationPaths.PROFILE,
+        )
         await self.db.commit()
         await self.db.refresh(new_certification)
         return new_certification
@@ -53,6 +63,15 @@ class CertificationService:
         for key, value in data_dict.items():
             setattr(certification, key, value)
 
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="Certification updated",
+            message="You updated a certification on your profile.",
+            notif_type=NotificationType.INFO,
+            reference_url=NotificationPaths.PROFILE,
+        )
+
         await self.db.commit()
         await self.db.refresh(certification)
         return certification
@@ -66,6 +85,15 @@ class CertificationService:
         certification = result.scalar_one_or_none()
         if not certification:
             raise ResourceNotFoundException(detail="Certification not found")
+
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="Certification removed",
+            message="You removed a certification from your profile.",
+            notif_type=NotificationType.WARNING,
+            reference_url=NotificationPaths.PROFILE,
+        )
 
         await self.db.delete(certification)
         await self.db.commit()
