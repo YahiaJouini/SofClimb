@@ -26,13 +26,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.config import settings
-from app.database.models.certification import Certification
 from app.database.models.collaborator import Collaborator, CollaboratorSkill
-from app.database.models.education import Education
 from app.database.models.skill import Skill
-from app.database.models.training import Training
 from app.database.models.user import User
-from app.database.models.work_experience import WorkExperience
 from app.schemas.collaborator.recommendation import (
     SkillRecommendationOut,
     SkillRecommendationsResponse,

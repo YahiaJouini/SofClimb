@@ -18,7 +18,6 @@ The final output splits into ``mapped_skills`` and ``unmapped_skills``.
 from __future__ import annotations
 
 import logging
-import re
 from typing import Sequence
 
 from pydantic import BaseModel, Field
@@ -34,8 +33,6 @@ from app.schemas.collaborator.cv_analysis import MappedSkill
 from app.services.common.skill_matching import (
     trigram_match_skills,
     normalise_skill_name,
-    deduplicate_matches,
-    MatchedSkill,
 )
 
 logger = logging.getLogger(__name__)
