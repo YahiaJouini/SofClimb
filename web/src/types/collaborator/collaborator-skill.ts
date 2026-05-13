@@ -1,7 +1,11 @@
 import type { Category } from "../category"
 import type { Skill } from "../skill"
 
-export type SkillOrigin = "MANUAL" | "CV_EXTRACTION" | "AI_RECOMMENDATION"
+export type SkillOrigin =
+  | "MANUAL"
+  | "CV_EXTRACTION"
+  | "AI_RECOMMENDATION"
+  | "REQUESTED"
 
 export type SkillCategory = Pick<Category, "id" | "name" | "slug">
 

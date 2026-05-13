@@ -15,6 +15,7 @@ import {
   Data,
   Building3,
   Global,
+  MessageQuestion,
 } from "iconsax-react"
 import type { IconProps } from "iconsax-react"
 
@@ -143,6 +144,12 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
       label: "Skills Registry",
       href: "/hr/skills",
       icon: Data,
+      section: "Taxonomy",
+    },
+    {
+      label: "Skill requests",
+      href: "/hr/skill-requests",
+      icon: MessageQuestion,
       section: "Taxonomy",
     },
     {

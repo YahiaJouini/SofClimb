@@ -10,7 +10,7 @@ import uuid
 from datetime import datetime
 from typing import TYPE_CHECKING, Optional
 
-from sqlalchemy import TIMESTAMP, ForeignKey, Integer, String, UUID, func
+from sqlalchemy import TIMESTAMP, ForeignKey, Integer, String, Text, UUID, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database.database import Base
@@ -44,6 +44,7 @@ class SkillRequest(Base):
     reviewed_at: Mapped[Optional[datetime]] = mapped_column(
         TIMESTAMP(timezone=True), nullable=True
     )
+    rejection_reason: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
 
     # Relationships
     collaborator: Mapped["Collaborator"] = relationship(lazy="raise")

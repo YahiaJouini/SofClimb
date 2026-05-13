@@ -12,7 +12,7 @@ import {
   useReactTable,
 } from "@tanstack/react-table"
 import { DocumentDownload, Setting4 } from "iconsax-react"
-import { useMemo, useState } from "react"
+import { useMemo, useState, useEffect } from "react"
 import { cn } from "@/lib/utils"
 
 import { Button } from "@/components/ui/button"
@@ -72,6 +72,8 @@ export interface DataTableProps<
   emptyState?: React.ReactNode
   isLoading?: boolean
   containerClassName?: string
+  /** Called when row selection changes (only when enableRowSelection is true). */
+  onSelectionChange?: (selectedIds: number[]) => void
 }
 
 export function DataTable<
@@ -95,6 +97,7 @@ export function DataTable<
   emptyState,
   isLoading,
   containerClassName,
+  onSelectionChange,
 }: DataTableProps<TData, TValue>) {
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(
     initialColumnVisibility || {},
@@ -136,6 +139,14 @@ export function DataTable<
     onRowSelectionChange: setRowSelection,
     onExpandedChange: setExpanded,
   })
+
+  useEffect(() => {
+    if (!enableRowSelection || !onSelectionChange) return
+    const ids = Object.entries(rowSelection)
+      .filter(([, selected]) => selected)
+      .map(([id]) => Number(id))
+    onSelectionChange(ids)
+  }, [rowSelection, enableRowSelection, onSelectionChange])
 
   const handleExportCSV = () => {
     const visibleColumns = table
