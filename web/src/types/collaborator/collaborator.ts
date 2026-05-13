@@ -41,7 +41,7 @@ export type Collaborator = Pick<
 export type Cv = Pick<Collaborator, "cv_url">
 
 export type UpdateCollaboratorProfile = Partial<
-  Pick<Collaborator, "bio" | "years_of_experience" | "mobility_status">
+  Pick<Collaborator, "bio" | "years_of_experience" | "mobility_status" | "cv_url">
 >
 
 export type UpdateContactInfo = Partial<

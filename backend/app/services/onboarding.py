@@ -17,7 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.exceptions import UserNotFoundException
 from app.database.models.certification import Certification
-from app.database.models.collaborator import CollaboratorSkill
+from app.database.models.collaborator import Collaborator, CollaboratorSkill
 from app.database.models.education import Education
 from app.database.models.skill_request import SkillRequest
 from app.database.models.training import Training
@@ -39,6 +39,7 @@ class OnboardingService:
         user_id: UUID,
         first_name: str,
         last_name: str,
+        cv_url: str | None,
         educations: list[ExtractedEducation],
         experiences: list[ExtractedExperience],
         certifications: list[ExtractedCertification],
@@ -61,6 +62,15 @@ class OnboardingService:
         user.first_name = first_name
         user.last_name = last_name
         user.is_onboarded = True
+
+        # ── 1b. Persist CV URL on collaborator row ───────────────────────────
+        if cv_url:
+            collaborator = await self.db.execute(
+                select(Collaborator).where(Collaborator.id == user_id)
+            )
+            collab = collaborator.scalar_one_or_none()
+            if collab:
+                collab.cv_url = cv_url
 
         # ── 2. Bulk-insert educations ────────────────────────────────────────
         for edu in educations:
@@ -124,6 +134,7 @@ class OnboardingService:
                     collaborator_id=user_id,
                     skill_id=skill.skill_id,
                     proficiency_level=skill.proficiency_level or 1,
+                    origin=skill.origin,
                 )
             )
 

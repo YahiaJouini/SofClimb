@@ -75,6 +75,7 @@ class CollaboratorSkillsService:
                         slug=cs.skill.category.slug,
                     ),
                     proficiency_level=cs.proficiency_level,
+                    origin=cs.origin,
                 )
             )
 
@@ -123,6 +124,7 @@ class CollaboratorSkillsService:
                 proficiency_level=s.proficiency_level
                 if s.proficiency_level is not None
                 else 1,
+                origin=s.origin,
             )
             for s in skills_payload
         ]
@@ -153,6 +155,7 @@ class CollaboratorSkillsService:
                         slug=cs.skill.category.slug,
                     ),
                     proficiency_level=cs.proficiency_level,
+                    origin=cs.origin,
                 )
             )
         return out
@@ -188,6 +191,7 @@ class CollaboratorSkillsService:
                 slug=cs.skill.category.slug,
             ),
             proficiency_level=cs.proficiency_level,
+            origin=cs.origin,
         )
 
     async def remove_skills(self, user_id: UUID, payload: RemoveSkillsRequest) -> None:

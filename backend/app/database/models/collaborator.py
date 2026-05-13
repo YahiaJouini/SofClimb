@@ -12,7 +12,7 @@ from sqlalchemy import (
     Date,
     Enum,
 )
-from .enum import MobilityStatus
+from .enum import MobilityStatus, SkillOrigin
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from ..database import Base
@@ -101,6 +101,12 @@ class CollaboratorSkill(Base):
         Integer, ForeignKey("skills.id", ondelete="CASCADE"), nullable=False
     )
     proficiency_level: Mapped[int] = mapped_column(Integer, nullable=False)
+    origin: Mapped[SkillOrigin] = mapped_column(
+        Enum(SkillOrigin),
+        nullable=False,
+        default=SkillOrigin.MANUAL,
+        server_default="MANUAL",
+    )
     created_at: Mapped[datetime] = mapped_column(
         TIMESTAMP(timezone=True), server_default=func.now()
     )

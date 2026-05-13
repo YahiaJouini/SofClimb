@@ -25,6 +25,7 @@ const PROFICIENCY_LEVELS = [
 
 export function SkillMappingStep() {
   const store = useOnboardingStore()
+  const isUpdateMode = store.mode === "update"
 
   // ── Unmapped selection state ───────────────────────────────────────────────
   const [selected, setSelected] = useState<Set<string>>(new Set())
@@ -84,37 +85,53 @@ export function SkillMappingStep() {
     (u) => u.action !== "pending",
   )
 
-  const canContinue = store.mappedSkills.length > 0 || allUnmappedResolved
+  // In update mode, allow continuing even with only already-owned skills
+  const newSkillCount = store.mappedSkills.filter((s) => !s.alreadyOwned).length
+  const canContinue = isUpdateMode
+    ? (newSkillCount > 0 || store.mappedSkills.length > 0 || allUnmappedResolved)
+    : (store.mappedSkills.length > 0 || allUnmappedResolved)
+
+  // Split mapped skills for rendering
+  const newMappedSkills = store.mappedSkills.filter((s) => !s.alreadyOwned)
+  const ownedMappedSkills = store.mappedSkills.filter((s) => s.alreadyOwned)
 
   return (
     <div className="flex flex-1 flex-col gap-6">
       <Header
         title="Map Your Skills"
-        subtitle="Set proficiency levels for skills matched from your CV, and decide what to do with any that aren't yet in the company catalog."
+        subtitle={
+          isUpdateMode
+            ? "Skills already in your profile are shown as owned. Set proficiency for new skills extracted from your CV."
+            : "Set proficiency levels for skills matched from your CV, and decide what to do with any that aren't yet in the company catalog."
+        }
         align="left"
         icon={<Flash size={22} variant="Bold" color="currentColor" />}
       />
 
-      {/* ── Mapped Skills ───────────────────────────────────────────── */}
-      {store.mappedSkills.length > 0 && (
+      {/* ── New Matched Skills (editable) ──────────────────────────── */}
+      {newMappedSkills.length > 0 && (
         <div className="rounded-xl border p-4">
           <div className="mb-3 flex items-center gap-2">
             <div className="bg-primary/10 flex size-7 items-center justify-center rounded-lg">
               <TickCircle size={14} variant="Bold" className="text-primary" color="currentColor" />
             </div>
-            <h3 className="text-sm font-bold">Matched Skills</h3>
+            <h3 className="text-sm font-bold">
+              {isUpdateMode ? "New Skills to Add" : "Matched Skills"}
+            </h3>
             <span className="bg-primary/10 text-primary rounded-full px-2 py-0.5 text-[10px] font-semibold">
-              {store.mappedSkills.length}
+              {newMappedSkills.length}
             </span>
           </div>
 
           <p className="text-muted-foreground mb-3 text-xs">
-            These skills were automatically matched to the company taxonomy. Set your proficiency level for each.
+            {isUpdateMode
+              ? "These new skills will be added to your profile with CV_EXTRACTION origin. Set your proficiency level for each."
+              : "These skills were automatically matched to the company taxonomy. Set your proficiency level for each."}
           </p>
 
           {/* Scrollable container */}
           <div className="flex max-h-[320px] flex-col gap-2 overflow-y-auto pr-1" style={{ scrollbarWidth: "thin" }}>
-            {store.mappedSkills.map((skill) => (
+            {newMappedSkills.map((skill) => (
               <div
                 key={skill.skill_id}
                 className="bg-muted/30 flex items-center gap-3 rounded-lg px-3 py-2.5"
@@ -160,6 +177,42 @@ export function SkillMappingStep() {
                 >
                   <CloseCircle size={14} color="currentColor" />
                 </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* ── Already Owned Skills (read-only, update mode only) ────── */}
+      {isUpdateMode && ownedMappedSkills.length > 0 && (
+        <div className="rounded-xl border border-dashed border-muted-foreground/30 p-4">
+          <div className="mb-3 flex items-center gap-2">
+            <div className="bg-muted/60 flex size-7 items-center justify-center rounded-lg">
+              <TickCircle size={14} variant="Bold" className="text-muted-foreground" color="currentColor" />
+            </div>
+            <h3 className="text-muted-foreground text-sm font-bold">Already In Your Profile</h3>
+            <span className="bg-muted text-muted-foreground rounded-full px-2 py-0.5 text-[10px] font-semibold">
+              {ownedMappedSkills.length}
+            </span>
+          </div>
+
+          <p className="text-muted-foreground mb-3 text-xs">
+            These skills were found in your CV but you already have them in your profile. No action needed.
+          </p>
+
+          <div className="flex max-h-[200px] flex-col gap-1.5 overflow-y-auto pr-1" style={{ scrollbarWidth: "thin" }}>
+            {ownedMappedSkills.map((skill) => (
+              <div
+                key={skill.skill_id}
+                className="bg-muted/20 flex items-center gap-3 rounded-lg px-3 py-2 opacity-60 grayscale-[0.3]"
+              >
+                <TickCircle size={14} variant="Bold" className="text-green-500 shrink-0" color="currentColor" />
+                <span className="min-w-0 flex-1 truncate text-sm text-muted-foreground">
+                  {skill.skill_name}
+                </span>
+                <span className="text-muted-foreground text-[10px] font-medium uppercase tracking-wider">
+                  Owned
+                </span>
               </div>
             ))}
           </div>

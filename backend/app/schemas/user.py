@@ -37,6 +37,9 @@ class OnboardRequest(BaseModel):
     first_name: str
     last_name: str
 
+    # CV file URL (persisted via generic upload before finalization)
+    cv_url: str | None = None
+
     # Profile data (CV path only)
     educations: list[ExtractedEducation] = []
     experiences: list[ExtractedExperience] = []

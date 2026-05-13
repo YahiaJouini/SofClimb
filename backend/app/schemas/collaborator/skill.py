@@ -1,5 +1,7 @@
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.database.models.enum import SkillOrigin
+
 
 class CategoryOut(BaseModel):
     id: int
@@ -15,6 +17,7 @@ class CollaboratorSkillOut(BaseModel):
     name: str
     category: CategoryOut
     proficiency_level: int
+    origin: SkillOrigin
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -22,6 +25,7 @@ class CollaboratorSkillOut(BaseModel):
 class AddSkillItem(BaseModel):
     skill_id: int
     proficiency_level: int | None = Field(default=None, ge=1, le=5)
+    origin: SkillOrigin = SkillOrigin.MANUAL
 
 
 class AddSkillsRequest(BaseModel):
@@ -34,3 +38,4 @@ class RemoveSkillsRequest(BaseModel):
 
 class UpdateProficiencyRequest(BaseModel):
     proficiency_level: int = Field(ge=1, le=5)
+

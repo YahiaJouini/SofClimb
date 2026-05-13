@@ -1,12 +1,18 @@
 import type { ColumnDef } from "@tanstack/react-table"
-import { Setting2, Trash } from "iconsax-react"
+import { Setting2, Trash, User, DocumentText, Magicpen } from "iconsax-react"
 
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { TableCell } from "@/components/global/TableCell"
 import { PROFICIENCY_LEVELS } from "@/config/constants"
-import type { CollaboratorSkill } from "@/types/collaborator/collaborator-skill"
+import type { CollaboratorSkill, SkillOrigin } from "@/types/collaborator/collaborator-skill"
 import { useCollaboratorSkillsStore } from "@/store/useCollaboratorSkillsStore"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 const getProficiencyColor = (level: number) => {
   switch (level) {
@@ -23,6 +29,26 @@ const getProficiencyColor = (level: number) => {
     default:
       return "bg-primary/10 text-primary"
   }
+}
+
+// ── Origin indicator ─────────────────────────────────────────────────────────
+
+const ORIGIN_CONFIG: Record<SkillOrigin, { icon: React.ElementType; label: string; color: string }> = {
+  MANUAL: {
+    icon: User,
+    label: "Manually Added",
+    color: "text-slate-500 dark:text-slate-400",
+  },
+  CV_EXTRACTION: {
+    icon: DocumentText,
+    label: "Extracted from CV",
+    color: "text-blue-500 dark:text-blue-400",
+  },
+  AI_RECOMMENDATION: {
+    icon: Magicpen,
+    label: "AI Recommended",
+    color: "text-violet-500 dark:text-violet-400",
+  },
 }
 
 const CheckboxCell = ({ row }: { row: any }) => {
@@ -108,6 +134,33 @@ export const getMySkillsColumns = (
           <span className={`${colorClass} inline-flex items-center rounded-full px-3 py-1 text-xs font-medium tracking-wide`}>
             {label}
           </span>
+        </TableCell>
+      )
+    },
+  },
+  {
+    accessorKey: "origin",
+    header: "Origin",
+    cell: ({ row }) => {
+      const origin = row.original.origin
+      const config = ORIGIN_CONFIG[origin]
+      const Icon = config.icon
+
+      return (
+        <TableCell>
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium ${config.color}`}>
+                  <Icon size="14" variant="Bold" color="currentColor" />
+                  {config.label}
+                </span>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p className="text-xs">{config.label}</p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
         </TableCell>
       )
     },
