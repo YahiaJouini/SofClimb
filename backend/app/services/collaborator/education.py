@@ -2,9 +2,11 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.exceptions import ResourceNotFoundException
+from app.database.models.enum import NotificationType
 from app.database.models.education import Education
 from app.database.models.attachment import Attachment
 from app.schemas.collaborator.education import EducationCreate, EducationUpdate
+from app.services.notification import NotificationPaths, NotificationService
 
 
 class EducationService:
@@ -26,6 +28,14 @@ class EducationService:
             new_education.attachments.append(Attachment(**att))
             
         self.db.add(new_education)
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="Education record added",
+            message="You added an education entry to your profile.",
+            notif_type=NotificationType.SUCCESS,
+            reference_url=NotificationPaths.PROFILE,
+        )
         await self.db.commit()
         await self.db.refresh(new_education)
         return new_education
@@ -50,6 +60,15 @@ class EducationService:
         for key, value in data_dict.items():
             setattr(education, key, value)
 
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="Education record updated",
+            message="You updated an education entry on your profile.",
+            notif_type=NotificationType.INFO,
+            reference_url=NotificationPaths.PROFILE,
+        )
+
         await self.db.commit()
         await self.db.refresh(education)
         return education
@@ -63,6 +82,15 @@ class EducationService:
         education = result.scalar_one_or_none()
         if not education:
             raise ResourceNotFoundException(detail="Education not found")
+
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="Education record removed",
+            message="You removed an education entry from your profile.",
+            notif_type=NotificationType.WARNING,
+            reference_url=NotificationPaths.PROFILE,
+        )
 
         await self.db.delete(education)
         await self.db.commit()

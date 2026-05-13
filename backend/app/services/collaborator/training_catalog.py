@@ -16,7 +16,7 @@ from app.core.exceptions import (
     TrainingCatalogNotFoundException,
 )
 from app.database.models.category import Category
-from app.database.models.enum import EnrollmentStatus
+from app.database.models.enum import EnrollmentStatus, NotificationType
 from app.database.models.training_catalog import TrainingCatalog, TrainingCatalogSkill
 from app.database.models.training_enrollment import TrainingEnrollment
 from app.database.models.attachment import Attachment
@@ -29,6 +29,7 @@ from app.schemas.collaborator.training_catalog import (
 )
 from app.schemas.hr.training_catalog import TrainingCatalogSkillOut
 from app.schemas.pagination import PaginatedResponse
+from app.services.notification import NotificationPaths, NotificationService
 
 
 class CollaboratorTrainingCatalogService:
@@ -188,6 +189,14 @@ class CollaboratorTrainingCatalogService:
             status=EnrollmentStatus.ENROLLED,
         )
         self.db.add(enrollment)
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="Training enrollment",
+            message=f"You enrolled in “{catalog.title}”.",
+            notif_type=NotificationType.SUCCESS,
+            reference_url=NotificationPaths.TRAINING_CATALOG,
+        )
         await self.db.commit()
         await self.db.refresh(enrollment)
 
@@ -247,6 +256,16 @@ class CollaboratorTrainingCatalogService:
         enrollment.rejection_reason = None
         enrollment.reviewed_at = None
         enrollment.reviewed_by_id = None
+
+        title = enrollment.training_catalog.title
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="Training completion submitted",
+            message=f"You submitted completion evidence for “{title}”. HR will review it.",
+            notif_type=NotificationType.ACTION_REQUIRED,
+            reference_url=NotificationPaths.TRAINING_CATALOG,
+        )
 
         await self.db.commit()
 
@@ -310,7 +329,9 @@ class CollaboratorTrainingCatalogService:
 
     async def cancel_enrollment(self, user_id: UUID, enrollment_id: UUID) -> None:
         result = await self.db.execute(
-            select(TrainingEnrollment).where(
+            select(TrainingEnrollment)
+            .options(joinedload(TrainingEnrollment.training_catalog))
+            .where(
                 TrainingEnrollment.id == enrollment_id,
                 TrainingEnrollment.collaborator_id == user_id,
             )
@@ -320,6 +341,8 @@ class CollaboratorTrainingCatalogService:
         if not enrollment:
             raise EnrollmentNotFoundException()
 
+        training_title = enrollment.training_catalog.title
+
         if enrollment.status not in self._DELETABLE_STATES:
             raise InvalidEnrollmentStateException(
                 detail=f"Cannot unenroll from state '{enrollment.status.value}'. "
@@ -327,6 +350,14 @@ class CollaboratorTrainingCatalogService:
             )
 
         await self.db.delete(enrollment)
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="Training enrollment removed",
+            message=f"You left the training “{training_title}”.",
+            notif_type=NotificationType.INFO,
+            reference_url=NotificationPaths.TRAINING_CATALOG,
+        )
         await self.db.commit()
 
     # ── Private mapper ───────────────────────────────────────

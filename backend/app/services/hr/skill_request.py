@@ -11,7 +11,7 @@ from sqlalchemy.orm import joinedload
 
 from app.database.models.category import Category
 from app.database.models.collaborator import Collaborator, CollaboratorSkill
-from app.database.models.enum import SkillOrigin, SkillRequestStatus
+from app.database.models.enum import NotificationType, SkillOrigin, SkillRequestStatus
 from app.database.models.skill import Skill
 from app.database.models.skill_request import SkillRequest
 from app.schemas.auth import Claims
@@ -23,6 +23,7 @@ from app.schemas.hr.skill_request import (
     SkillRequestCollaboratorOut,
 )
 from app.schemas.pagination import PaginatedResponse
+from app.services.notification import NotificationPaths, NotificationService
 
 
 class HrSkillRequestService:
@@ -148,6 +149,18 @@ class HrSkillRequestService:
         req_row.reviewed_by_id = claims.user_id
         req_row.reviewed_at = now
 
+        await NotificationService.notify(
+            self.db,
+            user_id=req_row.collaborator_id,
+            title="Skill request approved",
+            message=(
+                f"HR approved your request. The skill “{payload.confirmed_name}” "
+                "was added to the registry and linked to your profile."
+            ),
+            notif_type=NotificationType.SUCCESS,
+            reference_url=NotificationPaths.SKILLS,
+        )
+
         await self.db.commit()
         await self.db.refresh(req_row)
         # Reload with collaborator for response
@@ -163,12 +176,20 @@ class HrSkillRequestService:
         claims: Claims,
     ) -> SkillRequestBulkDeclineResult:
         now = datetime.now(timezone.utc)
-        res = await self.db.execute(
+        pending_stmt = select(SkillRequest).where(
+            SkillRequest.id.in_(payload.request_ids),
+            SkillRequest.status == SkillRequestStatus.PENDING,
+        )
+        pending_rows = list((await self.db.execute(pending_stmt)).scalars().all())
+        if not pending_rows:
+            return SkillRequestBulkDeclineResult(updated_count=0)
+
+        pending_ids = [r.id for r in pending_rows]
+        reason_txt = (payload.reason or "").strip() or "No reason provided."
+
+        await self.db.execute(
             update(SkillRequest)
-            .where(
-                SkillRequest.id.in_(payload.request_ids),
-                SkillRequest.status == SkillRequestStatus.PENDING,
-            )
+            .where(SkillRequest.id.in_(pending_ids))
             .values(
                 status=SkillRequestStatus.REJECTED,
                 rejection_reason=payload.reason,
@@ -176,5 +197,19 @@ class HrSkillRequestService:
                 reviewed_at=now,
             )
         )
+
+        for row in pending_rows:
+            await NotificationService.notify(
+                self.db,
+                user_id=row.collaborator_id,
+                title="Skill request declined",
+                message=(
+                    f"HR declined your request for “{row.skill_name}”. "
+                    f"Reason: {reason_txt}"
+                ),
+                notif_type=NotificationType.WARNING,
+                reference_url=NotificationPaths.SKILLS,
+            )
+
         await self.db.commit()
-        return SkillRequestBulkDeclineResult(updated_count=res.rowcount or 0)
+        return SkillRequestBulkDeclineResult(updated_count=len(pending_rows))

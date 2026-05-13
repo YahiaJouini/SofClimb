@@ -26,6 +26,8 @@ from app.database.models.work_experience import WorkExperience
 from app.schemas.collaborator.cv_analysis import ExtractedCertification, ExtractedEducation, ExtractedExperience, ExtractedTraining
 from app.schemas.collaborator.skill import AddSkillItem
 from app.schemas.collaborator.skill_request import SkillRequestCreate
+from app.services.notification import NotificationPaths, NotificationService
+from app.database.models.enum import NotificationType
 
 logger = logging.getLogger(__name__)
 
@@ -162,6 +164,16 @@ class OnboardingService:
         # ── Commit atomically ────────────────────────────────────────────────
         await self.db.commit()
         await self.db.refresh(user)
+
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="Onboarding complete",
+            message="Your profile is ready. You can now explore projects, skills, and trainings.",
+            notif_type=NotificationType.SUCCESS,
+            reference_url=NotificationPaths.OVERVIEW,
+        )
+        await self.db.commit()
 
         logger.info(
             "onboarding.finalized",

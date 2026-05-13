@@ -8,13 +8,15 @@ from sqlalchemy.orm import joinedload
 
 from app.database.models.application import ProjectApplication, ProjectApplicationHistory
 from app.database.models.collaborator import Collaborator, ProjectAssignment
-from app.database.models.enum import ApplicationStatus, ProjectNeedStatus
+from app.database.models.enum import ApplicationStatus, NotificationType, ProjectNeedStatus
 from app.database.models.project import ProjectRole
 from app.database.models.project import Project
 from app.database.models.user import User
 from app.schemas.auth import Claims
 from app.schemas.hr.project.crud import ApplicationReviewRequest
 from app.schemas.hr.project.read import ApplicationOut
+from app.schemas.pagination import PaginatedResponse
+from app.services.notification import NotificationPaths, NotificationService
 from ._base import HRProjectBaseService
 
 
@@ -135,7 +137,7 @@ class HRApplicationService(HRProjectBaseService):
         stmt = (
             select(ProjectApplication)
             .options(
-                joinedload(ProjectApplication.project_role),
+                joinedload(ProjectApplication.project_role).joinedload(ProjectRole.project),
                 joinedload(ProjectApplication.collaborator).joinedload(
                     Collaborator.user
                 ).joinedload(User.job_position),
@@ -167,6 +169,7 @@ class HRApplicationService(HRProjectBaseService):
         now = datetime.now(timezone.utc)
         old_status = application.status
         role = application.project_role
+        auto_rejected: list[ProjectApplication] = []
 
         # Count current active assignments
         active_count = await self._active_assignment_count(role.id)
@@ -224,18 +227,27 @@ class HRApplicationService(HRProjectBaseService):
                 role.is_published = False
 
                 # Auto-reject other pending/in-progress applications for this role
-                other_apps_stmt = select(ProjectApplication).where(
-                    ProjectApplication.project_role_id == role.id,
-                    ProjectApplication.id != application_id,
-                    ProjectApplication.status.in_(
-                        [
-                            ApplicationStatus.PENDING,
-                            ApplicationStatus.UNDER_REVIEW,
-                        ]
-                    ),
+                other_apps_stmt = (
+                    select(ProjectApplication)
+                    .options(
+                        joinedload(ProjectApplication.project_role).joinedload(
+                            ProjectRole.project
+                        ),
+                    )
+                    .where(
+                        ProjectApplication.project_role_id == role.id,
+                        ProjectApplication.id != application_id,
+                        ProjectApplication.status.in_(
+                            [
+                                ApplicationStatus.PENDING,
+                                ApplicationStatus.UNDER_REVIEW,
+                            ]
+                        ),
+                    )
                 )
                 other_result = await self.db.execute(other_apps_stmt)
                 for other_app in other_result.scalars().all():
+                    auto_rejected.append(other_app)
                     history_record = ProjectApplicationHistory(
                         application_id=other_app.id,
                         changed_by_id=requester.user_id,
@@ -268,6 +280,63 @@ class HRApplicationService(HRProjectBaseService):
             new_status=application.status,
         )
         self.db.add(history_record)
+
+        project_name = role.project.name
+        role_title = role.title
+
+        if application.status == ApplicationStatus.ASSIGNED:
+            await NotificationService.notify(
+                self.db,
+                user_id=application.collaborator_id,
+                title="You were assigned to a project role",
+                message=(
+                    f"You were assigned to “{role_title}” on project “{project_name}”."
+                ),
+                notif_type=NotificationType.SUCCESS,
+                reference_url=NotificationPaths.MY_PROJECTS,
+            )
+        elif application.status == ApplicationStatus.REJECTED:
+            msg = (
+                f"Your application for “{role_title}” on “{project_name}” was rejected by HR."
+            )
+            if application.rejection_reason:
+                msg = f"{msg} Category: {application.rejection_reason}."
+            if application.internal_notes:
+                msg = f"{msg} Details: {application.internal_notes}"
+            await NotificationService.notify(
+                self.db,
+                user_id=application.collaborator_id,
+                title="Application rejected",
+                message=msg,
+                notif_type=NotificationType.ERROR,
+                reference_url=NotificationPaths.PROJECT_APPLICATIONS,
+            )
+        elif application.status == ApplicationStatus.UNDER_REVIEW:
+            await NotificationService.notify(
+                self.db,
+                user_id=application.collaborator_id,
+                title="Application under review",
+                message=(
+                    f"HR is reviewing your application for “{role_title}” on “{project_name}”."
+                ),
+                notif_type=NotificationType.ACTION_REQUIRED,
+                reference_url=NotificationPaths.PROJECT_APPLICATIONS,
+            )
+
+        for oa in auto_rejected:
+            pn = oa.project_role.project.name
+            rt = oa.project_role.title
+            await NotificationService.notify(
+                self.db,
+                user_id=oa.collaborator_id,
+                title="Role filled by another candidate",
+                message=(
+                    f"Your application for “{rt}” on “{pn}” was closed automatically "
+                    "because the role reached headcount."
+                ),
+                notif_type=NotificationType.WARNING,
+                reference_url=NotificationPaths.PROJECT_APPLICATIONS,
+            )
 
         await self.db.commit()
 

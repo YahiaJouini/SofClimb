@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from collections import defaultdict
 from typing import Any
+from uuid import UUID
 
 from fastapi import HTTPException, status
 from fastapi_pagination import Params
@@ -10,13 +12,15 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import joinedload
 
 from app.database.models.category import Category
-from app.database.models.enum import SystemRole
+from app.database.models.collaborator import CollaboratorSkill
+from app.database.models.enum import NotificationType, SystemRole
 from app.database.models.skill import Skill
 from app.schemas.auth import Claims
 from app.schemas.category import CategoryTinyOut
 from app.schemas.hr.skill import HRSkillOut, SkillCreate, SkillUpdate
 from app.schemas.pagination import PaginatedResponse
 from app.schemas.user import UserTinyOut
+from app.services.notification import NotificationPaths, NotificationService
 
 
 class SkillManagementService:
@@ -135,8 +139,31 @@ class SkillManagementService:
                 detail="HR cannot delete an ADMIN created skill",
             )
 
+        collab_ids_res = await self.db.execute(
+            select(CollaboratorSkill.collaborator_id)
+            .where(CollaboratorSkill.skill_id == skill_id)
+            .distinct()
+        )
+        collab_ids = list(collab_ids_res.scalars().all())
+        skill_name = skill.name
+
         await self.db.delete(skill)
         await self.db.commit()
+
+        for uid in collab_ids:
+            await NotificationService.notify(
+                self.db,
+                user_id=uid,
+                title="Skill removed from registry",
+                message=(
+                    f"HR deleted the canonical skill “{skill_name}”. "
+                    "It was removed from your profile if you had it."
+                ),
+                notif_type=NotificationType.WARNING,
+                reference_url=NotificationPaths.SKILLS,
+            )
+        if collab_ids:
+            await self.db.commit()
 
     async def delete_multiple_skills(
         self, skill_ids: list[int], requester: Claims
@@ -165,9 +192,35 @@ class SkillManagementService:
                     detail=f"HR cannot delete ADMIN-created skills: {', '.join(admin_created)}",
                 )
 
+        affected = await self.db.execute(
+            select(CollaboratorSkill.collaborator_id, CollaboratorSkill.skill_id).where(
+                CollaboratorSkill.skill_id.in_(skill_ids)
+            )
+        )
+        user_skills: defaultdict[UUID, list[int]] = defaultdict(list)
+        for collab_id, sid in affected.all():
+            user_skills[collab_id].append(sid)
+        skill_name_map = {s.id: s.name for s in skills_to_delete}
+
         delete_stmt = delete(Skill).where(Skill.id.in_(skill_ids))
         await self.db.execute(delete_stmt)
         await self.db.commit()
+
+        for uid, sids in user_skills.items():
+            names = ", ".join(skill_name_map[i] for i in sorted(set(sids)))
+            await NotificationService.notify(
+                self.db,
+                user_id=uid,
+                title="Skills removed from registry",
+                message=(
+                    f"HR deleted canonical skills from the registry: {names}. "
+                    "They were removed from your profile where applicable."
+                ),
+                notif_type=NotificationType.WARNING,
+                reference_url=NotificationPaths.SKILLS,
+            )
+        if user_skills:
+            await self.db.commit()
 
     # ------------------------------------------------------------------
     # Private mappers

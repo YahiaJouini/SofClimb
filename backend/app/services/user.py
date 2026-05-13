@@ -4,7 +4,9 @@ from uuid import UUID
 
 from app.core.exceptions import UserNotFoundException
 from app.database.models.user import User
+from app.database.models.enum import NotificationType
 from app.schemas.user import UserUpdate
+from app.services.notification import NotificationPaths, NotificationService
 
 class UserService:
     def __init__(self, db: AsyncSession):
@@ -28,6 +30,15 @@ class UserService:
         for key, value in update_data.model_dump(exclude_unset=True).items():
             if value is not None:
                 setattr(user, key, value)
+
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="Account updated",
+            message="Your account information was updated.",
+            notif_type=NotificationType.INFO,
+            reference_url=NotificationPaths.PROFILE,
+        )
 
         await self.db.commit()
         await self.db.refresh(user)
