@@ -1,17 +1,45 @@
 import apiClient from "@/lib/axios"
 import { extractData } from "@/lib/helpers"
-import type { ApiResponse, QueryKeyFactory } from "@/types/global"
-import type { SkillRequest } from "@/types/collaborator/skill-request"
+import type {
+  ApiResponse,
+  Paginated,
+  PaginationParams,
+  QueryKeyFactory,
+} from "@/types/global"
+import type {
+  SkillRequest,
+  SkillRequestStatus,
+} from "@/types/collaborator/skill-request"
 
 export const collaboratorSkillRequestKeys: QueryKeyFactory<number> = {
   all: ["collaborator", "skill-requests"] as const,
-  list: () => [...collaboratorSkillRequestKeys.all, "list"] as const,
+  list: (params?: unknown) =>
+    [...collaboratorSkillRequestKeys.all, "list", params] as const,
   detail: (id: number) => [...collaboratorSkillRequestKeys.all, "detail", id] as const,
 }
 
-export const listSkillRequests = async (): Promise<SkillRequest[]> => {
-  const { data } = await apiClient.get<ApiResponse<SkillRequest[]>>(
+export type ListSkillRequestsParams = PaginationParams & {
+  search?: string | null
+  status?: SkillRequestStatus | null
+}
+
+export const listSkillRequests = async (
+  params: ListSkillRequestsParams,
+): Promise<Paginated<SkillRequest>> => {
+  const queryParams: Record<string, unknown> = {
+    page: params.page,
+    size: params.size,
+  }
+  if (params.search != null && params.search.trim() !== "") {
+    queryParams.search = params.search.trim()
+  }
+  if (params.status != null) {
+    queryParams.status = params.status
+  }
+
+  const { data } = await apiClient.get<ApiResponse<Paginated<SkillRequest>>>(
     "/collaborator/skill-requests",
+    { params: queryParams },
   )
   return extractData(data)
 }
