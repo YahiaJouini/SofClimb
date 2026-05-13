@@ -10,6 +10,7 @@ from sqlalchemy.orm import joinedload
 from app.core.exceptions import CollaboratorNotFoundException
 from app.database.models.collaborator import Collaborator
 from app.database.models.contact_info import ContactInformation
+from app.database.models.enum import NotificationType
 from app.schemas.collaborator.collaborator import (
     CollaboratorMeOut,
     CvOut,
@@ -17,6 +18,7 @@ from app.schemas.collaborator.collaborator import (
     ContactInfoUpdateRequest,
 )
 from app.services.upload import UploadService
+from app.services.notification import NotificationPaths, NotificationService
 
 
 class CollaboratorProfileService:
@@ -78,6 +80,15 @@ class CollaboratorProfileService:
         for key, value in update_data.model_dump(exclude_unset=True).items():
             setattr(collaborator, key, value)
 
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="Profile updated",
+            message="Your profile details were saved successfully.",
+            notif_type=NotificationType.SUCCESS,
+            reference_url=NotificationPaths.PROFILE,
+        )
+
         await self.db.commit()
         await self.db.refresh(collaborator)
 
@@ -104,6 +115,14 @@ class CollaboratorProfileService:
                 os.remove(old_path)
 
         collaborator.cv_url = result.url
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="CV uploaded",
+            message="Your CV file was updated successfully.",
+            notif_type=NotificationType.SUCCESS,
+            reference_url=NotificationPaths.PROFILE,
+        )
         await self.db.commit()
         await self.db.refresh(collaborator)
 
@@ -118,6 +137,14 @@ class CollaboratorProfileService:
                 os.remove(old_path)
 
         collaborator.cv_url = None
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="CV removed",
+            message="Your CV file was removed from your profile.",
+            notif_type=NotificationType.INFO,
+            reference_url=NotificationPaths.PROFILE,
+        )
         await self.db.commit()
 
     async def update_contact_info(
@@ -139,6 +166,15 @@ class CollaboratorProfileService:
                 **update_data.model_dump(exclude_unset=True),
             )
             self.db.add(contact_info)
+
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="Contact information updated",
+            message="Your contact details were saved successfully.",
+            notif_type=NotificationType.SUCCESS,
+            reference_url=NotificationPaths.PROFILE,
+        )
 
         await self.db.commit()
         return await self.get_me(user_id)

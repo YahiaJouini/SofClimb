@@ -5,12 +5,16 @@ from datetime import date
 
 from fastapi import HTTPException, status
 from sqlalchemy import delete, func, select
-from sqlalchemy.orm import selectinload
+from sqlalchemy.orm import joinedload, selectinload
 
 from app.database.models.application import ProjectApplication
 from app.database.models.collaborator import Collaborator, ProjectAssignment
 from app.database.models.user import User
-from app.database.models.enum import ApplicationStatus, ProjectNeedStatus
+from app.database.models.enum import (
+    ApplicationStatus,
+    NotificationType,
+    ProjectNeedStatus,
+)
 from app.database.models.project import Project, ProjectNeedSkill, ProjectRole
 from app.database.models.skill import Skill
 from app.schemas.auth import Claims
@@ -22,6 +26,7 @@ from app.schemas.hr.project.crud import (
 )
 from app.schemas.hr.project.read import ProjectRoleOut
 from app.schemas.skill import SkillTinyOut
+from app.services.notification import NotificationPaths, NotificationService
 from ._base import HRProjectBaseService
 
 
@@ -101,8 +106,41 @@ class HRProjectRoleService(HRProjectBaseService):
                 status_code=status.HTTP_409_CONFLICT,
                 detail="Cannot cancel a fulfilled role",
             )
+        pending_stmt = (
+            select(ProjectApplication)
+            .options(
+                joinedload(ProjectApplication.project_role).joinedload(ProjectRole.project),
+            )
+            .where(
+                ProjectApplication.project_role_id == role_id,
+                ProjectApplication.status.in_(
+                    [
+                        ApplicationStatus.PENDING,
+                        ApplicationStatus.UNDER_REVIEW,
+                    ]
+                ),
+            )
+        )
+        pending_apps = list((await self.db.execute(pending_stmt)).scalars().all())
+
         role.status = ProjectNeedStatus.CANCELLED
         role.is_published = False
+
+        for app in pending_apps:
+            pr = app.project_role
+            pn = pr.project.name
+            await NotificationService.notify(
+                self.db,
+                user_id=app.collaborator_id,
+                title="Project role cancelled",
+                message=(
+                    f"HR cancelled the role “{pr.title}” on “{pn}”. "
+                    "Your application for this role will no longer proceed."
+                ),
+                notif_type=NotificationType.WARNING,
+                reference_url=NotificationPaths.PROJECT_APPLICATIONS,
+            )
+
         await self.db.commit()
 
     async def toggle_publish(
@@ -177,6 +215,21 @@ class HRProjectRoleService(HRProjectBaseService):
             role.status = ProjectNeedStatus.FULFILLED
             role.is_published = False
 
+        proj_row = await self.db.execute(
+            select(Project.name).where(Project.id == role.project_id)
+        )
+        project_name = proj_row.scalar_one()
+        await NotificationService.notify(
+            self.db,
+            user_id=collaborator.id,
+            title="Direct assignment by HR",
+            message=(
+                f"You were assigned by HR to “{role.title}” on project “{project_name}”."
+            ),
+            notif_type=NotificationType.SUCCESS,
+            reference_url=NotificationPaths.MY_PROJECTS,
+        )
+
         await self.db.commit()
         return await self._load_single_role_out(role_id)
 
@@ -186,7 +239,9 @@ class HRProjectRoleService(HRProjectBaseService):
         """HR drops a collaborator from an active assignment, releasing capacity."""
         role = await self._get_role_or_404(role_id)
 
-        stmt = select(ProjectAssignment).where(
+        stmt = select(ProjectAssignment).options(
+            joinedload(ProjectAssignment.project_role).joinedload(ProjectRole.project),
+        ).where(
             ProjectAssignment.id == assignment_id,
             ProjectAssignment.project_role_id == role_id,
             ProjectAssignment.end_date.is_(None),
@@ -207,6 +262,18 @@ class HRProjectRoleService(HRProjectBaseService):
             role.status = ProjectNeedStatus.OPEN
             role.is_published = True
 
+        pr = assignment.project_role
+        await NotificationService.notify(
+            self.db,
+            user_id=assignment.collaborator_id,
+            title="Removed from project role",
+            message=(
+                f"HR ended your assignment to “{pr.title}” on “{pr.project.name}”."
+            ),
+            notif_type=NotificationType.WARNING,
+            reference_url=NotificationPaths.MY_PROJECTS,
+        )
+
         await self.db.commit()
         return await self._load_single_role_out(role_id)
 
@@ -216,7 +283,9 @@ class HRProjectRoleService(HRProjectBaseService):
         """HR drops a collaborator from a role by collaborator ID (used from role cards)."""
         role = await self._get_role_or_404(role_id)
 
-        stmt = select(ProjectAssignment).where(
+        stmt = select(ProjectAssignment).options(
+            joinedload(ProjectAssignment.project_role).joinedload(ProjectRole.project),
+        ).where(
             ProjectAssignment.collaborator_id == collaborator_id,
             ProjectAssignment.project_role_id == role_id,
             ProjectAssignment.end_date.is_(None),
@@ -235,6 +304,18 @@ class HRProjectRoleService(HRProjectBaseService):
         if role.status == ProjectNeedStatus.FULFILLED:
             role.status = ProjectNeedStatus.OPEN
             role.is_published = True
+
+        pr = assignment.project_role
+        await NotificationService.notify(
+            self.db,
+            user_id=assignment.collaborator_id,
+            title="Removed from project role",
+            message=(
+                f"HR ended your assignment to “{pr.title}” on “{pr.project.name}”."
+            ),
+            notif_type=NotificationType.WARNING,
+            reference_url=NotificationPaths.MY_PROJECTS,
+        )
 
         await self.db.commit()
         return await self._load_single_role_out(role_id)

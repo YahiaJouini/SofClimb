@@ -2,12 +2,14 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.exceptions import ResourceNotFoundException
+from app.database.models.enum import NotificationType
 from app.database.models.work_experience import WorkExperience
 from app.database.models.attachment import Attachment
 from app.schemas.collaborator.work_experience import (
     WorkExperienceCreate,
     WorkExperienceUpdate,
 )
+from app.services.notification import NotificationPaths, NotificationService
 
 
 class WorkExperienceService:
@@ -31,6 +33,14 @@ class WorkExperienceService:
             new_experience.attachments.append(Attachment(**att))
             
         self.db.add(new_experience)
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="Work experience added",
+            message="You added a work experience entry to your profile.",
+            notif_type=NotificationType.SUCCESS,
+            reference_url=NotificationPaths.PROFILE,
+        )
         await self.db.commit()
         await self.db.refresh(new_experience)
         return new_experience
@@ -55,6 +65,15 @@ class WorkExperienceService:
         for key, value in data_dict.items():
             setattr(experience, key, value)
 
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="Work experience updated",
+            message="You updated a work experience entry on your profile.",
+            notif_type=NotificationType.INFO,
+            reference_url=NotificationPaths.PROFILE,
+        )
+
         await self.db.commit()
         await self.db.refresh(experience)
         return experience
@@ -68,6 +87,15 @@ class WorkExperienceService:
         experience = result.scalar_one_or_none()
         if not experience:
             raise ResourceNotFoundException(detail="Work experience not found")
+
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="Work experience removed",
+            message="You removed a work experience entry from your profile.",
+            notif_type=NotificationType.WARNING,
+            reference_url=NotificationPaths.PROFILE,
+        )
 
         await self.db.delete(experience)
         await self.db.commit()

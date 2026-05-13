@@ -12,7 +12,7 @@ from sqlalchemy.orm import selectinload
 
 
 from app.database.models.department import Department
-from app.database.models.enum import SystemRole
+from app.database.models.enum import NotificationType, SystemRole
 from app.database.models.hr import HR
 from app.database.models.position import Position
 from app.database.models.user import User
@@ -29,6 +29,7 @@ from app.schemas.admin.users import (
     PositionUpdate,
 )
 from app.schemas.pagination import PaginatedResponse
+from app.services.notification import NotificationPaths, NotificationService
 
 
 class AdminUserService:
@@ -121,6 +122,20 @@ class AdminUserService:
         self.db.add(user)
         self._create_role_record(user)
 
+        ref = (
+            NotificationPaths.OVERVIEW
+            if payload.system_role == SystemRole.COLLABORATOR
+            else NotificationPaths.NOTIFICATIONS
+        )
+        await NotificationService.notify(
+            self.db,
+            user_id=user.id,
+            title="Account created",
+            message="An administrator created your Sofclimb account. Complete onboarding when you sign in.",
+            notif_type=NotificationType.INFO,
+            reference_url=ref,
+        )
+
         await self.db.commit()
         await self.db.refresh(user, attribute_names=["department", "job_position"])
         return self._to_out(user)
@@ -164,8 +179,18 @@ class AdminUserService:
         if "job_position_id" in update_data and update_data["job_position_id"] is not None:
             await self._validate_position(update_data["job_position_id"])
 
-        for field, value in update_data.items():
-            setattr(user, field, value)
+        if update_data:
+            for field, value in update_data.items():
+                setattr(user, field, value)
+
+            await NotificationService.notify(
+                self.db,
+                user_id=user_id,
+                title="Account updated by administrator",
+                message="An administrator changed your department, role, or profile fields.",
+                notif_type=NotificationType.WARNING,
+                reference_url=NotificationPaths.NOTIFICATIONS,
+            )
 
         await self.db.commit()
         await self.db.refresh(user, attribute_names=["department", "job_position"])
@@ -243,6 +268,22 @@ class AdminUserService:
             self._create_role_record(user)
             created_users.append(user)
 
+        await self.db.commit()
+
+        for user in created_users:
+            ref = (
+                NotificationPaths.OVERVIEW
+                if user.system_role == SystemRole.COLLABORATOR
+                else NotificationPaths.NOTIFICATIONS
+            )
+            await NotificationService.notify(
+                self.db,
+                user_id=user.id,
+                title="Account created",
+                message="An administrator imported your Sofclimb account from CSV.",
+                notif_type=NotificationType.INFO,
+                reference_url=ref,
+            )
         await self.db.commit()
 
         out: list[AdminUserOut] = []

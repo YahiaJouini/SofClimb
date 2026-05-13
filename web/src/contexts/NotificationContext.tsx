@@ -31,21 +31,25 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
     }
 
     const connect = () => {
+      const token = useAuthStore.getState().accessToken;
+      if (!token) return;
+
       // Clear any pending reconnect
       if (reconnectTimeoutRef.current) {
         clearTimeout(reconnectTimeoutRef.current);
         reconnectTimeoutRef.current = null;
       }
 
-      console.log("Connecting to notification WebSocket...");
       const ws = new WebSocket(ENV.WS_URL);
       wsRef.current = ws;
 
       ws.onopen = () => {
-        console.log("Notification WebSocket connected.");
         reconnectAttemptRef.current = 0;
-        // First-frame authentication per backend protocol
-        ws.send(JSON.stringify({ type: "authenticate", token: accessToken }));
+        // First-frame auth: browsers cannot send Authorization on the WS upgrade.
+        const fresh = useAuthStore.getState().accessToken;
+        if (fresh) {
+          ws.send(JSON.stringify({ type: "authenticate", token: fresh }));
+        }
       };
 
       ws.onmessage = (event) => {
@@ -86,11 +90,11 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
       };
 
       ws.onclose = (event) => {
-        console.log(`Notification WebSocket closed: ${event.code}`);
         wsRef.current = null;
 
         // Reconnect after exponential backoff if we still have a token and it wasn't a policy violation
-        if (accessToken && event.code !== 1008 && event.code !== 1000) {
+        const stillAuthed = !!useAuthStore.getState().accessToken;
+        if (stillAuthed && event.code !== 1008 && event.code !== 1000) {
           const attempt = reconnectAttemptRef.current;
           const delay = Math.min(1000 * Math.pow(2, attempt), 30000); // Max 30s
           

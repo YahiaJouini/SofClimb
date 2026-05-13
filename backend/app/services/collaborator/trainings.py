@@ -2,8 +2,10 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.exceptions import ResourceNotFoundException
+from app.database.models.enum import NotificationType
 from app.database.models.training import Training
 from app.schemas.collaborator.training import TrainingCreate, TrainingUpdate
+from app.services.notification import NotificationPaths, NotificationService
 
 
 class TrainingService:
@@ -19,6 +21,14 @@ class TrainingService:
     async def add_one(self, user_id: UUID, data: TrainingCreate) -> Training:
         new_training = Training(collaborator_id=user_id, **data.model_dump())
         self.db.add(new_training)
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="Training record added",
+            message="You added a training record to your profile.",
+            notif_type=NotificationType.SUCCESS,
+            reference_url=NotificationPaths.PROFILE,
+        )
         await self.db.commit()
         await self.db.refresh(new_training)
         return new_training
@@ -38,6 +48,15 @@ class TrainingService:
         for key, value in data.model_dump(exclude_unset=True).items():
             setattr(training, key, value)
 
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="Training record updated",
+            message="You updated a training record on your profile.",
+            notif_type=NotificationType.INFO,
+            reference_url=NotificationPaths.PROFILE,
+        )
+
         await self.db.commit()
         await self.db.refresh(training)
         return training
@@ -51,6 +70,15 @@ class TrainingService:
         training = result.scalar_one_or_none()
         if not training:
             raise ResourceNotFoundException(detail="Training not found")
+
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="Training record removed",
+            message="You removed a training record from your profile.",
+            notif_type=NotificationType.WARNING,
+            reference_url=NotificationPaths.PROFILE,
+        )
 
         await self.db.delete(training)
         await self.db.commit()

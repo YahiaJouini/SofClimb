@@ -7,12 +7,25 @@ from starlette.websockets import WebSocketState
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.database.models import Notification
+from app.database.models.enum import NotificationType
 from app.schemas.notification import NotificationCreate, NotificationResponse
 from app.core.security import verify_token, TokenType
 from app.core.exceptions import InvalidTokenException
 from datetime import datetime, timezone, timedelta
 from sqlalchemy import func
 from app.schemas.notification import NotificationDropdownResponse, NotificationGroup
+
+
+class NotificationPaths:
+    """Frontend deep-link paths (TanStack Router) for notification CTAs."""
+
+    PROFILE = "/collaborator/profile"
+    SKILLS = "/collaborator/skills"
+    TRAINING_CATALOG = "/collaborator/training-catalog"
+    PROJECT_APPLICATIONS = "/collaborator/projects/applications"
+    MY_PROJECTS = "/collaborator/my-projects"
+    NOTIFICATIONS = "/notifications"
+    OVERVIEW = "/collaborator/overview"
 
 
 class NotificationService:
@@ -39,6 +52,28 @@ class NotificationService:
             },
         )
         return db_notification
+
+    @staticmethod
+    async def notify(
+        db: AsyncSession,
+        *,
+        user_id: UUID,
+        title: str,
+        message: str,
+        notif_type: NotificationType = NotificationType.INFO,
+        reference_url: str | None = None,
+    ) -> Notification:
+        """Persist + WebSocket push for a single user (collaborator id == user id)."""
+        return await NotificationService.create_notification(
+            db,
+            NotificationCreate(
+                user_id=user_id,
+                title=title,
+                message=message,
+                type=notif_type,
+                reference_url=reference_url,
+            ),
+        )
 
     @staticmethod
     async def get_user_notifications(

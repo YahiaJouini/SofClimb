@@ -8,11 +8,12 @@ from fastapi_pagination.ext.sqlalchemy import paginate
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.database.models.enum import SkillRequestStatus
+from app.database.models.enum import NotificationType, SkillRequestStatus
 from app.database.models.skill import Skill
 from app.database.models.skill_request import SkillRequest
 from app.schemas.collaborator.skill_request import SkillRequestOut, SkillRequestSubmit
 from app.schemas.pagination import PaginatedResponse
+from app.services.notification import NotificationPaths, NotificationService
 
 
 class CollaboratorSkillRequestService:
@@ -75,6 +76,14 @@ class CollaboratorSkillRequestService:
 
         row = SkillRequest(collaborator_id=user_id, skill_name=name)
         self.db.add(row)
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="Skill request submitted",
+            message=f"You requested a new skill: “{name}”. HR will review it.",
+            notif_type=NotificationType.ACTION_REQUIRED,
+            reference_url=NotificationPaths.SKILLS,
+        )
         await self.db.commit()
         await self.db.refresh(row)
         return SkillRequestOut.model_validate(row)
@@ -97,5 +106,14 @@ class CollaboratorSkillRequestService:
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="Only pending requests can be deleted",
             )
+        skill_name = row.skill_name
         await self.db.delete(row)
+        await NotificationService.notify(
+            self.db,
+            user_id=user_id,
+            title="Skill request removed",
+            message=f"You removed your pending request for “{skill_name}”.",
+            notif_type=NotificationType.INFO,
+            reference_url=NotificationPaths.SKILLS,
+        )
         await self.db.commit()

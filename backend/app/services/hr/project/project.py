@@ -17,6 +17,7 @@ from app.database.models.collaborator import Collaborator, ProjectAssignment
 from app.database.models.user import User
 from app.database.models.enum import (
     ApplicationStatus,
+    NotificationType,
     ProjectNeedStatus,
     ProjectStatus,
 )
@@ -26,6 +27,7 @@ from app.schemas.hr.project.crud import ProjectCreate, ProjectUpdate
 from app.schemas.hr.project.read import ProjectDetailOut, ProjectOut, ProjectRoleOut
 from app.schemas.pagination import PaginatedResponse
 from app.schemas.skill import SkillTinyOut
+from app.services.notification import NotificationPaths, NotificationService
 from ._base import HRProjectBaseService
 
 
@@ -47,6 +49,17 @@ class HRProjectService(HRProjectBaseService):
             status=ProjectStatus.ACTIVE,
         )
         self.db.add(project)
+        await self.db.flush()
+
+        await NotificationService.notify(
+            self.db,
+            user_id=lead.id,
+            title="You are project lead",
+            message=f"HR created project “{project.name}” and set you as the lead.",
+            notif_type=NotificationType.INFO,
+            reference_url=NotificationPaths.MY_PROJECTS,
+        )
+
         await self.db.commit()
         await self.db.refresh(project)
 
@@ -167,6 +180,7 @@ class HRProjectService(HRProjectBaseService):
         self, project_id: uuid.UUID, payload: ProjectUpdate
     ) -> ProjectDetailOut:
         project = await self._load_project_with_lead(project_id)
+        old_lead_id = project.lead_id
 
         if payload.name is not None:
             project.name = payload.name
@@ -182,6 +196,25 @@ class HRProjectService(HRProjectBaseService):
             await self._get_collaborator_or_404(payload.lead_id)
             project.lead_id = payload.lead_id
 
+        display_name = project.name
+        if payload.lead_id is not None and project.lead_id != old_lead_id:
+            await NotificationService.notify(
+                self.db,
+                user_id=project.lead_id,
+                title="You are project lead",
+                message=f"HR assigned you as lead for “{display_name}”.",
+                notif_type=NotificationType.INFO,
+                reference_url=NotificationPaths.MY_PROJECTS,
+            )
+            await NotificationService.notify(
+                self.db,
+                user_id=old_lead_id,
+                title="Project lead reassigned",
+                message=f"You are no longer the lead for “{display_name}”.",
+                notif_type=NotificationType.WARNING,
+                reference_url=NotificationPaths.MY_PROJECTS,
+            )
+
         await self.db.commit()
         return await self.get_project_detail(project_id)
 
@@ -194,10 +227,13 @@ class HRProjectService(HRProjectBaseService):
         3. All pending/under-review applications are auto-rejected.
         """
         project = await self._load_project_with_lead(project_id)
+        project_name = project.name
         project.status = ProjectStatus.ARCHIVED
 
         now = date.today()
         now_ts = datetime.now(timezone.utc)
+
+        affected: set[uuid.UUID] = {project.lead_id}
 
         # 1. Release capacity: set end_date on all active assignments
         assignments_stmt = (
@@ -211,6 +247,7 @@ class HRProjectService(HRProjectBaseService):
         assignments_result = await self.db.execute(assignments_stmt)
         for assignment in assignments_result.scalars().all():
             assignment.end_date = now
+            affected.add(assignment.collaborator_id)
 
         # 2. Mark all non-cancelled roles as CANCELLED
         roles_stmt = select(ProjectRole).where(
@@ -238,6 +275,7 @@ class HRProjectService(HRProjectBaseService):
         )
         apps_result = await self.db.execute(apps_stmt)
         for app in apps_result.scalars().all():
+            affected.add(app.collaborator_id)
             old_status = app.status
             app.status = ApplicationStatus.REJECTED
             app.reviewed_at = now_ts
@@ -254,6 +292,20 @@ class HRProjectService(HRProjectBaseService):
             )
             self.db.add(history_record)
 
+        await self.db.commit()
+
+        for uid in affected:
+            await NotificationService.notify(
+                self.db,
+                user_id=uid,
+                title="Project archived",
+                message=(
+                    f"The project “{project_name}” was archived by HR. "
+                    "Active assignments were ended and pending applications were closed."
+                ),
+                notif_type=NotificationType.WARNING,
+                reference_url=NotificationPaths.MY_PROJECTS,
+            )
         await self.db.commit()
 
     # --- Private Project Data Loaders ---
