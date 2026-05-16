@@ -78,6 +78,7 @@ class CollaboratorSkillsService:
                     ),
                     proficiency_level=cs.proficiency_level,
                     origin=cs.origin,
+                    is_verified=cs.is_verified,
                 )
             )
 
@@ -167,6 +168,7 @@ class CollaboratorSkillsService:
                     ),
                     proficiency_level=cs.proficiency_level,
                     origin=cs.origin,
+                    is_verified=cs.is_verified,
                 )
             )
         return out
@@ -211,6 +213,7 @@ class CollaboratorSkillsService:
             ),
             proficiency_level=cs.proficiency_level,
             origin=cs.origin,
+            is_verified=cs.is_verified,
         )
 
     async def remove_skills(self, user_id: UUID, payload: RemoveSkillsRequest) -> None:

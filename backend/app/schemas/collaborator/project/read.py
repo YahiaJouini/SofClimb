@@ -26,8 +26,9 @@ class MarketplaceRoleOut(BaseModel):
     hours_per_week: int
     start_date: date
     end_date: date | None
-    match_count: int  # skills the collaborator already has
+    match_count: int  # verified skills the collaborator already has
     has_applied: bool  # whether the collaborator has a pending application
+    unverified_skill_count: int = 0  # required skills owned but not yet verified (excluded from match)
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -45,7 +46,8 @@ class MarketplaceProjectOut(BaseModel):
     open_roles_count: int
     is_lead: bool  # whether the current collaborator is the project lead
     total_skills_count: int
-    missing_skills: list[SkillTinyOut]
+    missing_skills: list[SkillTinyOut]  # required skills the collaborator truly does not own
+    unverified_skill_count: int = 0  # required skills owned but not yet verified (excluded from fit score)
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)

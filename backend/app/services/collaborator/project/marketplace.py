@@ -121,16 +121,31 @@ class CollaboratorMarketplaceService(CollaboratorProjectBaseService):
                         SkillTinyOut(id=row.id, name=row.name, slug=row.slug)
                     )
 
-        # Get collaborator's skills to compute gap
-        collab_skills_stmt = select(CollaboratorSkill.skill_id).where(
+        # Get collaborator's ALL skill IDs (regardless of verification — for detecting truly absent skills)
+        all_collab_skills_stmt = select(CollaboratorSkill.skill_id).where(
             CollaboratorSkill.collaborator_id == claims.user_id
         )
-        collab_skills_result = await self.db.execute(collab_skills_stmt)
-        collab_skill_ids: set[int] = {row[0] for row in collab_skills_result.all()}
+        all_collab_skills_result = await self.db.execute(all_collab_skills_stmt)
+        all_collab_skill_ids: set[int] = {row[0] for row in all_collab_skills_result.all()}
+
+        # Get collaborator's VERIFIED skill IDs only — these count toward the fit score
+        verified_collab_skills_stmt = select(CollaboratorSkill.skill_id).where(
+            CollaboratorSkill.collaborator_id == claims.user_id,
+            CollaboratorSkill.is_verified.is_(True),
+        )
+        verified_collab_skills_result = await self.db.execute(verified_collab_skills_stmt)
+        verified_collab_skill_ids: set[int] = {row[0] for row in verified_collab_skills_result.all()}
 
         items = []
         for proj in raw_page.items:
             all_req_skills = project_skills.get(proj.id, [])
+            req_skill_ids = {s.id for s in all_req_skills}
+            # missing_skills: skills the collaborator truly does not own at all
+            truly_missing = [s for s in all_req_skills if s.id not in all_collab_skill_ids]
+            # unverified_skill_count: owned but not yet verified
+            unverified_skill_count = len(
+                (req_skill_ids & all_collab_skill_ids) - verified_collab_skill_ids
+            )
             items.append(
                 MarketplaceProjectOut(
                     id=proj.id,
@@ -143,9 +158,8 @@ class CollaboratorMarketplaceService(CollaboratorProjectBaseService):
                     open_roles_count=open_counts.get(proj.id, 0),
                     is_lead=(proj.lead_id == claims.user_id),
                     total_skills_count=len(all_req_skills),
-                    missing_skills=[
-                        s for s in all_req_skills if s.id not in collab_skill_ids
-                    ],
+                    missing_skills=truly_missing,
+                    unverified_skill_count=unverified_skill_count,
                     created_at=proj.created_at,
                 )
             )
@@ -203,12 +217,20 @@ class CollaboratorMarketplaceService(CollaboratorProjectBaseService):
         roles_result = await self.db.execute(roles_stmt)
         roles = roles_result.scalars().unique().all()
 
-        # Batch: collaborator's skill IDs
-        collab_skills_stmt = select(CollaboratorSkill.skill_id).where(
+        # Batch: collaborator's ALL skill IDs (for unverified detection)
+        all_collab_skills_stmt = select(CollaboratorSkill.skill_id).where(
             CollaboratorSkill.collaborator_id == claims.user_id
         )
-        collab_skills_result = await self.db.execute(collab_skills_stmt)
-        collab_skill_ids: set[int] = {row[0] for row in collab_skills_result.all()}
+        all_collab_skills_result = await self.db.execute(all_collab_skills_stmt)
+        all_collab_skill_ids: set[int] = {row[0] for row in all_collab_skills_result.all()}
+
+        # Batch: collaborator's VERIFIED skill IDs — only these count toward match_count
+        verified_collab_skills_stmt = select(CollaboratorSkill.skill_id).where(
+            CollaboratorSkill.collaborator_id == claims.user_id,
+            CollaboratorSkill.is_verified.is_(True),
+        )
+        verified_collab_skills_result = await self.db.execute(verified_collab_skills_stmt)
+        verified_collab_skill_ids: set[int] = {row[0] for row in verified_collab_skills_result.all()}
 
         # Batch: which roles the collaborator has already applied to (PENDING)
         role_ids = [r.id for r in roles]
@@ -228,7 +250,12 @@ class CollaboratorMarketplaceService(CollaboratorProjectBaseService):
         role_items = []
         for role in roles:
             required_skill_ids = {ns.skill_id for ns in role.required_skills}
-            match_count = len(collab_skill_ids & required_skill_ids)
+            # Only verified skills count toward the match score
+            match_count = len(verified_collab_skill_ids & required_skill_ids)
+            # Skills the collaborator owns but hasn't had verified yet
+            unverified_skill_count = len(
+                (required_skill_ids & all_collab_skill_ids) - verified_collab_skill_ids
+            )
 
             role_items.append(
                 MarketplaceRoleOut(
@@ -248,6 +275,7 @@ class CollaboratorMarketplaceService(CollaboratorProjectBaseService):
                     end_date=role.end_date,
                     match_count=match_count,
                     has_applied=(role.id in applied_role_ids),
+                    unverified_skill_count=unverified_skill_count,
                 )
             )
 

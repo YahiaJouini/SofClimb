@@ -16,7 +16,7 @@ from app.schemas.collaborator.certification import CertificationOut
 from app.schemas.collaborator.education import EducationOut
 from app.schemas.collaborator.work_experience import WorkExperienceOut
 from app.schemas.hr.collaborator import CollaboratorProfileOut, CollaboratorSummaryOut, ProfilePreviewOut
-from app.schemas.collaborator.skill import CollaboratorSkillOut, CategoryOut
+from app.schemas.collaborator.skill import CollaboratorSkillOut, CategoryOut, VerifySkillRequest
 from app.database.models.skill import Skill
 from app.database.models.collaborator import Collaborator
 from app.database.models.user import User
@@ -128,6 +128,8 @@ class CollaboratorManagementService:
                 name=cs.skill.name,
                 category=CategoryOut.model_validate(cs.skill.category),
                 proficiency_level=cs.proficiency_level,
+                origin=cs.origin,
+                is_verified=cs.is_verified,
             )
             for cs in collab.skills
             if cs.skill
@@ -209,6 +211,52 @@ class CollaboratorManagementService:
             bio=collab.bio,
             years_of_experience=collab.years_of_experience,
             skills_count=len(collab.skills),
+        )
+
+    # ------------------------------------------------------------------
+    # Skill verification
+    # ------------------------------------------------------------------
+
+    async def verify_skill(
+        self,
+        collaborator_id: uuid.UUID,
+        skill_id: int,
+        payload: VerifySkillRequest,
+    ) -> CollaboratorSkillOut:
+        """Idempotently set is_verified on a collaborator's skill to the requested state."""
+        stmt = (
+            select(CollaboratorSkill)
+            .options(
+                selectinload(CollaboratorSkill.skill).selectinload(Skill.category),
+            )
+            .where(
+                CollaboratorSkill.collaborator_id == collaborator_id,
+                CollaboratorSkill.skill_id == skill_id,
+            )
+        )
+        result = await self.db.execute(stmt)
+        cs = result.scalar_one_or_none()
+
+        if not cs:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Skill not found on this collaborator's profile",
+            )
+
+        # Idempotent: only write if the target state differs from the current state.
+        if cs.is_verified != payload.is_verified:
+            cs.is_verified = payload.is_verified
+            await self.db.commit()
+            await self.db.refresh(cs)
+
+        return CollaboratorSkillOut(
+            id=cs.skill.id,
+            slug=cs.skill.slug,
+            name=cs.skill.name,
+            category=CategoryOut.model_validate(cs.skill.category),
+            proficiency_level=cs.proficiency_level,
+            origin=cs.origin,
+            is_verified=cs.is_verified,
         )
 
     # ------------------------------------------------------------------
