@@ -15,6 +15,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import time
+import traceback
 
 from pydantic_ai.exceptions import ModelAPIError
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -63,6 +64,10 @@ async def run_cv_pipeline(
         Fully validated, domain-aligned CV data with mapped/unmapped skills.
     """
     pipeline_start = time.perf_counter()
+    logger.info(
+        "=== [GATE:receive_payload] [BEFORE] file=%s | bytes=%d ===",
+        __file__, len(pdf_bytes),
+    )
 
     # ── Stage 1: PDF → raw text ──────────────────────────────────────────────
     t = time.perf_counter()
@@ -76,37 +81,84 @@ async def run_cv_pipeline(
 
     # ── Stage 1.5: text → chunks ─────────────────────────────────────────────
     chunks = chunk_text(raw_text)
-    logger.info("cv_pipeline.chunk.done", extra={"num_chunks": len(chunks)})
+    logger.info(
+        "=== [GATE:chunking] [AFTER] file=%s | num_chunks=%d ===",
+        __file__, len(chunks),
+    )
+    for _ci, _chunk in enumerate(chunks):
+        logger.info(
+            "  [CHUNK %d/%d] chars=%d, est_tokens=%d",
+            _ci + 1, len(chunks), len(_chunk), len(_chunk) // 4,
+        )
 
     # ── Stage 2: chunks → structured extraction (PydanticAI) ─────────────────
     t = time.perf_counter()
     agent = create_cv_agent(model, base_url, api_key)
 
-    if len(chunks) == 1:
-        # Single chunk — run directly
-        result = await agent.run(
-            f"Extract all data from this CV:\n\n{chunks[0]}"
-        )
-        raw_extraction = result.output
-    else:
-        # Multiple chunks — extract each, then merge
-        chunk_results: list[CVRawExtraction] = []
-        for chunk in chunks:
-            try:
-                result = await agent.run(
-                    f"Extract all data from this CV section:\n\n{chunk}"
-                )
-                chunk_results.append(result.output)
-            except ModelAPIError:
-                # Fatal: LLM provider error (rate limit, auth, quota) — abort
-                logger.error("cv_pipeline.llm_provider_error", exc_info=True)
-                raise
-            except Exception:
-                # Non-fatal: bad chunk extraction — skip and continue
-                logger.warning("cv_pipeline.chunk_extract.failed", exc_info=True)
-                continue
+    prompt_template = (
+        "Extract all data from this CV:\n\n{chunk}"
+        if len(chunks) == 1
+        else "Extract all data from this CV section:\n\n{chunk}"
+    )
 
-        raw_extraction = _merge_extractions(chunk_results)
+    _chunk_sem = asyncio.Semaphore(2)
+
+    async def _instrumented_chunk(chunk, idx, total):
+        _t0 = time.perf_counter()
+        logger.info(
+            "=== [START] Processing Chunk %d/%d | chars=%d, est_tokens=%d, file=%s ===",
+            idx, total, len(chunk), len(chunk) // 4, __file__,
+        )
+        try:
+            async with _chunk_sem:
+                _result = await agent.run(prompt_template.format(chunk=chunk))
+            _elapsed = time.perf_counter() - _t0
+            logger.info(
+                "=== [SUCCESS] Chunk %d/%d completed in %.2f seconds | file=%s ===",
+                idx, total, _elapsed, __file__,
+            )
+            return _result
+        except ModelAPIError as _e:
+            logger.error(
+                "=== [FAIL] Chunk %d/%d | type=ModelAPIError, error=%s, retries_exhausted=True(agent.retries=3), file=%s ===",
+                idx, total, str(_e), __file__,
+            )
+            raise
+        except Exception as _e:
+            logger.error(
+                "=== [FAIL] Chunk %d/%d | type=%s, error=%s, file=%s ===\n%s",
+                idx, total, type(_e).__name__, str(_e), __file__,
+                traceback.format_exc(),
+            )
+            raise
+
+    chunk_tasks = [
+        _instrumented_chunk(chunks[i], i + 1, len(chunks))
+        for i in range(len(chunks))
+    ]
+    logger.info(
+        "=== [GATE:concurrent_dispatch] [BEFORE] file=%s | dispatching %d tasks to asyncio.gather ===",
+        __file__, len(chunk_tasks),
+    )
+    chunk_outputs = await asyncio.gather(*chunk_tasks, return_exceptions=True)
+
+    chunk_results: list[CVRawExtraction] = []
+    for result in chunk_outputs:
+        if isinstance(result, ModelAPIError):
+            logger.error(
+                "=== [GATHER] ModelAPIError propagated | type=ModelAPIError, error=%s, file=%s ===",
+                str(result), __file__,
+            )
+            raise result
+        if isinstance(result, Exception):
+            logger.warning(
+                "=== [GATHER] Chunk exception | type=%s, error=%s, file=%s ===",
+                type(result).__name__, str(result), __file__,
+            )
+            continue
+        chunk_results.append(result.output)  # pyright: ignore[reportAttributeAccessIssue]
+
+    raw_extraction = _merge_extractions(chunk_results)
 
     logger.info(
         "cv_pipeline.agent.done",
