@@ -70,6 +70,14 @@ export const catalogBrowseFiltersSchema = paginationSchema.extend({
   categoryId: z.coerce.number().min(1).nullable().default(null),
   skill_id: z.coerce.number().min(1).nullable().default(null),
   training_type: z.string().nullable().default(null),
+  openNow: z.preprocess(
+    (val) => {
+      if (val === null || val === undefined) return true
+      if (val === "false") return false
+      return true
+    },
+    z.boolean(),
+  ),
   tab: z
     .enum(["browse", "enrollments"])
     .catch("browse")

@@ -48,6 +48,7 @@ class CollaboratorTrainingCatalogService:
         skill_id: int | None = None,
         training_type: str | None = None,
         search: str | None = None,
+        exclude_enrolled: bool = True,
     ) -> PaginatedResponse[CatalogBrowseItem]:
         query = (
             select(TrainingCatalog)
@@ -90,6 +91,14 @@ class CollaboratorTrainingCatalogService:
 
         if training_type:
             query = query.where(TrainingCatalog.training_type == training_type)
+
+        if exclude_enrolled:
+            already_enrolled_subq = (
+                select(TrainingEnrollment.training_catalog_id)
+                .where(TrainingEnrollment.collaborator_id == user_id)
+                .scalar_subquery()
+            )
+            query = query.where(TrainingCatalog.id.notin_(already_enrolled_subq))
 
         query = query.order_by(TrainingCatalog.created_at.desc())
 

@@ -36,6 +36,7 @@ export type CatalogBrowseParams = PaginationParams & {
   category_id?: number | null
   skill_id?: number | null
   training_type?: string | null
+  open_now?: boolean
 }
 
 export type MyEnrollmentParams = PaginationParams & {
