@@ -7,6 +7,8 @@ with ``NativeOutput`` for structured schema enforcement.
 
 from __future__ import annotations
 
+import httpx
+
 from pydantic_ai import Agent
 from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.output import NativeOutput
@@ -106,9 +108,14 @@ def create_cv_agent(
     Agent
         Configured agent that produces ``CVRawExtraction`` output.
     """
+    http_client = httpx.AsyncClient(timeout=httpx.Timeout(30.0, read=20.0))
     llm = OpenAIChatModel(
         model,
-        provider=OpenAIProvider(base_url=base_url, api_key=api_key),
+        provider=OpenAIProvider(
+            base_url=base_url,
+            api_key=api_key,
+            http_client=http_client,
+        ),
     )
 
     return Agent(

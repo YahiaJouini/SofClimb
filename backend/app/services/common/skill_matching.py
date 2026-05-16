@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import logging
 import re
+import time
 from dataclasses import dataclass
 
 from sqlalchemy import text
@@ -75,29 +76,60 @@ async def trigram_match_skills(
     if not extracted_names:
         return [], []
 
-    matched: list[MatchedSkill] = []
-    unmatched: list[str] = []
+    seen: set[str] = set()
+    unique_inputs: list[str] = []
+    original_map: dict[str, str] = {}
 
     for raw_name in extracted_names:
         normalised = normalise_skill_name(raw_name)
-        if not normalised:
-            continue
+        if normalised and normalised not in seen:
+            seen.add(normalised)
+            unique_inputs.append(normalised)
+            original_map[normalised] = raw_name
 
-        result = await db.execute(
-            text(
-                """
-                SELECT id, name, similarity(LOWER(name), :input) AS sim
-                FROM skills
-                WHERE similarity(LOWER(name), :input) > :threshold
-                ORDER BY sim DESC
-                LIMIT 1
-                """
-            ),
-            {"input": normalised, "threshold": threshold},
-        )
-        row = result.first()
+    if not unique_inputs:
+        return [], []
 
-        if row is not None:
+    _query_start = time.perf_counter()
+    logger.info(
+        "=== [GATE:trigram_query] [BEFORE] file=%s | unnest_params_size=%d, threshold=%.2f ===",
+        __file__, len(unique_inputs), threshold,
+    )
+    result = await db.execute(
+        text("""
+            SELECT input_skill, id, name, sim
+            FROM (
+                SELECT
+                    input_skill,
+                    s.id,
+                    s.name,
+                    similarity(LOWER(s.name), input_skill) AS sim,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY input_skill
+                        ORDER BY similarity(LOWER(s.name), input_skill) DESC
+                    ) AS rn
+                FROM unnest(:inputs::text[]) AS input_skill
+                LEFT JOIN skills s
+                    ON similarity(LOWER(s.name), input_skill) > :threshold
+            ) ranked
+            WHERE rn = 1
+            ORDER BY input_skill
+        """),
+        {"inputs": unique_inputs, "threshold": threshold},
+    )
+    _query_elapsed = time.perf_counter() - _query_start
+    _rows = result.fetchall()
+    logger.info(
+        "=== [GATE:trigram_query] [AFTER] file=%s | duration=%.3fs, rows_fetched=%d ===",
+        __file__, _query_elapsed, len(_rows),
+    )
+
+    matched: list[MatchedSkill] = []
+    unmatched: list[str] = []
+
+    for row in _rows:
+        raw_name = original_map[row.input_skill]
+        if row.id is not None:
             matched.append(
                 MatchedSkill(
                     skill_id=row.id,
