@@ -31,6 +31,7 @@ from seeders.profiles import seed_profiles  # noqa: E402
 from seeders.projects import seed_projects  # noqa: E402
 from seeders.trainings import seed_trainings_and_bridge  # noqa: E402
 
+
 async def clear_database(session):
     print("Clearing database completely (TRUNCATE CASCADE)...")
     tables = [
@@ -59,13 +60,14 @@ async def clear_database(session):
         "otps",
         "users",
         "departments",
-        "positions"
+        "positions",
     ]
     # We use TRUNCATE CASCADE for a definitive wipe
     truncate_query = f"TRUNCATE TABLE {', '.join(tables)} CASCADE;"
     await session.execute(text(truncate_query))
     await session.commit()
     print("Database cleared completely.")
+
 
 async def seed_all():
     print("═══════════════════════════════════════════")
@@ -81,21 +83,21 @@ async def seed_all():
             await seed_users(session)
             await session.commit()
 
-            # 3. Taxonomy
-            skill_map = await seed_taxonomy(session)
-            await session.commit()
-
-            # 4. Profiles
-            await seed_profiles(session, skill_map)
-            await session.commit()
-
-            # 5. Projects & Assignments
-            k8s_role_id = await seed_projects(session, skill_map)
-            await session.commit()
-
-            # 6. Trainings & Bridge (Applications/Enrollments)
-            await seed_trainings_and_bridge(session, skill_map, k8s_role_id)
-            await session.commit()
+            # # 3. Taxonomy
+            # skill_map = await seed_taxonomy(session)
+            # await session.commit()
+            #
+            # # 4. Profiles
+            # await seed_profiles(session, skill_map)
+            # await session.commit()
+            #
+            # # 5. Projects & Assignments
+            # k8s_role_id = await seed_projects(session, skill_map)
+            # await session.commit()
+            #
+            # # 6. Trainings & Bridge (Applications/Enrollments)
+            # await seed_trainings_and_bridge(session, skill_map, k8s_role_id)
+            # await session.commit()
 
             print("\n═══════════════════════════════════════════")
             print("      ALL SEEDERS COMPLETED SUCCESSFULLY")
@@ -119,10 +121,12 @@ async def seed_all():
             await session.rollback()
             print(f"\nFATAL ERROR DURING SEEDING: {e}")
             import traceback
+
             traceback.print_exc()
             sys.exit(1)
         finally:
             await engine.dispose()
+
 
 if __name__ == "__main__":
     asyncio.run(seed_all())

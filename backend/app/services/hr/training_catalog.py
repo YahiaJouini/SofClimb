@@ -18,7 +18,7 @@ from app.core.exceptions import (
 )
 from app.database.models.category import Category
 from app.database.models.collaborator import Collaborator, CollaboratorSkill
-from app.database.models.enum import EnrollmentStatus, NotificationType
+from app.database.models.enum import EnrollmentStatus, NotificationType, SkillOrigin
 from app.database.models.skill import Skill
 from app.database.models.training_catalog import TrainingCatalog, TrainingCatalogSkill
 from app.database.models.training_enrollment import TrainingEnrollment
@@ -386,17 +386,23 @@ class TrainingCatalogManagementService:
                 for ts in training_skills:
                     existing = existing_skills.get(ts.skill_id)
                     if existing is None:
-                        # INSERT: collaborator doesn't have this skill yet
+                        # INSERT: collaborator doesn't have this skill yet.
+                        # Training-granted skills are auto-verified — the company provided the training.
                         self.db.add(
                             CollaboratorSkill(
                                 collaborator_id=collaborator_id,
                                 skill_id=ts.skill_id,
                                 proficiency_level=ts.proficiency_granted,
+                                origin=SkillOrigin.TRAINING_COMPLETION,
+                                is_verified=True,
                             )
                         )
                     elif ts.proficiency_granted > existing.proficiency_level:
-                        # UPDATE: only if granted level is strictly greater
+                        # UPDATE: only if granted level is strictly greater.
+                        # Also mark as verified and update origin to reflect the training source.
                         existing.proficiency_level = ts.proficiency_granted
+                        existing.origin = SkillOrigin.TRAINING_COMPLETION
+                        existing.is_verified = True
 
         elif payload.action == "REJECT":
             if not payload.rejection_reason:

@@ -18,6 +18,7 @@ class CollaboratorSkillOut(BaseModel):
     category: CategoryOut
     proficiency_level: int
     origin: SkillOrigin
+    is_verified: bool
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -38,4 +39,10 @@ class RemoveSkillsRequest(BaseModel):
 
 class UpdateProficiencyRequest(BaseModel):
     proficiency_level: int = Field(ge=1, le=5)
+
+
+class VerifySkillRequest(BaseModel):
+    """Idempotent payload for HR to set the exact verification state of a skill."""
+
+    is_verified: bool
 

@@ -30,7 +30,7 @@ export function CollaboratorSelect({
       onSearchChange={setQuery}
       getOptionValue={(c) => c.id}
       placeholder="Search by name or email…"
-      className="h-auto py-2"
+      className="h-11"
       renderSelected={(c) => (
         <div className="flex items-center gap-2.5 text-left">
           <UserAvatar

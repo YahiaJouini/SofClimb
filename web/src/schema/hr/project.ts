@@ -8,7 +8,6 @@ export const ProjectSchema = z.object({
   lead_id: z
     .string()
     .min(1, "A project lead is required")
-    .uuid("Invalid lead ID"),
 })
 
 export type ProjectType = z.infer<typeof ProjectSchema>

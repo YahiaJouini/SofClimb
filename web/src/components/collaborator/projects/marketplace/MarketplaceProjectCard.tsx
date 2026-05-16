@@ -25,13 +25,17 @@ export function MarketplaceProjectCard({ project, onClick }: Props) {
     return `${start} – ${dateFormatter.format(new Date(project.end_date))}`
   }, [project.start_date, project.end_date])
 
-  const fitScore = project.total_skills_count > 0
-    ? Math.round(
-        ((project.total_skills_count - project.missing_skills.length) /
-          project.total_skills_count) *
-          100
-      )
-    : 100
+  // Fit score is based exclusively on verified skills.
+  // missing_skills = truly absent; unverified_skill_count = owned but not verified.
+  const verifiedMatchCount =
+    project.total_skills_count -
+    project.missing_skills.length -
+    project.unverified_skill_count
+
+  const fitScore =
+    project.total_skills_count > 0
+      ? Math.round((verifiedMatchCount / project.total_skills_count) * 100)
+      : 100
 
   const handleClick = () => {
     if (onClick) {
@@ -86,6 +90,15 @@ export function MarketplaceProjectCard({ project, onClick }: Props) {
           <span className="font-semibold text-foreground">{fitScore}%</span>
         </div>
         <Progress value={fitScore} className="h-1.5 bg-muted/50" />
+
+        {/* Unverified skills warning */}
+        {project.unverified_skill_count > 0 && (
+          <p className="text-[11px] font-medium text-warning">
+            {project.unverified_skill_count} unverified skill
+            {project.unverified_skill_count > 1 ? "s" : ""} not counted toward
+            this score.
+          </p>
+        )}
 
         {/* Missing Skills */}
         {project.missing_skills?.length > 0 && (

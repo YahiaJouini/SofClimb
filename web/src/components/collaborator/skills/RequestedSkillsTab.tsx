@@ -80,7 +80,7 @@ export function RequestedSkillsTab({
   })
   const { mutateAsync: createRequest, isPending: isCreating } =
     useCreateSkillRequest()
-  const { mutateAsync: cancelRequest, isPending: isCanceling } =
+  const { mutateAsync: cancelRequest } =
     useCancelSkillRequest()
 
   const form = useForm<CollaboratorSkillRequestFormValues>({

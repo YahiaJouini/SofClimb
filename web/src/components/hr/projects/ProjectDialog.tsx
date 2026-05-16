@@ -126,7 +126,7 @@ export function ProjectDialog(
           })}
           className="flex flex-col gap-6"
         >
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 ">
             <FormField
               control={form.control}
               name="name"
@@ -142,27 +142,23 @@ export function ProjectDialog(
             />
 
             <FormField
-              control={form.control}
-              name="lead_id"
-              render={() => (
-                <FormItem className="flex flex-col gap-1.5 space-y-0">
-                  <FormLabel>Project Lead *</FormLabel>
-                  <FormControl>
-                    <CollaboratorSelect
-                      value={selectedLead}
-                      onChange={(collab) => {
-                        setSelectedLead(collab)
-                        form.setValue("lead_id", collab?.id ?? "", {
-                          shouldDirty: true,
-                          shouldTouch: true,
-                          shouldValidate: true,
-                        })
-                      }}
+                control={form.control}
+                name="lead_id"
+                render={({ field }) => (        
+                    <FormItem className="flex flex-col gap-1.5 space-y-0">
+                    <FormLabel>Project Lead *</FormLabel>
+                    <FormControl>
+                        <CollaboratorSelect
+                        value={selectedLead}
+                        onChange={(collab) => {
+                            setSelectedLead(collab)
+                            field.onChange(collab?.id ?? "")    
+                        }}
                     />
-                  </FormControl>
-                  <FormMessage />
+                </FormControl>
+                <FormMessage />
                 </FormItem>
-              )}
+            )}
             />
           </div>
 
