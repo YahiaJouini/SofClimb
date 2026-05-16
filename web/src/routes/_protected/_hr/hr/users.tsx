@@ -1,11 +1,13 @@
 import { talentPoolFiltersSchema } from "@/schema/filters"
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { Profile2User } from "iconsax-react"
-import { useCallback } from "react"
+import { useCallback, useState } from "react"
 
 import { PageHeader } from "@/components/global/PageHeader"
 import { UsersContent } from "@/components/hr/users/UsersContent"
+import { VerifySkillsDialog } from "@/components/hr/users/VerifySkillsDialog"
 import { CollaboratorPreviewDialog, useCollaboratorPreview } from "@/components/global/CollaboratorPreviewDialog"
+import { useVerifySkill } from "@/hooks/mutations/hr/useHrCollaboratorMutations"
 import type { TalentPoolFiltersType } from "@/schema/filters"
 import type { TalentPoolItem } from "@/types/hr/talent-pool"
 
@@ -19,6 +21,8 @@ function HRTalentPoolPage() {
   const search = Route.useSearch()
   const navigate = useNavigate()
   const preview = useCollaboratorPreview()
+
+  const [verifyTarget, setVerifyTarget] = useState<TalentPoolItem | null>(null)
 
   const updateSearch = useCallback(
     (patch: Partial<TalentPoolFiltersType>) => {
@@ -36,9 +40,23 @@ function HRTalentPoolPage() {
 
   const handleVerifySkills = useCallback(
     (item: TalentPoolItem) => {
-      navigate({ to: `/hr/profiles/${item.id}` })
+      setVerifyTarget(item)
     },
-    [navigate],
+    [],
+  )
+
+  const { mutateAsync: verifySkill } = useVerifySkill()
+
+  const handleVerifySkill = useCallback(
+    async (skillId: number, currentState: boolean) => {
+      if (!verifyTarget) return
+      await verifySkill({
+        collaboratorId: verifyTarget.id,
+        skillId,
+        isVerified: !currentState,
+      })
+    },
+    [verifySkill, verifyTarget],
   )
 
   return (
@@ -65,6 +83,13 @@ function HRTalentPoolPage() {
       />
 
       <CollaboratorPreviewDialog {...preview.previewDialogProps} />
+
+      <VerifySkillsDialog
+        collaboratorId={verifyTarget?.id ?? null}
+        open={verifyTarget !== null}
+        onOpenChange={(open) => !open && setVerifyTarget(null)}
+        onVerifySkill={handleVerifySkill}
+      />
     </div>
   )
 }
