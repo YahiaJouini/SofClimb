@@ -20,6 +20,8 @@ from __future__ import annotations
 import logging
 from typing import Sequence
 
+import httpx
+
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent
 from pydantic_ai.models.openai import OpenAIChatModel
@@ -121,9 +123,14 @@ async def _llm_fuzzy_match(
     canonical_names = [name for _, name in canonical_skills]
     canonical_lookup = {name.lower(): skill_id for skill_id, name in canonical_skills}
 
+    http_client = httpx.AsyncClient(timeout=httpx.Timeout(30.0, read=20.0))
     llm = OpenAIChatModel(
         model,
-        provider=OpenAIProvider(base_url=base_url, api_key=api_key),
+        provider=OpenAIProvider(
+            base_url=base_url,
+            api_key=api_key,
+            http_client=http_client,
+        ),
     )
 
     agent: Agent[None, _LLMSkillMatchResult] = Agent(
@@ -203,6 +210,10 @@ async def map_skills(
     tuple
         ``(mapped_skills, unmapped_skills)``
     """
+    logger.info(
+        "=== [GATE:map_skills] [BEFORE] file=%s | raw_skills_count=%d ===",
+        __file__, len(extracted_skills),
+    )
     # Deduplicate extracted names (case-insensitive, preserve first casing)
     seen: set[str] = set()
     unique_skills: list[str] = []
@@ -213,14 +224,31 @@ async def map_skills(
             unique_skills.append(s.strip())
 
     # Pass 1: Trigram
+    logger.info(
+        "=== [GATE:trigram_match] [BEFORE] file=%s | unique_skills_to_match=%d ===",
+        __file__, len(unique_skills),
+    )
     trigram_matched, remaining = await _trigram_match(unique_skills, db)
+    logger.info(
+        "=== [GATE:trigram_match] [AFTER] file=%s | matched=%d, remaining=%d ===",
+        __file__, len(trigram_matched), len(remaining),
+    )
 
     if not remaining:
         return _deduplicate_mapped(trigram_matched), []
 
     # Load full canonical list for LLM pass
+    logger.info(
+        "=== [GATE:canonical_query] [BEFORE] file=%s | query=SELECT id, name FROM skills ===",
+        __file__,
+    )
     result = await db.execute(text("SELECT id, name FROM skills ORDER BY name"))
-    canonical_skills = [(row.id, row.name) for row in result.fetchall()]
+    _canonical_rows = result.fetchall()
+    logger.info(
+        "=== [GATE:canonical_query] [AFTER] file=%s | rows_fetched=%d ===",
+        __file__, len(_canonical_rows),
+    )
+    canonical_skills = [(row.id, row.name) for row in _canonical_rows]
 
     # Pass 2: LLM fuzzy
     llm_matched, unmapped = await _llm_fuzzy_match(
