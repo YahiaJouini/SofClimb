@@ -754,6 +754,7 @@
 | category_id | query | any | False |
 | skill_id | query | any | False |
 | training_type | query | any | False |
+| open_now | query | boolean | False |
 | page | query | integer | False |
 | size | query | integer | False |
 | Authorization | header | any | False |
@@ -1321,6 +1322,26 @@
 
 ---
 
+## GET `/api/v1/hr/collaborators/talent-pool`
+**Summary:** List Talent Pool (HR Users Dashboard)
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| search | query | any | False |
+| department_id | query | any | False |
+| job_position_id | query | any | False |
+| sort_by | query | any | False |
+| sort_order | query | any | False |
+| page | query | integer | False |
+| size | query | integer | False |
+| Authorization | header | any | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
 ## GET `/api/v1/hr/collaborators/{collaborator_id}`
 **Summary:** Get Collaborator Profile
 
@@ -1328,6 +1349,23 @@
 | --- | --- | --- | --- |
 | collaborator_id | path | string | True |
 | Authorization | header | any | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## PATCH `/api/v1/hr/collaborators/{collaborator_id}/skills/{skill_id}/verify`
+**Summary:** Set Skill Verification State
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| collaborator_id | path | string | True |
+| skill_id | path | integer | True |
+| Authorization | header | any | False |
+
+**Request Body (application/json):** `VerifySkillRequest`
 
 **Responses:**
 - `200`: Successful Response
@@ -1591,6 +1629,22 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | catalog_id | path | string | True |
+| Authorization | header | any | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/hr/training-catalog/{catalog_id}/enrollments`
+**Summary:** List Catalog Enrollments
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| catalog_id | path | string | True |
+| page | query | integer | False |
+| size | query | integer | False |
 | Authorization | header | any | False |
 
 **Responses:**

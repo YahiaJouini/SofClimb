@@ -53,6 +53,7 @@
 | skill_id | INTEGER | False | False | skills.id |
 | proficiency_level | INTEGER | False | False |  |
 | origin | Enum(SkillOrigin) | False | False |  |
+| is_verified | BOOLEAN | False | False |  |
 | created_at | TIMESTAMP | False | False |  |
 
 ## collaborators
@@ -329,7 +330,7 @@ Reference these values for all status-based logic and frontend selects.
 `SKILL_MISMATCH`, `CAPACITY_ISSUE`, `PROFILE_INCOMPLETE`, `POSITION_FILLED`, `OTHER`
 
 ### SkillOrigin
-`MANUAL`, `CV_EXTRACTION`, `AI_RECOMMENDATION`, `REQUESTED`
+`MANUAL`, `CV_EXTRACTION`, `AI_RECOMMENDATION`, `REQUESTED`, `TRAINING_COMPLETION`
 
 ### SkillRequestStatus
 `PENDING`, `APPROVED`, `REJECTED`
