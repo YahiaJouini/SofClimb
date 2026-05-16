@@ -10,17 +10,28 @@ import {
   User,
   Book1,
   Teacher,
+  ShieldTick,
+  ShieldSlash,
 } from "iconsax-react"
 import { UserAvatar } from "@/components/global/UserAvatar"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useProfileFull } from "@/hooks/query/useProfile"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 type Props = {
   collaboratorId: string
+  /** When provided (HR view), renders a Verify/Unverify button next to each skill. */
+  onVerifySkill?: (skillId: number, currentState: boolean) => Promise<void>
 }
 
-export function CollaboratorProfilePage({ collaboratorId }: Props) {
+export function CollaboratorProfilePage({ collaboratorId, onVerifySkill }: Props) {
   const { data: profile, isLoading, isError } = useProfileFull(collaboratorId)
 
   if (isLoading) {
@@ -154,16 +165,94 @@ export function CollaboratorProfilePage({ collaboratorId }: Props) {
             <SectionCard icon={Award} title="Skills & Proficiency">
               <div className="flex flex-wrap gap-2">
                 {profile.skills.map((skill) => (
-                  <Badge
-                    key={skill.id}
-                    variant="secondary"
-                    className="bg-primary/5 hover:bg-primary/10 border-primary/10 text-primary px-3 py-1.5 text-sm transition-all"
-                  >
-                    {skill.name}
-                    <span className="text-primary/60 ml-1.5 text-xs">
-                      Lvl {skill.proficiency_level}
-                    </span>
-                  </Badge>
+                  <div key={skill.id} className="flex items-center gap-1">
+                    <Badge
+                      variant="secondary"
+                      className="bg-primary/5 hover:bg-primary/10 border-primary/10 text-primary px-3 py-1.5 text-sm transition-all"
+                    >
+                      {/* Verification shield indicator */}
+                      <TooltipProvider>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <span className="mr-1.5 inline-flex shrink-0 items-center">
+                              {skill.is_verified ? (
+                                <ShieldTick
+                                  size="14"
+                                  variant="Bold"
+                                  color="currentColor"
+                                  className="text-success"
+                                />
+                              ) : (
+                                <ShieldSlash
+                                  size="14"
+                                  variant="Bold"
+                                  color="currentColor"
+                                  className="text-muted-foreground"
+                                />
+                              )}
+                            </span>
+                          </TooltipTrigger>
+                          <TooltipContent>
+                            <p className="text-xs">
+                              {skill.is_verified
+                                ? "Verified — counts toward match score"
+                                : "Unverified — excluded from match score"}
+                            </p>
+                          </TooltipContent>
+                        </Tooltip>
+                      </TooltipProvider>
+                      {skill.name}
+                      <span className="text-primary/60 ml-1.5 text-xs">
+                        Lvl {skill.proficiency_level}
+                      </span>
+                    </Badge>
+
+                    {/* HR-only: Verify / Unverify action button */}
+                    {onVerifySkill && (
+                      <TooltipProvider>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className={`h-7 w-7 shrink-0 rounded-md transition-colors ${
+                                skill.is_verified
+                                  ? "text-success hover:bg-destructive/10 hover:text-destructive"
+                                  : "text-muted-foreground hover:bg-success/10 hover:text-success"
+                              }`}
+                              onClick={() =>
+                                onVerifySkill(skill.id, skill.is_verified)
+                              }
+                            >
+                              <span className="sr-only">
+                                {skill.is_verified ? "Unverify skill" : "Verify skill"}
+                              </span>
+                              {skill.is_verified ? (
+                                <ShieldSlash
+                                  size="15"
+                                  variant="Bold"
+                                  color="currentColor"
+                                />
+                              ) : (
+                                <ShieldTick
+                                  size="15"
+                                  variant="Bold"
+                                  color="currentColor"
+                                />
+                              )}
+                            </Button>
+                          </TooltipTrigger>
+                          <TooltipContent>
+                            <p className="text-xs">
+                              {skill.is_verified
+                                ? "Click to mark as unverified"
+                                : "Click to verify this skill"}
+                            </p>
+                          </TooltipContent>
+                        </Tooltip>
+                      </TooltipProvider>
+                    )}
+                  </div>
                 ))}
               </div>
             </SectionCard>

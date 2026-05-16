@@ -10,6 +10,7 @@ export type CollaboratorSkill = Pick<Skill, "id" | "slug" | "name"> & {
   category: SkillCategory
   proficiency_level: number
   origin: SkillOrigin
+  is_verified: boolean
 }
 
 export type AddSkillsPayload = {
@@ -18,4 +19,8 @@ export type AddSkillsPayload = {
 
 export type UpdateProficiencyPayload = {
   proficiency_level: number
+}
+
+export type VerifySkillPayload = {
+  is_verified: boolean
 }

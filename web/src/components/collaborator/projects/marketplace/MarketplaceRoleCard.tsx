@@ -135,6 +135,16 @@ export function MarketplaceRoleCard({
               />
             </div>
 
+            {/* Unverified skills notice */}
+            {role.unverified_skill_count > 0 && (
+              <p className="mb-2 text-[11px] font-medium text-warning">
+                You have {role.unverified_skill_count} unverified skill
+                {role.unverified_skill_count > 1 ? "s" : ""} that{" "}
+                {role.unverified_skill_count > 1 ? "are" : "is"} not counting
+                toward your score.
+              </p>
+            )}
+
             <div className="flex flex-wrap gap-2">
               {role.skills.map((skill) => (
                 <Badge

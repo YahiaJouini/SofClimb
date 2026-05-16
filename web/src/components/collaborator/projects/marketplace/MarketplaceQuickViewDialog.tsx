@@ -1,23 +1,22 @@
-import { useRef } from "react"
 import { BaseDialog } from "@/components/global/BaseDialog"
-import { useMarketplaceProject } from "@/hooks/query/collaborator/useMarketplace"
-import { useApplyToRole } from "@/hooks/mutations/collaborator/useApplicationMutations"
-import { Skeleton } from "@/components/ui/skeleton"
+import { UserAvatar } from "@/components/global/UserAvatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import {
-  Calendar,
-  Profile2User,
-  ExportSquare,
-  ShieldTick,
-  Briefcase,
-} from "iconsax-react"
-import { Link } from "@tanstack/react-router"
-import type { UUID } from "@/types/global"
-import { MarketplaceRoleCard } from "./MarketplaceRoleCard"
-import { UserAvatar } from "@/components/global/UserAvatar"
-import { toast } from "react-hot-toast"
+import { Skeleton } from "@/components/ui/skeleton"
+import { useApplyToRole } from "@/hooks/mutations/collaborator/useApplicationMutations"
+import { useMarketplaceProject } from "@/hooks/query/collaborator/useMarketplace"
 import type { BaseDialogProps } from "@/types/dialog"
+import type { UUID } from "@/types/global"
+import { Link } from "@tanstack/react-router"
+import {
+    Briefcase,
+    Calendar,
+    ExportSquare,
+    Profile2User,
+    ShieldTick,
+} from "iconsax-react"
+import { useRef } from "react"
+import { MarketplaceRoleCard } from "./MarketplaceRoleCard"
 
 type Props = {
   projectId: UUID | null
@@ -41,18 +40,7 @@ export function MarketplaceQuickViewDialog({
   const renderProject = project || cachedProject.current
 
   const handleApply = async (roleId: number) => {
-    const toastId = toast.loading("Submitting application...")
-    try {
       await applyToRole(roleId)
-      toast.success("Application submitted successfully!", { id: toastId })
-    } catch (err: any) {
-      toast.error(
-        err?.response?.data?.message ?? "Failed to submit application",
-        {
-          id: toastId,
-        },
-      )
-    }
   }
 
   return (

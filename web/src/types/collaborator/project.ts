@@ -30,6 +30,7 @@ export type MarketplaceRole = {
   end_date: ISODateString | null
   match_count: number
   has_applied: boolean
+  unverified_skill_count: number
 }
 
 export type MarketplaceProject = {
@@ -44,6 +45,7 @@ export type MarketplaceProject = {
   is_lead: boolean
   total_skills_count: number
   missing_skills: SkillTiny[]
+  unverified_skill_count: number
   created_at: ISODateTimeString
 }
 

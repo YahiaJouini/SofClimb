@@ -6,6 +6,9 @@ import {
   DocumentText,
   Magicpen,
   MessageQuestion,
+  Teacher,
+  ShieldTick,
+  ShieldSlash,
 } from "iconsax-react"
 
 import { Button } from "@/components/ui/button"
@@ -66,6 +69,11 @@ const ORIGIN_CONFIG: Record<
     icon: MessageQuestion,
     label: "Requested from HR",
     color: "text-amber-600 dark:text-amber-400",
+  },
+  TRAINING_COMPLETION: {
+    icon: Teacher,
+    label: "Training Completed",
+    color: "text-emerald-600 dark:text-emerald-400",
   },
 }
 
@@ -167,6 +175,44 @@ export const getMySkillsColumns = (
           >
             {label}
           </span>
+        </TableCell>
+      )
+    },
+  },
+  {
+    id: "is_verified",
+    header: "Status",
+    cell: ({ row }) => {
+      const verified = row.original.is_verified
+      return (
+        <TableCell>
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium ${
+                    verified
+                      ? "bg-success/10 text-success"
+                      : "bg-muted text-muted-foreground"
+                  }`}
+                >
+                  {verified ? (
+                    <ShieldTick size="14" variant="Bold" color="currentColor" />
+                  ) : (
+                    <ShieldSlash size="14" variant="Bold" color="currentColor" />
+                  )}
+                  {verified ? "Verified" : "Unverified"}
+                </span>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p className="text-xs">
+                  {verified
+                    ? "This skill is verified and counts toward your match score."
+                    : "Unverified — not counted in your match score until an HR reviewer approves it."}
+                </p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
         </TableCell>
       )
     },

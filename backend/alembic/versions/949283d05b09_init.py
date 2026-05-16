@@ -1,8 +1,8 @@
 """init
 
-Revision ID: 61b88d9b73d7
+Revision ID: 949283d05b09
 Revises: 
-Create Date: 2026-05-16 10:49:52.830022
+Create Date: 2026-05-16 17:17:50.031825
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '61b88d9b73d7'
+revision: str = '949283d05b09'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -155,7 +155,8 @@ def upgrade() -> None:
     sa.Column('collaborator_id', sa.UUID(), nullable=False),
     sa.Column('skill_id', sa.Integer(), nullable=False),
     sa.Column('proficiency_level', sa.Integer(), nullable=False),
-    sa.Column('origin', sa.Enum('MANUAL', 'CV_EXTRACTION', 'AI_RECOMMENDATION', 'REQUESTED', name='skillorigin'), server_default='MANUAL', nullable=False),
+    sa.Column('origin', sa.Enum('MANUAL', 'CV_EXTRACTION', 'AI_RECOMMENDATION', 'REQUESTED', 'TRAINING_COMPLETION', name='skillorigin'), server_default='MANUAL', nullable=False),
+    sa.Column('is_verified', sa.Boolean(), server_default='FALSE', nullable=False),
     sa.Column('created_at', sa.TIMESTAMP(timezone=True), server_default=sa.text('now()'), nullable=False),
     sa.CheckConstraint('proficiency_level >= 1 AND proficiency_level <= 5', name='ck_collaborator_skills_proficiency_level_range'),
     sa.ForeignKeyConstraint(['collaborator_id'], ['collaborators.id'], ),
