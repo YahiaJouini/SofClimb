@@ -75,6 +75,22 @@ async def delete_catalog(
     return ResponseSchema[None](data=None, message="Training catalog item deleted")
 
 
+# ── Enrollment listing for a catalog item ──────────────────────
+
+
+@router.get(
+    "/{catalog_id}/enrollments",
+    response_model=ResponseSchema[PaginatedResponse[EnrollmentOut]],
+)
+async def list_catalog_enrollments(
+    catalog_id: str,
+    params: Params = Depends(),
+    service: TrainingCatalogManagementService = Depends(get_service),
+):
+    result = await service.list_catalog_enrollments(catalog_id, params)
+    return ResponseSchema(data=result, message="Enrollments retrieved")
+
+
 # ── Verification endpoints ───────────────────────────────────
 
 

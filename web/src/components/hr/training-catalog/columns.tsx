@@ -1,5 +1,5 @@
 import type { ColumnDef } from "@tanstack/react-table"
-import { Edit2, Trash } from "iconsax-react"
+import { Edit2, Trash, Profile2User } from "iconsax-react"
 import { ExportSquare } from "iconsax-react"
 
 import { Badge } from "@/components/ui/badge"
@@ -14,6 +14,7 @@ import type { TrainingCatalogItem } from "@/types/hr/training-catalog"
 export function getTrainingCatalogColumns(
   onEdit: (item: TrainingCatalogItem) => void,
   onDelete: (id: TrainingCatalogItem["id"]) => void,
+  onViewEnrollments?: (item: TrainingCatalogItem) => void,
 ): ColumnDef<TrainingCatalogItem>[] {
   return [
     {
@@ -111,14 +112,25 @@ export function getTrainingCatalogColumns(
             size="icon"
             className="h-8 w-8"
             onClick={() => onEdit(row.original)}
+            title="Edit training"
           >
             <Edit2 size="16" variant="Outline" color="currentColor" />
           </Button>
           <Button
             variant="ghost"
             size="icon"
+            className="h-8 w-8"
+            onClick={() => onViewEnrollments?.(row.original)}
+            title="View enrolled collaborators"
+          >
+            <Profile2User size="16" variant="Outline" color="currentColor" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
             className="text-destructive h-8 w-8"
             onClick={() => onDelete(row.original.id)}
+            title="Delete training"
           >
             <Trash size="16" variant="Outline" color="currentColor" />
           </Button>

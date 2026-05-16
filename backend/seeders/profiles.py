@@ -82,10 +82,11 @@ async def seed_profiles(session: AsyncSession, skill_map: dict[str, int]):
         session.add(att)
 
     # Skills for Karim (Note: Kubernetes at Level 2 for the gap scenario)
+    # Core competences verified by HR; Kubernetes deliberately unverified (gap still open)
     karim_skills = [
-        CollaboratorSkill(collaborator_id=COLLAB_KARIM_ID, skill_id=skill_map["React"], proficiency_level=5),
-        CollaboratorSkill(collaborator_id=COLLAB_KARIM_ID, skill_id=skill_map["TypeScript"], proficiency_level=5),
-        CollaboratorSkill(collaborator_id=COLLAB_KARIM_ID, skill_id=skill_map["Node.js"], proficiency_level=5),
+        CollaboratorSkill(collaborator_id=COLLAB_KARIM_ID, skill_id=skill_map["React"], proficiency_level=5, is_verified=True),
+        CollaboratorSkill(collaborator_id=COLLAB_KARIM_ID, skill_id=skill_map["TypeScript"], proficiency_level=5, is_verified=True),
+        CollaboratorSkill(collaborator_id=COLLAB_KARIM_ID, skill_id=skill_map["Node.js"], proficiency_level=5, is_verified=True),
         CollaboratorSkill(collaborator_id=COLLAB_KARIM_ID, skill_id=skill_map["PostgreSQL"], proficiency_level=4),
         CollaboratorSkill(collaborator_id=COLLAB_KARIM_ID, skill_id=skill_map["Docker"], proficiency_level=3),
         CollaboratorSkill(collaborator_id=COLLAB_KARIM_ID, skill_id=skill_map["Kubernetes"], proficiency_level=2),
@@ -133,11 +134,11 @@ async def seed_profiles(session: AsyncSession, skill_map: dict[str, int]):
     )
     session.add(ines_exp)
 
-    # Skills for Ines
+    # Skills for Ines — core ML stack verified by HR; K8s unverified (secondary skill)
     ines_skills = [
-        CollaboratorSkill(collaborator_id=COLLAB_INES_ID, skill_id=skill_map["Python"], proficiency_level=5),
-        CollaboratorSkill(collaborator_id=COLLAB_INES_ID, skill_id=skill_map["PyTorch"], proficiency_level=5),
-        CollaboratorSkill(collaborator_id=COLLAB_INES_ID, skill_id=skill_map["TensorFlow"], proficiency_level=4),
+        CollaboratorSkill(collaborator_id=COLLAB_INES_ID, skill_id=skill_map["Python"], proficiency_level=5, is_verified=True),
+        CollaboratorSkill(collaborator_id=COLLAB_INES_ID, skill_id=skill_map["PyTorch"], proficiency_level=5, is_verified=True),
+        CollaboratorSkill(collaborator_id=COLLAB_INES_ID, skill_id=skill_map["TensorFlow"], proficiency_level=4, is_verified=True),
         CollaboratorSkill(collaborator_id=COLLAB_INES_ID, skill_id=skill_map["Scikit-learn"], proficiency_level=4),
         CollaboratorSkill(collaborator_id=COLLAB_INES_ID, skill_id=skill_map["Kubernetes"], proficiency_level=3),
     ]
@@ -198,9 +199,9 @@ async def seed_profiles(session: AsyncSession, skill_map: dict[str, int]):
     session.add(youssef_exp)
 
     youssef_skills = [
-        CollaboratorSkill(collaborator_id=COLLAB_YOUSSEF_ID, skill_id=skill_map["Kubernetes"], proficiency_level=5),
-        CollaboratorSkill(collaborator_id=COLLAB_YOUSSEF_ID, skill_id=skill_map["Docker"], proficiency_level=5),
-        CollaboratorSkill(collaborator_id=COLLAB_YOUSSEF_ID, skill_id=skill_map["AWS"], proficiency_level=4),
+        CollaboratorSkill(collaborator_id=COLLAB_YOUSSEF_ID, skill_id=skill_map["Kubernetes"], proficiency_level=5, is_verified=True),
+        CollaboratorSkill(collaborator_id=COLLAB_YOUSSEF_ID, skill_id=skill_map["Docker"], proficiency_level=5, is_verified=True),
+        CollaboratorSkill(collaborator_id=COLLAB_YOUSSEF_ID, skill_id=skill_map["AWS"], proficiency_level=4, is_verified=True),
         CollaboratorSkill(collaborator_id=COLLAB_YOUSSEF_ID, skill_id=skill_map["Python"], proficiency_level=3),
     ]
     for ks in youssef_skills:

@@ -4,11 +4,17 @@ import type { ApiResponse, Paginated, QueryKeyFactory } from "@/types/global"
 import type { CollaboratorTiny } from "@/types/collaborator"
 import type { ProfileFull } from "@/types/profile"
 import type { CollaboratorSkill, VerifySkillPayload } from "@/types/collaborator/collaborator-skill"
+import type { TalentPoolItem, TalentPoolListParams } from "@/types/hr/talent-pool"
 
 export const collaboratorKeys: QueryKeyFactory<string> = {
   all: ["collaborators"],
   list: (params) => [...collaboratorKeys.all, "list", params ?? {}],
   detail: (id) => [...collaboratorKeys.all, id, "detail"],
+}
+
+export const talentPoolKeys = {
+  all: ["talent-pool"] as const,
+  list: (params?: unknown) => [...talentPoolKeys.all, "list", params] as const,
 }
 
 export async function getCollaborators(params: {
@@ -35,6 +41,16 @@ export async function getCollaboratorProfile(
  * Idempotent skill verification.
  * Sets is_verified to the exact value in the payload — safe to retry on network failure.
  */
+export async function getTalentPool(
+  params: TalentPoolListParams,
+): Promise<Paginated<TalentPoolItem>> {
+  const { data } = await apiClient.get<ApiResponse<Paginated<TalentPoolItem>>>(
+    "/hr/collaborators/talent-pool",
+    { params },
+  )
+  return extractData(data)
+}
+
 export async function verifyCollaboratorSkill(
   collaboratorId: string,
   skillId: number,

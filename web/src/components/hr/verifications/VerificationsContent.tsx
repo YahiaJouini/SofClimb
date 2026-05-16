@@ -16,6 +16,7 @@ type Props = {
   onSearchChange: (search: string | null) => void
   onApprove: (enrollment: EnrollmentOut) => void
   onReject: (enrollment: EnrollmentOut) => void
+  onViewAttachments?: (enrollment: EnrollmentOut) => void
   isReviewing?: boolean
   toolbarSlot?: React.ReactNode
 }
@@ -28,6 +29,7 @@ export function VerificationsContent({
   onApprove,
   onReject,
   isReviewing: _isReviewing,
+  onViewAttachments,
   toolbarSlot,
 }: Props) {
   const { data, isFetching, isError } = usePendingVerifications({
@@ -38,8 +40,8 @@ export function VerificationsContent({
   })
 
   const columns = useMemo(
-    () => getVerificationColumns(onApprove, onReject),
-    [onApprove, onReject],
+    () => getVerificationColumns(onApprove, onReject, onViewAttachments),
+    [onApprove, onReject, onViewAttachments],
   )
 
   if (isError)

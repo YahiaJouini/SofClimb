@@ -1,4 +1,7 @@
-from pydantic import ConfigDict
+from datetime import datetime
+import uuid
+
+from pydantic import BaseModel, ConfigDict
 
 from app.schemas.collaborator.collaborator import (
     CollaboratorTinyOut as BaseOut,
@@ -12,6 +15,25 @@ from app.schemas.collaborator.certification import CertificationOut
 
 class CollaboratorTinyOut(BaseOut):
     current_position_title: str | None = None
+    model_config = ConfigDict(from_attributes=True)
+
+
+class TalentPoolItemOut(BaseModel):
+    """Dedicated schema for the HR Talent Pool dashboard. Isolated from baseline response types."""
+
+    id: uuid.UUID
+    first_name: str | None
+    last_name: str | None
+    image_url: str | None
+    email: str
+    system_role: str
+    department: str | None = None
+    job_position: str | None = None
+    mobility_status: str | None = None
+    skills_count: int = 0
+    is_onboarded: bool = True
+    created_at: datetime | None = None
+
     model_config = ConfigDict(from_attributes=True)
 
 

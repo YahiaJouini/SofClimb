@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button"
 
 import { TrainingCatalogContent } from "@/components/hr/training-catalog/TrainingCatalogContent"
 import { TrainingCatalogDialog } from "@/components/hr/training-catalog/TrainingCatalogDialog"
+import { EnrolledCollaboratorsDialog } from "@/components/hr/training-catalog/EnrolledCollaboratorsDialog"
 import {
     useCreateTrainingCatalog,
     useDeleteTrainingCatalog,
@@ -40,6 +41,10 @@ function HRTrainingCatalogPage() {
   const [pendingDeleteId, setPendingDeleteId] = useState<
     TrainingCatalogItem["id"] | null
   >(null)
+  const [enrollmentsView, setEnrollmentsView] = useState<{
+    catalogId: TrainingCatalogItem["id"]
+    catalogTitle: string
+  } | null>(null)
 
   const { mutateAsync: createCatalog } = useCreateTrainingCatalog()
   const { mutateAsync: updateCatalog } = useUpdateTrainingCatalog()
@@ -104,6 +109,12 @@ function HRTrainingCatalogPage() {
             onSearchChange={(value) => updateSearch({ search: value, page: 1 })}
             onEdit={(item) => setDialogState({ mode: "edit", item })}
             onDelete={(id) => setPendingDeleteId(id)}
+            onViewEnrollments={(item) =>
+              setEnrollmentsView({
+                catalogId: item.id,
+                catalogTitle: item.title,
+              })
+            }
           />
         ) : (
           <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
@@ -164,6 +175,16 @@ function HRTrainingCatalogPage() {
         successMessage="Training deleted!"
         onConfirm={() => deleteCatalog(pendingDeleteId!)}
       />
+
+      {enrollmentsView && (
+        <EnrolledCollaboratorsDialog
+          key={enrollmentsView.catalogId}
+          catalogId={enrollmentsView.catalogId}
+          catalogTitle={enrollmentsView.catalogTitle}
+          open
+          onOpenChange={(open) => !open && setEnrollmentsView(null)}
+        />
+      )}
     </div>
   )
 }

@@ -5,6 +5,7 @@ import {
   Teacher,
   Calendar,
   UserOctagon,
+  Eye,
 } from "iconsax-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -27,6 +28,7 @@ const STATUS_DOT_COLORS: Record<string, string> = {
 export function getVerificationColumns(
   onApprove: (enrollment: EnrollmentOut) => void,
   onReject: (enrollment: EnrollmentOut) => void,
+  onViewAttachments?: (enrollment: EnrollmentOut) => void,
 ): ColumnDef<EnrollmentOut>[] {
   return [
     {
@@ -120,7 +122,15 @@ export function getVerificationColumns(
           return <span className="text-muted-foreground text-xs">—</span>
         return (
           <div className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-foreground">{attachments.length} attached</span>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-7 gap-1.5 px-2 text-xs font-medium"
+              onClick={() => onViewAttachments?.(row.original)}
+            >
+              <Eye size="14" variant="Outline" color="currentColor" />
+              {attachments.length} attachment{attachments.length !== 1 ? "s" : ""}
+            </Button>
           </div>
         )
       },
@@ -181,6 +191,21 @@ export function getVerificationColumns(
               >
                 <CloseCircle size="14" variant="Bold" color="currentColor" />
                 Revoke
+              </Button>
+            </div>
+          )
+        }
+        if (status === "REJECTED") {
+          return (
+            <div className="flex items-center justify-end">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-success h-8 gap-1.5 text-xs font-medium"
+                onClick={() => onApprove(row.original)}
+              >
+                <TickCircle size="14" variant="Bold" color="currentColor" />
+                Approve
               </Button>
             </div>
           )

@@ -6,6 +6,7 @@ import {
   Teacher,
   RefreshCircle,
   Calendar,
+  Eye,
 } from "iconsax-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -29,6 +30,7 @@ export function getEnrollmentColumns(
   onSubmit: (enrollment: MyEnrollment) => void,
   onCancel: (enrollment: MyEnrollment) => void,
   onResubmit: (enrollment: MyEnrollment) => void,
+  onViewAttachments?: (enrollment: MyEnrollment) => void,
 ): ColumnDef<MyEnrollment>[] {
   return [
     {
@@ -127,7 +129,15 @@ export function getEnrollmentColumns(
           return <span className="text-muted-foreground text-xs">—</span>
         return (
           <div className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-foreground">{attachments.length} attached</span>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-7 gap-1.5 px-2 text-xs font-medium"
+              onClick={() => onViewAttachments?.(row.original)}
+            >
+              <Eye size="14" variant="Outline" color="currentColor" />
+              {attachments.length} attachment{attachments.length !== 1 ? "s" : ""}
+            </Button>
           </div>
         )
       },
