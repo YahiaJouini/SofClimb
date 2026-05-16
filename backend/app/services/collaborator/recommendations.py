@@ -17,9 +17,9 @@ from datetime import datetime, timezone
 from uuid import UUID
 
 from pydantic_ai import Agent
-from pydantic_ai.models.ollama import OllamaModel
+from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.output import NativeOutput
-from pydantic_ai.providers.ollama import OllamaProvider
+from pydantic_ai.providers.openai import OpenAIProvider
 from pydantic_ai.settings import ModelSettings
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -325,15 +325,18 @@ class SkillRecommendationService:
         return prompt
 
     async def _call_agent(self, prompt: str) -> _LLMRecommendationOutput | None:
-        """Invoke the PydanticAI agent with grammar-constrained output."""
+        """Invoke the PydanticAI agent with structured output."""
         try:
-            ollama_model = OllamaModel(
+            llm = OpenAIChatModel(
                 settings.LLM_MODEL,
-                provider=OllamaProvider(base_url=settings.OLLAMA_BASE_URL),
+                provider=OpenAIProvider(
+                    base_url=settings.OPENROUTER_BASE_URL,
+                    api_key=settings.OPENROUTER_API_KEY,
+                ),
             )
 
             agent: Agent[None, _LLMRecommendationOutput] = Agent(
-                model=ollama_model,
+                model=llm,
                 output_type=NativeOutput(_LLMRecommendationOutput),
                 system_prompt=_SYSTEM_PROMPT,
                 retries=2,
