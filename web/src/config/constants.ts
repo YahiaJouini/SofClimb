@@ -105,3 +105,11 @@ export const ENROLLMENT_STATUS_VARIANT: Record<
   APPROVED: "default",
   REJECTED: "destructive",
 }
+
+export const SKILL_ORIGINS = {
+  MANUAL: "MANUAL",
+  CV_EXTRACTION: "CV_EXTRACTION",
+  AI_RECOMMENDATION: "AI_RECOMMENDATION",
+  REQUESTED: "REQUESTED",
+} as const
+
