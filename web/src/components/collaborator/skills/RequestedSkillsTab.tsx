@@ -1,49 +1,50 @@
-import { useCallback, useEffect, useMemo, useState } from "react"
-import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import {
-  AddSquare,
-  CloseCircle,
-  DocumentText,
-  FilterSearch,
-  MessageQuestion,
-  Note1,
-  SearchNormal1,
+    AddSquare,
+    CloseCircle,
+    DocumentText,
+    FilterSearch,
+    MessageQuestion,
+    Note1,
+    SearchNormal1,
 } from "iconsax-react"
+import { useEffect, useMemo, useState } from "react"
+import { useForm } from "react-hook-form"
 import { toast } from "react-hot-toast"
 
 import { BaseDialog } from "@/components/global/BaseDialog"
+import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
 import InputField from "@/components/global/InputField"
 import { SearchInput } from "@/components/global/SearchInput"
 import { Button } from "@/components/ui/button"
 import { DataTable } from "@/components/ui/data-table"
 import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormMessage,
+    Form,
+    FormControl,
+    FormField,
+    FormItem,
+    FormMessage,
 } from "@/components/ui/form"
 import { Label } from "@/components/ui/label"
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
 } from "@/components/ui/select"
-import { getApiErrorMessage } from "@/lib/api-error"
 import {
-  collaboratorSkillRequestFormSchema,
-  type CollaboratorSkillRequestFormValues,
-} from "@/schema/skill-request"
+    useCancelSkillRequest,
+    useCreateSkillRequest,
+    useSkillRequests,
+} from "@/hooks/query/collaborator/useSkillRequests"
+import { getApiErrorMessage } from "@/lib/api-error"
 import type { CollaboratorSkillsFiltersType } from "@/schema/filters"
 import {
-  useCancelSkillRequest,
-  useCreateSkillRequest,
-  useSkillRequests,
-} from "@/hooks/query/collaborator/useSkillRequests"
+    collaboratorSkillRequestFormSchema,
+    type CollaboratorSkillRequestFormValues,
+} from "@/schema/skill-request"
 import { getRequestedSkillsColumns } from "./requested-skills-columns"
 
 const REQUEST_FORM_ID = "collaborator-skill-request-form"
@@ -89,6 +90,7 @@ export function RequestedSkillsTab({
   })
 
   const [dialogOpen, setDialogOpen] = useState(false)
+  const [cancelingRequestId, setCancelingRequestId] = useState<number | null>(null)
 
   useEffect(() => {
     if (dialogOpen) {
@@ -113,27 +115,27 @@ export function RequestedSkillsTab({
     }
   }
 
-  const handleCancel = useCallback(
-    async (id: number) => {
-      const toastId = toast.loading("Removing request…")
-      try {
-        await cancelRequest(id)
-        toast.success("Request removed.", { id: toastId })
-      } catch (err: unknown) {
-        toast.error(getApiErrorMessage(err, "Could not remove request."), {
-          id: toastId,
-        })
-      }
-    },
-    [cancelRequest],
-  )
+  const handleCancel = async () => {
+    if (cancelingRequestId === null) return
+    try {
+      await cancelRequest(cancelingRequestId)
+      setCancelingRequestId(null)
+    } catch (error) {
+      // Error handled by mutation
+    }
+  }
 
   const columns = useMemo(
-    () => getRequestedSkillsColumns(handleCancel, isCanceling),
-    [handleCancel, isCanceling],
+    () => getRequestedSkillsColumns(setCancelingRequestId),
+    [],
   )
 
   const rows = pageData?.items ?? []
+
+  const cancelingRequest = useMemo(
+    () => rows.find((r) => r.id === cancelingRequestId),
+    [rows, cancelingRequestId],
+  )
 
   if (isError) {
     return (
@@ -188,7 +190,7 @@ export function RequestedSkillsTab({
           isLoading={isFetching}
           enableRowSelection={false}
           toolbarSlot={
-            <div className="flex w-full flex-wrap items-center gap-3">
+            <div className="flex w-full flex-wrap items-end gap-3">
               <SearchInput
                 value={search}
                 onSearchChange={onSearchChange}
@@ -216,7 +218,7 @@ export function RequestedSkillsTab({
                     <SelectValue placeholder="Status" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="ALL">All statuses</SelectItem>
+                    <SelectItem value="ALL">All</SelectItem>
                     <SelectItem value="PENDING">Pending</SelectItem>
                     <SelectItem value="APPROVED">Approved</SelectItem>
                     <SelectItem value="REJECTED">Rejected</SelectItem>
@@ -247,6 +249,17 @@ export function RequestedSkillsTab({
           }
         />
       </div>
+
+      <ConfirmDialog
+        open={cancelingRequestId !== null}
+        onOpenChange={(open) => !open && setCancelingRequestId(null)}
+        resourceName={cancelingRequest?.skill_name || "Skill Request"}
+        title={`Cancel request for "${cancelingRequest?.skill_name}"?`}
+        description="This will permanently delete this skill request. You can always submit a new one later."
+        confirmText="Cancel request"
+        successMessage="Request removed successfully"
+        onConfirm={handleCancel}
+      />
 
       <BaseDialog
         open={dialogOpen}

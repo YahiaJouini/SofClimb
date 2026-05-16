@@ -42,7 +42,6 @@ function StatusBadge({ status }: { status: SkillRequestStatus }) {
 
 export function getRequestedSkillsColumns(
   onCancel: (id: number) => void,
-  isCanceling: boolean,
 ): ColumnDef<SkillRequest>[] {
   return [
     {
@@ -120,7 +119,6 @@ export function getRequestedSkillsColumns(
               variant="ghost"
               size="icon"
               className="text-muted-foreground hover:text-destructive hover:bg-destructive/10 h-8 w-8"
-              disabled={isCanceling}
               onClick={(e) => {
                 e.stopPropagation()
                 onCancel(req.id)

@@ -14,6 +14,9 @@ from app.core.exceptions import InvalidTokenException
 from datetime import datetime, timezone, timedelta
 from sqlalchemy import func
 from app.schemas.notification import NotificationDropdownResponse, NotificationGroup
+from fastapi_pagination import Params
+from fastapi_pagination.ext.sqlalchemy import paginate
+from app.schemas.pagination import PaginatedResponse
 
 
 class NotificationPaths:
@@ -77,17 +80,24 @@ class NotificationService:
 
     @staticmethod
     async def get_user_notifications(
-        db: AsyncSession, user_id: UUID, limit: int = 20, offset: int = 0
-    ) -> list[Notification]:
+        db: AsyncSession, user_id: UUID, params: Params
+    ) -> PaginatedResponse[NotificationResponse]:
         query = (
             select(Notification)
             .where(Notification.user_id == user_id)
             .order_by(Notification.created_at.desc())
-            .limit(limit)
-            .offset(offset)
         )
-        result = await db.execute(query)
-        return list(result.scalars().all())
+        paginated = await paginate(db, query, params=params)
+        
+        items = [NotificationResponse.model_validate(n) for n in paginated.items]
+        
+        return PaginatedResponse[NotificationResponse](
+            items=items,
+            total=paginated.total,
+            page=paginated.page,
+            size=paginated.size,
+            pages=paginated.pages,
+        )
 
     @staticmethod
     async def get_dropdown_payload(

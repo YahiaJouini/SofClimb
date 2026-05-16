@@ -7,6 +7,8 @@ from app.schemas.auth import Claims
 from app.schemas.response import ResponseSchema
 from app.services.notification import NotificationService, manager
 from app.schemas.notification import NotificationResponse, NotificationDropdownResponse
+from fastapi_pagination import Params
+from app.schemas.pagination import PaginatedResponse
 
 # WebSocket must NOT sit under a router with global Depends(require_auth()): browsers cannot
 # send the Authorization header on the upgrade request. Auth is first-frame JSON in manager.connect.
@@ -40,19 +42,18 @@ async def get_dropdown_notifications(
     return ResponseSchema(success=True, data=payload)
 
 
-@router.get("", response_model=ResponseSchema[list[NotificationResponse]])
+@router.get("", response_model=ResponseSchema[PaginatedResponse[NotificationResponse]])
 async def get_notifications(
-    limit: int = 50,
-    offset: int = 0,
+    params: Params = Depends(),
     db: AsyncSession = Depends(get_db),
     claims: Claims = Depends(require_auth()),
 ):
-    notifications = await NotificationService.get_user_notifications(
-        db, claims.user_id, limit, offset
+    paginated_notifications = await NotificationService.get_user_notifications(
+        db, claims.user_id, params
     )
     return ResponseSchema(
         success=True,
-        data=[NotificationResponse.model_validate(n) for n in notifications],
+        data=paginated_notifications,
     )
 
 
