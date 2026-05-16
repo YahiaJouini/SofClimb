@@ -123,12 +123,17 @@ web/src/components/hr/skills/SkillsContent.tsx
 web/src/components/hr/training-catalog/columns.tsx
 web/src/components/hr/training-catalog/TrainingCatalogContent.tsx
 web/src/components/hr/training-catalog/TrainingCatalogDialog.tsx
+web/src/components/hr/training-catalog/EnrolledCollaboratorsDialog.tsx
 web/src/components/hr/verifications/columns.tsx
 web/src/components/hr/verifications/VerificationReviewDialog.tsx
 web/src/components/hr/verifications/VerificationsContent.tsx
+web/src/components/hr/verifications/AttachmentsViewerDialog.tsx
 web/src/components/hr/skill-requests/ApproveSkillDialog.tsx
 web/src/components/hr/skill-requests/SkillRequestsContent.tsx
 web/src/components/hr/skill-requests/columns.tsx
+web/src/components/hr/users/columns.tsx
+web/src/components/hr/users/UsersContent.tsx
+web/src/components/hr/users/VerifySkillsDialog.tsx
 web/src/components/skeleton/CategorySidebarSkeleton.tsx
 web/src/components/skeleton/MarketplaceProjectSkeleton.tsx
 web/src/components/skeleton/MySkillsSkeleton.tsx
