@@ -194,8 +194,8 @@
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
-| limit | query | integer | False |
-| offset | query | integer | False |
+| page | query | integer | False |
+| size | query | integer | False |
 | Authorization | header | any | False |
 
 **Responses:**
@@ -323,54 +323,48 @@
 ---
 
 ## GET `/api/v1/collaborator/skill-requests`
-**Summary:** List the signed-in collaborator's skill requests (paginated).
+**Summary:** List My Skill Requests
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
+| status | query | any | False |
+| search | query | any | False |
 | page | query | integer | False |
 | size | query | integer | False |
-| search | query | string | False |
-| status | query | string (`PENDING`, `APPROVED`, `REJECTED`) | False |
-| Authorization | header | string | True |
-
-**Response `data`:** `PaginatedResponse` of `SkillRequestOut` (`items`, `total`, `page`, `size`, `pages`).
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
-- `401`: Unauthorized
 - `422`: Validation Error
 
 ---
 
 ## POST `/api/v1/collaborator/skill-requests`
-**Summary:** Submit a new skill request
+**Summary:** Create Skill Request
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
-| Authorization | header | string | True |
+| Authorization | header | any | False |
 
-**Request Body (application/json):** `SkillRequestSubmit` (`skill_name`)
+**Request Body (application/json):** `SkillRequestSubmit`
 
 **Responses:**
-- `201`: Created
-- `400` / `409`: Business rule violation
-- `401`: Unauthorized
+- `201`: Successful Response
 - `422`: Validation Error
 
 ---
 
 ## DELETE `/api/v1/collaborator/skill-requests/{request_id}`
-**Summary:** Cancel a pending skill request owned by the collaborator
+**Summary:** Delete Skill Request
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | request_id | path | integer | True |
-| Authorization | header | string | True |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
-- `403` / `404`: Not deletable or not found
-- `401`: Unauthorized
+- `422`: Validation Error
 
 ---
 
@@ -1488,6 +1482,53 @@
 | Authorization | header | any | False |
 
 **Request Body (application/json):** `DeleteMultipleSkillsRequest`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/hr/skill-requests`
+**Summary:** List Skill Requests
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| status | query | any | False |
+| page | query | integer | False |
+| size | query | integer | False |
+| Authorization | header | any | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## POST `/api/v1/hr/skill-requests/bulk-decline`
+**Summary:** Bulk Decline Skill Requests
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
+
+**Request Body (application/json):** `SkillRequestBulkDeclinePayload`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## POST `/api/v1/hr/skill-requests/{request_id}/approve`
+**Summary:** Approve Skill Request
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| request_id | path | integer | True |
+| Authorization | header | any | False |
+
+**Request Body (application/json):** `SkillRequestApprovePayload`
 
 **Responses:**
 - `200`: Successful Response

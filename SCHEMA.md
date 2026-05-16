@@ -52,6 +52,7 @@
 | collaborator_id | UUID | False | False | collaborators.id |
 | skill_id | INTEGER | False | False | skills.id |
 | proficiency_level | INTEGER | False | False |  |
+| origin | Enum(SkillOrigin) | False | False |  |
 | created_at | TIMESTAMP | False | False |  |
 
 ## collaborators
@@ -206,6 +207,7 @@
 | reviewed_by_id | UUID | True | False | users.id |
 | created_at | TIMESTAMP | False | False |  |
 | reviewed_at | TIMESTAMP | True | False |  |
+| rejection_reason | TEXT | True | False |  |
 
 ## skills
 | Column | Type | Nullable | PK | FK |
@@ -325,6 +327,9 @@ Reference these values for all status-based logic and frontend selects.
 
 ### RejectionCategory
 `SKILL_MISMATCH`, `CAPACITY_ISSUE`, `PROFILE_INCOMPLETE`, `POSITION_FILLED`, `OTHER`
+
+### SkillOrigin
+`MANUAL`, `CV_EXTRACTION`, `AI_RECOMMENDATION`, `REQUESTED`
 
 ### SkillRequestStatus
 `PENDING`, `APPROVED`, `REJECTED`
