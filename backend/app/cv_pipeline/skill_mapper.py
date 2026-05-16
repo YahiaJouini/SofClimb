@@ -22,9 +22,9 @@ from typing import Sequence
 
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent
-from pydantic_ai.models.ollama import OllamaModel
+from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.output import NativeOutput
-from pydantic_ai.providers.ollama import OllamaProvider
+from pydantic_ai.providers.openai import OpenAIProvider
 from pydantic_ai.settings import ModelSettings
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -92,6 +92,7 @@ async def _llm_fuzzy_match(
     canonical_skills: Sequence[tuple[int, str]],
     model: str,
     base_url: str,
+    api_key: str,
 ) -> tuple[list[MappedSkill], list[str]]:
     """Use an LLM to attempt fuzzy matching of remaining skills.
 
@@ -102,9 +103,11 @@ async def _llm_fuzzy_match(
     canonical_skills:
         Full list of (id, name) from the skills table.
     model:
-        Ollama model name (e.g. ``"llama3.1:8b-instruct-q4_K_M"``).
+        Model identifier, e.g. ``"deepseek/deepseek-v4-flash"``.
     base_url:
-        Ollama server OpenAI-compatible endpoint.
+        OpenAI-compatible API endpoint.
+    api_key:
+        API key for the provider.
 
     Returns
     -------
@@ -118,13 +121,13 @@ async def _llm_fuzzy_match(
     canonical_names = [name for _, name in canonical_skills]
     canonical_lookup = {name.lower(): skill_id for skill_id, name in canonical_skills}
 
-    ollama_model = OllamaModel(
+    llm = OpenAIChatModel(
         model,
-        provider=OllamaProvider(base_url=base_url),
+        provider=OpenAIProvider(base_url=base_url, api_key=api_key),
     )
 
     agent: Agent[None, _LLMSkillMatchResult] = Agent(
-        model=ollama_model,
+        model=llm,
         output_type=NativeOutput(_LLMSkillMatchResult),
         system_prompt=(
             "You are a skill taxonomy matcher. Given a list of extracted skill names "
@@ -178,6 +181,7 @@ async def map_skills(
     db: AsyncSession,
     model: str,
     base_url: str,
+    api_key: str,
 ) -> tuple[list[MappedSkill], list[str]]:
     """Run the two-pass skill mapping pipeline.
 
@@ -188,9 +192,11 @@ async def map_skills(
     db:
         Active async database session (must have pg_trgm enabled).
     model:
-        Ollama model name for the fuzzy match pass.
+        Model identifier for the fuzzy match pass.
     base_url:
-        Ollama server OpenAI-compatible endpoint.
+        OpenAI-compatible API endpoint.
+    api_key:
+        API key for the provider.
 
     Returns
     -------
@@ -218,7 +224,7 @@ async def map_skills(
 
     # Pass 2: LLM fuzzy
     llm_matched, unmapped = await _llm_fuzzy_match(
-        remaining, canonical_skills, model, base_url
+        remaining, canonical_skills, model, base_url, api_key
     )
 
     all_matched = trigram_matched + llm_matched

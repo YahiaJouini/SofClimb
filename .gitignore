@@ -15,8 +15,8 @@ web/npm-debug.log*
 web/.next/
 
 # --- Local Environment / OS ---
-# .env
-# .env.local
+.env
+.env.local
 # .env.development.local
 # .env.test.local
 # .env.production.local

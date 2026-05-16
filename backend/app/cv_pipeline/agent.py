@@ -1,19 +1,16 @@
 """
 PydanticAI Agent for structured CV extraction.
 
-Uses ``OllamaModel`` with ``NativeOutput`` (grammar-constrained decoding)
-for local development.  Ollama's llama.cpp backend enforces the JSON schema
-at the token level, guaranteeing well-formed output with zero parsing errors.
-
-For production, swap the model/provider in ``Settings`` to a cloud API.
+Uses ``OpenAIChatModel`` via OpenRouter (``deepseek/deepseek-v4-flash``)
+with ``NativeOutput`` for structured schema enforcement.
 """
 
 from __future__ import annotations
 
 from pydantic_ai import Agent
-from pydantic_ai.models.ollama import OllamaModel
+from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.output import NativeOutput
-from pydantic_ai.providers.ollama import OllamaProvider
+from pydantic_ai.providers.openai import OpenAIProvider
 from pydantic_ai.settings import ModelSettings
 
 from app.schemas.collaborator.cv_analysis import CVRawExtraction
@@ -89,30 +86,33 @@ You are a strict CV/resume data extractor. Your ONLY job is to read CV text and 
 """
 
 
-def create_cv_agent(model: str, base_url: str) -> Agent[None, CVRawExtraction]:
+def create_cv_agent(
+    model: str, base_url: str, api_key: str
+) -> Agent[None, CVRawExtraction]:
     """Create a PydanticAI agent configured for CV extraction.
 
     Parameters
     ----------
     model:
-        Ollama model name, e.g. ``"llama3.1:8b-instruct-q4_K_M"``.
+        Model identifier, e.g. ``"deepseek/deepseek-v4-flash"``.
     base_url:
-        Ollama server OpenAI-compatible endpoint,
-        e.g. ``"http://host.docker.internal:11434/v1"``.
+        OpenAI-compatible API endpoint,
+        e.g. ``"https://openrouter.ai/api/v1"``.
+    api_key:
+        API key for the provider.
 
     Returns
     -------
     Agent
-        Configured agent that produces ``CVRawExtraction`` output
-        using grammar-constrained decoding.
+        Configured agent that produces ``CVRawExtraction`` output.
     """
-    ollama_model = OllamaModel(
+    llm = OpenAIChatModel(
         model,
-        provider=OllamaProvider(base_url=base_url),
+        provider=OpenAIProvider(base_url=base_url, api_key=api_key),
     )
 
     return Agent(
-        model=ollama_model,
+        model=llm,
         output_type=NativeOutput(CVRawExtraction),
         system_prompt=_SYSTEM_PROMPT,
         retries=3,
