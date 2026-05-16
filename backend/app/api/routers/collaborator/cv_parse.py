@@ -75,7 +75,8 @@ async def parse_cv(
             pdf_bytes=pdf_bytes,
             db=db,
             model=settings.LLM_MODEL,
-            base_url=settings.OLLAMA_BASE_URL,
+            base_url=settings.OPENROUTER_BASE_URL,
+            api_key=settings.OPENROUTER_API_KEY,
         )
     except ValueError as exc:
         raise HTTPException(
@@ -91,7 +92,7 @@ async def parse_cv(
         logger.warning("cv_pipeline.llm_provider_error", exc_info=True)
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
-            detail="AI model is unavailable. Ensure your LLM server is running and accessible.",
+            detail="AI model is unavailable. Check your OpenRouter API key and network connectivity.",
         ) from exc
     except Exception:
         logger.exception("cv_pipeline.unexpected_error")
