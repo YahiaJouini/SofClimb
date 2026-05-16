@@ -35,6 +35,7 @@ async def browse_catalog(
     category_id: int | None = Query(None),
     skill_id: int | None = Query(None),
     training_type: str | None = Query(None),
+    open_now: bool = Query(True),
     claims: Claims = Depends(require_auth()),
     service: CollaboratorTrainingCatalogService = Depends(get_service),
 ):
@@ -45,6 +46,7 @@ async def browse_catalog(
         skill_id=skill_id,
         training_type=training_type,
         search=search,
+        exclude_enrolled=open_now,
     )
     return ResponseSchema(data=result, message="Training catalog retrieved")
 

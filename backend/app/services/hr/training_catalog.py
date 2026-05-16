@@ -22,6 +22,7 @@ from app.database.models.enum import EnrollmentStatus, NotificationType, SkillOr
 from app.database.models.skill import Skill
 from app.database.models.training_catalog import TrainingCatalog, TrainingCatalogSkill
 from app.database.models.training_enrollment import TrainingEnrollment
+from app.database.models.training import Training
 from app.database.models.user import User
 from app.schemas.auth import Claims
 from app.services.notification import NotificationPaths, NotificationService
@@ -438,6 +439,32 @@ class TrainingCatalogManagementService:
                         existing.origin = SkillOrigin.TRAINING_COMPLETION
                         existing.is_verified = True
 
+            # ── Create/update Training record for collaborator ──
+            catalog = enrollment.training_catalog
+            training_start = (
+                enrollment.completed_at or enrollment.enrolled_at
+            ).date()
+            existing_training = await self.db.execute(
+                select(Training).where(
+                    Training.collaborator_id == collaborator_id,
+                    Training.title == catalog.title,
+                )
+            )
+            tr = existing_training.scalar_one_or_none()
+            if tr:
+                tr.start_date = training_start
+                if catalog.description:
+                    tr.description = catalog.description
+            else:
+                self.db.add(
+                    Training(
+                        collaborator_id=collaborator_id,
+                        title=catalog.title,
+                        start_date=training_start,
+                        description=catalog.description,
+                    )
+                )
+
         elif payload.action == "REJECT":
             if not payload.rejection_reason:
                 raise HTTPException(
@@ -469,6 +496,17 @@ class TrainingCatalogManagementService:
                             if existing.proficiency_level == ts.proficiency_granted:
                                 # This skill was granted by this training — remove it entirely
                                 await self.db.delete(existing)
+
+                # ── Remove Training record created on approval ──
+                training_to_remove = await self.db.execute(
+                    select(Training).where(
+                        Training.collaborator_id == collaborator_id,
+                        Training.title == enrollment.training_catalog.title,
+                    )
+                )
+                tr = training_to_remove.scalar_one_or_none()
+                if tr:
+                    await self.db.delete(tr)
 
             enrollment.status = EnrollmentStatus.REJECTED
             enrollment.rejection_reason = payload.rejection_reason

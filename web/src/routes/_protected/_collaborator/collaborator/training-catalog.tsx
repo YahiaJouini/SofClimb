@@ -60,7 +60,9 @@ function CollaboratorTrainingCatalogPage() {
   const { mutateAsync: submitCompletion } = useSubmitCompletion()
   const { mutateAsync: cancelEnrollment } = useCancelEnrollment()
 
-  const updateSearch = (patch: Partial<CatalogBrowseFiltersType>) => {
+  const { openNow } = search
+
+  const updateSearch = (patch: Record<string, unknown>) => {
     navigate({ to: ".", search: (prev: any) => ({ ...prev, ...patch }) })
   }
 
@@ -159,7 +161,18 @@ function CollaboratorTrainingCatalogPage() {
               categoryId={search.categoryId}
               search={search.search}
               trainingType={search.training_type}
+              openNow={openNow}
               onPageChange={(page) => updateSearch({ page })}
+              onPageSizeChange={(size) => updateSearch({ size, page: 1 })}
+              onSearchChange={(value) =>
+                updateSearch({ search: value, page: 1 })
+              }
+              onTrainingTypeChange={(value) =>
+                updateSearch({ training_type: value, page: 1 })
+              }
+              onOpenNowChange={(value) =>
+                updateSearch({ openNow: value ? null : "false", page: 1 })
+              }
             />
           ) : (
             <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
