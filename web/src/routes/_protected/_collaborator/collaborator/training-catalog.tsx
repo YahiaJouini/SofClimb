@@ -18,6 +18,7 @@ import {
 import { CatalogBrowseContent } from "@/components/collaborator/training-catalog/CatalogBrowseContent"
 import { MyEnrollmentsContent } from "@/components/collaborator/training-catalog/MyEnrollmentsContent"
 import { SubmitCompletionDialog } from "@/components/collaborator/training-catalog/SubmitCompletionDialog"
+import { AttachmentsViewerDialog } from "@/components/hr/verifications/AttachmentsViewerDialog"
 
 import {
   useCancelEnrollment,
@@ -54,6 +55,7 @@ function CollaboratorTrainingCatalogPage() {
     mode: "submit" | "resubmit"
   } | null>(null)
   const [cancelTarget, setCancelTarget] = useState<MyEnrollment | null>(null)
+  const [attachmentsView, setAttachmentsView] = useState<MyEnrollment | null>(null)
 
   const { mutateAsync: submitCompletion } = useSubmitCompletion()
   const { mutateAsync: cancelEnrollment } = useCancelEnrollment()
@@ -121,6 +123,7 @@ function CollaboratorTrainingCatalogPage() {
               onResubmit={(enrollment) =>
                 setSubmitTarget({ enrollment, mode: "resubmit" })
               }
+              onViewAttachments={(enrollment) => setAttachmentsView(enrollment)}
               toolbarSlot={
                 <div className="flex w-40">
                   <Select
@@ -203,6 +206,17 @@ function CollaboratorTrainingCatalogPage() {
         successMessage="Enrollment removed!"
         onConfirm={() => cancelEnrollment(cancelTarget!.id)}
       />
+
+      {/* View Attachments */}
+      {attachmentsView && (
+        <AttachmentsViewerDialog
+          key={`attachments-${attachmentsView.id}`}
+          open
+          onOpenChange={(open) => !open && setAttachmentsView(null)}
+          attachments={attachmentsView.attachments}
+          title={attachmentsView.training.title}
+        />
+      )}
     </div>
   )
 }

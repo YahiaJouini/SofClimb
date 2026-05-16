@@ -108,3 +108,12 @@ export const adminUsersFiltersSchema = filtersSchema.extend({
 
 export type AdminUsersFiltersType = z.infer<typeof adminUsersFiltersSchema>
 
+export const talentPoolFiltersSchema = filtersSchema.extend({
+  departmentId: z.coerce.number().min(1).nullable().default(null),
+  jobPositionId: z.coerce.number().min(1).nullable().default(null),
+  sortBy: z.string().nullable().default(null),
+  sortOrder: z.string().nullable().default(null),
+})
+
+export type TalentPoolFiltersType = z.infer<typeof talentPoolFiltersSchema>
+

@@ -3,7 +3,7 @@ from fastapi_pagination import Params
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.database import get_session
-from app.schemas.hr.collaborator import CollaboratorSummaryOut
+from app.schemas.hr.collaborator import CollaboratorSummaryOut, TalentPoolItemOut
 from app.schemas.pagination import PaginatedResponse
 from app.schemas.response import ResponseSchema
 from app.services.hr.collaborator import CollaboratorManagementService
@@ -31,6 +31,31 @@ async def search_collaborators(
     return ResponseSchema(
         data=collaborators, message="Collaborators retrieved successfully"
     )
+
+
+@router.get(
+    "/talent-pool",
+    response_model=ResponseSchema[PaginatedResponse[TalentPoolItemOut]],
+    summary="List Talent Pool (HR Users Dashboard)",
+)
+async def list_talent_pool(
+    params: Params = Depends(),
+    search: str | None = Query(None, description="Search by name or email"),
+    department_id: int | None = Query(None, description="Filter by department ID"),
+    job_position_id: int | None = Query(None, description="Filter by job position ID"),
+    sort_by: str | None = Query(None, description="Sort column (first_name, last_name, email, created_at)"),
+    sort_order: str | None = Query(None, description="Sort order (asc or desc)"),
+    service: CollaboratorManagementService = Depends(get_service),
+):
+    result = await service.list_talent_pool(
+        params=params,
+        search=search,
+        department_id=department_id,
+        job_position_id=job_position_id,
+        sort_by=sort_by,
+        sort_order=sort_order,
+    )
+    return ResponseSchema(data=result, message="Talent pool retrieved successfully")
 
 
 @router.get("/{collaborator_id}", response_model=ResponseSchema[CollaboratorProfileOut])

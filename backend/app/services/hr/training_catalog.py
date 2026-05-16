@@ -265,6 +265,34 @@ class TrainingCatalogManagementService:
         if affected_ids:
             await self.db.commit()
 
+    # ── Enrollments listing for a catalog item ───────────────
+
+    async def list_catalog_enrollments(
+        self,
+        catalog_id: UUID,
+        params: Params,
+    ) -> PaginatedResponse[EnrollmentOut]:
+        query = (
+            select(TrainingEnrollment)
+            .options(
+                selectinload(TrainingEnrollment.attachments),
+                joinedload(TrainingEnrollment.training_catalog)
+                .selectinload(TrainingCatalog.skills)
+                .joinedload(TrainingCatalogSkill.skill),
+                joinedload(TrainingEnrollment.training_catalog).joinedload(
+                    TrainingCatalog.category
+                ),
+                joinedload(TrainingEnrollment.collaborator).joinedload(
+                    Collaborator.user
+                ),
+            )
+            .where(TrainingEnrollment.training_catalog_id == catalog_id)
+            .order_by(TrainingEnrollment.enrolled_at.desc())
+        )
+
+        raw_page = await paginate(self.db, query, params=params)
+        return self._map_enrollment_page(raw_page)
+
     # ── Verification Dashboard ───────────────────────────────
 
     async def list_pending_verifications(
@@ -336,7 +364,9 @@ class TrainingCatalogManagementService:
                 selectinload(TrainingEnrollment.training_catalog).joinedload(
                     TrainingCatalog.category
                 ),
-                joinedload(TrainingEnrollment.collaborator),
+                joinedload(TrainingEnrollment.collaborator).joinedload(
+                    Collaborator.user
+                ),
             )
             .where(TrainingEnrollment.id == enrollment_id)
         )
@@ -346,7 +376,11 @@ class TrainingCatalogManagementService:
             raise EnrollmentNotFoundException()
 
         _REVIEWABLE_STATES = frozenset(
-            {EnrollmentStatus.PENDING_VERIFICATION, EnrollmentStatus.APPROVED}
+            {
+                EnrollmentStatus.PENDING_VERIFICATION,
+                EnrollmentStatus.APPROVED,
+                EnrollmentStatus.REJECTED,
+            }
         )
 
         if enrollment.status not in _REVIEWABLE_STATES:
@@ -480,7 +514,9 @@ class TrainingCatalogManagementService:
                 selectinload(TrainingEnrollment.training_catalog).joinedload(
                     TrainingCatalog.category
                 ),
-                joinedload(TrainingEnrollment.collaborator),
+                joinedload(TrainingEnrollment.collaborator).joinedload(
+                    Collaborator.user
+                ),
             )
             .where(TrainingEnrollment.id == enrollment_id)
         )

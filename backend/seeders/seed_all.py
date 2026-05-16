@@ -25,11 +25,7 @@ if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
 from app.database.database import engine, SessionLocal  # noqa: E402
-from seeders.taxonomy import seed_taxonomy  # noqa: E402
 from seeders.users import seed_users  # noqa: E402
-from seeders.profiles import seed_profiles  # noqa: E402
-from seeders.projects import seed_projects  # noqa: E402
-from seeders.trainings import seed_trainings_and_bridge  # noqa: E402
 
 
 async def clear_database(session):

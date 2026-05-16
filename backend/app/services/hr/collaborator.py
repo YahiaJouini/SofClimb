@@ -15,7 +15,7 @@ from app.database.models.collaborator import CollaboratorSkill
 from app.schemas.collaborator.certification import CertificationOut
 from app.schemas.collaborator.education import EducationOut
 from app.schemas.collaborator.work_experience import WorkExperienceOut
-from app.schemas.hr.collaborator import CollaboratorProfileOut, CollaboratorSummaryOut, ProfilePreviewOut
+from app.schemas.hr.collaborator import CollaboratorProfileOut, CollaboratorSummaryOut, ProfilePreviewOut, TalentPoolItemOut
 from app.schemas.collaborator.skill import CollaboratorSkillOut, CategoryOut, VerifySkillRequest
 from app.database.models.skill import Skill
 from app.database.models.collaborator import Collaborator
@@ -88,6 +88,57 @@ class CollaboratorManagementService:
 
         raw_page = await paginate(self.db, stmt, params=params)
         return self._map_to_strict_page(raw_page)
+
+    # ------------------------------------------------------------------
+    # Talent Pool (HR Users Dashboard)
+    # ------------------------------------------------------------------
+
+    _SORTABLE_COLUMNS = frozenset({"first_name", "last_name", "email", "created_at"})
+
+    async def list_talent_pool(
+        self,
+        params: Params,
+        search: str | None = None,
+        department_id: int | None = None,
+        job_position_id: int | None = None,
+        sort_by: str | None = None,
+        sort_order: str | None = None,
+    ) -> PaginatedResponse[TalentPoolItemOut]:
+        stmt = (
+            select(Collaborator)
+            .join(Collaborator.user)
+            .where(User.system_role == "COLLABORATOR")
+            .options(
+                joinedload(Collaborator.user).joinedload(User.job_position),
+                joinedload(Collaborator.user).joinedload(User.department),
+                selectinload(Collaborator.skills),
+            )
+        )
+
+        if search:
+            pattern = f"%{search}%"
+            stmt = stmt.where(
+                or_(
+                    User.first_name.ilike(pattern),
+                    User.last_name.ilike(pattern),
+                    User.email.ilike(pattern),
+                )
+            )
+
+        if department_id is not None:
+            stmt = stmt.where(User.department_id == department_id)
+
+        if job_position_id is not None:
+            stmt = stmt.where(User.job_position_id == job_position_id)
+
+        # Safe sort
+        sort_col = sort_by if sort_by in self._SORTABLE_COLUMNS else "first_name"
+        sort_col_attr = getattr(User, sort_col)
+        order_fn = sort_col_attr.desc() if sort_order == "desc" else sort_col_attr.asc()
+        stmt = stmt.order_by(order_fn)
+
+        raw_page = await paginate(self.db, stmt, params=params)
+        return self._map_to_talent_pool_page(raw_page)
 
     async def get_collaborator_profile(
         self,
@@ -285,6 +336,37 @@ class CollaboratorManagementService:
             )
 
         return PaginatedResponse[CollaboratorSummaryOut](
+            items=items,
+            total=raw_page.total,
+            page=raw_page.page,
+            size=raw_page.size,
+            pages=raw_page.pages,
+        )
+
+    def _map_to_talent_pool_page(
+        self, raw_page: Any
+    ) -> PaginatedResponse[TalentPoolItemOut]:
+        items: list[TalentPoolItemOut] = []
+        for collab in raw_page.items:
+            user = collab.user
+            items.append(
+                TalentPoolItemOut(
+                    id=collab.id,
+                    first_name=user.first_name,
+                    last_name=user.last_name,
+                    image_url=user.image_url,
+                    email=user.email,
+                    system_role=user.system_role.value if user.system_role else "COLLABORATOR",
+                    department=user.department.name if user.department else None,
+                    job_position=user.job_position.title if user.job_position else None,
+                    mobility_status=collab.mobility_status.value if collab.mobility_status else None,
+                    skills_count=len(collab.skills) if collab.skills else 0,
+                    is_onboarded=user.is_onboarded,
+                    created_at=user.created_at,
+                )
+            )
+
+        return PaginatedResponse[TalentPoolItemOut](
             items=items,
             total=raw_page.total,
             page=raw_page.page,
