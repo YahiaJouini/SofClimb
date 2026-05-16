@@ -25,6 +25,12 @@ web/src/components/collaborator/profile/training/TrainingItem.tsx
 web/src/components/collaborator/profile/CvCard.tsx
 web/src/components/collaborator/profile/EditContactDialog.tsx
 web/src/components/collaborator/profile/EditProfileDialog.tsx
+web/src/components/collaborator/profile/CvUpdateModal.tsx
+web/src/components/collaborator/profile/cv-update/UpdateUploadStep.tsx
+web/src/components/collaborator/profile/cv-update/UpdateSkillMappingStep.tsx
+web/src/components/collaborator/profile/cv-update/UpdateFinalizeStep.tsx
+web/src/components/collaborator/profile/cv-update/UpdateReviewStep.tsx
+web/src/components/collaborator/profile/cv-update/UpdateBasicInfoStep.tsx
 web/src/components/collaborator/projects/marketplace/MarketplaceContent.tsx
 web/src/components/collaborator/projects/marketplace/MarketplaceDetailContent.tsx
 web/src/components/collaborator/projects/marketplace/MarketplaceProjectCard.tsx
@@ -39,8 +45,6 @@ web/src/components/collaborator/projects/my-projects/ProjectCard.tsx
 web/src/components/collaborator/projects/my-projects/LedProjectCard.tsx
 web/src/components/collaborator/projects/my-projects/SummaryBar.tsx
 web/src/components/collaborator/skills/SelectionChipBar.tsx
-web/src/components/collaborator/skills/my-skills-columns.tsx
-web/src/components/collaborator/skills/requested-skills-columns.tsx
 web/src/components/collaborator/skills/ProficiencyDrawer.tsx
 web/src/components/collaborator/skills/SkillPillBase.tsx
 web/src/components/collaborator/skills/BrowseGrid.tsx
@@ -48,6 +52,9 @@ web/src/components/collaborator/skills/MySkillsTab.tsx
 web/src/components/collaborator/skills/SkillPill.tsx
 web/src/components/collaborator/skills/recommendations-columns.tsx
 web/src/components/collaborator/skills/RecommendationsTab.tsx
+web/src/components/collaborator/skills/my-skills-columns.tsx
+web/src/components/collaborator/skills/RequestedSkillsTab.tsx
+web/src/components/collaborator/skills/requested-skills-columns.tsx
 web/src/components/collaborator/training-catalog/CatalogCard.tsx
 web/src/components/collaborator/training-catalog/CatalogBrowseContent.tsx
 web/src/components/collaborator/training-catalog/enrollment-columns.tsx
@@ -85,6 +92,10 @@ web/src/components/global/SearchInput.tsx
 web/src/components/global/UnderConstruction.tsx
 web/src/components/global/CollaboratorPreviewDialog.tsx
 web/src/components/global/CollaboratorProfilePage.tsx
+web/src/components/global/CvDropZone.tsx
+web/src/components/global/CvSkillMappingBody.tsx
+web/src/components/global/CvBasicInfoFormBody.tsx
+web/src/components/global/CvProfileReviewBody.tsx
 web/src/components/hr/applications/columns.tsx
 web/src/components/hr/applications/StaffingFunnelContent.tsx
 web/src/components/hr/categories/CategoryCardSkeleton.tsx
@@ -115,6 +126,9 @@ web/src/components/hr/training-catalog/TrainingCatalogDialog.tsx
 web/src/components/hr/verifications/columns.tsx
 web/src/components/hr/verifications/VerificationReviewDialog.tsx
 web/src/components/hr/verifications/VerificationsContent.tsx
+web/src/components/hr/skill-requests/ApproveSkillDialog.tsx
+web/src/components/hr/skill-requests/SkillRequestsContent.tsx
+web/src/components/hr/skill-requests/columns.tsx
 web/src/components/skeleton/CategorySidebarSkeleton.tsx
 web/src/components/skeleton/MarketplaceProjectSkeleton.tsx
 web/src/components/skeleton/MySkillsSkeleton.tsx
@@ -152,8 +166,8 @@ web/src/components/ui/textarea.tsx
 web/src/components/ui/tooltip.tsx
 web/src/components/ui/sidebar.tsx
 web/src/components/ui/calendar.tsx
-web/src/components/ui/data-table.tsx
 web/src/components/ui/select.tsx
+web/src/components/ui/data-table.tsx
 web/src/components/theme-provider.tsx
 web/src/components/onboarding/OnboardingFooter.tsx
 web/src/components/onboarding/OnboardingSidebar.tsx
