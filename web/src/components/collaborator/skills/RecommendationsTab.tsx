@@ -18,6 +18,7 @@ import {
   useInvalidateRecommendations,
 } from "@/hooks/query/collaborator/useRecommendations"
 import { useAddSkills } from "@/hooks/query/collaborator/useCollaboratorSkills"
+import { SKILL_ORIGINS } from "@/config/constants"
 
 // ── Multi-phase loading messages ─────────────────────────────────────────────
 
@@ -101,6 +102,7 @@ export function RecommendationsTab() {
           {
             skill_id: drawerRec.skill_id,
             proficiency_level: proficiency,
+            origin: SKILL_ORIGINS.AI_RECOMMENDATION,
           },
         ],
       })
@@ -127,6 +129,7 @@ export function RecommendationsTab() {
       const payload = selectedItems.map((s) => ({
         skill_id: s.id,
         proficiency_level: s.proficiency,
+        origin: SKILL_ORIGINS.AI_RECOMMENDATION,
       }))
 
       await addSkills({ skills: payload })

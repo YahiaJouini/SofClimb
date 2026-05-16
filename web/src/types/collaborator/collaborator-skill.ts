@@ -1,11 +1,8 @@
 import type { Category } from "../category"
 import type { Skill } from "../skill"
+import { SKILL_ORIGINS } from "@/config/constants"
 
-export type SkillOrigin =
-  | "MANUAL"
-  | "CV_EXTRACTION"
-  | "AI_RECOMMENDATION"
-  | "REQUESTED"
+export type SkillOrigin = keyof typeof SKILL_ORIGINS
 
 export type SkillCategory = Pick<Category, "id" | "name" | "slug">
 

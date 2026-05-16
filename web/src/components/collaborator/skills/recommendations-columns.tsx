@@ -6,6 +6,12 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { TableCell } from "@/components/global/TableCell"
 import type { SkillRecommendation } from "@/types/collaborator/recommendation"
 import { useCollaboratorSkillsStore } from "@/store/useCollaboratorSkillsStore"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 /**
  * Row type for the DataTable — extends SkillRecommendation with the
@@ -94,9 +100,18 @@ export const getRecommendationColumns = ({
     header: "AI Reasoning",
     cell: ({ row }) => (
       <TableCell truncate={false}>
-        <span className="text-muted-foreground text-sm leading-snug italic">
-          {row.original.reason}
-        </span>
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <div className="max-w-[250px] truncate text-muted-foreground text-sm leading-snug italic">
+                {row.original.reason}
+              </div>
+            </TooltipTrigger>
+            <TooltipContent className="max-w-sm">
+              <p className="text-sm italic">{row.original.reason}</p>
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
       </TableCell>
     ),
   },
