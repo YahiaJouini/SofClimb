@@ -102,3 +102,22 @@ export const reviewEnrollment = async (
   )
   return extractData(data)
 }
+
+// ── Enrollments for a catalog item ──────────────────────────
+
+export const hrEnrollmentKeys = {
+  all: ["hr-enrollments"] as const,
+  list: (catalogId: UUID, params?: unknown) =>
+    [...hrEnrollmentKeys.all, catalogId, "list", params] as const,
+}
+
+export const getTrainingEnrollments = async (
+  catalogId: UUID,
+  params: PaginationParams,
+): Promise<Paginated<EnrollmentOut>> => {
+  const { data } = await apiClient.get<ApiResponse<Paginated<EnrollmentOut>>>(
+    `/hr/training-catalog/${catalogId}/enrollments`,
+    { params },
+  )
+  return extractData(data)
+}

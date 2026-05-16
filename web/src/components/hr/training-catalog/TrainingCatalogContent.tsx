@@ -16,6 +16,7 @@ type Props = {
   onSearchChange: (search: string | null) => void
   onEdit: (item: TrainingCatalogItem) => void
   onDelete: (id: TrainingCatalogItem["id"]) => void
+  onViewEnrollments?: (item: TrainingCatalogItem) => void
 }
 
 export function TrainingCatalogContent({
@@ -25,6 +26,7 @@ export function TrainingCatalogContent({
   onSearchChange,
   onEdit,
   onDelete,
+  onViewEnrollments,
 }: Props) {
   const { data, isFetching, isError } = useTrainingCatalog({
     page: params.page,
@@ -35,8 +37,8 @@ export function TrainingCatalogContent({
   })
 
   const columns = useMemo(
-    () => getTrainingCatalogColumns(onEdit, onDelete),
-    [onEdit, onDelete],
+    () => getTrainingCatalogColumns(onEdit, onDelete, onViewEnrollments),
+    [onEdit, onDelete, onViewEnrollments],
   )
 
   if (isError)

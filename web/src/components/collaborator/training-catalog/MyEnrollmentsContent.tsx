@@ -19,6 +19,7 @@ type Props = {
   onSubmit: (enrollment: MyEnrollment) => void
   onCancel: (enrollment: MyEnrollment) => void
   onResubmit: (enrollment: MyEnrollment) => void
+  onViewAttachments?: (enrollment: MyEnrollment) => void
   toolbarSlot?: React.ReactNode
 }
 
@@ -33,6 +34,7 @@ export function MyEnrollmentsContent({
   onSubmit,
   onCancel,
   onResubmit,
+  onViewAttachments,
   toolbarSlot,
 }: Props) {
   const { data, isFetching, isError } = useMyEnrollments({
@@ -43,8 +45,8 @@ export function MyEnrollmentsContent({
   })
 
   const columns = useMemo(
-    () => getEnrollmentColumns(onSubmit, onCancel, onResubmit),
-    [onSubmit, onCancel, onResubmit],
+    () => getEnrollmentColumns(onSubmit, onCancel, onResubmit, onViewAttachments),
+    [onSubmit, onCancel, onResubmit, onViewAttachments],
   )
 
   if (isError)

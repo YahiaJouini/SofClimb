@@ -7,6 +7,7 @@ import {
   reviewEnrollment,
   updateTrainingCatalog,
 } from "@/api/hr/training-catalog"
+import { myEnrollmentKeys } from "@/api/collaborator/training-catalog"
 import { categoryKeys } from "@/api/category"
 import type {
   TrainingCatalogCreate,
@@ -73,6 +74,9 @@ export const useReviewEnrollment = () => {
         }),
         queryClient.invalidateQueries({
           queryKey: hrTrainingCatalogKeys.all,
+        }),
+        queryClient.invalidateQueries({
+          queryKey: myEnrollmentKeys.all,
         }),
       ])
     },

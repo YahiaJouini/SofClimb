@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/select"
 import { VerificationsContent } from "@/components/hr/verifications/VerificationsContent"
 import { VerificationReviewDialog } from "@/components/hr/verifications/VerificationReviewDialog"
+import { AttachmentsViewerDialog } from "@/components/hr/verifications/AttachmentsViewerDialog"
 import { useReviewEnrollment } from "@/hooks/mutations/hr/useTrainingCatalogMutations"
 import type { VerificationFiltersType } from "@/schema/filters"
 import type { EnrollmentOut } from "@/types/hr/training-catalog"
@@ -40,6 +41,7 @@ function HRVerificationsPage() {
     enrollment: EnrollmentOut | null
     mode: "approve" | "reject"
   }>({ enrollment: null, mode: "approve" })
+  const [attachmentsView, setAttachmentsView] = useState<EnrollmentOut | null>(null)
 
   const { mutateAsync: reviewEnrollment, isPending: isReviewing } =
     useReviewEnrollment()
@@ -89,6 +91,7 @@ function HRVerificationsPage() {
           onReject={(enrollment) =>
             setReviewState({ enrollment, mode: "reject" })
           }
+          onViewAttachments={(enrollment) => setAttachmentsView(enrollment)}
           isReviewing={isReviewing}
           toolbarSlot={statusFilterSlot}
         />
@@ -105,6 +108,16 @@ function HRVerificationsPage() {
           onSubmit={async (enrollmentId, payload) => {
             await reviewEnrollment({ enrollmentId, payload })
           }}
+        />
+      )}
+
+      {attachmentsView && (
+        <AttachmentsViewerDialog
+          key={`attachments-${attachmentsView.id}`}
+          open
+          onOpenChange={(open) => !open && setAttachmentsView(null)}
+          attachments={attachmentsView.attachments}
+          title={attachmentsView.training.title}
         />
       )}
     </div>
