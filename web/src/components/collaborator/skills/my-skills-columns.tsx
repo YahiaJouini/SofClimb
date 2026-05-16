@@ -1,11 +1,21 @@
 import type { ColumnDef } from "@tanstack/react-table"
-import { Setting2, Trash, User, DocumentText, Magicpen, MessageQuestion } from "iconsax-react"
+import {
+  Setting2,
+  Trash,
+  User,
+  DocumentText,
+  Magicpen,
+  MessageQuestion,
+} from "iconsax-react"
 
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { TableCell } from "@/components/global/TableCell"
 import { PROFICIENCY_LEVELS } from "@/config/constants"
-import type { CollaboratorSkill, SkillOrigin } from "@/types/collaborator/collaborator-skill"
+import type {
+  CollaboratorSkill,
+  SkillOrigin,
+} from "@/types/collaborator/collaborator-skill"
 import { useCollaboratorSkillsStore } from "@/store/useCollaboratorSkillsStore"
 import {
   Tooltip,
@@ -33,7 +43,10 @@ const getProficiencyColor = (level: number) => {
 
 // ── Origin indicator ─────────────────────────────────────────────────────────
 
-const ORIGIN_CONFIG: Record<SkillOrigin, { icon: React.ElementType; label: string; color: string }> = {
+const ORIGIN_CONFIG: Record<
+  SkillOrigin,
+  { icon: React.ElementType; label: string; color: string }
+> = {
   MANUAL: {
     icon: User,
     label: "Manually Added",
@@ -76,21 +89,34 @@ const CheckboxCell = ({ row }: { row: any }) => {
 
 const CheckboxHeader = ({ table }: { table: any }) => {
   const selectedSkillsObj = useCollaboratorSkillsStore((s) => s.selectedSkills)
-  const setMultipleSkills = useCollaboratorSkillsStore((s) => s.setMultipleSkills)
-  
-  const currentRows = table.getRowModel().rows as { original: CollaboratorSkill }[]
-  const isAllSelected = currentRows.length > 0 && currentRows.every((row) => !!selectedSkillsObj[row.original.id])
-  const isSomeSelected = currentRows.some((row) => !!selectedSkillsObj[row.original.id])
-  
+  const setMultipleSkills = useCollaboratorSkillsStore(
+    (s) => s.setMultipleSkills,
+  )
+
+  const currentRows = table.getRowModel().rows as {
+    original: CollaboratorSkill
+  }[]
+  const isAllSelected =
+    currentRows.length > 0 &&
+    currentRows.every((row) => !!selectedSkillsObj[row.original.id])
+  const isSomeSelected = currentRows.some(
+    (row) => !!selectedSkillsObj[row.original.id],
+  )
+
   const handleToggleAll = (checked: boolean) => {
-    const skillsToToggle = currentRows.map((row) => ({ id: row.original.id, name: row.original.name }))
+    const skillsToToggle = currentRows.map((row) => ({
+      id: row.original.id,
+      name: row.original.name,
+    }))
     setMultipleSkills(skillsToToggle, checked)
   }
 
   return (
     <div className="flex items-center px-1">
       <Checkbox
-        checked={isAllSelected ? true : isSomeSelected ? "indeterminate" : false}
+        checked={
+          isAllSelected ? true : isSomeSelected ? "indeterminate" : false
+        }
         onCheckedChange={(v) => handleToggleAll(!!v)}
         aria-label="Select all"
       />
@@ -136,7 +162,9 @@ export const getMySkillsColumns = (
       const colorClass = getProficiencyColor(level)
       return (
         <TableCell>
-          <span className={`${colorClass} inline-flex items-center rounded-full px-3 py-1 text-xs font-medium tracking-wide`}>
+          <span
+            className={`${colorClass} inline-flex items-center rounded-full px-3 py-1 text-xs font-medium tracking-wide`}
+          >
             {label}
           </span>
         </TableCell>
@@ -148,7 +176,7 @@ export const getMySkillsColumns = (
     header: "Origin",
     cell: ({ row }) => {
       const origin = row.original.origin
-      const config = ORIGIN_CONFIG[origin]
+      const config = ORIGIN_CONFIG[origin] ?? ORIGIN_CONFIG.MANUAL
       const Icon = config.icon
 
       return (
@@ -156,7 +184,9 @@ export const getMySkillsColumns = (
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
-                <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium ${config.color}`}>
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium ${config.color}`}
+                >
                   <Icon size="14" variant="Bold" color="currentColor" />
                   {config.label}
                 </span>

@@ -18,7 +18,7 @@ from app.core.exceptions import (
 )
 from app.database.models.category import Category
 from app.database.models.collaborator import Collaborator, CollaboratorSkill
-from app.database.models.enum import EnrollmentStatus
+from app.database.models.enum import EnrollmentStatus, NotificationType
 from app.database.models.skill import Skill
 from app.database.models.training_catalog import TrainingCatalog, TrainingCatalogSkill
 from app.database.models.training_enrollment import TrainingEnrollment

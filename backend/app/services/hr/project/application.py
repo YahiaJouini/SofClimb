@@ -15,7 +15,6 @@ from app.database.models.user import User
 from app.schemas.auth import Claims
 from app.schemas.hr.project.crud import ApplicationReviewRequest
 from app.schemas.hr.project.read import ApplicationOut
-from app.schemas.pagination import PaginatedResponse
 from app.services.notification import NotificationPaths, NotificationService
 from ._base import HRProjectBaseService
 
