@@ -171,7 +171,7 @@ function CollaboratorTrainingCatalogPage() {
                 updateSearch({ training_type: value, page: 1 })
               }
               onOpenNowChange={(value) =>
-                updateSearch({ openNow: value ? null : "false", page: 1 })
+                updateSearch({ openNow: value ? "true" : "false", page: 1 })
               }
             />
           ) : (

@@ -1,4 +1,3 @@
-import { useState } from "react"
 import { People, TickCircle, Warning2, InfoCircle, Clock } from "iconsax-react"
 import { UserMinus } from "lucide-react"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -6,7 +5,7 @@ import { UserAvatar } from "@/components/global/UserAvatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { BaseDialog } from "@/components/global/BaseDialog"
-import { CollaboratorPreviewDialog } from "@/components/global/CollaboratorPreviewDialog"
+import { useNavigate } from "@tanstack/react-router"
 import { useProjectRoster } from "@/hooks/query/hr/useRoster"
 import type { UUID } from "@/types/global"
 import type { RosterMember } from "@/types/hr/project"
@@ -56,8 +55,8 @@ export function TeamRosterDialog({
   lead,
   onUnassign,
 }: Props) {
+  const navigate = useNavigate()
   const { data, isLoading, isError } = useProjectRoster(projectId)
-  const [viewingProfileId, setViewingProfileId] = useState<string | null>(null)
 
   return (
     <>
@@ -77,7 +76,7 @@ export function TeamRosterDialog({
             <button
               type="button"
               className="flex min-w-0 flex-1 items-center gap-3 rounded-lg p-1 -m-1 hover:bg-primary/5 transition-colors cursor-pointer"
-              onClick={() => setViewingProfileId(lead.id)}
+              onClick={() => navigate({ to: `/hr/profiles/${lead.id}` })}
               title="View profile"
             >
               <div className="ring-primary/20 h-10 w-10 shrink-0 overflow-hidden rounded-full ring-2">
@@ -178,7 +177,7 @@ export function TeamRosterDialog({
                     <button
                       type="button"
                       className="flex min-w-0 items-center gap-3 rounded-lg p-1 -m-1 hover:bg-muted/30 transition-colors cursor-pointer"
-                      onClick={() => setViewingProfileId(member.collaborator.id)}
+                      onClick={() => navigate({ to: `/hr/profiles/${member.collaborator.id}` })}
                       title="View profile"
                     >
                       <UserAvatar
@@ -244,12 +243,6 @@ export function TeamRosterDialog({
       </div>
     </BaseDialog>
 
-    {/* Profile drill-down */}
-    <CollaboratorPreviewDialog
-      collaboratorId={viewingProfileId}
-      open={viewingProfileId !== null}
-      onOpenChange={(open) => !open && setViewingProfileId(null)}
-    />
   </>
   )
 }

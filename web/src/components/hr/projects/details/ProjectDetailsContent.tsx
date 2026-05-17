@@ -1,4 +1,3 @@
-import { useState } from "react"
 import { useNavigate } from "@tanstack/react-router"
 import { Briefcase } from "lucide-react"
 import { PageHeader } from "@/components/global/PageHeader"
@@ -12,8 +11,6 @@ import { ProjectDetailHeader } from "./ProjectDetailHeader"
 import { ProjectRolesList } from "./ProjectRolesList"
 import { RoleDialog } from "./RoleDialog"
 import { TeamRosterDialog } from "./TeamRosterDialog"
-import { CollaboratorPreviewDialog } from "@/components/global/CollaboratorPreviewDialog"
-
 import Loader from "@/components/svg/Loader"
 import {
   useArchiveProject,
@@ -37,7 +34,6 @@ type Props = {
 export function ProjectDetailsContent({ projectId }: Props) {
   const navigate = useNavigate()
   const ui = useProjectUIStore()
-  const [viewingProfileId, setViewingProfileId] = useState<string | null>(null)
 
   const { data: project, isLoading } = useProject(projectId)
 
@@ -147,7 +143,7 @@ export function ProjectDetailsContent({ projectId }: Props) {
           onViewApplications={ui.openApplications}
           onEditRole={ui.openEditRole}
           onCancelRole={ui.openCancelConfirm}
-          onViewProfile={(id) => setViewingProfileId(id)}
+          onViewProfile={(id) => navigate({ to: `/hr/profiles/${id}` })}
         />
       </div>
 
@@ -293,12 +289,6 @@ export function ProjectDetailsContent({ projectId }: Props) {
         }}
       />
 
-      {/* Global Collaborator Profile Dialog */}
-      <CollaboratorPreviewDialog
-        collaboratorId={viewingProfileId}
-        open={viewingProfileId !== null}
-        onOpenChange={(open) => !open && setViewingProfileId(null)}
-      />
     </div>
   )
 }

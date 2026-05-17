@@ -73,7 +73,8 @@ export const catalogBrowseFiltersSchema = paginationSchema.extend({
   openNow: z.preprocess(
     (val) => {
       if (val === null || val === undefined) return true
-      if (val === "false") return false
+      if (val === "false" || val === false) return false
+      if (val === "true" || val === true) return true
       return true
     },
     z.boolean(),
