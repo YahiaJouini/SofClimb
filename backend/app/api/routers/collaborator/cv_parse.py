@@ -15,6 +15,8 @@ from __future__ import annotations
 
 import logging
 
+import httpx
+
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, status
 from pydantic_ai.exceptions import ModelAPIError
 from sqlalchemy import select
@@ -88,11 +90,17 @@ async def parse_cv(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail=str(exc),
         ) from exc
+    except httpx.TimeoutException as exc:
+        logger.warning("cv_pipeline.llm_timeout", exc_info=True)
+        raise HTTPException(
+            status_code=status.HTTP_504_GATEWAY_TIMEOUT,
+            detail="AI provider timeout. Please try again.",
+        ) from exc
     except ModelAPIError as exc:
         logger.warning("cv_pipeline.llm_provider_error", exc_info=True)
         raise HTTPException(
-            status_code=status.HTTP_502_BAD_GATEWAY,
-            detail="AI model is unavailable. Check your OpenRouter API key and network connectivity.",
+            status_code=status.HTTP_504_GATEWAY_TIMEOUT,
+            detail="AI provider timeout. Please try again.",
         ) from exc
     except Exception:
         logger.exception("cv_pipeline.unexpected_error")

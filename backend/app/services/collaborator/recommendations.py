@@ -16,6 +16,7 @@ import logging
 from datetime import datetime, timezone
 from uuid import UUID
 
+import httpx
 from pydantic_ai import Agent
 from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.output import NativeOutput
@@ -67,6 +68,10 @@ their career, based on their current profile.
 6. Use the EXACT skill names from the canonical list — no variations or inventions.
 7. The reason must reference concrete profile data (e.g., "Complements your AWS certification"
    not "This is a popular skill").
+
+── OUTPUT FORMAT ──
+Return ONLY a raw JSON object. Do NOT wrap the output in markdown code fences.
+Do NOT include the word 'json'. Do NOT add any text before or after the JSON.
 """
 
 
@@ -327,11 +332,16 @@ class SkillRecommendationService:
     async def _call_agent(self, prompt: str) -> _LLMRecommendationOutput | None:
         """Invoke the PydanticAI agent with structured output."""
         try:
+            http_client = httpx.AsyncClient(
+                timeout=httpx.Timeout(120.0, connect=10.0),
+                headers={"X-OR-No-Fallback": "true"},
+            )
             llm = OpenAIChatModel(
                 settings.LLM_MODEL,
                 provider=OpenAIProvider(
                     base_url=settings.OPENROUTER_BASE_URL,
                     api_key=settings.OPENROUTER_API_KEY,
+                    http_client=http_client,
                 ),
             )
 
@@ -339,13 +349,16 @@ class SkillRecommendationService:
                 model=llm,
                 output_type=NativeOutput(_LLMRecommendationOutput),
                 system_prompt=_SYSTEM_PROMPT,
-                retries=2,
+                retries=0,
                 model_settings=ModelSettings(temperature=0.0),
             )
 
             result = await agent.run(prompt)
             return result.output
 
+        except httpx.TimeoutException:
+            logger.warning("skill_recommendations.agent_timeout | provider did not respond within 120 s")
+            return None
         except Exception:
             logger.exception("skill_recommendations.agent_call_failed")
             return None

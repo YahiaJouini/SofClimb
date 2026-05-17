@@ -35,7 +35,7 @@ from pydantic_ai.output import NativeOutput
 from pydantic_ai.providers.openai import OpenAIProvider
 from pydantic_ai.settings import ModelSettings
 from sqlalchemy import and_, func, or_, select
-from sqlalchemy.orm import joinedload, selectinload
+from sqlalchemy.orm import joinedload, selectinload, with_loader_criteria
 
 from app.core.config import settings
 from app.database.models.collaborator import Collaborator, CollaboratorSkill, ProjectAssignment
@@ -260,7 +260,14 @@ class HRStaffingService(HRProjectBaseService):
         role_id: int,
         required_hours: int,
     ) -> list[dict]:
-        """Load the full filtered pool (no pagination) with collaborator skills loaded."""
+        """Load the full filtered pool (no pagination) with HR-verified collaborator skills.
+
+        ``with_loader_criteria`` constrains the ``CollaboratorSkill`` entity
+        within this query's load scope to ``is_verified IS TRUE``, ensuring
+        that ``matched_skill_count``, ``match_percentage``, and the LLM prompt
+        payload are computed exclusively against HR-approved skills.
+        Unverified (pending) skills are invisible to the ranking engine.
+        """
         active_load_subq = self._active_load_subquery()
         filters = self._build_base_filters(role_id, required_hours, active_load_subq)
 
@@ -273,6 +280,10 @@ class HRStaffingService(HRProjectBaseService):
             .options(
                 joinedload(Collaborator.user).joinedload(User.job_position),
                 selectinload(Collaborator.skills),
+                with_loader_criteria(
+                    CollaboratorSkill,
+                    CollaboratorSkill.is_verified.is_(True),
+                ),
             )
             .where(*filters)
             .order_by(User.first_name.asc())
