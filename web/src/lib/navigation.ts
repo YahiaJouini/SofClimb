@@ -63,13 +63,6 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
       section: "Identity",
     },
     {
-      label: "My CV",
-      href: "/under-construction",
-      icon: Data,
-      section: "Identity",
-      disabled: true,
-    },
-    {
       label: "Published Projects",
       href: "/collaborator/projects",
       icon: Global,

@@ -217,18 +217,14 @@ export function ApplicationDetailsDialog({
 
               <div className="space-y-4">
                 {application.reviewed_by && (
-                  <button
-                    type="button"
-                    onClick={() => openPreview(application.reviewed_by!.id)}
-                    className="bg-muted/20 border-border/50 hover:bg-muted/40 flex w-full items-center gap-3 rounded-lg border p-3 transition-colors cursor-pointer"
-                  >
+                  <div className="bg-muted/20 border-border/50 flex w-full items-center gap-3 rounded-lg border p-3">
                     <UserAvatar
                       imageUrl={application.reviewed_by.image_url}
                       firstName={application.reviewed_by.first_name}
                       lastName={application.reviewed_by.last_name}
                       className="h-9 w-9 border shadow-sm"
                     />
-                    <div className="flex flex-col text-left">
+                    <div className="flex flex-col">
                       <span className="text-muted-foreground mb-1 text-[10px] leading-none font-bold tracking-widest uppercase">
                         Reviewed By
                       </span>
@@ -243,7 +239,7 @@ export function ApplicationDetailsDialog({
                     >
                       {application.reviewed_by.system_role}
                     </Badge>
-                  </button>
+                  </div>
                 )}
 
                 {isRejected && application.rejection_reason && (

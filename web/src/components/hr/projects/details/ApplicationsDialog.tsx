@@ -2,7 +2,7 @@ import { ArchiveBook, More, User, SearchStatus1, TickCircle, CloseCircle } from 
 import { useMemo, useState } from "react"
 import { toast } from "react-hot-toast"
 
-import { CollaboratorPreviewDialog } from "@/components/global/CollaboratorPreviewDialog"
+import { useNavigate } from "@tanstack/react-router"
 import { UserAvatar } from "@/components/global/UserAvatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -38,7 +38,7 @@ import {
   APPLICATION_STATUS_LABELS,
   APPLICATION_STATUS_ORDER,
 } from "@/config/constants"
-import type { Collaborator } from "@/types/collaborator"
+
 import type { BaseDialogProps } from "@/types/dialog"
 
 type ApplicationsDialogProps = {
@@ -54,13 +54,13 @@ export function ApplicationsDialog({
   roleTitle,
   projectId,
 }: ApplicationsDialogProps) {
+  const navigate = useNavigate()
   const { data: applications, isLoading } = useRoleApplications(roleId)
   const { mutateAsync: reviewApp, isPending } = useReviewApplication(
     roleId,
     projectId,
   )
 
-  const [profileId, setProfileId] = useState<Collaborator["id"] | null>(null)
   const [rejectionApp, setRejectionApp] = useState<ProjectApplication | null>(
     null,
   )
@@ -225,7 +225,7 @@ export function ApplicationsDialog({
                         <Button
                           variant="outline"
                           className="h-9"
-                          onClick={() => setProfileId(app.collaborator.id)}
+                          onClick={() => navigate({ to: `/hr/profiles/${app.collaborator.id}` })}
                         >
                           View profile
                         </Button>
@@ -243,7 +243,7 @@ export function ApplicationsDialog({
                           <DropdownMenuContent align="end" className="w-56">
                             <DropdownMenuLabel>Actions</DropdownMenuLabel>
                             <DropdownMenuItem
-                              onClick={() => setProfileId(app.collaborator.id)}
+                              onClick={() => navigate({ to: `/hr/profiles/${app.collaborator.id}` })}
                             >
                               <User
                                 size="16"
@@ -316,12 +316,6 @@ export function ApplicationsDialog({
           </div>
         )}
       </div>
-
-      <CollaboratorPreviewDialog
-        collaboratorId={profileId}
-        open={!!profileId}
-        onOpenChange={(open) => !open && setProfileId(null)}
-      />
 
       {rejectionApp && (
         <RejectionDialog
