@@ -3,7 +3,6 @@ import { UserAvatar } from "@/components/global/UserAvatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
-import { useApplyToRole } from "@/hooks/mutations/collaborator/useApplicationMutations"
 import { useMarketplaceProject } from "@/hooks/query/collaborator/useMarketplace"
 import type { BaseDialogProps } from "@/types/dialog"
 import type { UUID } from "@/types/global"
@@ -16,7 +15,9 @@ import {
     ShieldTick,
 } from "iconsax-react"
 import { useRef } from "react"
-import { MarketplaceRoleCard } from "./MarketplaceRoleCard"
+import { RoleSummaryList } from "./RoleSummaryList"
+
+const MATCH_GATE = 80
 
 type Props = {
   projectId: UUID | null
@@ -28,7 +29,6 @@ export function MarketplaceQuickViewDialog({
   onOpenChange,
 }: Props) {
   const { data: project, isLoading } = useMarketplaceProject(projectId!)
-  const { mutateAsync: applyToRole } = useApplyToRole(projectId!)
 
   // 1. Cache the project data to survive the exit animation
   const cachedProject = useRef<typeof project>(null)
@@ -39,9 +39,12 @@ export function MarketplaceQuickViewDialog({
   // 2. Fall back to the cache if the active project is suddenly undefined
   const renderProject = project || cachedProject.current
 
-  const handleApply = async (roleId: number) => {
-      await applyToRole(roleId)
-  }
+  // 3. Count roles that match the user's profile (>= MATCH_GATE)
+  const rolesMatchingProfile = renderProject?.roles.filter(
+    (role) =>
+      role.skills.length > 0 &&
+      Math.round((role.match_count / role.skills.length) * 100) >= MATCH_GATE,
+  ).length ?? 0
 
   return (
     <BaseDialog
@@ -63,7 +66,7 @@ export function MarketplaceQuickViewDialog({
                 search={{ page: 1, size: 14, search: null }}
                 onClick={() => onOpenChange(false)}
               >
-                Full Project Dashboard{" "}
+                View Roles &amp; Apply{" "}
                 <ExportSquare
                   size="16"
                   variant="Bold" color="currentColor"
@@ -120,6 +123,18 @@ export function MarketplaceQuickViewDialog({
                   />
                   <span>{renderProject.roles.length} Open Roles</span>
                 </div>
+                {rolesMatchingProfile > 0 && (
+                  <div className="flex items-center gap-1.5">
+                    <ShieldTick
+                      size="16"
+                      variant="Outline" color="currentColor"
+                    />
+                    <span className="text-primary font-semibold">
+                      {rolesMatchingProfile} Role
+                      {rolesMatchingProfile !== 1 ? "s" : ""} Match Your Profile
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -165,8 +180,8 @@ export function MarketplaceQuickViewDialog({
               </div>
             </div>
 
-            {/* Right Column: Roles */}
-            <div className="space-y-6 md:col-span-2">
+            {/* Right Column: Role Summary List */}
+            <div className="space-y-4 md:col-span-2">
               <div className="flex items-center justify-between">
                 <h4 className="text-muted-foreground flex items-center gap-2 text-xs font-bold tracking-widest uppercase">
                   <ShieldTick
@@ -180,17 +195,7 @@ export function MarketplaceQuickViewDialog({
                 </Badge>
               </div>
 
-              <div className="flex flex-col gap-4">
-                {renderProject.roles.map((role) => (
-                  <MarketplaceRoleCard
-                    key={role.id}
-                    role={role}
-                    isLead={renderProject.is_lead}
-                    remainingCapacity={renderProject.remaining_capacity}
-                    onApply={handleApply}
-                  />
-                ))}
-              </div>
+              <RoleSummaryList roles={renderProject.roles} />
             </div>
           </div>
         </div>

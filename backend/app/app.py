@@ -12,7 +12,6 @@ logging.getLogger("httpx").setLevel(logging.WARNING)
 logging.getLogger("httpcore").setLevel(logging.WARNING)
 
 from pathlib import Path
-import asyncio
 
 from typing import Callable, Awaitable
 from fastapi import FastAPI, Request, Response
