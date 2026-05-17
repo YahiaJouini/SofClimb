@@ -21,6 +21,7 @@ import type {
   ProjectDetail,
   ProjectRole,
 } from "@/types/project"
+import type { AIStaffingResponse, RoleCandidate } from "@/types/hr/staffing"
 
 // ---------------------------------------------------------------------------
 // Query keys
@@ -208,6 +209,37 @@ export const reviewApplication = async (
 }
 
 // ---------------------------------------------------------------------------
+// Role Candidates (capacity-filtered pool for Direct Assign)
+// ---------------------------------------------------------------------------
+export const roleCandidateKeys = {
+  all: ["hr-role-candidates"] as const,
+  list: (roleId: number, params?: unknown) =>
+    [...roleCandidateKeys.all, roleId, "list", params] as const,
+  aiRecommend: (roleId: number) =>
+    [...roleCandidateKeys.all, roleId, "ai-recommend"] as const,
+}
+
+export const getCandidatesForRole = async (
+  roleId: number,
+  params: { q?: string; page?: number; size?: number },
+): Promise<Paginated<RoleCandidate>> => {
+  const { data } = await apiClient.get<ApiResponse<Paginated<RoleCandidate>>>(
+    `/hr/projects/roles/${roleId}/candidates`,
+    { params },
+  )
+  return extractData(data)
+}
+
+export const getAiRecommendationsForRole = async (
+  roleId: number,
+): Promise<AIStaffingResponse> => {
+  const { data } = await apiClient.get<ApiResponse<AIStaffingResponse>>(
+    `/hr/projects/roles/${roleId}/ai-recommend`,
+  )
+  return extractData(data)
+}
+
+// ---------------------------------------------------------------------------
 // Team Roster
 // ---------------------------------------------------------------------------
 export const rosterKeys = {
@@ -224,4 +256,3 @@ export const getProjectRoster = async (
   >(`/hr/projects/${projectId}/roster`)
   return extractData(data)
 }
-

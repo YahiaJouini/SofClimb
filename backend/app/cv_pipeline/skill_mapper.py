@@ -18,6 +18,7 @@ The final output splits into ``mapped_skills`` and ``unmapped_skills``.
 from __future__ import annotations
 
 import logging
+import time
 from typing import Sequence
 
 import httpx
@@ -38,6 +39,37 @@ from app.services.common.skill_matching import (
 )
 
 logger = logging.getLogger(__name__)
+
+# ── Cache for canonical skills ────────────────────────────────────────────────
+# TTL cache to avoid repeated DB queries (skills change infrequently)
+_CANONICAL_CACHE_TTL_SECONDS: float = 300.0  # 5 minutes
+_canonical_cache: list[tuple[int, str]] | None = None
+_canonical_cache_timestamp: float = 0.0
+
+
+async def _get_canonical_skills_cached(db) -> list[tuple[int, str]]:
+    """Load canonical skills with TTL caching to reduce DB load."""
+    global _canonical_cache, _canonical_cache_timestamp
+
+    now = time.monotonic()
+    if _canonical_cache is not None and (now - _canonical_cache_timestamp) < _CANONICAL_CACHE_TTL_SECONDS:
+        logger.debug("canonical_skills.cache_hit | entries=%d", len(_canonical_cache))
+        return _canonical_cache
+
+    logger.info(
+        "=== [GATE:canonical_query] [BEFORE] file=%s | query=SELECT id, name FROM skills ===",
+        __file__,
+    )
+    result = await db.execute(text("SELECT id, name FROM skills ORDER BY name"))
+    rows = result.fetchall()
+    logger.info(
+        "=== [GATE:canonical_query] [AFTER] file=%s | rows_fetched=%d ===",
+        __file__, len(rows),
+    )
+
+    _canonical_cache = [(row.id, row.name) for row in rows]
+    _canonical_cache_timestamp = now
+    return _canonical_cache
 
 
 # ── Pass 1: Trigram ───────────────────────────────────────────────────────────
@@ -237,18 +269,19 @@ async def map_skills(
     if not remaining:
         return _deduplicate_mapped(trigram_matched), []
 
-    # Load full canonical list for LLM pass
-    logger.info(
-        "=== [GATE:canonical_query] [BEFORE] file=%s | query=SELECT id, name FROM skills ===",
-        __file__,
-    )
-    result = await db.execute(text("SELECT id, name FROM skills ORDER BY name"))
-    _canonical_rows = result.fetchall()
-    logger.info(
-        "=== [GATE:canonical_query] [AFTER] file=%s | rows_fetched=%d ===",
-        __file__, len(_canonical_rows),
-    )
-    canonical_skills = [(row.id, row.name) for row in _canonical_rows]
+    # Load full canonical list for LLM pass (with caching)
+    canonical_skills = await _get_canonical_skills_cached(db)
+
+    # Short-circuit: if too many unmatched skills, skip expensive LLM call
+    # This prevents excessive latency when CVs have many non-standard skills
+    _MAX_LLM_MATCH_SKILLS: int = 20
+    if len(remaining) > _MAX_LLM_MATCH_SKILLS:
+        logger.warning(
+            "map_skills.too_many_unmatched | count=%d, max=%d, skipping_llm_fuzzy_match",
+            len(remaining), _MAX_LLM_MATCH_SKILLS,
+        )
+        all_matched = trigram_matched
+        return _deduplicate_mapped(all_matched), remaining
 
     # Pass 2: LLM fuzzy
     llm_matched, unmapped = await _llm_fuzzy_match(
