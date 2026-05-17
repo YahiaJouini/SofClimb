@@ -257,25 +257,31 @@ class CollaboratorMarketplaceService(CollaboratorProjectBaseService):
                 (required_skill_ids & all_collab_skill_ids) - verified_collab_skill_ids
             )
 
+            all_role_skills = [
+                SkillTinyOut(
+                    id=ns.skill.id,
+                    name=ns.skill.name,
+                    slug=ns.skill.slug,
+                )
+                for ns in role.required_skills
+            ]
+            missing_skills = [
+                s for s in all_role_skills if s.id not in all_collab_skill_ids
+            ]
+
             role_items.append(
                 MarketplaceRoleOut(
                     id=role.id,
                     title=role.title,
                     description=role.description,
-                    skills=[
-                        SkillTinyOut(
-                            id=ns.skill.id,
-                            name=ns.skill.name,
-                            slug=ns.skill.slug,
-                        )
-                        for ns in role.required_skills
-                    ],
+                    skills=all_role_skills,
                     hours_per_week=role.hours_per_week,
                     start_date=role.start_date,
                     end_date=role.end_date,
                     match_count=match_count,
                     has_applied=(role.id in applied_role_ids),
                     unverified_skill_count=unverified_skill_count,
+                    missing_skills=missing_skills,
                 )
             )
 

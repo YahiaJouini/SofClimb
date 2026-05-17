@@ -29,6 +29,7 @@ class MarketplaceRoleOut(BaseModel):
     match_count: int  # verified skills the collaborator already has
     has_applied: bool  # whether the collaborator has a pending application
     unverified_skill_count: int = 0  # required skills owned but not yet verified (excluded from match)
+    missing_skills: list[SkillTinyOut] = []  # required skills the collaborator truly does not own
 
     model_config = ConfigDict(from_attributes=True)
 

@@ -31,6 +31,7 @@ export type MarketplaceRole = {
   match_count: number
   has_applied: boolean
   unverified_skill_count: number
+  missing_skills: SkillTiny[]
 }
 
 export type MarketplaceProject = {
