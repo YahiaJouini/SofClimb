@@ -85,6 +85,10 @@ You are a strict CV/resume data extractor. Your ONLY job is to read CV text and 
 35. Set is_current to true ONLY if the text explicitly says 'Present', 'Current', 'En cours', 'Aujourd\'hui', or 'Actuel'.
 36. If there is an end date, is_current MUST be false.
 37. When in doubt, set is_current to false.
+
+── OUTPUT FORMAT ──
+Return ONLY a raw JSON object. Do NOT wrap the output in markdown code fences.
+Do NOT include the word 'json'. Do NOT add any text before or after the JSON.
 """
 
 
@@ -108,7 +112,10 @@ def create_cv_agent(
     Agent
         Configured agent that produces ``CVRawExtraction`` output.
     """
-    http_client = httpx.AsyncClient(timeout=httpx.Timeout(30.0, read=20.0))
+    http_client = httpx.AsyncClient(
+        timeout=httpx.Timeout(120.0, connect=10.0),
+        headers={"X-OR-No-Fallback": "true"},
+    )
     llm = OpenAIChatModel(
         model,
         provider=OpenAIProvider(
@@ -122,6 +129,6 @@ def create_cv_agent(
         model=llm,
         output_type=NativeOutput(CVRawExtraction),
         system_prompt=_SYSTEM_PROMPT,
-        retries=3,
+        retries=0,
         model_settings=ModelSettings(temperature=0.0),
     )
