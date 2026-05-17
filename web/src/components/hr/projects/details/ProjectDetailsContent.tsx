@@ -48,7 +48,8 @@ export function ProjectDetailsContent({ projectId }: Props) {
   const { mutateAsync: archiveProject } = useArchiveProject()
   const { mutateAsync: updateRole } = useUpdateRole(projectId)
   const { mutateAsync: unassign } = useUnassign(projectId)
-  const { mutateAsync: unassignByCollaborator } = useUnassignByCollaborator(projectId)
+  const { mutateAsync: unassignByCollaborator } =
+    useUnassignByCollaborator(projectId)
 
   if (isLoading) {
     return (
@@ -64,9 +65,7 @@ export function ProjectDetailsContent({ projectId }: Props) {
   const fulfilledCount =
     project.roles?.filter((r) => r.status === "FULFILLED").length ?? 0
   const staffingPercentage =
-    rolesCount > 0
-      ? Math.round((fulfilledCount / rolesCount) * 100)
-      : 0
+    rolesCount > 0 ? Math.round((fulfilledCount / rolesCount) * 100) : 0
 
   return (
     <div className="min-h-content-area custom-scrollbar flex flex-col">
@@ -201,7 +200,7 @@ export function ProjectDetailsContent({ projectId }: Props) {
         <DirectAssignDialog
           open={!!ui.assigningRole}
           onOpenChange={(open) => !open && ui.closeAll()}
-          roleTitle={ui.assigningRole.title}
+          role={ui.assigningRole}
           onAssign={(collaboratorId) =>
             directAssign({
               roleId: ui.assigningRole!.id,

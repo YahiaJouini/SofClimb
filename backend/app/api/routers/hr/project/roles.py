@@ -1,12 +1,14 @@
 import uuid
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.dependencies.auth import require_auth
 from app.database.database import get_session
 from app.database.models.enum import SystemRole
 from app.schemas.auth import Claims
+from fastapi_pagination import Params
+
 from app.schemas.hr.project.crud import (
     DirectAssignRequest,
     ProjectRoleCreate,
@@ -14,8 +16,10 @@ from app.schemas.hr.project.crud import (
     PublishToggleRequest,
 )
 from app.schemas.hr.project.read import ProjectRoleOut
+from app.schemas.hr.project.staffing import AIStaffingResponse, RoleCandidateOut
+from app.schemas.pagination import PaginatedResponse
 from app.schemas.response import ResponseSchema
-from app.services.hr.project import HRProjectRoleService
+from app.services.hr.project import HRProjectRoleService, HRStaffingService
 
 router = APIRouter(tags=["HR Project Roles"])
 
@@ -24,6 +28,12 @@ async def get_role_service(
     db: AsyncSession = Depends(get_session),
 ) -> HRProjectRoleService:
     return HRProjectRoleService(db)
+
+
+async def get_staffing_service(
+    db: AsyncSession = Depends(get_session),
+) -> HRStaffingService:
+    return HRStaffingService(db)
 
 
 @router.post(
@@ -95,6 +105,34 @@ async def unassign(
 ):
     role = await service.unassign(role_id, assignment_id)
     return ResponseSchema(data=role, message="Collaborator unassigned successfully")
+
+
+@router.get(
+    "/roles/{role_id}/candidates",
+    response_model=ResponseSchema[PaginatedResponse[RoleCandidateOut]],
+    summary="List eligible candidates for a role (capacity + assignment filtered)",
+)
+async def list_role_candidates(
+    role_id: int,
+    params: Params = Depends(),
+    q: str | None = Query(None, description="Search by name or email"),
+    service: HRStaffingService = Depends(get_staffing_service),
+):
+    result = await service.get_candidates(role_id=role_id, params=params, q=q)
+    return ResponseSchema(data=result, message="Candidates retrieved successfully")
+
+
+@router.get(
+    "/roles/{role_id}/ai-recommend",
+    response_model=ResponseSchema[AIStaffingResponse],
+    summary="AI staffing recommendation for a role (on-demand)",
+)
+async def ai_recommend_for_role(
+    role_id: int,
+    service: HRStaffingService = Depends(get_staffing_service),
+):
+    result = await service.get_ai_recommendations(role_id=role_id)
+    return ResponseSchema(data=result, message="AI recommendations generated successfully")
 
 
 @router.delete(

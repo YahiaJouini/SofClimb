@@ -18,7 +18,8 @@ import re
 import time
 from dataclasses import dataclass
 
-from sqlalchemy import text
+from sqlalchemy import bindparam, text
+from sqlalchemy.dialects.postgresql import ARRAY, TEXT
 from sqlalchemy.ext.asyncio import AsyncSession
 
 logger = logging.getLogger(__name__)
@@ -95,28 +96,32 @@ async def trigram_match_skills(
         "=== [GATE:trigram_query] [BEFORE] file=%s | unnest_params_size=%d, threshold=%.2f ===",
         __file__, len(unique_inputs), threshold,
     )
-    result = await db.execute(
-        text("""
-            SELECT input_skill, id, name, sim
-            FROM (
-                SELECT
-                    input_skill,
-                    s.id,
-                    s.name,
-                    similarity(LOWER(s.name), input_skill) AS sim,
-                    ROW_NUMBER() OVER (
-                        PARTITION BY input_skill
-                        ORDER BY similarity(LOWER(s.name), input_skill) DESC
-                    ) AS rn
-                FROM unnest(:inputs::text[]) AS input_skill
-                LEFT JOIN skills s
-                    ON similarity(LOWER(s.name), input_skill) > :threshold
-            ) ranked
-            WHERE rn = 1
-            ORDER BY input_skill
-        """),
-        {"inputs": unique_inputs, "threshold": threshold},
+
+    # Use bindparam with explicit array type for PostgreSQL compatibility
+    stmt = text("""
+        SELECT input_skill, id, name, sim
+        FROM (
+            SELECT
+                input_skill,
+                s.id,
+                s.name,
+                similarity(LOWER(s.name), input_skill) AS sim,
+                ROW_NUMBER() OVER (
+                    PARTITION BY input_skill
+                    ORDER BY similarity(LOWER(s.name), input_skill) DESC
+                ) AS rn
+            FROM unnest(:inputs) AS input_skill
+            LEFT JOIN skills s
+                ON similarity(LOWER(s.name), input_skill) > :threshold
+        ) ranked
+        WHERE rn = 1
+        ORDER BY input_skill
+    """).bindparams(
+        bindparam("inputs", unique_inputs, type_=ARRAY(TEXT)),
+        bindparam("threshold", threshold),
     )
+
+    result = await db.execute(stmt)
     _query_elapsed = time.perf_counter() - _query_start
     _rows = result.fetchall()
     logger.info(
