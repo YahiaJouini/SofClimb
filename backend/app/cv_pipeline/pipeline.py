@@ -101,7 +101,7 @@ async def run_cv_pipeline(
         else "Extract all data from this CV section:\n\n{chunk}"
     )
 
-    _chunk_sem = asyncio.Semaphore(2)
+    _chunk_sem = asyncio.Semaphore(5)  # Process up to 5 chunks concurrently for better throughput
 
     async def _instrumented_chunk(chunk, idx, total):
         _t0 = time.perf_counter()
