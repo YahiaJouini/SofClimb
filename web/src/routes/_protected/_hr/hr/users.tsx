@@ -6,7 +6,7 @@ import { useCallback, useState } from "react"
 import { PageHeader } from "@/components/global/PageHeader"
 import { UsersContent } from "@/components/hr/users/UsersContent"
 import { VerifySkillsDialog } from "@/components/hr/users/VerifySkillsDialog"
-import { CollaboratorPreviewDialog, useCollaboratorPreview } from "@/components/global/CollaboratorPreviewDialog"
+
 import { useVerifySkill } from "@/hooks/mutations/hr/useHrCollaboratorMutations"
 import type { TalentPoolFiltersType } from "@/schema/filters"
 import type { TalentPoolItem } from "@/types/hr/talent-pool"
@@ -20,7 +20,6 @@ export const Route = createFileRoute("/_protected/_hr/hr/users")({
 function HRTalentPoolPage() {
   const search = Route.useSearch()
   const navigate = useNavigate()
-  const preview = useCollaboratorPreview()
 
   const [verifyTarget, setVerifyTarget] = useState<TalentPoolItem | null>(null)
 
@@ -33,9 +32,9 @@ function HRTalentPoolPage() {
 
   const handleViewProfile = useCallback(
     (item: TalentPoolItem) => {
-      preview.openPreview(item.id)
+      navigate({ to: `/hr/profiles/${item.id}` })
     },
-    [preview],
+    [navigate],
   )
 
   const handleVerifySkills = useCallback(
@@ -81,8 +80,6 @@ function HRTalentPoolPage() {
         onViewProfile={handleViewProfile}
         onVerifySkills={handleVerifySkills}
       />
-
-      <CollaboratorPreviewDialog {...preview.previewDialogProps} />
 
       <VerifySkillsDialog
         collaboratorId={verifyTarget?.id ?? null}

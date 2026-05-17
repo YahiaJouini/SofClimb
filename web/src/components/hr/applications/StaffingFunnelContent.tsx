@@ -28,7 +28,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { CollaboratorPreviewDialog } from "@/components/global/CollaboratorPreviewDialog"
+
 import {
   RejectionDialog,
   type RejectionData,
@@ -58,7 +58,6 @@ export function StaffingFunnelContent({
 }: StaffingFunnelContentProps) {
   const navigate = useNavigate()
 
-  const [profileId, setProfileId] = useState<string | null>(null)
   const [rejectionApp, setRejectionApp] = useState<ProjectApplication | null>(
     null,
   )
@@ -123,7 +122,7 @@ export function StaffingFunnelContent({
   const columns = useMemo(
     () =>
       getApplicationColumns({
-        onViewProfile: setProfileId,
+        onViewProfile: (id) => navigate({ to: `/hr/profiles/${id}` }),
         onChangeStatus: handleStatusChange,
       }),
     [handleStatusChange],
@@ -266,12 +265,6 @@ export function StaffingFunnelContent({
           />
         </div>
       </>
-
-      <CollaboratorPreviewDialog
-        collaboratorId={profileId}
-        open={!!profileId}
-        onOpenChange={(open) => !open && setProfileId(null)}
-      />
 
       {rejectionApp && (
         <RejectionDialog

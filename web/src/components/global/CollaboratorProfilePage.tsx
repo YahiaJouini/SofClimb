@@ -12,11 +12,13 @@ import {
   Teacher,
   ShieldTick,
   ShieldSlash,
+  ArrowLeft2,
 } from "iconsax-react"
 import { UserAvatar } from "@/components/global/UserAvatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
+import { useRouter } from "@tanstack/react-router"
 import { useProfileFull } from "@/hooks/query/useProfile"
 import {
   Tooltip,
@@ -32,6 +34,7 @@ type Props = {
 }
 
 export function CollaboratorProfilePage({ collaboratorId, onVerifySkill }: Props) {
+  const router = useRouter()
   const { data: profile, isLoading, isError } = useProfileFull(collaboratorId)
 
   if (isLoading) {
@@ -71,6 +74,18 @@ export function CollaboratorProfilePage({ collaboratorId, onVerifySkill }: Props
 
   return (
     <div className="min-h-content-area flex flex-col gap-6">
+      {/* Back button */}
+      <div>
+        <Button
+          variant="ghost"
+          onClick={() => router.history.back()}
+          className="gap-1.5 text-sm"
+        >
+          <ArrowLeft2 size="16" variant="Outline" color="currentColor" />
+          Back
+        </Button>
+      </div>
+
       {/* Header Card */}
       <div className="main-card">
         <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-start">
