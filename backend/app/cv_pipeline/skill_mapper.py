@@ -155,7 +155,10 @@ async def _llm_fuzzy_match(
     canonical_names = [name for _, name in canonical_skills]
     canonical_lookup = {name.lower(): skill_id for skill_id, name in canonical_skills}
 
-    http_client = httpx.AsyncClient(timeout=httpx.Timeout(30.0, read=20.0))
+    http_client = httpx.AsyncClient(
+        timeout=httpx.Timeout(120.0, connect=10.0),
+        headers={"X-OR-No-Fallback": "true"},
+    )
     llm = OpenAIChatModel(
         model,
         provider=OpenAIProvider(
@@ -172,11 +175,13 @@ async def _llm_fuzzy_match(
             "You are a skill taxonomy matcher. Given a list of extracted skill names "
             "and a canonical list, find the best match for each extracted name. "
             "Only match if you are confident the extracted name refers to the same "
-            "skill. Consider abbreviations (JS→JavaScript), alternate spellings "
-            "(Golang→Go), and French/English equivalents. "
-            "If no confident match exists, set canonical_name to null."
+            "skill. Consider abbreviations (JS\u2192JavaScript), alternate spellings "
+            "(Golang\u2192Go), and French/English equivalents. "
+            "If no confident match exists, set canonical_name to null. "
+            "Return ONLY a raw JSON object. Do NOT wrap the output in markdown code fences. "
+            "Do NOT include the word 'json'. Do NOT add any text before or after the JSON."
         ),
-        retries=1,
+        retries=0,
         model_settings=ModelSettings(temperature=0.0),
     )
 
@@ -277,8 +282,10 @@ async def map_skills(
     _MAX_LLM_MATCH_SKILLS: int = 20
     if len(remaining) > _MAX_LLM_MATCH_SKILLS:
         logger.warning(
-            "map_skills.too_many_unmatched | count=%d, max=%d, skipping_llm_fuzzy_match",
-            len(remaining), _MAX_LLM_MATCH_SKILLS,
+            "map_skills.safety_valve_triggered | unmatched=%d exceeds max=%d — "
+            "bypassing LLM fuzzy pass; %d skills returned as unmapped_skills "
+            "and routed to the HR skill-request approval queue via the frontend",
+            len(remaining), _MAX_LLM_MATCH_SKILLS, len(remaining),
         )
         all_matched = trigram_matched
         return _deduplicate_mapped(all_matched), remaining

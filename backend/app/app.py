@@ -1,7 +1,19 @@
+import logging
+import sys
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+    handlers=[logging.StreamHandler(sys.stdout)],
+)
+logging.getLogger("pydantic_ai").setLevel(logging.WARNING)
+logging.getLogger("pdfminer").setLevel(logging.WARNING)
+logging.getLogger("httpx").setLevel(logging.WARNING)
+logging.getLogger("httpcore").setLevel(logging.WARNING)
+
 from pathlib import Path
 import asyncio
 
-import random
 from typing import Callable, Awaitable
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
@@ -56,16 +68,6 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
             success=False, message=f"Validation error: {errors}"
         ).model_dump(),
     )
-
-
-@app.middleware("http")
-async def artificial_delay_middleware(
-    request: Request, call_next: Callable[[Request], Awaitable[Response]]
-) -> Response:
-    # TODO: Remove this middleware after verifying frontend loading state
-    delay = random.uniform(0.3, 1.0)  # 300ms to 1000ms
-    await asyncio.sleep(delay)
-    return await call_next(request)
 
 
 @app.middleware("http")
