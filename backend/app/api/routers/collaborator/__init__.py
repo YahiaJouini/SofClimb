@@ -17,6 +17,7 @@ from .training_catalog import router as training_catalog_router
 from .cv_parse import router as cv_parse_router
 from .my_projects import router as my_projects_router
 from .recommendations import router as recommendations_router
+from .training_recommendations import router as training_recommendations_router
 
 router = APIRouter(
     dependencies=[Depends(require_auth(SystemRole.COLLABORATOR))],
@@ -82,4 +83,11 @@ router.include_router(
     recommendations_router,
     prefix="/recommendations",
     tags=["Collaborator Recommendations"],
+)
+
+# --- AI Training Recommendations (Smart Gate) ---
+router.include_router(
+    training_recommendations_router,
+    prefix="/projects",
+    tags=["Collaborator Training Recommendations"],
 )

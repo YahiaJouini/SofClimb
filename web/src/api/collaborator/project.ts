@@ -11,6 +11,7 @@ import type {
   MarketplaceProjectDetail,
   MyApplication,
 } from "@/types/collaborator/project"
+import type { TrainingRecommendationsResponse } from "@/types/collaborator/training-recommendation"
 
 // ---------------------------------------------------------------------------
 // Query keys
@@ -25,6 +26,12 @@ export const myApplicationKeys = {
   all: ["my-applications"] as const,
   list: (params?: unknown) =>
     [...myApplicationKeys.all, "list", params] as const,
+}
+
+export const trainingRecommendationKeys = {
+  all: ["training-recommendations"] as const,
+  byRole: (roleId: number) =>
+    [...trainingRecommendationKeys.all, "role", roleId] as const,
 }
 
 // ---------------------------------------------------------------------------
@@ -80,5 +87,17 @@ export const getMyApplications = async (params: {
     "/collaborator/projects/applications",
     { params: queryParams },
   )
+  return extractData(data)
+}
+
+// ---------------------------------------------------------------------------
+// Training Recommendations (Smart Gate)
+// ---------------------------------------------------------------------------
+export const getTrainingRecommendations = async (
+  roleId: number,
+): Promise<TrainingRecommendationsResponse> => {
+  const { data } = await apiClient.get<
+    ApiResponse<TrainingRecommendationsResponse>
+  >(`/collaborator/projects/roles/${roleId}/training-recommendations`)
   return extractData(data)
 }

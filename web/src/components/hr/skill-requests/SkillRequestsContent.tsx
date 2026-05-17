@@ -55,7 +55,8 @@ export function SkillRequestsContent({
   onStatusChange,
 }: Props) {
   const { data, isFetching, isError } = useHRSkillRequests(params)
-  const { mutateAsync: approve, isPending: isApproving } = useApproveSkillRequest()
+  const { mutateAsync: approve, isPending: isApproving } =
+    useApproveSkillRequest()
   const { mutateAsync: bulkDecline, isPending: isDeclining } =
     useBulkDeclineSkillRequests()
 
@@ -92,7 +93,9 @@ export function SkillRequestsContent({
     return (
       <div className="text-destructive border-destructive/30 bg-destructive/5 flex flex-1 flex-col items-center justify-center gap-3 rounded-xl border p-10 text-center">
         <CloseCircle size={40} variant="Bulk" color="currentColor" />
-        <span className="text-sm font-medium">Failed to load skill requests.</span>
+        <span className="text-sm font-medium">
+          Failed to load skill requests.
+        </span>
         <p className="text-muted-foreground max-w-sm text-xs">
           Refresh the page or try again shortly.
         </p>
@@ -176,8 +179,13 @@ export function SkillRequestsContent({
       />
 
       {isFetching && (data?.items?.length ?? 0) > 0 && (
-        <div className="text-muted-foreground pointer-events-none fixed bottom-6 right-6 z-40 flex items-center gap-2 rounded-full border border-border bg-card/95 px-3 py-2 text-xs shadow-lg backdrop-blur-sm">
-          <Refresh2 size={16} variant="Bold" color="currentColor" className="animate-spin" />
+        <div className="text-muted-foreground border-border bg-card/95 pointer-events-none fixed right-6 bottom-6 z-40 flex items-center gap-2 rounded-full border px-3 py-2 text-xs shadow-lg backdrop-blur-sm">
+          <Refresh2
+            size={16}
+            variant="Bold"
+            color="currentColor"
+            className="animate-spin"
+          />
           Updating…
         </div>
       )}
@@ -238,8 +246,7 @@ export function SkillRequestsContent({
             value={declineReason}
             onChange={(e) => setDeclineReason(e.target.value)}
             placeholder="Explain why these requests are declined…"
-            rows={4}
-            className="resize-none"
+            className="bg-input rounded-md p-3 min-h-25"
           />
         </div>
       </BaseDialog>
