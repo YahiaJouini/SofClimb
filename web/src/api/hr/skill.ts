@@ -1,7 +1,15 @@
 import apiClient from "@/lib/axios"
 import { extractData } from "@/lib/helpers"
 import type { ApiResponse, Paginated, QueryKeyFactory } from "@/types/global"
-import type { HRSkill, SkillCreate, SkillUpdate } from "@/types/hr/skill"
+import type {
+  AIGenerateRequest,
+  AIGenerateResponse,
+  BulkSkillCreate,
+  BulkSkillCreateResponse,
+  HRSkill,
+  SkillCreate,
+  SkillUpdate,
+} from "@/types/hr/skill"
 import type { SkillsFiltersType } from "@/schema/filters"
 
 export const hrSkillKeys: QueryKeyFactory<number> = {
@@ -47,4 +55,24 @@ export const updateSkill = async (
 
 export const deleteSkill = async (id: number): Promise<void> => {
   await apiClient.delete(`/hr/skills/${id}`)
+}
+
+export const aiGenerateSkills = async (
+  payload: AIGenerateRequest,
+): Promise<AIGenerateResponse> => {
+  const { data } = await apiClient.post<ApiResponse<AIGenerateResponse>>(
+    "/hr/skills/ai-generate",
+    payload,
+  )
+  return extractData(data)
+}
+
+export const bulkCreateSkills = async (
+  payload: BulkSkillCreate,
+): Promise<BulkSkillCreateResponse> => {
+  const { data } = await apiClient.post<ApiResponse<BulkSkillCreateResponse>>(
+    "/hr/skills/bulk",
+    payload,
+  )
+  return extractData(data)
 }

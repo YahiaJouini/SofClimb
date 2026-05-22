@@ -6,9 +6,16 @@ from pydantic import BaseModel, Field
 from app.api.dependencies.auth import require_auth
 from app.database.database import get_session
 from app.schemas.auth import Claims
+from app.schemas.hr.ai_generate import (
+    AIGenerateRequest,
+    AIGenerateResponse,
+    BulkSkillCreate,
+    BulkSkillCreateResponse,
+)
 from app.schemas.hr.skill import HRSkillOut, SkillCreate, SkillUpdate
 from app.schemas.pagination import PaginatedResponse
 from app.schemas.response import ResponseSchema
+from app.services.hr.ai_generate import AIGenerateService
 from app.services.hr.skill import SkillManagementService
 
 router = APIRouter(tags=["HR Skills Management"])
@@ -77,3 +84,33 @@ async def delete_multiple_skills(
 ):
     await service.delete_multiple_skills(payload.skill_ids, claims)
     return ResponseSchema[None](data=None, message="Skills deleted successfully")
+
+
+# ── AI Generation & Bulk Import ───────────────────────────────────────────────
+
+
+async def get_ai_service(
+    db: AsyncSession = Depends(get_session),
+) -> AIGenerateService:
+    return AIGenerateService(db)
+
+
+@router.post("/ai-generate", response_model=ResponseSchema[AIGenerateResponse])
+async def ai_generate_skills(
+    payload: AIGenerateRequest,
+    claims: Claims = Depends(require_auth()),
+    service: AIGenerateService = Depends(get_ai_service),
+):
+    result = await service.generate_skills(payload)
+    return ResponseSchema(data=result, message="Skills generated successfully")
+
+
+@router.post("/bulk", response_model=ResponseSchema[BulkSkillCreateResponse], status_code=201)
+async def bulk_create_skills(
+    payload: BulkSkillCreate,
+    claims: Claims = Depends(require_auth()),
+    service: AIGenerateService = Depends(get_ai_service),
+):
+    result = await service.bulk_create_skills(payload.skills, claims)
+    return ResponseSchema(data=result, message="Bulk skill creation completed")
+

@@ -2,8 +2,9 @@ import { skillsFiltersSchema } from "@/schema/filters"
 import { createFileRoute } from "@tanstack/react-router"
 
 import { useNavigate } from "@tanstack/react-router"
-import { Award, Layers, Plus } from "lucide-react"
+import { Award, Layers, Plus, Sparkles } from "lucide-react"
 import { useState } from "react"
+import { toast } from "sonner"
 
 import { PageHeader } from "@/components/global/PageHeader"
 
@@ -12,16 +13,23 @@ import CategorySidebar from "@/components/global/CategorySidebar"
 import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import { Button } from "@/components/ui/button"
 
+import { AIGenerateModal } from "@/components/hr/skills/AIGenerateModal"
 import { SkillDialog } from "@/components/hr/skills/SkillDialog"
 import { SkillsContent } from "@/components/hr/skills/SkillsContent"
+import { StagingTable } from "@/components/hr/skills/StagingTable"
+import {
+  useAIGenerateSkills,
+  useBulkCreateSkills,
+} from "@/hooks/mutations/hr/useAIGenerateMutations"
 import {
   useCreateSkill,
   useDeleteSkill,
   useUpdateSkill,
 } from "@/hooks/mutations/hr/useSkillMutations"
+import { generateSlug } from "@/lib/helpers"
 import type { SkillsFiltersType } from "@/schema/filters"
 import type { Category } from "@/types/category"
-import type { HRSkill } from "@/types/hr/skill"
+import type { HRSkill, StagedSkill } from "@/types/hr/skill"
 
 export const Route = createFileRoute("/_protected/_hr/hr/skills")({
   staticData: { title: "Master Skills" },
@@ -43,31 +51,114 @@ function HRSkillsPage() {
   const [pendingDeleteId, setPendingDeleteId] = useState<HRSkill["id"] | null>(
     null,
   )
+  const [showAIModal, setShowAIModal] = useState(false)
+  const [stagedSkills, setStagedSkills] = useState<StagedSkill[]>([])
 
   const { mutateAsync: createSkill } = useCreateSkill()
   const { mutateAsync: updateSkill } = useUpdateSkill()
   const { mutateAsync: deleteSkill } = useDeleteSkill()
+  const { mutateAsync: aiGenerate, isPending: isGenerating } =
+    useAIGenerateSkills()
+  const { mutateAsync: bulkCreate, isPending: isImporting } =
+    useBulkCreateSkills()
 
   const closeDialog = () => setDialogState({ mode: null })
 
   const updateSearch = (patch: Partial<SkillsFiltersType>) => {
     navigate({ to: ".", search: (prev: any) => ({ ...prev, ...patch }) })
   }
+
+  const handleGenerate = async (domain: string, count: number) => {
+    try {
+      const result = await aiGenerate({
+        domain,
+        count,
+        target_category_id: search.categoryId,
+      })
+
+      if (result.generated.length === 0) {
+        toast.info(
+          `All ${result.discarded_count} generated skills already exist in the database.`,
+        )
+        setShowAIModal(false)
+        return
+      }
+
+      const staged: StagedSkill[] = result.generated.map((skill) => ({
+        id: crypto.randomUUID(),
+        name: skill.name,
+        slug: generateSlug(skill.name),
+        category_id: skill.category_id,
+        category_name: skill.category_name,
+        justification: skill.justification,
+        selected: true,
+      }))
+
+      setStagedSkills(staged)
+      setShowAIModal(false)
+
+      if (result.discarded_count > 0) {
+        toast.info(
+          `${result.discarded_count} duplicate skill(s) were filtered out.`,
+        )
+      }
+    } catch {
+      toast.error("AI generation failed. Please try again.")
+    }
+  }
+
+  const handleBulkImport = async () => {
+    const selected = stagedSkills.filter((s) => s.selected)
+    if (selected.length === 0) return
+
+    try {
+      const result = await bulkCreate({
+        skills: selected.map((s) => ({
+          name: s.name,
+          slug: s.slug,
+          category_id: s.category_id,
+        })),
+      })
+
+      if (result.created.length > 0) {
+        toast.success(`${result.created.length} skill(s) imported successfully.`)
+      }
+      if (result.failed.length > 0) {
+        toast.warning(
+          `${result.failed.length} skill(s) failed: ${result.failed.map((f) => f.name).join(", ")}`,
+        )
+      }
+
+      setStagedSkills([])
+    } catch {
+      toast.error("Bulk import failed. Please try again.")
+    }
+  }
+
   return (
     <div className="flex w-full flex-col overflow-hidden">
       <PageHeader
-        title="Skills TaxonomySkills Taxonomy"
+        title="Skills Taxonomy"
         description="Manage the master list of technical and soft skills for the platform."
         icon={Award}
         actions={
-          <Button
-            disabled={!search.categoryId || !activeCategoryId}
-            onClick={() => setDialogState({ mode: "create" })}
-            className="shadow-sm transition-all hover:shadow-md"
-          >
-            <Plus className="mr-2 h-4 w-4" />
-            Add Skill
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              onClick={() => setShowAIModal(true)}
+            >
+              <Sparkles className="mr-2 h-4 w-4" />
+              Generate Skills Cluster
+            </Button>
+            <Button
+              disabled={!search.categoryId || !activeCategoryId}
+              onClick={() => setDialogState({ mode: "create" })}
+              className="shadow-sm transition-all hover:shadow-md"
+            >
+              <Plus className="mr-2 h-4 w-4" />
+              Add Skill
+            </Button>
+          </div>
         }
       />
       <CategorizedResourceLayout
@@ -113,6 +204,18 @@ function HRSkillsPage() {
         )}
       </CategorizedResourceLayout>
 
+      {stagedSkills.length > 0 && (
+        <div className="px-4 pb-4">
+          <StagingTable
+            skills={stagedSkills}
+            onChange={setStagedSkills}
+            onImport={handleBulkImport}
+            onDiscard={() => setStagedSkills([])}
+            isImporting={isImporting}
+          />
+        </div>
+      )}
+
       {dialogState.mode === "create" && activeCategoryId && (
         <SkillDialog
           key="create-modal"
@@ -144,12 +247,19 @@ function HRSkillsPage() {
       <ConfirmDialog
         open={pendingDeleteId !== null}
         onOpenChange={(open) => !open && setPendingDeleteId(null)}
-        resourceName="Skill" // Pass the actual skill name here if you have it
+        resourceName="Skill"
         title="Delete skill?"
         description="This will permanently remove the skill from this category. This action cannot be undone."
         confirmText="Delete"
         successMessage="Skill deleted!"
         onConfirm={() => deleteSkill(pendingDeleteId!)}
+      />
+
+      <AIGenerateModal
+        open={showAIModal}
+        onOpenChange={setShowAIModal}
+        onGenerate={handleGenerate}
+        isLoading={isGenerating}
       />
     </div>
   )
