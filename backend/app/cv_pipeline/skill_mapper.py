@@ -156,7 +156,7 @@ async def _llm_fuzzy_match(
     canonical_lookup = {name.lower(): skill_id for skill_id, name in canonical_skills}
 
     http_client = httpx.AsyncClient(
-        timeout=httpx.Timeout(120.0, connect=10.0),
+        timeout=httpx.Timeout(60.0, connect=10.0),
         headers={"X-OR-No-Fallback": "true"},
     )
     llm = OpenAIChatModel(

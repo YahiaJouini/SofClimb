@@ -50,17 +50,24 @@ export function UpdateUploadStep() {
 
       const toastId = toast.loading("Processing your CV (this may take a minute)…")
 
+      // Build sections array from store selections
+      const selectedSections = Object.entries(store.selectedSections)
+        .filter(([, v]) => v)
+        .map(([k]) => k)
+
       try {
         const [urlResponse, parseResult] = await Promise.all([
           uploadMutation.mutateAsync(selectedFile),
           parseMutation.mutateAsync({
             file: selectedFile,
             signal: controller.signal,
+            sections: selectedSections,
           }),
         ])
 
         store.setCvUrl(urlResponse)
         store.setCvParseResult(parseResult)
+        store.applySelectedSections()
         
         setUploadState("done")
         toast.success("CV parsed successfully!", { id: toastId })

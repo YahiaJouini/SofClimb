@@ -6,6 +6,7 @@ import {
   type CvUpdateStep,
 } from "@/store/cvProfileUpdate"
 import { UpdateUploadStep } from "./cv-update/UpdateUploadStep"
+import { UpdateSectionSelectStep } from "./cv-update/UpdateSectionSelectStep"
 import { UpdateBasicInfoStep } from "./cv-update/UpdateBasicInfoStep"
 import { UpdateReviewStep } from "./cv-update/UpdateReviewStep"
 import { UpdateSkillMappingStep } from "./cv-update/UpdateSkillMappingStep"
@@ -13,6 +14,7 @@ import { UpdateFinalizeStep } from "./cv-update/UpdateFinalizeStep"
 
 const STEP_COMPONENTS: Record<CvUpdateStep, React.FC> = {
   upload: UpdateUploadStep,
+  "section-select": UpdateSectionSelectStep,
   "basic-info": UpdateBasicInfoStep,
   "profile-review": UpdateReviewStep,
   "skill-mapping": UpdateSkillMappingStep,
@@ -21,6 +23,7 @@ const STEP_COMPONENTS: Record<CvUpdateStep, React.FC> = {
 
 const STEP_TITLES: Record<CvUpdateStep, string> = {
   upload: "Upload Your CV",
+  "section-select": "Choose Sections to Update",
   "basic-info": "Review Basic Info",
   "profile-review": "Review Extracted Data",
   "skill-mapping": "Map Your Skills",

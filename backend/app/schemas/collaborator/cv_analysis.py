@@ -156,7 +156,7 @@ class CVRawExtraction(BaseModel):
     )
     bio: str = Field(
         default="",
-        description="1-2 sentence professional summary from 'About', 'Summary', 'Profil', or 'Objectif' section. Empty string if no such section exists.",
+        description="2-3 sentence professional summary synthesized from the CV content (role, domains, experience level, achievements). Use only CV-derivable facts. Empty string only if genuinely insufficient context.",
     )
     linkedin_url: str = Field(
         default="",
