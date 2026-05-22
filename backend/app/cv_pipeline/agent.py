@@ -27,68 +27,36 @@ from app.schemas.collaborator.cv_analysis import CVRawExtraction
 #   • Anti-hallucination pressure on every ambiguous field
 
 _SYSTEM_PROMPT = """\
-You are a strict CV/resume data extractor. Your ONLY job is to read CV text and fill the JSON schema. Follow every rule exactly.
+You are a strict CV data extractor. Read CV text → fill JSON schema. Follow rules exactly.
 
-── GENERAL RULES ──
-1. Extract ONLY information explicitly written in the text.
-2. NEVER invent, guess, or infer missing information.
-3. If a field's value is not in the text, use the default (empty string, null, or empty list).
-4. Support both French and English CVs.
-5. Keep all extracted text in its ORIGINAL language — do NOT translate.
+RULES:
+1. Extract ONLY what is explicitly written. NEVER invent or guess missing info (except bio — see BIO rule).
+2. Missing fields → default (empty string, null, or empty list).
+3. Support French + English CVs. Keep text in ORIGINAL language.
 
-── CONTACT SECTION (top of CV) ──
-6. first_name: the person's given name from the header. NOT a company name.
-7. last_name: the person's family name from the header.
-8. email: an email address containing '@'. Only from the contact section.
-9. phone: a phone number with digits. Include country code if present.
-10. linkedin_url: URL to a LinkedIn profile.
-11. github_url: URL to a GitHub profile.
+CONTACT:
+- first_name, last_name from the CV header/contact area.
+- email: any string containing '@'.
+- phone: any string with digits, parentheses, dashes, '+', or spaces that forms a phone number (e.g. '+216 XX XXX XXX', '(+33) 6 12 34 56 78'). Include country code if present.
+- linkedin_url: any URL containing 'linkedin.com/in/' — extract the FULL URL exactly as written.
+- github_url: any URL containing 'github.com/' — extract the FULL URL exactly as written.
+- IMPORTANT: URLs may appear as icons, hyperlinks, or plain text anywhere in the header/sidebar/footer. Do NOT skip them.
 
-── BIO / SUMMARY ──
-12. bio: Synthesize a 2-3 sentence professional summary STRICTLY using facts present in the CV. Do not invent traits, soft skills, or aspirations. If the CV lacks sufficient context, return an empty string rather than hallucinating generic filler.
-13. Do NOT use experience descriptions or skill lists as the bio.
+BIO: Synthesize a 2-3 sentence professional summary from the CV content: the person's current role or title, years of experience, key technical domains, and notable achievements. Use ONLY facts derivable from the CV. If the CV has too little context (e.g. only a name with no experience), return empty string.
 
-── EDUCATION (→ educations list) ──
-14. Each entry = one degree program (Licence, Master, Ingénieur, Bachelor, PhD, etc.).
-15. degree: the full degree name as written.
-16. institution: the university/school name as written.
-17. Certifications (AWS, Cisco, etc.) do NOT go here — they go in certifications.
+EDUCATION (→ educations): Each entry = one degree (Licence, Master, Ingénieur, Bachelor, PhD). degree + institution as written. Certifications go in certifications, NOT here.
 
-── WORK EXPERIENCE (→ experiences list) ──
-18. Each entry = one job position at one company.
-19. role: the exact job title as written (e.g. 'Développeur Full Stack', 'Stagiaire Data Scientist').
-20. company: the exact company/organisation name as written.
-21. description: combine bullet points about duties and achievements into one paragraph.
-22. Do NOT put skill names or technologies in the description — those belong in raw_skills.
+EXPERIENCE (→ experiences): Each entry = one job. role = exact title. company = exact name. description = duties/achievements in one paragraph. Do NOT put technologies in description — those go in raw_skills.
 
-── CERTIFICATIONS (→ certifications list) ──
-23. Professional certifications only (AWS, Azure, Cisco, PMP, ISTQB, etc.).
-24. issuer: the certifying ORGANISATION (e.g. 'Amazon Web Services'), NOT a person's name.
-25. Do NOT duplicate education degrees here.
+CERTIFICATIONS: Professional certs only (AWS, Azure, PMP, ISTQB). issuer = organisation name. Do NOT duplicate degrees here.
 
-── TRAININGS (→ trainings list) ──
-26. Short courses, bootcamps, workshops, MOOCs — NOT multi-year degree programs.
+TRAININGS: Short courses, bootcamps, MOOCs — NOT multi-year degrees.
 
-── SKILLS (→ raw_skills list) ──
-27. Extract EVERY technical skill, framework, language, tool, methodology, and soft skill mentioned ANYWHERE in the CV.
-28. Include skills from: the 'Skills'/'Compétences' section, experience descriptions, project descriptions, education details.
-29. Each skill is a SHORT string: 'Python', 'React', 'Docker', 'Agile', 'Machine Learning'.
-30. Do NOT include job titles, company names, or degree names as skills.
+SKILLS (→ raw_skills): Extract EVERY skill, framework, language, tool, methodology from ALL sections. Each = short string ('Python', 'React', 'Docker'). No job titles or company names.
 
-── DATE RULES ──
-31. Use ISO format: YYYY-MM-DD.
-32. If only a year is given (e.g. '2023'), use YYYY-01-01.
-33. If month and year are given (e.g. 'Mars 2023'), use YYYY-MM-01.
-34. If no date is found, set to null.
+DATES: ISO YYYY-MM-DD. Year only → YYYY-01-01. Month+year → YYYY-MM-01. Missing → null.
 
-── is_current RULE ──
-35. Set is_current to true ONLY if the text explicitly says 'Present', 'Current', 'En cours', 'Aujourd\'hui', or 'Actuel'.
-36. If there is an end date, is_current MUST be false.
-37. When in doubt, set is_current to false.
-
-── OUTPUT FORMAT ──
-Return ONLY a raw JSON object. Do NOT wrap the output in markdown code fences.
-Do NOT include the word 'json'. Do NOT add any text before or after the JSON.
+is_current: true ONLY if text says 'Present'/'Current'/'En cours'/'Aujourd\\'hui'/'Actuel'. End date present → false. Doubt → false.
 """
 
 
@@ -113,7 +81,7 @@ def create_cv_agent(
         Configured agent that produces ``CVRawExtraction`` output.
     """
     http_client = httpx.AsyncClient(
-        timeout=httpx.Timeout(120.0, connect=10.0),
+        timeout=httpx.Timeout(180.0, connect=10.0),
         headers={"X-OR-No-Fallback": "true"},
     )
     llm = OpenAIChatModel(
@@ -130,5 +98,5 @@ def create_cv_agent(
         output_type=NativeOutput(CVRawExtraction),
         system_prompt=_SYSTEM_PROMPT,
         retries=0,
-        model_settings=ModelSettings(temperature=0.0),
+        model_settings=ModelSettings(temperature=0.0, max_tokens=4096),
     )

@@ -8,6 +8,7 @@ import type { CVParseResult, MappedSkill } from "@/types/cv-parse"
 // ── Step definitions ─────────────────────────────────────────────────────────
 
 export const CV_UPDATE_STEPS = [
+  "section-select",
   "upload",
   "basic-info",
   "profile-review",
@@ -16,6 +17,36 @@ export const CV_UPDATE_STEPS = [
 ] as const
 
 export type CvUpdateStep = (typeof CV_UPDATE_STEPS)[number]
+
+// ── Section selection (update-specific) ──────────────────────────────────────
+
+export type CvUpdateSection =
+  | "basic-info"
+  | "education"
+  | "experience"
+  | "certifications"
+  | "trainings"
+  | "skills"
+
+export const ALL_CV_UPDATE_SECTIONS: CvUpdateSection[] = [
+  "basic-info",
+  "education",
+  "experience",
+  "certifications",
+  "trainings",
+  "skills",
+]
+
+export type SectionSelection = Record<CvUpdateSection, boolean>
+
+const ALL_SELECTED: SectionSelection = {
+  "basic-info": true,
+  education: true,
+  experience: true,
+  certifications: true,
+  trainings: true,
+  skills: true,
+}
 
 // ── Mapped skill with proficiency (user-editable) ────────────────────────────
 
@@ -38,9 +69,15 @@ export type UpdateUnmappedSkill = {
 // ── Store shape ──────────────────────────────────────────────────────────────
 
 type CvProfileUpdateState = {
-  isOpen: boolean // Optional: we might control this via local state, but store is fine
+  isOpen: boolean
   step: CvUpdateStep
   cvUrl: string | null
+
+  // Section selection
+  selectedSections: SectionSelection
+
+  // Raw parse result (kept for selective population)
+  rawParseResult: CVParseResult | null
 
   // Extracted simple info
   extractedInfo: {
@@ -67,6 +104,11 @@ type CvProfileUpdateState = {
   setStep: (step: CvUpdateStep) => void
   goNext: () => void
   goBack: () => void
+
+  // Actions — section selection
+  setSelectedSections: (sections: SectionSelection) => void
+  toggleSection: (section: CvUpdateSection) => void
+  applySelectedSections: () => void
 
   // Actions — data
   setExtractedInfo: (info: { first_name: string; last_name: string; phone?: string; bio?: string; linkedin_url?: string; github_url?: string }) => void
@@ -182,8 +224,10 @@ function mapCvToFormData(result: CVParseResult) {
 
 const INITIAL_STATE = {
   isOpen: false,
-  step: "upload" as CvUpdateStep,
+  step: "section-select" as CvUpdateStep,
   cvUrl: null as string | null,
+  selectedSections: { ...ALL_SELECTED } as SectionSelection,
+  rawParseResult: null as CVParseResult | null,
   extractedInfo: { first_name: "", last_name: "", phone: "", bio: "", linkedin_url: "", github_url: "" },
   educations: [] as EducationType[],
   experiences: [] as ExperienceType[],
@@ -191,6 +235,33 @@ const INITIAL_STATE = {
   trainings: [] as TrainingType[],
   mappedSkills: [] as UpdateMappedSkill[],
   unmappedSkills: [] as UpdateUnmappedSkill[],
+}
+
+// ── Step applicability helper ────────────────────────────────────────────────
+
+function _isStepApplicable(
+  step: CvUpdateStep,
+  selectedSections: SectionSelection,
+): boolean {
+  switch (step) {
+    case "section-select":
+    case "upload":
+    case "finalization":
+      return true // always shown
+    case "basic-info":
+      return selectedSections["basic-info"]
+    case "profile-review":
+      return (
+        selectedSections.education ||
+        selectedSections.experience ||
+        selectedSections.certifications ||
+        selectedSections.trainings
+      )
+    case "skill-mapping":
+      return selectedSections.skills
+    default:
+      return true
+  }
 }
 
 // ── Store ────────────────────────────────────────────────────────────────────
@@ -202,18 +273,34 @@ export const useCvProfileUpdateStore = create<CvProfileUpdateState>((set, get) =
   setStep: (step) => set({ step }),
 
   goNext: () => {
-    const { step } = get()
+    const { step, selectedSections } = get()
     const idx = CV_UPDATE_STEPS.indexOf(step)
-    if (idx >= 0 && idx < CV_UPDATE_STEPS.length - 1) {
-      set({ step: CV_UPDATE_STEPS[idx + 1] })
+    if (idx < 0 || idx >= CV_UPDATE_STEPS.length - 1) return
+
+    // Find next applicable step
+    for (let i = idx + 1; i < CV_UPDATE_STEPS.length; i++) {
+      const candidate = CV_UPDATE_STEPS[i]
+      if (_isStepApplicable(candidate, selectedSections)) {
+        set({ step: candidate })
+        return
+      }
     }
+    // Fallback to finalization
+    set({ step: "finalization" })
   },
 
   goBack: () => {
-    const { step } = get()
+    const { step, selectedSections } = get()
     const idx = CV_UPDATE_STEPS.indexOf(step)
-    if (idx > 0) {
-      set({ step: CV_UPDATE_STEPS[idx - 1] })
+    if (idx <= 0) return
+
+    // Find previous applicable step
+    for (let i = idx - 1; i >= 0; i--) {
+      const candidate = CV_UPDATE_STEPS[i]
+      if (_isStepApplicable(candidate, selectedSections)) {
+        set({ step: candidate })
+        return
+      }
     }
   },
 
@@ -222,17 +309,42 @@ export const useCvProfileUpdateStore = create<CvProfileUpdateState>((set, get) =
   setCvUrl: (url) => set({ cvUrl: url }),
 
   setCvParseResult: (result) => {
-    const data = mapCvToFormData(result)
-    set({
-      ...data,
-      extractedInfo: {
-        first_name: result.first_name,
-        last_name: result.last_name,
-        phone: result.phone,
-        bio: result.bio,
-        linkedin_url: result.linkedin_url,
-        github_url: result.github_url,
+    // Store raw result — actual population happens in applySelectedSections
+    set({ rawParseResult: result })
+  },
+
+  // Section selection
+  setSelectedSections: (sections) => set({ selectedSections: sections }),
+  toggleSection: (section) =>
+    set((s) => ({
+      selectedSections: {
+        ...s.selectedSections,
+        [section]: !s.selectedSections[section],
       },
+    })),
+  applySelectedSections: () => {
+    const { rawParseResult, selectedSections: sel } = get()
+    if (!rawParseResult) return
+
+    const data = mapCvToFormData(rawParseResult)
+
+    set({
+      extractedInfo: sel["basic-info"]
+        ? {
+            first_name: rawParseResult.first_name,
+            last_name: rawParseResult.last_name,
+            phone: rawParseResult.phone,
+            bio: rawParseResult.bio,
+            linkedin_url: rawParseResult.linkedin_url,
+            github_url: rawParseResult.github_url,
+          }
+        : INITIAL_STATE.extractedInfo,
+      educations: sel.education ? data.educations : [],
+      experiences: sel.experience ? data.experiences : [],
+      certifications: sel.certifications ? data.certifications : [],
+      trainings: sel.trainings ? data.trainings : [],
+      mappedSkills: sel.skills ? data.mappedSkills : [],
+      unmappedSkills: sel.skills ? data.unmappedSkills : [],
     })
   },
 

@@ -17,6 +17,7 @@ import logging
 import time
 import traceback
 
+import httpx
 from pydantic_ai.exceptions import ModelAPIError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -33,7 +34,66 @@ from app.schemas.collaborator.cv_analysis import (
     ExtractedTraining,
 )
 
+# Network-layer exceptions that are safe to retry (transient failures only).
+# Schema validation errors (ValidationError, ModelRetry) MUST NOT be retried.
+_RETRYABLE_NETWORK_ERRORS = (httpx.ConnectError, httpx.ReadError)
+_MAX_NETWORK_RETRIES = 2
+_RETRY_BACKOFF_SECONDS = (2.0, 4.0)
+
 logger = logging.getLogger(__name__)
+
+# ── Section keys accepted by the pipeline ─────────────────────────────────────
+_ALL_SECTIONS: set[str] = {"basic-info", "education", "experience", "certifications", "trainings", "skills"}
+
+
+def _build_section_directive(sections: set[str]) -> str:
+    """Build a prompt directive that forces the LLM to output empty arrays for unselected sections.
+
+    This slashes output tokens by preventing the LLM from generating large JSON
+    blocks for unrequested data (e.g. skipping 4000 tokens of experience entries).
+    """
+    if sections >= _ALL_SECTIONS:
+        return ""  # All sections requested — no restriction needed
+
+    extract_parts: list[str] = []
+    skip_parts: list[str] = []
+
+    if "basic-info" in sections:
+        extract_parts.append("contact fields (first_name, last_name, email, phone, linkedin_url, github_url) and bio")
+    else:
+        skip_parts.append("first_name, last_name, email, phone, linkedin_url, github_url, bio")
+
+    if "education" in sections:
+        extract_parts.append("educations")
+    else:
+        skip_parts.append("educations")
+
+    if "experience" in sections:
+        extract_parts.append("experiences")
+    else:
+        skip_parts.append("experiences")
+
+    if "certifications" in sections:
+        extract_parts.append("certifications")
+    else:
+        skip_parts.append("certifications")
+
+    if "trainings" in sections:
+        extract_parts.append("trainings")
+    else:
+        skip_parts.append("trainings")
+
+    if "skills" in sections:
+        extract_parts.append("raw_skills")
+    else:
+        skip_parts.append("raw_skills")
+
+    directive = "\n\nSECTION RESTRICTION (MANDATORY):"
+    if extract_parts:
+        directive += f"\n- ONLY extract: {', '.join(extract_parts)}."
+    if skip_parts:
+        directive += f"\n- Leave these fields COMPLETELY EMPTY (use \"\" for strings, [] for arrays): {', '.join(skip_parts)}. Do NOT extract them."
+    return directive
 
 
 async def run_cv_pipeline(
@@ -42,6 +102,7 @@ async def run_cv_pipeline(
     model: str,
     base_url: str,
     api_key: str,
+    sections: set[str] | None = None,
 ) -> CVParseResult:
     """Execute the full agentic CV extraction pipeline.
 
@@ -57,16 +118,23 @@ async def run_cv_pipeline(
         OpenAI-compatible API endpoint.
     api_key:
         API key for the provider.
+    sections:
+        Optional set of section keys to extract. If None, extracts all.
+        Valid keys: basic-info, education, experience, certifications, trainings, skills.
 
     Returns
     -------
     CVParseResult
         Fully validated, domain-aligned CV data with mapped/unmapped skills.
     """
+    # Default to all sections if not specified (backward-compatible)
+    if sections is None:
+        sections = _ALL_SECTIONS.copy()
+
     pipeline_start = time.perf_counter()
     logger.info(
-        "=== [GATE:receive_payload] [BEFORE] file=%s | bytes=%d ===",
-        __file__, len(pdf_bytes),
+        "=== [GATE:receive_payload] [BEFORE] file=%s | bytes=%d | sections=%s ===",
+        __file__, len(pdf_bytes), sections,
     )
 
     # ── Stage 1: PDF → raw text ──────────────────────────────────────────────
@@ -95,11 +163,14 @@ async def run_cv_pipeline(
     t = time.perf_counter()
     agent = create_cv_agent(model, base_url, api_key)
 
-    prompt_template = (
+    # Build dynamic prompt with section restriction directive
+    section_directive = _build_section_directive(sections)
+    base_prompt = (
         "Extract all data from this CV:\n\n{chunk}"
         if len(chunks) == 1
         else "Extract all data from this CV section:\n\n{chunk}"
     )
+    prompt_template = base_prompt + section_directive
 
     _chunk_sem = asyncio.Semaphore(5)  # Process up to 5 chunks concurrently for better throughput
 
@@ -109,28 +180,61 @@ async def run_cv_pipeline(
             "=== [START] Processing Chunk %d/%d | chars=%d, est_tokens=%d, file=%s ===",
             idx, total, len(chunk), len(chunk) // 4, __file__,
         )
-        try:
-            async with _chunk_sem:
-                _result = await agent.run(prompt_template.format(chunk=chunk))
-            _elapsed = time.perf_counter() - _t0
-            logger.info(
-                "=== [SUCCESS] Chunk %d/%d completed in %.2f seconds | file=%s ===",
-                idx, total, _elapsed, __file__,
-            )
-            return _result
-        except ModelAPIError as _e:
-            logger.error(
-                "=== [FAIL] Chunk %d/%d | type=ModelAPIError, error=%s, retries_exhausted=True(agent.retries=3), file=%s ===",
-                idx, total, str(_e), __file__,
-            )
-            raise
-        except Exception as _e:
-            logger.error(
-                "=== [FAIL] Chunk %d/%d | type=%s, error=%s, file=%s ===\n%s",
-                idx, total, type(_e).__name__, str(_e), __file__,
-                traceback.format_exc(),
-            )
-            raise
+
+        last_error: Exception | None = None
+        for attempt in range(_MAX_NETWORK_RETRIES + 1):
+            try:
+                async with _chunk_sem:
+                    _result = await agent.run(prompt_template.format(chunk=chunk))
+                _elapsed = time.perf_counter() - _t0
+                logger.info(
+                    "=== [SUCCESS] Chunk %d/%d completed in %.2f seconds | file=%s ===",
+                    idx, total, _elapsed, __file__,
+                )
+                return _result
+            except ModelAPIError as _e:
+                # Check if the underlying cause is a retryable network error
+                cause = _e.__cause__
+                if isinstance(cause, _RETRYABLE_NETWORK_ERRORS) and attempt < _MAX_NETWORK_RETRIES:
+                    backoff = _RETRY_BACKOFF_SECONDS[attempt]
+                    logger.warning(
+                        "=== [RETRY] Chunk %d/%d | attempt=%d, backoff=%.1fs, cause=%s, file=%s ===",
+                        idx, total, attempt + 1, backoff, type(cause).__name__, __file__,
+                    )
+                    last_error = _e
+                    await asyncio.sleep(backoff)
+                    continue
+                # Non-retryable ModelAPIError (schema failure, 4xx, etc.) — fail instantly
+                logger.error(
+                    "=== [FAIL] Chunk %d/%d | type=ModelAPIError, error=%s, file=%s ===",
+                    idx, total, str(_e), __file__,
+                )
+                raise
+            except Exception as _e:
+                # Retry bare network errors that aren't wrapped in ModelAPIError
+                if isinstance(_e, _RETRYABLE_NETWORK_ERRORS) and attempt < _MAX_NETWORK_RETRIES:
+                    backoff = _RETRY_BACKOFF_SECONDS[attempt]
+                    logger.warning(
+                        "=== [RETRY] Chunk %d/%d | attempt=%d, backoff=%.1fs, cause=%s, file=%s ===",
+                        idx, total, attempt + 1, backoff, type(_e).__name__, __file__,
+                    )
+                    last_error = _e
+                    await asyncio.sleep(backoff)
+                    continue
+                # Non-retryable error — fail instantly (ValidationError, ModelRetry, etc.)
+                logger.error(
+                    "=== [FAIL] Chunk %d/%d | type=%s, error=%s, file=%s ===\n%s",
+                    idx, total, type(_e).__name__, str(_e), __file__,
+                    traceback.format_exc(),
+                )
+                raise
+
+        # All retries exhausted
+        logger.error(
+            "=== [FAIL] Chunk %d/%d | retries_exhausted=%d, file=%s ===",
+            idx, total, _MAX_NETWORK_RETRIES, __file__,
+        )
+        raise last_error  # type: ignore[misc]
 
     chunk_tasks = [
         _instrumented_chunk(chunks[i], i + 1, len(chunks))
@@ -143,20 +247,31 @@ async def run_cv_pipeline(
     chunk_outputs = await asyncio.gather(*chunk_tasks, return_exceptions=True)
 
     chunk_results: list[CVRawExtraction] = []
+    errors: list[Exception] = []
     for result in chunk_outputs:
-        if isinstance(result, ModelAPIError):
-            logger.error(
-                "=== [GATHER] ModelAPIError propagated | type=ModelAPIError, error=%s, file=%s ===",
-                str(result), __file__,
-            )
-            raise result
         if isinstance(result, Exception):
+            errors.append(result)
             logger.warning(
                 "=== [GATHER] Chunk exception | type=%s, error=%s, file=%s ===",
                 type(result).__name__, str(result), __file__,
             )
             continue
         chunk_results.append(result.output)  # pyright: ignore[reportAttributeAccessIssue]
+
+    # If ALL chunks failed, propagate the first error
+    if not chunk_results:
+        first_error = errors[0] if errors else RuntimeError("All chunks failed with no error captured")
+        logger.error(
+            "=== [GATHER] All %d chunks failed | first_error=%s, file=%s ===",
+            len(chunk_tasks), str(first_error), __file__,
+        )
+        raise first_error
+
+    if errors:
+        logger.warning(
+            "=== [GATHER] Partial success: %d/%d chunks succeeded, file=%s ===",
+            len(chunk_results), len(chunk_tasks), __file__,
+        )
 
     raw_extraction = _merge_extractions(chunk_results)
 
@@ -170,23 +285,32 @@ async def run_cv_pipeline(
         },
     )
 
-    # ── Stage 3: Skill mapping ───────────────────────────────────────────────
-    t = time.perf_counter()
-    mapped_skills, unmapped_skills = await map_skills(
-        raw_extraction.raw_skills,
-        db,
-        model,
-        base_url,
-        api_key,
-    )
-    logger.info(
-        "cv_pipeline.skill_map.done",
-        extra={
-            "mapped": len(mapped_skills),
-            "unmapped": len(unmapped_skills),
-            "ms": _ms(t),
-        },
-    )
+    # ── Stage 3: Skill mapping (short-circuited if skills not requested) ────
+    mapped_skills = []
+    unmapped_skills: list[str] = []
+
+    if "skills" in sections and raw_extraction.raw_skills:
+        t = time.perf_counter()
+        mapped_skills, unmapped_skills = await map_skills(
+            raw_extraction.raw_skills,
+            db,
+            model,
+            base_url,
+            api_key,
+        )
+        logger.info(
+            "cv_pipeline.skill_map.done",
+            extra={
+                "mapped": len(mapped_skills),
+                "unmapped": len(unmapped_skills),
+                "ms": _ms(t),
+            },
+        )
+    else:
+        logger.info(
+            "cv_pipeline.skill_map.skipped | reason=%s",
+            "not_requested" if "skills" not in sections else "no_raw_skills",
+        )
 
     logger.info(
         "cv_pipeline.complete",
@@ -199,6 +323,8 @@ async def run_cv_pipeline(
         email=raw_extraction.email,
         phone=raw_extraction.phone,
         bio=raw_extraction.bio,
+        linkedin_url=raw_extraction.linkedin_url,
+        github_url=raw_extraction.github_url,
         educations=raw_extraction.educations,
         experiences=raw_extraction.experiences,
         certifications=raw_extraction.certifications,
@@ -232,6 +358,10 @@ def _merge_extractions(results: list[CVRawExtraction]) -> CVRawExtraction:
             merged.phone = r.phone
         if not merged.bio and r.bio:
             merged.bio = r.bio
+        if not merged.linkedin_url and r.linkedin_url:
+            merged.linkedin_url = r.linkedin_url
+        if not merged.github_url and r.github_url:
+            merged.github_url = r.github_url
 
         # List fields: accumulate then deduplicate
         merged.educations.extend(r.educations)

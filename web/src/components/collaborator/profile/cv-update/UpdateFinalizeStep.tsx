@@ -31,10 +31,12 @@ export function UpdateFinalizeStep() {
       // 1. Update basic profile info & CV URL
       const profileUpdates: Record<string, string> = {}
       if (store.cvUrl) profileUpdates.cv_url = store.cvUrl
-      if (store.extractedInfo.bio) profileUpdates.bio = store.extractedInfo.bio
-      if (store.extractedInfo.phone) profileUpdates.phone = store.extractedInfo.phone
-      if (store.extractedInfo.linkedin_url) profileUpdates.linkedin_url = store.extractedInfo.linkedin_url
-      if (store.extractedInfo.github_url) profileUpdates.github_url = store.extractedInfo.github_url
+      if (store.selectedSections["basic-info"]) {
+        if (store.extractedInfo.bio) profileUpdates.bio = store.extractedInfo.bio
+        if (store.extractedInfo.phone) profileUpdates.phone = store.extractedInfo.phone
+        if (store.extractedInfo.linkedin_url) profileUpdates.linkedin_url = store.extractedInfo.linkedin_url
+        if (store.extractedInfo.github_url) profileUpdates.github_url = store.extractedInfo.github_url
+      }
 
       if (Object.keys(profileUpdates).length > 0) {
         promises.push(updateCollaboratorProfile(profileUpdates))
