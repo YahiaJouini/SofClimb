@@ -7,12 +7,25 @@ import { useCvProfileUpdateStore } from "@/store/cvProfileUpdate"
 import { Button } from "@/components/ui/button"
 import Header from "@/components/auth/Header"
 
-import { updateCollaboratorProfile, collaboratorKeys } from "@/api/collaborator/profile"
-import { createEducation } from "@/api/collaborator/education"
-import { createExperience } from "@/api/collaborator/experience"
-import { createCertification } from "@/api/collaborator/certification"
-import { createTraining } from "@/api/collaborator/training"
+import {
+  updateCollaboratorProfile,
+  collaboratorKeys,
+} from "@/api/collaborator/profile"
+import { createEducation, educationKeys } from "@/api/collaborator/education"
+import {
+  createExperience,
+  experiencesKeys,
+} from "@/api/collaborator/experience"
+import {
+  createCertification,
+  certificationKeys,
+} from "@/api/collaborator/certification"
+import { createTraining, trainingKeys } from "@/api/collaborator/training"
 import { addSkills, collaboratorSkillKeys } from "@/api/collaborator/skill"
+import {
+  createSkillRequest,
+  collaboratorSkillRequestKeys,
+} from "@/api/collaborator/skill-request"
 
 export function UpdateFinalizeStep() {
   const store = useCvProfileUpdateStore()
@@ -32,10 +45,14 @@ export function UpdateFinalizeStep() {
       const profileUpdates: Record<string, string> = {}
       if (store.cvUrl) profileUpdates.cv_url = store.cvUrl
       if (store.selectedSections["basic-info"]) {
-        if (store.extractedInfo.bio) profileUpdates.bio = store.extractedInfo.bio
-        if (store.extractedInfo.phone) profileUpdates.phone = store.extractedInfo.phone
-        if (store.extractedInfo.linkedin_url) profileUpdates.linkedin_url = store.extractedInfo.linkedin_url
-        if (store.extractedInfo.github_url) profileUpdates.github_url = store.extractedInfo.github_url
+        if (store.extractedInfo.bio)
+          profileUpdates.bio = store.extractedInfo.bio
+        if (store.extractedInfo.phone)
+          profileUpdates.phone = store.extractedInfo.phone
+        if (store.extractedInfo.linkedin_url)
+          profileUpdates.linkedin_url = store.extractedInfo.linkedin_url
+        if (store.extractedInfo.github_url)
+          profileUpdates.github_url = store.extractedInfo.github_url
       }
 
       if (Object.keys(profileUpdates).length > 0) {
@@ -97,7 +114,7 @@ export function UpdateFinalizeStep() {
         )
       }
 
-      // 6. Skills
+      // 6. Mapped skills (new only)
       if (newSkills.length > 0) {
         promises.push(
           addSkills({
@@ -110,20 +127,53 @@ export function UpdateFinalizeStep() {
         )
       }
 
+      // 7. Skill requests (unmapped skills the user chose to submit to HR)
+      const skillsToRequest = store.unmappedSkills.filter(
+        (u) => u.action === "request",
+      )
+      for (const skill of skillsToRequest) {
+        promises.push(createSkillRequest(skill.name))
+      }
+
       await Promise.all(promises)
 
-      // Invalidate queries so the UI refreshes
-      queryClient.invalidateQueries({ queryKey: collaboratorKeys.detail("me") })
-      queryClient.invalidateQueries({ queryKey: collaboratorSkillKeys.all })
+      // Invalidate only the query keys for sections that were actually updated
+      const sel = store.selectedSections
+      if (sel["basic-info"] || store.cvUrl) {
+        queryClient.invalidateQueries({
+          queryKey: collaboratorKeys.detail("me"),
+        })
+      }
+      if (sel.education && store.educations.length > 0) {
+        queryClient.invalidateQueries({ queryKey: educationKeys.all })
+      }
+      if (sel.experience && store.experiences.length > 0) {
+        queryClient.invalidateQueries({ queryKey: experiencesKeys.all })
+      }
+      if (sel.certifications && store.certifications.length > 0) {
+        queryClient.invalidateQueries({ queryKey: certificationKeys.all })
+      }
+      if (sel.trainings && store.trainings.length > 0) {
+        queryClient.invalidateQueries({ queryKey: trainingKeys.all })
+      }
+      if (sel.skills && (newSkills.length > 0 || skillsToRequest.length > 0)) {
+        queryClient.invalidateQueries({ queryKey: collaboratorSkillKeys.all })
+        if (skillsToRequest.length > 0) {
+          queryClient.invalidateQueries({
+            queryKey: collaboratorSkillRequestKeys.all,
+          })
+        }
+      }
 
       toast.success("Profile updated successfully!", { id: toastId })
-      
+
       // Close modal & clear store
       store.setIsOpen(false)
       setTimeout(() => store.reset(), 300)
-
     } catch (err: any) {
-      const msg = err.response?.data?.detail || "Failed to update some fields. Please check your profile."
+      const msg =
+        err.response?.data?.detail ||
+        "Failed to update some fields. Please check your profile."
       toast.error(msg, { id: toastId, duration: 6000 })
     } finally {
       setSubmitting(false)
@@ -144,24 +194,37 @@ export function UpdateFinalizeStep() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <StatCard label="Educations" count={store.educations.length} />
           <StatCard label="Experiences" count={store.experiences.length} />
-          <StatCard label="Certifications" count={store.certifications.length} />
+          <StatCard
+            label="Certifications"
+            count={store.certifications.length}
+          />
           <StatCard label="New Skills" count={newSkills.length} />
         </div>
 
-        {store.unmappedSkills.filter((u) => u.action === "request").length > 0 && (
-          <div className="bg-amber-50/50 border-amber-200/50 text-amber-800 dark:border-amber-900/30 dark:bg-amber-950/10 dark:text-amber-300 flex items-start gap-3 rounded-xl border px-4 py-3.5">
-            <Information size={16} color="currentColor" className="mt-0.5 shrink-0" />
+        {store.unmappedSkills.filter((u) => u.action === "request").length >
+          0 && (
+          <div className="flex items-start gap-3 rounded-xl border border-amber-200/50 bg-amber-50/50 px-4 py-3.5 text-amber-800 dark:border-amber-900/30 dark:bg-amber-950/10 dark:text-amber-300">
+            <Information
+              size={16}
+              color="currentColor"
+              className="mt-0.5 shrink-0"
+            />
             <p className="text-sm leading-relaxed">
               You are requesting HR to review{" "}
               <strong>
-                {store.unmappedSkills.filter((u) => u.action === "request").length} unrecognised skills
-              </strong>. You'll be notified if they are approved.
+                {
+                  store.unmappedSkills.filter((u) => u.action === "request")
+                    .length
+                }{" "}
+                unrecognised skills
+              </strong>
+              . You'll be notified if they are approved.
             </p>
           </div>
         )}
       </div>
 
-      <div className="flex justify-end gap-3 pt-4 border-t">
+      <div className="flex justify-end gap-3 border-t pt-4">
         <Button
           type="button"
           variant="ghost"
@@ -170,11 +233,7 @@ export function UpdateFinalizeStep() {
         >
           Back
         </Button>
-        <Button
-          onClick={handleSubmit}
-          disabled={submitting}
-          className="gap-2"
-        >
+        <Button onClick={handleSubmit} disabled={submitting} className="gap-2">
           <Send2 size={16} color="currentColor" />
           {submitting ? "Saving..." : "Apply Updates"}
         </Button>
@@ -187,7 +246,7 @@ function StatCard({ label, count }: { label: string; count: number }) {
   return (
     <div className="bg-muted/30 flex flex-col items-center justify-center rounded-xl border p-4 text-center">
       <span className="text-primary text-2xl font-bold">{count}</span>
-      <span className="text-muted-foreground text-xs font-semibold uppercase tracking-wider">
+      <span className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
         {label}
       </span>
     </div>
