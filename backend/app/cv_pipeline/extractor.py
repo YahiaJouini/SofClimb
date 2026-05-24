@@ -63,12 +63,10 @@ def _extract_with_pdfplumber(pdf_bytes: bytes) -> str:
 
     Preserves reading order. Also serialises any tables found on each page
     as pipe-delimited rows so tabular data (e.g. skill matrices) is not lost.
-    Hyperlink annotations are extracted separately and appended as a delimited block.
     """
     import pdfplumber  # type: ignore[import-untyped]
 
     pages: list[str] = []
-    annotations: list[str] = []
 
     with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
         for page in pdf.pages:
@@ -84,24 +82,7 @@ def _extract_with_pdfplumber(pdf_bytes: bytes) -> str:
 
             pages.append(page_text)
 
-            # Extract hyperlink annotations (URIs not visible in text layer)
-            if hasattr(page, "hyperlinks") and page.hyperlinks:
-                for link in page.hyperlinks:
-                    uri = link.get("uri", "")
-                    if uri and uri not in annotations:
-                        annotations.append(uri)
-            elif hasattr(page, "annots") and page.annots:
-                for annot in page.annots:
-                    uri = annot.get("uri", "")
-                    if uri and uri not in annotations:
-                        annotations.append(uri)
-
-    text = "\n\n".join(pages).strip()
-
-    if annotations:
-        text += "\n\n--- URL ANNOTATIONS ---\n" + "\n".join(annotations)
-
-    return text
+    return "\n\n".join(pages).strip()
 
 
 def _extract_with_pymupdf(pdf_bytes: bytes) -> str:
@@ -110,29 +91,44 @@ def _extract_with_pymupdf(pdf_bytes: bytes) -> str:
 
     Handles complex column layouts, embedded fonts, and partially corrupted pages
     better than pdfplumber in degenerate cases.
-    Hyperlink annotations are extracted separately and appended as a delimited block.
     """
     import fitz  # type: ignore[import-untyped]  # PyMuPDF
 
     pages: list[str] = []
+
+    with fitz.open(stream=pdf_bytes, filetype="pdf") as doc:
+        for page in doc:
+            pages.append(str(page.get_text("text")))
+
+    return "\n\n".join(pages).strip()
+
+
+def _extract_annotations_pymupdf(pdf_bytes: bytes) -> list[str]:
+    """
+    Extract all URI annotations from a PDF using PyMuPDF exclusively.
+
+    PyMuPDF's ``page.get_links()`` resolves indirect PDF object references
+    at the C-level, avoiding the fragility of manual annotation dict traversal.
+
+    Returns
+    -------
+    list[str]
+        Deduplicated URIs formatted as ``[LINK FOUND: <uri>]``.
+    """
+    import fitz  # type: ignore[import-untyped]  # PyMuPDF
+
+    seen: set[str] = set()
     annotations: list[str] = []
 
     with fitz.open(stream=pdf_bytes, filetype="pdf") as doc:
         for page in doc:
-            pages.append(page.get_text("text"))
-
-            # Extract hyperlink annotations
             for link in page.get_links():
                 uri = link.get("uri", "")
-                if uri and uri not in annotations:
-                    annotations.append(uri)
+                if uri and uri not in seen:
+                    seen.add(uri)
+                    annotations.append(f"[LINK FOUND: {uri}]")
 
-    text = "\n\n".join(pages).strip()
-
-    if annotations:
-        text += "\n\n--- URL ANNOTATIONS ---\n" + "\n".join(annotations)
-
-    return text
+    return annotations
 
 
 def extract_text(pdf_bytes: bytes) -> str:
@@ -170,18 +166,23 @@ def extract_text(pdf_bytes: bytes) -> str:
     )
 
     if not needs_fallback:
-        return primary_text
+        best = primary_text
+    else:
+        fallback_text = _extract_with_pymupdf(pdf_bytes)
+        fallback_score = compute_quality_score(fallback_text)
 
-    fallback_text = _extract_with_pymupdf(pdf_bytes)
-    fallback_score = compute_quality_score(fallback_text)
-
-    # Choose the better result; prefer fallback on a tie (it handles edge cases better)
-    best = fallback_text if fallback_score >= primary_score else primary_text
+        # Choose the better result; prefer fallback on a tie (it handles edge cases better)
+        best = fallback_text if fallback_score >= primary_score else primary_text
 
     if not best.strip():
         raise RuntimeError(
             "Both extractors returned empty text. "
             "The PDF may be scanned/image-only and requires OCR."
         )
+
+    # Always extract annotations via PyMuPDF (C-level indirect object resolution)
+    annotations = _extract_annotations_pymupdf(pdf_bytes)
+    if annotations:
+        best += "\n\n--- EXTRACTED PDF ANNOTATIONS ---\n" + "\n".join(annotations)
 
     return best

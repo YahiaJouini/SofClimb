@@ -1,10 +1,10 @@
 """
-CV Pipeline Orchestrator (Agentic).
+CV Pipeline Orchestrator.
 
 Coordinates the full CV analysis workflow:
   Stage 1   — PDF bytes → raw text               (extractor)
   Stage 1.5 — raw text → chunks                  (chunker)
-  Stage 2   — chunks → structured CVRawExtraction (PydanticAI agent)
+  Stage 2   — single-agent extraction via chunked gather
   Stage 3   — raw skills → mapped/unmapped        (skill_mapper)
 
 The public API is a single async function: ``run_cv_pipeline``.
@@ -163,131 +163,142 @@ async def run_cv_pipeline(
             _ci + 1, len(chunks), len(_chunk), len(_chunk) // 4,
         )
 
-    # ── Stage 2: chunks → structured extraction (PydanticAI) ─────────────────
+    # ── Stage 2: Single-agent chunked extraction ───────────────────────────
     t = time.perf_counter()
     agent = create_cv_agent(model, base_url, api_key)
 
-    # Always request full extraction — section filtering is applied post-hoc
-    prompt_template = (
+    chunk_prompt = (
         "Extract all data from this CV:\n\n{chunk}"
         if len(chunks) == 1
         else "Extract all data from this CV section:\n\n{chunk}"
     )
 
-    _chunk_sem = asyncio.Semaphore(5)  # Process up to 5 chunks concurrently for better throughput
+    _chunk_sem = asyncio.Semaphore(5)
 
-    async def _instrumented_chunk(chunk, idx, total):
+    async def _instrumented_chunk(chunk: str, idx: int, total: int) -> CVRawExtraction:
         _t0 = time.perf_counter()
         logger.info(
-            "=== [START] Processing Chunk %d/%d | chars=%d, est_tokens=%d, file=%s ===",
-            idx, total, len(chunk), len(chunk) // 4, __file__,
+            "=== [START] Chunk %d/%d | chars=%d, est_tokens=%d ===",
+            idx, total, len(chunk), len(chunk) // 4,
         )
 
         last_error: Exception | None = None
         for attempt in range(_MAX_NETWORK_RETRIES + 1):
             try:
                 async with _chunk_sem:
-                    _result = await agent.run(prompt_template.format(chunk=chunk))
+                    _result = await agent.run(chunk_prompt.format(chunk=chunk))
                 _elapsed = time.perf_counter() - _t0
+                _output = _result.output  # pyright: ignore[reportAttributeAccessIssue]
+
+                # ── DEBUG: Raw LLM output audit (prove Suspect #1 vs #2) ─────
                 logger.info(
-                    "=== [SUCCESS] Chunk %d/%d completed in %.2f seconds | file=%s ===",
-                    idx, total, _elapsed, __file__,
+                    "=== [RAW_LLM_OUTPUT] Chunk %d/%d | "
+                    "first_name=%r, last_name=%r, email=%r, "
+                    "phone=%r, bio_len=%d, linkedin=%r, github=%r ===",
+                    idx, total,
+                    _output.first_name, _output.last_name, _output.email,
+                    _output.phone, len(_output.bio),
+                    _output.linkedin_url, _output.github_url,
                 )
-                return _result
+                logger.debug(
+                    "=== [RAW_LLM_FULL_DUMP] Chunk %d/%d | %s ===",
+                    idx, total, _output.model_dump_json(indent=2),
+                )
+                # ─────────────────────────────────────────────────────────────
+
+                logger.info(
+                    "=== [SUCCESS] Chunk %d/%d completed in %.2f seconds ===",
+                    idx, total, _elapsed,
+                )
+                return _output
             except ModelAPIError as _e:
-                # Check if the underlying cause is a retryable network error
                 cause = _e.__cause__
                 if isinstance(cause, _RETRYABLE_NETWORK_ERRORS) and attempt < _MAX_NETWORK_RETRIES:
                     backoff = _RETRY_BACKOFF_SECONDS[attempt]
                     logger.warning(
-                        "=== [RETRY] Chunk %d/%d | attempt=%d, backoff=%.1fs, cause=%s, file=%s ===",
-                        idx, total, attempt + 1, backoff, type(cause).__name__, __file__,
+                        "=== [RETRY] Chunk %d/%d | attempt=%d, backoff=%.1fs ===",
+                        idx, total, attempt + 1, backoff,
                     )
                     last_error = _e
                     await asyncio.sleep(backoff)
                     continue
-                # Non-retryable ModelAPIError (schema failure, 4xx, etc.) — fail instantly
                 logger.error(
-                    "=== [FAIL] Chunk %d/%d | type=ModelAPIError, error=%s, file=%s ===",
-                    idx, total, str(_e), __file__,
+                    "=== [FAIL] Chunk %d/%d | type=ModelAPIError, error=%s ===",
+                    idx, total, str(_e),
                 )
                 raise
             except Exception as _e:
-                # Retry bare network errors that aren't wrapped in ModelAPIError
                 if isinstance(_e, _RETRYABLE_NETWORK_ERRORS) and attempt < _MAX_NETWORK_RETRIES:
                     backoff = _RETRY_BACKOFF_SECONDS[attempt]
                     logger.warning(
-                        "=== [RETRY] Chunk %d/%d | attempt=%d, backoff=%.1fs, cause=%s, file=%s ===",
-                        idx, total, attempt + 1, backoff, type(_e).__name__, __file__,
+                        "=== [RETRY] Chunk %d/%d | attempt=%d, backoff=%.1fs ===",
+                        idx, total, attempt + 1, backoff,
                     )
                     last_error = _e
                     await asyncio.sleep(backoff)
                     continue
-                # Non-retryable error — fail instantly (ValidationError, ModelRetry, etc.)
                 logger.error(
-                    "=== [FAIL] Chunk %d/%d | type=%s, error=%s, file=%s ===\n%s",
-                    idx, total, type(_e).__name__, str(_e), __file__,
-                    traceback.format_exc(),
+                    "=== [FAIL] Chunk %d/%d | type=%s, error=%s ===\n%s",
+                    idx, total, type(_e).__name__, str(_e), traceback.format_exc(),
                 )
                 raise
 
-        # All retries exhausted
-        logger.error(
-            "=== [FAIL] Chunk %d/%d | retries_exhausted=%d, file=%s ===",
-            idx, total, _MAX_NETWORK_RETRIES, __file__,
-        )
         raise last_error  # type: ignore[misc]
 
-    chunk_tasks = [
+    tasks = [
         _instrumented_chunk(chunks[i], i + 1, len(chunks))
         for i in range(len(chunks))
     ]
+
     logger.info(
-        "=== [GATE:concurrent_dispatch] [BEFORE] file=%s | dispatching %d tasks to asyncio.gather ===",
-        __file__, len(chunk_tasks),
+        "=== [GATE:agent_dispatch] dispatching %d chunk tasks via asyncio.gather ===",
+        len(tasks),
     )
-    chunk_outputs = await asyncio.gather(*chunk_tasks, return_exceptions=True)
 
-    chunk_results: list[CVRawExtraction] = []
-    errors: list[Exception] = []
-    for result in chunk_outputs:
-        if isinstance(result, Exception):
-            errors.append(result)
+    results_raw = await asyncio.gather(*tasks, return_exceptions=True)
+
+    # ── Process results ──────────────────────────────────────────────────────
+    chunk_outputs: list[CVRawExtraction] = []
+    chunk_errors: list[Exception] = []
+    for result in results_raw:
+        if isinstance(result, BaseException):
+            chunk_errors.append(result)  # type: ignore[arg-type]
             logger.warning(
-                "=== [GATHER] Chunk exception | type=%s, error=%s, file=%s ===",
-                type(result).__name__, str(result), __file__,
+                "=== [GATHER] Chunk exception | type=%s, error=%s ===",
+                type(result).__name__, str(result),
             )
-            continue
-        chunk_results.append(result.output)  # pyright: ignore[reportAttributeAccessIssue]
+        else:
+            chunk_outputs.append(result)
 
-    # If ALL chunks failed, propagate the first error
-    if not chunk_results:
-        first_error = errors[0] if errors else RuntimeError("All chunks failed with no error captured")
+    if not chunk_outputs:
+        first_error = chunk_errors[0] if chunk_errors else RuntimeError("All chunks failed")
         logger.error(
-            "=== [GATHER] All %d chunks failed | first_error=%s, file=%s ===",
-            len(chunk_tasks), str(first_error), __file__,
+            "=== [GATHER] All %d chunks failed | first_error=%s ===",
+            len(tasks), str(first_error),
         )
         raise first_error
 
-    if errors:
+    if chunk_errors:
         logger.warning(
-            "=== [GATHER] Partial success: %d/%d chunks succeeded, file=%s ===",
-            len(chunk_results), len(chunk_tasks), __file__,
+            "=== [GATHER] Partial success: %d/%d chunks succeeded ===",
+            len(chunk_outputs), len(tasks),
         )
 
-    raw_extraction = _merge_extractions(chunk_results)
+    # Merge all chunk results
+    raw_extraction = _merge_extractions(chunk_outputs)
 
     # ── Stage 2.25: Deterministic skill pollution filter ─────────────────────
     raw_extraction.raw_skills = _filter_skill_pollution(raw_extraction.raw_skills)
 
     logger.info(
-        "cv_pipeline.agent.done",
-        extra={
-            "skills_found": len(raw_extraction.raw_skills),
-            "edu_count": len(raw_extraction.educations),
-            "exp_count": len(raw_extraction.experiences),
-            "ms": _ms(t),
-        },
+        "cv_pipeline.agent.done | bio=%s | edu=%d | exp=%d | cert=%d | train=%d | skills=%d | ms=%d",
+        bool(raw_extraction.bio),
+        len(raw_extraction.educations),
+        len(raw_extraction.experiences),
+        len(raw_extraction.certifications),
+        len(raw_extraction.trainings),
+        len(raw_extraction.raw_skills),
+        _ms(t),
     )
 
     # ── Stage 2.5: Apply section filter (deterministic, post-extraction) ─────
@@ -342,50 +353,76 @@ async def run_cv_pipeline(
     )
 
 
-# ── Merge helper ─────────────────────────────────────────────────────────────
+# ── Merge helper ──────────────────────────────────────────────────────────────
 
 
 def _merge_extractions(results: list[CVRawExtraction]) -> CVRawExtraction:
-    """Merge multiple chunk extractions into one, deduplicating entries."""
+    """Merge multiple chunk extractions into one unified CVRawExtraction.
+
+    Scalar fields (contact, bio): first non-empty value wins.
+    List fields: accumulate all entries and deduplicate.
+    """
     if not results:
-        return CVRawExtraction()
+        return CVRawExtraction(
+            first_name="", last_name="", email="", phone="",
+            bio="", linkedin_url="", github_url="",
+        )
     if len(results) == 1:
         return results[0]
 
-    merged = CVRawExtraction()
+    # Scalars: first non-empty wins
+    first_name = ""
+    last_name = ""
+    email = ""
+    phone = ""
+    bio = ""
+    linkedin_url = ""
+    github_url = ""
 
     for r in results:
-        # Scalar fields: first non-empty wins
-        if not merged.first_name and r.first_name:
-            merged.first_name = r.first_name
-        if not merged.last_name and r.last_name:
-            merged.last_name = r.last_name
-        if not merged.email and r.email:
-            merged.email = r.email
-        if not merged.phone and r.phone:
-            merged.phone = r.phone
-        if not merged.bio and r.bio:
-            merged.bio = r.bio
-        if not merged.linkedin_url and r.linkedin_url:
-            merged.linkedin_url = r.linkedin_url
-        if not merged.github_url and r.github_url:
-            merged.github_url = r.github_url
+        if not first_name and r.first_name:
+            first_name = r.first_name
+        if not last_name and r.last_name:
+            last_name = r.last_name
+        if not email and r.email:
+            email = r.email
+        if not phone and r.phone:
+            phone = r.phone
+        if not bio and r.bio:
+            bio = r.bio
+        if not linkedin_url and r.linkedin_url:
+            linkedin_url = r.linkedin_url
+        if not github_url and r.github_url:
+            github_url = r.github_url
 
-        # List fields: accumulate then deduplicate
-        merged.educations.extend(r.educations)
-        merged.experiences.extend(r.experiences)
-        merged.certifications.extend(r.certifications)
-        merged.trainings.extend(r.trainings)
-        merged.raw_skills.extend(r.raw_skills)
+    # Lists: accumulate + dedup
+    all_edu: list[ExtractedEducation] = []
+    all_exp: list[ExtractedExperience] = []
+    all_cert: list[ExtractedCertification] = []
+    all_train: list[ExtractedTraining] = []
+    all_skills: list[str] = []
 
-    # Deduplicate
-    merged.educations = _dedup_educations(merged.educations)
-    merged.experiences = _dedup_experiences(merged.experiences)
-    merged.certifications = _dedup_certifications(merged.certifications)
-    merged.trainings = _dedup_trainings(merged.trainings)
-    merged.raw_skills = _dedup_strings(merged.raw_skills)
+    for r in results:
+        all_edu.extend(r.educations)
+        all_exp.extend(r.experiences)
+        all_cert.extend(r.certifications)
+        all_train.extend(r.trainings)
+        all_skills.extend(r.raw_skills)
 
-    return merged
+    return CVRawExtraction(
+        first_name=first_name,
+        last_name=last_name,
+        email=email,
+        phone=phone,
+        bio=bio,
+        linkedin_url=linkedin_url,
+        github_url=github_url,
+        educations=_dedup_educations(all_edu),
+        experiences=_dedup_experiences(all_exp),
+        certifications=_dedup_certifications(all_cert),
+        trainings=_dedup_trainings(all_train),
+        raw_skills=_dedup_strings(all_skills),
+    )
 
 
 def _dedup_strings(items: list[str]) -> list[str]:
