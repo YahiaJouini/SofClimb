@@ -186,7 +186,7 @@ class CVRawExtraction(BaseModel):
 
     raw_skills: list[str] = Field(
         default_factory=list,
-        description="ALL skill names extracted from ANYWHERE in the CV: 'Skills', 'Compétences', 'Technologies', and also from experience descriptions. Include programming languages, frameworks, tools, soft skills, methodologies.",
+        description="Technical skill names extracted from the CV: programming languages, frameworks, libraries, databases, cloud platforms, DevOps tools, and technical methodologies. EXCLUDE spoken languages, soft skills, job titles, and company names.",
     )
 
 

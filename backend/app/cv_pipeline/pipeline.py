@@ -46,54 +46,58 @@ logger = logging.getLogger(__name__)
 _ALL_SECTIONS: set[str] = {"basic-info", "education", "experience", "certifications", "trainings", "skills"}
 
 
-def _build_section_directive(sections: set[str]) -> str:
-    """Build a prompt directive that forces the LLM to output empty arrays for unselected sections.
+def _apply_section_filter(raw: CVRawExtraction, sections: set[str]) -> CVRawExtraction:
+    """Zero out fields for unselected sections.
 
-    This slashes output tokens by preventing the LLM from generating large JSON
-    blocks for unrequested data (e.g. skipping 4000 tokens of experience entries).
+    Returns a new CVRawExtraction with empty defaults for fields that
+    belong to sections the user did NOT request. This guarantees the
+    TypeScript contract always receives every key (empty array/string),
+    never omitted keys.
     """
     if sections >= _ALL_SECTIONS:
-        return ""  # All sections requested — no restriction needed
+        return raw  # All sections selected — nothing to filter
 
-    extract_parts: list[str] = []
-    skip_parts: list[str] = []
+    return CVRawExtraction(
+        # basic-info fields
+        first_name=raw.first_name if "basic-info" in sections else "",
+        last_name=raw.last_name if "basic-info" in sections else "",
+        email=raw.email if "basic-info" in sections else "",
+        phone=raw.phone if "basic-info" in sections else "",
+        bio=raw.bio if "basic-info" in sections else "",
+        linkedin_url=raw.linkedin_url if "basic-info" in sections else "",
+        github_url=raw.github_url if "basic-info" in sections else "",
+        # list fields
+        educations=raw.educations if "education" in sections else [],
+        experiences=raw.experiences if "experience" in sections else [],
+        certifications=raw.certifications if "certifications" in sections else [],
+        trainings=raw.trainings if "trainings" in sections else [],
+        raw_skills=raw.raw_skills if "skills" in sections else [],
+    )
 
-    if "basic-info" in sections:
-        extract_parts.append("contact fields (first_name, last_name, email, phone, linkedin_url, github_url) and bio")
-    else:
-        skip_parts.append("first_name, last_name, email, phone, linkedin_url, github_url, bio")
 
-    if "education" in sections:
-        extract_parts.append("educations")
-    else:
-        skip_parts.append("educations")
+# ── Skill pollution blocklist (deterministic safety net) ──────────────────────
+# Catches common non-technical terms that leak through the LLM filter.
+_SPOKEN_LANGUAGES: set[str] = {
+    "french", "english", "arabic", "spanish", "german", "italian", "portuguese",
+    "chinese", "japanese", "korean", "russian", "dutch", "turkish", "hindi",
+    "français", "anglais", "arabe", "espagnol", "allemand", "italien",
+}
+_SOFT_SKILLS: set[str] = {
+    "communication", "teamwork", "leadership", "adaptability", "problem solving",
+    "problem-solving", "time management", "critical thinking", "creativity",
+    "collaboration", "autonomy", "autonomie", "travail en équipe", "rigueur",
+    "gestion du temps", "esprit d'équipe", "work ethic", "self-motivated",
+    "detail-oriented", "multitasking", "interpersonal skills", "presentation skills",
+}
 
-    if "experience" in sections:
-        extract_parts.append("experiences")
-    else:
-        skip_parts.append("experiences")
 
-    if "certifications" in sections:
-        extract_parts.append("certifications")
-    else:
-        skip_parts.append("certifications")
-
-    if "trainings" in sections:
-        extract_parts.append("trainings")
-    else:
-        skip_parts.append("trainings")
-
-    if "skills" in sections:
-        extract_parts.append("raw_skills")
-    else:
-        skip_parts.append("raw_skills")
-
-    directive = "\n\nSECTION RESTRICTION (MANDATORY):"
-    if extract_parts:
-        directive += f"\n- ONLY extract: {', '.join(extract_parts)}."
-    if skip_parts:
-        directive += f"\n- Leave these fields COMPLETELY EMPTY (use \"\" for strings, [] for arrays): {', '.join(skip_parts)}. Do NOT extract them."
-    return directive
+def _filter_skill_pollution(skills: list[str]) -> list[str]:
+    """Remove spoken languages and generic soft skills from the extracted list."""
+    return [
+        s for s in skills
+        if s.strip().lower() not in _SPOKEN_LANGUAGES
+        and s.strip().lower() not in _SOFT_SKILLS
+    ]
 
 
 async def run_cv_pipeline(
@@ -163,14 +167,12 @@ async def run_cv_pipeline(
     t = time.perf_counter()
     agent = create_cv_agent(model, base_url, api_key)
 
-    # Build dynamic prompt with section restriction directive
-    section_directive = _build_section_directive(sections)
-    base_prompt = (
+    # Always request full extraction — section filtering is applied post-hoc
+    prompt_template = (
         "Extract all data from this CV:\n\n{chunk}"
         if len(chunks) == 1
         else "Extract all data from this CV section:\n\n{chunk}"
     )
-    prompt_template = base_prompt + section_directive
 
     _chunk_sem = asyncio.Semaphore(5)  # Process up to 5 chunks concurrently for better throughput
 
@@ -275,6 +277,9 @@ async def run_cv_pipeline(
 
     raw_extraction = _merge_extractions(chunk_results)
 
+    # ── Stage 2.25: Deterministic skill pollution filter ─────────────────────
+    raw_extraction.raw_skills = _filter_skill_pollution(raw_extraction.raw_skills)
+
     logger.info(
         "cv_pipeline.agent.done",
         extra={
@@ -284,6 +289,9 @@ async def run_cv_pipeline(
             "ms": _ms(t),
         },
     )
+
+    # ── Stage 2.5: Apply section filter (deterministic, post-extraction) ─────
+    raw_extraction = _apply_section_filter(raw_extraction, sections)
 
     # ── Stage 3: Skill mapping (short-circuited if skills not requested) ────
     mapped_skills = []

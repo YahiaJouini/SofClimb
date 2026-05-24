@@ -63,10 +63,13 @@ def _extract_with_pdfplumber(pdf_bytes: bytes) -> str:
 
     Preserves reading order. Also serialises any tables found on each page
     as pipe-delimited rows so tabular data (e.g. skill matrices) is not lost.
+    Hyperlink annotations are extracted separately and appended as a delimited block.
     """
     import pdfplumber  # type: ignore[import-untyped]
 
     pages: list[str] = []
+    annotations: list[str] = []
+
     with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
         for page in pdf.pages:
             page_text: str = page.extract_text(x_tolerance=3, y_tolerance=3) or ""
@@ -81,7 +84,24 @@ def _extract_with_pdfplumber(pdf_bytes: bytes) -> str:
 
             pages.append(page_text)
 
-    return "\n\n".join(pages).strip()
+            # Extract hyperlink annotations (URIs not visible in text layer)
+            if hasattr(page, "hyperlinks") and page.hyperlinks:
+                for link in page.hyperlinks:
+                    uri = link.get("uri", "")
+                    if uri and uri not in annotations:
+                        annotations.append(uri)
+            elif hasattr(page, "annots") and page.annots:
+                for annot in page.annots:
+                    uri = annot.get("uri", "")
+                    if uri and uri not in annotations:
+                        annotations.append(uri)
+
+    text = "\n\n".join(pages).strip()
+
+    if annotations:
+        text += "\n\n--- URL ANNOTATIONS ---\n" + "\n".join(annotations)
+
+    return text
 
 
 def _extract_with_pymupdf(pdf_bytes: bytes) -> str:
@@ -90,15 +110,29 @@ def _extract_with_pymupdf(pdf_bytes: bytes) -> str:
 
     Handles complex column layouts, embedded fonts, and partially corrupted pages
     better than pdfplumber in degenerate cases.
+    Hyperlink annotations are extracted separately and appended as a delimited block.
     """
     import fitz  # type: ignore[import-untyped]  # PyMuPDF
 
     pages: list[str] = []
+    annotations: list[str] = []
+
     with fitz.open(stream=pdf_bytes, filetype="pdf") as doc:
         for page in doc:
             pages.append(page.get_text("text"))
 
-    return "\n\n".join(pages).strip()
+            # Extract hyperlink annotations
+            for link in page.get_links():
+                uri = link.get("uri", "")
+                if uri and uri not in annotations:
+                    annotations.append(uri)
+
+    text = "\n\n".join(pages).strip()
+
+    if annotations:
+        text += "\n\n--- URL ANNOTATIONS ---\n" + "\n".join(annotations)
+
+    return text
 
 
 def extract_text(pdf_bytes: bytes) -> str:
