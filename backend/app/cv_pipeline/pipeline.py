@@ -165,10 +165,15 @@ async def run_cv_pipeline(
 
     # ── Stage 2: Single-agent chunked extraction ───────────────────────────
     t = time.perf_counter()
-    agent = create_cv_agent(model, base_url, api_key)
+    agent = create_cv_agent(model, base_url, api_key, sections)
 
+    _is_partial = sections < _ALL_SECTIONS
     chunk_prompt = (
-        "Extract all data from this CV:\n\n{chunk}"
+        "Extract the requested sections from this CV:\n\n{chunk}"
+        if _is_partial and len(chunks) == 1
+        else "Extract the requested sections from this CV segment:\n\n{chunk}"
+        if _is_partial
+        else "Extract all data from this CV:\n\n{chunk}"
         if len(chunks) == 1
         else "Extract all data from this CV section:\n\n{chunk}"
     )

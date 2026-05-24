@@ -2,6 +2,7 @@ import { useState } from "react"
 import { Send2, Information, Save2 } from "iconsax-react"
 import { toast } from "react-hot-toast"
 import { useQueryClient } from "@tanstack/react-query"
+import axios from "axios"
 
 import { useCvProfileUpdateStore } from "@/store/cvProfileUpdate"
 import { Button } from "@/components/ui/button"
@@ -131,15 +132,29 @@ export function UpdateFinalizeStep() {
         )
       }
 
-      // 7. Skill requests (unmapped skills the user chose to submit to HR)
+      // Execute all core profile operations (must all succeed)
+      await Promise.all(promises)
+
+      // 7. Skill requests (best-effort — 409/400 are expected when the skill
+      // already exists in the registry or a pending request is already filed)
       const skillsToRequest = store.unmappedSkills.filter(
         (u) => u.action === "request",
       )
-      for (const skill of skillsToRequest) {
-        promises.push(createSkillRequest(skill.name))
+      let skillRequestFailures = 0
+      if (skillsToRequest.length > 0) {
+        const results = await Promise.allSettled(
+          skillsToRequest.map((skill) => createSkillRequest(skill.name)),
+        )
+        skillRequestFailures = results.filter(
+          (r) =>
+            r.status === "rejected" &&
+            !(
+              axios.isAxiosError(r.reason) &&
+              (r.reason.response?.status === 409 ||
+                r.reason.response?.status === 400)
+            ),
+        ).length
       }
-
-      await Promise.all(promises)
 
       // Invalidate only the query keys for sections that were actually updated
       const sel = store.selectedSections
@@ -169,7 +184,14 @@ export function UpdateFinalizeStep() {
         }
       }
 
-      toast.success("Profile updated successfully!", { id: toastId })
+      if (skillRequestFailures > 0) {
+        toast.success(
+          `Profile updated. ${skillRequestFailures} skill request(s) could not be submitted.`,
+          { id: toastId, duration: 5000 },
+        )
+      } else {
+        toast.success("Profile updated successfully!", { id: toastId })
+      }
 
       // Close modal & clear store
       store.setIsOpen(false)
