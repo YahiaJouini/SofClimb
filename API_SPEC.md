@@ -867,6 +867,20 @@
 
 ---
 
+## GET `/api/v1/collaborator/projects/roles/{role_id}/training-recommendations`
+**Summary:** Get Training Recommendations
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| role_id | path | integer | True |
+| Authorization | header | any | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
 ## GET `/api/v1/admin/users`
 **Summary:** List Users
 
@@ -1291,6 +1305,37 @@
 
 ---
 
+## GET `/api/v1/hr/projects/roles/{role_id}/candidates`
+**Summary:** List eligible candidates for a role (capacity + assignment filtered)
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| role_id | path | integer | True |
+| q | query | any | False |
+| page | query | integer | False |
+| size | query | integer | False |
+| Authorization | header | any | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/hr/projects/roles/{role_id}/ai-recommend`
+**Summary:** AI staffing recommendation for a role (on-demand)
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| role_id | path | integer | True |
+| Authorization | header | any | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
 ## DELETE `/api/v1/hr/projects/roles/{role_id}/assignments/by-collaborator/{collaborator_id}`
 **Summary:** Unassign By Collaborator
 
@@ -1523,6 +1568,36 @@
 
 **Responses:**
 - `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## POST `/api/v1/hr/skills/ai-generate`
+**Summary:** Ai Generate Skills
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
+
+**Request Body (application/json):** `AIGenerateRequest`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## POST `/api/v1/hr/skills/bulk`
+**Summary:** Bulk Create Skills
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
+
+**Request Body (application/json):** `BulkSkillCreate`
+
+**Responses:**
+- `201`: Successful Response
 - `422`: Validation Error
 
 ---
