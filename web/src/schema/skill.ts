@@ -1,10 +1,10 @@
 import { z } from "zod"
 
 export const AIGenerateSchema = z.object({
-  domain: z
+  description: z
     .string()
-    .min(2, "Domain must be at least 2 characters")
-    .max(100, "Domain must be at most 100 characters"),
+    .max(500, "Description must be at most 500 characters")
+    .optional(),
   count: z
     .number({ error: "Count must be a number" })
     .int("Count must be a whole number")
@@ -15,7 +15,7 @@ export const AIGenerateSchema = z.object({
 export type AIGenerateFormValues = z.infer<typeof AIGenerateSchema>
 
 export const AI_GENERATE_INITIAL_VALUES: AIGenerateFormValues = {
-  domain: "",
+  description: "",
   count: 10,
 }
 
