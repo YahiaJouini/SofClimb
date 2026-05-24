@@ -12,9 +12,6 @@ export function UpdateSkillMappingStep() {
     (u) => u.action !== "pending",
   )
 
-  const newMappedSkills = store.mappedSkills.filter((s) => !s.alreadyOwned)
-  const newSkillCount = newMappedSkills.length
-
   // Allow proceeding as long as the user has resolved unmapped skills
   // OR there are no unmapped skills at all. Having mapped skills (new or owned)
   // is not a prerequisite — other sections may carry the update.
