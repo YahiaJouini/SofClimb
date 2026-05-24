@@ -1336,6 +1336,20 @@
 
 ---
 
+## POST `/api/v1/hr/projects/roles/{role_id}/rank-applications`
+**Summary:** AI-powered ranking of pending applications for a role (on-demand)
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| role_id | path | integer | True |
+| Authorization | header | any | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
 ## DELETE `/api/v1/hr/projects/roles/{role_id}/assignments/by-collaborator/{collaborator_id}`
 **Summary:** Unassign By Collaborator
 

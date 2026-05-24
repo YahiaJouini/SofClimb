@@ -1,4 +1,14 @@
-import { ArchiveBook, More, User, SearchStatus1, TickCircle, CloseCircle } from "iconsax-react"
+import {
+  ArchiveBook,
+  More,
+  User,
+  SearchStatus1,
+  TickCircle,
+  CloseCircle,
+  Magicpen,
+  ArrowDown2,
+  ArrowUp2,
+} from "iconsax-react"
 import { useMemo, useState } from "react"
 import { toast } from "react-hot-toast"
 
@@ -23,7 +33,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { useReviewApplication } from "@/hooks/mutations/hr/useProjectMutations"
+import {
+  useReviewApplication,
+  useRankApplications,
+} from "@/hooks/mutations/hr/useProjectMutations"
 import { useRoleApplications } from "@/hooks/query/hr/useProjects"
 import type {
   ApplicationReviewStatus,
@@ -31,6 +44,7 @@ import type {
   Project,
   ProjectApplication,
 } from "@/types/project"
+import type { ApplicantRankingDetail } from "@/types/hr/staffing"
 import { format } from "date-fns"
 import { RejectionDialog, type RejectionData } from "./RejectionDialog"
 
@@ -60,13 +74,19 @@ export function ApplicationsDialog({
     roleId,
     projectId,
   )
+  const { mutateAsync: rankApps, isPending: isRanking } =
+    useRankApplications(roleId)
 
   const [rejectionApp, setRejectionApp] = useState<ProjectApplication | null>(
     null,
   )
-  const [selectedStatus, setSelectedStatus] = useState<ApplicationStatus | "ALL">(
-    "PENDING",
+  const [selectedStatus, setSelectedStatus] = useState<
+    ApplicationStatus | "ALL"
+  >("PENDING")
+  const [rankings, setRankings] = useState<ApplicantRankingDetail[] | null>(
+    null,
   )
+  const [expandedAppId, setExpandedAppId] = useState<number | null>(null)
 
   const handleStatusChange = async (
     app: ProjectApplication,
@@ -86,6 +106,7 @@ export function ApplicationsDialog({
         payload: { status: newStatus },
       })
       toast.success(`Status updated successfully`, { id: toastId })
+      setRankings(null) // Clear stale AI rankings
     } catch (err: any) {
       toast.error(err?.response?.data?.message ?? "Failed to update status", {
         id: toastId,
@@ -107,8 +128,22 @@ export function ApplicationsDialog({
       })
       toast.success("Application rejected", { id: toastId })
       setRejectionApp(null)
+      setRankings(null) // Clear stale AI rankings
     } catch (err: any) {
       toast.error(err?.response?.data?.message ?? "Failed to reject", {
+        id: toastId,
+      })
+    }
+  }
+
+  const handleRankApplications = async () => {
+    const toastId = toast.loading("Running AI analysis...")
+    try {
+      const result = await rankApps()
+      setRankings(result.rankings)
+      toast.success("AI ranking complete", { id: toastId })
+    } catch (err: any) {
+      toast.error(err?.response?.data?.message ?? "AI analysis failed", {
         id: toastId,
       })
     }
@@ -131,9 +166,29 @@ export function ApplicationsDialog({
   }, [applications])
 
   const selectedApplications = useMemo(() => {
-    if (selectedStatus === "ALL") return applications ?? []
-    return grouped[selectedStatus] ?? []
-  }, [applications, grouped, selectedStatus])
+    const base =
+      selectedStatus === "ALL"
+        ? (applications ?? [])
+        : (grouped[selectedStatus] ?? [])
+
+    if (!rankings || rankings.length === 0) return base
+
+    // Build a score map for sorting
+    const scoreMap = new Map(
+      rankings.map((r) => [r.application_id, r.match_score]),
+    )
+
+    return [...base].sort((a, b) => {
+      const scoreA = scoreMap.get(a.id) ?? -1
+      const scoreB = scoreMap.get(b.id) ?? -1
+      return scoreB - scoreA
+    })
+  }, [applications, grouped, selectedStatus, rankings])
+
+  const rankingsMap = useMemo(() => {
+    if (!rankings) return null
+    return new Map(rankings.map((r) => [r.application_id, r]))
+  }, [rankings])
 
   return (
     <BaseDialog
@@ -159,7 +214,7 @@ export function ApplicationsDialog({
                   setSelectedStatus(value as ApplicationStatus | "ALL")
                 }
               >
-                <SelectTrigger className="h-9 w-60 bg-background">
+                <SelectTrigger className="bg-background h-9 w-60">
                   <SelectValue placeholder="Filter by stage" />
                 </SelectTrigger>
                 <SelectContent>
@@ -174,6 +229,16 @@ export function ApplicationsDialog({
                   ))}
                 </SelectContent>
               </Select>
+
+              <Button
+                variant="outline"
+                className="h-9 gap-2 text-sm"
+                disabled={!applications.length || isRanking}
+                onClick={handleRankApplications}
+              >
+                <Magicpen size="16" variant="Outline" color="currentColor" />
+                {isRanking ? "Analyzing..." : "Rank with AI"}
+              </Button>
             </div>
 
             {selectedApplications.length === 0 ? (
@@ -181,7 +246,17 @@ export function ApplicationsDialog({
                 No applications in this stage.
               </div>
             ) : (
-              <div className="flex flex-col gap-3">
+              <div className="relative flex flex-col gap-3">
+                {isRanking && (
+                  <div className="bg-background/80 absolute inset-0 z-10 flex items-center justify-center rounded-lg backdrop-blur-sm">
+                    <div className="flex flex-col items-center gap-2">
+                      <div className="border-primary h-8 w-8 animate-spin rounded-full border-2 border-t-transparent" />
+                      <span className="text-muted-foreground text-sm font-medium">
+                        AI is analyzing applicants...
+                      </span>
+                    </div>
+                  </div>
+                )}
                 {selectedApplications.map((app) => {
                   const isTerminal =
                     app.status === "APPROVED" ||
@@ -189,118 +264,201 @@ export function ApplicationsDialog({
                     app.status === "REJECTED" ||
                     app.status === "WITHDRAWN"
 
+                  const ranking = rankingsMap?.get(app.id)
+                  const isExpanded = expandedAppId === app.id
+
                   return (
                     <div
                       key={app.id}
-                      className="bg-card border-border hover:bg-muted/30 flex items-center justify-between gap-4 rounded-xl border p-4 transition-colors"
+                      className="bg-card border-border hover:bg-muted/30 flex flex-col rounded-xl border transition-colors"
                     >
-                      <div className="flex min-w-0 items-center gap-3">
-                        <div className="h-10 w-10 shrink-0">
-                          <UserAvatar
-                            imageUrl={app.collaborator.image_url}
-                            firstName={app.collaborator.first_name}
-                            lastName={app.collaborator.last_name}
-                          />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="text-sm font-semibold truncate">
-                            {app.collaborator.first_name}{" "}
-                            {app.collaborator.last_name}
+                      <div className="flex items-center justify-between gap-4 p-4">
+                        <div className="flex min-w-0 items-center gap-3">
+                          <div className="h-10 w-10 shrink-0">
+                            <UserAvatar
+                              imageUrl={app.collaborator.image_url}
+                              firstName={app.collaborator.first_name}
+                              lastName={app.collaborator.last_name}
+                            />
                           </div>
-                          <div className="text-muted-foreground truncate text-xs">
-                            {app.collaborator.current_position_title ??
-                              "No current position"}
+                          <div className="min-w-0">
+                            <div className="truncate text-sm font-semibold">
+                              {app.collaborator.first_name}{" "}
+                              {app.collaborator.last_name}
+                            </div>
+                            <div className="text-muted-foreground truncate text-xs">
+                              {app.collaborator.current_position_title ??
+                                "No current position"}
+                            </div>
                           </div>
                         </div>
-                      </div>
 
-                      <div className="text-muted-foreground hidden shrink-0 text-sm md:block">
-                        {format(new Date(app.applied_at), "PP")}
-                      </div>
-
-                      <div className="flex shrink-0 items-center gap-2">
-                        <Badge variant="secondary">
-                          {APPLICATION_STATUS_LABELS[app.status]}
-                        </Badge>
-                        <Button
-                          variant="outline"
-                          className="h-9"
-                          onClick={() => navigate({ to: `/hr/profiles/${app.collaborator.id}` })}
-                        >
-                          View profile
-                        </Button>
-
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" className="h-9 w-9 p-0">
-                              <span className="sr-only">Open actions</span>
-                              <More
-                                size="16"
-                                variant="Outline" color="currentColor"
-                              />
-                            </Button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end" className="w-56">
-                            <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                            <DropdownMenuItem
-                              onClick={() => navigate({ to: `/hr/profiles/${app.collaborator.id}` })}
+                        <div className="flex shrink-0 items-center gap-2">
+                          {ranking && (
+                            <Badge
+                              variant={
+                                ranking.match_score >= 80
+                                  ? "default"
+                                  : ranking.match_score >= 50
+                                    ? "secondary"
+                                    : "destructive"
+                              }
+                              className="tabular-nums"
                             >
-                              <User
-                                size="16"
-                                variant="Outline" color="currentColor"
-                                className="mr-2"
-                              />
-                              View Candidate Profile
-                            </DropdownMenuItem>
+                              {ranking.match_score}%
+                            </Badge>
+                          )}
 
-                            {!isTerminal && (
-                              <>
-                                <DropdownMenuSeparator />
-                                {app.status === "PENDING" && (
+                          <div className="text-muted-foreground hidden shrink-0 text-sm md:block">
+                            {format(new Date(app.applied_at), "PP")}
+                          </div>
+
+                          <Badge variant="secondary">
+                            {APPLICATION_STATUS_LABELS[app.status]}
+                          </Badge>
+
+                          {ranking && (
+                            <Button
+                              variant="ghost"
+                              className="h-8 w-8 p-0"
+                              onClick={() =>
+                                setExpandedAppId(isExpanded ? null : app.id)
+                              }
+                            >
+                              {isExpanded ? (
+                                <ArrowUp2
+                                  size="16"
+                                  variant="Outline"
+                                  color="currentColor"
+                                />
+                              ) : (
+                                <ArrowDown2
+                                  size="16"
+                                  variant="Outline"
+                                  color="currentColor"
+                                />
+                              )}
+                            </Button>
+                          )}
+
+                          <Button
+                            variant="outline"
+                            className="h-9"
+                            onClick={() =>
+                              navigate({
+                                to: `/hr/profiles/${app.collaborator.id}`,
+                              })
+                            }
+                          >
+                            View profile
+                          </Button>
+
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button variant="ghost" className="h-9 w-9 p-0">
+                                <span className="sr-only">Open actions</span>
+                                <More
+                                  size="16"
+                                  variant="Outline"
+                                  color="currentColor"
+                                />
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end" className="w-56">
+                              <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                              <DropdownMenuItem
+                                onClick={() =>
+                                  navigate({
+                                    to: `/hr/profiles/${app.collaborator.id}`,
+                                  })
+                                }
+                              >
+                                <User
+                                  size="16"
+                                  variant="Outline"
+                                  color="currentColor"
+                                  className="mr-2"
+                                />
+                                View Candidate Profile
+                              </DropdownMenuItem>
+
+                              {!isTerminal && (
+                                <>
+                                  <DropdownMenuSeparator />
+                                  {app.status === "PENDING" && (
+                                    <DropdownMenuItem
+                                      onClick={() =>
+                                        handleStatusChange(app, "UNDER_REVIEW")
+                                      }
+                                    >
+                                      <SearchStatus1
+                                        size="16"
+                                        variant="Outline"
+                                        color="currentColor"
+                                        className="mr-2"
+                                      />
+                                      Start Review
+                                    </DropdownMenuItem>
+                                  )}
                                   <DropdownMenuItem
+                                    className="text-green-600"
                                     onClick={() =>
-                                      handleStatusChange(app, "UNDER_REVIEW")
+                                      handleStatusChange(app, "APPROVED")
                                     }
                                   >
-                                    <SearchStatus1
+                                    <TickCircle
                                       size="16"
-                                      variant="Outline" color="currentColor"
+                                      variant="Outline"
+                                      color="currentColor"
                                       className="mr-2"
                                     />
-                                    Start Review
+                                    Approve & Assign
                                   </DropdownMenuItem>
-                                )}
-                                <DropdownMenuItem
-                                  className="text-green-600"
-                                  onClick={() =>
-                                    handleStatusChange(app, "APPROVED")
-                                  }
-                                >
-                                  <TickCircle
-                                    size="16"
-                                    variant="Outline" color="currentColor"
-                                    className="mr-2"
-                                  />
-                                  Approve & Assign
-                                </DropdownMenuItem>
-                                <DropdownMenuItem
-                                  className="text-destructive"
-                                  onClick={() =>
-                                    handleStatusChange(app, "REJECTED")
-                                  }
-                                >
-                                  <CloseCircle
-                                    size="16"
-                                    variant="Outline" color="currentColor"
-                                    className="mr-2"
-                                  />
-                                  Reject Candidate
-                                </DropdownMenuItem>
-                              </>
-                            )}
-                          </DropdownMenuContent>
-                        </DropdownMenu>
+                                  <DropdownMenuItem
+                                    className="text-destructive"
+                                    onClick={() =>
+                                      handleStatusChange(app, "REJECTED")
+                                    }
+                                  >
+                                    <CloseCircle
+                                      size="16"
+                                      variant="Outline"
+                                      color="currentColor"
+                                      className="mr-2"
+                                    />
+                                    Reject Candidate
+                                  </DropdownMenuItem>
+                                </>
+                              )}
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </div>
                       </div>
+
+                      {/* AI Ranking Details — Expandable */}
+                      {ranking && isExpanded && (
+                        <div className="border-border border-t px-4 py-3">
+                          <p className="text-muted-foreground text-sm italic">
+                            {ranking.justification}
+                          </p>
+                          {ranking.missing_critical_skills.length > 0 && (
+                            <div className="mt-2 flex flex-wrap gap-1.5">
+                              <span className="text-muted-foreground text-xs font-medium">
+                                Missing:
+                              </span>
+                              {ranking.missing_critical_skills.map((skill) => (
+                                <Badge
+                                  key={skill}
+                                  variant="outline"
+                                  className="text-destructive border-destructive/30 text-xs"
+                                >
+                                  {skill}
+                                </Badge>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </div>
                   )
                 })}
@@ -310,7 +468,12 @@ export function ApplicationsDialog({
         ) : (
           <div className="flex flex-col items-center justify-center py-16 text-center">
             <div className="bg-muted mb-3 flex h-12 w-12 items-center justify-center rounded-full">
-              <ArchiveBook size="24" variant="Outline" color="currentColor" className="text-muted-foreground" />
+              <ArchiveBook
+                size="24"
+                variant="Outline"
+                color="currentColor"
+                className="text-muted-foreground"
+              />
             </div>
             <p className="text-muted-foreground text-sm">No applications yet</p>
           </div>

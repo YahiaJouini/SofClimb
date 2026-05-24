@@ -16,7 +16,7 @@ from app.schemas.hr.project.crud import (
     PublishToggleRequest,
 )
 from app.schemas.hr.project.read import ProjectRoleOut
-from app.schemas.hr.project.staffing import AIStaffingResponse, RoleCandidateOut
+from app.schemas.hr.project.staffing import AIStaffingResponse, ApplicantRankingResponse, RoleCandidateOut
 from app.schemas.pagination import PaginatedResponse
 from app.schemas.response import ResponseSchema
 from app.services.hr.project import HRProjectRoleService, HRStaffingService
@@ -133,6 +133,19 @@ async def ai_recommend_for_role(
 ):
     result = await service.get_ai_recommendations(role_id=role_id)
     return ResponseSchema(data=result, message="AI recommendations generated successfully")
+
+
+@router.post(
+    "/roles/{role_id}/rank-applications",
+    response_model=ResponseSchema[ApplicantRankingResponse],
+    summary="AI-powered ranking of pending applications for a role (on-demand)",
+)
+async def rank_applications_for_role(
+    role_id: int,
+    service: HRStaffingService = Depends(get_staffing_service),
+):
+    result = await service.rank_applications(role_id=role_id)
+    return ResponseSchema(data=result, message="Application rankings generated successfully")
 
 
 @router.delete(

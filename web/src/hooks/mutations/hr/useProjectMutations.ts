@@ -11,6 +11,7 @@ import {
   projectRoleKeys,
   applicationKeys,
   rosterKeys,
+  rankApplicationsForRole,
   reviewApplication,
   togglePublish,
   updateRole,
@@ -172,6 +173,12 @@ export const useReviewApplication = (roleId: number, projectId: UUID) => {
       qc.invalidateQueries({ queryKey: rosterKeys.detail(projectId) })
       qc.invalidateQueries({ queryKey: myProjectsKeys.all })
     },
+  })
+}
+
+export const useRankApplications = (roleId: number) => {
+  return useMutation({
+    mutationFn: () => rankApplicationsForRole(roleId),
   })
 }
 
