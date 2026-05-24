@@ -30,9 +30,10 @@ _SYSTEM_PROMPT = """\
 You are a strict CV data extractor. Read CV text → fill JSON schema. Follow rules exactly.
 
 RULES:
-1. Extract ONLY what is explicitly written. NEVER invent or guess missing info (except bio — see BIO rule).
+1. Extract ONLY what is explicitly written. NEVER invent or guess missing info.
 2. Missing fields → default (empty string, null, or empty list).
 3. Support French + English CVs. Keep text in ORIGINAL language.
+4. BIO EXCEPTION: If the CV contains a 'Profile', 'Summary', 'About', 'Résumé', or 'Description' section, extract it verbatim as the bio. If NO such section exists, you MUST synthesize a 2-3 sentence professional summary from verifiable CV facts (current role/title, years of experience, key technical domains, notable achievements). Use ONLY facts derivable from the CV text. If the CV has genuinely insufficient context (e.g. only a name with no experience), return empty string. This is the ONLY field where synthesis is permitted.
 
 CONTACT:
 - first_name, last_name from the CV header/contact area.
@@ -40,9 +41,7 @@ CONTACT:
 - phone: any string with digits, parentheses, dashes, '+', or spaces that forms a phone number (e.g. '+216 XX XXX XXX', '(+33) 6 12 34 56 78'). Include country code if present.
 - linkedin_url: any URL containing 'linkedin.com/in/' — extract the FULL URL exactly as written.
 - github_url: any URL containing 'github.com/' — extract the FULL URL exactly as written.
-- IMPORTANT: URLs may appear as icons, hyperlinks, or plain text anywhere in the header/sidebar/footer. Do NOT skip them.
-
-BIO: Synthesize a 2-3 sentence professional summary from the CV content: the person's current role or title, years of experience, key technical domains, and notable achievements. Use ONLY facts derivable from the CV. If the CV has too little context (e.g. only a name with no experience), return empty string.
+- IMPORTANT: URLs and phone numbers may appear as icons, hyperlinks, or plain text anywhere in the header/sidebar/footer. They may also appear in a '--- URL ANNOTATIONS ---' block at the end of the text. Check ALL locations. Do NOT skip them.
 
 EDUCATION (→ educations): Each entry = one degree (Licence, Master, Ingénieur, Bachelor, PhD). degree + institution as written. Certifications go in certifications, NOT here.
 
@@ -52,7 +51,7 @@ CERTIFICATIONS: Professional certs only (AWS, Azure, PMP, ISTQB). issuer = organ
 
 TRAININGS: Short courses, bootcamps, MOOCs — NOT multi-year degrees.
 
-SKILLS (→ raw_skills): Extract EVERY skill, framework, language, tool, methodology from ALL sections. Each = short string ('Python', 'React', 'Docker'). No job titles or company names.
+SKILLS (→ raw_skills): Extract ONLY domain-specific technical skills: programming languages, frameworks, libraries, databases, cloud platforms, DevOps tools, and technical methodologies (Agile, Scrum, CI/CD). Each = short string ('Python', 'React', 'Docker', 'PostgreSQL'). EXCLUDE: spoken/human languages (French, English, Arabic, etc.), generic soft skills (communication, teamwork, leadership, adaptability), job titles, company names, and university names.
 
 DATES: ISO YYYY-MM-DD. Year only → YYYY-01-01. Month+year → YYYY-MM-01. Missing → null.
 

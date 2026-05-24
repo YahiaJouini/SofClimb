@@ -8,8 +8,8 @@ to minimise context loss at split points.
 
 from __future__ import annotations
 
-_DEFAULT_CHUNK_SIZE: int = 6000   # characters; ~1500 words / 600 tokens
-_DEFAULT_OVERLAP: int = 300       # characters (5%) of overlap to preserve cross-chunk context
+_DEFAULT_CHUNK_SIZE: int = 16000  # characters; ~4000 tokens — fits 99% of CVs in one chunk
+_DEFAULT_OVERLAP: int = 200       # characters of overlap to preserve cross-chunk context
 
 
 def chunk_text(
