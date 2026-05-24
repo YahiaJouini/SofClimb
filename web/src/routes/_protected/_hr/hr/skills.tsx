@@ -4,7 +4,7 @@ import { createFileRoute } from "@tanstack/react-router"
 import { useNavigate } from "@tanstack/react-router"
 import { Award, Layers, Plus, Sparkles } from "lucide-react"
 import { useState } from "react"
-import { toast } from "sonner"
+import { toast } from "react-hot-toast"
 
 import { PageHeader } from "@/components/global/PageHeader"
 
@@ -68,16 +68,16 @@ function HRSkillsPage() {
     navigate({ to: ".", search: (prev: any) => ({ ...prev, ...patch }) })
   }
 
-  const handleGenerate = async (domain: string, count: number) => {
+  const handleGenerate = async (count: number, description?: string) => {
     try {
       const result = await aiGenerate({
-        domain,
+        category_id: search.categoryId!,
         count,
-        target_category_id: search.categoryId,
+        description: description ?? null,
       })
 
       if (result.generated.length === 0) {
-        toast.info(
+        toast(
           `All ${result.discarded_count} generated skills already exist in the database.`,
         )
         setShowAIModal(false)
@@ -98,9 +98,7 @@ function HRSkillsPage() {
       setShowAIModal(false)
 
       if (result.discarded_count > 0) {
-        toast.info(
-          `${result.discarded_count} duplicate skill(s) were filtered out.`,
-        )
+        toast(`${result.discarded_count} duplicate skill(s) were filtered out.`)
       }
     } catch {
       toast.error("AI generation failed. Please try again.")
@@ -121,10 +119,12 @@ function HRSkillsPage() {
       })
 
       if (result.created.length > 0) {
-        toast.success(`${result.created.length} skill(s) imported successfully.`)
+        toast.success(
+          `${result.created.length} skill(s) imported successfully.`,
+        )
       }
       if (result.failed.length > 0) {
-        toast.warning(
+        toast.error(
           `${result.failed.length} skill(s) failed: ${result.failed.map((f) => f.name).join(", ")}`,
         )
       }
@@ -143,10 +143,7 @@ function HRSkillsPage() {
         icon={Award}
         actions={
           <div className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              onClick={() => setShowAIModal(true)}
-            >
+            <Button variant="outline" onClick={() => setShowAIModal(true)}>
               <Sparkles className="mr-2 h-4 w-4" />
               Generate Skills Cluster
             </Button>
@@ -260,6 +257,7 @@ function HRSkillsPage() {
         onOpenChange={setShowAIModal}
         onGenerate={handleGenerate}
         isLoading={isGenerating}
+        categoryId={search.categoryId ?? null}
       />
     </div>
   )

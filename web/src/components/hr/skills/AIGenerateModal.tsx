@@ -18,8 +18,9 @@ const FORMID = "ai-generate-form"
 type Props = {
   open: boolean
   onOpenChange: (open: boolean) => void
-  onGenerate: (domain: string, count: number) => void
+  onGenerate: (count: number, description?: string) => void
   isLoading: boolean
+  categoryId: number | null
 }
 
 export function AIGenerateModal({
@@ -27,9 +28,10 @@ export function AIGenerateModal({
   onOpenChange,
   onGenerate,
   isLoading,
+  categoryId,
 }: Props) {
   const form = useForm<AIGenerateFormValues>({
-    mode: "onSubmit",
+    mode: "onChange",
     resolver: zodResolver(AIGenerateSchema),
     defaultValues: AI_GENERATE_INITIAL_VALUES,
   })
@@ -39,7 +41,8 @@ export function AIGenerateModal({
   }, [open, form])
 
   const handleSubmit = (values: AIGenerateFormValues) => {
-    onGenerate(values.domain.trim(), values.count)
+    const description = values.description?.trim() || undefined
+    onGenerate(values.count, description)
   }
 
   return (
@@ -54,7 +57,7 @@ export function AIGenerateModal({
           formId={FORMID}
           submitText="Generate"
           loading={isLoading}
-          disabled={isLoading}
+          disabled={isLoading || !categoryId || !form.formState.isValid}
           onCancel={() => onOpenChange(false)}
         />
       }
@@ -67,15 +70,20 @@ export function AIGenerateModal({
         >
           <FormField
             control={form.control}
-            name="domain"
+            name="description"
             render={({ field, fieldState }) => (
               <InputField
                 {...field}
-                label="Domain"
-                placeholder="e.g. Frontend Architecture, Cloud DevOps, Data Engineering"
-                icon={<Magicpen size="18" variant="Outline" color="currentColor" />}
+                value={field.value ?? ""}
+                label="Description (optional)"
+                placeholder="e.g. Focus on state management and reactive data patterns"
+                icon={
+                  <Magicpen size="18" variant="Outline" color="currentColor" />
+                }
                 hasError={!!fieldState.error}
                 disabled={isLoading}
+                isTextArea
+                rows={3}
               />
             )}
           />
@@ -89,7 +97,9 @@ export function AIGenerateModal({
                 value={field.value}
                 onChange={(val) => field.onChange(Number(val) || 1)}
                 type="number"
-                icon={<Hashtag size="18" variant="Outline" color="currentColor" />}
+                icon={
+                  <Hashtag size="18" variant="Outline" color="currentColor" />
+                }
                 label="Count"
                 placeholder="10"
                 hasError={!!fieldState.error}

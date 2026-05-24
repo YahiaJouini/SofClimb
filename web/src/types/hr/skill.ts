@@ -16,9 +16,9 @@ export type SkillUpdate = Partial<SkillCreate>
 // ── AI Generation Types ──────────────────────────────────────────────────────
 
 export type AIGenerateRequest = {
-  domain: string
+  category_id: number
   count: number
-  target_category_id: number | null
+  description?: string | null
 }
 
 export type GeneratedSkill = {

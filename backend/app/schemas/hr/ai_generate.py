@@ -4,9 +4,9 @@ from app.schemas.hr.skill import HRSkillOut, SkillCreate
 
 
 class AIGenerateRequest(BaseModel):
-    domain: str = Field(..., min_length=2, max_length=100)
+    category_id: int = Field(...)
     count: int = Field(..., ge=1, le=50)
-    target_category_id: int | None = None
+    description: str | None = Field(None, max_length=500)
 
 
 class GeneratedSkill(BaseModel):
