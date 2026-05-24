@@ -1,16 +1,18 @@
 import io
 import os
+from datetime import date
 from uuid import UUID
 
 from fastapi import UploadFile
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import joinedload
+from sqlalchemy.orm import joinedload, selectinload
 
 from app.core.exceptions import CollaboratorNotFoundException
 from app.database.models.collaborator import Collaborator
 from app.database.models.contact_info import ContactInformation
 from app.database.models.enum import NotificationType
+from app.database.models.work_experience import WorkExperience
 from app.schemas.collaborator.collaborator import (
     CollaboratorMeOut,
     CvOut,
@@ -19,6 +21,36 @@ from app.schemas.collaborator.collaborator import (
 )
 from app.services.upload import UploadService
 from app.services.notification import NotificationPaths, NotificationService
+
+
+def _compute_years_of_experience(experiences: list[WorkExperience]) -> int | None:
+    """Compute total years of experience from the work history array.
+
+    Algorithm: span from the earliest start_date to the latest end_date
+    (or today if any role is current / has null end_date).
+    Returns None if no experiences exist.
+    """
+    if not experiences:
+        return None
+
+    min_start: date | None = None
+    max_end: date | None = None
+    has_current = False
+
+    for exp in experiences:
+        if min_start is None or exp.start_date < min_start:
+            min_start = exp.start_date
+        if exp.is_current or exp.end_date is None:
+            has_current = True
+        elif max_end is None or exp.end_date > max_end:
+            max_end = exp.end_date
+
+    if min_start is None:
+        return None
+
+    boundary = date.today() if has_current else (max_end or date.today())
+    delta_days = (boundary - min_start).days
+    return max(round(delta_days / 365.25), 0)
 
 
 class CollaboratorProfileService:
@@ -42,6 +74,7 @@ class CollaboratorProfileService:
             .options(
                 joinedload(Collaborator.user),
                 joinedload(Collaborator.contact_info),
+                selectinload(Collaborator.work_experiences),
             )
             .where(Collaborator.id == user_id)
         )
@@ -61,7 +94,7 @@ class CollaboratorProfileService:
             image_url=user.image_url,
             system_role=user.system_role,
             bio=collaborator.bio,
-            years_of_experience=collaborator.years_of_experience,
+            years_of_experience=_compute_years_of_experience(collaborator.work_experiences),
             mobility_status=collaborator.mobility_status,
             cv_url=collaborator.cv_url,
             phone_number=contact_info.phone_number if contact_info else None,

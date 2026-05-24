@@ -15,16 +15,9 @@ export const MOBILITY_STATUS_LABELS: Record<MobilityStatus, string> = {
   [MobilityStatus.OPEN]: "I am open to opportunities",
 }
 
-
-
 export type Collaborator = Pick<
   User,
-  | "id"
-  | "email"
-  | "first_name"
-  | "last_name"
-  | "system_role"
-  | "image_url"
+  "id" | "email" | "first_name" | "last_name" | "system_role" | "image_url"
 > & {
   bio?: string
   years_of_experience?: number
@@ -41,7 +34,7 @@ export type Collaborator = Pick<
 export type Cv = Pick<Collaborator, "cv_url">
 
 export type UpdateCollaboratorProfile = Partial<
-  Pick<Collaborator, "bio" | "years_of_experience" | "mobility_status" | "cv_url">
+  Pick<Collaborator, "bio" | "mobility_status" | "cv_url">
 >
 
 export type UpdateContactInfo = Partial<
