@@ -1,8 +1,8 @@
 """
 AI Taxonomy Engine — Skill Generation Service.
 
-Generates professional skill names via LLM, validates against the category
-taxonomy, and deduplicates against the existing skills table using pg_trgm.
+Generates professional skill names via LLM with prompt-level constraint
+injection and in-memory deduplication against existing category skills.
 """
 
 from __future__ import annotations
@@ -17,8 +17,7 @@ from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.output import NativeOutput
 from pydantic_ai.providers.openai import OpenAIProvider
 from pydantic_ai.settings import ModelSettings
-from sqlalchemy import bindparam, select, text
-from sqlalchemy.dialects.postgresql import ARRAY, TEXT
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import joinedload
 
@@ -57,31 +56,38 @@ class _LLMGeneratedSkills(BaseModel):
 
 
 class AIGenerateService:
-    DEDUP_THRESHOLD: float = 0.4
+    OVERSAMPLE_BUFFER: int = 4
 
     def __init__(self, db: AsyncSession):
         self.db = db
 
     async def generate_skills(self, request: AIGenerateRequest) -> AIGenerateResponse:
-        """Full pipeline: LLM generation → intra-batch dedup → pg_trgm dedup."""
+        """Single-pass pipeline: pre-fetch → oversampled LLM call → in-memory dedup."""
 
         # 1. Fetch categories context
         categories = await self._fetch_categories(request.category_id)
         category_map: dict[int, str] = {c["id"]: c["name"] for c in categories}
 
-        # 2. Call LLM
+        # 2. Pre-fetch existing skill names for this category (lightweight projection)
+        existing_result = await self.db.execute(
+            select(Skill.name).where(Skill.category_id == request.category_id)
+        )
+        existing_names: set[str] = {n.lower() for n in existing_result.scalars().all()}
+
+        # 3. Call LLM with oversampling and existing-skill constraint injection
         raw_skills = await self._call_llm(
             description=request.description,
-            count=request.count,
+            count=request.count + self.OVERSAMPLE_BUFFER,
             categories=categories,
+            existing_skills=existing_names,
         )
 
-        # 3. Intra-batch dedup + validate category_ids
+        # 4. In-memory dedup: intra-batch + filter against existing DB skills
         seen_names: set[str] = set()
         valid_skills: list[_LLMSkillItem] = []
         for skill in raw_skills:
             lower_name = skill.name.strip().lower()
-            if lower_name in seen_names:
+            if lower_name in seen_names or lower_name in existing_names:
                 continue
             if skill.category_id not in category_map:
                 logger.warning(
@@ -93,15 +99,10 @@ class AIGenerateService:
             seen_names.add(lower_name)
             valid_skills.append(skill)
 
-        if not valid_skills:
-            return AIGenerateResponse(generated=[], discarded_count=len(raw_skills))
+        # 5. Slice to requested count (no backfill if fewer)
+        final_skills = valid_skills[: request.count]
 
-        # 4. pg_trgm dedup against existing DB skills
-        net_new, discarded_count = await self._check_duplicates(
-            valid_skills, request.category_id
-        )
-
-        # 5. Map to output schema
+        # 6. Map to output schema
         generated = [
             GeneratedSkill(
                 name=s.name.strip(),
@@ -109,10 +110,10 @@ class AIGenerateService:
                 category_name=category_map[s.category_id],
                 justification=s.justification,
             )
-            for s in net_new
+            for s in final_skills
         ]
 
-        total_discarded = len(raw_skills) - len(valid_skills) + discarded_count
+        total_discarded = len(raw_skills) - len(final_skills)
         return AIGenerateResponse(generated=generated, discarded_count=total_discarded)
 
     async def bulk_create_skills(
@@ -204,8 +205,9 @@ class AIGenerateService:
         description: str | None,
         count: int,
         categories: list[dict[str, int | str]],
+        existing_skills: set[str],
     ) -> list[_LLMSkillItem]:
-        """Invoke LLM to generate skill candidates."""
+        """Invoke LLM with oversampling and existing-skill constraint injection."""
         categories_json = json.dumps(categories, ensure_ascii=False)
 
         http_client = httpx.AsyncClient(
@@ -221,15 +223,25 @@ class AIGenerateService:
             ),
         )
 
+        # Build exclusion constraint for the system prompt
+        system_constraints = (
+            "You are a skill taxonomy generator for an enterprise HR platform. "
+            "You generate professional, precise skill names suitable for a "
+            "corporate skill database. Output ONLY valid JSON. No markdown, "
+            "no explanations outside the JSON structure."
+        )
+        if existing_skills:
+            exclusion_list = ", ".join(sorted(existing_skills))
+            system_constraints += (
+                f"\n\nCRITICAL CONSTRAINT: The following skills already exist in this "
+                f"category. You are strictly FORBIDDEN from generating them or any "
+                f"semantic duplicates of them: [{exclusion_list}]"
+            )
+
         agent: Agent[None, _LLMGeneratedSkills] = Agent(
             model=llm,
             output_type=NativeOutput(_LLMGeneratedSkills),
-            system_prompt=(
-                "You are a skill taxonomy generator for an enterprise HR platform. "
-                "You generate professional, precise skill names suitable for a "
-                "corporate skill database. Output ONLY valid JSON. No markdown, "
-                "no explanations outside the JSON structure."
-            ),
+            system_prompt=system_constraints,
             retries=0,
             model_settings=ModelSettings(temperature=0.3),
         )
@@ -266,61 +278,6 @@ class AIGenerateService:
                 status_code=status.HTTP_502_BAD_GATEWAY,
                 detail="AI generation failed. Please try again.",
             )
-
-    async def _check_duplicates(
-        self,
-        skills: list[_LLMSkillItem],
-        category_id: int,
-    ) -> tuple[list[_LLMSkillItem], int]:
-        """Check generated skills against existing DB skills using pg_trgm."""
-        input_names = [s.name.strip().lower() for s in skills]
-
-        category_filter = "AND s.category_id = :cat_id"
-
-        raw_sql = f"""
-            SELECT input_skill, id, name, sim
-            FROM (
-                SELECT
-                    input_skill,
-                    s.id,
-                    s.name,
-                    similarity(LOWER(s.name), input_skill) AS sim,
-                    ROW_NUMBER() OVER (
-                        PARTITION BY input_skill
-                        ORDER BY similarity(LOWER(s.name), input_skill) DESC
-                    ) AS rn
-                FROM unnest(:inputs) AS input_skill
-                LEFT JOIN skills s
-                    ON similarity(LOWER(s.name), input_skill) > :threshold
-                    {category_filter}
-            ) ranked
-            WHERE rn = 1
-            ORDER BY input_skill
-        """
-
-        stmt = text(raw_sql).bindparams(
-            bindparam("inputs", input_names, type_=ARRAY(TEXT)),
-            bindparam("threshold", self.DEDUP_THRESHOLD),
-            bindparam("cat_id", category_id),
-        )
-
-        result = await self.db.execute(stmt)
-        rows = result.fetchall()
-
-        # Build set of duplicate input names (those that matched an existing skill)
-        duplicate_inputs: set[str] = set()
-        for row in rows:
-            if row.id is not None:
-                duplicate_inputs.add(row.input_skill)
-
-        # Filter original skills list
-        net_new: list[_LLMSkillItem] = []
-        for skill in skills:
-            if skill.name.strip().lower() not in duplicate_inputs:
-                net_new.append(skill)
-
-        discarded_count = len(skills) - len(net_new)
-        return net_new, discarded_count
 
     @staticmethod
     def _to_schema(skill: Skill) -> HRSkillOut:
