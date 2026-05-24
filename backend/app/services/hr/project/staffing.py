@@ -40,11 +40,16 @@ from sqlalchemy.orm import joinedload, selectinload, with_loader_criteria
 from app.core.config import settings
 from app.database.models.collaborator import Collaborator, CollaboratorSkill, ProjectAssignment
 from app.database.models.project import ProjectNeedSkill, ProjectRole
+from app.database.models.application import ProjectApplication
+from app.database.models.enum import ApplicationStatus
 from app.database.models.user import User
 from app.schemas.hr.project.staffing import (
     AIStaffingCandidateOut,
     AIStaffingResponse,
+    ApplicantRankingDetail,
+    ApplicantRankingResponse,
     RoleCandidateOut,
+    _LLMApplicantRankingOutput,
     _LLMStaffingOutput,
 )
 from app.schemas.pagination import PaginatedResponse
@@ -72,6 +77,25 @@ why they are (or are not) the optimal fit for this specific role.
 4. Do NOT invent information not present in the input.
 5. Be concise and specific — reference skill names, not generic phrases.
 6. If a candidate has 0% match but is in the list, note the skill gap clearly.
+"""
+
+# ── System prompt for the application ranking agent ───────────────────────────
+_APPLICATION_RANKING_SYSTEM_PROMPT = """\
+You are an expert HR staffing advisor evaluating pending job applications.
+You receive a target project role and all pending applicants with their skill
+profiles. Your job: rank and score each applicant based on their fit.
+
+── RULES ──
+1. Write EXACTLY one entry per applicant — no omissions, no extras.
+2. Use the exact integer `application_id` provided for each result.
+3. `match_score` (0-100): heavily penalize missing critical/core skills.
+   A candidate missing 1+ critical skills should not exceed 60.
+4. `missing_critical_skills`: list the EXACT skill names from the role
+   requirements that the applicant lacks. Only include genuinely missing ones.
+5. `justification` (max 300 chars): concise, data-grounded explanation
+   for HR. Reference specific skills, not generic phrases.
+6. Do NOT invent skills or information not present in the input.
+7. If an applicant has 0% match, score them very low and note the full gap.
 """
 
 
@@ -187,6 +211,68 @@ class HRStaffingService(HRProjectBaseService):
             for entry in top
         ]
         return AIStaffingResponse(candidates=candidates)
+
+    async def rank_applications(self, role_id: int) -> ApplicantRankingResponse:
+        """Rank pending/under-review applications for a role using AI.
+
+        Stage 1 (fast): skill-intersection math for each applicant.
+        Stage 2 (slow): single-pass LLM batch evaluation for justifications
+                        and missing critical skills identification.
+
+        Fails gracefully: returns mathematical results with generic
+        justifications if the LLM call raises an exception.
+        """
+        # ── Load role with required skills ────────────────────────────
+        role = await self._get_role_with_skills(role_id)
+        required_skill_ids: set[int] = {ns.skill_id for ns in role.required_skills}
+        required_skill_names: dict[int, str] = {
+            ns.skill_id: ns.skill.name for ns in role.required_skills
+        }
+
+        if not required_skill_ids:
+            return ApplicantRankingResponse(rankings=[])
+
+        # ── Load pending/under-review applications with collaborator skills ─
+        applicants = await self._load_pending_applications_with_skills(role_id)
+
+        if not applicants:
+            return ApplicantRankingResponse(rankings=[])
+
+        # ── Stage 1: mathematical skill-gap scoring ───────────────────
+        scored_applicants = self._score_applicants(
+            applicants, required_skill_ids, required_skill_names
+        )
+
+        # ── Stage 2: LLM batch ranking ───────────────────────────────
+        prompt = self._build_ranking_prompt(role, scored_applicants, required_skill_names)
+        llm_output = await self._call_ranking_agent(prompt)
+
+        # ── Assemble response ─────────────────────────────────────────
+        if llm_output:
+            # Use LLM output, map by application_id
+            llm_map = {item.application_id: item for item in llm_output.rankings}
+            rankings = []
+            for entry in scored_applicants:
+                app_id = entry["application_id"]
+                llm_item = llm_map.get(app_id)
+                if llm_item:
+                    rankings.append(
+                        ApplicantRankingDetail(
+                            application_id=app_id,
+                            match_score=max(0, min(100, llm_item.match_score)),
+                            missing_critical_skills=llm_item.missing_critical_skills,
+                            justification=llm_item.justification[:300],
+                        )
+                    )
+                else:
+                    # Fallback for missing LLM entries
+                    rankings.append(self._fallback_ranking(entry))
+        else:
+            # Full fallback — LLM failed
+            rankings = [self._fallback_ranking(entry) for entry in scored_applicants]
+
+        rankings.sort(key=lambda r: r.match_score, reverse=True)
+        return ApplicantRankingResponse(rankings=rankings)
 
     # ------------------------------------------------------------------
     # Private helpers — query construction
@@ -405,6 +491,155 @@ class HRStaffingService(HRProjectBaseService):
     # ------------------------------------------------------------------
     # Private helpers — data mapping
     # ------------------------------------------------------------------
+
+    async def _load_pending_applications_with_skills(
+        self, role_id: int
+    ) -> list[dict]:
+        """Load pending/under-review applications with collaborator skills."""
+        stmt = (
+            select(ProjectApplication)
+            .options(
+                joinedload(ProjectApplication.collaborator).options(
+                    joinedload(Collaborator.user).joinedload(User.job_position),
+                    selectinload(Collaborator.skills),
+                ),
+            )
+            .where(
+                ProjectApplication.project_role_id == role_id,
+                ProjectApplication.status.in_([
+                    ApplicationStatus.PENDING,
+                    ApplicationStatus.UNDER_REVIEW,
+                ]),
+            )
+            .order_by(ProjectApplication.applied_at.asc())
+        )
+
+        result = await self.db.execute(stmt)
+        applications = result.unique().scalars().all()
+
+        return [
+            {
+                "application_id": app.id,
+                "collaborator": app.collaborator,
+            }
+            for app in applications
+        ]
+
+    @staticmethod
+    def _score_applicants(
+        applicants: list[dict],
+        required_skill_ids: set[int],
+        required_skill_names: dict[int, str],
+    ) -> list[dict]:
+        """Compute match score and missing skills for each applicant."""
+        required_count = len(required_skill_ids)
+
+        scored: list[dict] = []
+        for entry in applicants:
+            collab: Collaborator = entry["collaborator"]
+            candidate_skill_ids = {
+                cs.skill_id for cs in collab.skills if cs.is_verified
+            }
+            matched = required_skill_ids & candidate_skill_ids
+            missing_ids = required_skill_ids - candidate_skill_ids
+            missing_names = [
+                required_skill_names[sid] for sid in missing_ids
+                if sid in required_skill_names
+            ]
+            pct = round(len(matched) / required_count * 100) if required_count else 0
+
+            scored.append({
+                **entry,
+                "match_score": pct,
+                "matched_skill_ids": matched,
+                "missing_skill_names": missing_names,
+            })
+
+        scored.sort(key=lambda x: x["match_score"], reverse=True)
+        return scored
+
+    @staticmethod
+    def _build_ranking_prompt(
+        role: ProjectRole,
+        scored_applicants: list[dict],
+        required_skill_names: dict[int, str],
+    ) -> str:
+        """Build a single prompt for batch-ranking all applicants."""
+        role_section = f"Role Title: {role.title}\n"
+        if role.description:
+            role_section += f"Description: {role.description}\n"
+        role_section += f"Required Hours/Week: {role.hours_per_week}\n"
+        role_section += (
+            f"Required Skills: {', '.join(required_skill_names.values()) or 'None specified'}\n"
+        )
+
+        applicant_lines: list[str] = []
+        for i, entry in enumerate(scored_applicants, 1):
+            collab: Collaborator = entry["collaborator"]
+            user: User = collab.user
+            name = f"{user.first_name or ''} {user.last_name or ''}".strip() or "Unknown"
+            position = user.job_position.title if user.job_position else "N/A"
+            matched_names = [
+                required_skill_names[sid]
+                for sid in entry["matched_skill_ids"]
+                if sid in required_skill_names
+            ]
+            applicant_lines.append(
+                f"\n[Applicant {i}]\n"
+                f"Application ID: {entry['application_id']}\n"
+                f"Name: {name}\n"
+                f"Current Position: {position}\n"
+                f"Skill Match: {entry['match_score']}%\n"
+                f"Matched Skills: {', '.join(matched_names) or 'None'}\n"
+                f"Missing Skills: {', '.join(entry['missing_skill_names']) or 'None'}\n"
+            )
+
+        return (
+            "── TARGET ROLE ──\n"
+            + role_section
+            + "\n── APPLICANTS (pending applications for this role) ──"
+            + "".join(applicant_lines)
+            + f"\n\nRank and evaluate each of the {len(scored_applicants)} applicants above. "
+            "Return EXACTLY one entry per applicant using their exact `application_id`. "
+            "For each applicant provide: match_score (0-100, heavily penalize missing "
+            "critical skills), missing_critical_skills (list of missing skill names that "
+            "are most impactful), and justification (max 300 chars, concise defense for HR)."
+        )
+
+    async def _call_ranking_agent(
+        self, prompt: str
+    ) -> _LLMApplicantRankingOutput | None:
+        """Call the LLM agent for application ranking with structured output."""
+        try:
+            llm = OpenAIChatModel(
+                settings.LLM_MODEL,
+                provider=OpenAIProvider(
+                    base_url=settings.OPENROUTER_BASE_URL,
+                    api_key=settings.OPENROUTER_API_KEY,
+                ),
+            )
+            agent: Agent[None, _LLMApplicantRankingOutput] = Agent(
+                model=llm,
+                output_type=NativeOutput(_LLMApplicantRankingOutput),
+                system_prompt=_APPLICATION_RANKING_SYSTEM_PROMPT,
+                retries=2,
+                model_settings=ModelSettings(temperature=0.0),
+            )
+            result = await agent.run(prompt)
+            return result.output
+        except Exception:
+            logger.exception("hr_staffing.rank_applications_agent_failed")
+            return None
+
+    @staticmethod
+    def _fallback_ranking(entry: dict) -> ApplicantRankingDetail:
+        """Create a fallback ranking when LLM is unavailable."""
+        return ApplicantRankingDetail(
+            application_id=entry["application_id"],
+            match_score=entry["match_score"],
+            missing_critical_skills=entry["missing_skill_names"],
+            justification="Ranked by mathematical skill-match percentage.",
+        )
 
     @staticmethod
     def _map_candidate_row(row: Any) -> RoleCandidateOut:

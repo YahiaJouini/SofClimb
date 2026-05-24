@@ -27,3 +27,16 @@ export type AIStaffingCandidate = RoleCandidate & {
 export type AIStaffingResponse = {
   candidates: AIStaffingCandidate[]
 }
+
+/** Individual applicant ranking from on-demand AI analysis */
+export type ApplicantRankingDetail = {
+  application_id: number
+  match_score: number
+  missing_critical_skills: string[]
+  justification: string
+}
+
+/** Response envelope for POST /roles/{role_id}/rank-applications */
+export type ApplicantRankingResponse = {
+  rankings: ApplicantRankingDetail[]
+}
