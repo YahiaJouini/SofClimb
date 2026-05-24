@@ -35,6 +35,11 @@ export function FinalizationStep() {
       const payload = {
         first_name: store.basicInfo.first_name,
         last_name: store.basicInfo.last_name,
+        phone: store.basicInfo.phone || null,
+        bio: store.basicInfo.bio || null,
+        linkedin_url: store.basicInfo.linkedin_url || null,
+        github_url: store.basicInfo.github_url || null,
+        cv_url: store.cvUrl || null,
         educations: store.educations.map((e) => ({
           degree: e.degree,
           institution: e.institution,
@@ -131,14 +136,16 @@ export function FinalizationStep() {
         {stats.map(({ icon: Icon, label, count }) => (
           <div
             key={label}
-            className="flex items-center gap-3 rounded-xl border bg-muted/20 px-4 py-4"
+            className="bg-muted/20 flex items-center gap-3 rounded-xl border px-4 py-4"
           >
             <div className="bg-primary/10 text-primary flex size-10 shrink-0 items-center justify-center rounded-xl">
               <Icon size={20} variant="Bold" color="currentColor" />
             </div>
             <div>
-              <p className="text-2xl font-bold leading-none">{count}</p>
-              <p className="text-muted-foreground mt-1 text-xs font-medium">{label}</p>
+              <p className="text-2xl leading-none font-bold">{count}</p>
+              <p className="text-muted-foreground mt-1 text-xs font-medium">
+                {label}
+              </p>
             </div>
           </div>
         ))}
@@ -148,7 +155,8 @@ export function FinalizationStep() {
       <div className="flex items-start gap-3 rounded-xl border border-green-200 bg-green-50/60 px-4 py-4 dark:border-green-900/50 dark:bg-green-950/10">
         <TickCircle
           size={18}
-          variant="Bold" color="currentColor"
+          variant="Bold"
+          color="currentColor"
           className="mt-0.5 shrink-0 text-green-600 dark:text-green-400"
         />
         <div className="text-sm leading-relaxed text-green-800 dark:text-green-300">
@@ -156,7 +164,10 @@ export function FinalizationStep() {
             Hi {store.basicInfo.first_name}, everything looks great!
           </p>
           <p className="mt-1.5 text-xs text-green-700 dark:text-green-400">
-            All your profile data will be saved in a single operation. Once submitted, you'll be redirected to your personal dashboard where you can view project matches, track skill gaps, and manage your career trajectory.
+            All your profile data will be saved in a single operation. Once
+            submitted, you'll be redirected to your personal dashboard where you
+            can view project matches, track skill gaps, and manage your career
+            trajectory.
           </p>
         </div>
       </div>
