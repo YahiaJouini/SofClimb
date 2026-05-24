@@ -21,7 +21,11 @@ import type {
   ProjectDetail,
   ProjectRole,
 } from "@/types/project"
-import type { AIStaffingResponse, RoleCandidate } from "@/types/hr/staffing"
+import type {
+  AIStaffingResponse,
+  ApplicantRankingResponse,
+  RoleCandidate,
+} from "@/types/hr/staffing"
 
 // ---------------------------------------------------------------------------
 // Query keys
@@ -235,6 +239,15 @@ export const getAiRecommendationsForRole = async (
 ): Promise<AIStaffingResponse> => {
   const { data } = await apiClient.get<ApiResponse<AIStaffingResponse>>(
     `/hr/projects/roles/${roleId}/ai-recommend`,
+  )
+  return extractData(data)
+}
+
+export const rankApplicationsForRole = async (
+  roleId: number,
+): Promise<ApplicantRankingResponse> => {
+  const { data } = await apiClient.post<ApiResponse<ApplicantRankingResponse>>(
+    `/hr/projects/roles/${roleId}/rank-applications`,
   )
   return extractData(data)
 }

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import uuid
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.schemas.hr.collaborator import CollaboratorSummaryOut
 
@@ -49,3 +49,36 @@ class AIStaffingResponse(BaseModel):
     """Response envelope for the on-demand AI staffing recommendation endpoint."""
 
     candidates: list[AIStaffingCandidateOut]
+
+
+# ── Application Ranking (on-demand AI analysis of pending applicants) ─────────
+
+
+class _LLMApplicantRankingItem(BaseModel):
+    """Internal — structured output element from the application ranking agent."""
+
+    application_id: int
+    match_score: int
+    missing_critical_skills: list[str]
+    justification: str
+
+
+class _LLMApplicantRankingOutput(BaseModel):
+    """Internal — top-level structured output schema for application ranking."""
+
+    rankings: list[_LLMApplicantRankingItem]
+
+
+class ApplicantRankingDetail(BaseModel):
+    """Individual applicant ranking result returned to the client."""
+
+    application_id: int
+    match_score: int = Field(..., ge=0, le=100)
+    missing_critical_skills: list[str]
+    justification: str = Field(..., max_length=300)
+
+
+class ApplicantRankingResponse(BaseModel):
+    """Response envelope for the on-demand application ranking endpoint."""
+
+    rankings: list[ApplicantRankingDetail]
