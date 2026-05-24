@@ -177,6 +177,7 @@ web/src/components/ui/sidebar.tsx
 web/src/components/ui/calendar.tsx
 web/src/components/ui/select.tsx
 web/src/components/ui/data-table.tsx
+web/src/components/ui/slider.tsx
 web/src/components/theme-provider.tsx
 web/src/components/onboarding/OnboardingFooter.tsx
 web/src/components/onboarding/OnboardingSidebar.tsx

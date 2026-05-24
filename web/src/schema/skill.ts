@@ -9,7 +9,7 @@ export const AIGenerateSchema = z.object({
     .number({ error: "Count must be a number" })
     .int("Count must be a whole number")
     .min(1, "Minimum 1 skill")
-    .max(50, "Maximum 50 skills"),
+    .max(15, "Maximum 15 skills"),
 })
 
 export type AIGenerateFormValues = z.infer<typeof AIGenerateSchema>
