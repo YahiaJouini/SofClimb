@@ -14,7 +14,11 @@ export function UpdateSkillMappingStep() {
 
   const newMappedSkills = store.mappedSkills.filter((s) => !s.alreadyOwned)
   const newSkillCount = newMappedSkills.length
-  const canContinue = newSkillCount > 0 || store.mappedSkills.length > 0 || allUnmappedResolved
+
+  // Allow proceeding as long as the user has resolved unmapped skills
+  // OR there are no unmapped skills at all. Having mapped skills (new or owned)
+  // is not a prerequisite — other sections may carry the update.
+  const canContinue = allUnmappedResolved || store.unmappedSkills.length === 0
 
   const handleDismissUnmapped = (name: string) => {
     store.setUnmappedSkills(store.unmappedSkills.filter((u) => u.name !== name))
@@ -39,7 +43,7 @@ export function UpdateSkillMappingStep() {
         showOwnedSection={true}
       />
 
-      <div className="flex justify-end gap-3 pt-4 border-t">
+      <div className="flex justify-end gap-3 border-t pt-4">
         <Button type="button" variant="ghost" onClick={() => store.goBack()}>
           Back
         </Button>

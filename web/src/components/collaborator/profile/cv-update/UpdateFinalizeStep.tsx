@@ -45,6 +45,10 @@ export function UpdateFinalizeStep() {
       const profileUpdates: Record<string, string> = {}
       if (store.cvUrl) profileUpdates.cv_url = store.cvUrl
       if (store.selectedSections["basic-info"]) {
+        if (store.extractedInfo.first_name)
+          profileUpdates.first_name = store.extractedInfo.first_name
+        if (store.extractedInfo.last_name)
+          profileUpdates.last_name = store.extractedInfo.last_name
         if (store.extractedInfo.bio)
           profileUpdates.bio = store.extractedInfo.bio
         if (store.extractedInfo.phone)

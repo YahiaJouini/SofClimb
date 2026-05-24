@@ -32,6 +32,10 @@ export function BasicInfoStep() {
     defaultValues: {
       first_name: basicInfo.first_name,
       last_name: basicInfo.last_name,
+      phone: basicInfo.phone || "",
+      bio: basicInfo.bio || "",
+      linkedin_url: basicInfo.linkedin_url || "",
+      github_url: basicInfo.github_url || "",
     },
   })
 
@@ -98,20 +102,44 @@ export function BasicInfoStep() {
         <CvBasicInfoFormBody form={form} showExtraFields={!isManual} />
 
         {/* Contextual callout */}
-        <div className={`flex items-start gap-3 rounded-xl border px-4 py-3.5 ${
-          isManual
-            ? "border-green-200 bg-green-50/50 dark:border-green-900/30 dark:bg-green-950/10"
-            : "border-border bg-muted/30"
-        }`}>
-          {isManual
-            ? <TickCircle size={16} variant="Bold" color="currentColor" className="mt-0.5 shrink-0 text-green-600 dark:text-green-400" />
-            : <InfoCircle size={16} color="currentColor" className="text-muted-foreground mt-0.5 shrink-0" />
-          }
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            {isManual
-              ? <><strong className="text-foreground">One step and you're in.</strong> Your profile will be created with your name. You can add skills, experience, certifications and more later from your dashboard.</>            
-              : <><strong className="text-foreground">Next:</strong> You'll review the education, experience, certifications, and skills we extracted from your CV — and edit anything that needs correcting.</>
-            }
+        <div
+          className={`flex items-start gap-3 rounded-xl border px-4 py-3.5 ${
+            isManual
+              ? "border-green-200 bg-green-50/50 dark:border-green-900/30 dark:bg-green-950/10"
+              : "border-border bg-muted/30"
+          }`}
+        >
+          {isManual ? (
+            <TickCircle
+              size={16}
+              variant="Bold"
+              color="currentColor"
+              className="mt-0.5 shrink-0 text-green-600 dark:text-green-400"
+            />
+          ) : (
+            <InfoCircle
+              size={16}
+              color="currentColor"
+              className="text-muted-foreground mt-0.5 shrink-0"
+            />
+          )}
+          <p className="text-muted-foreground text-sm leading-relaxed">
+            {isManual ? (
+              <>
+                <strong className="text-foreground">
+                  One step and you're in.
+                </strong>{" "}
+                Your profile will be created with your name. You can add skills,
+                experience, certifications and more later from your dashboard.
+              </>
+            ) : (
+              <>
+                <strong className="text-foreground">Next:</strong> You'll review
+                the education, experience, certifications, and skills we
+                extracted from your CV — and edit anything that needs
+                correcting.
+              </>
+            )}
           </p>
         </div>
 
