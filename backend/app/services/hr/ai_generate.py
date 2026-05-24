@@ -66,12 +66,12 @@ class AIGenerateService:
         """Full pipeline: LLM generation → intra-batch dedup → pg_trgm dedup."""
 
         # 1. Fetch categories context
-        categories = await self._fetch_categories(request.target_category_id)
+        categories = await self._fetch_categories(request.category_id)
         category_map: dict[int, str] = {c["id"]: c["name"] for c in categories}
 
         # 2. Call LLM
         raw_skills = await self._call_llm(
-            domain=request.domain,
+            description=request.description,
             count=request.count,
             categories=categories,
         )
@@ -98,7 +98,7 @@ class AIGenerateService:
 
         # 4. pg_trgm dedup against existing DB skills
         net_new, discarded_count = await self._check_duplicates(
-            valid_skills, request.target_category_id
+            valid_skills, request.category_id
         )
 
         # 5. Map to output schema
@@ -181,33 +181,27 @@ class AIGenerateService:
     # ── Private Methods ───────────────────────────────────────────────────────
 
     async def _fetch_categories(
-        self, target_category_id: int | None
+        self, category_id: int
     ) -> list[dict[str, int | str]]:
         """Fetch category context for LLM prompt."""
-        if target_category_id is not None:
-            result = await self.db.execute(
-                select(Category.id, Category.name).where(
-                    Category.id == target_category_id
-                )
-            )
-            row = result.one_or_none()
-            if row is None:
-                from fastapi import HTTPException, status
-
-                raise HTTPException(
-                    status_code=status.HTTP_404_NOT_FOUND,
-                    detail="Target category not found",
-                )
-            return [{"id": row.id, "name": row.name}]
-
         result = await self.db.execute(
-            select(Category.id, Category.name).order_by(Category.name)
+            select(Category.id, Category.name).where(
+                Category.id == category_id
+            )
         )
-        return [{"id": row.id, "name": row.name} for row in result.all()]
+        row = result.one_or_none()
+        if row is None:
+            from fastapi import HTTPException, status
+
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Category not found",
+            )
+        return [{"id": row.id, "name": row.name}]
 
     async def _call_llm(
         self,
-        domain: str,
+        description: str | None,
         count: int,
         categories: list[dict[str, int | str]],
     ) -> list[_LLMSkillItem]:
@@ -240,9 +234,18 @@ class AIGenerateService:
             model_settings=ModelSettings(temperature=0.3),
         )
 
+        category_name: str = categories[0]["name"] if categories else "the selected category"
+        if description:
+            scope_clause = (
+                f"Context provided by HR: '{description}'.\n"
+                f"Generate skills that satisfy this context within the category '{category_name}'."
+            )
+        else:
+            scope_clause = f"Generate skills that belong to the category '{category_name}'."
+
         prompt = (
-            f"Generate exactly {count} unique, professional skills for the domain: "
-            f"'{domain}'.\n"
+            f"Generate exactly {count} unique, professional skills.\n"
+            f"{scope_clause}\n"
             f"Each skill MUST be mapped to exactly one of these categories:\n"
             f"{categories_json}\n"
             f"Rules:\n"
@@ -267,17 +270,15 @@ class AIGenerateService:
     async def _check_duplicates(
         self,
         skills: list[_LLMSkillItem],
-        target_category_id: int | None,
+        category_id: int,
     ) -> tuple[list[_LLMSkillItem], int]:
         """Check generated skills against existing DB skills using pg_trgm."""
         input_names = [s.name.strip().lower() for s in skills]
 
-        category_filter = ""
-        if target_category_id is not None:
-            category_filter = "AND s.category_id = :cat_id"
+        category_filter = "AND s.category_id = :cat_id"
 
         raw_sql = f"""
-            SELECT input_skill, s.id, s.name, sim
+            SELECT input_skill, id, name, sim
             FROM (
                 SELECT
                     input_skill,
@@ -300,9 +301,8 @@ class AIGenerateService:
         stmt = text(raw_sql).bindparams(
             bindparam("inputs", input_names, type_=ARRAY(TEXT)),
             bindparam("threshold", self.DEDUP_THRESHOLD),
+            bindparam("cat_id", category_id),
         )
-        if target_category_id is not None:
-            stmt = stmt.bindparams(bindparam("cat_id", target_category_id))
 
         result = await self.db.execute(stmt)
         rows = result.fetchall()
