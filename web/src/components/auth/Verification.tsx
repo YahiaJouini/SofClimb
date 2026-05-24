@@ -118,7 +118,7 @@ const Verification = ({ email }: Props) => {
         />
       </div>
 
-      <div className="bg-white flex w-full items-start gap-2 rounded-md p-3 text-sm">
+      <div className="bg-background flex w-full items-start gap-2 rounded-md p-3 text-sm">
         <AlertCircle className="mt-0.5 h-4.5 w-4.5 shrink-0 text-primary" />
         <p>
           Please check your spam or junk folder if you don't see the

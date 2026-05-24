@@ -5,6 +5,7 @@ import {
   getExperiences,
   updateExperience,
 } from "@/api/collaborator/experience"
+import { collaboratorKeys } from "@/api/collaborator/profile"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
 export const useExperiences = () => {
@@ -20,6 +21,7 @@ export function useCreateExperience() {
     mutationFn: createExperience,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: experiencesKeys.list() })
+      queryClient.invalidateQueries({ queryKey: collaboratorKeys.detail("me") })
     },
   })
 }
@@ -30,6 +32,7 @@ export function useUpdateExperience() {
     mutationFn: updateExperience,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: experiencesKeys.all })
+      queryClient.invalidateQueries({ queryKey: collaboratorKeys.detail("me") })
     },
   })
 }
@@ -40,6 +43,7 @@ export function useDeleteExperience() {
     mutationFn: deleteExperience,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: experiencesKeys.all })
+      queryClient.invalidateQueries({ queryKey: collaboratorKeys.detail("me") })
     },
   })
 }
