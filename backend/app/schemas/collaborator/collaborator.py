@@ -7,7 +7,6 @@ from app.database.models.enum import SystemRole, MobilityStatus
 
 class CollaboratorUpdateRequest(BaseModel):
     bio: str | None = None
-    years_of_experience: int | None = None
     mobility_status: MobilityStatus | None = None
     cv_url: str | None = None
 

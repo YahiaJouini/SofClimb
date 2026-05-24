@@ -35,6 +35,8 @@ RULES:
 3. Support French + English CVs. Keep text in ORIGINAL language.
 4. BIO EXCEPTION: If the CV contains a 'Profile', 'Summary', 'About', 'Résumé', or 'Description' section, extract it verbatim as the bio. If NO such section exists, you MUST synthesize a 2-3 sentence professional summary from verifiable CV facts (current role/title, years of experience, key technical domains, notable achievements). Use ONLY facts derivable from the CV text. If the CV has genuinely insufficient context (e.g. only a name with no experience), return empty string. This is the ONLY field where synthesis is permitted.
 
+CRITICAL OVERRIDE FOR BIO: You are explicitly AUTHORIZED and REQUIRED to synthesize a 2-3 sentence professional bio if a dedicated 'Summary' section is missing. Use the parsed experience, timeline, and skills to draft this. Do NOT leave this empty if you have successfully extracted work history. This data will be manually verified by a human, so a calculated draft is mandatory, not a hallucination.
+
 CONTACT:
 - first_name, last_name from the CV header/contact area.
 - email: any string containing '@'.
