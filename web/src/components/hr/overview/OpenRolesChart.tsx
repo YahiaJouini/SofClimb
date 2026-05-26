@@ -61,7 +61,7 @@ export function OpenRolesChart({ data }: OpenRolesChartProps) {
       icon={Briefcase}
       description="Biggest staffing gaps by unfilled headcount"
     >
-      <ChartContainer config={chartConfig} className="max-h-56 w-full">
+      <ChartContainer config={chartConfig} className="min-h-[200px] max-h-56 w-full">
         <BarChart data={chartData} layout="vertical" margin={{ left: 8 }}>
           <YAxis
             dataKey="label"

@@ -72,7 +72,7 @@ export function ApplicationsFunnel({ data }: ApplicationsFunnelProps) {
       icon={Task}
       description="Breakdown of application statuses"
     >
-      <ChartContainer config={chartConfig} className="max-h-56 w-full">
+      <ChartContainer config={chartConfig} className="min-h-[200px] max-h-56 w-full">
         <BarChart data={chartData} layout="vertical" margin={{ left: 8 }}>
           <YAxis
             dataKey="status"
