@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router"
+import { HROverview } from "@/components/hr/overview"
 
 export const Route = createFileRoute("/_protected/_hr/hr/overview")({
   staticData: { title: "Overview" },
@@ -6,5 +7,5 @@ export const Route = createFileRoute("/_protected/_hr/hr/overview")({
 })
 
 function RouteComponent() {
-  return <div>Hello "/_protected/_hr/hr/overview"!</div>
+  return <HROverview />
 }

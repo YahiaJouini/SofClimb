@@ -7,6 +7,7 @@ from .collaborators import router as collaborator_router
 from .skills import router as skills_router
 from . import skill_requests as skill_requests_router
 from .training_catalog import router as training_catalog_router
+from .overview import router as overview_router
 
 router = APIRouter(
     dependencies=[Depends(require_auth(SystemRole.HR))],
@@ -31,4 +32,5 @@ router.include_router(
     prefix="/training-catalog",
     tags=["HR Training Catalog"],
 )
+router.include_router(overview_router, tags=["HR Overview"])
 

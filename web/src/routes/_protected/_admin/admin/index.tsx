@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router"
+import { AdminOverview } from "@/components/admin/overview"
 
 export const Route = createFileRoute("/_protected/_admin/admin/")({
   staticData: { title: "Admin Dashboard" },
@@ -6,9 +7,5 @@ export const Route = createFileRoute("/_protected/_admin/admin/")({
 })
 
 function RouteComponent() {
-  return (
-    <div className="text-muted-foreground text-sm">
-      Admin module is currently empty.
-    </div>
-  )
+  return <AdminOverview />
 }
