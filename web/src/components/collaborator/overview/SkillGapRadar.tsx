@@ -1,16 +1,11 @@
 import { Setting4 } from "iconsax-react"
-// import {
-//   RadarChart,
-//   PolarGrid,
-//   PolarAngleAxis,
-//   Radar as RechartsRadar,
-// } from "recharts"
-// import {
-//   ChartContainer,
-//   ChartTooltip,
-//   ChartTooltipContent,
-//   type ChartConfig,
-// } from "@/components/ui/chart"
+import { Bar, BarChart, XAxis, YAxis } from "recharts"
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@/components/ui/chart"
 import { ChartCard } from "@/components/global/dashboard"
 import type { SkillGap } from "@/types/collaborator/overview"
 
@@ -18,16 +13,16 @@ type SkillGapRadarProps = {
   data: SkillGap | null
 }
 
-// const chartConfig: ChartConfig = {
-//   has: {
-//     label: "Your Skills",
-//     color: "var(--color-chart-1)",
-//   },
-//   required: {
-//     label: "Required",
-//     color: "var(--color-chart-4)",
-//   },
-// }
+const chartConfig: ChartConfig = {
+  has: {
+    label: "Your Skills",
+    color: "var(--color-chart-1)",
+  },
+  required: {
+    label: "Required",
+    color: "var(--color-chart-4)",
+  },
+}
 
 export function SkillGapRadar({ data }: SkillGapRadarProps) {
   if (!data) {
@@ -77,34 +72,38 @@ export function SkillGapRadar({ data }: SkillGapRadarProps) {
       description={`Target: ${data.target_position} — ${matchPct}% match`}
     >
       {chartData.length <= 12 ? (
-        // TODO: RadarChart disabled — triggers "r is not a function" in prod builds
-        // due to es-toolkit/compat CJS interop bug with Vite/Rolldown
-        <div className="flex h-56 flex-col items-center justify-center gap-3">
-          <div className="text-center">
-            <p className="text-foreground text-sm font-medium">
-              {matchPct}% match — {data.matched_skills}/{data.total_required} skills
-            </p>
-          </div>
-          <div className="bg-muted h-2.5 w-full overflow-hidden rounded-full">
-            <div
-              className="bg-primary h-full rounded-full transition-all duration-500"
-              style={{ width: `${matchPct}%` }}
+        <ChartContainer
+          config={chartConfig}
+          className="min-h-[200px] max-h-60 w-full"
+        >
+          <BarChart
+            data={chartData}
+            layout="vertical"
+            margin={{ left: 8, right: 16 }}
+          >
+            <YAxis
+              dataKey="skill"
+              type="category"
+              tickLine={false}
+              axisLine={false}
+              width={100}
+              tick={{ fontSize: 10 }}
             />
-          </div>
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {data.gap_skills
-              .filter((s) => !s.has_skill)
-              .slice(0, 8)
-              .map((skill) => (
-                <span
-                  key={skill.skill_name}
-                  className="bg-destructive/10 text-destructive rounded-md px-2 py-0.5 text-xs"
-                >
-                  {skill.skill_name}
-                </span>
-              ))}
-          </div>
-        </div>
+            <XAxis type="number" domain={[0, 1]} hide />
+            <ChartTooltip content={<ChartTooltipContent />} />
+            <Bar
+              dataKey="required"
+              fill="var(--color-required)"
+              radius={[0, 4, 4, 0]}
+              fillOpacity={0.25}
+            />
+            <Bar
+              dataKey="has"
+              fill="var(--color-has)"
+              radius={[0, 4, 4, 0]}
+            />
+          </BarChart>
+        </ChartContainer>
       ) : (
         <div className="flex flex-col gap-2 py-2">
           <div className="flex items-center justify-between">
