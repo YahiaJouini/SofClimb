@@ -259,6 +259,7 @@ class CollaboratorOverviewService:
                 ProjectRole.hours_per_week,
                 ProjectRole.start_date,
             )
+            .select_from(ProjectAssignment)
             .join(ProjectRole, ProjectAssignment.project_role_id == ProjectRole.id)
             .join(Project, ProjectRole.project_id == Project.id)
             .where(
