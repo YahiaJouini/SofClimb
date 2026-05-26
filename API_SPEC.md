@@ -881,6 +881,19 @@
 
 ---
 
+## GET `/api/v1/collaborator/overview`
+**Summary:** Get Collaborator Overview
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
 ## GET `/api/v1/admin/users`
 **Summary:** List Users
 
@@ -1068,6 +1081,19 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | pos_id | path | integer | True |
+| Authorization | header | any | False |
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/admin/overview`
+**Summary:** Get Admin Overview
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
 | Authorization | header | any | False |
 
 **Responses:**
@@ -1768,6 +1794,19 @@
 | Authorization | header | any | False |
 
 **Request Body (application/json):** `EnrollmentReviewRequest`
+
+**Responses:**
+- `200`: Successful Response
+- `422`: Validation Error
+
+---
+
+## GET `/api/v1/hr/overview`
+**Summary:** Get Hr Overview
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| Authorization | header | any | False |
 
 **Responses:**
 - `200`: Successful Response
