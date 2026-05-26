@@ -68,7 +68,7 @@ export function RegistrationTrend({ data }: RegistrationTrendProps) {
       icon={Calendar}
       description="New user sign-ups over the last 30 days"
     >
-      <ChartContainer config={chartConfig} className="max-h-50 w-full">
+      <ChartContainer config={chartConfig} className="min-h-[200px] max-h-50 w-full">
         <AreaChart
           data={chartData}
           margin={{ top: 8, right: 8, bottom: 0, left: -16 }}

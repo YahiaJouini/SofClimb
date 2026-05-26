@@ -69,7 +69,7 @@ export function SkillsSummaryCard({ data }: SkillsSummaryCardProps) {
       icon={StatusUp}
       description={`${data.total_skills} skills across ${Object.keys(data.by_proficiency).length} levels`}
     >
-      <ChartContainer config={chartConfig} className="max-h-56 w-full">
+      <ChartContainer config={chartConfig} className="min-h-[200px] max-h-56 w-full">
         <BarChart data={chartData} margin={{ left: 8 }}>
           <XAxis
             dataKey="level"

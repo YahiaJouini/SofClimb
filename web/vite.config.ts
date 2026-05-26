@@ -20,7 +20,14 @@ export default defineConfig({
       "@": "/src",
     },
   },
-  build: {
-    chunkSizeWarningLimit: 600,
+optimizeDeps: {
+    include: ["recharts"],
   },
+build: {
+  sourcemap: true,
+  chunkSizeWarningLimit: 600,
+  commonjsOptions: {
+    include: [/recharts/, /node_modules/],
+  },
+},
 })
