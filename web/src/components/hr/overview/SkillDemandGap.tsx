@@ -67,7 +67,7 @@ export function SkillDemandGap({ data }: SkillDemandGapProps) {
       icon={StatusUp}
       description="Top 10 most demanded skills across open roles — sorted by gap"
     >
-      <ChartContainer config={chartConfig} className="max-h-72 w-full">
+      <ChartContainer config={chartConfig} className="min-h-[200px] max-h-72 w-full">
         <BarChart
           data={chartData}
           layout="vertical"

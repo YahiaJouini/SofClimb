@@ -53,7 +53,7 @@ export function UsersByDepartmentChart({ data }: UsersByDepartmentChartProps) {
       icon={Building}
       description="Headcount distribution across organizational units"
     >
-      <ChartContainer config={chartConfig} className="max-h-[250px] w-full">
+      <ChartContainer config={chartConfig} className="min-h-[200px] max-h-[250px] w-full">
         <BarChart data={chartData} layout="vertical" margin={{ left: 8 }}>
           <YAxis
             dataKey="department"

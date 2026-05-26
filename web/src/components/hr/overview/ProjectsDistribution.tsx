@@ -59,7 +59,7 @@ export function ProjectsDistribution({ data }: ProjectsDistributionProps) {
       <div className="flex flex-col items-center gap-3">
         <ChartContainer
           config={chartConfig}
-          className="mx-auto aspect-square max-h-36"
+          className="mx-auto aspect-square min-h-35 max-h-36"
         >
           <PieChart>
             <ChartTooltip content={<ChartTooltipContent />} />
@@ -72,7 +72,7 @@ export function ProjectsDistribution({ data }: ProjectsDistributionProps) {
               innerRadius={40}
               outerRadius={60}
               strokeWidth={2}
-              stroke="hsl(var(--card))"
+              stroke="var(--card)"
             >
               {chartData.map((entry) => (
                 <Cell key={entry.name} fill={entry.fill} />
