@@ -18,6 +18,7 @@ from .cv_parse import router as cv_parse_router
 from .my_projects import router as my_projects_router
 from .recommendations import router as recommendations_router
 from .training_recommendations import router as training_recommendations_router
+from .overview import router as overview_router
 
 router = APIRouter(
     dependencies=[Depends(require_auth(SystemRole.COLLABORATOR))],
@@ -91,3 +92,6 @@ router.include_router(
     prefix="/projects",
     tags=["Collaborator Training Recommendations"],
 )
+
+# --- Overview Dashboard ---
+router.include_router(overview_router, tags=["Collaborator Overview"])
