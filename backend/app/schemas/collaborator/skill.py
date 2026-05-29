@@ -42,7 +42,7 @@ class UpdateProficiencyRequest(BaseModel):
 
 
 class VerifySkillRequest(BaseModel):
-    """Idempotent payload for HR to set the exact verification state of a skill."""
+    """Idempotent payload for Talent Manager to set the exact verification state of a skill."""
 
     is_verified: bool
 

@@ -21,7 +21,7 @@ function UnauthorizedPage() {
     if (user.system_role === 'COLLABORATOR') {
       navigate({ to: '/collaborator/overview' })
     } else {
-      navigate({ to: '/hr/overview' })
+      navigate({ to: '/talent-manager/overview' })
     }
   }
 

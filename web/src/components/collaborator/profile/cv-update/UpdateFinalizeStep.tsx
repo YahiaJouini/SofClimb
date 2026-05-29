@@ -236,7 +236,7 @@ export function UpdateFinalizeStep() {
               className="mt-0.5 shrink-0"
             />
             <p className="text-sm leading-relaxed">
-              You are requesting HR to review{" "}
+              You are requesting Talent Manager to review{" "}
               <strong>
                 {
                   store.unmappedSkills.filter((u) => u.action === "request")

@@ -256,7 +256,7 @@ export function CvSkillMappingBody({
           <div className="bg-amber-50/50 mb-3 flex items-start gap-2 rounded-lg border border-amber-200/50 px-3 py-2 dark:border-amber-900/30 dark:bg-amber-950/10">
             <InfoCircle size={14} color="currentColor" className="mt-px shrink-0 text-amber-600 dark:text-amber-400" />
             <p className="text-xs leading-relaxed text-amber-800 dark:text-amber-300">
-              These skills weren't found in the company catalog. You can <strong>request HR to review</strong> them — if approved, they'll be added to the taxonomy and <strong>automatically appear on your profile</strong>.
+              These skills weren't found in the company catalog. You can <strong>request Talent Manager to review</strong> them — if approved, they'll be added to the taxonomy and <strong>automatically appear on your profile</strong>.
             </p>
           </div>
 
@@ -304,7 +304,7 @@ export function CvSkillMappingBody({
                     {isRequested ? (
                       <span className="text-primary flex items-center gap-1.5 text-[10px] font-medium">
                         <Clock size={12} color="currentColor" />
-                        Pending HR Approval
+                        Pending TM Approval
                       </span>
                     ) : (
                       <Button

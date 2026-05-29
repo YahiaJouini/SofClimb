@@ -8,8 +8,8 @@ export function getRoleLandingPath(role: SystemRole): string {
   switch (role) {
     case "COLLABORATOR":
       return "/collaborator/overview"
-    case "HR":
-      return "/hr/overview"
+    case "TALENT_MANAGER":
+      return "/talent-manager/overview"
     case "ADMIN":
       return "/admin"
   }

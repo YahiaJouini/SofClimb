@@ -1,4 +1,4 @@
-"""Shared profile router — accessible by any authenticated user (COLLABORATOR, HR, ADMIN)."""
+"""Shared profile router — accessible by any authenticated user (COLLABORATOR, TALENT_MANAGER, ADMIN)."""
 
 from __future__ import annotations
 
@@ -8,9 +8,9 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.database import get_session
-from app.schemas.hr.collaborator import CollaboratorProfileOut, ProfilePreviewOut
+from app.schemas.talent_manager.collaborator import CollaboratorProfileOut, ProfilePreviewOut
 from app.schemas.response import ResponseSchema
-from app.services.hr.collaborator import CollaboratorManagementService
+from app.services.talent_manager.collaborator import CollaboratorManagementService
 
 router = APIRouter(tags=["Profiles"])
 

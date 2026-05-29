@@ -50,7 +50,7 @@ async def parse_cv(
     """Parse an uploaded CV PDF and return structured, domain-aligned data.
 
     The response includes skills split into ``mapped_skills`` (matched to
-    the HR master list) and ``unmapped_skills`` (unrecognised).
+    the Talent Manager master list) and ``unmapped_skills`` (unrecognised).
     Skills already in the user's profile are flagged ``already_owned``.
 
     Parameters

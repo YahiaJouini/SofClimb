@@ -38,8 +38,8 @@ export function CollaboratorPreviewDialog({
   })
 
   const profileRoute =
-    user?.system_role === "HR"
-      ? `/hr/profiles/${collaboratorId}`
+    user?.system_role === "TALENT_MANAGER"
+      ? `/talent-manager/profiles/${collaboratorId}`
       : `/collaborator/profiles/${collaboratorId}`
 
   return (

@@ -3,7 +3,7 @@ import enum
 
 class SystemRole(str, enum.Enum):
     COLLABORATOR = "COLLABORATOR"
-    HR = "HR"
+    TALENT_MANAGER = "TALENT_MANAGER"
     ADMIN = "ADMIN"
 
 
@@ -51,7 +51,7 @@ class CapacityStatus(str, enum.Enum):
 
 
 class RejectionCategory(str, enum.Enum):
-    """Categorized reason used when HR rejects an application."""
+    """Categorized reason used when Talent Manager rejects an application."""
 
     SKILL_MISMATCH = "SKILL_MISMATCH"
     CAPACITY_ISSUE = "CAPACITY_ISSUE"

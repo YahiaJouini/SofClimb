@@ -52,7 +52,7 @@ _MAX_RECOMMENDATIONS = 12
 # ── System Prompt ─────────────────────────────────────────────────────────────
 
 _SYSTEM_PROMPT = """\
-You are an expert HR talent development advisor for an internal mobility platform.
+You are an expert Talent Manager development advisor for an internal mobility platform.
 Your job is to recommend skills that a collaborator should develop next to advance
 their career, based on their current profile.
 

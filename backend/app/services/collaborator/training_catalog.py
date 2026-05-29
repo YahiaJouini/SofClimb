@@ -27,7 +27,7 @@ from app.schemas.collaborator.training_catalog import (
     MyEnrollmentOut,
     MyEnrollmentTrainingOut,
 )
-from app.schemas.hr.training_catalog import TrainingCatalogSkillOut
+from app.schemas.talent_manager.training_catalog import TrainingCatalogSkillOut
 from app.schemas.pagination import PaginatedResponse
 from app.services.notification import NotificationPaths, NotificationService
 
@@ -271,7 +271,7 @@ class CollaboratorTrainingCatalogService:
             self.db,
             user_id=user_id,
             title="Training completion submitted",
-            message=f"You submitted completion evidence for “{title}”. HR will review it.",
+            message=f"You submitted completion evidence for “{title}”. Talent Manager will review it.",
             notif_type=NotificationType.ACTION_REQUIRED,
             reference_url=NotificationPaths.TRAINING_CATALOG,
         )

@@ -1,5 +1,5 @@
 /**
- * Shared profile types used by both HR and Collaborator views.
+ * Shared profile types used by both Talent Manager and Collaborator views.
  * Derived from the base Collaborator type via Pick.
  */
 import type { Collaborator, CollaboratorTiny } from "./collaborator/collaborator"

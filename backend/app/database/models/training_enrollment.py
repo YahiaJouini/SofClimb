@@ -24,7 +24,7 @@ if TYPE_CHECKING:
 
 
 class TrainingEnrollment(Base):
-    """Tracks a collaborator's lifecycle through an HR-managed training.
+    """Tracks a collaborator's lifecycle through an TM-managed training.
 
     State machine: ENROLLED → PENDING_VERIFICATION → APPROVED | REJECTED
     """

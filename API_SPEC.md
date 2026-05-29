@@ -1102,7 +1102,7 @@
 
 ---
 
-## GET `/api/v1/hr/projects/applications`
+## GET `/api/v1/talent-manager/projects/applications`
 **Summary:** List All Applications
 
 | Name | In | Type | Required |
@@ -1119,7 +1119,7 @@
 
 ---
 
-## GET `/api/v1/hr/projects/roles/{role_id}/applications`
+## GET `/api/v1/talent-manager/projects/roles/{role_id}/applications`
 **Summary:** List Applications
 
 | Name | In | Type | Required |
@@ -1133,7 +1133,7 @@
 
 ---
 
-## PATCH `/api/v1/hr/projects/applications/{application_id}/review`
+## PATCH `/api/v1/talent-manager/projects/applications/{application_id}/review`
 **Summary:** Review Application
 
 | Name | In | Type | Required |
@@ -1149,7 +1149,7 @@
 
 ---
 
-## POST `/api/v1/hr/projects/`
+## POST `/api/v1/talent-manager/projects/`
 **Summary:** Create Project
 
 | Name | In | Type | Required |
@@ -1164,7 +1164,7 @@
 
 ---
 
-## GET `/api/v1/hr/projects/`
+## GET `/api/v1/talent-manager/projects/`
 **Summary:** List Projects
 
 | Name | In | Type | Required |
@@ -1180,7 +1180,7 @@
 
 ---
 
-## GET `/api/v1/hr/projects/{project_id}`
+## GET `/api/v1/talent-manager/projects/{project_id}`
 **Summary:** Get Project
 
 | Name | In | Type | Required |
@@ -1194,7 +1194,7 @@
 
 ---
 
-## PATCH `/api/v1/hr/projects/{project_id}`
+## PATCH `/api/v1/talent-manager/projects/{project_id}`
 **Summary:** Update Project
 
 | Name | In | Type | Required |
@@ -1210,7 +1210,7 @@
 
 ---
 
-## DELETE `/api/v1/hr/projects/{project_id}`
+## DELETE `/api/v1/talent-manager/projects/{project_id}`
 **Summary:** Archive Project
 
 | Name | In | Type | Required |
@@ -1224,7 +1224,7 @@
 
 ---
 
-## GET `/api/v1/hr/projects/{project_id}/roster`
+## GET `/api/v1/talent-manager/projects/{project_id}/roster`
 **Summary:** Get Project Roster
 
 | Name | In | Type | Required |
@@ -1238,7 +1238,7 @@
 
 ---
 
-## POST `/api/v1/hr/projects/{project_id}/roles`
+## POST `/api/v1/talent-manager/projects/{project_id}/roles`
 **Summary:** Create Role
 
 | Name | In | Type | Required |
@@ -1254,7 +1254,7 @@
 
 ---
 
-## PATCH `/api/v1/hr/projects/roles/{role_id}`
+## PATCH `/api/v1/talent-manager/projects/roles/{role_id}`
 **Summary:** Update Role
 
 | Name | In | Type | Required |
@@ -1270,7 +1270,7 @@
 
 ---
 
-## DELETE `/api/v1/hr/projects/roles/{role_id}`
+## DELETE `/api/v1/talent-manager/projects/roles/{role_id}`
 **Summary:** Cancel Role
 
 | Name | In | Type | Required |
@@ -1284,7 +1284,7 @@
 
 ---
 
-## PATCH `/api/v1/hr/projects/roles/{role_id}/publish`
+## PATCH `/api/v1/talent-manager/projects/roles/{role_id}/publish`
 **Summary:** Toggle Publish
 
 | Name | In | Type | Required |
@@ -1300,7 +1300,7 @@
 
 ---
 
-## POST `/api/v1/hr/projects/roles/{role_id}/assign`
+## POST `/api/v1/talent-manager/projects/roles/{role_id}/assign`
 **Summary:** Direct Assign
 
 | Name | In | Type | Required |
@@ -1316,7 +1316,7 @@
 
 ---
 
-## DELETE `/api/v1/hr/projects/roles/{role_id}/assignments/{assignment_id}`
+## DELETE `/api/v1/talent-manager/projects/roles/{role_id}/assignments/{assignment_id}`
 **Summary:** Unassign
 
 | Name | In | Type | Required |
@@ -1331,7 +1331,7 @@
 
 ---
 
-## GET `/api/v1/hr/projects/roles/{role_id}/candidates`
+## GET `/api/v1/talent-manager/projects/roles/{role_id}/candidates`
 **Summary:** List eligible candidates for a role (capacity + assignment filtered)
 
 | Name | In | Type | Required |
@@ -1348,7 +1348,7 @@
 
 ---
 
-## GET `/api/v1/hr/projects/roles/{role_id}/ai-recommend`
+## GET `/api/v1/talent-manager/projects/roles/{role_id}/ai-recommend`
 **Summary:** AI staffing recommendation for a role (on-demand)
 
 | Name | In | Type | Required |
@@ -1362,7 +1362,7 @@
 
 ---
 
-## POST `/api/v1/hr/projects/roles/{role_id}/rank-applications`
+## POST `/api/v1/talent-manager/projects/roles/{role_id}/rank-applications`
 **Summary:** AI-powered ranking of pending applications for a role (on-demand)
 
 | Name | In | Type | Required |
@@ -1376,7 +1376,7 @@
 
 ---
 
-## DELETE `/api/v1/hr/projects/roles/{role_id}/assignments/by-collaborator/{collaborator_id}`
+## DELETE `/api/v1/talent-manager/projects/roles/{role_id}/assignments/by-collaborator/{collaborator_id}`
 **Summary:** Unassign By Collaborator
 
 | Name | In | Type | Required |
@@ -1391,7 +1391,7 @@
 
 ---
 
-## GET `/api/v1/hr/collaborators`
+## GET `/api/v1/talent-manager/collaborators`
 **Summary:** Search Collaborators
 
 | Name | In | Type | Required |
@@ -1407,8 +1407,8 @@
 
 ---
 
-## GET `/api/v1/hr/collaborators/talent-pool`
-**Summary:** List Talent Pool (HR Users Dashboard)
+## GET `/api/v1/talent-manager/collaborators/talent-pool`
+**Summary:** List Talent Pool (Talent Manager Users Dashboard)
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
@@ -1427,7 +1427,7 @@
 
 ---
 
-## GET `/api/v1/hr/collaborators/{collaborator_id}`
+## GET `/api/v1/talent-manager/collaborators/{collaborator_id}`
 **Summary:** Get Collaborator Profile
 
 | Name | In | Type | Required |
@@ -1441,7 +1441,7 @@
 
 ---
 
-## PATCH `/api/v1/hr/collaborators/{collaborator_id}/skills/{skill_id}/verify`
+## PATCH `/api/v1/talent-manager/collaborators/{collaborator_id}/skills/{skill_id}/verify`
 **Summary:** Set Skill Verification State
 
 | Name | In | Type | Required |
@@ -1458,7 +1458,7 @@
 
 ---
 
-## GET `/api/v1/hr/categories/tree`
+## GET `/api/v1/talent-manager/categories/tree`
 **Summary:** Get Category Tree
 
 | Name | In | Type | Required |
@@ -1474,7 +1474,7 @@
 
 ---
 
-## GET `/api/v1/hr/categories`
+## GET `/api/v1/talent-manager/categories`
 **Summary:** Get Categories
 
 | Name | In | Type | Required |
@@ -1490,7 +1490,7 @@
 
 ---
 
-## POST `/api/v1/hr/categories`
+## POST `/api/v1/talent-manager/categories`
 **Summary:** Create Category
 
 | Name | In | Type | Required |
@@ -1505,7 +1505,7 @@
 
 ---
 
-## PATCH `/api/v1/hr/categories/{category_id}`
+## PATCH `/api/v1/talent-manager/categories/{category_id}`
 **Summary:** Update Category
 
 | Name | In | Type | Required |
@@ -1521,7 +1521,7 @@
 
 ---
 
-## DELETE `/api/v1/hr/categories/{category_id}`
+## DELETE `/api/v1/talent-manager/categories/{category_id}`
 **Summary:** Delete Category
 
 | Name | In | Type | Required |
@@ -1535,7 +1535,7 @@
 
 ---
 
-## GET `/api/v1/hr/skills`
+## GET `/api/v1/talent-manager/skills`
 **Summary:** List Skills
 
 | Name | In | Type | Required |
@@ -1552,7 +1552,7 @@
 
 ---
 
-## POST `/api/v1/hr/skills`
+## POST `/api/v1/talent-manager/skills`
 **Summary:** Create Skill
 
 | Name | In | Type | Required |
@@ -1567,7 +1567,7 @@
 
 ---
 
-## PATCH `/api/v1/hr/skills/{skill_id}`
+## PATCH `/api/v1/talent-manager/skills/{skill_id}`
 **Summary:** Update Skill
 
 | Name | In | Type | Required |
@@ -1583,7 +1583,7 @@
 
 ---
 
-## DELETE `/api/v1/hr/skills/{skill_id}`
+## DELETE `/api/v1/talent-manager/skills/{skill_id}`
 **Summary:** Delete Skill
 
 | Name | In | Type | Required |
@@ -1597,7 +1597,7 @@
 
 ---
 
-## POST `/api/v1/hr/skills/bulk-delete`
+## POST `/api/v1/talent-manager/skills/bulk-delete`
 **Summary:** Delete Multiple Skills
 
 | Name | In | Type | Required |
@@ -1612,7 +1612,7 @@
 
 ---
 
-## POST `/api/v1/hr/skills/ai-generate`
+## POST `/api/v1/talent-manager/skills/ai-generate`
 **Summary:** Ai Generate Skills
 
 | Name | In | Type | Required |
@@ -1627,7 +1627,7 @@
 
 ---
 
-## POST `/api/v1/hr/skills/bulk`
+## POST `/api/v1/talent-manager/skills/bulk`
 **Summary:** Bulk Create Skills
 
 | Name | In | Type | Required |
@@ -1642,7 +1642,7 @@
 
 ---
 
-## GET `/api/v1/hr/skill-requests`
+## GET `/api/v1/talent-manager/skill-requests`
 **Summary:** List Skill Requests
 
 | Name | In | Type | Required |
@@ -1658,7 +1658,7 @@
 
 ---
 
-## POST `/api/v1/hr/skill-requests/bulk-decline`
+## POST `/api/v1/talent-manager/skill-requests/bulk-decline`
 **Summary:** Bulk Decline Skill Requests
 
 | Name | In | Type | Required |
@@ -1673,7 +1673,7 @@
 
 ---
 
-## POST `/api/v1/hr/skill-requests/{request_id}/approve`
+## POST `/api/v1/talent-manager/skill-requests/{request_id}/approve`
 **Summary:** Approve Skill Request
 
 | Name | In | Type | Required |
@@ -1689,7 +1689,7 @@
 
 ---
 
-## GET `/api/v1/hr/training-catalog`
+## GET `/api/v1/talent-manager/training-catalog`
 **Summary:** List Catalog
 
 | Name | In | Type | Required |
@@ -1707,7 +1707,7 @@
 
 ---
 
-## POST `/api/v1/hr/training-catalog`
+## POST `/api/v1/talent-manager/training-catalog`
 **Summary:** Create Catalog
 
 | Name | In | Type | Required |
@@ -1722,7 +1722,7 @@
 
 ---
 
-## PATCH `/api/v1/hr/training-catalog/{catalog_id}`
+## PATCH `/api/v1/talent-manager/training-catalog/{catalog_id}`
 **Summary:** Update Catalog
 
 | Name | In | Type | Required |
@@ -1738,7 +1738,7 @@
 
 ---
 
-## DELETE `/api/v1/hr/training-catalog/{catalog_id}`
+## DELETE `/api/v1/talent-manager/training-catalog/{catalog_id}`
 **Summary:** Delete Catalog
 
 | Name | In | Type | Required |
@@ -1752,7 +1752,7 @@
 
 ---
 
-## GET `/api/v1/hr/training-catalog/{catalog_id}/enrollments`
+## GET `/api/v1/talent-manager/training-catalog/{catalog_id}/enrollments`
 **Summary:** List Catalog Enrollments
 
 | Name | In | Type | Required |
@@ -1768,7 +1768,7 @@
 
 ---
 
-## GET `/api/v1/hr/training-catalog/verifications`
+## GET `/api/v1/talent-manager/training-catalog/verifications`
 **Summary:** List Verifications
 
 | Name | In | Type | Required |
@@ -1785,7 +1785,7 @@
 
 ---
 
-## PATCH `/api/v1/hr/training-catalog/verifications/{enrollment_id}`
+## PATCH `/api/v1/talent-manager/training-catalog/verifications/{enrollment_id}`
 **Summary:** Review Enrollment
 
 | Name | In | Type | Required |
@@ -1801,7 +1801,7 @@
 
 ---
 
-## GET `/api/v1/hr/overview`
+## GET `/api/v1/talent-manager/overview`
 **Summary:** Get Hr Overview
 
 | Name | In | Type | Required |

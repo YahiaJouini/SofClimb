@@ -8,7 +8,7 @@ skill names against the canonical ``skills`` table should import from here.
 Used by:
   - ``cv_pipeline.skill_mapper``   (CV parsing)
   - ``services.collaborator.recommendations``  (AI recommendations)
-  - Future HR recommendation pipelines
+  - Future Talent Manager recommendation pipelines
 """
 
 from __future__ import annotations

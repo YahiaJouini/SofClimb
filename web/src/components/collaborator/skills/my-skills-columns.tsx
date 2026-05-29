@@ -67,7 +67,7 @@ const ORIGIN_CONFIG: Record<
   },
   REQUESTED: {
     icon: MessageQuestion,
-    label: "Requested from HR",
+    label: "Requested from Talent Manager",
     color: "text-amber-600 dark:text-amber-400",
   },
   TRAINING_COMPLETION: {
@@ -208,7 +208,7 @@ export const getMySkillsColumns = (
                 <p className="text-xs">
                   {verified
                     ? "This skill is verified and counts toward your match score."
-                    : "Unverified — not counted in your match score until an HR reviewer approves it."}
+                    : "Unverified — not counted in your match score until a Talent Manager reviewer approves it."}
                 </p>
               </TooltipContent>
             </Tooltip>

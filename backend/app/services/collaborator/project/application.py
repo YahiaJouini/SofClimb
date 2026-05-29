@@ -114,7 +114,7 @@ class CollaboratorApplicationService(CollaboratorProjectBaseService):
             title="Application submitted",
             message=(
                 f"You applied to “{role.title}” on project “{project.name}”. "
-                "HR will review your application."
+                "Talent Manager will review your application."
             ),
             notif_type=NotificationType.ACTION_REQUIRED,
             reference_url=NotificationPaths.PROJECT_APPLICATIONS,

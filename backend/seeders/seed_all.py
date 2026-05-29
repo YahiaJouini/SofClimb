@@ -2,7 +2,7 @@
 SOFCLIMB HIGH-FIDELITY SEEDER
 ═══════════════════════════════
 Produces a realistic demo environment with:
-  • 6 users (1 Admin, 1 HR, 3 Collaborators, 1 Pending Onboard)
+  • 6 users (1 Admin, 1 Talent Manager, 3 Collaborators, 1 Pending Onboard)
   • 11 skills across 4 categories
   • 3 active projects with mixed role states (headcount-aware 1:N)
   • 3 active assignments:
@@ -42,7 +42,7 @@ async def clear_database(session):
         "contact_information",
         "collaborator_positions",
         "collaborators",
-        "hr",
+        "talent_managers",
         "project_assignments",
         "project_need_skills",
         "project_roles",
