@@ -13,6 +13,7 @@ import {
   ShieldTick,
   ShieldSlash,
   ArrowLeft2,
+  DocumentText,
 } from "iconsax-react"
 import { UserAvatar } from "@/components/global/UserAvatar"
 import { Badge } from "@/components/ui/badge"
@@ -20,6 +21,7 @@ import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useRouter } from "@tanstack/react-router"
 import { useProfileFull } from "@/hooks/query/useProfile"
+import { getFileUrl } from "@/lib/file-url"
 import {
   Tooltip,
   TooltipContent,
@@ -33,7 +35,10 @@ type Props = {
   onVerifySkill?: (skillId: number, currentState: boolean) => Promise<void>
 }
 
-export function CollaboratorProfilePage({ collaboratorId, onVerifySkill }: Props) {
+export function CollaboratorProfilePage({
+  collaboratorId,
+  onVerifySkill,
+}: Props) {
   const router = useRouter()
   const { data: profile, isLoading, isError } = useProfileFull(collaboratorId)
 
@@ -117,9 +122,7 @@ export function CollaboratorProfilePage({ collaboratorId, onVerifySkill }: Props
 
             {/* Contact grid */}
             <div className="text-muted-foreground mt-4 grid w-full grid-cols-1 gap-x-6 gap-y-2.5 text-sm sm:grid-cols-2">
-              {profile.email && (
-                <InfoRow icon={Sms} text={profile.email} />
-              )}
+              {profile.email && <InfoRow icon={Sms} text={profile.email} />}
               {profile.phone_number && (
                 <InfoRow icon={Call} text={profile.phone_number} />
               )}
@@ -240,7 +243,9 @@ export function CollaboratorProfilePage({ collaboratorId, onVerifySkill }: Props
                               }
                             >
                               <span className="sr-only">
-                                {skill.is_verified ? "Unverify skill" : "Verify skill"}
+                                {skill.is_verified
+                                  ? "Unverify skill"
+                                  : "Verify skill"}
                               </span>
                               {skill.is_verified ? (
                                 <ShieldSlash
@@ -336,7 +341,7 @@ export function CollaboratorProfilePage({ collaboratorId, onVerifySkill }: Props
                     <p className="text-muted-foreground mt-0.5 text-xs">
                       {edu.institution}
                     </p>
-                    <p className="text-muted-foreground mt-1 text-[10px] font-medium uppercase tracking-wider">
+                    <p className="text-muted-foreground mt-1 text-[10px] font-medium tracking-wider uppercase">
                       {edu.start_date} — {edu.end_date ?? "Present"}
                     </p>
                   </div>
@@ -360,7 +365,7 @@ export function CollaboratorProfilePage({ collaboratorId, onVerifySkill }: Props
                     <p className="text-muted-foreground mt-0.5 text-xs">
                       {cert.issuer}
                     </p>
-                    <p className="text-muted-foreground mt-1 text-[10px] font-medium uppercase tracking-wider">
+                    <p className="text-muted-foreground mt-1 text-[10px] font-medium tracking-wider uppercase">
                       Issued {cert.issue_date}
                       {cert.expiration_date
                         ? ` · Expires ${cert.expiration_date}`
@@ -368,6 +373,36 @@ export function CollaboratorProfilePage({ collaboratorId, onVerifySkill }: Props
                     </p>
                   </div>
                 ))}
+              </div>
+            </SectionCard>
+          )}
+
+          {/* CV / Resume */}
+          {profile.cv_url && (
+            <SectionCard icon={DocumentText} title="CV / Resume">
+              <div className="flex flex-col gap-3">
+                <div className="border-border overflow-hidden rounded-lg border">
+                  <iframe
+                    src={`${getFileUrl(profile.cv_url)}#toolbar=0&view=FitH`}
+                    title="CV Preview"
+                    className="h-100 w-full border-0 bg-white"
+                  />
+                </div>
+                <a
+                  href={getFileUrl(profile.cv_url)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download
+                >
+                  <Button variant="outline" size="sm" className="w-full gap-2">
+                    <DocumentText
+                      size="14"
+                      variant="Outline"
+                      color="currentColor"
+                    />
+                    Download CV
+                  </Button>
+                </a>
               </div>
             </SectionCard>
           )}
@@ -399,7 +434,7 @@ function SectionCard({
           color="currentColor"
           className="text-primary shrink-0"
         />
-        <h3 className="text-foreground text-sm font-bold uppercase tracking-wider">
+        <h3 className="text-foreground text-sm font-bold tracking-wider uppercase">
           {title}
         </h3>
       </div>
@@ -408,13 +443,7 @@ function SectionCard({
   )
 }
 
-function InfoRow({
-  icon: IconComp,
-  text,
-}: {
-  icon: Icon
-  text: string
-}) {
+function InfoRow({ icon: IconComp, text }: { icon: Icon; text: string }) {
   return (
     <div className="hover:text-foreground flex min-w-0 items-center gap-2 transition-colors">
       <IconComp
