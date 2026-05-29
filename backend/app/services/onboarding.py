@@ -18,6 +18,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.exceptions import UserNotFoundException
 from app.database.models.certification import Certification
 from app.database.models.collaborator import Collaborator, CollaboratorSkill
+from app.database.models.contact_info import ContactInformation
 from app.database.models.education import Education
 from app.database.models.skill_request import SkillRequest
 from app.database.models.training import Training
@@ -77,14 +78,27 @@ class OnboardingService:
         if collab:
             if cv_url:
                 collab.cv_url = cv_url
-            if phone:
-                collab.phone = phone
             if bio:
                 collab.bio = bio
+
+        # ── 1c. Persist contact info in contact_information table ────────────
+        has_contact = any([phone, linkedin_url, github_url])
+        if has_contact:
+            contact_result = await self.db.execute(
+                select(ContactInformation).where(
+                    ContactInformation.collaborator_id == user_id
+                )
+            )
+            contact = contact_result.scalar_one_or_none()
+            if contact is None:
+                contact = ContactInformation(collaborator_id=user_id)
+                self.db.add(contact)
+            if phone:
+                contact.phone_number = phone
             if linkedin_url:
-                collab.linkedin_url = linkedin_url
+                contact.linkedin_url = linkedin_url
             if github_url:
-                collab.github_url = github_url
+                contact.github_url = github_url
 
         # ── 2. Bulk-insert educations ────────────────────────────────────────
         for edu in educations:

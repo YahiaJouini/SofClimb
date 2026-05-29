@@ -7,6 +7,7 @@ import {
   MessageText,
   People,
   TickCircle,
+  Danger,
 } from "iconsax-react"
 import { format } from "date-fns"
 
@@ -24,7 +25,10 @@ function StatusBadge({ row }: { row: Row<TMSkillRequestRow> }) {
 
   if (status === "PENDING") {
     return (
-      <Badge variant="outline" className="border-warning/40 text-warning gap-1.5 pr-2.5">
+      <Badge
+        variant="outline"
+        className="border-warning/40 text-warning gap-1.5 pr-2.5"
+      >
         <Clock size={14} variant="Bold" color="currentColor" />
         Pending
       </Badge>
@@ -44,7 +48,7 @@ function StatusBadge({ row }: { row: Row<TMSkillRequestRow> }) {
   }
 
   return (
-    <div className="flex min-w-0 max-w-[14rem] flex-col items-start gap-1">
+    <div className="flex max-w-[14rem] min-w-0 flex-col items-start gap-1">
       <Badge variant="destructive" className="gap-1.5 pr-2.5">
         <CloseCircle size={14} variant="Bold" color="currentColor" />
         Rejected
@@ -66,6 +70,7 @@ function StatusBadge({ row }: { row: Row<TMSkillRequestRow> }) {
 
 export function getSkillRequestColumns(
   onApprove: (row: TMSkillRequestRow) => void,
+  onDecline: (row: TMSkillRequestRow) => void,
 ): ColumnDef<TMSkillRequestRow>[] {
   return [
     {
@@ -215,23 +220,42 @@ export function getSkillRequestColumns(
         const pending = row.original.status === "PENDING"
         return (
           <TableCell className="text-right">
-            <Button
-              type="button"
-              size="icon"
-              variant="ghost"
-              className={cn(
-                "text-success hover:bg-success/10 hover:text-success",
-                !pending && "pointer-events-none opacity-40",
-              )}
-              disabled={!pending}
-              aria-label="Approve skill request"
-              onClick={(e) => {
-                e.stopPropagation()
-                onApprove(row.original)
-              }}
-            >
-              <TickCircle size={20} variant="Bold" color="currentColor" />
-            </Button>
+            <div className="flex items-center justify-end gap-1">
+              <Button
+                type="button"
+                size="icon"
+                variant="ghost"
+                className={cn(
+                  "text-success hover:bg-success/10 hover:text-success",
+                  !pending && "pointer-events-none opacity-40",
+                )}
+                disabled={!pending}
+                aria-label="Approve skill request"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  onApprove(row.original)
+                }}
+              >
+                <TickCircle size={20} variant="Bold" color="currentColor" />
+              </Button>
+              <Button
+                type="button"
+                size="icon"
+                variant="ghost"
+                className={cn(
+                  "text-destructive hover:bg-destructive/10 hover:text-destructive",
+                  !pending && "pointer-events-none opacity-40",
+                )}
+                disabled={!pending}
+                aria-label="Decline skill request"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  onDecline(row.original)
+                }}
+              >
+                <Danger size={20} variant="Bold" color="currentColor" />
+              </Button>
+            </div>
           </TableCell>
         )
       },

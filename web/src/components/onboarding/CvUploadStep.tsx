@@ -6,13 +6,14 @@ import axios from "axios"
 
 import { useOnboardingStore } from "@/store/onboarding"
 import { useCvParseMutation } from "@/hooks/mutations/collaborator/useCvParseMutation"
+import { useUploadMedia } from "@/hooks/mutations/useUploadMutations"
 import { OnboardingFooter } from "@/components/onboarding/OnboardingFooter"
 import Header from "@/components/auth/Header"
 import { CvDropZone, type UploadState } from "@/components/global/CvDropZone"
 import { DocumentUpload } from "iconsax-react"
 
 export function CvUploadStep() {
-  const { setCvParseResult, setStep } = useOnboardingStore()
+  const { setCvParseResult, setCvUrl, setStep } = useOnboardingStore()
 
   const [file, setFile] = useState<File | null>(null)
   const [uploadState, setUploadState] = useState<UploadState>("idle")
@@ -20,6 +21,7 @@ export function CvUploadStep() {
 
   const abortRef = useRef<AbortController | null>(null)
   const parseMutation = useCvParseMutation()
+  const uploadMutation = useUploadMedia()
 
   const abortParse = useCallback(() => {
     if (abortRef.current) {
@@ -50,10 +52,15 @@ export function CvUploadStep() {
       setErrorMessage("")
 
       try {
-        const result = await parseMutation.mutateAsync({
-          file: selectedFile,
-          signal: controller.signal,
-        })
+        const [urlResponse, result] = await Promise.all([
+          uploadMutation.mutateAsync(selectedFile),
+          parseMutation.mutateAsync({
+            file: selectedFile,
+            signal: controller.signal,
+          }),
+        ])
+
+        setCvUrl(urlResponse)
         setCvParseResult(result)
         setUploadState("done")
         toast.success("CV parsed successfully!")
@@ -82,7 +89,14 @@ export function CvUploadStep() {
         toast.error(msg)
       }
     },
-    [abortParse, parseMutation, setCvParseResult, setStep],
+    [
+      abortParse,
+      parseMutation,
+      uploadMutation,
+      setCvParseResult,
+      setCvUrl,
+      setStep,
+    ],
   )
 
   const clearFile = useCallback(() => {
@@ -107,9 +121,16 @@ export function CvUploadStep() {
           { icon: Teacher, label: "Education", desc: "Degrees & institutions" },
           { icon: Briefcase, label: "Experience", desc: "Roles & companies" },
           { icon: Flash, label: "Skills", desc: "Mapped to company catalog" },
-          { icon: Award, label: "Certifications", desc: "Certificates & trainings" },
+          {
+            icon: Award,
+            label: "Certifications",
+            desc: "Certificates & trainings",
+          },
         ].map(({ icon: Icon, label, desc }) => (
-          <div key={label} className="flex flex-col gap-1.5 rounded-xl border bg-muted/30 px-4 py-3">
+          <div
+            key={label}
+            className="bg-muted/30 flex flex-col gap-1.5 rounded-xl border px-4 py-3"
+          >
             <div className="bg-primary/10 text-primary flex size-8 items-center justify-center rounded-lg">
               <Icon size={16} variant="Bold" color="currentColor" />
             </div>
@@ -136,4 +157,3 @@ export function CvUploadStep() {
     </div>
   )
 }
-

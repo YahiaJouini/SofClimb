@@ -11,7 +11,8 @@ import type { TMSkillRequestFiltersType } from "@/schema/filters"
 
 export const tmSkillRequestKeys: QueryKeyFactory<number> = {
   all: ["talent-manager", "skill-requests"] as const,
-  list: (params?: unknown) => [...tmSkillRequestKeys.all, "list", params] as const,
+  list: (params?: unknown) =>
+    [...tmSkillRequestKeys.all, "list", params] as const,
   detail: (id: number) => [...tmSkillRequestKeys.all, "detail", id] as const,
 }
 
@@ -49,5 +50,18 @@ export const bulkDeclineSkillRequests = async (
   const { data } = await apiClient.post<
     ApiResponse<SkillRequestBulkDeclineResult>
   >("/talent-manager/skill-requests/bulk-decline", payload)
+  return extractData(data)
+}
+
+export const declineSkillRequest = async (
+  requestId: number,
+  reason: string | null,
+): Promise<SkillRequestBulkDeclineResult> => {
+  const { data } = await apiClient.post<
+    ApiResponse<SkillRequestBulkDeclineResult>
+  >("/talent-manager/skill-requests/bulk-decline", {
+    request_ids: [requestId],
+    reason,
+  })
   return extractData(data)
 }
