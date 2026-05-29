@@ -3,7 +3,7 @@
 ## Role 1: Collaborator (same as myskills.orange)
 
 **Identity:**  
-- Holds one official HR Role.  
+- Holds one official job position.  
 - Can be assigned to zero or one active Project at a time.  
 
 **Capabilities:**  
@@ -13,7 +13,7 @@
 - Manage visibility settings (Public/Private) for profile, CV, and skills.  
 
 ### Skills Management
-- Select skills from HR-approved master skills list (dropdown).  
+- Select skills from Talent Manager-approved master skills list (dropdown).  
 - Set proficiency levels for each selected skill.  
 - Remove skills they no longer want listed.  
 - **Cannot** add new skills to the master list.  
@@ -31,14 +31,14 @@
 ### Project / Role Applications
 - View open projects seeking skills they possess.  
 - Apply to projects directly from AI recommendations.  
-- Track application status if approved by HR/Staffing Manager.  
+- Track application status if approved by the Talent Manager.  
 
 ---
 
-## Role 2: HR
+## Role 2: Talent Manager
 
 **Identity:**  
-- Combines HR and Resource/Staffing functions for simplicity.  
+- Combines talent management and resource/staffing functions for simplicity.  
 - Responsible for canonical data and staffing guidance.  
 
 **Capabilities:**  

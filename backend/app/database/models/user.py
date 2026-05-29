@@ -15,7 +15,7 @@ from .enum import SystemRole
 if TYPE_CHECKING:
     from .collaborator import Collaborator
     from .department import Department
-    from .hr import HR
+    from .talent_manager import TalentManager
     from .position import Position
 
 
@@ -61,7 +61,7 @@ class User(Base):
         foreign_keys="[Collaborator.id]",
         lazy="raise",
     )
-    hr: Mapped[HR | None] = relationship(
-        back_populates="user", uselist=False, foreign_keys="[HR.id]", lazy="raise"
+    talent_manager: Mapped[TalentManager | None] = relationship(
+        back_populates="user", uselist=False, foreign_keys="[TalentManager.id]", lazy="raise"
     )
 

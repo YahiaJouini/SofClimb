@@ -48,9 +48,9 @@ class ProjectApplication(Base):
     reviewed_by_id: Mapped[Optional[uuid.UUID]] = mapped_column(
         UUID(as_uuid=True), ForeignKey("users.id"), nullable=True
     )
-    # Populated by HR when rejecting an application
+    # Populated by Talent Manager when rejecting an application
     rejection_reason: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
-    # Internal HR notes — not surfaced to the collaborator
+    # Internal TM notes — not surfaced to the collaborator
     internal_notes: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
 
     project_role: Mapped["ProjectRole"] = relationship(

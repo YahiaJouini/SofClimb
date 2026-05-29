@@ -47,7 +47,7 @@ function parseCsv(text: string): ParseResult {
 
   const rows: AdminUserBatchRow[] = []
   const errors: string[] = []
-  const validRoles = new Set(["ADMIN", "HR", "COLLABORATOR"])
+  const validRoles = new Set(["ADMIN", "TALENT_MANAGER", "COLLABORATOR"])
 
   for (let i = 1; i < lines.length; i++) {
     const cols = lines[i].split(",").map((c) => c.trim())
@@ -62,7 +62,7 @@ function parseCsv(text: string): ParseResult {
     }
 
     if (!validRoles.has(role)) {
-      errors.push(`Row ${i}: Invalid role '${cols[roleIdx]}'. Must be ADMIN, HR, or COLLABORATOR.`)
+      errors.push(`Row ${i}: Invalid role '${cols[roleIdx]}'. Must be ADMIN, TALENT_MANAGER, or COLLABORATOR.`)
       continue
     }
 

@@ -2,7 +2,7 @@ import { z } from "zod"
 
 export const userFormSchema = z.object({
   email: z.string().email("Invalid email address"),
-  system_role: z.enum(["ADMIN", "HR", "COLLABORATOR"], {
+  system_role: z.enum(["ADMIN", "TALENT_MANAGER", "COLLABORATOR"], {
     message: "Role is required",
   }),
   department_id: z.coerce.number().nullable().default(null),

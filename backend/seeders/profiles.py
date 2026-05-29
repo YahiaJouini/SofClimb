@@ -82,7 +82,7 @@ async def seed_profiles(session: AsyncSession, skill_map: dict[str, int]):
         session.add(att)
 
     # Skills for Karim (Note: Kubernetes at Level 2 for the gap scenario)
-    # Core competences verified by HR; Kubernetes deliberately unverified (gap still open)
+    # Core competences verified by Talent Manager; Kubernetes deliberately unverified (gap still open)
     karim_skills = [
         CollaboratorSkill(collaborator_id=COLLAB_KARIM_ID, skill_id=skill_map["React"], proficiency_level=5, is_verified=True),
         CollaboratorSkill(collaborator_id=COLLAB_KARIM_ID, skill_id=skill_map["TypeScript"], proficiency_level=5, is_verified=True),
@@ -134,7 +134,7 @@ async def seed_profiles(session: AsyncSession, skill_map: dict[str, int]):
     )
     session.add(ines_exp)
 
-    # Skills for Ines — core ML stack verified by HR; K8s unverified (secondary skill)
+    # Skills for Ines — core ML stack verified by Talent Manager; K8s unverified (secondary skill)
     ines_skills = [
         CollaboratorSkill(collaborator_id=COLLAB_INES_ID, skill_id=skill_map["Python"], proficiency_level=5, is_verified=True),
         CollaboratorSkill(collaborator_id=COLLAB_INES_ID, skill_id=skill_map["PyTorch"], proficiency_level=5, is_verified=True),

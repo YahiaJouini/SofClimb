@@ -107,7 +107,7 @@ export const hrSkillRequestFiltersSchema = paginationSchema.extend({
     .default(null),
 })
 
-export type HrSkillRequestFiltersType = z.infer<typeof hrSkillRequestFiltersSchema>
+export type TMSkillRequestFiltersType = z.infer<typeof hrSkillRequestFiltersSchema>
 
 export const adminUsersFiltersSchema = filtersSchema.extend({
   role: z.string().nullable().default(null),

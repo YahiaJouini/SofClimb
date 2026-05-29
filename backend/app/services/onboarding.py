@@ -152,7 +152,7 @@ class OnboardingService:
                 )
             )
 
-        # ── 7. Insert skill requests (HR queue) ─────────────────────────────
+        # ── 7. Insert skill requests (Talent Manager queue) ─────────────────────────────
         for req in skill_requests:
             self.db.add(
                 SkillRequest(

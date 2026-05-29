@@ -72,7 +72,7 @@ export function getRequestedSkillsColumns(
     },
     {
       id: "rejection_reason",
-      header: "HR note",
+      header: "TM note",
       cell: ({ row }) => {
         const reason = row.original.rejection_reason?.trim()
         if (row.original.status !== "REJECTED") {

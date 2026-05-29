@@ -29,7 +29,7 @@ import {
 
 type Props = {
   collaboratorId: string
-  /** When provided (HR view), renders a Verify/Unverify button next to each skill. */
+  /** When provided (Talent Manager view), renders a Verify/Unverify button next to each skill. */
   onVerifySkill?: (skillId: number, currentState: boolean) => Promise<void>
 }
 
@@ -222,7 +222,7 @@ export function CollaboratorProfilePage({ collaboratorId, onVerifySkill }: Props
                       </span>
                     </Badge>
 
-                    {/* HR-only: Verify / Unverify action button */}
+                    {/* TM-only: Verify / Unverify action button */}
                     {onVerifySkill && (
                       <TooltipProvider>
                         <Tooltip>

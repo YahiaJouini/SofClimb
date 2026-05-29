@@ -24,7 +24,7 @@ import { SKILL_ORIGINS } from "@/config/constants"
 
 const LOADING_PHASES = [
   "Analyzing your profile...",
-  "Cross-referencing HR master taxonomy...",
+  "Cross-referencing Talent Manager master taxonomy...",
   "Evaluating skill gaps...",
   "Formulating personalised insights...",
 ] as const

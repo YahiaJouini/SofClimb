@@ -17,7 +17,7 @@ from seeders.constants import (
     TRAINING_ETHICAL_AI_ID,
     COLLAB_KARIM_ID,
     COLLAB_INES_ID,
-    HR_ID,
+    TALENT_MANAGER_ID,
 )
 from datetime import datetime, UTC
 import uuid
@@ -45,7 +45,7 @@ async def seed_trainings_and_bridge(session: AsyncSession, skill_map: dict[str, 
         training_type=TrainingType.EXTERNAL,
         category_id=k8s_cat_id,
         is_published=True,
-        created_by_id=HR_ID
+        created_by_id=TALENT_MANAGER_ID
     )
     session.add(k8s_training)
     await session.flush()
@@ -74,7 +74,7 @@ async def seed_trainings_and_bridge(session: AsyncSession, skill_map: dict[str, 
     # 3. Applications (using new internal mobility statuses)
     # ═══════════════════════════════════════════════════════════════════════
 
-    # 3a. Karim → GreenConnect K8s role (PENDING — awaiting HR review)
+    # 3a. Karim → GreenConnect K8s role (PENDING — awaiting Talent Manager review)
     karim_app = ProjectApplication(
         project_role_id=k8s_role_id,
         collaborator_id=COLLAB_KARIM_ID,
@@ -93,7 +93,7 @@ async def seed_trainings_and_bridge(session: AsyncSession, skill_map: dict[str, 
         new_status=ApplicationStatus.PENDING,
     ))
 
-    # 3b. Ines → AIFlow MLOps role (UNDER_REVIEW — HR is currently evaluating)
+    # 3b. Ines → AIFlow MLOps role (UNDER_REVIEW — Talent Manager is currently evaluating)
     # We need to get the MLOps role ID. It was flushed in seed_projects.
     from app.database.models.project import ProjectRole
     from seeders.constants import PROJECT_AIFLOW_ID
@@ -111,7 +111,7 @@ async def seed_trainings_and_bridge(session: AsyncSession, skill_map: dict[str, 
         collaborator_id=COLLAB_INES_ID,
         status=ApplicationStatus.UNDER_REVIEW,
         applied_at=datetime.now(UTC),
-        reviewed_by_id=HR_ID,
+        reviewed_by_id=TALENT_MANAGER_ID,
         reviewed_at=datetime.now(UTC),
         internal_notes="Strong Python/ML profile. Checking capacity availability before approving."
     )
@@ -127,7 +127,7 @@ async def seed_trainings_and_bridge(session: AsyncSession, skill_map: dict[str, 
     ))
     session.add(ProjectApplicationHistory(
         application_id=ines_app.id,
-        changed_by_id=HR_ID,
+        changed_by_id=TALENT_MANAGER_ID,
         old_status=ApplicationStatus.PENDING,
         new_status=ApplicationStatus.UNDER_REVIEW,
     ))
@@ -145,7 +145,7 @@ async def seed_trainings_and_bridge(session: AsyncSession, skill_map: dict[str, 
         training_type=TrainingType.INTERNAL,
         category_id=ai_cat_id,
         is_published=True,
-        created_by_id=HR_ID
+        created_by_id=TALENT_MANAGER_ID
     )
     session.add(ai_training)
 

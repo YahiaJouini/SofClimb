@@ -17,7 +17,7 @@ export type Position = {
 
 // ── Admin User ──────────────────────────────────────────────────────────────
 
-export type SystemRole = "ADMIN" | "HR" | "COLLABORATOR"
+export type SystemRole = "ADMIN" | "TALENT_MANAGER" | "COLLABORATOR"
 
 export type AdminUser = {
   id: UUID

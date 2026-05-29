@@ -16,20 +16,20 @@ import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProtectedUnderConstructionRouteImport } from './routes/_protected/under-construction'
 import { Route as ProtectedNotificationsRouteImport } from './routes/_protected/notifications'
-import { Route as ProtectedHrRouteImport } from './routes/_protected/_hr'
+import { Route as ProtectedTalentManagerRouteImport } from './routes/_protected/_talent-manager'
 import { Route as ProtectedCollaboratorRouteImport } from './routes/_protected/_collaborator'
 import { Route as ProtectedAdminRouteImport } from './routes/_protected/_admin'
 import { Route as OnboardingOnboardingRouteImport } from './routes/_onboarding/onboarding'
 import { Route as AuthSignInRouteImport } from './routes/_auth/sign-in'
 import { Route as ProtectedAdminAdminIndexRouteImport } from './routes/_protected/_admin/admin/index'
-import { Route as ProtectedHrHrUsersRouteImport } from './routes/_protected/_hr/hr/users'
-import { Route as ProtectedHrHrTrainingCatalogRouteImport } from './routes/_protected/_hr/hr/training-catalog'
-import { Route as ProtectedHrHrSkillsRouteImport } from './routes/_protected/_hr/hr/skills'
-import { Route as ProtectedHrHrSkillRequestsRouteImport } from './routes/_protected/_hr/hr/skill-requests'
-import { Route as ProtectedHrHrProjectsRouteImport } from './routes/_protected/_hr/hr/projects'
-import { Route as ProtectedHrHrOverviewRouteImport } from './routes/_protected/_hr/hr/overview'
-import { Route as ProtectedHrHrCategoriesRouteImport } from './routes/_protected/_hr/hr/categories'
-import { Route as ProtectedHrHrApplicationsRouteImport } from './routes/_protected/_hr/hr/applications'
+import { Route as ProtectedTalentManagerTalentManagerUsersRouteImport } from './routes/_protected/_talent-manager/talent-manager/users'
+import { Route as ProtectedTalentManagerTalentManagerTrainingCatalogRouteImport } from './routes/_protected/_talent-manager/talent-manager/training-catalog'
+import { Route as ProtectedTalentManagerTalentManagerSkillsRouteImport } from './routes/_protected/_talent-manager/talent-manager/skills'
+import { Route as ProtectedTalentManagerTalentManagerSkillRequestsRouteImport } from './routes/_protected/_talent-manager/talent-manager/skill-requests'
+import { Route as ProtectedTalentManagerTalentManagerProjectsRouteImport } from './routes/_protected/_talent-manager/talent-manager/projects'
+import { Route as ProtectedTalentManagerTalentManagerOverviewRouteImport } from './routes/_protected/_talent-manager/talent-manager/overview'
+import { Route as ProtectedTalentManagerTalentManagerCategoriesRouteImport } from './routes/_protected/_talent-manager/talent-manager/categories'
+import { Route as ProtectedTalentManagerTalentManagerApplicationsRouteImport } from './routes/_protected/_talent-manager/talent-manager/applications'
 import { Route as ProtectedCollaboratorCollaboratorTrainingCatalogRouteImport } from './routes/_protected/_collaborator/collaborator/training-catalog'
 import { Route as ProtectedCollaboratorCollaboratorSkillsRouteImport } from './routes/_protected/_collaborator/collaborator/skills'
 import { Route as ProtectedCollaboratorCollaboratorProjectsRouteImport } from './routes/_protected/_collaborator/collaborator/projects'
@@ -39,11 +39,11 @@ import { Route as ProtectedCollaboratorCollaboratorMyProjectsRouteImport } from 
 import { Route as ProtectedAdminAdminUsersRouteImport } from './routes/_protected/_admin/admin/users'
 import { Route as ProtectedAdminAdminPositionsRouteImport } from './routes/_protected/_admin/admin/positions'
 import { Route as ProtectedAdminAdminDepartmentsRouteImport } from './routes/_protected/_admin/admin/departments'
-import { Route as ProtectedHrHrTrainingsVerificationRouteImport } from './routes/_protected/_hr/hr/trainings.verification'
-import { Route as ProtectedHrHrProfilesCollaboratorIdRouteImport } from './routes/_protected/_hr/hr/profiles.$collaboratorId'
+import { Route as ProtectedTalentManagerTalentManagerTrainingsVerificationRouteImport } from './routes/_protected/_talent-manager/talent-manager/trainings.verification'
+import { Route as ProtectedTalentManagerTalentManagerProfilesCollaboratorIdRouteImport } from './routes/_protected/_talent-manager/talent-manager/profiles.$collaboratorId'
 import { Route as ProtectedCollaboratorCollaboratorProjectsApplicationsRouteImport } from './routes/_protected/_collaborator/collaborator/projects.applications'
 import { Route as ProtectedCollaboratorCollaboratorProfilesCollaboratorIdRouteImport } from './routes/_protected/_collaborator/collaborator/profiles.$collaboratorId'
-import { Route as ProtectedHrHrProjectsDetailsProjectIdRouteImport } from './routes/_protected/_hr/hr/projects.details.$projectId'
+import { Route as ProtectedTalentManagerTalentManagerProjectsDetailsProjectIdRouteImport } from './routes/_protected/_talent-manager/talent-manager/projects.details.$projectId'
 import { Route as ProtectedCollaboratorCollaboratorProjectsDetailProjectIdRouteImport } from './routes/_protected/_collaborator/collaborator/projects.detail.$projectId'
 
 const UnauthorizedRoute = UnauthorizedRouteImport.update({
@@ -79,8 +79,8 @@ const ProtectedNotificationsRoute = ProtectedNotificationsRouteImport.update({
   path: '/notifications',
   getParentRoute: () => ProtectedRoute,
 } as any)
-const ProtectedHrRoute = ProtectedHrRouteImport.update({
-  id: '/_hr',
+const ProtectedTalentManagerRoute = ProtectedTalentManagerRouteImport.update({
+  id: '/_talent-manager',
   getParentRoute: () => ProtectedRoute,
 } as any)
 const ProtectedCollaboratorRoute = ProtectedCollaboratorRouteImport.update({
@@ -107,48 +107,53 @@ const ProtectedAdminAdminIndexRoute =
     path: '/admin/',
     getParentRoute: () => ProtectedAdminRoute,
   } as any)
-const ProtectedHrHrUsersRoute = ProtectedHrHrUsersRouteImport.update({
-  id: '/hr/users',
-  path: '/hr/users',
-  getParentRoute: () => ProtectedHrRoute,
-} as any)
-const ProtectedHrHrTrainingCatalogRoute =
-  ProtectedHrHrTrainingCatalogRouteImport.update({
-    id: '/hr/training-catalog',
-    path: '/hr/training-catalog',
-    getParentRoute: () => ProtectedHrRoute,
+const ProtectedTalentManagerTalentManagerUsersRoute =
+  ProtectedTalentManagerTalentManagerUsersRouteImport.update({
+    id: '/talent-manager/users',
+    path: '/talent-manager/users',
+    getParentRoute: () => ProtectedTalentManagerRoute,
   } as any)
-const ProtectedHrHrSkillsRoute = ProtectedHrHrSkillsRouteImport.update({
-  id: '/hr/skills',
-  path: '/hr/skills',
-  getParentRoute: () => ProtectedHrRoute,
-} as any)
-const ProtectedHrHrSkillRequestsRoute =
-  ProtectedHrHrSkillRequestsRouteImport.update({
-    id: '/hr/skill-requests',
-    path: '/hr/skill-requests',
-    getParentRoute: () => ProtectedHrRoute,
+const ProtectedTalentManagerTalentManagerTrainingCatalogRoute =
+  ProtectedTalentManagerTalentManagerTrainingCatalogRouteImport.update({
+    id: '/talent-manager/training-catalog',
+    path: '/talent-manager/training-catalog',
+    getParentRoute: () => ProtectedTalentManagerRoute,
   } as any)
-const ProtectedHrHrProjectsRoute = ProtectedHrHrProjectsRouteImport.update({
-  id: '/hr/projects',
-  path: '/hr/projects',
-  getParentRoute: () => ProtectedHrRoute,
-} as any)
-const ProtectedHrHrOverviewRoute = ProtectedHrHrOverviewRouteImport.update({
-  id: '/hr/overview',
-  path: '/hr/overview',
-  getParentRoute: () => ProtectedHrRoute,
-} as any)
-const ProtectedHrHrCategoriesRoute = ProtectedHrHrCategoriesRouteImport.update({
-  id: '/hr/categories',
-  path: '/hr/categories',
-  getParentRoute: () => ProtectedHrRoute,
-} as any)
-const ProtectedHrHrApplicationsRoute =
-  ProtectedHrHrApplicationsRouteImport.update({
-    id: '/hr/applications',
-    path: '/hr/applications',
-    getParentRoute: () => ProtectedHrRoute,
+const ProtectedTalentManagerTalentManagerSkillsRoute =
+  ProtectedTalentManagerTalentManagerSkillsRouteImport.update({
+    id: '/talent-manager/skills',
+    path: '/talent-manager/skills',
+    getParentRoute: () => ProtectedTalentManagerRoute,
+  } as any)
+const ProtectedTalentManagerTalentManagerSkillRequestsRoute =
+  ProtectedTalentManagerTalentManagerSkillRequestsRouteImport.update({
+    id: '/talent-manager/skill-requests',
+    path: '/talent-manager/skill-requests',
+    getParentRoute: () => ProtectedTalentManagerRoute,
+  } as any)
+const ProtectedTalentManagerTalentManagerProjectsRoute =
+  ProtectedTalentManagerTalentManagerProjectsRouteImport.update({
+    id: '/talent-manager/projects',
+    path: '/talent-manager/projects',
+    getParentRoute: () => ProtectedTalentManagerRoute,
+  } as any)
+const ProtectedTalentManagerTalentManagerOverviewRoute =
+  ProtectedTalentManagerTalentManagerOverviewRouteImport.update({
+    id: '/talent-manager/overview',
+    path: '/talent-manager/overview',
+    getParentRoute: () => ProtectedTalentManagerRoute,
+  } as any)
+const ProtectedTalentManagerTalentManagerCategoriesRoute =
+  ProtectedTalentManagerTalentManagerCategoriesRouteImport.update({
+    id: '/talent-manager/categories',
+    path: '/talent-manager/categories',
+    getParentRoute: () => ProtectedTalentManagerRoute,
+  } as any)
+const ProtectedTalentManagerTalentManagerApplicationsRoute =
+  ProtectedTalentManagerTalentManagerApplicationsRouteImport.update({
+    id: '/talent-manager/applications',
+    path: '/talent-manager/applications',
+    getParentRoute: () => ProtectedTalentManagerRoute,
   } as any)
 const ProtectedCollaboratorCollaboratorTrainingCatalogRoute =
   ProtectedCollaboratorCollaboratorTrainingCatalogRouteImport.update({
@@ -204,17 +209,17 @@ const ProtectedAdminAdminDepartmentsRoute =
     path: '/admin/departments',
     getParentRoute: () => ProtectedAdminRoute,
   } as any)
-const ProtectedHrHrTrainingsVerificationRoute =
-  ProtectedHrHrTrainingsVerificationRouteImport.update({
-    id: '/hr/trainings/verification',
-    path: '/hr/trainings/verification',
-    getParentRoute: () => ProtectedHrRoute,
+const ProtectedTalentManagerTalentManagerTrainingsVerificationRoute =
+  ProtectedTalentManagerTalentManagerTrainingsVerificationRouteImport.update({
+    id: '/talent-manager/trainings/verification',
+    path: '/talent-manager/trainings/verification',
+    getParentRoute: () => ProtectedTalentManagerRoute,
   } as any)
-const ProtectedHrHrProfilesCollaboratorIdRoute =
-  ProtectedHrHrProfilesCollaboratorIdRouteImport.update({
-    id: '/hr/profiles/$collaboratorId',
-    path: '/hr/profiles/$collaboratorId',
-    getParentRoute: () => ProtectedHrRoute,
+const ProtectedTalentManagerTalentManagerProfilesCollaboratorIdRoute =
+  ProtectedTalentManagerTalentManagerProfilesCollaboratorIdRouteImport.update({
+    id: '/talent-manager/profiles/$collaboratorId',
+    path: '/talent-manager/profiles/$collaboratorId',
+    getParentRoute: () => ProtectedTalentManagerRoute,
   } as any)
 const ProtectedCollaboratorCollaboratorProjectsApplicationsRoute =
   ProtectedCollaboratorCollaboratorProjectsApplicationsRouteImport.update({
@@ -228,12 +233,14 @@ const ProtectedCollaboratorCollaboratorProfilesCollaboratorIdRoute =
     path: '/collaborator/profiles/$collaboratorId',
     getParentRoute: () => ProtectedCollaboratorRoute,
   } as any)
-const ProtectedHrHrProjectsDetailsProjectIdRoute =
-  ProtectedHrHrProjectsDetailsProjectIdRouteImport.update({
-    id: '/details/$projectId',
-    path: '/details/$projectId',
-    getParentRoute: () => ProtectedHrHrProjectsRoute,
-  } as any)
+const ProtectedTalentManagerTalentManagerProjectsDetailsProjectIdRoute =
+  ProtectedTalentManagerTalentManagerProjectsDetailsProjectIdRouteImport.update(
+    {
+      id: '/details/$projectId',
+      path: '/details/$projectId',
+      getParentRoute: () => ProtectedTalentManagerTalentManagerProjectsRoute,
+    } as any,
+  )
 const ProtectedCollaboratorCollaboratorProjectsDetailProjectIdRoute =
   ProtectedCollaboratorCollaboratorProjectsDetailProjectIdRouteImport.update({
     id: '/detail/$projectId',
@@ -257,21 +264,21 @@ export interface FileRoutesByFullPath {
   '/collaborator/projects': typeof ProtectedCollaboratorCollaboratorProjectsRouteWithChildren
   '/collaborator/skills': typeof ProtectedCollaboratorCollaboratorSkillsRoute
   '/collaborator/training-catalog': typeof ProtectedCollaboratorCollaboratorTrainingCatalogRoute
-  '/hr/applications': typeof ProtectedHrHrApplicationsRoute
-  '/hr/categories': typeof ProtectedHrHrCategoriesRoute
-  '/hr/overview': typeof ProtectedHrHrOverviewRoute
-  '/hr/projects': typeof ProtectedHrHrProjectsRouteWithChildren
-  '/hr/skill-requests': typeof ProtectedHrHrSkillRequestsRoute
-  '/hr/skills': typeof ProtectedHrHrSkillsRoute
-  '/hr/training-catalog': typeof ProtectedHrHrTrainingCatalogRoute
-  '/hr/users': typeof ProtectedHrHrUsersRoute
+  '/talent-manager/applications': typeof ProtectedTalentManagerTalentManagerApplicationsRoute
+  '/talent-manager/categories': typeof ProtectedTalentManagerTalentManagerCategoriesRoute
+  '/talent-manager/overview': typeof ProtectedTalentManagerTalentManagerOverviewRoute
+  '/talent-manager/projects': typeof ProtectedTalentManagerTalentManagerProjectsRouteWithChildren
+  '/talent-manager/skill-requests': typeof ProtectedTalentManagerTalentManagerSkillRequestsRoute
+  '/talent-manager/skills': typeof ProtectedTalentManagerTalentManagerSkillsRoute
+  '/talent-manager/training-catalog': typeof ProtectedTalentManagerTalentManagerTrainingCatalogRoute
+  '/talent-manager/users': typeof ProtectedTalentManagerTalentManagerUsersRoute
   '/admin/': typeof ProtectedAdminAdminIndexRoute
   '/collaborator/profiles/$collaboratorId': typeof ProtectedCollaboratorCollaboratorProfilesCollaboratorIdRoute
   '/collaborator/projects/applications': typeof ProtectedCollaboratorCollaboratorProjectsApplicationsRoute
-  '/hr/profiles/$collaboratorId': typeof ProtectedHrHrProfilesCollaboratorIdRoute
-  '/hr/trainings/verification': typeof ProtectedHrHrTrainingsVerificationRoute
+  '/talent-manager/profiles/$collaboratorId': typeof ProtectedTalentManagerTalentManagerProfilesCollaboratorIdRoute
+  '/talent-manager/trainings/verification': typeof ProtectedTalentManagerTalentManagerTrainingsVerificationRoute
   '/collaborator/projects/detail/$projectId': typeof ProtectedCollaboratorCollaboratorProjectsDetailProjectIdRoute
-  '/hr/projects/details/$projectId': typeof ProtectedHrHrProjectsDetailsProjectIdRoute
+  '/talent-manager/projects/details/$projectId': typeof ProtectedTalentManagerTalentManagerProjectsDetailsProjectIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -289,21 +296,21 @@ export interface FileRoutesByTo {
   '/collaborator/projects': typeof ProtectedCollaboratorCollaboratorProjectsRouteWithChildren
   '/collaborator/skills': typeof ProtectedCollaboratorCollaboratorSkillsRoute
   '/collaborator/training-catalog': typeof ProtectedCollaboratorCollaboratorTrainingCatalogRoute
-  '/hr/applications': typeof ProtectedHrHrApplicationsRoute
-  '/hr/categories': typeof ProtectedHrHrCategoriesRoute
-  '/hr/overview': typeof ProtectedHrHrOverviewRoute
-  '/hr/projects': typeof ProtectedHrHrProjectsRouteWithChildren
-  '/hr/skill-requests': typeof ProtectedHrHrSkillRequestsRoute
-  '/hr/skills': typeof ProtectedHrHrSkillsRoute
-  '/hr/training-catalog': typeof ProtectedHrHrTrainingCatalogRoute
-  '/hr/users': typeof ProtectedHrHrUsersRoute
+  '/talent-manager/applications': typeof ProtectedTalentManagerTalentManagerApplicationsRoute
+  '/talent-manager/categories': typeof ProtectedTalentManagerTalentManagerCategoriesRoute
+  '/talent-manager/overview': typeof ProtectedTalentManagerTalentManagerOverviewRoute
+  '/talent-manager/projects': typeof ProtectedTalentManagerTalentManagerProjectsRouteWithChildren
+  '/talent-manager/skill-requests': typeof ProtectedTalentManagerTalentManagerSkillRequestsRoute
+  '/talent-manager/skills': typeof ProtectedTalentManagerTalentManagerSkillsRoute
+  '/talent-manager/training-catalog': typeof ProtectedTalentManagerTalentManagerTrainingCatalogRoute
+  '/talent-manager/users': typeof ProtectedTalentManagerTalentManagerUsersRoute
   '/admin': typeof ProtectedAdminAdminIndexRoute
   '/collaborator/profiles/$collaboratorId': typeof ProtectedCollaboratorCollaboratorProfilesCollaboratorIdRoute
   '/collaborator/projects/applications': typeof ProtectedCollaboratorCollaboratorProjectsApplicationsRoute
-  '/hr/profiles/$collaboratorId': typeof ProtectedHrHrProfilesCollaboratorIdRoute
-  '/hr/trainings/verification': typeof ProtectedHrHrTrainingsVerificationRoute
+  '/talent-manager/profiles/$collaboratorId': typeof ProtectedTalentManagerTalentManagerProfilesCollaboratorIdRoute
+  '/talent-manager/trainings/verification': typeof ProtectedTalentManagerTalentManagerTrainingsVerificationRoute
   '/collaborator/projects/detail/$projectId': typeof ProtectedCollaboratorCollaboratorProjectsDetailProjectIdRoute
-  '/hr/projects/details/$projectId': typeof ProtectedHrHrProjectsDetailsProjectIdRoute
+  '/talent-manager/projects/details/$projectId': typeof ProtectedTalentManagerTalentManagerProjectsDetailsProjectIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -316,7 +323,7 @@ export interface FileRoutesById {
   '/_onboarding/onboarding': typeof OnboardingOnboardingRoute
   '/_protected/_admin': typeof ProtectedAdminRouteWithChildren
   '/_protected/_collaborator': typeof ProtectedCollaboratorRouteWithChildren
-  '/_protected/_hr': typeof ProtectedHrRouteWithChildren
+  '/_protected/_talent-manager': typeof ProtectedTalentManagerRouteWithChildren
   '/_protected/notifications': typeof ProtectedNotificationsRoute
   '/_protected/under-construction': typeof ProtectedUnderConstructionRoute
   '/_protected/_admin/admin/departments': typeof ProtectedAdminAdminDepartmentsRoute
@@ -328,21 +335,21 @@ export interface FileRoutesById {
   '/_protected/_collaborator/collaborator/projects': typeof ProtectedCollaboratorCollaboratorProjectsRouteWithChildren
   '/_protected/_collaborator/collaborator/skills': typeof ProtectedCollaboratorCollaboratorSkillsRoute
   '/_protected/_collaborator/collaborator/training-catalog': typeof ProtectedCollaboratorCollaboratorTrainingCatalogRoute
-  '/_protected/_hr/hr/applications': typeof ProtectedHrHrApplicationsRoute
-  '/_protected/_hr/hr/categories': typeof ProtectedHrHrCategoriesRoute
-  '/_protected/_hr/hr/overview': typeof ProtectedHrHrOverviewRoute
-  '/_protected/_hr/hr/projects': typeof ProtectedHrHrProjectsRouteWithChildren
-  '/_protected/_hr/hr/skill-requests': typeof ProtectedHrHrSkillRequestsRoute
-  '/_protected/_hr/hr/skills': typeof ProtectedHrHrSkillsRoute
-  '/_protected/_hr/hr/training-catalog': typeof ProtectedHrHrTrainingCatalogRoute
-  '/_protected/_hr/hr/users': typeof ProtectedHrHrUsersRoute
+  '/_protected/_talent-manager/talent-manager/applications': typeof ProtectedTalentManagerTalentManagerApplicationsRoute
+  '/_protected/_talent-manager/talent-manager/categories': typeof ProtectedTalentManagerTalentManagerCategoriesRoute
+  '/_protected/_talent-manager/talent-manager/overview': typeof ProtectedTalentManagerTalentManagerOverviewRoute
+  '/_protected/_talent-manager/talent-manager/projects': typeof ProtectedTalentManagerTalentManagerProjectsRouteWithChildren
+  '/_protected/_talent-manager/talent-manager/skill-requests': typeof ProtectedTalentManagerTalentManagerSkillRequestsRoute
+  '/_protected/_talent-manager/talent-manager/skills': typeof ProtectedTalentManagerTalentManagerSkillsRoute
+  '/_protected/_talent-manager/talent-manager/training-catalog': typeof ProtectedTalentManagerTalentManagerTrainingCatalogRoute
+  '/_protected/_talent-manager/talent-manager/users': typeof ProtectedTalentManagerTalentManagerUsersRoute
   '/_protected/_admin/admin/': typeof ProtectedAdminAdminIndexRoute
   '/_protected/_collaborator/collaborator/profiles/$collaboratorId': typeof ProtectedCollaboratorCollaboratorProfilesCollaboratorIdRoute
   '/_protected/_collaborator/collaborator/projects/applications': typeof ProtectedCollaboratorCollaboratorProjectsApplicationsRoute
-  '/_protected/_hr/hr/profiles/$collaboratorId': typeof ProtectedHrHrProfilesCollaboratorIdRoute
-  '/_protected/_hr/hr/trainings/verification': typeof ProtectedHrHrTrainingsVerificationRoute
+  '/_protected/_talent-manager/talent-manager/profiles/$collaboratorId': typeof ProtectedTalentManagerTalentManagerProfilesCollaboratorIdRoute
+  '/_protected/_talent-manager/talent-manager/trainings/verification': typeof ProtectedTalentManagerTalentManagerTrainingsVerificationRoute
   '/_protected/_collaborator/collaborator/projects/detail/$projectId': typeof ProtectedCollaboratorCollaboratorProjectsDetailProjectIdRoute
-  '/_protected/_hr/hr/projects/details/$projectId': typeof ProtectedHrHrProjectsDetailsProjectIdRoute
+  '/_protected/_talent-manager/talent-manager/projects/details/$projectId': typeof ProtectedTalentManagerTalentManagerProjectsDetailsProjectIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -362,21 +369,21 @@ export interface FileRouteTypes {
     | '/collaborator/projects'
     | '/collaborator/skills'
     | '/collaborator/training-catalog'
-    | '/hr/applications'
-    | '/hr/categories'
-    | '/hr/overview'
-    | '/hr/projects'
-    | '/hr/skill-requests'
-    | '/hr/skills'
-    | '/hr/training-catalog'
-    | '/hr/users'
+    | '/talent-manager/applications'
+    | '/talent-manager/categories'
+    | '/talent-manager/overview'
+    | '/talent-manager/projects'
+    | '/talent-manager/skill-requests'
+    | '/talent-manager/skills'
+    | '/talent-manager/training-catalog'
+    | '/talent-manager/users'
     | '/admin/'
     | '/collaborator/profiles/$collaboratorId'
     | '/collaborator/projects/applications'
-    | '/hr/profiles/$collaboratorId'
-    | '/hr/trainings/verification'
+    | '/talent-manager/profiles/$collaboratorId'
+    | '/talent-manager/trainings/verification'
     | '/collaborator/projects/detail/$projectId'
-    | '/hr/projects/details/$projectId'
+    | '/talent-manager/projects/details/$projectId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -394,21 +401,21 @@ export interface FileRouteTypes {
     | '/collaborator/projects'
     | '/collaborator/skills'
     | '/collaborator/training-catalog'
-    | '/hr/applications'
-    | '/hr/categories'
-    | '/hr/overview'
-    | '/hr/projects'
-    | '/hr/skill-requests'
-    | '/hr/skills'
-    | '/hr/training-catalog'
-    | '/hr/users'
+    | '/talent-manager/applications'
+    | '/talent-manager/categories'
+    | '/talent-manager/overview'
+    | '/talent-manager/projects'
+    | '/talent-manager/skill-requests'
+    | '/talent-manager/skills'
+    | '/talent-manager/training-catalog'
+    | '/talent-manager/users'
     | '/admin'
     | '/collaborator/profiles/$collaboratorId'
     | '/collaborator/projects/applications'
-    | '/hr/profiles/$collaboratorId'
-    | '/hr/trainings/verification'
+    | '/talent-manager/profiles/$collaboratorId'
+    | '/talent-manager/trainings/verification'
     | '/collaborator/projects/detail/$projectId'
-    | '/hr/projects/details/$projectId'
+    | '/talent-manager/projects/details/$projectId'
   id:
     | '__root__'
     | '/'
@@ -420,7 +427,7 @@ export interface FileRouteTypes {
     | '/_onboarding/onboarding'
     | '/_protected/_admin'
     | '/_protected/_collaborator'
-    | '/_protected/_hr'
+    | '/_protected/_talent-manager'
     | '/_protected/notifications'
     | '/_protected/under-construction'
     | '/_protected/_admin/admin/departments'
@@ -432,21 +439,21 @@ export interface FileRouteTypes {
     | '/_protected/_collaborator/collaborator/projects'
     | '/_protected/_collaborator/collaborator/skills'
     | '/_protected/_collaborator/collaborator/training-catalog'
-    | '/_protected/_hr/hr/applications'
-    | '/_protected/_hr/hr/categories'
-    | '/_protected/_hr/hr/overview'
-    | '/_protected/_hr/hr/projects'
-    | '/_protected/_hr/hr/skill-requests'
-    | '/_protected/_hr/hr/skills'
-    | '/_protected/_hr/hr/training-catalog'
-    | '/_protected/_hr/hr/users'
+    | '/_protected/_talent-manager/talent-manager/applications'
+    | '/_protected/_talent-manager/talent-manager/categories'
+    | '/_protected/_talent-manager/talent-manager/overview'
+    | '/_protected/_talent-manager/talent-manager/projects'
+    | '/_protected/_talent-manager/talent-manager/skill-requests'
+    | '/_protected/_talent-manager/talent-manager/skills'
+    | '/_protected/_talent-manager/talent-manager/training-catalog'
+    | '/_protected/_talent-manager/talent-manager/users'
     | '/_protected/_admin/admin/'
     | '/_protected/_collaborator/collaborator/profiles/$collaboratorId'
     | '/_protected/_collaborator/collaborator/projects/applications'
-    | '/_protected/_hr/hr/profiles/$collaboratorId'
-    | '/_protected/_hr/hr/trainings/verification'
+    | '/_protected/_talent-manager/talent-manager/profiles/$collaboratorId'
+    | '/_protected/_talent-manager/talent-manager/trainings/verification'
     | '/_protected/_collaborator/collaborator/projects/detail/$projectId'
-    | '/_protected/_hr/hr/projects/details/$projectId'
+    | '/_protected/_talent-manager/talent-manager/projects/details/$projectId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -508,11 +515,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedNotificationsRouteImport
       parentRoute: typeof ProtectedRoute
     }
-    '/_protected/_hr': {
-      id: '/_protected/_hr'
+    '/_protected/_talent-manager': {
+      id: '/_protected/_talent-manager'
       path: ''
       fullPath: '/'
-      preLoaderRoute: typeof ProtectedHrRouteImport
+      preLoaderRoute: typeof ProtectedTalentManagerRouteImport
       parentRoute: typeof ProtectedRoute
     }
     '/_protected/_collaborator': {
@@ -550,61 +557,61 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedAdminAdminIndexRouteImport
       parentRoute: typeof ProtectedAdminRoute
     }
-    '/_protected/_hr/hr/users': {
-      id: '/_protected/_hr/hr/users'
-      path: '/hr/users'
-      fullPath: '/hr/users'
-      preLoaderRoute: typeof ProtectedHrHrUsersRouteImport
-      parentRoute: typeof ProtectedHrRoute
+    '/_protected/_talent-manager/talent-manager/users': {
+      id: '/_protected/_talent-manager/talent-manager/users'
+      path: '/talent-manager/users'
+      fullPath: '/talent-manager/users'
+      preLoaderRoute: typeof ProtectedTalentManagerTalentManagerUsersRouteImport
+      parentRoute: typeof ProtectedTalentManagerRoute
     }
-    '/_protected/_hr/hr/training-catalog': {
-      id: '/_protected/_hr/hr/training-catalog'
-      path: '/hr/training-catalog'
-      fullPath: '/hr/training-catalog'
-      preLoaderRoute: typeof ProtectedHrHrTrainingCatalogRouteImport
-      parentRoute: typeof ProtectedHrRoute
+    '/_protected/_talent-manager/talent-manager/training-catalog': {
+      id: '/_protected/_talent-manager/talent-manager/training-catalog'
+      path: '/talent-manager/training-catalog'
+      fullPath: '/talent-manager/training-catalog'
+      preLoaderRoute: typeof ProtectedTalentManagerTalentManagerTrainingCatalogRouteImport
+      parentRoute: typeof ProtectedTalentManagerRoute
     }
-    '/_protected/_hr/hr/skills': {
-      id: '/_protected/_hr/hr/skills'
-      path: '/hr/skills'
-      fullPath: '/hr/skills'
-      preLoaderRoute: typeof ProtectedHrHrSkillsRouteImport
-      parentRoute: typeof ProtectedHrRoute
+    '/_protected/_talent-manager/talent-manager/skills': {
+      id: '/_protected/_talent-manager/talent-manager/skills'
+      path: '/talent-manager/skills'
+      fullPath: '/talent-manager/skills'
+      preLoaderRoute: typeof ProtectedTalentManagerTalentManagerSkillsRouteImport
+      parentRoute: typeof ProtectedTalentManagerRoute
     }
-    '/_protected/_hr/hr/skill-requests': {
-      id: '/_protected/_hr/hr/skill-requests'
-      path: '/hr/skill-requests'
-      fullPath: '/hr/skill-requests'
-      preLoaderRoute: typeof ProtectedHrHrSkillRequestsRouteImport
-      parentRoute: typeof ProtectedHrRoute
+    '/_protected/_talent-manager/talent-manager/skill-requests': {
+      id: '/_protected/_talent-manager/talent-manager/skill-requests'
+      path: '/talent-manager/skill-requests'
+      fullPath: '/talent-manager/skill-requests'
+      preLoaderRoute: typeof ProtectedTalentManagerTalentManagerSkillRequestsRouteImport
+      parentRoute: typeof ProtectedTalentManagerRoute
     }
-    '/_protected/_hr/hr/projects': {
-      id: '/_protected/_hr/hr/projects'
-      path: '/hr/projects'
-      fullPath: '/hr/projects'
-      preLoaderRoute: typeof ProtectedHrHrProjectsRouteImport
-      parentRoute: typeof ProtectedHrRoute
+    '/_protected/_talent-manager/talent-manager/projects': {
+      id: '/_protected/_talent-manager/talent-manager/projects'
+      path: '/talent-manager/projects'
+      fullPath: '/talent-manager/projects'
+      preLoaderRoute: typeof ProtectedTalentManagerTalentManagerProjectsRouteImport
+      parentRoute: typeof ProtectedTalentManagerRoute
     }
-    '/_protected/_hr/hr/overview': {
-      id: '/_protected/_hr/hr/overview'
-      path: '/hr/overview'
-      fullPath: '/hr/overview'
-      preLoaderRoute: typeof ProtectedHrHrOverviewRouteImport
-      parentRoute: typeof ProtectedHrRoute
+    '/_protected/_talent-manager/talent-manager/overview': {
+      id: '/_protected/_talent-manager/talent-manager/overview'
+      path: '/talent-manager/overview'
+      fullPath: '/talent-manager/overview'
+      preLoaderRoute: typeof ProtectedTalentManagerTalentManagerOverviewRouteImport
+      parentRoute: typeof ProtectedTalentManagerRoute
     }
-    '/_protected/_hr/hr/categories': {
-      id: '/_protected/_hr/hr/categories'
-      path: '/hr/categories'
-      fullPath: '/hr/categories'
-      preLoaderRoute: typeof ProtectedHrHrCategoriesRouteImport
-      parentRoute: typeof ProtectedHrRoute
+    '/_protected/_talent-manager/talent-manager/categories': {
+      id: '/_protected/_talent-manager/talent-manager/categories'
+      path: '/talent-manager/categories'
+      fullPath: '/talent-manager/categories'
+      preLoaderRoute: typeof ProtectedTalentManagerTalentManagerCategoriesRouteImport
+      parentRoute: typeof ProtectedTalentManagerRoute
     }
-    '/_protected/_hr/hr/applications': {
-      id: '/_protected/_hr/hr/applications'
-      path: '/hr/applications'
-      fullPath: '/hr/applications'
-      preLoaderRoute: typeof ProtectedHrHrApplicationsRouteImport
-      parentRoute: typeof ProtectedHrRoute
+    '/_protected/_talent-manager/talent-manager/applications': {
+      id: '/_protected/_talent-manager/talent-manager/applications'
+      path: '/talent-manager/applications'
+      fullPath: '/talent-manager/applications'
+      preLoaderRoute: typeof ProtectedTalentManagerTalentManagerApplicationsRouteImport
+      parentRoute: typeof ProtectedTalentManagerRoute
     }
     '/_protected/_collaborator/collaborator/training-catalog': {
       id: '/_protected/_collaborator/collaborator/training-catalog'
@@ -669,19 +676,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedAdminAdminDepartmentsRouteImport
       parentRoute: typeof ProtectedAdminRoute
     }
-    '/_protected/_hr/hr/trainings/verification': {
-      id: '/_protected/_hr/hr/trainings/verification'
-      path: '/hr/trainings/verification'
-      fullPath: '/hr/trainings/verification'
-      preLoaderRoute: typeof ProtectedHrHrTrainingsVerificationRouteImport
-      parentRoute: typeof ProtectedHrRoute
+    '/_protected/_talent-manager/talent-manager/trainings/verification': {
+      id: '/_protected/_talent-manager/talent-manager/trainings/verification'
+      path: '/talent-manager/trainings/verification'
+      fullPath: '/talent-manager/trainings/verification'
+      preLoaderRoute: typeof ProtectedTalentManagerTalentManagerTrainingsVerificationRouteImport
+      parentRoute: typeof ProtectedTalentManagerRoute
     }
-    '/_protected/_hr/hr/profiles/$collaboratorId': {
-      id: '/_protected/_hr/hr/profiles/$collaboratorId'
-      path: '/hr/profiles/$collaboratorId'
-      fullPath: '/hr/profiles/$collaboratorId'
-      preLoaderRoute: typeof ProtectedHrHrProfilesCollaboratorIdRouteImport
-      parentRoute: typeof ProtectedHrRoute
+    '/_protected/_talent-manager/talent-manager/profiles/$collaboratorId': {
+      id: '/_protected/_talent-manager/talent-manager/profiles/$collaboratorId'
+      path: '/talent-manager/profiles/$collaboratorId'
+      fullPath: '/talent-manager/profiles/$collaboratorId'
+      preLoaderRoute: typeof ProtectedTalentManagerTalentManagerProfilesCollaboratorIdRouteImport
+      parentRoute: typeof ProtectedTalentManagerRoute
     }
     '/_protected/_collaborator/collaborator/projects/applications': {
       id: '/_protected/_collaborator/collaborator/projects/applications'
@@ -697,12 +704,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedCollaboratorCollaboratorProfilesCollaboratorIdRouteImport
       parentRoute: typeof ProtectedCollaboratorRoute
     }
-    '/_protected/_hr/hr/projects/details/$projectId': {
-      id: '/_protected/_hr/hr/projects/details/$projectId'
+    '/_protected/_talent-manager/talent-manager/projects/details/$projectId': {
+      id: '/_protected/_talent-manager/talent-manager/projects/details/$projectId'
       path: '/details/$projectId'
-      fullPath: '/hr/projects/details/$projectId'
-      preLoaderRoute: typeof ProtectedHrHrProjectsDetailsProjectIdRouteImport
-      parentRoute: typeof ProtectedHrHrProjectsRoute
+      fullPath: '/talent-manager/projects/details/$projectId'
+      preLoaderRoute: typeof ProtectedTalentManagerTalentManagerProjectsDetailsProjectIdRouteImport
+      parentRoute: typeof ProtectedTalentManagerTalentManagerProjectsRoute
     }
     '/_protected/_collaborator/collaborator/projects/detail/$projectId': {
       id: '/_protected/_collaborator/collaborator/projects/detail/$projectId'
@@ -804,56 +811,67 @@ const ProtectedCollaboratorRouteWithChildren =
     ProtectedCollaboratorRouteChildren,
   )
 
-interface ProtectedHrHrProjectsRouteChildren {
-  ProtectedHrHrProjectsDetailsProjectIdRoute: typeof ProtectedHrHrProjectsDetailsProjectIdRoute
+interface ProtectedTalentManagerTalentManagerProjectsRouteChildren {
+  ProtectedTalentManagerTalentManagerProjectsDetailsProjectIdRoute: typeof ProtectedTalentManagerTalentManagerProjectsDetailsProjectIdRoute
 }
 
-const ProtectedHrHrProjectsRouteChildren: ProtectedHrHrProjectsRouteChildren = {
-  ProtectedHrHrProjectsDetailsProjectIdRoute:
-    ProtectedHrHrProjectsDetailsProjectIdRoute,
-}
+const ProtectedTalentManagerTalentManagerProjectsRouteChildren: ProtectedTalentManagerTalentManagerProjectsRouteChildren =
+  {
+    ProtectedTalentManagerTalentManagerProjectsDetailsProjectIdRoute:
+      ProtectedTalentManagerTalentManagerProjectsDetailsProjectIdRoute,
+  }
 
-const ProtectedHrHrProjectsRouteWithChildren =
-  ProtectedHrHrProjectsRoute._addFileChildren(
-    ProtectedHrHrProjectsRouteChildren,
+const ProtectedTalentManagerTalentManagerProjectsRouteWithChildren =
+  ProtectedTalentManagerTalentManagerProjectsRoute._addFileChildren(
+    ProtectedTalentManagerTalentManagerProjectsRouteChildren,
   )
 
-interface ProtectedHrRouteChildren {
-  ProtectedHrHrApplicationsRoute: typeof ProtectedHrHrApplicationsRoute
-  ProtectedHrHrCategoriesRoute: typeof ProtectedHrHrCategoriesRoute
-  ProtectedHrHrOverviewRoute: typeof ProtectedHrHrOverviewRoute
-  ProtectedHrHrProjectsRoute: typeof ProtectedHrHrProjectsRouteWithChildren
-  ProtectedHrHrSkillRequestsRoute: typeof ProtectedHrHrSkillRequestsRoute
-  ProtectedHrHrSkillsRoute: typeof ProtectedHrHrSkillsRoute
-  ProtectedHrHrTrainingCatalogRoute: typeof ProtectedHrHrTrainingCatalogRoute
-  ProtectedHrHrUsersRoute: typeof ProtectedHrHrUsersRoute
-  ProtectedHrHrProfilesCollaboratorIdRoute: typeof ProtectedHrHrProfilesCollaboratorIdRoute
-  ProtectedHrHrTrainingsVerificationRoute: typeof ProtectedHrHrTrainingsVerificationRoute
+interface ProtectedTalentManagerRouteChildren {
+  ProtectedTalentManagerTalentManagerApplicationsRoute: typeof ProtectedTalentManagerTalentManagerApplicationsRoute
+  ProtectedTalentManagerTalentManagerCategoriesRoute: typeof ProtectedTalentManagerTalentManagerCategoriesRoute
+  ProtectedTalentManagerTalentManagerOverviewRoute: typeof ProtectedTalentManagerTalentManagerOverviewRoute
+  ProtectedTalentManagerTalentManagerProjectsRoute: typeof ProtectedTalentManagerTalentManagerProjectsRouteWithChildren
+  ProtectedTalentManagerTalentManagerSkillRequestsRoute: typeof ProtectedTalentManagerTalentManagerSkillRequestsRoute
+  ProtectedTalentManagerTalentManagerSkillsRoute: typeof ProtectedTalentManagerTalentManagerSkillsRoute
+  ProtectedTalentManagerTalentManagerTrainingCatalogRoute: typeof ProtectedTalentManagerTalentManagerTrainingCatalogRoute
+  ProtectedTalentManagerTalentManagerUsersRoute: typeof ProtectedTalentManagerTalentManagerUsersRoute
+  ProtectedTalentManagerTalentManagerProfilesCollaboratorIdRoute: typeof ProtectedTalentManagerTalentManagerProfilesCollaboratorIdRoute
+  ProtectedTalentManagerTalentManagerTrainingsVerificationRoute: typeof ProtectedTalentManagerTalentManagerTrainingsVerificationRoute
 }
 
-const ProtectedHrRouteChildren: ProtectedHrRouteChildren = {
-  ProtectedHrHrApplicationsRoute: ProtectedHrHrApplicationsRoute,
-  ProtectedHrHrCategoriesRoute: ProtectedHrHrCategoriesRoute,
-  ProtectedHrHrOverviewRoute: ProtectedHrHrOverviewRoute,
-  ProtectedHrHrProjectsRoute: ProtectedHrHrProjectsRouteWithChildren,
-  ProtectedHrHrSkillRequestsRoute: ProtectedHrHrSkillRequestsRoute,
-  ProtectedHrHrSkillsRoute: ProtectedHrHrSkillsRoute,
-  ProtectedHrHrTrainingCatalogRoute: ProtectedHrHrTrainingCatalogRoute,
-  ProtectedHrHrUsersRoute: ProtectedHrHrUsersRoute,
-  ProtectedHrHrProfilesCollaboratorIdRoute:
-    ProtectedHrHrProfilesCollaboratorIdRoute,
-  ProtectedHrHrTrainingsVerificationRoute:
-    ProtectedHrHrTrainingsVerificationRoute,
-}
+const ProtectedTalentManagerRouteChildren: ProtectedTalentManagerRouteChildren =
+  {
+    ProtectedTalentManagerTalentManagerApplicationsRoute:
+      ProtectedTalentManagerTalentManagerApplicationsRoute,
+    ProtectedTalentManagerTalentManagerCategoriesRoute:
+      ProtectedTalentManagerTalentManagerCategoriesRoute,
+    ProtectedTalentManagerTalentManagerOverviewRoute:
+      ProtectedTalentManagerTalentManagerOverviewRoute,
+    ProtectedTalentManagerTalentManagerProjectsRoute:
+      ProtectedTalentManagerTalentManagerProjectsRouteWithChildren,
+    ProtectedTalentManagerTalentManagerSkillRequestsRoute:
+      ProtectedTalentManagerTalentManagerSkillRequestsRoute,
+    ProtectedTalentManagerTalentManagerSkillsRoute:
+      ProtectedTalentManagerTalentManagerSkillsRoute,
+    ProtectedTalentManagerTalentManagerTrainingCatalogRoute:
+      ProtectedTalentManagerTalentManagerTrainingCatalogRoute,
+    ProtectedTalentManagerTalentManagerUsersRoute:
+      ProtectedTalentManagerTalentManagerUsersRoute,
+    ProtectedTalentManagerTalentManagerProfilesCollaboratorIdRoute:
+      ProtectedTalentManagerTalentManagerProfilesCollaboratorIdRoute,
+    ProtectedTalentManagerTalentManagerTrainingsVerificationRoute:
+      ProtectedTalentManagerTalentManagerTrainingsVerificationRoute,
+  }
 
-const ProtectedHrRouteWithChildren = ProtectedHrRoute._addFileChildren(
-  ProtectedHrRouteChildren,
-)
+const ProtectedTalentManagerRouteWithChildren =
+  ProtectedTalentManagerRoute._addFileChildren(
+    ProtectedTalentManagerRouteChildren,
+  )
 
 interface ProtectedRouteChildren {
   ProtectedAdminRoute: typeof ProtectedAdminRouteWithChildren
   ProtectedCollaboratorRoute: typeof ProtectedCollaboratorRouteWithChildren
-  ProtectedHrRoute: typeof ProtectedHrRouteWithChildren
+  ProtectedTalentManagerRoute: typeof ProtectedTalentManagerRouteWithChildren
   ProtectedNotificationsRoute: typeof ProtectedNotificationsRoute
   ProtectedUnderConstructionRoute: typeof ProtectedUnderConstructionRoute
 }
@@ -861,7 +879,7 @@ interface ProtectedRouteChildren {
 const ProtectedRouteChildren: ProtectedRouteChildren = {
   ProtectedAdminRoute: ProtectedAdminRouteWithChildren,
   ProtectedCollaboratorRoute: ProtectedCollaboratorRouteWithChildren,
-  ProtectedHrRoute: ProtectedHrRouteWithChildren,
+  ProtectedTalentManagerRoute: ProtectedTalentManagerRouteWithChildren,
   ProtectedNotificationsRoute: ProtectedNotificationsRoute,
   ProtectedUnderConstructionRoute: ProtectedUnderConstructionRoute,
 }

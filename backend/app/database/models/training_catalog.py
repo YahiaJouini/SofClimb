@@ -27,7 +27,7 @@ if TYPE_CHECKING:
 
 
 class TrainingCatalog(Base):
-    """HR-managed training catalog item mapped to the master skill ontology."""
+    """TM-managed training catalog item mapped to the master skill ontology."""
 
     __tablename__ = "training_catalog"
 

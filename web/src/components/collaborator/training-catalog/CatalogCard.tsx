@@ -7,7 +7,7 @@ import {
   TRAINING_TYPE_LABELS,
 } from "@/config/constants"
 import type { CatalogBrowseItem } from "@/types/collaborator/training-catalog"
-import type { EnrollmentStatus } from "@/types/hr/training-catalog"
+import type { EnrollmentStatus } from "@/types/talent-manager/training-catalog"
 
 type Props = {
   item: CatalogBrowseItem

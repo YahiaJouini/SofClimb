@@ -24,7 +24,7 @@ export const Route = createFileRoute("/_onboarding/onboarding")({
         to:
           user.system_role === "COLLABORATOR"
             ? "/collaborator/overview"
-            : "/hr/overview",
+            : "/talent-manager/overview",
       })
     }
   },

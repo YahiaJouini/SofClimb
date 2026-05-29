@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict
 
 from app.database.models.enum import EnrollmentStatus, TrainingType
 from app.schemas.category import CategoryTinyOut
-from app.schemas.hr.training_catalog import TrainingCatalogSkillOut
+from app.schemas.talent_manager.training_catalog import TrainingCatalogSkillOut
 from app.schemas.attachment import AttachmentCreate, AttachmentOut
 
 
