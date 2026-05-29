@@ -80,7 +80,7 @@ class CollaboratorSkillRequestService:
             self.db,
             user_id=user_id,
             title="Skill request submitted",
-            message=f"You requested a new skill: “{name}”. HR will review it.",
+            message=f"You requested a new skill: “{name}”. Talent Manager will review it.",
             notif_type=NotificationType.ACTION_REQUIRED,
             reference_url=NotificationPaths.SKILLS,
         )

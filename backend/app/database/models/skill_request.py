@@ -1,6 +1,6 @@
 """
 SkillRequest model — queue for collaborator-submitted skills that could not
-be mapped to the HR master list. HR reviews and either approves (creating
+be mapped to the Talent Manager master list. Talent Manager reviews and either approves (creating
 a new Skill entry) or rejects.
 """
 

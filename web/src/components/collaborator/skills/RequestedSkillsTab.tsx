@@ -162,7 +162,7 @@ export function RequestedSkillsTab({
               Requested skills queue
             </p>
             <p className="text-muted-foreground max-w-xl text-xs leading-relaxed sm:text-sm">
-              Submit names that are missing from the registry. HR reviews each row;
+              Submit names that are missing from the registry. Talent Manager reviews each row;
               if approved, the skill is created and linked to your profile.
             </p>
           </div>
@@ -242,7 +242,7 @@ export function RequestedSkillsTab({
                 <p className="text-muted-foreground mx-auto max-w-sm text-xs leading-relaxed">
                   {search || requestStatus
                     ? "Try clearing search or status filters."
-                    : 'When a capability is not in the library, use "Request skill" and describe it clearly for HR.'}
+                    : 'When a capability is not in the library, use "Request skill" and describe it clearly for the Talent Manager.'}
                 </p>
               </div>
             </div>
@@ -270,7 +270,7 @@ export function RequestedSkillsTab({
           setDialogOpen(open)
         }}
         title="Request a skill"
-        description="Describe the skill as you would like it to appear after HR approval. Names that already exist in the registry cannot be requested again."
+        description="Describe the skill as you would like it to appear after Talent Manager approval. Names that already exist in the registry cannot be requested again."
         className="max-w-md"
         footer={
           <DialogFormActions

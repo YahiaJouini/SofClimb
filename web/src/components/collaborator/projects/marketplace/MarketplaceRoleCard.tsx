@@ -425,7 +425,7 @@ export function MarketplaceRoleCard({
         onOpenChange={setShowConfirm}
         resourceName="Application"
         title="Apply to this role?"
-        description={`You're about to apply for "${role.title}". This will notify the project's HR manager for review.`}
+        description={`You're about to apply for "${role.title}". This will notify the project's Talent Manager for review.`}
         confirmText="Submit Application"
         successMessage="Application submitted"
         onConfirm={() => onApply(role.id)}

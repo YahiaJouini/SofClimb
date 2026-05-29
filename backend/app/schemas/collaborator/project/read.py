@@ -6,7 +6,7 @@ from datetime import date, datetime
 from pydantic import BaseModel, ConfigDict
 
 from app.database.models.enum import ApplicationStatus, ProjectStatus
-from app.schemas.hr.collaborator import CollaboratorTinyOut
+from app.schemas.talent_manager.collaborator import CollaboratorTinyOut
 from app.schemas.skill import SkillTinyOut
 from app.database.models.enum import SystemRole
 
@@ -86,7 +86,7 @@ class MarketplaceProjectDetailOut(BaseModel):
 
 
 class ReviewerOut(BaseModel):
-    """Tiny summary of the HR manager who reviewed the application."""
+    """Tiny summary of the Talent Manager who reviewed the application."""
     id: uuid.UUID
     first_name: str | None
     last_name: str | None

@@ -17,8 +17,8 @@ const chartConfig: ChartConfig = {
     label: "Collaborators",
     color: "var(--color-chart-1)",
   },
-  HR: {
-    label: "HR",
+  TALENT_MANAGER: {
+    label: "Talent Manager",
     color: "var(--color-chart-2)",
   },
   ADMIN: {
@@ -42,7 +42,7 @@ export function UsersByRoleChart({ data }: UsersByRoleChartProps) {
     >
       <ChartContainer
         config={chartConfig}
-        className="mx-auto aspect-square min-h-[200px] max-h-62.5"
+        className="mx-auto aspect-square max-h-62.5 min-h-[200px]"
       >
         <PieChart>
           <ChartTooltip content={<ChartTooltipContent />} />

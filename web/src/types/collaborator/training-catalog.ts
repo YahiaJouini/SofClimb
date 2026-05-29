@@ -5,7 +5,7 @@ import type {
   EnrollmentStatus,
   TrainingCatalogSkill,
   TrainingType,
-} from "../hr/training-catalog"
+} from "../talent-manager/training-catalog"
 
 export type CatalogBrowseItem = {
   id: UUID

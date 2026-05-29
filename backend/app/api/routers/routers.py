@@ -7,7 +7,7 @@ from .uploads import router as upload_router
 from .users import router as user_router
 from .collaborator import router as collaborator_router
 from .admin import router as admin_router
-from .hr import router as hr_router
+from .talent_manager import router as talent_manager_router
 from .categories import router as category_router
 from .skills import router as skill_router
 from .notifications import router as notifications_router, ws_router as notifications_ws_router
@@ -39,4 +39,4 @@ general_auth_router.include_router(
 api_router.include_router(general_auth_router)
 api_router.include_router(collaborator_router)
 api_router.include_router(admin_router)
-api_router.include_router(hr_router)
+api_router.include_router(talent_manager_router)

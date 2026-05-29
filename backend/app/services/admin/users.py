@@ -13,7 +13,7 @@ from sqlalchemy.orm import selectinload
 
 from app.database.models.department import Department
 from app.database.models.enum import NotificationType, SystemRole
-from app.database.models.hr import HR
+from app.database.models.talent_manager import TalentManager
 from app.database.models.position import Position
 from app.database.models.user import User
 from app.schemas.admin.users import (
@@ -461,8 +461,8 @@ class AdminUserService:
         if user.system_role == SystemRole.COLLABORATOR:
             from app.database.models.collaborator import Collaborator
             session.add(Collaborator(id=user.id))
-        elif user.system_role == SystemRole.HR:
-            session.add(HR(id=user.id))
+        elif user.system_role == SystemRole.TALENT_MANAGER:
+            session.add(TalentManager(id=user.id))
 
     async def _validate_department(self, department_id: int) -> None:
         result = await self.db.execute(

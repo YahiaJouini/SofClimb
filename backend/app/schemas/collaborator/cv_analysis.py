@@ -249,7 +249,7 @@ class CVRawExtraction(BaseModel):
 
 
 class MappedSkill(BaseModel):
-    """A skill successfully matched to the HR master list."""
+    """A skill successfully matched to the Talent Manager master list."""
 
     skill_id: int
     skill_name: str  # canonical name from skills table

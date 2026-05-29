@@ -2,20 +2,20 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database.models.user import User
 from app.database.models.department import Department
 from app.database.models.position import Position
-from app.database.models.hr import HR
+from app.database.models.talent_manager import TalentManager
 from app.database.models.collaborator import Collaborator
 from app.database.models.contact_info import ContactInformation
 from app.database.models.enum import SystemRole, MobilityStatus
 from seeders.constants import (
     ADMIN_ID,
-    HR_ID,
+    TALENT_MANAGER_ID,
     COLLAB_KARIM_ID,
     COLLAB_INES_ID,
     COLLAB_YOUSSEF_ID,
     AVATAR_KARIM,
     AVATAR_INES,
     AVATAR_YOUSSEF,
-    AVATAR_HR,
+    AVATAR_TALENT_MANAGER,
     AVATAR_ADMIN,
     COLLAB_ONBOARD,
 )
@@ -70,12 +70,12 @@ async def seed_users(session: AsyncSession):
             "job_position_id": pos_map["System Administrator"],
         },
         {
-            "id": HR_ID,
+            "id": TALENT_MANAGER_ID,
             "first_name": "Myriam",
             "last_name": "Kallel",
-            "email": "hr@sofrecom.com",
-            "system_role": SystemRole.HR,
-            "image_url": AVATAR_HR,
+            "email": "talent.manager@sofrecom.com",
+            "system_role": SystemRole.TALENT_MANAGER,
+            "image_url": AVATAR_TALENT_MANAGER,
             "is_onboarded": True,
             "department_id": dept_map["Talent Mobility & Career Development"],
             "job_position_id": pos_map["HR Business Partner"],
@@ -133,9 +133,9 @@ async def seed_users(session: AsyncSession):
 
     # ── 4. Role-specific records ─────────────────────────────────────────
 
-    # HR Profile (no more department column — it lives on users now)
-    hr_profile = HR(id=HR_ID)
-    session.add(hr_profile)
+    # Talent Manager Profile (no more department column — it lives on users now)
+    tm_profile = TalentManager(id=TALENT_MANAGER_ID)
+    session.add(tm_profile)
 
     # Collaborator Profiles
     # Karim: full-time 40h, Ines: full-time 40h, Youssef: part-time 32h

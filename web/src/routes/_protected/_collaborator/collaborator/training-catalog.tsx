@@ -18,7 +18,7 @@ import {
 import { CatalogBrowseContent } from "@/components/collaborator/training-catalog/CatalogBrowseContent"
 import { MyEnrollmentsContent } from "@/components/collaborator/training-catalog/MyEnrollmentsContent"
 import { SubmitCompletionDialog } from "@/components/collaborator/training-catalog/SubmitCompletionDialog"
-import { AttachmentsViewerDialog } from "@/components/hr/verifications/AttachmentsViewerDialog"
+import { AttachmentsViewerDialog } from "@/components/talent-manager/verifications/AttachmentsViewerDialog"
 
 import {
   useCancelEnrollment,

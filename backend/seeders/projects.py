@@ -20,7 +20,7 @@ from seeders.constants import (
     COLLAB_KARIM_ID,
     COLLAB_INES_ID,
     COLLAB_YOUSSEF_ID,
-    HR_ID,
+    TALENT_MANAGER_ID,
 )
 from datetime import date
 
@@ -41,7 +41,7 @@ async def seed_projects(session: AsyncSession, skill_map: dict[str, int]):
         start_date=date(2025, 6, 1),
         status=ProjectStatus.ACTIVE,
         lead_id=COLLAB_INES_ID,
-        created_by_id=HR_ID,
+        created_by_id=TALENT_MANAGER_ID,
     )
     session.add(greenconnect)
     await session.flush()
@@ -72,7 +72,7 @@ async def seed_projects(session: AsyncSession, skill_map: dict[str, int]):
     youssef_k8s_assignment = ProjectAssignment(
         collaborator_id=COLLAB_YOUSSEF_ID,
         project_role_id=k8s_role.id,
-        assigned_by_id=HR_ID,
+        assigned_by_id=TALENT_MANAGER_ID,
     )
     session.add(youssef_k8s_assignment)
 
@@ -103,7 +103,7 @@ async def seed_projects(session: AsyncSession, skill_map: dict[str, int]):
     ines_devops_assignment = ProjectAssignment(
         collaborator_id=COLLAB_INES_ID,
         project_role_id=devops_role.id,
-        assigned_by_id=HR_ID,
+        assigned_by_id=TALENT_MANAGER_ID,
     )
     session.add(ines_devops_assignment)
 
@@ -119,7 +119,7 @@ async def seed_projects(session: AsyncSession, skill_map: dict[str, int]):
         start_date=date(2025, 8, 1),
         status=ProjectStatus.ACTIVE,
         lead_id=COLLAB_KARIM_ID,
-        created_by_id=HR_ID,
+        created_by_id=TALENT_MANAGER_ID,
     )
     session.add(aiflow)
     await session.flush()
@@ -181,7 +181,7 @@ async def seed_projects(session: AsyncSession, skill_map: dict[str, int]):
         end_date=date(2026, 3, 31),
         status=ProjectStatus.ACTIVE,
         lead_id=COLLAB_INES_ID,
-        created_by_id=HR_ID,
+        created_by_id=TALENT_MANAGER_ID,
     )
     session.add(datapipe)
     await session.flush()
@@ -220,7 +220,7 @@ async def seed_projects(session: AsyncSession, skill_map: dict[str, int]):
     karim_assignment = ProjectAssignment(
         collaborator_id=COLLAB_KARIM_ID,
         project_role_id=pipeline_role.id,
-        assigned_by_id=HR_ID,
+        assigned_by_id=TALENT_MANAGER_ID,
     )
     session.add(karim_assignment)
 

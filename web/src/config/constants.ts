@@ -3,10 +3,10 @@ import type { SystemRole } from "@/types/user"
 import type {
   TrainingType,
   EnrollmentStatus,
-} from "@/types/hr/training-catalog"
+} from "@/types/talent-manager/training-catalog"
 
 export const SYSTEM_ROLES: Record<SystemRole, string> = {
-  HR: "Human Resources",
+  TALENT_MANAGER: "Talent Manager",
   ADMIN: "Super Admin",
   COLLABORATOR: "Collaborator",
 }
@@ -113,4 +113,3 @@ export const SKILL_ORIGINS = {
   REQUESTED: "REQUESTED",
   TRAINING_COMPLETION: "TRAINING_COMPLETION",
 } as const
-

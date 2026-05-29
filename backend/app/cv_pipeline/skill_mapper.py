@@ -1,7 +1,7 @@
 """
 Semantic Bipartite Skill Mapper.
 
-Cross-references AI-extracted skill strings against the HR master ``skills``
+Cross-references AI-extracted skill strings against the Talent Manager master ``skills``
 table using a two-pass strategy:
 
 Pass 1 — Trigram similarity (``pg_trgm``)
@@ -284,7 +284,7 @@ async def map_skills(
         logger.warning(
             "map_skills.safety_valve_triggered | unmatched=%d exceeds max=%d — "
             "bypassing LLM fuzzy pass; %d skills returned as unmapped_skills "
-            "and routed to the HR skill-request approval queue via the frontend",
+            "and routed to the Talent Manager skill-request approval queue via the frontend",
             len(remaining), _MAX_LLM_MATCH_SKILLS, len(remaining),
         )
         all_matched = trigram_matched

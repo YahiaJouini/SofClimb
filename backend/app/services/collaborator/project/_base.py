@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.models.collaborator import Collaborator
 from app.database.models.project import ProjectRole
-from app.schemas.hr.collaborator import CollaboratorTinyOut
+from app.schemas.talent_manager.collaborator import CollaboratorTinyOut
 
 
 class CollaboratorProjectBaseService:

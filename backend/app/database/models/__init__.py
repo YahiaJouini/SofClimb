@@ -12,7 +12,7 @@ from .education import Education
 from .training import Training
 from .certification import Certification
 from .otp import OTP
-from .hr import HR
+from .talent_manager import TalentManager
 from .training_catalog import TrainingCatalog, TrainingCatalogSkill
 from .training_enrollment import TrainingEnrollment
 from .notification import Notification
@@ -40,7 +40,7 @@ __all__ = [
     "Training",
     "Certification",
     "OTP",
-    "HR",
+    "TalentManager",
     "TrainingCatalog",
     "TrainingCatalogSkill",
     "TrainingEnrollment",
