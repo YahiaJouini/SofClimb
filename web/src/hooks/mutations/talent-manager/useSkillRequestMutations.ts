@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import {
   approveSkillRequest,
   bulkDeclineSkillRequests,
+  declineSkillRequest,
   tmSkillRequestKeys,
 } from "@/api/talent-manager/skill-request"
 import { tmSkillKeys } from "@/api/talent-manager/skill"
@@ -34,6 +35,22 @@ export const useBulkDeclineSkillRequests = () => {
   return useMutation({
     mutationFn: (payload: SkillRequestBulkDeclinePayload) =>
       bulkDeclineSkillRequests(payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: tmSkillRequestKeys.all })
+    },
+  })
+}
+
+export const useDeclineSkillRequest = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({
+      requestId,
+      reason,
+    }: {
+      requestId: number
+      reason: string | null
+    }) => declineSkillRequest(requestId, reason),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: tmSkillRequestKeys.all })
     },

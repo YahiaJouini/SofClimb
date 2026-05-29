@@ -28,6 +28,7 @@ import { useTMSkillRequests } from "@/hooks/query/talent-manager/useTMSkillReque
 import {
   useApproveSkillRequest,
   useBulkDeclineSkillRequests,
+  useDeclineSkillRequest,
 } from "@/hooks/mutations/talent-manager/useSkillRequestMutations"
 import { getApiErrorMessage } from "@/lib/api-error"
 import type { TMSkillRequestFiltersType } from "@/schema/filters"
@@ -59,15 +60,24 @@ export function SkillRequestsContent({
     useApproveSkillRequest()
   const { mutateAsync: bulkDecline, isPending: isDeclining } =
     useBulkDeclineSkillRequests()
+  const { mutateAsync: declineSingle, isPending: isSingleDeclining } =
+    useDeclineSkillRequest()
 
   const [approveRow, setApproveRow] = useState<TMSkillRequestRow | null>(null)
   const [declineOpen, setDeclineOpen] = useState(false)
   const [declineReason, setDeclineReason] = useState("")
   const [selectedIds, setSelectedIds] = useState<number[]>([])
   const [tableResetKey, setTableResetKey] = useState(0)
+  const [singleDeclineRow, setSingleDeclineRow] =
+    useState<TMSkillRequestRow | null>(null)
+  const [singleDeclineReason, setSingleDeclineReason] = useState("")
 
   const columns = useMemo(
-    () => getSkillRequestColumns((row) => setApproveRow(row)),
+    () =>
+      getSkillRequestColumns(
+        (row) => setApproveRow(row),
+        (row) => setSingleDeclineRow(row),
+      ),
     [],
   )
 
@@ -84,6 +94,22 @@ export function SkillRequestsContent({
       setDeclineReason("")
       setSelectedIds([])
       setTableResetKey((k) => k + 1)
+    } catch (err: unknown) {
+      toast.error(getApiErrorMessage(err, "Decline failed."), { id: toastId })
+    }
+  }
+
+  const handleSingleDecline = async () => {
+    if (!singleDeclineRow) return
+    const toastId = toast.loading("Declining request…")
+    try {
+      await declineSingle({
+        requestId: singleDeclineRow.id,
+        reason: singleDeclineReason.trim() || null,
+      })
+      toast.success("Request declined.", { id: toastId })
+      setSingleDeclineRow(null)
+      setSingleDeclineReason("")
     } catch (err: unknown) {
       toast.error(getApiErrorMessage(err, "Decline failed."), { id: toastId })
     }
@@ -246,7 +272,63 @@ export function SkillRequestsContent({
             value={declineReason}
             onChange={(e) => setDeclineReason(e.target.value)}
             placeholder="Explain why these requests are declined…"
-            className="bg-input rounded-md p-3 min-h-25"
+            className="bg-input min-h-25 rounded-md p-3"
+          />
+        </div>
+      </BaseDialog>
+
+      <BaseDialog
+        open={singleDeclineRow !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setSingleDeclineRow(null)
+            setSingleDeclineReason("")
+          }
+        }}
+        title="Decline request"
+        description={`Decline "${singleDeclineRow?.skill_name ?? ""}" request?`}
+        className="max-w-md"
+        footer={
+          <div className="flex w-full justify-end gap-2 px-6 py-4">
+            <Button
+              type="button"
+              variant="outline"
+              className="gap-2"
+              onClick={() => {
+                setSingleDeclineRow(null)
+                setSingleDeclineReason("")
+              }}
+            >
+              <CloseCircle size={18} variant="Linear" color="currentColor" />
+              Cancel
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              className="gap-2"
+              disabled={isSingleDeclining}
+              onClick={handleSingleDecline}
+            >
+              <SmsTracking size={18} variant="Bold" color="currentColor" />
+              Decline
+            </Button>
+          </div>
+        }
+      >
+        <div className="flex flex-col gap-2">
+          <Label
+            htmlFor="single-decline-reason"
+            className="text-foreground flex items-center gap-2 text-sm font-medium"
+          >
+            <DocumentText size={16} variant="Bold" color="currentColor" />
+            Rejection reason (optional)
+          </Label>
+          <Textarea
+            id="single-decline-reason"
+            value={singleDeclineReason}
+            onChange={(e) => setSingleDeclineReason(e.target.value)}
+            placeholder="Explain why this request is declined…"
+            className="bg-input min-h-25 rounded-md p-3"
           />
         </div>
       </BaseDialog>
