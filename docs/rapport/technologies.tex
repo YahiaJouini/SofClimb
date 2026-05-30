@@ -1,0 +1,485 @@
+% ============================================================
+%  INVENTAIRE TECHNOLOGIQUE — SofClimb   (document autonome)
+%  Compiler avec : tectonic technologies.tex
+% ============================================================
+\documentclass[11pt, a4paper]{article}
+
+% ── Encodage & langue ────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+% ── Mise en page ─────────────────────────────────────────────
+\usepackage[top=2.5cm, bottom=2.5cm, left=2cm, right=2cm]{geometry}
+\usepackage{setspace}
+
+% ── Typographie ──────────────────────────────────────────────
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{textcomp}
+
+% ── Graphiques & couleurs ────────────────────────────────────
+\usepackage{graphicx}
+\usepackage[table,xcdraw]{xcolor}
+\definecolor{orangeColor}{RGB}{255, 102, 0}
+\definecolor{darkGray}{RGB}{50, 50, 50}
+\definecolor{lightGray}{RGB}{245, 245, 245}
+\definecolor{rowGray}{RGB}{250, 250, 250}
+
+% ── Tableaux ─────────────────────────────────────────────────
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\setlength{\arrayrulewidth}{0.5pt}
+\arrayrulecolor{darkGray!30}
+
+% ── En-têtes & pieds de page ─────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{darkGray}{SofClimb\,---\,Inventaire Technologique}}
+\fancyhead[R]{\small\textcolor{darkGray}{Sofrecom Tunisie / Groupe Orange}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\color{orangeColor}\hrule width\headwidth height\headrulewidth}
+
+% ── Liens ────────────────────────────────────────────────────
+\usepackage[hidelinks]{hyperref}
+
+% ── Macro : ligne de catégorie ───────────────────────────────
+% Usage : \techheader{Nom de la catégorie}
+\newcommand{\techheader}[1]{%
+  \multicolumn{2}{|>{\columncolor{orangeColor}}c|}{%
+    \rule{0pt}{22pt}%
+    \textcolor{white}{\textbf{\large\strut #1}}%
+    \rule[-8pt]{0pt}{8pt}%
+  }\\\arrayrulecolor{orangeColor}\hline\arrayrulecolor{darkGray!30}%
+}
+
+% ── Macro : ligne de technologie ─────────────────────────────
+% Usage : \techrow{chemin/logo.png}{Nom}{Description}
+\newcommand{\techrow}[3]{%
+  \includegraphics[width=1.8cm,height=1.8cm,keepaspectratio]{#1}%
+  &%
+  \textbf{#2}\par\vspace{2pt}{\small #3}%
+  \\\hline%
+}
+
+\begin{document}
+
+% ── Titre ────────────────────────────────────────────────────
+\begin{center}
+  {\color{orangeColor}\rule{\linewidth}{3pt}}\\[10pt]
+  {\LARGE\bfseries\color{darkGray} Inventaire Technologique}\\[5pt]
+  {\normalsize\color{darkGray}%
+    \textbf{SofClimb}\enspace\textbullet\enspace
+    Sofrecom Tunisie\enspace\textbullet\enspace
+    Groupe Orange}\\[10pt]
+  {\color{orangeColor}\rule{\linewidth}{1pt}}
+\end{center}
+
+\vspace{8pt}
+\noindent
+Le développement de SofClimb mobilise un ensemble cohérent de technologies
+modernes, sélectionnées selon des critères de maturité, de performance et
+d'adéquation aux contraintes architecturales du projet. Le tableau ci-dessous
+présente l'inventaire complet, organisé par domaine fonctionnel.
+\vspace{8pt}
+
+% ── Table principale ─────────────────────────────────────────
+\renewcommand{\arraystretch}{1.6}
+\setlength{\extrarowheight}{4pt}
+
+\begin{longtable}{|>{\centering\arraybackslash}m{3cm}|>{\arraybackslash}m{13cm}|}
+
+  \hline
+
+  % ─────────────────────────────────────────────────────────
+  \techheader{Front-end}
+  % ─────────────────────────────────────────────────────────
+
+  \techrow
+    {figures/technologies/react.png}
+    {React 19}
+    {Bibliothèque JavaScript open source développée par Meta, dédiée à la
+     construction d'interfaces utilisateur fondées sur un modèle de composants
+     réutilisables. La version~19 introduit les Server Components et les
+     transitions asynchrones, réduisant la complexité de gestion d'état
+     et améliorant les performances de rendu des applications interactives.}
+
+  \techrow
+    {figures/technologies/typescript.png}
+    {TypeScript}
+    {Sur-ensemble typé de JavaScript développé par Microsoft, ajoutant un
+     système de types statiques qui détecte les erreurs à la compilation
+     plutôt qu'à l'exécution. Son intégration native dans les IDE améliore
+     la productivité des développeurs et garantit la maintenabilité du code
+     à grande échelle dans une architecture multi-modules.}
+
+  \techrow
+    {figures/technologies/vitejs.png}
+    {Vite}
+    {Outil de build et serveur de développement exploitant les modules ES
+     natifs du navigateur pour un démarrage quasi-instantané et un
+     remplacement de modules à chaud (HMR) sans rechargement complet de la
+     page. Vite génère également des bundles de production optimisés
+     via Rollup avec découpage de code automatique.}
+
+  \techrow
+    {figures/technologies/tanstack.png}
+    {TanStack Router \& TanStack Query}
+    {TanStack Router est un routeur client entièrement type-safe intégrant
+     la gestion du cache d'URL et la validation des paramètres de route.
+     TanStack Query assure la synchronisation de l'état serveur avec le
+     cache client, éliminant les requêtes redondantes et gérant
+     automatiquement les données périmées selon une politique de
+     \textit{stale-time} configurable.}
+
+  \techrow
+    {figures/technologies/tailwindcss.png}
+    {Tailwind CSS v4}
+    {Framework CSS utilitaire qui génère à la compilation uniquement les
+     classes effectivement utilisées, produisant un fichier CSS minimal.
+     Tailwind CSS impose un système de design tokens cohérent éliminant
+     les valeurs arbitraires et garantissant une cohérence visuelle stricte
+     à l'échelle du projet, conforme aux standards Orange Group.}
+
+  \techrow
+    {figures/technologies/shadcn.png}
+    {shadcn/ui}
+    {Bibliothèque de composants UI open source construite sur Radix UI et
+     Tailwind CSS, distribuée par copier-coller de code source plutôt que
+     par installation de package. Cette approche offre un contrôle total
+     sur le style et le comportement de chaque composant, garantissant une
+     intégration parfaite avec le système de design tokens de SofClimb.}
+
+  \techrow
+    {figures/technologies/zustand.png}
+    {Zustand}
+    {Bibliothèque de gestion d'état global pour React, légère et sans
+     boilerplate, fondée sur un modèle de stores immuables basés sur des
+     hooks natifs. Zustand est utilisé dans SofClimb pour partager l'état
+     de l'utilisateur authentifié et les préférences de navigation entre
+     les composants distants de l'arborescence applicative.}
+
+  \techrow
+    {figures/technologies/zod.png}
+    {Zod}
+    {Bibliothèque TypeScript de validation de schémas en temps d'exécution,
+     permettant de définir la forme attendue des données et d'inférer
+     automatiquement les types TypeScript correspondants. Couplée à React
+     Hook Form via son résolveur officiel, Zod sécurise chaque formulaire
+     de SofClimb contre les données malformées côté client.}
+
+  % ─────────────────────────────────────────────────────────
+  \techheader{Back-end \& API}
+  % ─────────────────────────────────────────────────────────
+
+  \techrow
+    {figures/technologies/python.png}
+    {Python 3.14}
+    {Langage de programmation interprété de haut niveau privilégié pour
+     sa lisibilité et la richesse de son écosystème scientifique et web.
+     Python~3.14, avec ses améliorations du typage structurel et de
+     l'interpréteur, constitue la base d'exécution du backend et du
+     pipeline d'intelligence artificielle de SofClimb.}
+
+  \techrow
+    {figures/technologies/fastapi.png}
+    {FastAPI}
+    {Framework web Python asynchrone haute performance fondé sur les
+     annotations de types PEP~484 et le standard ASGI. FastAPI génère
+     automatiquement la documentation OpenAPI interactive, délègue la
+     validation des requêtes à Pydantic et supporte nativement la
+     programmation asynchrone, garantissant des temps de réponse optimaux
+     sous charge concurrente.}
+
+  \techrow
+    {figures/technologies/sqlalchemy.png}
+    {SQLAlchemy 2.0 \& Alembic}
+    {SQLAlchemy est l'ORM Python de référence offrant une abstraction
+     complète du moteur relationnel avec support du paradigme async/await.
+     Alembic, son outil de migration associé, assure la gestion versionnée
+     et réversible du schéma de base de données par des scripts de
+     migration déclaratifs et reproductibles entre environnements.}
+
+  \techrow
+    {figures/technologies/pydantic.png}
+    {Pydantic v2}
+    {Bibliothèque Python de validation et de sérialisation de données
+     fondée sur les annotations de types. La version~2, réécrite en Rust,
+     décuple les performances de validation par rapport à la version
+     précédente. Elle constitue la couche de contrat entre l'API et les
+     données métier, garantissant l'intégrité stricte de chaque échange
+     dans l'architecture de SofClimb.}
+
+  % ─────────────────────────────────────────────────────────
+  \techheader{Intelligence Artificielle}
+  % ─────────────────────────────────────────────────────────
+
+  \techrow
+    {figures/technologies/pydantic_ai.png}
+    {Pydantic AI}
+    {Framework d'orchestration d'agents IA développé par l'équipe Pydantic,
+     permettant la construction de pipelines LLM typés, testables et
+     observables. Intégré au backend de SofClimb, il pilote l'extraction
+     structurée de compétences depuis les CV au format PDF, en garantissant
+     la conformité des sorties au schéma Pydantic du profil collaborateur.}
+
+  \techrow
+    {figures/technologies/openrouter.png}
+    {OpenRouter}
+    {Plateforme d'agrégation de modèles de langage (LLM) offrant un accès
+     unifié à des dizaines de modèles via une API compatible OpenAI.
+     SofClimb l'utilise via Pydantic AI pour router les requêtes
+     d'extraction de compétences vers les modèles les plus adaptés, sans
+     dépendance rigide envers un fournisseur unique.}
+
+  % ─────────────────────────────────────────────────────────
+  \techheader{Base de données}
+  % ─────────────────────────────────────────────────────────
+
+  \techrow
+    {figures/technologies/postgresql.png}
+    {PostgreSQL}
+    {Système de gestion de bases de données relationnelles open source
+     réputé pour sa conformité ACID stricte, son extensibilité par
+     extensions natives et ses performances sur les charges de travail
+     complexes. PostgreSQL constitue le référentiel de persistance central
+     de SofClimb, gérant le référentiel de compétences, les profils
+     collaborateurs, les projets et les décisions de staffing.}
+
+  % ─────────────────────────────────────────────────────────
+  \techheader{Infrastructure \& D\'{e}ploiement}
+  % ─────────────────────────────────────────────────────────
+
+  \techrow
+    {figures/technologies/docker.png}
+    {Docker \& Docker Compose}
+    {Docker est la plateforme de conteneurisation permettant l'empaquetage
+     d'une application et de ses dépendances dans une unité isolée et
+     reproductible entre environnements. Docker Compose orchestre les
+     services multi-conteneurs (API backend, base de données PostgreSQL)
+     en définissant leurs relations et configurations réseau dans un
+     fichier YAML déclaratif.}
+
+  % ─────────────────────────────────────────────────────────
+  \techheader{Outils de d\'{e}veloppement}
+  % ─────────────────────────────────────────────────────────
+
+  \techrow
+    {figures/technologies/bun.png}
+    {Bun}
+    {Environnement d'exécution JavaScript/TypeScript ultra-performant
+     intégrant nativement un gestionnaire de paquets, un bundler et un
+     runner de tests. Bun remplace Node.js et npm dans la chaîne de
+     développement frontend, réduisant significativement les temps
+     d'installation des dépendances et d'exécution des scripts de build
+     grâce à son implémentation native en Zig.}
+
+  \techrow
+    {figures/technologies/github.png}
+    {Git \& GitHub}
+    {Git est le système de contrôle de version distribué assurant le suivi
+     granulaire des modifications du code source et la gestion des branches
+     de développement. GitHub héberge le dépôt distant du projet et
+     centralise la revue de code, la gestion des issues et l'historique
+     complet des décisions d'implémentation de SofClimb.}
+
+  \techrow
+    {figures/technologies/ruff.png}
+    {Ruff}
+    {Linter et formateur de code Python développé par Astral, réécrit en
+     Rust pour des performances d'analyse statique jusqu'à cent fois
+     supérieures à ses équivalents historiques (Flake8, Black). Ruff
+     unifie la détection d'erreurs de style, la correction automatique
+     et le formatage du code backend en un seul outil configurable via
+     \texttt{pyproject.toml}.}
+
+\end{longtable}
+
+\end{document}
+
+  \hline
+
+  % ─────────────────────────────────────────────────────────
+  \techheader{Front-end}
+  % ─────────────────────────────────────────────────────────
+
+  \techrow
+    {figures/technologies/react.png}
+    {React 19}
+    {Bibliothèque JavaScript open source développée par Meta, dédiée à la
+     construction d'interfaces utilisateur fondées sur un modèle de composants
+     réutilisables. La version~19 introduit les Server Components et les
+     transitions asynchrones, réduisant la complexité de gestion d'état
+     et améliorant les performances de rendu des applications interactives.}
+
+  \techrow
+    {figures/technologies/typescript.png}
+    {TypeScript}
+    {Sur-ensemble typé de JavaScript développé par Microsoft, ajoutant un
+     système de types statiques qui détecte les erreurs à la compilation
+     plutôt qu'à l'exécution. Son intégration native dans les IDE améliore
+     la productivité des développeurs et garantit la maintenabilité du code
+     à grande échelle dans une architecture multi-modules.}
+
+  \techrow
+    {figures/technologies/vitejs.png}
+    {Vite}
+    {Outil de build et serveur de développement exploitant les modules ES
+     natifs du navigateur pour un démarrage quasi-instantané et un
+     remplacement de modules à chaud (HMR) sans rechargement complet de la
+     page. Vite génère également des bundles de production optimisés
+     via Rollup avec découpage de code automatique.}
+
+  \techrow
+    {figures/technologies/tanstack.png}
+    {TanStack Router \& TanStack Query}
+    {TanStack Router est un routeur client entièrement type-safe intégrant
+     la gestion du cache d'URL et la validation des paramètres de route.
+     TanStack Query assure la synchronisation de l'état serveur avec le
+     cache client, éliminant les requêtes redondantes et gérant
+     automatiquement les données périmées selon une politique de
+     \textit{stale-time} configurable.}
+
+  \techrow
+    {figures/technologies/tailwindcss.png}
+    {Tailwind CSS v4}
+    {Framework CSS utilitaire qui génère à la compilation uniquement les
+     classes effectivement utilisées, produisant un fichier CSS minimal.
+     Tailwind impose un système de design tokens cohérent éliminant les
+     valeurs arbitraires et garantissant une cohérence visuelle stricte
+     à l'échelle du projet, conforme aux standards Orange Group.}
+
+  % ─────────────────────────────────────────────────────────
+  \techheader{Back-end \& API}
+  % ─────────────────────────────────────────────────────────
+
+  \techrow
+    {figures/technologies/python.png}
+    {Python 3.14}
+    {Langage de programmation interprété de haut niveau privilégié pour
+     sa lisibilité et la richesse de son écosystème scientifique et web.
+     Python~3.14, avec ses améliorations du typage structurel et de
+     l'interpréteur, constitue la base d'exécution du backend et du
+     pipeline d'intelligence artificielle de SofClimb.}
+
+  \techrow
+    {figures/technologies/fastapi.png}
+    {FastAPI}
+    {Framework web Python asynchrone haute performance fondé sur les
+     annotations de types PEP~484 et le standard ASGI. FastAPI génère
+     automatiquement la documentation OpenAPI interactive, délègue la
+     validation des requêtes à Pydantic et supporte nativement la
+     programmation asynchrone, garantissant des temps de réponse optimaux
+     sous charge concurrente.}
+
+  \techrow
+    {figures/technologies/sqlalchemy.png}
+    {SQLAlchemy 2.0 \& Alembic}
+    {SQLAlchemy est l'ORM Python de référence offrant une abstraction
+     complète du moteur relationnel avec support du paradigme async/await.
+     Alembic, son outil de migration associé, assure la gestion versionnée
+     et réversible du schéma de base de données par des scripts de
+     migration déclaratifs et reproductibles entre environnements.}
+
+  \techrow
+    {figures/technologies/pydantic.png}
+    {Pydantic v2}
+    {Bibliothèque Python de validation et de sérialisation de données
+     fondée sur les annotations de types. La version~2, réécrite en Rust,
+     décuple les performances de validation par rapport à la version
+     précédente. Elle constitue la couche de contrat entre l'API et les
+     données métier, garantissant l'intégrité stricte de chaque échange
+     dans l'architecture de SofClimb.}
+
+  % ─────────────────────────────────────────────────────────
+  \techheader{Intelligence Artificielle}
+  % ─────────────────────────────────────────────────────────
+
+  \techrow
+    {figures/technologies/pydantic_ai.png}
+    {Pydantic AI}
+    {Framework d'orchestration d'agents IA développé par l'équipe Pydantic,
+     permettant la construction de pipelines LLM typés, testables et
+     observables. Intégré au backend de SofClimb, il pilote l'extraction
+     structurée de données à partir de CV au format PDF en garantissant la
+     conformité des sorties au schéma Pydantic défini pour le profil
+     collaborateur.}
+
+  \techrow
+    {figures/technologies/groq.png}
+    {Groq}
+    {Service d'inférence LLM exploitant une architecture matérielle LPU
+     (\textit{Language Processing Unit}) propriétaire pour des vitesses
+     d'inférence plusieurs ordres de grandeur supérieures aux solutions
+     GPU classiques. SofClimb l'utilise pour la classification sémantique
+     des compétences extraites et la compréhension du contenu des CV
+     soumis par les collaborateurs.}
+
+  % ─────────────────────────────────────────────────────────
+  \techheader{Base de données}
+  % ─────────────────────────────────────────────────────────
+
+  \techrow
+    {figures/technologies/postgresql.png}
+    {PostgreSQL}
+    {Système de gestion de bases de données relationnelles open source
+     réputé pour sa conformité ACID stricte, son extensibilité par
+     extensions natives et ses performances sur les charges de travail
+     complexes. PostgreSQL constitue le référentiel de persistance central
+     de SofClimb, gérant le référentiel de compétences, les profils
+     collaborateurs, les projets et les décisions de staffing.}
+
+  % ─────────────────────────────────────────────────────────
+  \techheader{Infrastructure \& D\'{e}ploiement}
+  % ─────────────────────────────────────────────────────────
+
+  \techrow
+    {figures/technologies/docker.png}
+    {Docker \& Docker Compose}
+    {Docker est la plateforme de conteneurisation permettant l'empaquetage
+     d'une application et de l'ensemble de ses dépendances dans une unité
+     isolée et reproductible entre environnements. Docker Compose orchestre
+     les services multi-conteneurs (API backend, base de données PostgreSQL)
+     en définissant leurs relations et configurations réseau dans un fichier
+     YAML déclaratif.}
+
+  % ─────────────────────────────────────────────────────────
+  \techheader{Outils de d\'{e}veloppement}
+  % ─────────────────────────────────────────────────────────
+
+  \techrow
+    {figures/technologies/bun.png}
+    {Bun}
+    {Environnement d'exécution JavaScript/TypeScript ultra-performant
+     intégrant nativement un gestionnaire de paquets, un bundler et un
+     runner de tests. Bun remplace Node.js et npm dans la chaîne de
+     développement frontend, réduisant significativement les temps
+     d'installation des dépendances et d'exécution des scripts de build
+     grâce à son implémentation native en Zig.}
+
+  \techrow
+    {figures/technologies/git.png}
+    {Git}
+    {Système de contrôle de version distribué permettant le suivi
+     granulaire des modifications du code source et la collaboration
+     parallèle via un modèle de branches. Git constitue le fondement de
+     la traçabilité du développement de SofClimb, garantissant
+     l'historique complet des décisions d'implémentation et facilitant
+     les revues de code.}
+
+  \techrow
+    {figures/technologies/ruff.png}
+    {Ruff}
+    {Linter et formateur de code Python développé par Astral, réécrit en
+     Rust pour des performances d'analyse statique jusqu'à cent fois
+     supérieures à ses équivalents historiques (Flake8, Black). Ruff
+     unifie la détection d'erreurs de style, la correction automatique
+     et le formatage du code backend en un seul outil configurable via
+     \texttt{pyproject.toml}.}
+
+\end{longtable}
+
+\end{document}
