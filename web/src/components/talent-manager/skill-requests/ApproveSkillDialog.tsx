@@ -43,7 +43,10 @@ type Props = {
   onOpenChange: (open: boolean) => void
   row: TMSkillRequestRow | null
   isSubmitting: boolean
-  onApprove: (requestId: number, payload: SkillRequestApprovePayload) => Promise<void>
+  onApprove: (
+    requestId: number,
+    payload: SkillRequestApprovePayload,
+  ) => Promise<void>
 }
 
 export function ApproveSkillDialog({
@@ -118,7 +121,7 @@ export function ApproveSkillDialog({
       onOpenChange={onOpenChange}
       title="Approve skill request"
       description="Choose the canonical category, confirm the registry name and slug, then approve. If a matching skill already exists, it will be reused."
-      className="lg:max-w-200"
+      className="min-h-[70vh] lg:max-w-200"
       footer={
         <DialogFormActions
           formId={FORM_ID}
@@ -138,9 +141,7 @@ export function ApproveSkillDialog({
           <div className="bg-card border-border flex min-h-0 w-72 shrink-0 flex-col overflow-hidden rounded-xl border shadow-sm">
             <CategorySidebar
               selectedId={categoryId}
-              onSelect={(cat) =>
-                setCategoryId(cat !== null ? cat.id : null)
-              }
+              onSelect={(cat) => setCategoryId(cat !== null ? cat.id : null)}
             />
           </div>
 
