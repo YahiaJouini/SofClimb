@@ -1,0 +1,581 @@
+% ============================================================
+%  CHAPITRE 8 — SPRINT 5 : Formations, Notifications & IA Avancée
+%  Projet : SofClimb
+% ============================================================
+
+\chapter{Sprint 5 — Formations, Notifications Temps Réel \& IA Avancée}
+
+\section*{Introduction}
+Ce chapitre couvre le cinquième et dernier sprint de SofClimb, dédié à trois
+axes~: le catalogue de formations avec cycle d'inscription, le système de
+notifications temps réel par WebSocket, et les recommandations IA avancées
+(compétences à acquérir, formations pertinentes, talent pool intelligent).
+Ce sprint clôture le développement en apportant la couche d'intelligence et
+de réactivité qui transforme SofClimb en un véritable système autonome
+d'aide à la décision.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Durée} & 4 semaines \\
+    \textbf{Points de story} & 46 \\
+    \textbf{User Stories} & US-43 à US-53 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ────────────────────────────────────────────────────────────
+\section{Backlog du Sprint}
+% ────────────────────────────────────────────────────────────
+
+\begin{table}[H]
+  \centering
+  \caption{Backlog du Sprint 5}
+  \label{tab:backlog-sprint5}
+  \small
+  \begin{tabularx}{\textwidth}{c X l c}
+    \toprule
+    \textbf{ID} & \textbf{User Story} & \textbf{Rôle} & \textbf{Pts} \\
+    \midrule
+    US-43 & Gérer le catalogue de formations (CRUD) & TM & 5 \\
+    US-44 & S'inscrire à une formation disponible & Collab. & 3 \\
+    US-45 & Annuler mon inscription à une formation & Collab. & 2 \\
+    US-46 & Compléter une formation et soumettre une preuve & Collab. & 5 \\
+    US-47 & Valider ou rejeter les preuves de complétion & TM & 5 \\
+    US-48 & Recevoir des notifications en temps réel (WebSocket) & Tous & 8 \\
+    US-49 & Consulter l'historique de mes notifications & Tous & 3 \\
+    US-50 & Recevoir des recommandations IA de compétences à acquérir & Collab. & 5 \\
+    US-51 & Recevoir des recommandations IA de formations pertinentes & Collab. & 5 \\
+    US-52 & Consulter le talent pool intelligent & TM & 3 \\
+    US-53 & Voir les statistiques de formations (dashboard) & TM & 2 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ────────────────────────────────────────────────────────────
+\section{Conception}
+% ────────────────────────────────────────────────────────────
+
+\subsection{Diagramme de cas d'utilisation}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    actor/.style={circle, draw, minimum size=0.8cm, font=\small},
+    usecase/.style={ellipse, draw, align=center, minimum width=2.8cm,
+      minimum height=1cm, font=\scriptsize},
+    >=Stealth
+  ]
+    % Acteurs
+    \node[actor] (tm) at (-5.5, -3) {TM};
+    \node[below=0.1cm of tm, font=\small] {Talent Manager};
+
+    \node[actor] (collab) at (7.5, -3) {C};
+    \node[below=0.1cm of collab, font=\small] {Collaborateur};
+
+    \node[actor] (all) at (1, -8.5) {U};
+    \node[below=0.1cm of all, font=\small] {Tous};
+
+    \node[actor] (ia) at (-5.5, -7) {IA};
+    \node[below=0.1cm of ia, font=\small] {IA Groq};
+
+    % Cas — Formations TM
+    \node[usecase] (uc1) at (-2, 0) {Gérer\\formations};
+    \node[usecase] (uc2) at (-2, -1.5) {Valider\\preuves};
+    \node[usecase] (uc3) at (-2, -3) {Stats\\formations};
+    \node[usecase] (uc4) at (-2, -4.5) {Talent pool\\intelligent};
+
+    % Cas — Collaborateur
+    \node[usecase] (uc5) at (4, 0) {S'inscrire\\formation};
+    \node[usecase] (uc6) at (4, -1.5) {Annuler\\inscription};
+    \node[usecase] (uc7) at (4, -3) {Soumettre\\preuve};
+    \node[usecase] (uc8) at (4, -4.5) {Reco IA\\compétences};
+    \node[usecase] (uc9) at (4, -6) {Reco IA\\formations};
+
+    % Cas — Tous
+    \node[usecase] (uc10) at (1, -7) {Notifications\\temps réel};
+    \node[usecase] (uc11) at (4, -7.5) {Historique\\notifications};
+
+    % Relations TM
+    \draw[->] (tm) -- (uc1);
+    \draw[->] (tm) -- (uc2);
+    \draw[->] (tm) -- (uc3);
+    \draw[->] (tm) -- (uc4);
+
+    % Relations Collab
+    \draw[->] (collab) -- (uc5);
+    \draw[->] (collab) -- (uc6);
+    \draw[->] (collab) -- (uc7);
+    \draw[->] (collab) -- (uc8);
+    \draw[->] (collab) -- (uc9);
+    \draw[->] (collab) -- (uc11);
+
+    % Relations Tous
+    \draw[->] (all) -- (uc10);
+
+    % Include IA
+    \draw[dashed, ->] (uc8) -- node[left, font=\tiny] {$\ll$include$\gg$} (ia);
+    \draw[dashed, ->] (uc9) -- node[below, font=\tiny] {$\ll$include$\gg$} (ia);
+
+    % Cadre
+    \node[draw, dashed, fit=(uc1)(uc2)(uc3)(uc4)(uc5)(uc6)(uc7)(uc8)(uc9)(uc10)(uc11),
+      inner sep=0.4cm, label={[font=\small]above:SofClimb — Sprint 5}] {};
+  \end{tikzpicture}
+  \caption{Diagramme de cas d'utilisation — Sprint 5}
+  \label{fig:uc-sprint5}
+\end{figure}
+
+\subsection{Diagramme de séquence~: Cycle d'inscription et validation}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    participant/.style={rectangle, draw, minimum width=1.8cm,
+      minimum height=0.6cm, font=\tiny\bfseries},
+    msg/.style={->, >=Stealth, font=\tiny},
+  ]
+    % Participants
+    \node[participant] (collab) at (0, 0) {Collaborateur};
+    \node[participant] (api) at (3.5, 0) {API};
+    \node[participant] (db) at (7, 0) {DB};
+    \node[participant] (ws) at (10.5, 0) {WebSocket};
+    \node[participant] (tmui) at (14, 0) {TM};
+
+    % Lifelines
+    \draw[dashed] (collab.south) -- ++(0, -11.5);
+    \draw[dashed] (api.south) -- ++(0, -11.5);
+    \draw[dashed] (db.south) -- ++(0, -11.5);
+    \draw[dashed] (ws.south) -- ++(0, -11.5);
+    \draw[dashed] (tmui.south) -- ++(0, -11.5);
+
+    % 1. Inscription
+    \draw[msg] (0, -1) -- node[above] {POST /trainings/\{id\}/enroll} (3.5, -1);
+    \draw[msg] (3.5, -1.5) -- node[above] {Vérifier places disponibles} (7, -1.5);
+    \draw[msg] (3.5, -2) -- node[above] {Créer Enrollment (ENROLLED)} (7, -2);
+    \draw[msg] (3.5, -2.5) -- node[above] {201 Created} (0, -2.5);
+
+    % 2. Complétion + preuve
+    \draw[msg] (0, -3.5) -- node[above] {POST /enrollments/\{id\}/complete} (3.5, -3.5);
+    \draw[msg] (3.5, -4) -- node[above] {Upload preuve (certificat)} (7, -4);
+    \draw[msg] (3.5, -4.5) -- node[above] {Status → PENDING\_VALIDATION} (7, -4.5);
+    \draw[msg] (3.5, -5) -- node[above] {200 OK} (0, -5);
+
+    % 3. Notification TM
+    \draw[msg] (3.5, -5.8) -- node[above] {Événement notification} (10.5, -5.8);
+    \draw[msg] (10.5, -6.3) -- node[above] {Push temps réel} (14, -6.3);
+
+    % 4. Validation TM
+    \draw[msg] (14, -7.2) -- node[above] {PATCH /tm/enrollments/\{id\} \{VALIDATED\}} (3.5, -7.2);
+    \draw[msg] (3.5, -7.7) -- node[above] {Status → COMPLETED} (7, -7.7);
+    \draw[msg] (3.5, -8.2) -- node[above] {Auto-add skill if linked} (7, -8.2);
+    \draw[msg] (3.5, -8.7) -- node[above] {200 OK} (14, -8.7);
+
+    % 5. Notification collaborateur
+    \draw[msg] (3.5, -9.5) -- node[above] {Événement notification} (10.5, -9.5);
+    \draw[msg] (10.5, -10) -- node[above] {Push temps réel} (0, -10);
+    \draw[msg] (0, -10.5) -- node[above] {« Formation validée ! »} (0, -10.5);
+  \end{tikzpicture}
+  \caption{Diagramme de séquence — Cycle d'inscription à une formation}
+  \label{fig:seq-enrollment}
+\end{figure}
+
+\subsection{Architecture WebSocket}
+
+Le système de notifications temps réel repose sur une architecture WebSocket
+avec les composants suivants~:
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    box/.style={rectangle, draw, minimum width=2.5cm, minimum height=1.2cm,
+      align=center, font=\small},
+    >=Stealth
+  ]
+    \node[box, fill=blue!10] (client) at (0, 0) {Frontend\\React};
+    \node[box, fill=green!10] (ws) at (4.5, 0) {WebSocket\\Endpoint};
+    \node[box, fill=orange!10] (manager) at (9, 0) {Connection\\Manager};
+    \node[box, fill=purple!10] (service) at (9, -3) {Notification\\Service};
+    \node[box, fill=gray!10] (db) at (4.5, -3) {PostgreSQL};
+
+    \draw[->] (client) -- node[above, font=\tiny] {ws://...?token=JWT} (ws);
+    \draw[->] (ws) -- node[above, font=\tiny] {register/unregister} (manager);
+    \draw[->] (service) -- node[right, font=\tiny] {broadcast(user\_id)} (manager);
+    \draw[->] (service) -- node[above, font=\tiny] {persist} (db);
+    \draw[->] (manager) -- node[left, font=\tiny] {send JSON} (ws);
+  \end{tikzpicture}
+  \caption{Architecture du système de notifications WebSocket}
+  \label{fig:arch-websocket}
+\end{figure}
+
+\textbf{Caractéristiques techniques~:}
+\begin{itemize}
+  \item \textbf{Authentification~:} le token JWT est transmis en query parameter
+        lors du handshake WebSocket (pas de header Authorization disponible
+        pour WS natif)
+  \item \textbf{Reconnexion automatique~:} côté client, un algorithme de
+        \textit{backoff exponentiel} (base 1s, max 30s, facteur 2) assure la
+        résilience en cas de perte de connexion
+  \item \textbf{Persistance~:} chaque notification est stockée en base
+        (historique consultable) avant d'être envoyée en temps réel
+  \item \textbf{Types d'événements~:} candidature reçue/acceptée/rejetée,
+        skill request approuvée, formation validée, assignment direct
+\end{itemize}
+
+\subsection{Diagramme de classes~: Formations \& Notifications}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    class/.style={rectangle, draw, minimum width=3.5cm, font=\small},
+    >=Stealth
+  ]
+    % Training
+    \node[class] (training) at (0, 0) {
+      \begin{tabular}{c}
+        \textbf{Training} \\ \hline
+        id: UUID \\
+        title: String \\
+        description: Text \\
+        provider: String \\
+        duration\_hours: Integer \\
+        max\_participants: Integer? \\
+        skills: M:N(Skill) \\
+        created\_by: FK(User) \\
+      \end{tabular}
+    };
+
+    % Enrollment
+    \node[class] (enrollment) at (6.5, 0) {
+      \begin{tabular}{c}
+        \textbf{Enrollment} \\ \hline
+        id: UUID \\
+        training\_id: FK \\
+        collaborator\_id: FK \\
+        status: Enum \\
+        enrolled\_at: DateTime \\
+        completed\_at: DateTime? \\
+        proof\_url: String? \\
+      \end{tabular}
+    };
+
+    % Notification
+    \node[class] (notif) at (0, -5.5) {
+      \begin{tabular}{c}
+        \textbf{Notification} \\ \hline
+        id: UUID \\
+        user\_id: FK \\
+        type: Enum \\
+        title: String \\
+        message: Text \\
+        is\_read: Boolean \\
+        created\_at: DateTime \\
+      \end{tabular}
+    };
+
+    % Recommendation (conceptual)
+    \node[class] (reco) at (6.5, -5.5) {
+      \begin{tabular}{c}
+        \textbf{SkillRecommendation} \\ \hline
+        collaborator\_id: FK \\
+        skill\_id: FK \\
+        reason: String \\
+        priority: Enum \\
+        source: String \\
+      \end{tabular}
+    };
+
+    % Relations
+    \draw[->] (enrollment) -- node[above, font=\tiny] {N:1} (training);
+    \draw[->] (notif) -- node[left, font=\tiny] {N:1 User} ++(0, 1.5);
+  \end{tikzpicture}
+  \caption{Diagramme de classes — Formations \& Notifications}
+  \label{fig:class-sprint5}
+\end{figure}
+
+% ────────────────────────────────────────────────────────────
+\section{Réalisation}
+% ────────────────────────────────────────────────────────────
+
+\subsection{Endpoints implémentés}
+
+\begin{table}[H]
+  \centering
+  \caption{Endpoints REST — Sprint 5}
+  \label{tab:endpoints-sprint5}
+  \small
+  \begin{tabularx}{\textwidth}{l l X}
+    \toprule
+    \textbf{Méthode} & \textbf{Endpoint} & \textbf{Description} \\
+    \midrule
+    GET & /tm/trainings & Lister les formations \\
+    POST & /tm/trainings & Créer une formation \\
+    PATCH & /tm/trainings/\{id\} & Modifier \\
+    DELETE & /tm/trainings/\{id\} & Supprimer \\
+    GET & /tm/enrollments & Inscriptions à valider \\
+    PATCH & /tm/enrollments/\{id\} & Valider/Rejeter preuve \\
+    \addlinespace
+    GET & /trainings & Catalogue de formations \\
+    POST & /trainings/\{id\}/enroll & S'inscrire \\
+    DELETE & /enrollments/\{id\} & Annuler inscription \\
+    POST & /enrollments/\{id\}/complete & Soumettre preuve \\
+    GET & /collaborator/enrollments & Mes inscriptions \\
+    \addlinespace
+    WS & /ws/notifications & Connexion WebSocket \\
+    GET & /notifications & Historique (paginé) \\
+    PATCH & /notifications/\{id\}/read & Marquer comme lu \\
+    PATCH & /notifications/read-all & Tout marquer comme lu \\
+    \addlinespace
+    GET & /collaborator/recommendations/skills & Reco IA compétences \\
+    GET & /collaborator/recommendations/trainings & Reco IA formations \\
+    GET & /tm/talent-pool & Talent pool intelligent \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Catalogue de formations}
+
+Le Talent Manager gère un catalogue de formations internes et externes~:
+
+\begin{itemize}
+  \item \textbf{Informations~:} titre, description, fournisseur (interne
+        ou organisme externe), durée en heures, nombre max de participants
+  \item \textbf{Compétences liées~:} chaque formation est associée à une ou
+        plusieurs compétences du référentiel. La complétion validée d'une
+        formation enrichit automatiquement le portefeuille du collaborateur
+  \item \textbf{Statuts~:} actif (inscriptions ouvertes) ou archivé
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.85\textwidth}{\centering\vspace{2cm}
+    \textit{[INSÉRER CAPTURE D'ÉCRAN : Catalogue de formations — vue
+    collaborateur avec cartes et filtres]}
+  \vspace{2cm}}}
+  \caption{Catalogue de formations — Vue collaborateur}
+  \label{fig:screen-training-catalog}
+\end{figure}
+
+\subsection{Cycle d'inscription}
+
+Le cycle de vie d'une inscription à une formation suit quatre états~:
+
+\begin{enumerate}
+  \item \textbf{ENROLLED}~: le collaborateur s'est inscrit. Il peut annuler
+        tant qu'il n'a pas soumis de preuve.
+  \item \textbf{PENDING\_VALIDATION}~: le collaborateur a soumis une preuve
+        de complétion (certificat, attestation, capture d'écran). Le TM est
+        notifié.
+  \item \textbf{COMPLETED}~: le TM a validé la preuve. Les compétences liées
+        sont automatiquement ajoutées/mises à jour dans le portefeuille.
+  \item \textbf{REJECTED}~: le TM a rejeté la preuve (insuffisante,
+        illisible). Le collaborateur peut soumettre à nouveau.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.85\textwidth}{\centering\vspace{2cm}
+    \textit{[INSÉRER CAPTURE D'ÉCRAN : Interface TM — Validation des preuves
+    de complétion de formation]}
+  \vspace{2cm}}}
+  \caption{Talent Manager — Validation des preuves de formation}
+  \label{fig:screen-enrollment-validation}
+\end{figure}
+
+\subsection{Notifications temps réel}
+
+Le système de notifications couvre l'ensemble des événements métier de la
+plateforme. L'implémentation technique repose sur~:
+
+\subsubsection{Backend (FastAPI)}
+
+\begin{itemize}
+  \item Un \textbf{ConnectionManager} singleton qui maintient un dictionnaire
+        des connexions WebSocket actives indexé par \texttt{user\_id}
+  \item Un service \texttt{NotificationService} qui persiste la notification
+        en base \textit{puis} la diffuse via le ConnectionManager
+  \item L'endpoint WS valide le JWT et enregistre la connexion
+  \item La déconnexion propre est gérée (suppression du dictionnaire)
+\end{itemize}
+
+\subsubsection{Frontend (React)}
+
+\begin{itemize}
+  \item Un \textbf{contexte React} (\texttt{NotificationContext}) encapsule
+        la logique WebSocket
+  \item \textbf{Reconnexion automatique} avec backoff exponentiel~: 1s → 2s →
+        4s → 8s → 16s → 30s (plafond)
+  \item \textbf{Badge compteur} dans la barre de navigation (notifications
+        non lues)
+  \item \textbf{Toast} de notification pour les événements importants
+  \item \textbf{Panel déroulant} avec historique paginé et action
+        « tout marquer comme lu »
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.85\textwidth}{\centering\vspace{2cm}
+    \textit{[INSÉRER CAPTURE D'ÉCRAN : Panel de notifications — liste
+    avec badge et actions]}
+  \vspace{2cm}}}
+  \caption{Panel de notifications temps réel}
+  \label{fig:screen-notifications}
+\end{figure}
+
+\subsection{Recommandations IA}
+
+Le module de recommandations IA constitue la couche d'intelligence avancée
+de SofClimb. Il exploite deux axes~:
+
+\subsubsection{Recommandations de compétences}
+
+L'algorithme analyse~:
+\begin{itemize}
+  \item Le \textbf{skill gap} entre le profil actuel du collaborateur et les
+        rôles de projets qui l'intéressent (candidatures passées)
+  \item Les \textbf{tendances du marché} (compétences les plus demandées dans
+        les projets récents)
+  \item La \textbf{progression logique} basée sur les compétences déjà
+        acquises (arbre de prérequis implicite)
+\end{itemize}
+
+Le résultat est une liste de compétences priorisées avec justification~:
+\begin{quote}
+  \textit{« Docker (Priorité : Haute) — Requis dans 4 projets ouverts et
+  complémentaire à votre expertise Kubernetes. »}
+\end{quote}
+
+\subsubsection{Recommandations de formations}
+
+Basées sur les compétences recommandées, le système identifie les formations
+du catalogue qui couvrent les lacunes identifiées, triées par pertinence~:
+\begin{itemize}
+  \item Nombre de compétences gap couvertes par la formation
+  \item Durée de la formation (préférence pour les formations courtes)
+  \item Disponibilité (places restantes)
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.85\textwidth}{\centering\vspace{2cm}
+    \textit{[INSÉRER CAPTURE D'ÉCRAN : Page de recommandations IA
+    (compétences + formations suggérées)]}
+  \vspace{2cm}}}
+  \caption{Recommandations IA — Compétences et formations}
+  \label{fig:screen-recommendations}
+\end{figure}
+
+\subsection{Talent pool intelligent}
+
+Le talent pool offre au Talent Manager une vue consolidée de l'ensemble des
+collaborateurs avec~:
+\begin{itemize}
+  \item Recherche par compétence (trouver tous les experts React, par exemple)
+  \item Filtrage par disponibilité (collaborateurs sans projet actif)
+  \item Indicateur de mobilité (collaborateurs ayant déclaré leur intérêt
+        pour de nouvelles missions)
+  \item Score de polyvalence (nombre de catégories couvertes)
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.85\textwidth}{\centering\vspace{2cm}
+    \textit{[INSÉRER CAPTURE D'ÉCRAN : Talent pool — liste avec filtres
+    et scores]}
+  \vspace{2cm}}}
+  \caption{Talent Manager — Talent pool intelligent}
+  \label{fig:screen-talent-pool}
+\end{figure}
+
+% ────────────────────────────────────────────────────────────
+\section{Tests}
+% ────────────────────────────────────────────────────────────
+
+\begin{table}[H]
+  \centering
+  \caption{Scénarios de test — Sprint 5}
+  \label{tab:tests-sprint5}
+  \small
+  \begin{tabularx}{\textwidth}{c X X c}
+    \toprule
+    \textbf{\#} & \textbf{Scénario} & \textbf{Résultat attendu} & \textbf{Statut} \\
+    \midrule
+    T1 & Création formation avec skills liées & Formation + relations créées &
+         \textcolor{green!60!black}{\checkmark} \\
+    T2 & Inscription (places disponibles) & Enrollment ENROLLED &
+         \textcolor{green!60!black}{\checkmark} \\
+    T3 & Inscription (capacité max atteinte) & Erreur 409 &
+         \textcolor{green!60!black}{\checkmark} \\
+    T4 & Soumission preuve de complétion & Status PENDING\_VALIDATION &
+         \textcolor{green!60!black}{\checkmark} \\
+    T5 & Validation par TM & Status COMPLETED, skills ajoutées &
+         \textcolor{green!60!black}{\checkmark} \\
+    T6 & Connexion WebSocket (JWT valide) & Connexion établie &
+         \textcolor{green!60!black}{\checkmark} \\
+    T7 & Connexion WebSocket (JWT invalide) & Rejet immédiat &
+         \textcolor{green!60!black}{\checkmark} \\
+    T8 & Notification temps réel & Message reçu en $<$ 500ms &
+         \textcolor{green!60!black}{\checkmark} \\
+    T9 & Reconnexion après coupure & Reconnexion en $<$ 5s &
+         \textcolor{green!60!black}{\checkmark} \\
+    T10 & Recommandations IA compétences & Liste priorisée retournée &
+         \textcolor{green!60!black}{\checkmark} \\
+    T11 & Recommandations IA formations & Formations pertinentes triées &
+         \textcolor{green!60!black}{\checkmark} \\
+    T12 & Talent pool filtrage par skill & Résultats corrects &
+         \textcolor{green!60!black}{\checkmark} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ────────────────────────────────────────────────────────────
+\section{Rétrospective}
+% ────────────────────────────────────────────────────────────
+
+\begin{table}[H]
+  \centering
+  \caption{Rétrospective — Sprint 5}
+  \label{tab:retro-sprint5}
+  \begin{tabularx}{\textwidth}{l X}
+    \toprule
+    \textbf{Catégorie} & \textbf{Observations} \\
+    \midrule
+    \textcolor{green!60!black}{Ce qui a bien fonctionné} &
+      Le WebSocket avec backoff exponentiel offre une excellente résilience~;
+      les recommandations IA sont pertinentes et exploitent efficacement les
+      données du référentiel~; le cycle d'inscription est fluide et le feedback
+      temps réel améliore significativement l'UX~; le talent pool centralise
+      l'accès aux ressources humaines pour le TM. \\
+    \addlinespace
+    \textcolor{orange}{Difficultés rencontrées} &
+      La gestion du cycle de vie des connexions WebSocket (déconnexions
+      inattendues, timeouts navigateur) a nécessité un mécanisme robuste
+      de heartbeat~; l'algorithme de recommandation doit être calibré
+      (seuils de pertinence) pour éviter le bruit~; la validation de preuve
+      est entièrement manuelle (pas d'OCR automatique). \\
+    \addlinespace
+    \textcolor{blue}{Améliorations futures} &
+      Implémenter un système de heartbeat/ping pour détecter les connexions
+      mortes~; ajouter l'OCR pour pré-valider les certificats~; enrichir les
+      recommandations avec un modèle de graphe de compétences~; ajouter des
+      notifications par e-mail en complément du temps réel. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ────────────────────────────────────────────────────────────
+\section*{Conclusion}
+% ────────────────────────────────────────────────────────────
+
+Le Sprint 5 clôture le développement de SofClimb en apportant trois piliers
+essentiels~: un catalogue de formations avec cycle d'inscription complet
+(ENROLLED → PENDING\_VALIDATION → COMPLETED), un système de notifications
+temps réel par WebSocket avec reconnexion résiliente, et un module de
+recommandations IA qui exploite l'ensemble des données de la plateforme pour
+guider les collaborateurs dans leur évolution de carrière.
+
+Les 46 points de story ont été livrés, portant le total du projet à 245
+points répartis sur 17 semaines de développement. SofClimb est désormais
+une plateforme complète et opérationnelle de mobilité interne et d'évolution
+de carrière, alignant automatiquement les aspirations individuelles avec les
+besoins organisationnels de Sofrecom Tunisie.

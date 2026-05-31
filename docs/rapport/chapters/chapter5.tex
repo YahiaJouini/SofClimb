@@ -1,0 +1,535 @@
+% ============================================================
+%  CHAPITRE 5 — SPRINT 2 : Construction du Profil Collaborateur
+%  Projet : SofClimb
+% ============================================================
+
+\chapter{Sprint 2 — Construction du Profil Collaborateur}
+
+\section*{Introduction}
+Ce chapitre couvre la réalisation du deuxième sprint, dédié à la construction
+complète du profil collaborateur. L'objectif est de permettre à chaque
+collaborateur de gérer l'ensemble de ses informations professionnelles~:
+biographie, contact, formations académiques, expériences, certifications et
+historique de formations. Le module phare de ce sprint est la mise à jour du
+profil assistée par IA via un nouveau CV.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Durée} & 3 semaines \\
+    \textbf{Points de story} & 38 \\
+    \textbf{User Stories} & US-09 à US-17 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ────────────────────────────────────────────────────────────
+\section{Backlog du Sprint}
+% ────────────────────────────────────────────────────────────
+
+\begin{table}[H]
+  \centering
+  \caption{Backlog du Sprint 2}
+  \label{tab:backlog-sprint2}
+  \small
+  \begin{tabularx}{\textwidth}{c X l c}
+    \toprule
+    \textbf{ID} & \textbf{User Story} & \textbf{Rôle} & \textbf{Pts} \\
+    \midrule
+    US-09 & Modifier la biographie et le statut de mobilité & Collab. & 3 \\
+    US-10 & Gérer les informations de contact (LinkedIn, GitHub, téléphone) & Collab. & 2 \\
+    US-11 & Ajouter, modifier et supprimer les formations académiques & Collab. & 3 \\
+    US-12 & Ajouter, modifier et supprimer les expériences professionnelles & Collab. & 3 \\
+    US-13 & Ajouter, modifier et supprimer les certifications & Collab. & 3 \\
+    US-14 & Ajouter, modifier et supprimer l'historique de formations & Collab. & 3 \\
+    US-15 & Télécharger et supprimer le document CV & Collab. & 3 \\
+    US-16 & Mettre à jour le profil via un nouveau CV avec révision IA & Collab. & 13 \\
+    US-17 & Consulter le profil public d'un collaborateur & TM/Collab. & 5 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ────────────────────────────────────────────────────────────
+\section{Conception}
+% ────────────────────────────────────────────────────────────
+
+\subsection{Diagramme de cas d'utilisation}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    actor/.style={circle, draw, minimum size=0.8cm, font=\small},
+    usecase/.style={ellipse, draw, align=center, minimum width=3.2cm,
+      minimum height=1.1cm, font=\small},
+    >=Stealth
+  ]
+    % Acteurs
+    \node[actor] (collab) at (-5, -2) {C};
+    \node[below=0.1cm of collab, font=\small] {Collaborateur};
+
+    \node[actor] (tm) at (7, -2) {TM};
+    \node[below=0.1cm of tm, font=\small] {Talent Manager};
+
+    \node[actor] (ia) at (1, -7.5) {IA};
+    \node[below=0.1cm of ia, font=\small] {Pipeline IA};
+
+    % Cas d'utilisation
+    \node[usecase] (uc1) at (1, 0) {Modifier\\biographie};
+    \node[usecase] (uc2) at (1, -1.3) {Gérer\\contact};
+    \node[usecase] (uc3) at (1, -2.6) {Gérer\\formations};
+    \node[usecase] (uc4) at (1, -3.9) {Gérer\\expériences};
+    \node[usecase] (uc5) at (1, -5.2) {Gérer\\certifications};
+    \node[usecase] (uc6) at (4.5, 0) {Télécharger CV};
+    \node[usecase] (uc7) at (4.5, -1.5) {Mise à jour\\profil par CV};
+    \node[usecase] (uc8) at (4.5, -3.5) {Consulter\\profil public};
+
+    % Relations collaborateur
+    \draw[->] (collab) -- (uc1);
+    \draw[->] (collab) -- (uc2);
+    \draw[->] (collab) -- (uc3);
+    \draw[->] (collab) -- (uc4);
+    \draw[->] (collab) -- (uc5);
+    \draw[->] (collab) -- (uc6);
+    \draw[->] (collab) -- (uc7);
+    \draw[->] (collab) -- (uc8);
+
+    % Relations TM
+    \draw[->] (tm) -- (uc8);
+
+    % Include IA
+    \draw[dashed, ->] (uc7) -- node[right, font=\tiny] {$\ll$include$\gg$} (ia);
+
+    % Cadre
+    \node[draw, dashed, fit=(uc1)(uc2)(uc3)(uc4)(uc5)(uc6)(uc7)(uc8),
+      inner sep=0.5cm, label={[font=\small]above:SofClimb — Sprint 2}] {};
+  \end{tikzpicture}
+  \caption{Diagramme de cas d'utilisation — Sprint 2}
+  \label{fig:uc-sprint2}
+\end{figure}
+
+\subsection{Diagramme de séquence~: Pipeline d'extraction de CV}
+
+Le pipeline d'extraction de CV constitue le cœur technique du Sprint 2.
+Il orchestre quatre étapes séquentielles pour transformer un fichier PDF en
+données structurées~:
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    participant/.style={rectangle, draw, minimum width=1.8cm,
+      minimum height=0.6cm, font=\tiny\bfseries},
+    msg/.style={->, >=Stealth, font=\tiny},
+  ]
+    % Participants
+    \node[participant] (client) at (0, 0) {Frontend};
+    \node[participant] (api) at (2.8, 0) {API};
+    \node[participant] (pipe) at (5.6, 0) {Pipeline};
+    \node[participant] (extractor) at (8.4, 0) {Extractor};
+    \node[participant] (groq) at (11.2, 0) {Groq LLM};
+    \node[participant] (mapper) at (14, 0) {Mapper};
+
+    % Lifelines
+    \draw[dashed] (client.south) -- ++(0, -10.5);
+    \draw[dashed] (api.south) -- ++(0, -10.5);
+    \draw[dashed] (pipe.south) -- ++(0, -10.5);
+    \draw[dashed] (extractor.south) -- ++(0, -10.5);
+    \draw[dashed] (groq.south) -- ++(0, -10.5);
+    \draw[dashed] (mapper.south) -- ++(0, -10.5);
+
+    % Étape 1 : Upload
+    \draw[msg] (0, -1) -- node[above] {POST /cv/parse (PDF)} (2.8, -1);
+    \draw[msg] (2.8, -1.5) -- node[above] {run\_cv\_pipeline(bytes)} (5.6, -1.5);
+
+    % Étape 2 : Extraction texte
+    \draw[msg] (5.6, -2.2) -- node[above] {extract\_text(pdf)} (8.4, -2.2);
+    \draw[msg] (8.4, -2.7) -- node[above] {pdfplumber + PyMuPDF} (8.4, -2.7);
+    \draw[msg] (8.4, -3.2) -- node[above] {texte brut (best score)} (5.6, -3.2);
+
+    % Étape 3 : Chunking
+    \draw[msg] (5.6, -3.8) -- node[above] {chunk\_text(1800, 120)} (5.6, -3.8);
+
+    % Étape 4 : LLM parallèle
+    \draw[msg] (5.6, -4.5) -- node[above] {chunk[1..N] (parallel)} (11.2, -4.5);
+    \draw[msg] (11.2, -5.2) -- node[above] {JSON structuré × N} (5.6, -5.2);
+
+    % Étape 5 : Fusion
+    \draw[msg] (5.6, -5.8) -- node[above] {fusion + déduplication} (5.6, -5.8);
+
+    % Étape 6 : Skill mapping
+    \draw[msg] (5.6, -6.5) -- node[above] {map\_skills(raw)} (14, -6.5);
+    \draw[msg] (14, -7.2) -- node[above] {mapped + unmapped} (5.6, -7.2);
+
+    % Étape 7 : Filtre pollution
+    \draw[msg] (5.6, -7.8) -- node[above] {filtrer soft skills + langues} (5.6, -7.8);
+
+    % Retour
+    \draw[msg] (5.6, -8.5) -- node[above] {CVParseResult} (2.8, -8.5);
+    \draw[msg] (2.8, -9.2) -- node[above] {200 \{sections extraites\}} (0, -9.2);
+  \end{tikzpicture}
+  \caption{Diagramme de séquence — Pipeline d'extraction de CV}
+  \label{fig:seq-cv-pipeline}
+\end{figure}
+
+\subsection{Diagramme de classes~: Profil Collaborateur}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    class/.style={rectangle, draw, minimum width=3.8cm, font=\small},
+    >=Stealth
+  ]
+    % Collaborator
+    \node[class] (collab) at (0, 0) {
+      \begin{tabular}{c}
+        \textbf{Collaborator} \\ \hline
+        user\_id: FK(User) \\
+        bio: Text? \\
+        mobility\_status: Enum \\
+        cv\_url: String? \\
+        weekly\_capacity: Float \\
+      \end{tabular}
+    };
+
+    % Education
+    \node[class] (edu) at (-5, -4) {
+      \begin{tabular}{c}
+        \textbf{Education} \\ \hline
+        id: UUID \\
+        degree: String \\
+        institution: String \\
+        start\_date: Date \\
+        end\_date: Date? \\
+      \end{tabular}
+    };
+
+    % WorkExperience
+    \node[class] (exp) at (0, -4) {
+      \begin{tabular}{c}
+        \textbf{WorkExperience} \\ \hline
+        id: UUID \\
+        role: String \\
+        company: String \\
+        start\_date: Date \\
+        end\_date: Date? \\
+      \end{tabular}
+    };
+
+    % Certification
+    \node[class] (cert) at (5, -4) {
+      \begin{tabular}{c}
+        \textbf{Certification} \\ \hline
+        id: UUID \\
+        title: String \\
+        issuer: String \\
+        issue\_date: Date \\
+        expiry\_date: Date? \\
+      \end{tabular}
+    };
+
+    % ContactInfo
+    \node[class] (contact) at (5.5, 0) {
+      \begin{tabular}{c}
+        \textbf{ContactInfo} \\ \hline
+        linkedin\_url: String? \\
+        github\_url: String? \\
+        phone: String? \\
+        address: String? \\
+      \end{tabular}
+    };
+
+    % Relations
+    \draw[->] (collab) -- node[left, font=\tiny] {1:N} (edu);
+    \draw[->] (collab) -- node[left, font=\tiny] {1:N} (exp);
+    \draw[->] (collab) -- node[right, font=\tiny] {1:N} (cert);
+    \draw[->] (collab) -- node[above, font=\tiny] {1:1} (contact);
+  \end{tikzpicture}
+  \caption{Diagramme de classes — Profil Collaborateur}
+  \label{fig:class-sprint2}
+\end{figure}
+
+% ────────────────────────────────────────────────────────────
+\section{Réalisation}
+% ────────────────────────────────────────────────────────────
+
+\subsection{Endpoints implémentés}
+
+\begin{table}[H]
+  \centering
+  \caption{Endpoints REST — Sprint 2}
+  \label{tab:endpoints-sprint2}
+  \small
+  \begin{tabularx}{\textwidth}{l l X}
+    \toprule
+    \textbf{Méthode} & \textbf{Endpoint} & \textbf{Description} \\
+    \midrule
+    GET & /collaborator/profile/me & Récupérer le profil complet \\
+    PATCH & /collaborator/profile/me & Modifier bio + mobilité \\
+    PATCH & /collaborator/profile/contact & Modifier les contacts \\
+    POST & /collaborator/profile/cv & Télécharger le CV \\
+    DELETE & /collaborator/profile/cv & Supprimer le CV \\
+    POST & /collaborator/cv/parse & Extraction IA du CV \\
+    \addlinespace
+    GET & /collaborator/education & Lister les formations \\
+    POST & /collaborator/education & Ajouter une formation \\
+    PATCH & /collaborator/education/\{id\} & Modifier \\
+    DELETE & /collaborator/education/\{id\} & Supprimer \\
+    \addlinespace
+    GET & /collaborator/work-experience & Lister les expériences \\
+    POST & /collaborator/work-experience & Ajouter \\
+    PATCH & /collaborator/work-experience/\{id\} & Modifier \\
+    DELETE & /collaborator/work-experience/\{id\} & Supprimer \\
+    \addlinespace
+    GET & /collaborator/certification & Lister \\
+    POST & /collaborator/certification & Ajouter \\
+    PATCH & /collaborator/certification/\{id\} & Modifier \\
+    DELETE & /collaborator/certification/\{id\} & Supprimer \\
+    \addlinespace
+    GET & /collaborator/training & Lister \\
+    POST & /collaborator/training & Ajouter \\
+    PATCH & /collaborator/training/\{id\} & Modifier \\
+    DELETE & /collaborator/training/\{id\} & Supprimer \\
+    \addlinespace
+    GET & /profiles/\{id\} & Profil public complet \\
+    GET & /profiles/\{id\}/tiny & Profil allégé (aperçu) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Page de profil collaborateur}
+
+La page de profil constitue l'interface centrale du collaborateur. Elle est
+organisée en deux colonnes~:
+
+\begin{itemize}
+  \item \textbf{Colonne gauche~:} carte de profil (avatar, nom, poste,
+        département), statistiques (compétences, expériences, certifications),
+        carte CV (téléchargement/suppression), carte de contact.
+  \item \textbf{Colonne droite~:} sections éditables (biographie, formations
+        académiques, expériences professionnelles, certifications, formations
+        personnelles), chacune avec des actions CRUD.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.85\textwidth}{\centering\vspace{2.5cm}
+    \textit{[INSÉRER CAPTURE D'ÉCRAN : Page de profil collaborateur —
+    vue complète avec les deux colonnes]}
+  \vspace{2.5cm}}}
+  \caption{Page de profil du collaborateur}
+  \label{fig:screen-profile}
+\end{figure}
+
+\subsection{Sections CRUD du profil}
+
+Chaque section du profil (formations, expériences, certifications) suit le
+même patron d'interface~:
+
+\begin{enumerate}
+  \item Un \textbf{header de section} avec le titre et un bouton « + Ajouter »
+  \item Une \textbf{liste de cartes} affichant les entrées existantes avec
+        les détails principaux
+  \item Des \textbf{actions par carte}~: modifier (icône crayon), supprimer
+        (icône corbeille avec confirmation)
+  \item Une \textbf{boîte de dialogue modale} pour la création et l'édition,
+        avec validation de formulaire (React Hook Form + Zod)
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.85\textwidth}{\centering\vspace{2cm}
+    \textit{[INSÉRER CAPTURE D'ÉCRAN : Section expériences professionnelles
+    avec la boîte de dialogue d'ajout]}
+  \vspace{2cm}}}
+  \caption{Section expériences — Ajout d'une entrée}
+  \label{fig:screen-experience-dialog}
+\end{figure}
+
+\subsection{Mise à jour du profil par CV (Assistant IA)}
+
+Le module de mise à jour par CV permet à un collaborateur ayant déjà un profil
+de le mettre à jour en téléchargeant un nouveau CV. L'assistant procède en
+six étapes~:
+
+\begin{enumerate}
+  \item \textbf{Téléchargement~:} glisser-déposer du nouveau fichier PDF.
+  \item \textbf{Sélection des sections~:} le collaborateur choisit quelles
+        sections du CV doivent être analysées (informations personnelles,
+        compétences, expériences, formations, certifications).
+  \item \textbf{Informations de base~:} révision des données personnelles
+        extraites avec possibilité de correction.
+  \item \textbf{Cartographie des compétences~:} les compétences extraites sont
+        présentées avec leur correspondance dans le référentiel canonique.
+        Le collaborateur peut accepter, rejeter ou ajuster chaque mapping.
+  \item \textbf{Révision globale~:} aperçu complet de toutes les modifications
+        proposées avant application.
+  \item \textbf{Finalisation~:} application des modifications au profil avec
+        confirmation de succès.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.85\textwidth}{\centering\vspace{2cm}
+    \textit{[INSÉRER CAPTURE D'ÉCRAN : Assistant CV — Étape de sélection
+    des sections à analyser]}
+  \vspace{2cm}}}
+  \caption{Assistant CV — Sélection des sections}
+  \label{fig:screen-cv-sections}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.85\textwidth}{\centering\vspace{2cm}
+    \textit{[INSÉRER CAPTURE D'ÉCRAN : Assistant CV — Cartographie des
+    compétences extraites vers le référentiel]}
+  \vspace{2cm}}}
+  \caption{Assistant CV — Cartographie des compétences}
+  \label{fig:screen-cv-mapping}
+\end{figure}
+
+\subsection{Profil public}
+
+Le profil public permet à tout utilisateur authentifié (Talent Manager ou
+collaborateur) de consulter le profil complet d'un autre collaborateur. Il
+reprend la même structure que le profil personnel, mais en mode lecture seule
+(sans les actions d'édition). Un mode « aperçu » allégé est également
+disponible sous forme de dialogue pour une consultation rapide.
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.85\textwidth}{\centering\vspace{2cm}
+    \textit{[INSÉRER CAPTURE D'ÉCRAN : Profil public d'un collaborateur
+    (vue lecture seule)]}
+  \vspace{2cm}}}
+  \caption{Profil public d'un collaborateur}
+  \label{fig:screen-public-profile}
+\end{figure}
+
+\subsection{Détail technique du pipeline d'extraction}
+
+Le pipeline d'extraction de CV (\texttt{backend/app/cv\_pipeline/}) est le
+composant technique le plus complexe du Sprint 2. Voici les choix
+d'implémentation clés~:
+
+\subsubsection{Extraction duale du texte}
+
+Deux bibliothèques sont utilisées en parallèle pour l'extraction du texte
+brut~:
+\begin{itemize}
+  \item \textbf{pdfplumber~:} préserve l'ordre de lecture et extrait les
+        tableaux de compétences.
+  \item \textbf{PyMuPDF (fitz)~:} plus robuste sur les PDF numérisés ou
+        mal formatés.
+\end{itemize}
+
+Un \textbf{score de qualité} est calculé pour chaque extraction selon trois
+critères pondérés~: longueur du texte, ratio de caractères alphabétiques, et
+densité de lignes. L'extraction avec le meilleur score est retenue.
+
+\subsubsection{Segmentation intelligente}
+
+Le texte est découpé en fragments de 1\,800 caractères avec un chevauchement
+de 120 caractères. Le découpage respecte les frontières naturelles~: sauts
+de paragraphe en priorité, puis fins de phrase.
+
+\subsubsection{Analyse LLM concurrente}
+
+Chaque fragment est envoyé au modèle Groq LLM via \texttt{Pydantic AI} avec~:
+\begin{itemize}
+  \item Un prompt strict imposant une réponse JSON conforme au schéma Pydantic
+  \item Une température de 0.05 (quasi-déterministe)
+  \item Un sémaphore limitant la concurrence à 5 appels simultanés
+  \item Une stratégie de réessai exponentiel (2 tentatives max, délai 2s/4s)
+\end{itemize}
+
+\subsubsection{Filtre de pollution}
+
+Après fusion, un filtre élimine les compétences « parasites » fréquemment
+extraites à tort~: langues naturelles (français, anglais, arabe) et soft
+skills génériques (communication, leadership) qui ne font pas partie du
+référentiel technique canonique.
+
+% ────────────────────────────────────────────────────────────
+\section{Tests}
+% ────────────────────────────────────────────────────────────
+
+\begin{table}[H]
+  \centering
+  \caption{Scénarios de test — Sprint 2}
+  \label{tab:tests-sprint2}
+  \small
+  \begin{tabularx}{\textwidth}{c X X c}
+    \toprule
+    \textbf{\#} & \textbf{Scénario} & \textbf{Résultat attendu} & \textbf{Statut} \\
+    \midrule
+    T1 & Modification de la biographie & Bio mise à jour, réponse 200 &
+         \textcolor{green!60!black}{\checkmark} \\
+    T2 & Ajout d'une expérience professionnelle & Entrée créée avec tous les champs &
+         \textcolor{green!60!black}{\checkmark} \\
+    T3 & Suppression d'une certification & Entrée supprimée, 204 No Content &
+         \textcolor{green!60!black}{\checkmark} \\
+    T4 & Upload CV (PDF valide, $<$ 10 Mo) & Fichier stocké, URL retournée &
+         \textcolor{green!60!black}{\checkmark} \\
+    T5 & Upload CV (fichier non-PDF) & Erreur 422 « format invalide » &
+         \textcolor{green!60!black}{\checkmark} \\
+    T6 & Extraction IA (CV technique) & Compétences, expériences extraites &
+         \textcolor{green!60!black}{\checkmark} \\
+    T7 & Extraction IA (CV mal formaté) & Extraction partielle avec fallback &
+         \textcolor{green!60!black}{\checkmark} \\
+    T8 & Mise à jour profil par CV (toutes sections) & Profil mis à jour correctement &
+         \textcolor{green!60!black}{\checkmark} \\
+    T9 & Consultation profil public & Profil affiché en lecture seule &
+         \textcolor{green!60!black}{\checkmark} \\
+    T10 & Profil public inexistant & Erreur 404 &
+         \textcolor{green!60!black}{\checkmark} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ────────────────────────────────────────────────────────────
+\section{Rétrospective}
+% ────────────────────────────────────────────────────────────
+
+\begin{table}[H]
+  \centering
+  \caption{Rétrospective — Sprint 2}
+  \label{tab:retro-sprint2}
+  \begin{tabularx}{\textwidth}{l X}
+    \toprule
+    \textbf{Catégorie} & \textbf{Observations} \\
+    \midrule
+    \textcolor{green!60!black}{Ce qui a bien fonctionné} &
+      L'architecture modulaire du profil (sections isolées) a permis un
+      développement parallèle efficace~; le pipeline IA produit des résultats
+      exploitables dès la première itération~; la stratégie d'extraction
+      duale (pdfplumber + PyMuPDF) couvre la majorité des formats de CV. \\
+    \addlinespace
+    \textcolor{orange}{Difficultés rencontrées} &
+      L'ingénierie des prompts LLM a nécessité de nombreuses itérations pour
+      obtenir des réponses JSON cohérentes~; la gestion de la concurrence
+      (sémaphore) a dû être ajustée pour éviter les rate limits de l'API Groq~;
+      la déduplication des compétences extraites est un problème non trivial. \\
+    \addlinespace
+    \textcolor{blue}{Améliorations} &
+      Ajouter un filtre de pollution plus exhaustif pour les soft skills~;
+      implémenter un cache des mappings de compétences fréquents~;
+      améliorer le feedback utilisateur pendant l'extraction (indicateur de
+      progression). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ────────────────────────────────────────────────────────────
+\section*{Conclusion}
+% ────────────────────────────────────────────────────────────
+
+Le Sprint 2 a livré l'ensemble des fonctionnalités de gestion du profil
+collaborateur~: les cinq sections CRUD (biographie, contact, formations,
+expériences, certifications), le module de gestion de CV, et le pipeline
+d'extraction IA en quatre étapes. Le profil public complète le dispositif
+en offrant une visibilité inter-utilisateurs. Les 38 points de story ont été
+livrés conformément au planning.
+
+Le prochain sprint sera consacré à l'écosystème des compétences~: gestion de
+la taxonomie hiérarchique, portefeuille de compétences du collaborateur, et
+tableau de bord d'aperçu.

@@ -19,37 +19,61 @@ appuyée par des outils technologiques rigoureux, s'impose progressivement comme
 une alternative stratégique permettant à la fois de valoriser les talents
 existants et de réduire les délais de mise en poste.
 
+Les grandes entreprises du secteur des télécommunications, en particulier,
+gèrent des effectifs importants répartis sur de multiples projets simultanés.
+La mise en adéquation des compétences individuelles avec les exigences
+spécifiques de chaque mission constitue un enjeu critique pour leur
+compétitivité. Or, les processus de staffing traditionnels — fondés sur des
+échanges informels, des fichiers Excel et la mémoire institutionnelle des
+managers — atteignent rapidement leurs limites face à la complexité croissante
+des besoins.
+
 C'est dans ce contexte que s'inscrit ce projet de fin d'études, réalisé au sein
 de \textbf{Sofrecom Tunisie}, filiale du Groupe Orange spécialisée dans le
 conseil et l'expertise télécom. L'objectif est de concevoir et développer
 \textbf{SofClimb}, une plateforme web de mobilité interne et de staffing
 automatisé, capable d'aligner les profils des collaborateurs avec les besoins
-des projets internes grâce à une analyse rigoureuse des écarts de compétences.
+des projets internes grâce à une analyse rigoureuse des écarts de compétences
+assistée par intelligence artificielle.
 
 Le système repose sur une architecture moderne combinant un backend
-\textbf{FastAPI} (Python), une base de données \textbf{PostgreSQL}, un pipeline
-d'intelligence artificielle d'extraction de CV, et un frontend réactif
-développé en \textbf{React\,19} avec \textbf{TanStack Router}. Trois rôles
-distincts structurent la plateforme~: le collaborateur, le gestionnaire RH et
-l'administrateur système, chacun disposant d'un espace fonctionnel dédié.
+\textbf{FastAPI} (Python) avec \textbf{PostgreSQL}, un pipeline d'intelligence
+artificielle d'extraction de CV exploitant le modèle de langage
+\textbf{Groq LLM} (Llama 3.3 70B), et un frontend réactif développé en
+\textbf{React\,19} avec \textbf{TypeScript} strict et \textbf{TanStack Router}.
+Trois rôles distincts structurent la plateforme~: le Collaborateur, le Talent
+Manager et l'Administrateur Système, chacun disposant d'un espace fonctionnel
+dédié.
 
-Ce rapport est organisé en quatre chapitres. Le premier chapitre présente le
-cadre général du projet~: l'organisme d'accueil, le contexte et la
-problématique, l'étude de l'existant, la solution proposée et la méthodologie
-adoptée. Les chapitres suivants décrivent successivement la phase d'analyse et
-de conception, la réalisation technique, puis une synthèse des résultats
-obtenus.
+La méthode \textbf{Scrum} a été adoptée comme cadre de développement agile,
+avec une organisation en cinq sprints sur une durée totale de dix-sept semaines.
+Chaque sprint produit un incrément fonctionnel validé, garantissant un
+alignement permanent avec les besoins de l'entreprise.
+
+Ce rapport est organisé en huit chapitres~:
+
+\begin{itemize}
+  \item Le \textbf{chapitre 1} présente le cadre général du projet~:
+        l'organisme d'accueil et le contexte de la problématique.
+  \item Le \textbf{chapitre 2} dresse l'étude préalable~: analyse de l'existant,
+        critiques et présentation de la solution proposée.
+  \item Le \textbf{chapitre 3} détaille la méthodologie adoptée, l'environnement
+        de travail et l'architecture logicielle.
+  \item Les \textbf{chapitres 4 à 8} couvrent la conception et la réalisation
+        de chacun des cinq sprints, incluant les diagrammes UML, l'implémentation
+        technique et les tests.
+\end{itemize}
 
 % ────────────────────────────────────────────────────────────
 %  CHAPITRE 1
 % ────────────────────────────────────────────────────────────
-\chapter{Cadre général du projet}
+\chapter{Présentation du cadre du projet}
 
 \section*{Introduction}
-Ce chapitre pose les fondations conceptuelles et organisationnelles du projet.
-Il présente l'organisme d'accueil, expose la problématique à laquelle répond
-SofClimb, dresse un état de l'art des solutions existantes, puis décrit la
-solution retenue et la méthodologie de développement choisie.
+Ce chapitre pose les fondations contextuelles du projet. Il présente l'organisme
+d'accueil — le Groupe Orange et sa filiale Sofrecom Tunisie —, situe le cadre
+du stage, puis expose la problématique à laquelle répond SofClimb~: l'absence
+d'un outil structuré de gestion des compétences et de mobilité interne.
 
 % ────────────────────────────────────────────────────────────
 \section{Présentation de l'organisme d'accueil}
@@ -58,12 +82,27 @@ solution retenue et la méthodologie de développement choisie.
 \subsection{Le Groupe Orange}
 
 Orange est l'un des principaux opérateurs de télécommunications mondiaux,
-présent dans plus de vingt-six pays et comptant plus de 136\,000 employés à
-l'échelle internationale. Le groupe propose des services de téléphonie mobile,
-d'accès Internet haut débit, de services numériques aux entreprises (B2B) et
-des solutions cloud. Sa stratégie de transformation numérique \textit{Lead the
-Future} place l'innovation technologique et le capital humain au c\oe{}ur de
-son développement.
+présent dans plus de vingt-six pays et comptant plus de 136\,000 collaborateurs
+à l'échelle internationale. Le groupe propose une gamme complète de services~:
+téléphonie mobile, accès Internet haut débit, services numériques aux
+entreprises (B2B), solutions cloud et cybersécurité. Sa stratégie de
+transformation numérique \textit{Lead the Future} place l'innovation
+technologique et le capital humain au c\oe{}ur de son développement.
+
+Le Groupe Orange se distingue par sa capacité à fédérer un écosystème de
+filiales spécialisées, chacune apportant une expertise sectorielle pointue.
+Parmi ces filiales, Sofrecom occupe une position stratégique en tant que bras
+de conseil et d'expertise technique du groupe.
+
+\begin{figure}[H]
+  \centering
+  % [INSÉRER CAPTURE D'ÉCRAN : logo Orange Group]
+  \fbox{\parbox{0.6\textwidth}{\centering\vspace{2cm}
+    \textit{[INSÉRER FIGURE : Organigramme du Groupe Orange]}
+  \vspace{2cm}}}
+  \caption{Position de Sofrecom dans l'écosystème du Groupe Orange}
+  \label{fig:organigramme-orange}
+\end{figure}
 
 \subsection{Sofrecom Tunisie}
 
@@ -76,22 +115,53 @@ réglementaire et développement de solutions digitales sur mesure.
 \textbf{Sofrecom Tunisie} constitue le centre d'expertise régional du groupe
 pour l'Afrique et le Moyen-Orient. Elle réunit des équipes pluridisciplinaires
 d'ingénieurs et de consultants spécialisés en développement logiciel,
-architecture système et gestion de projets complexes. C'est au sein de cette
-entité qu'a été réalisé ce stage de fin d'études, dans le cadre d'un projet
-interne visant à moderniser la gestion des ressources humaines et du staffing.
+architecture système, data engineering et gestion de projets complexes.
+L'entité tunisienne se distingue par sa double compétence~: une expertise
+technique de haut niveau héritée du Groupe Orange, combinée à une connaissance
+approfondie des marchés émergents africains et moyen-orientaux.
+
+\begin{table}[H]
+  \centering
+  \caption{Fiche signalétique de Sofrecom Tunisie}
+  \label{tab:fiche-sofrecom}
+  \begin{tabularx}{\textwidth}{lX}
+    \toprule
+    \textbf{Attribut} & \textbf{Détail} \\
+    \midrule
+    Raison sociale    & Sofrecom Tunisie \\
+    Groupe parent     & Orange S.A. \\
+    Année de création & 1968 (Sofrecom), implantation Tunisie \\
+    Secteur d'activité & Conseil et ingénierie télécom \\
+    Domaines d'expertise & Développement logiciel, architecture SI, \\
+                         & data engineering, conseil stratégique \\
+    Zone géographique & Afrique, Moyen-Orient, Europe \\
+    Effectif          & $>$ 200 ingénieurs et consultants (site Tunisie) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \subsection{Contexte du stage et rôle dans le projet}
 
 Le stage s'est déroulé au sein de l'équipe ingénierie logicielle de Sofrecom
-Tunisie sur une durée de seize semaines. L'étudiant a assumé le rôle de
-développeur full-stack principal, prenant en charge la conception de
-l'architecture système, le développement du backend, l'implémentation du
-pipeline d'intelligence artificielle et la réalisation du frontend. Les
-échanges réguliers avec l'encadrant technique ont permis d'aligner les
-livrables sur les besoins fonctionnels réels de l'entreprise.
+Tunisie sur une durée de \textbf{dix-sept semaines} (quatre mois). Le stagiaire
+a assumé le rôle de développeur full-stack principal, prenant en charge~:
+
+\begin{itemize}
+  \item La conception de l'architecture système (backend, frontend, pipeline IA)
+  \item Le développement complet du backend RESTful (FastAPI, PostgreSQL)
+  \item L'implémentation du pipeline d'intelligence artificielle d'extraction de CV
+  \item La réalisation intégrale du frontend (React 19, TypeScript strict)
+  \item La mise en place de l'infrastructure de déploiement (Docker)
+  \item La rédaction de la documentation technique et du rapport
+\end{itemize}
+
+Les échanges réguliers avec l'encadrant technique (Product Owner) ont permis
+d'aligner les livrables sur les besoins fonctionnels réels de l'entreprise,
+tandis que l'encadrant académique (Scrum Master) a veillé au respect de la
+méthodologie et à la qualité académique du travail produit.
 
 % ────────────────────────────────────────────────────────────
-\section{Contexte du projet}
+\section{Contexte et problématique}
 % ────────────────────────────────────────────────────────────
 
 \subsection{Besoin initial}
@@ -103,370 +173,354 @@ Excel de suivi des compétences, et des décisions prises sur la base d'une
 connaissance informelle des profils disponibles. Cette approche génère des
 frictions significatives~: des délais de staffing allongés, des inadéquations
 entre les compétences requises et les profils affectés, et une faible visibilité
-sur les opportunités de mobilité interne.
+sur les opportunités de mobilité interne pour les collaborateurs.
 
 \subsection{Problèmes identifiés}
 
-L'analyse du contexte existant a mis en évidence plusieurs dysfonctionnements
-récurrents~:
+L'analyse approfondie du contexte existant a mis en évidence plusieurs
+dysfonctionnements récurrents~:
 
-\begin{itemize}
+\begin{enumerate}
   \item \textbf{Absence de référentiel de compétences unifié~:} chaque équipe
-        maintient sa propre liste de skills, rendant impossible toute
-        comparaison homogène entre profils.
+        maintient sa propre liste de compétences sous des formats hétérogènes,
+        rendant impossible toute comparaison homogène entre profils. Les
+        doublons, les synonymes et les compétences obsolètes prolifèrent sans
+        contrôle.
   \item \textbf{Processus de staffing non structuré~:} la mise en relation
         entre un besoin projet et un collaborateur disponible dépend
-        entièrement du réseau informel des managers.
+        entièrement du réseau informel des managers. Aucun workflow formalisé
+        ne guide le processus de sélection, de candidature et d'affectation.
   \item \textbf{Faible valorisation des talents internes~:} les collaborateurs
-        n'ont pas de canal formalisé pour signaler leur disponibilité ou leur
-        souhait d'évolution de carrière.
+        n'ont pas de canal formalisé pour signaler leur disponibilité, leurs
+        aspirations d'évolution ou leurs compétences acquises récemment. Le
+        potentiel humain interne reste largement sous-exploité.
   \item \textbf{Manque de traçabilité~:} les décisions d'affectation ne sont
-        pas enregistrées, ce qui empêche toute analyse rétrospective ou
-        détection des patterns de sous-utilisation des compétences.
-\end{itemize}
+        pas enregistrées de manière systématique, ce qui empêche toute analyse
+        rétrospective, détection de patterns de sous-utilisation des compétences,
+        ou planification prédictive des besoins.
+  \item \textbf{Absence d'exploitation des données de CV~:} les curriculum vitae
+        des collaborateurs, riches en informations sur les compétences et les
+        expériences, restent des documents statiques non exploités par les
+        systèmes d'information de l'entreprise.
+\end{enumerate}
 
-\subsection{Motivation}
+\subsection{Motivation et enjeux}
 
 Ce projet répond à une ambition double~: opérationnelle et stratégique.
-Opérationnellement, il s'agit de réduire le temps de constitution des équipes
-et d'améliorer la précision des affectations. Stratégiquement, SofClimb vise à
-transformer la gestion des ressources humaines en un processus data-driven,
-capable d'anticiper les besoins en compétences et de fidéliser les talents par
-une politique de mobilité interne transparente et équitable.
 
-% ────────────────────────────────────────────────────────────
-\section{Étude de l'existant}
-% ────────────────────────────────────────────────────────────
-
-\subsection{Plateformes de gestion des talents existantes}
-
-Plusieurs solutions commerciales adressent partiellement la problématique de la
-gestion des compétences et de la mobilité interne~:
-
+\textbf{Sur le plan opérationnel}, il s'agit de~:
 \begin{itemize}
-  \item \textbf{LinkedIn Talent Insights~:} outil d'analyse du marché du travail
-        orienté recrutement externe. Son architecture est centrée sur les profils
-        publics et non sur la dynamique des compétences intra-entreprise.
-  \item \textbf{Workday HCM~:} suite RH complète intégrant la gestion des
-        compétences et la planification de la main-d'\oe{}uvre. Cependant, son
-        déploiement est complexe, coûteux, et peu adapté aux structures de taille
-        intermédiaire comme Sofrecom Tunisie.
-  \item \textbf{SAP SuccessFactors~:} solution enterprise couvrant l'ensemble du
-        cycle de vie RH. Sa rigidité de configuration et son modèle de
-        licences en limitent l'adoption pour des équipes agiles.
-  \item \textbf{Greenhouse / Lever~:} outils spécialisés dans l'ATS
-        (\textit{Applicant Tracking System}) pour le recrutement externe,
-        sans module de mobilité interne ou de cartographie de compétences.
+  \item Réduire le temps de constitution des équipes projet (cible~: passage de
+        plusieurs semaines à quelques jours)
+  \item Améliorer la précision des affectations grâce à une analyse objective
+        des compétences
+  \item Offrir aux collaborateurs une visibilité immédiate sur les opportunités
+        internes correspondant à leur profil
 \end{itemize}
 
-\subsection{Limites des solutions existantes}
-
-L'analyse comparative révèle plusieurs lacunes communes~:
-
-\begin{enumerate}
-  \item \textbf{Orientation recrutement externe~:} la plupart des outils sont
-        conçus pour trouver des talents hors de l'entreprise, non pour valoriser
-        les collaborateurs existants.
-  \item \textbf{Absence d'analyse des écarts de compétences en temps réel~:}
-        aucune des solutions étudiées ne calcule dynamiquement le delta entre le
-        profil d'un collaborateur et les exigences d'un rôle projet spécifique.
-  \item \textbf{Modèles de compétences rigides~:} les taxonomies de compétences
-        sont souvent prédéfinies et difficiles à personnaliser selon le domaine
-        métier de l'entreprise.
-  \item \textbf{Coût prohibitif et complexité d'intégration~:} les suites
-        enterprise nécessitent des mois d'intégration et des budgets significatifs,
-        inadaptés au contexte d'un projet interne à portée opérationnelle rapide.
-\end{enumerate}
-
-\subsection{Justification d'une solution sur mesure}
-
-L'ensemble de ces constats justifie le développement d'une plateforme dédiée,
-construite autour des besoins spécifiques de Sofrecom Tunisie~: un référentiel
-de compétences maîtrisé par les équipes RH, un moteur de calcul d'écarts adapté
-au domaine télécom, un marketplace interne de postes projet, et un pipeline
-d'intelligence artificielle pour l'extraction automatisée des données de CV.
-
-% ────────────────────────────────────────────────────────────
-\section{Solution proposée : SofClimb}
-% ────────────────────────────────────────────────────────────
-
-\subsection{Vue d'ensemble}
-
-SofClimb est une plateforme web de mobilité interne et de staffing automatisé.
-Elle constitue un système en boucle fermée dont la mission centrale est de
-calculer le \textbf{delta} — l'écart de compétences — entre le profil actuel
-d'un collaborateur et les exigences d'un rôle projet cible, puis d'orchestrer
-les actions nécessaires pour combler cet écart~: formation, affectation directe
-ou candidature à un appel d'offre interne.
-
-\subsection{Architecture générale}
-
-La plateforme repose sur une architecture client-serveur découplée~:
-
+\textbf{Sur le plan stratégique}, SofClimb vise à~:
 \begin{itemize}
-  \item \textbf{Backend~:} API RESTful développée avec \textit{FastAPI} (Python),
-        organisée selon les principes du \textit{Domain-Driven Design}. La
-        persistance des données est assurée par \textit{PostgreSQL} via
-        \textit{SQLAlchemy 2.0} en mode asynchrone. Les schémas de validation
-        utilisent \textit{Pydantic v2} en mode strict.
-  \item \textbf{Frontend~:} application monopage développée en
-        \textit{React\,19} avec \textit{TypeScript} strict, \textit{Vite} et
-        le runtime \textit{Bun}. La navigation est gérée par
-        \textit{TanStack Router} et la gestion du cache serveur par
-        \textit{TanStack Query}.
-  \item \textbf{Pipeline IA~:} module d'extraction et d'analyse de CV
-        implémenté en Python, faisant appel au modèle de langage Groq LLM
-        (\textit{llama-3.3-70b-versatile}) via l'API Groq.
+  \item Transformer la gestion des ressources humaines en un processus
+        \textit{data-driven}, capable d'anticiper les besoins en compétences
+  \item Fidéliser les talents par une politique de mobilité interne transparente
+        et équitable
+  \item Constituer un vivier de talents exploitable pour les décisions de
+        staffing à l'échelle du groupe
 \end{itemize}
 
-\subsection{Fonctionnalités principales}
+\subsection{Formulation de la problématique}
 
-\subsubsection{Gestion des compétences et des profils}
+La problématique centrale à laquelle répond ce projet peut être formulée
+ainsi~:
 
-SofClimb impose un référentiel de compétences canonique administré par les
-équipes RH. Chaque compétence appartient à une catégorie hiérarchique et est
-associée à un niveau de maîtrise (\textit{proficiency level}) pour chaque
-collaborateur. Cette structure garantit une taxonomie cohérente et élimine les
-doublons ou les compétences saisies librement.
+\begin{quote}
+\textit{Comment concevoir et développer un système intelligent capable
+d'automatiser le processus de staffing interne en alignant dynamiquement les
+compétences des collaborateurs avec les exigences des projets, tout en offrant
+une expérience utilisateur fluide aux trois catégories d'acteurs~: collaborateurs,
+gestionnaires de talents et administrateurs~?}
+\end{quote}
 
-\subsubsection{Pipeline d'extraction de CV par IA}
-
-Le pipeline d'extraction de CV constitue l'un des modules techniques les plus
-critiques de la plateforme. Il opère en quatre étapes séquentielles~:
-
-\begin{enumerate}
-  \item \textbf{Étape 1 — Extraction du texte brut~:} le fichier PDF est traité
-        par une stratégie d'extraction duale. L'extracteur primaire
-        \textit{pdfplumber} préserve l'ordre de lecture et extrait les tableaux
-        de compétences. En cas de score de qualité insuffisant (calculé selon
-        un score pondéré combinant longueur, ratio alphabétique et densité de
-        lignes), l'extracteur de secours \textit{PyMuPDF} est activé. La
-        meilleure extraction est retenue.
-  \item \textbf{Étape 1.5 — Segmentation~:} le texte brut est découpé en
-        fragments (\textit{chunks}) de 1\,800 caractères avec un chevauchement
-        de 120 caractères, en respectant les frontières naturelles du texte
-        (sauts de paragraphe, fins de phrase).
-  \item \textbf{Étape 2 — Analyse LLM concurrente~:} chaque fragment est
-        envoyé en parallèle à l'API Groq avec un prompt strict imposant une
-        réponse en JSON pur. Les appels sont résilients grâce à une stratégie
-        de réessai exponentiel (bibliothèque \textit{tenacity}, jusqu'à 3
-        tentatives). La température du modèle est fixée à 0.05 pour assurer
-        un comportement quasi-déterministe.
-  \item \textbf{Étapes 3 et 4 — Fusion et validation~:} les dictionnaires
-        issus de chaque fragment sont fusionnés de manière déterministe, puis
-        validés et corrigés par un schéma \textit{Pydantic} strict avant
-        d'être retournés à l'API.
-\end{enumerate}
-
-\subsubsection{Marketplace interne et gestion du staffing}
-
-Les gestionnaires RH peuvent créer des projets, définir des rôles avec les
-compétences requises, et choisir entre deux modes de staffing~: l'affectation
-directe d'un collaborateur identifié, ou la publication du rôle sur le
-marketplace interne. Les collaborateurs peuvent alors consulter les offres
-disponibles, visualiser l'écart entre leurs compétences actuelles et celles
-requises, et soumettre une candidature. Le cycle de vie complet de la
-candidature (soumission, revue, entretien, décision) est géré par la plateforme
-avec traçabilité complète.
-
-\subsubsection{Catalogue de formations}
-
-Un module de formation lie les compétences manquantes aux ressources pédagogiques
-disponibles dans un catalogue interne ou externe. Les collaborateurs peuvent
-s'inscrire à des formations, soumettre des preuves de complétion, et voir leur
-profil de compétences mis à jour automatiquement après validation RH.
-
-\subsection{Rôles et gouvernance}
-
-Trois rôles distincts structurent l'accès à la plateforme~:
-
+Cette problématique se décline en plusieurs sous-questions techniques~:
 \begin{itemize}
-  \item \textbf{Collaborateur~:} gère son profil, ses compétences, ses
-        expériences et certifications~; consulte le marketplace et postule aux
-        rôles projets~; s'inscrit aux formations.
-  \item \textbf{Gestionnaire RH (HR/Mobility Manager)~:} administre le
-        référentiel de compétences, crée et gère les projets, pilote le
-        processus de staffing et valide les inscriptions aux formations.
-  \item \textbf{Administrateur Système~:} gère les comptes utilisateurs
-        (provisionnement manuel ou par CSV), attribue les rôles élevés, et
-        assure l'intégrité technique de la plateforme.
+  \item Comment structurer un référentiel de compétences hiérarchique,
+        évolutif et exempt de doublons~?
+  \item Comment extraire automatiquement les compétences d'un CV grâce à
+        l'intelligence artificielle, puis les cartographier sur le référentiel
+        canonique~?
+  \item Comment calculer et visualiser l'écart de compétences entre un profil
+        collaborateur et un rôle projet cible~?
+  \item Comment orchestrer le cycle de vie complet d'une candidature interne
+        (publication, postulation, évaluation, affectation)~?
 \end{itemize}
 
 % ────────────────────────────────────────────────────────────
-\section{Méthodologie adoptée : Scrum}
+\section{Présentation du projet}
 % ────────────────────────────────────────────────────────────
 
-\subsection{Présentation de la méthode Scrum}
-
-Scrum est un cadre de travail agile défini par le \textit{Scrum Guide}
-(Schwaber \& Sutherland, 2020). Il structure le développement logiciel en cycles
-courts et itératifs appelés \textbf{Sprints}, d'une durée fixe de deux à quatre
-semaines, à l'issue desquels un incrément de produit potentiellement livrable
-est produit. Contrairement aux méthodes prédictives de type \textit{cascade},
-Scrum embrasse le changement et encourage une adaptation continue des priorités
-en réponse aux retours des parties prenantes.
-
-Les piliers de Scrum reposent sur trois valeurs empiriques~: la
-\textbf{transparence} (chaque aspect du processus est visible par tous les
-acteurs), l'\textbf{inspection} (les artefacts et la progression sont examinés
-régulièrement) et l'\textbf{adaptation} (tout écart identifié est corrigé au
-plus tôt).
-
-\subsection{Pourquoi Scrum est adapté à SofClimb}
-
-Le choix de Scrum pour ce projet est motivé par plusieurs caractéristiques
-intrinsèques de SofClimb~:
+Au sein de Sofrecom Tunisie, ce projet de fin d'études s'inscrit dans une
+démarche orientée vers deux objectifs de recherche principaux~:
 
 \begin{itemize}
-  \item \textbf{Périmètre évolutif~:} les fonctionnalités d'un système de
-        mobilité interne couvrent des domaines variés (gestion RH, IA, frontend)
-        dont les priorités peuvent évoluer en cours de développement au gré des
-        retours de l'encadrant.
-  \item \textbf{Intégration d'un composant IA non-déterministe~:} le pipeline
-        d'extraction de CV nécessite des itérations d'ajustement des prompts,
-        de la stratégie de chunking et du post-traitement. Un cadre itératif
-        permet d'intégrer ces ajustements progressivement, sprint après sprint.
-  \item \textbf{Développement solo avec supervision périodique~:} dans le cadre
-        d'un PFE, le développeur travaille de manière autonome avec des points
-        de synchronisation réguliers avec l'encadrant. Cela correspond
-        naturellement à la cadence des revues de sprint Scrum.
-  \item \textbf{Livraisons incrémentales vérifiables~:} chaque sprint produit
-        un ensemble de fonctionnalités testables, permettant à l'encadrant de
-        valider la conformité aux besoins réels avant que le développement de
-        la fonctionnalité suivante ne commence.
+  \item \textbf{Optimiser la mobilité interne et le staffing~:} créer un
+        mécanisme transparent et équitable permettant aux collaborateurs de
+        candidater à des opportunités internes et aux gestionnaires de talents
+        d'identifier rapidement les meilleurs candidats.
+  \item \textbf{Automatiser l'analyse des compétences~:} exploiter
+        l'intelligence artificielle pour extraire, structurer et mapper les
+        compétences depuis les CV des collaborateurs sur un référentiel
+        canonical, et calculer automatiquement les écarts de compétences pour
+        orienter les staffing et les plans de formation.
 \end{itemize}
 
-\subsection{Rôles Scrum dans le projet}
+Pour ce faire, nous visons le développement d'une application web complète,
+SofClimb, dédiée à la gestion du portefeuille de compétences, à la publication
+de projets, à la gestion des candidatures, et au suivi des formations,
+intégrant un pipeline d'intelligence artificielle capable d'analyser les
+compétences, la disponibilité et les aspirations de mobilité des collaborateurs,
+d'évaluer l'adéquation avec les rôles de projets, et de proposer des
+recommandations de staffing cohérentes, efficaces et conformes aux stratégies
+de l'organisation.
 
-Adapté au contexte d'un projet de fin d'études en entreprise, la répartition
-des rôles Scrum est la suivante~:
+L'application devrait ainsi transformer le mode de gouvernance des ressources
+humaines en réduisant les délais de constitution des équipes projet, améliorant
+la visibilité et la transparence du processus de mobilité, et contribuant à
+l'accroissement de la performance collective par une meilleure allocation des
+talents.
+
+% ────────────────────────────────────────────────────────────
+\section{Cahier des charges}
+% ────────────────────────────────────────────────────────────
+
+\subsection{Contexte et objectifs}
+
+L'ambition de SofClimb est de concevoir une solution collaborative et
+intelligente permettant aux collaborateurs et aux gestionnaires de talents de
+mieux organiser et suivre la mobilité interne. Elle dispose de fonctionnalités
+spécialisées dans la gestion des compétences et du staffing, tout en tirant
+parti de l'intelligence artificielle pour analyser les CV, recommander des
+formations, et proposer des affectations optimales.
+
+Le projet proposé a pour but de réunir l'ensemble des fonctionnalités
+nécessaires à une gestion complète et intelligente de la mobilité interne~:
+gestion du catalogue de compétences, profils collaborateurs détaillés,
+marketplace de projets, système de candidatures, cycle de formations, et
+notifications temps réel. Cela conduit à une automatisation du processus de
+staffing tout en proportionnant une vue d'ensemble précise et efficiente de
+l'avancement des affectations et de l'utilisation des talents. Ce choix
+technique novateur répond à deux objectifs~: faciliter la prise de décision
+des gestionnaires de talents et améliorer l'expérience des collaborateurs en
+leur proposant des opportunités alignées avec leur profil et leurs aspirations.
+
+\subsection{Acteurs et rôles}
+
+SofClimb est conçu pour trois catégories principales d'utilisateurs~:
 
 \begin{itemize}
-  \item \textbf{Product Owner~:} le responsable technique de Sofrecom Tunisie.
-        Il définit et priorise le \textit{Product Backlog} en fonction des
-        besoins opérationnels de l'entreprise, valide les incréments à l'issue
-        de chaque sprint et arbitre les choix fonctionnels en cas de conflit de
-        priorités.
-  \item \textbf{Scrum Master~:} l'encadrant académique. Il s'assure que la
-        méthodologie est respectée, facilite la levée des obstacles
-        organisationnels ou techniques, et garantit que l'équipe travaille dans
-        un environnement propice à la productivité.
-  \item \textbf{Équipe de développement~:} l'étudiant stagiaire. Il est
-        responsable de l'ensemble des tâches techniques~: conception de
-        l'architecture, développement backend, implémentation du pipeline IA,
-        réalisation du frontend, rédaction de la documentation et des tests.
+  \item \textbf{Collaborateur~:} un membre de l'organisation qui gère son
+        profil professionnel, son portefeuille de compétences, se porte
+        candidat à des projets internes, s'inscrit aux formations, et reçoit
+        des recommandations d'évolution. Le collaborateur est responsable de
+        la mise à jour de ses informations et de la description de son profil.
+
+  \item \textbf{Talent Manager~:} un responsable RH ou opérationnel qui crée
+        et publie les projets, définit les rôles et leurs exigences en
+        compétences, gère le catalogue de compétences, évalue les candidatures
+        via l'IA, prend les décisions de staffing, suit les formations, et
+        consulte les tableaux de bord métier.
+
+  \item \textbf{Administrateur Système~:} un responsable technique qui gère
+        l'infrastructure, la sécurité, les comptes utilisateurs, la
+        provisioning en masse, la configuration des systèmes externes, et
+        l'audit de la plateforme.
 \end{itemize}
 
-\subsection{Artefacts Scrum}
+\subsection{Besoins fonctionnels}
 
-\subsubsection{Product Backlog}
-
-Le Product Backlog est la liste ordonnée et exhaustive de toutes les
-fonctionnalités que SofClimb doit offrir. Il est organisé par domaine
-fonctionnel et priorisé selon la valeur métier de chaque item~:
-
-\begin{enumerate}
-  \item Authentification sécurisée par OTP et gestion des sessions JWT
-  \item Gestion du référentiel de compétences (catégories et skills)
-  \item Gestion des profils collaborateurs (bio, expériences, formations,
-        certifications)
-  \item Pipeline d'extraction et d'analyse de CV par IA (Groq LLM)
-  \item Gestion des projets et des rôles projet
-  \item Marketplace interne~: publication, candidature et cycle de revue
-  \item Affectation directe de collaborateurs aux rôles projet
-  \item Catalogue de formations et gestion des inscriptions
-  \item Tableau de bord et notifications en temps réel
-  \item Administration système (provisionnement utilisateurs, gestion des rôles)
-\end{enumerate}
-
-\subsubsection{Sprint Backlog}
-
-À chaque début de sprint, le Product Owner et le développeur sélectionnent dans
-le Product Backlog les items à réaliser. Le Sprint Backlog constitue
-l'engagement de l'équipe pour la durée du sprint. Les tâches sont décomposées
-en unités de travail de quatre à huit heures, permettant un suivi précis de
-l'avancement quotidien.
-
-\subsubsection{Incréments}
-
-Chaque incrément est la somme de tous les items du Product Backlog complétés
-depuis le début du projet. Un incrément est considéré comme «~Done~» lorsque
-le code est implémenté, testé manuellement, intégré à la branche principale
-et validé par l'encadrant lors de la revue de sprint.
-
-\subsection{Organisation du travail en sprints}
-
-Le projet a été découpé en \textbf{quatre sprints} de trois semaines chacun,
-pour une durée totale de douze semaines de développement, complétées par deux
-semaines de préparation initiale (étude de l'existant, choix technologiques,
-configuration de l'environnement) et deux semaines de rédaction du rapport.
-
-\begin{description}
-  \item[Sprint 1 — Fondations :] mise en place de l'environnement de
-        développement, conception du schéma de base de données, implémentation
-        de l'authentification OTP, et développement du CRUD des compétences et
-        catégories.
-  \item[Sprint 2 — Profils et IA :] développement du module de gestion des
-        profils collaborateurs (expériences, formations, certifications) et
-        implémentation complète du pipeline d'extraction de CV (extraction PDF,
-        chunking, appels LLM concurrents, fusion et validation).
-  \item[Sprint 3 — Projets et Marketplace :] développement du module de
-        gestion des projets, des rôles et du marketplace interne~; implémentation
-        du cycle complet de candidature et d'affectation directe.
-  \item[Sprint 4 — Formations, notifications et administration :] développement
-        du catalogue de formations et du module d'inscription, du système de
-        notifications, du tableau de bord et des fonctionnalités d'administration.
-\end{description}
-
-\subsubsection{Réunions de synchronisation}
-
-Adaptées au contexte d'un développeur solo, les cérémonies Scrum ont été
-rationalisées~:
+\subsubsection{Gestion du profil collaborateur}
 
 \begin{itemize}
-  \item \textbf{Daily stand-up (adapté)~:} suivi quotidien personnel sous
-        forme d'un journal de bord consignant les tâches accomplies, celles en
-        cours et les obstacles rencontrés.
-  \item \textbf{Sprint Planning~:} réunion de deux heures en début de sprint
-        avec l'encadrant pour définir les objectifs et estimer la charge de
-        travail.
-  \item \textbf{Sprint Review~:} démonstration des fonctionnalités développées
-        à l'encadrant en fin de sprint. Les retours collectés alimentent le
-        backlog du sprint suivant.
-  \item \textbf{Rétrospective~:} bilan personnel sur la vélocité, la qualité du
-        code et les axes d'amélioration technique pour le sprint suivant.
+  \item Permettre au collaborateur de créer et mettre à jour son profil~:
+        informations personnelles, biographie professionnelle, statut de
+        mobilité, informations de contact (LinkedIn, GitHub, téléphone).
+  \item Gérer une section « Formations académiques »~: diplômes, école,
+        années.
+  \item Gérer une section « Expériences professionnelles »~: postes antérieurs,
+        entreprises, durées, descriptions de responsabilités.
+  \item Gérer une section « Certifications »~: titre, organisme émetteur,
+        dates.
+  \item Gérer une section « Formations personnelles »~: parcours de formation
+        continue, heures suivies, preuves de complétion.
+  \item Télécharger et mettre à jour le CV en PDF, avec extraction automatique
+        des compétences par IA et proposition de mise à jour du profil.
+  \item Consulter un profil public des autres collaborateurs pour la
+        visibilité inter-pairs et l'aide aux décisions de staffing.
 \end{itemize}
 
-\subsection{Justification du choix de Scrum}
+\subsubsection{Gestion de l'écosystème des compétences}
 
-En définitive, Scrum s'est révélé particulièrement adapté à SofClimb pour trois
-raisons fondamentales. Premièrement, la \textbf{flexibilité} du cadre a permis
-de réévaluer les priorités lors de l'intégration du pipeline IA, dont la
-complexité a été sous-estimée initialement~; l'architecture itérative a permis
-d'absorber cet aléa sans remettre en cause le calendrier global. Deuxièmement,
-la notion d'\textbf{incrément livrable} a imposé une discipline de
-développement~: chaque fonctionnalité est testable de bout en bout avant de
-passer à la suivante, ce qui a réduit significativement la dette technique.
-Troisièmement, les \textbf{revues régulières} avec l'encadrant ont garanti
-l'alignement permanent entre l'implémentation et les besoins réels de
-l'entreprise, évitant ainsi le risque classique de développer des fonctionnalités
-qui ne correspondent pas aux attentes du commanditaire.
+\begin{itemize}
+  \item \textbf{Référentiel canonique~:} structure hiérarchique à deux niveaux
+        (catégories de compétences + compétences spécifiques), gérée
+        exclusivement par le Talent Manager.
+  \item \textbf{Portefeuille collaborateur~:} permettre au collaborateur
+        d'ajouter des compétences du catalogue à son profil, avec spécification
+        du niveau de maîtrise (Débutant, Intermédiaire, Avancé, Expert).
+  \item \textbf{Demandes de compétences~:} permettre au collaborateur de
+        soumettre une demande d'ajout d'une compétence inexistante au
+        catalogue, avec justification. Le Talent Manager peut approuver
+        (création de la compétence) ou rejeter.
+  \item \textbf{Génération IA~:} proposer automatiquement des compétences au
+        Talent Manager lors de la gestion du catalogue, via le LLM Groq.
+\end{itemize}
+
+\subsubsection{Marketplace de projets et staffing}
+
+\begin{itemize}
+  \item \textbf{Création de projets~:} permettre au Talent Manager de créer
+        des projets avec nom, description, dates prévisionnelles, et liste de
+        rôles avec exigences spécifiques en compétences et headcount.
+  \item \textbf{Publication~:} publier les projets sur une marketplace visible
+        aux collaborateurs.
+  \item \textbf{Navigation~:} permettre aux collaborateurs de parcourir la
+        marketplace, filtrer par compétences, consulter le détail des projets
+        et des rôles, et voir un indicateur de compatibilité personnel (skill
+        gap).
+  \item \textbf{Candidature~:} permettre au collaborateur de postuler à un
+        rôle en un clic, avec suivi de l'état de sa candidature (PENDING,
+        ACCEPTED, REJECTED, CANCELLED).
+  \item \textbf{Évaluation IA~:} calculer automatiquement un score de matching
+        entre le profil du candidat et le rôle, basé sur l'écart de
+        compétences obligatoires vs. souhaitables.
+  \item \textbf{Gestion des candidatures~:} permettre au Talent Manager de
+        consulter les candidatures par rôle, voir le classement IA, examiner
+        le skill gap détaillé, et prendre les décisions d'acceptation/rejet.
+  \item \textbf{Assignment direct~:} permettre au Talent Manager d'assigner
+        directement un collaborateur à un rôle sans candidature.
+  \item \textbf{Funnel de staffing~:} visualiser l'avancement du recrutement
+        par projet (candidatures reçues, acceptées, postes pourvus).
+\end{itemize}
+
+\subsubsection{Gestion des formations}
+
+\begin{itemize}
+  \item Permettre au Talent Manager de créer et gérer un catalogue de
+        formations (internes ou externes) avec titre, description, fournisseur,
+        durée, nombre max de participants, et compétences liées.
+  \item Permettre au collaborateur de s'inscrire à une formation, d'annuler
+        son inscription, et de soumettre une preuve de complétion (certificat,
+        attestation).
+  \item Permettre au Talent Manager de valider ou rejeter les preuves de
+        complétion. La validation ajoute/met à jour automatiquement les
+        compétences liées dans le portefeuille du collaborateur.
+\end{itemize}
+
+\subsubsection{Notifications et recommandations}
+
+\begin{itemize}
+  \item Implémenter un système de notifications temps réel via WebSocket,
+        couvrant les événements~: candidature reçue, candidature acceptée/rejetée,
+        compétence approuvée, formation validée, formation recommandée,
+        compétence recommandée.
+  \item Permettre au collaborateur de consulter l'historique de ses
+        notifications.
+  \item Recommander automatiquement des compétences à acquérir en fonction du
+        skill gap vis-à-vis des projets d'intérêt et des tendances du marché.
+  \item Recommander automatiquement des formations pertinentes pour couvrir
+        les lacunes identifiées.
+\end{itemize}
+
+\subsubsection{Tableaux de bord et rapports}
+
+\begin{itemize}
+  \item \textbf{Dashboard collaborateur~:} score de complétion du profil,
+        distribution des compétences par catégorie et niveau, activité
+        récente, statistiques clés (nombre de certifications, années
+        d'expérience, projets).
+  \item \textbf{Dashboard Talent Manager~:} nombre de projets actifs/publiés,
+        taux global de staffing, compétences les plus demandées, candidatures
+        en attente, graphiques de tendance.
+  \item \textbf{Talent pool~:} recherche et filtrage des collaborateurs par
+        compétence, disponibilité, statut de mobilité, et indicateurs de
+        polyvalence.
+\end{itemize}
+
+\subsubsection{Administration système}
+
+\begin{itemize}
+  \item Gestion des utilisateurs (CRUD)~: création, modification, suppression
+        de comptes.
+  \item Import en masse de collaborateurs via fichier CSV.
+  \item Gestion de la structure organisationnelle~: création et édition des
+        départements et postes.
+  \item Configuration des rôles et permissions.
+\end{itemize}
+
+% ────────────────────────────────────────────────────────────
+\section{Besoins non-fonctionnels}
+% ────────────────────────────────────────────────────────────
+
+\subsection{Performance}
+
+Le système doit être capable de gérer un grand nombre de collaborateurs
+(quelques milliers), de projets en cours, et de candidatures simultanées sans
+affecter la réactivité de l'application. Les requêtes critiques (recherche de
+compétences, calcul du matching IA) doivent répondre en moins de 2 secondes.
+L'indexation des bases de données et l'optimisation des requêtes SQL seront
+prioritaires.
+
+\subsection{Sécurité}
+
+Les données des collaborateurs et des projets doivent être protégées par des
+mécanismes robustes~:
+\begin{itemize}
+  \item Authentification par OTP (passwordless) sécurisée par token JWT.
+  \item Hachage des mots de passe (Argon2) et tokens (HS256).
+  \item Chiffrement des données sensibles en transit (TLS).
+  \item Gestion fine des rôles et permissions (RBAC).
+  \item Audit logging de toutes les actions critiques.
+\end{itemize}
+
+\subsection{Usabilité}
+
+L'interface utilisateur doit être simple, intuitive et accessible sans
+formation approfondie. Les trois rôles doivent disposer de flux clairs et
+visuellement distincts. Les formulaires doivent inclure des validations et
+des messages d'erreur explicites.
+
+\subsection{Maintenabilité}
+
+Le code doit être bien structuré selon les principes du Domain-Driven Design
+(DDD), documenté, et facile à faire évoluer. La séparation entre la couche de
+présentation (API/frontend) et la logique métier (services) doit être stricte.
+Les types doivent être déclarés explicitement (TypeScript strict, Pydantic v2).
+
+\subsection{Scalabilité}
+
+L'architecture doit permettre une évolution future~: déploiement en conteneurs
+(Docker), orchestration possible (Kubernetes), base de données répliquée
+(PostgreSQL avec réplication), et API sans état pour permettre l'horizontal
+scaling.
+
+\subsection{Disponibilité}
+
+Le système doit être disponible 24/7 avec un SLA cible de 99\%. Les
+connexions WebSocket doivent supporter la reconnexion automatique avec
+backoff exponentiel en cas de perte réseau.
 
 % ────────────────────────────────────────────────────────────
 \section*{Conclusion}
 % ────────────────────────────────────────────────────────────
 
-Ce premier chapitre a permis de poser le cadre complet du projet SofClimb. Nous
-avons présenté l'organisme d'accueil, Sofrecom Tunisie, et exposé la
-problématique à laquelle répond la plateforme~: l'absence d'un outil structuré
-de gestion des compétences et de mobilité interne. L'analyse de l'existant a
-mis en évidence les limites des solutions commerciales disponibles et justifié
-le développement d'une solution sur mesure. La description de SofClimb a
-mis en lumière ses quatre composantes majeures~: le référentiel de compétences,
-le pipeline d'extraction de CV par IA, le marketplace interne de staffing, et
-le catalogue de formations. Enfin, le choix de la méthode Scrum a été argumenté
-et son adaptation au contexte spécifique de ce PFE a été détaillée.
+Ce premier chapitre a permis de situer le cadre institutionnel et opérationnel
+du projet SofClimb. La présentation du Groupe Orange et de sa filiale Sofrecom
+Tunisie a mis en lumière l'environnement professionnel dans lequel s'inscrit ce
+stage. L'analyse du contexte a révélé des dysfonctionnements structurels dans
+la gestion des compétences et du staffing interne, justifiant pleinement le
+développement d'une solution dédiée. La problématique formulée oriente
+l'ensemble du travail de conception et de réalisation qui sera détaillé dans
+les chapitres suivants.
 
-Le chapitre suivant sera consacré à la phase d'analyse et de conception~:
-spécification des besoins fonctionnels et non-fonctionnels, modélisation du
-domaine et conception de l'architecture logicielle de SofClimb.
+Le chapitre suivant sera consacré à l'étude préalable~: analyse des solutions
+existantes sur le marché, identification de leurs limites, et présentation
+détaillée de la solution proposée.

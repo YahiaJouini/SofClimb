@@ -11,7 +11,7 @@
 \usepackage[french]{babel}
 
 % ── Mise en page ─────────────────────────────────────────────
-\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=2.5cm]{geometry}
+\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=2.5cm, headheight=15pt]{geometry}
 \usepackage{setspace}
 \onehalfspacing
 
@@ -82,6 +82,19 @@
   numberstyle=\tiny\color{gray},
 }
 
+% ── Diagrammes TikZ ─────────────────────────────────────────
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes, calc, fit, backgrounds}
+
+% ── Mathématiques ────────────────────────────────────────────
+\usepackage{amsmath}
+\usepackage{amssymb}   % \checkmark, \times, etc.
+
+% ── Flottants & sous-figures ─────────────────────────────────
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+
 % ── Métadonnées PDF ──────────────────────────────────────────
 \hypersetup{
   pdftitle={Rapport de Stage PFE — SofClimb},
@@ -148,10 +161,10 @@ le modèle de langage Groq LLM, un moteur de calcul d'écarts de compétences,
 un marketplace interne de postes projet et un module de gestion des formations.
 Le backend est développé avec FastAPI et PostgreSQL~; le frontend avec React\,19,
 TypeScript et TanStack Router. La méthode Scrum a été adoptée comme cadre de
-développement agile.
+développement agile, avec une organisation en cinq sprints sur dix-sept semaines.
 
 \textbf{Mots-clés~:} mobilité interne, staffing, intelligence artificielle,
-extraction de CV, FastAPI, React, Scrum.
+extraction de CV, FastAPI, React, Scrum, écarts de compétences.
 
 \tableofcontents
 \listoffigures
@@ -162,58 +175,229 @@ extraction de CV, FastAPI, React, Scrum.
 \pagenumbering{arabic}
 
 \include{chapters/chapter1}
-
-% Chapitres suivants (à créer)
-% \include{chapters/chapter2}
-% \include{chapters/chapter3}
-% \include{chapters/chapter4}
+\include{chapters/chapter2}
+\include{chapters/chapter3}
+\include{chapters/chapter4}
+\include{chapters/chapter5}
+\include{chapters/chapter6}
+\include{chapters/chapter7}
+\include{chapters/chapter8}
 
 % ── Conclusion générale ──────────────────────────────────────
 \chapter*{Conclusion Générale}
 \addcontentsline{toc}{chapter}{Conclusion Générale}
-[À rédiger après les autres chapitres]
+
+Ce projet de fin d'études a permis de concevoir, développer et déployer
+\textbf{SofClimb}, une plateforme web complète de mobilité interne et de
+staffing automatisé au sein de Sofrecom Tunisie, filiale du Groupe Orange.
+Le système réalise la mission centrale d'aligner les compétences des
+collaborateurs avec les besoins opérationnels des projets internes, en
+s'appuyant sur une analyse rigoureuse des écarts de compétences assistée
+par intelligence artificielle.
+
+\section*{Bilan technique}
+
+Du point de vue technique, la plateforme a été développée selon une
+architecture client-serveur découplée~: un backend RESTful en FastAPI
+(Python) adossé à PostgreSQL, et un frontend réactif en React\,19
+(TypeScript strict) avec TanStack Router. Le pipeline d'intelligence
+artificielle, exploitant le modèle de langage Groq LLM, assure
+l'extraction automatisée des données de CV en quatre étapes séquentielles
+(extraction, segmentation, analyse concurrente, fusion). Le système de
+notifications en temps réel, basé sur WebSocket, garantit une réactivité
+immédiate des interactions entre rôles.
+
+\section*{Bilan fonctionnel}
+
+Sur le plan fonctionnel, les cinq sprints ont permis de livrer
+l'ensemble des fonctionnalités prévues au Product Backlog~:
+l'authentification sécurisée par OTP, la gestion complète des profils
+collaborateurs, l'écosystème de compétences avec taxonomie hiérarchique,
+le marketplace interne de staffing avec classement IA des candidatures,
+et le catalogue de formations lié aux écarts de compétences. La
+plateforme couvre les trois rôles définis (Collaborateur, Talent Manager,
+Administrateur) avec une séparation stricte des responsabilités.
+
+\section*{Compétences acquises}
+
+Ce projet a constitué une opportunité d'apprentissage significative dans
+plusieurs domaines~: la conception d'architectures distribuées, l'intégration
+de modèles de langage dans des pipelines de production, la gestion d'état
+complexe côté client, et l'application rigoureuse de la méthodologie Scrum
+dans un contexte professionnel réel.
+
+\section*{Perspectives}
+
+Plusieurs axes d'évolution sont envisageables pour enrichir SofClimb~:
+
+\begin{itemize}
+  \item \textbf{Moteur de recommandation avancé~:} intégration d'un algorithme
+        de correspondance multi-critères pondéré pour améliorer la précision
+        du matching collaborateur-rôle.
+  \item \textbf{Analytics prédictifs~:} exploitation des données historiques
+        de staffing pour anticiper les besoins en compétences et planifier
+        les formations en amont.
+  \item \textbf{Intégration SIRH~:} connexion avec les systèmes RH existants
+        du Groupe Orange (SAP SuccessFactors) pour synchroniser les données
+        collaborateurs.
+  \item \textbf{Application mobile~:} développement d'une version mobile
+        (React Native) pour permettre aux collaborateurs de gérer leur profil
+        et recevoir les notifications en mobilité.
+  \item \textbf{Gamification~:} introduction d'un système de badges et de
+        progression pour encourager la montée en compétences et l'engagement
+        sur la plateforme.
+\end{itemize}
+
+En définitive, SofClimb démontre qu'il est possible de transformer un
+processus RH traditionnellement manuel et fragmenté en un système
+intelligent, traçable et centré sur les données. La plateforme constitue
+une base solide pour l'industrialisation d'une politique de mobilité
+interne data-driven au sein du Groupe Orange.
 
 % ── Bibliographie ────────────────────────────────────────────
-\chapter*{Références}
-\addcontentsline{toc}{chapter}{Références}
+\chapter*{Références Bibliographiques}
+\addcontentsline{toc}{chapter}{Références Bibliographiques}
 
 \begin{thebibliography}{99}
 
+% ── Méthodologie ──
 \bibitem{scrumguide}
   K.~Schwaber et J.~Sutherland,
   \textit{The Scrum Guide — The Definitive Guide to Scrum: The Rules of the Game},
   Scrum.org, 2020.
 
+\bibitem{agilemanifesto}
+  K.~Beck et al.,
+  \textit{Manifesto for Agile Software Development},
+  Agile Alliance, 2001.
+
+% ── Backend ──
 \bibitem{fastapi}
-  S.~Ramirez,
-  \textit{FastAPI Documentation},
+  S.~Ramírez,
+  \textit{FastAPI — Modern, Fast Web Framework for Building APIs with Python},
   \url{https://fastapi.tiangolo.com}, 2023.
 
+\bibitem{pydantic}
+  S.~Colvin et al.,
+  \textit{Pydantic v2 — Data Validation Using Python Type Annotations},
+  \url{https://docs.pydantic.dev}, 2023.
+
+\bibitem{sqlalchemy}
+  M.~Bayer,
+  \textit{SQLAlchemy 2.0 — The Database Toolkit for Python},
+  \url{https://docs.sqlalchemy.org}, 2023.
+
+\bibitem{postgresql}
+  The PostgreSQL Global Development Group,
+  \textit{PostgreSQL 16 Documentation},
+  \url{https://www.postgresql.org/docs/}, 2024.
+
+\bibitem{pydanticai}
+  S.~Colvin et al.,
+  \textit{Pydantic AI — Agent Framework for LLM Orchestration},
+  \url{https://ai.pydantic.dev}, 2024.
+
+% ── Frontend ──
 \bibitem{react19}
   Meta Platforms,
   \textit{React 19 Documentation},
   \url{https://react.dev}, 2024.
 
-\bibitem{groq}
-  Groq Inc.,
-  \textit{Groq API Documentation — LLM Inference},
-  \url{https://console.groq.com/docs}, 2024.
-
-\bibitem{pydantic}
-  S.~Colvin et al.,
-  \textit{Pydantic v2 Documentation},
-  \url{https://docs.pydantic.dev}, 2023.
-
-\bibitem{sqlalchemy}
-  M.~Bayer,
-  \textit{SQLAlchemy 2.0 Documentation},
-  \url{https://docs.sqlalchemy.org}, 2023.
+\bibitem{typescript}
+  Microsoft,
+  \textit{TypeScript Documentation},
+  \url{https://www.typescriptlang.org/docs/}, 2024.
 
 \bibitem{tanstack}
   T.~Linsley,
   \textit{TanStack Router \& Query Documentation},
   \url{https://tanstack.com}, 2024.
 
+\bibitem{vite}
+  E.~You et al.,
+  \textit{Vite — Next Generation Frontend Tooling},
+  \url{https://vitejs.dev}, 2024.
+
+\bibitem{tailwind}
+  A.~Wathan et al.,
+  \textit{Tailwind CSS v4 Documentation},
+  \url{https://tailwindcss.com/docs}, 2024.
+
+\bibitem{zustand}
+  P.~Moretti et al.,
+  \textit{Zustand — Bear Necessities for State Management},
+  \url{https://zustand-demo.pmnd.rs/}, 2024.
+
+\bibitem{zod}
+  C.~Burdo,
+  \textit{Zod — TypeScript-first Schema Validation},
+  \url{https://zod.dev}, 2024.
+
+% ── Intelligence Artificielle ──
+\bibitem{groq}
+  Groq Inc.,
+  \textit{Groq API Documentation — LLM Inference},
+  \url{https://console.groq.com/docs}, 2024.
+
+\bibitem{llama}
+  Meta AI,
+  \textit{Llama 3.3 70B Model Card},
+  \url{https://ai.meta.com/llama/}, 2024.
+
+% ── Infrastructure ──
+\bibitem{docker}
+  Docker Inc.,
+  \textit{Docker Documentation},
+  \url{https://docs.docker.com}, 2024.
+
+\bibitem{bun}
+  O.~Ziverge et al.,
+  \textit{Bun — The All-in-One JavaScript Runtime},
+  \url{https://bun.sh/docs}, 2024.
+
+\bibitem{git}
+  S.~Chacon et B.~Straub,
+  \textit{Pro Git}, 2\textsuperscript{e} édition,
+  Apress, 2014.
+
+% ── Sécurité ──
+\bibitem{jwt}
+  M.~Jones, J.~Bradley et N.~Sakimura,
+  \textit{RFC 7519 — JSON Web Token (JWT)},
+  Internet Engineering Task Force, 2015.
+
+\bibitem{argon2}
+  A.~Biryukov, D.~Dinu et D.~Khovratovich,
+  \textit{Argon2: The Memory-Hard Function for Password Hashing},
+  University of Luxembourg, 2015.
+
 \end{thebibliography}
+
+% ── Webographie ──────────────────────────────────────────────
+\chapter*{Webographie}
+\addcontentsline{toc}{chapter}{Webographie}
+
+\begin{enumerate}[label={[W\arabic*]}]
+  \item Documentation officielle React — \url{https://react.dev}
+  \item Documentation officielle FastAPI — \url{https://fastapi.tiangolo.com}
+  \item Documentation officielle PostgreSQL — \url{https://www.postgresql.org/docs/}
+  \item Documentation officielle SQLAlchemy — \url{https://docs.sqlalchemy.org}
+  \item Documentation officielle Pydantic — \url{https://docs.pydantic.dev}
+  \item Documentation officielle TanStack — \url{https://tanstack.com}
+  \item Documentation officielle Tailwind CSS — \url{https://tailwindcss.com/docs}
+  \item Documentation officielle Vite — \url{https://vitejs.dev}
+  \item Documentation officielle TypeScript — \url{https://www.typescriptlang.org/docs/}
+  \item Documentation Groq Console — \url{https://console.groq.com/docs}
+  \item Documentation Docker — \url{https://docs.docker.com}
+  \item Documentation Bun — \url{https://bun.sh/docs}
+  \item Documentation Zustand — \url{https://zustand-demo.pmnd.rs/}
+  \item Documentation Zod — \url{https://zod.dev}
+  \item Documentation Pydantic AI — \url{https://ai.pydantic.dev}
+  \item Shadcn UI — \url{https://ui.shadcn.com}
+  \item Documentation Alembic (migrations) — \url{https://alembic.sqlalchemy.org}
+  \item Documentation Ruff (linter Python) — \url{https://docs.astral.sh/ruff/}
+  \item The Scrum Guide — \url{https://scrumguides.org}
+  \item GitHub — Plateforme de versionnement — \url{https://github.com}
+\end{enumerate}
 
 \end{document}

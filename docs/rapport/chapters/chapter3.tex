@@ -1,0 +1,720 @@
+% ============================================================
+%  CHAPITRE 3 — MÉTHODOLOGIE ET ENVIRONNEMENT DE TRAVAIL
+%  Projet : SofClimb — Plateforme de mobilité interne & staffing
+% ============================================================
+
+\chapter{Méthodologie et environnement de travail}
+
+\section*{Introduction}
+Ce chapitre présente le cadre méthodologique et technique dans lequel SofClimb
+a été développé. Il justifie le choix de la méthode Scrum, détaille son
+adaptation au contexte du projet, expose le Product Backlog complet, puis
+décrit l'environnement de travail (technologies, outils) et l'architecture
+logicielle retenue.
+
+% ────────────────────────────────────────────────────────────
+\section{Choix de la méthode de gestion de projet}
+% ────────────────────────────────────────────────────────────
+
+\subsection{Les méthodes de gestion de projet}
+
+La gestion de projet logiciel s'appuie sur deux grandes familles
+méthodologiques~:
+
+\begin{itemize}
+  \item \textbf{Méthodes prédictives (cascade, cycle en V)~:} elles reposent
+        sur une planification exhaustive en amont. L'ensemble des spécifications
+        est figé avant le début du développement, et chaque phase (analyse,
+        conception, implémentation, tests) se déroule séquentiellement. Ces
+        méthodes sont adaptées aux projets dont le périmètre est parfaitement
+        défini et stable.
+  \item \textbf{Méthodes agiles~:} elles privilégient l'adaptation continue,
+        la collaboration étroite avec le client et la livraison incrémentale.
+        Le périmètre est volontairement évolutif et les priorités sont
+        réévaluées à chaque itération en fonction des retours utilisateurs.
+\end{itemize}
+
+\subsection{Pourquoi choisir la méthode Agile~?}
+
+Le choix d'une approche agile pour SofClimb est motivé par les
+caractéristiques intrinsèques du projet~:
+
+\begin{enumerate}
+  \item \textbf{Périmètre évolutif~:} les fonctionnalités couvrent des domaines
+        variés (gestion RH, IA, frontend) dont les priorités peuvent évoluer au
+        gré des retours de l'encadrant.
+  \item \textbf{Composant IA non-déterministe~:} le pipeline d'extraction de CV
+        nécessite des itérations d'ajustement des prompts, de la stratégie de
+        segmentation et du post-traitement. Un cadre itératif absorbe ces aléas.
+  \item \textbf{Développement solo avec supervision périodique~:} le cadre
+        PFE implique un développeur autonome avec des points de synchronisation
+        réguliers, correspondant naturellement à la cadence des sprints.
+  \item \textbf{Besoin de validation continue~:} la livraison incrémentale
+        permet au Product Owner de valider chaque fonctionnalité avant le
+        développement de la suivante.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.85\textwidth}{\centering\vspace{2.5cm}
+    \textit{[INSÉRER SCHÉMA : Comparaison Cycle en V vs. Agile —
+    diagramme illustrant la livraison séquentielle vs. incrémentale]}
+  \vspace{2.5cm}}}
+  \caption{Comparaison entre l'approche prédictive et l'approche agile}
+  \label{fig:agile-vs-cascade}
+\end{figure}
+
+\subsection{Les méthodologies Agile}
+
+Parmi les méthodologies agiles les plus répandues, on distingue~:
+
+\begin{itemize}
+  \item \textbf{Scrum~:} cadre itératif structuré autour de sprints fixes, de
+        rôles définis et de cérémonies régulières. Adapté aux projets
+        nécessitant une visibilité forte et des livraisons fréquentes.
+  \item \textbf{Kanban~:} méthode de flux continu basée sur la visualisation du
+        travail en cours (WIP). Pas de sprints fixes~; le travail est tiré en
+        fonction de la capacité disponible.
+  \item \textbf{Extreme Programming (XP)~:} accent sur les pratiques d'ingénierie
+        (TDD, pair programming, refactoring continu). Adapté aux équipes
+        techniques matures.
+\end{itemize}
+
+\textbf{Scrum} a été retenu pour SofClimb car il offre la structure la plus
+adaptée au contexte universitaire~: des sprints délimités facilitent
+l'organisation du travail, les revues régulières assurent la validation
+académique, et les artefacts (Product Backlog, Sprint Backlog) fournissent
+une documentation traçable pour le rapport.
+
+% ────────────────────────────────────────────────────────────
+\subsection{Méthodologie SCRUM}
+% ────────────────────────────────────────────────────────────
+
+Scrum est un cadre de travail agile défini par le \textit{Scrum Guide}
+\cite{scrumguide} (Schwaber \& Sutherland, 2020). Il structure le développement
+en cycles courts appelés \textbf{Sprints} (2 à 4 semaines), à l'issue desquels
+un incrément potentiellement livrable est produit.
+
+Les trois piliers empiriques de Scrum sont~:
+\begin{itemize}
+  \item \textbf{Transparence~:} chaque aspect du processus est visible par
+        toutes les parties prenantes.
+  \item \textbf{Inspection~:} les artefacts et la progression sont examinés
+        régulièrement pour détecter les écarts.
+  \item \textbf{Adaptation~:} tout écart identifié est corrigé au plus tôt
+        pour minimiser la dérive.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.85\textwidth}{\centering\vspace{3cm}
+    \textit{[INSÉRER SCHÉMA : Cycle Scrum — Sprint Planning $\rightarrow$
+    Sprint (Daily) $\rightarrow$ Sprint Review $\rightarrow$ Rétrospective
+    $\rightarrow$ nouveau Sprint]}
+  \vspace{3cm}}}
+  \caption{Le cycle Scrum}
+  \label{fig:cycle-scrum}
+\end{figure}
+
+\subsubsection{Rôles Scrum}
+
+\begin{table}[H]
+  \centering
+  \caption{Adaptation des rôles Scrum au contexte PFE}
+  \label{tab:roles-scrum}
+  \begin{tabularx}{\textwidth}{l l X}
+    \toprule
+    \textbf{Rôle Scrum} & \textbf{Personne} & \textbf{Responsabilité} \\
+    \midrule
+    Product Owner & Encadrant entreprise (Sofrecom) &
+      Définit et priorise le Product Backlog~; valide les incréments~;
+      arbitre les choix fonctionnels \\
+    \addlinespace
+    Scrum Master & Encadrant académique &
+      Veille au respect de la méthodologie~; facilite la levée des
+      obstacles~; garantit la qualité académique \\
+    \addlinespace
+    Équipe de développement & Étudiant stagiaire &
+      Conception, développement full-stack, pipeline IA,
+      tests, documentation \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Éléments clés de Scrum}
+
+\textbf{Artefacts~:}
+\begin{itemize}
+  \item \textbf{Product Backlog~:} liste ordonnée et exhaustive de toutes les
+        fonctionnalités du produit, priorisée par valeur métier.
+  \item \textbf{Sprint Backlog~:} sous-ensemble du Product Backlog sélectionné
+        pour un sprint donné, avec les tâches décomposées.
+  \item \textbf{Incrément~:} somme de tous les items complétés et validés,
+        constituant un produit potentiellement livrable.
+\end{itemize}
+
+\textbf{Cérémonies~:}
+\begin{itemize}
+  \item \textbf{Sprint Planning} (2h)~: sélection des items, estimation de
+        l'effort, définition de l'objectif du sprint.
+  \item \textbf{Daily Standup} (15 min)~: synchronisation quotidienne (adapté en
+        journal de bord dans le contexte solo).
+  \item \textbf{Sprint Review} (1h)~: démonstration du logiciel fonctionnel au
+        Product Owner.
+  \item \textbf{Sprint Rétrospective} (45 min)~: bilan du processus,
+        identification des axes d'amélioration.
+  \item \textbf{Backlog Refinement} (1h)~: affinage et ré-estimation des items
+        à venir.
+\end{itemize}
+
+% ────────────────────────────────────────────────────────────
+\subsection{Product Backlog}
+% ────────────────────────────────────────────────────────────
+
+Le Product Backlog complet de SofClimb comprend \textbf{53 User Stories}
+réparties sur 5 sprints, pour un total de \textbf{245 points de story}
+(estimation Fibonacci). Chaque user story suit le format standardisé~:
+\textit{« En tant que [rôle], je veux [action], afin que [bénéfice] »}.
+
+\begin{longtable}{|p{1cm}|p{9.5cm}|p{2.5cm}|p{0.8cm}|}
+  \hline
+  \textbf{ID} & \textbf{User Story (format : En tant que... je veux...)} & \textbf{Rôle} & \textbf{Pts} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{ID} & \textbf{User Story} & \textbf{Rôle} & \textbf{Pts} \\
+  \hline
+  \endhead
+  \hline
+  \multicolumn{4}{r}{\textit{Suite page suivante}} \\
+  \endfoot
+  \hline
+  \endlastfoot
+  
+  % ══════ SPRINT 1 ══════
+  \rowcolor{orangeColor!15}
+  \multicolumn{4}{l}{\textbf{\large \color{orangeColor}SPRINT 1 — Fondations, Authentification \& Infrastructure (33 pts)}} \\
+  \hline
+  \rowcolor{white}
+  US-01 & En tant qu'utilisateur, je veux recevoir un OTP par e-mail afin de me connecter de manière sécurisée & Tous & 3 \\
+  \hline
+  \rowcolor{white}
+  US-02 & En tant qu'utilisateur, je veux vérifier mon OTP et recevoir un token JWT afin d'accéder à la plateforme & Tous & 3 \\
+  \hline
+  \rowcolor{white}
+  US-03 & En tant qu'utilisateur, je veux que ma session soit rafraîchie automatiquement afin de ne pas être déconnecté inopinément & Tous & 2 \\
+  \hline
+  \rowcolor{white}
+  US-04 & En tant qu'utilisateur, je veux me déconnecter et invalider ma session afin de sécuriser mon compte & Tous & 1 \\
+  \hline
+  \rowcolor{white}
+  US-05 & En tant que collaborateur, je veux compléter un assistant d'onboarding (configuration manuelle) afin que mon profil soit correctement initialisé & Collab. & 8 \\
+  \hline
+  \rowcolor{white}
+  US-06 & En tant que collaborateur, je veux télécharger mon CV pendant l'onboarding afin que mon profil soit auto-complété par l'IA & Collab. & 8 \\
+  \hline
+  \rowcolor{white}
+  US-07 & En tant qu'administrateur, je veux créer, modifier et supprimer des utilisateurs en masse via import CSV afin de provisionner rapidement les comptes & Admin & 5 \\
+  \hline
+  \rowcolor{white}
+  US-08 & En tant qu'administrateur, je veux gérer les départements et les postes de travail afin de structurer l'organisation & Admin & 3 \\
+  \hline
+  \addlinespace
+  
+  % ══════ SPRINT 2 ══════
+  \rowcolor{orangeColor!15}
+  \multicolumn{4}{l}{\textbf{\large \color{orangeColor}SPRINT 2 — Construction du Profil Collaborateur (38 pts)}} \\
+  \hline
+  \rowcolor{white}
+  US-09 & En tant que collaborateur, je veux modifier ma biographie et mon statut de mobilité afin d'exprimer mes aspirations & Collab. & 3 \\
+  \hline
+  \rowcolor{white}
+  US-10 & En tant que collaborateur, je veux gérer mes informations de contact (LinkedIn, GitHub, téléphone) afin de faciliter les échanges & Collab. & 2 \\
+  \hline
+  \rowcolor{white}
+  US-11 & En tant que collaborateur, je veux ajouter, modifier et supprimer mes formations académiques afin de documenter mon parcours & Collab. & 3 \\
+  \hline
+  \rowcolor{white}
+  US-12 & En tant que collaborateur, je veux ajouter, modifier et supprimer mes expériences professionnelles afin de valoriser mon expertise & Collab. & 3 \\
+  \hline
+  \rowcolor{white}
+  US-13 & En tant que collaborateur, je veux ajouter, modifier et supprimer mes certifications afin de prouver mes qualifications & Collab. & 3 \\
+  \hline
+  \rowcolor{white}
+  US-14 & En tant que collaborateur, je veux gérer mon historique de formations personnelles afin de documenter ma formation continue & Collab. & 3 \\
+  \hline
+  \rowcolor{white}
+  US-15 & En tant que collaborateur, je veux télécharger et supprimer mon document CV afin de garder mon profil à jour & Collab. & 3 \\
+  \hline
+  \rowcolor{white}
+  US-16 & En tant que collaborateur, je veux mettre à jour mon profil via un nouveau CV avec révision IA afin de synchroniser automatiquement mes compétences & Collab. & 13 \\
+  \hline
+  \rowcolor{white}
+  US-17 & En tant que Talent Manager ou collaborateur, je veux consulter le profil public d'un collaborateur afin d'évaluer son adéquation avec les besoins & TM / Collab & 5 \\
+  \hline
+  \addlinespace
+  
+  % ══════ SPRINT 3 ══════
+  \rowcolor{orangeColor!15}
+  \multicolumn{4}{l}{\textbf{\large \color{orangeColor}SPRINT 3 — Écosystème des Compétences \& Dashboard (55 pts)}} \\
+  \hline
+  \rowcolor{white}
+  US-18 & En tant que Talent Manager, je veux créer et gérer les catégories hiérarchiques de compétences afin de structurer le référentiel & TM & 5 \\
+  \hline
+  \rowcolor{white}
+  US-19 & En tant que Talent Manager, je veux créer, modifier et supprimer des compétences dans les catégories afin de maintenir le catalogue à jour & TM & 5 \\
+  \hline
+  \rowcolor{white}
+  US-20 & En tant que Talent Manager, je veux générer par IA un lot de compétences pour une catégorie afin d'accélérer l'enrichissement du catalogue & TM & 8 \\
+  \hline
+  \rowcolor{white}
+  US-21 & En tant que collaborateur, je veux parcourir le catalogue de compétences filtré par catégorie afin de découvrir les compétences disponibles & Collab. & 3 \\
+  \hline
+  \rowcolor{white}
+  US-22 & En tant que collaborateur, je veux ajouter des compétences à mon portefeuille et définir mon niveau de maîtrise afin de documenter mon expertise & Collab. & 5 \\
+  \hline
+  \rowcolor{white}
+  US-23 & En tant que collaborateur, je veux retirer des compétences de mon profil afin de maintenir une description exacte & Collab. & 2 \\
+  \hline
+  \rowcolor{white}
+  US-24 & En tant que collaborateur, je veux soumettre une demande d'ajout de compétence inexistante afin de contribuer à l'évolution du catalogue & Collab. & 5 \\
+  \hline
+  \rowcolor{white}
+  US-25 & En tant que Talent Manager, je veux approuver ou rejeter les demandes de compétences afin de gouverner le référentiel & TM & 8 \\
+  \hline
+  \rowcolor{white}
+  US-26 & En tant que Talent Manager, je veux activer/désactiver la vérification d'une compétence afin de valider les acquisitions & TM & 5 \\
+  \hline
+  \rowcolor{white}
+  US-27 & En tant que collaborateur, je veux consulter mon tableau de bord (graphique radar, score de complétion, activité) afin de visualiser mon profil & Collab. & 8 \\
+  \hline
+  \addlinespace
+  
+  % ══════ SPRINT 4 ══════
+  \rowcolor{orangeColor!15}
+  \multicolumn{4}{l}{\textbf{\large \color{orangeColor}SPRINT 4 — Marketplace de Projets \& Staffing (73 pts)}} \\
+  \hline
+  \rowcolor{white}
+  US-28 & En tant que Talent Manager, je veux créer, modifier et archiver des projets afin de gérer le portefeuille de missions & TM & 5 \\
+  \hline
+  \rowcolor{white}
+  US-29 & En tant que Talent Manager, je veux définir les rôles requis avec compétences et effectif cible afin de structurer les besoins & TM & 8 \\
+  \hline
+  \rowcolor{white}
+  US-30 & En tant que Talent Manager, je veux publier ou dépublier des rôles sur la marketplace afin de contrôler la visibilité & TM & 3 \\
+  \hline
+  \rowcolor{white}
+  US-31 & En tant que collaborateur, je veux parcourir les rôles ouverts dans la marketplace afin de découvrir les opportunités & Collab. & 5 \\
+  \hline
+  \rowcolor{white}
+  US-32 & En tant que collaborateur, je veux consulter le détail complet d'un projet et ses rôles afin d'évaluer mon intérêt & Collab. & 3 \\
+  \hline
+  \rowcolor{white}
+  US-33 & En tant que collaborateur, je veux postuler à un rôle de projet afin de manifester mon intérêt & Collab. & 5 \\
+  \hline
+  \rowcolor{white}
+  US-34 & En tant que collaborateur, je veux retirer une candidature afin de modifier mes choix & Collab. & 2 \\
+  \hline
+  \rowcolor{white}
+  US-35 & En tant que collaborateur, je veux voir l'état de toutes mes candidatures afin de suivre mon parcours & Collab. & 3 \\
+  \hline
+  \rowcolor{white}
+  US-36 & En tant que collaborateur, je veux consulter mes affectations actives et passées afin de suivre mon historique & Collab. & 3 \\
+  \hline
+  \rowcolor{white}
+  US-37 & En tant que Talent Manager, je veux examiner et approuver/rejeter les candidatures reçues afin de valider les profils & TM & 8 \\
+  \hline
+  \rowcolor{white}
+  US-38 & En tant que Talent Manager, je veux voir un classement IA des candidatures pour chaque rôle afin de prioriser les meilleurs profils & TM & 8 \\
+  \hline
+  \rowcolor{white}
+  US-39 & En tant que Talent Manager, je veux affecter directement un collaborateur à un rôle afin de répondre aux urgences & TM & 5 \\
+  \hline
+  \rowcolor{white}
+  US-40 & En tant que Talent Manager, je veux désaffecter un collaborateur afin de gérer les transitions & TM & 2 \\
+  \hline
+  \rowcolor{white}
+  US-41 & En tant que Talent Manager, je veux visualiser l'entonnoir de staffing d'un projet afin de suivre la progression du recrutement & TM & 5 \\
+  \hline
+  \rowcolor{white}
+  US-42 & En tant que Talent Manager, je veux consulter mon tableau de bord (capacité, rôles, tendances) afin d'avoir une vue stratégique & TM & 13 \\
+  \hline
+  \addlinespace
+  
+  % ══════ SPRINT 5 ══════
+  \rowcolor{orangeColor!15}
+  \multicolumn{4}{l}{\textbf{\large \color{orangeColor}SPRINT 5 — Formations, Notifications \& IA Avancée (46 pts)}} \\
+  \hline
+  \rowcolor{white}
+  US-43 & En tant que Talent Manager, je veux créer et publier des programmes de formation avec compétences liées afin de proposer des formations pertinentes & TM & 5 \\
+  \hline
+  \rowcolor{white}
+  US-44 & En tant que Talent Manager, je veux valider ou rejeter les preuves de complétion de formation afin de certifier les acquisitions & TM & 8 \\
+  \hline
+  \rowcolor{white}
+  US-45 & En tant que collaborateur, je veux parcourir le catalogue de formations avec filtres afin de découvrir les opportunités de développement & Collab. & 3 \\
+  \hline
+  \rowcolor{white}
+  US-46 & En tant que collaborateur, je veux m'inscrire à un programme de formation afin de développer mes compétences & Collab. & 3 \\
+  \hline
+  \rowcolor{white}
+  US-47 & En tant que collaborateur, je veux soumettre une preuve de complétion (certificat, attestation) afin de documenter ma formation & Collab. & 5 \\
+  \hline
+  \rowcolor{white}
+  US-48 & En tant que collaborateur, je veux annuler mon inscription à une formation afin de modifier mes choix & Collab. & 2 \\
+  \hline
+  \rowcolor{white}
+  US-49 & En tant qu'utilisateur, je veux recevoir des notifications en temps réel pour les événements clés afin de rester informé & Tous & 5 \\
+  \hline
+  \rowcolor{white}
+  US-50 & En tant qu'utilisateur, je veux marquer les notifications comme lues afin de gérer mon flux & Tous & 2 \\
+  \hline
+  \rowcolor{white}
+  US-51 & En tant que collaborateur, je veux recevoir des recommandations IA de compétences basées sur mes écarts afin de cibler mon développement & Collab. & 8 \\
+  \hline
+  \rowcolor{white}
+  US-52 & En tant que collaborateur, je veux recevoir des recommandations IA de formations pertinentes afin de progresser stratégiquement & Collab. & 8 \\
+  \hline
+  \rowcolor{white}
+  US-53 & En tant que Talent Manager, je veux parcourir et gérer le vivier de talents (filtres, recherche) afin d'identifier les ressources disponibles & TM & 5 \\
+  
+\end{longtable}
+
+% ────────────────────────────────────────────────────────────
+\section{Planification de projet}
+% ────────────────────────────────────────────────────────────
+
+Le projet a été organisé en \textbf{cinq sprints} sur une durée totale de
+\textbf{dix-sept semaines}, soit environ quatre mois de développement.
+
+\begin{table}[H]
+  \centering
+  \caption{Planification des sprints}
+  \label{tab:planification-sprints}
+  \begin{tabularx}{\textwidth}{c X c c}
+    \toprule
+    \textbf{Sprint} & \textbf{Objectif} & \textbf{Durée} & \textbf{Points} \\
+    \midrule
+    1 & Fondations, Authentification \& Infrastructure Admin & 3 sem. & 33 \\
+    2 & Construction du Profil Collaborateur & 3 sem. & 38 \\
+    3 & Écosystème des Compétences \& Tableau de Bord & 3 sem. & 47 \\
+    4 & Marketplace de Projets \& Staffing & 4 sem. & 73 \\
+    5 & Formations, Notifications, IA \& Vivier de Talents & 4 sem. & 54 \\
+    \midrule
+    \multicolumn{2}{r}{\textbf{Total}} & \textbf{17 sem.} & \textbf{245} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+L'estimation utilise la suite de Fibonacci (1, 2, 3, 5, 8, 13) comme échelle
+de points de story, permettant de refléter l'incertitude croissante des
+fonctionnalités complexes.
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.85\textwidth}{\centering\vspace{2.5cm}
+    \textit{[INSÉRER SCHÉMA : Diagramme de Gantt — planification des 5 sprints
+    sur 17 semaines avec les livrables clés]}
+  \vspace{2.5cm}}}
+  \caption{Planification temporelle des sprints}
+  \label{fig:gantt-sprints}
+\end{figure}
+
+% ────────────────────────────────────────────────────────────
+\section{Tests logiciels}
+% ────────────────────────────────────────────────────────────
+
+La stratégie de test adoptée pour SofClimb repose sur une approche de
+\textbf{tests manuels systématiques} appliqués à chaque user story avant
+validation. La Définition de Terminé (DoD) du projet impose~:
+
+\begin{enumerate}
+  \item L'endpoint backend est implémenté et validé avec les schémas Pydantic v2
+  \item Les interactions base de données utilisent SQLAlchemy 2.0+ sans
+        requêtes N+1
+  \item Le composant frontend est implémenté en TypeScript strict (sans
+        \texttt{any})
+  \item Le hook TanStack Query est configuré avec les bonnes clés de cache
+  \item L'interface respecte le système de design Orange Group
+  \item La fonctionnalité est testée manuellement (scénario nominal + cas limites)
+  \item Le code est fusionné dans la branche \texttt{main}
+  \item Aucune régression sur les fonctionnalités précédentes
+\end{enumerate}
+
+Pour chaque sprint, les scénarios de test sont documentés sous forme de
+tableaux incluant~: le cas de test, les données d'entrée, le résultat attendu
+et le résultat obtenu.
+
+% ────────────────────────────────────────────────────────────
+\section{Environnement de travail}
+% ────────────────────────────────────────────────────────────
+
+Cette section présente l'ensemble des technologies utilisées dans le
+développement de SofClimb, organisées par couche architecturale.
+
+\subsection{Technologies Frontend}
+
+\begin{table}[H]
+  \centering
+  \caption{Technologies frontend}
+  \label{tab:tech-frontend}
+  \begin{tabularx}{\textwidth}{l l X}
+    \toprule
+    \textbf{Technologie} & \textbf{Version} & \textbf{Rôle} \\
+    \midrule
+    React & 19.2 & Bibliothèque de construction d'interfaces utilisateur
+      composables, avec Server Components et transitions asynchrones \\
+    TypeScript & 5.9 & Typage statique strict, inférence avancée,
+      intégration IDE complète \\
+    Vite & 8.x & Serveur de développement instantané (modules ES natifs),
+      bundler optimisé pour la production \\
+    TanStack Router & 1.168 & Routage type-safe avec code-splitting
+      automatique et génération de fichiers de routes \\
+    TanStack Query & 5.95 & Gestion de l'état serveur (cache, revalidation,
+      stale-time, mutations optimistes) \\
+    Tailwind CSS & 4.2 & Framework CSS utility-first, tokens de design,
+      conformité à la charte Orange \\
+    shadcn/ui & — & Composants accessibles (Radix UI + Tailwind), contrôle
+      total du style \\
+    Zustand & 5.0 & Gestion d'état global légère, stores immuables
+      basés sur les hooks \\
+    Zod & 4.3 & Validation de schémas au runtime, inférence de types
+      TypeScript, intégration formulaires \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.08\textwidth]{figures/technologies/react.png}\hspace{0.5cm}
+  \includegraphics[width=0.08\textwidth]{figures/technologies/typescript.png}\hspace{0.5cm}
+  \includegraphics[width=0.08\textwidth]{figures/technologies/vitejs.png}\hspace{0.5cm}
+  \includegraphics[width=0.08\textwidth]{figures/technologies/tanstack.png}\hspace{0.5cm}
+  \includegraphics[width=0.08\textwidth]{figures/technologies/tailwindcss.png}\hspace{0.5cm}
+  \includegraphics[width=0.08\textwidth]{figures/technologies/shadcn.png}\hspace{0.5cm}
+  \includegraphics[width=0.08\textwidth]{figures/technologies/zustand.png}\hspace{0.5cm}
+  \includegraphics[width=0.08\textwidth]{figures/technologies/zod.png}
+  \caption{Logos des technologies frontend}
+  \label{fig:logos-frontend}
+\end{figure}
+
+\subsection{Technologies Backend}
+
+\begin{table}[H]
+  \centering
+  \caption{Technologies backend}
+  \label{tab:tech-backend}
+  \begin{tabularx}{\textwidth}{l l X}
+    \toprule
+    \textbf{Technologie} & \textbf{Version} & \textbf{Rôle} \\
+    \midrule
+    Python & 3.12+ & Langage interprété, écosystème riche pour le web
+      et l'IA, typage graduel (PEP 484) \\
+    FastAPI & 0.115+ & Framework ASGI asynchrone, documentation OpenAPI
+      automatique, validation par annotations de type \\
+    SQLAlchemy & 2.0+ & ORM avec support async/await natif, unit of work,
+      stratégies de chargement optimisées \\
+    Alembic & 1.13+ & Migrations de schéma versionnées, génération
+      automatique des différences \\
+    Pydantic & 2.x & Validation et sérialisation type-safe, mode strict,
+      performances natives (Rust) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.08\textwidth]{figures/technologies/python.png}\hspace{0.5cm}
+  \includegraphics[width=0.08\textwidth]{figures/technologies/fastapi.png}\hspace{0.5cm}
+  \includegraphics[width=0.08\textwidth]{figures/technologies/sqlalchemy.png}\hspace{0.5cm}
+  \includegraphics[width=0.08\textwidth]{figures/technologies/pydantic.png}
+  \caption{Logos des technologies backend}
+  \label{fig:logos-backend}
+\end{figure}
+
+\subsection{Intelligence Artificielle}
+
+\begin{table}[H]
+  \centering
+  \caption{Technologies d'intelligence artificielle}
+  \label{tab:tech-ia}
+  \begin{tabularx}{\textwidth}{l l X}
+    \toprule
+    \textbf{Technologie} & \textbf{Version} & \textbf{Rôle} \\
+    \midrule
+    Pydantic AI & 0.1+ & Framework d'orchestration d'agents LLM, pipelines
+      typés, observabilité intégrée \\
+    Groq & API & Plateforme d'inférence LLM sur matériel LPU, latence
+      ultra-faible pour la classification sémantique \\
+    Llama 3.3 70B & — & Modèle de langage utilisé pour l'extraction
+      structurée de données de CV \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.08\textwidth]{figures/technologies/pydantic_ai.png}\hspace{0.5cm}
+  \includegraphics[width=0.08\textwidth]{figures/technologies/groq.png}
+  \caption{Logos des technologies IA}
+  \label{fig:logos-ia}
+\end{figure}
+
+\subsection{Base de données}
+
+\begin{table}[H]
+  \centering
+  \caption{Système de gestion de base de données}
+  \label{tab:tech-db}
+  \begin{tabularx}{\textwidth}{l l X}
+    \toprule
+    \textbf{Technologie} & \textbf{Version} & \textbf{Rôle} \\
+    \midrule
+    PostgreSQL & 16+ & SGBD relationnel ACID, extensible, performant pour
+      les charges complexes (jointures, index, full-text) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.08\textwidth]{figures/technologies/postgresql.png}
+  \caption{Logo PostgreSQL}
+  \label{fig:logo-postgresql}
+\end{figure}
+
+\subsection{Infrastructure et outils de développement}
+
+\begin{table}[H]
+  \centering
+  \caption{Infrastructure et outils de développement}
+  \label{tab:tech-infra}
+  \begin{tabularx}{\textwidth}{l l X}
+    \toprule
+    \textbf{Technologie} & \textbf{Version} & \textbf{Rôle} \\
+    \midrule
+    Docker & 24+ & Conteneurisation des services, isolation des
+      environnements, reproductibilité \\
+    Docker Compose & 2.x & Orchestration multi-conteneurs (backend,
+      PostgreSQL, volumes) via configuration YAML \\
+    Bun & 1.x & Runtime JavaScript/TypeScript ultra-rapide, gestionnaire
+      de paquets intégré, implémentation Zig \\
+    Git & 2.x & Système de contrôle de version distribué \\
+    GitHub & — & Hébergement du code, revue de code, suivi des issues \\
+    Ruff & 0.8+ & Linter et formateur Python basé sur Rust, 100x plus
+      rapide que Flake8/Black \\
+    VS Code & — & IDE principal avec extensions (Copilot, Python, ESLint) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.08\textwidth]{figures/technologies/docker.png}\hspace{0.5cm}
+  \includegraphics[width=0.08\textwidth]{figures/technologies/bun.png}\hspace{0.5cm}
+  \includegraphics[width=0.08\textwidth]{figures/technologies/git.png}\hspace{0.5cm}
+  \includegraphics[width=0.08\textwidth]{figures/technologies/github.png}\hspace{0.5cm}
+  \includegraphics[width=0.08\textwidth]{figures/technologies/ruff.png}
+  \caption{Logos des outils d'infrastructure et de développement}
+  \label{fig:logos-infra}
+\end{figure}
+
+% ────────────────────────────────────────────────────────────
+\section{Architecture logicielle}
+% ────────────────────────────────────────────────────────────
+
+\subsection{Architecture API REST}
+
+SofClimb adopte une architecture \textbf{REST} (\textit{Representational State
+Transfer}) pour la communication entre le frontend et le backend. Les principes
+fondamentaux respectés sont~:
+
+\begin{itemize}
+  \item \textbf{Statelessness~:} chaque requête contient toutes les
+        informations nécessaires à son traitement (token JWT dans le header
+        \texttt{Authorization}).
+  \item \textbf{Interface uniforme~:} les ressources sont identifiées par des
+        URI sémantiques (ex.~: \texttt{/api/v1/collaborator/skills}).
+  \item \textbf{Représentations~:} les données sont échangées exclusivement
+        en JSON, avec des schémas Pydantic garantissant la conformité.
+  \item \textbf{Code de statut HTTP~:} utilisation rigoureuse des codes
+        standards (200, 201, 400, 401, 403, 404, 409, 422, 500).
+\end{itemize}
+
+\subsection{Architecture client-serveur découplée}
+
+La plateforme suit une architecture \textbf{client-serveur strictement
+découplée}~:
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.85\textwidth}{\centering\vspace{3cm}
+    \textit{[INSÉRER SCHÉMA : Architecture client-serveur —\\
+    Client (React SPA) $\leftrightarrow$ API REST (FastAPI)
+    $\leftrightarrow$ PostgreSQL\\
+    + Pipeline IA (Groq) + WebSocket (Notifications)]}
+  \vspace{3cm}}}
+  \caption{Architecture globale de SofClimb}
+  \label{fig:architecture-globale}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Couche présentation (Frontend)~:} application monopage (SPA)
+        React 19, communiquant uniquement via des appels HTTP REST et WebSocket.
+  \item \textbf{Couche métier (Backend)~:} API FastAPI organisée en domaines
+        fonctionnels (\texttt{auth/}, \texttt{collaborator/},
+        \texttt{talent-manager/}, \texttt{admin/}), avec une couche de services
+        encapsulant la logique métier.
+  \item \textbf{Couche persistance~:} PostgreSQL accessible via SQLAlchemy 2.0
+        en mode asynchrone (\texttt{asyncpg}).
+  \item \textbf{Couche IA~:} pipeline d'extraction de CV appelant l'API Groq
+        de manière asynchrone avec gestion de concurrence.
+  \item \textbf{Couche temps réel~:} connexion WebSocket pour les notifications
+        push avec authentification par token.
+\end{itemize}
+
+\subsection{Organisation du backend (Domain-Driven Design)}
+
+Le backend est organisé selon les principes du \textit{Domain-Driven Design}
+(DDD)~: chaque domaine fonctionnel dispose de sa propre structure isolée~:
+
+\begin{lstlisting}[language={}, caption={Organisation des modules backend}, label={lst:backend-structure}]
+app/
+  api/routers/      # Couche transport (routes HTTP)
+  services/         # Couche metier (logique applicative)
+    auth.py
+    collaborator/   # Domaine Collaborateur
+    talent_manager/ # Domaine Talent Manager
+    admin/          # Domaine Admin
+  database/models/  # Couche persistance (modeles SQLAlchemy)
+  schemas/          # Contrats d'interface (schemas Pydantic)
+  cv_pipeline/      # Module IA (extraction CV)
+  core/             # Transverse (config, securite, utils)
+\end{lstlisting}
+
+Ce découpage garantit~:
+\begin{itemize}
+  \item L'isolation des domaines (un changement dans un domaine n'impacte pas
+        les autres)
+  \item La testabilité (les services sont injectables et mockables)
+  \item La séparation stricte entre les modèles de base de données et les
+        schémas d'API (aucune fuite du modèle ORM vers le frontend)
+\end{itemize}
+
+% ────────────────────────────────────────────────────────────
+\section*{Conclusion}
+% ────────────────────────────────────────────────────────────
+
+Ce chapitre a présenté le cadre méthodologique et technique du projet. Le choix
+de Scrum a été justifié par les caractéristiques du projet (périmètre évolutif,
+composant IA, supervision périodique). Le Product Backlog de 53 User Stories
+a été détaillé, ainsi que la planification en cinq sprints sur dix-sept semaines.
+L'environnement de travail couvre un stack technologique moderne et cohérent~:
+FastAPI et PostgreSQL côté serveur, React 19 et TypeScript côté client, Groq LLM
+pour l'intelligence artificielle, le tout conteneurisé avec Docker.
+L'architecture REST découplée et l'organisation DDD du backend constituent les
+fondations techniques sur lesquelles repose la réalisation détaillée dans les
+chapitres suivants.
+
+Le chapitre suivant inaugure la phase de réalisation avec le Sprint 1~:
+authentification, onboarding et infrastructure d'administration.

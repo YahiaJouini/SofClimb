@@ -1,0 +1,448 @@
+% ============================================================
+%  CHAPITRE 2 — ÉTUDE PRÉALABLE
+%  Projet : SofClimb — Plateforme de mobilité interne & staffing
+% ============================================================
+
+\chapter{Étude préalable}
+
+\section*{Introduction}
+Ce chapitre présente l'étude préalable réalisée avant la phase de conception.
+Il analyse les solutions existantes sur le marché de la gestion des talents et
+de la mobilité interne, identifie leurs forces et leurs limites, puis expose en
+détail la solution proposée~: SofClimb, ses composantes fonctionnelles, son
+architecture et ses rôles d'utilisation.
+
+% ────────────────────────────────────────────────────────────
+\section{Analyse des processus actuels de gestion de carrière}
+% ────────────────────────────────────────────────────────────
+
+\subsection{Description du processus actuel}
+
+La gestion de carrière est un processus clé des ressources humaines qui vise à
+accompagner les collaborateurs dans leur évolution professionnelle au sein de
+l'entreprise. Elle permet d'identifier les compétences, de planifier les
+formations et de favoriser la mobilité interne. Le processus actuel comprend
+plusieurs étapes~:
+
+\subsubsection{Évaluation des performances}
+
+Les collaborateurs participent à des entretiens annuels ou semestriels avec leur
+manager. Ces entretiens permettent de~:
+\begin{itemize}
+  \item Évaluer les résultats et la performance globale
+  \item Identifier les compétences développées
+  \item Déterminer les points forts et axes d'amélioration
+\end{itemize}
+
+Cependant, ces évaluations restent souvent subjectives et peu standardisées, ce
+qui crée des disparités d'appréciation selon les managers.
+
+\subsubsection{Expression des aspirations professionnelles}
+
+Les collaborateurs peuvent exprimer leurs souhaits d'évolution lors des
+entretiens. Cette étape permet de~:
+\begin{itemize}
+  \item Discuter des objectifs de carrière
+  \item Identifier les métiers ou postes visés
+  \item Comprendre les motivations du collaborateur
+\end{itemize}
+
+Toutefois, les opportunités internes ne sont pas toujours clairement visibles
+pour les employés, limitant l'expression spontanée des aspirations.
+
+\subsubsection{Identification des besoins en compétences}
+
+Les managers et RH analysent les compétences nécessaires pour atteindre les
+objectifs professionnels. Cela consiste à~:
+\begin{itemize}
+  \item Comparer les compétences actuelles avec celles requises pour un poste cible
+  \item Identifier les écarts de compétences (\textit{skill gaps})
+  \item Définir les priorités de développement
+\end{itemize}
+
+Cette analyse est souvent basée sur l'expérience humaine plutôt que sur des
+données structurées, ce qui limite son objectivité.
+
+\subsubsection{Plan de formation et de développement}
+
+Des actions de développement sont proposées pour combler les écarts de
+compétences. Cela peut inclure~:
+\begin{itemize}
+  \item Formations techniques ou comportementales
+  \item Certifications professionnelles
+  \item Participation à des projets formateurs
+\end{itemize}
+
+Cependant, ces formations ne sont pas toujours directement liées à un plan de
+carrière précis, ni alignées avec les besoins futurs de l'organisation.
+
+\subsubsection{Mobilité interne}
+
+Lorsqu'un poste se libère, l'entreprise favorise parfois la mobilité interne.
+Le processus implique~:
+\begin{itemize}
+  \item Publication de l'offre en interne
+  \item Candidature des collaborateurs intéressés
+  \item Sélection par les RH et les managers
+\end{itemize}
+
+Ce système peut limiter la détection automatique des talents qui ne postulent
+pas spontanément, entraînant une sous-optimisation des affectations.
+
+\subsection{Limites identifiées}
+
+L'analyse du processus actuel met en évidence plusieurs points faibles
+critiques~:
+
+\begin{itemize}
+  \item \textbf{Manque de visibilité des opportunités internes~:} les
+        collaborateurs ne savent pas toujours vers quels métiers ou postes ils
+        peuvent évoluer, ce qui décourage la mobilité interne proactive.
+
+  \item \textbf{Décisions basées sur des perceptions subjectives~:} les
+        évaluations et propositions d'évolution dépendent fortement de l'avis
+        du manager, introduisant des biais cognitifs et des inconsistances.
+
+  \item \textbf{Absence de lien clair entre compétences, métiers et
+        formations~:} il n'existe pas de correspondance structurée et
+        centralisée entre les compétences actuelles, les compétences requises
+        pour des postes cibles, et les formations permettant de combler l'écart.
+
+  \item \textbf{Données RH dispersées~:} les informations sur les compétences
+        et les parcours sont souvent réparties entre plusieurs outils ou
+        documents (fichiers Excel, e-mails, entretiens d'appréciation),
+        rendant difficile l'exploitation globale des données.
+
+  \item \textbf{Sous-exploitation des talents internes~:} certains
+        collaborateurs ayant le potentiel d'évoluer ne sont pas identifiés par
+        les systèmes actuels, entraînant des opportunités manquées et une
+        fidélisation réduite.
+
+  \item \textbf{Processus chronophage~:} la constitution des équipes projet
+        requiert plusieurs semaines de négociations informelles entre managers,
+        retardant la mise en place opérationnelle.
+
+  \item \textbf{Manque d'équité~:} sans système objectif, les décisions de
+        mobilité favorisent souvent les collaborateurs visibles ou ayant des
+        relations privilégiées avec le management.
+\end{itemize}
+
+% ────────────────────────────────────────────────────────────
+\section{Étude de l'existant}
+% ────────────────────────────────────────────────────────────
+
+Le marché des solutions de gestion des talents et de mobilité interne est
+dominé par quelques acteurs majeurs, principalement orientés vers les grandes
+entreprises internationales. L'analyse qui suit porte sur les solutions les
+plus pertinentes dans le contexte de Sofrecom Tunisie.
+
+\subsection{LinkedIn Talent Insights}
+
+LinkedIn Talent Insights est un outil d'analyse du marché du travail développé
+par Microsoft. Il exploite la base de données de plus de 900 millions de profils
+LinkedIn pour fournir des analyses sur les bassins de talents, les tendances de
+compétences et la concurrence en recrutement.
+
+\textbf{Fonctionnalités principales~:}
+\begin{itemize}
+  \item Analyse des bassins de talents par zone géographique et compétences
+  \item Benchmarking des tendances de recrutement sectoriel
+  \item Rapports de \textit{talent flow} (flux de talents entre entreprises)
+  \item Identification des compétences émergentes par secteur
+\end{itemize}
+
+\textbf{Limitations dans notre contexte~:}
+\begin{itemize}
+  \item Orientation exclusivement externe (recrutement, non mobilité interne)
+  \item Aucune gestion de profils internes ni de référentiel de compétences privé
+  \item Données basées sur les profils publics (biais de déclaration)
+  \item Coût de licence élevé pour un usage limité à la mobilité interne
+\end{itemize}
+
+\subsection{Workday HCM}
+
+Workday Human Capital Management est une suite RH cloud de niveau
+\textit{enterprise}, couvrant l'intégralité du cycle de vie employé~: du
+recrutement à la gestion des performances, en passant par la planification
+de la main-d'\oe{}uvre.
+
+\textbf{Fonctionnalités principales~:}
+\begin{itemize}
+  \item Gestion complète des profils employés et des compétences
+  \item Planification de la main-d'\oe{}uvre (\textit{workforce planning})
+  \item Modules de mobilité interne et de succession
+  \item Analyses RH avancées et tableaux de bord
+  \item Intégration native avec des ATS (\textit{Applicant Tracking Systems})
+\end{itemize}
+
+\textbf{Limitations dans notre contexte~:}
+\begin{itemize}
+  \item Complexité de déploiement (6 à 18 mois d'intégration)
+  \item Coût prohibitif pour une entité de taille intermédiaire
+  \item Personnalisation limitée des modèles de compétences
+  \item Pas d'extraction automatique de CV par IA intégrée nativement
+  \item Pas de marketplace interne de projets avec candidature directe
+\end{itemize}
+
+\subsection{SAP SuccessFactors}
+
+SAP SuccessFactors est la solution cloud de gestion des talents de SAP,
+déployée dans plus de 12\,000 entreprises à travers le monde. Elle couvre la
+gestion des performances, l'apprentissage, la rémunération et la planification
+de succession.
+
+\textbf{Fonctionnalités principales~:}
+\begin{itemize}
+  \item Gestion des objectifs et des évaluations de performance
+  \item Module de développement des talents et de succession
+  \item Catalogue de formations (SAP Learning)
+  \item Analyses prédictives basées sur le machine learning
+  \item Conformité réglementaire multi-pays
+\end{itemize}
+
+\textbf{Limitations dans notre contexte~:}
+\begin{itemize}
+  \item Rigidité de configuration (nécessite des consultants SAP certifiés)
+  \item Modèle de compétences prédéfini, difficile à adapter au domaine télécom
+  \item Aucun calcul dynamique d'écart de compétences par rapport à un rôle projet
+  \item Pas de marketplace interne avec candidature et scoring IA
+  \item Budget d'acquisition et de maintenance incompatible avec un projet interne
+\end{itemize}
+
+\subsection{Greenhouse / Lever}
+
+Greenhouse et Lever sont des plateformes spécialisées dans l'\textit{Applicant
+Tracking} (ATS), conçues pour optimiser les processus de recrutement externe.
+Elles sont largement adoptées par les startups et les entreprises technologiques.
+
+\textbf{Fonctionnalités principales~:}
+\begin{itemize}
+  \item Pipeline de recrutement avec étapes personnalisables
+  \item Scoring et classement automatique des candidats
+  \item Intégration avec les job boards et les réseaux sociaux
+  \item Rapports de diversité et d'efficacité du recrutement
+  \item Entretiens structurés avec grilles d'évaluation
+\end{itemize}
+
+\textbf{Limitations dans notre contexte~:}
+\begin{itemize}
+  \item Conception exclusive pour le recrutement externe (pas de mobilité interne)
+  \item Aucune gestion de profils internes ni de cartographie de compétences
+  \item Pas de module de formation lié aux écarts de compétences
+  \item Pas de notion de projet interne avec rôles et affectations
+\end{itemize}
+
+% ────────────────────────────────────────────────────────────
+\section{Critiques de l'existant}
+% ────────────────────────────────────────────────────────────
+
+\subsection{Tableau comparatif}
+
+Le tableau~\ref{tab:comparatif-solutions} synthétise les capacités des solutions
+analysées selon les critères fonctionnels requis par Sofrecom Tunisie.
+
+\begin{table}[H]
+  \centering
+  \caption{Comparaison des solutions existantes avec les besoins identifiés}
+  \label{tab:comparatif-solutions}
+  \small
+  \begin{tabularx}{\textwidth}{X c c c c c}
+    \toprule
+    \textbf{Critère} & \rotatebox{60}{\textbf{LinkedIn}} &
+    \rotatebox{60}{\textbf{Workday}} & \rotatebox{60}{\textbf{SAP SF}} &
+    \rotatebox{60}{\textbf{Greenhouse}} & \rotatebox{60}{\textbf{SofClimb}} \\
+    \midrule
+    Référentiel de compétences personnalisable & \textcolor{red}{$\times$} &
+    $\sim$ & $\sim$ & \textcolor{red}{$\times$} & \textcolor{green!60!black}{\checkmark} \\
+    Extraction de CV par IA & \textcolor{red}{$\times$} &
+    \textcolor{red}{$\times$} & \textcolor{red}{$\times$} & $\sim$ & \textcolor{green!60!black}{\checkmark} \\
+    Calcul d'écart de compétences en temps réel & \textcolor{red}{$\times$} &
+    $\sim$ & \textcolor{red}{$\times$} & \textcolor{red}{$\times$} & \textcolor{green!60!black}{\checkmark} \\
+    Marketplace interne de projets & \textcolor{red}{$\times$} &
+    \textcolor{red}{$\times$} & \textcolor{red}{$\times$} & \textcolor{red}{$\times$} & \textcolor{green!60!black}{\checkmark} \\
+    Candidature et scoring IA & \textcolor{red}{$\times$} &
+    \textcolor{red}{$\times$} & \textcolor{red}{$\times$} & $\sim$ & \textcolor{green!60!black}{\checkmark} \\
+    Catalogue de formations lié aux écarts & \textcolor{red}{$\times$} &
+    $\sim$ & $\sim$ & \textcolor{red}{$\times$} & \textcolor{green!60!black}{\checkmark} \\
+    Notifications en temps réel (WebSocket) & \textcolor{red}{$\times$} &
+    $\sim$ & $\sim$ & \textcolor{red}{$\times$} & \textcolor{green!60!black}{\checkmark} \\
+    Coût adapté à un projet interne & $\sim$ &
+    \textcolor{red}{$\times$} & \textcolor{red}{$\times$} & $\sim$ & \textcolor{green!60!black}{\checkmark} \\
+    Déploiement rapide ($<$ 4 mois) & \textcolor{green!60!black}{\checkmark} &
+    \textcolor{red}{$\times$} & \textcolor{red}{$\times$} & \textcolor{green!60!black}{\checkmark} & \textcolor{green!60!black}{\checkmark} \\
+    \bottomrule
+  \end{tabularx}
+  \\[4pt]
+  \small \textcolor{green!60!black}{\checkmark}~: supporté \quad
+  $\sim$~: partiellement supporté \quad
+  \textcolor{red}{$\times$}~: non supporté
+\end{table}
+
+\subsection{Analyse des lacunes}
+
+L'analyse comparative révèle plusieurs lacunes communes à l'ensemble des
+solutions existantes~:
+
+\begin{enumerate}
+  \item \textbf{Orientation recrutement externe~:} la majorité des outils sont
+        conçus pour identifier et attirer des talents externes à l'entreprise,
+        non pour valoriser et mobiliser les collaborateurs existants.
+  \item \textbf{Absence d'analyse des écarts en temps réel~:} aucune solution
+        étudiée ne calcule dynamiquement le delta entre le profil d'un
+        collaborateur et les exigences spécifiques d'un rôle projet donné.
+  \item \textbf{Modèles de compétences rigides~:} les taxonomies de compétences
+        sont prédéfinies et difficiles à personnaliser selon le domaine métier
+        de l'entreprise (ici le secteur télécom/IT).
+  \item \textbf{Pas d'extraction intelligente de CV~:} aucune solution n'offre
+        un pipeline IA capable d'extraire automatiquement les compétences, les
+        expériences et les formations d'un CV pour alimenter le profil interne.
+  \item \textbf{Coût et complexité d'intégration~:} les suites enterprise
+        (Workday, SAP) nécessitent des mois de déploiement et des budgets
+        significatifs, inadaptés à un projet interne de portée opérationnelle.
+\end{enumerate}
+
+% ────────────────────────────────────────────────────────────
+\section{Solution proposée~: SofClimb}
+% ────────────────────────────────────────────────────────────
+
+\subsection{Vue d'ensemble}
+
+SofClimb est une plateforme web de mobilité interne et de staffing automatisé
+conçue sur mesure pour Sofrecom Tunisie. Elle constitue un \textbf{système en
+boucle fermée} dont la mission centrale est de calculer le \textbf{delta} —
+l'écart de compétences — entre le profil actuel d'un collaborateur et les
+exigences d'un rôle projet cible, puis d'orchestrer les actions nécessaires
+pour combler cet écart~: formation ciblée, affectation directe ou candidature
+à un appel d'offre interne.
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.85\textwidth}{\centering\vspace{3cm}
+    \textit{[INSÉRER SCHÉMA : Architecture fonctionnelle globale de SofClimb —
+    Boucle fermée : Profil $\rightarrow$ Écart $\rightarrow$ Action
+    $\rightarrow$ Amélioration $\rightarrow$ Profil]}
+  \vspace{3cm}}}
+  \caption{Architecture fonctionnelle en boucle fermée de SofClimb}
+  \label{fig:boucle-fermee}
+\end{figure}
+
+\subsection{Composantes fonctionnelles}
+
+SofClimb s'articule autour de cinq composantes fonctionnelles majeures~:
+
+\subsubsection{Référentiel de compétences canonique}
+
+Le système impose un référentiel de compétences administré exclusivement par le
+Talent Manager. Chaque compétence appartient à une catégorie hiérarchique
+(arborescente) et est associée à un niveau de maîtrise pour chaque
+collaborateur (de 1~: Débutant à 5~: Expert). Cette structure élimine les
+doublons, les synonymes et les compétences librement saisies.
+
+L'intelligence artificielle peut suggérer de nouvelles compétences (par
+extraction de CV ou par génération pour une catégorie), mais leur intégration
+au référentiel reste soumise à la validation humaine du Talent Manager.
+
+\subsubsection{Pipeline d'extraction de CV par IA}
+
+Le pipeline d'extraction de CV constitue le module technique différenciant de
+SofClimb. Il opère en quatre étapes séquentielles~:
+
+\begin{enumerate}
+  \item \textbf{Extraction du texte brut~:} traitement du fichier PDF par une
+        stratégie d'extraction duale (\textit{pdfplumber} + \textit{PyMuPDF})
+        avec scoring automatique de qualité.
+  \item \textbf{Segmentation~:} découpage du texte en fragments
+        (\textit{chunks}) de 1\,800 caractères avec chevauchement de 120
+        caractères, respectant les frontières naturelles du texte.
+  \item \textbf{Analyse LLM concurrente~:} chaque fragment est traité en
+        parallèle par le modèle Groq LLM (Llama 3.3 70B) avec un prompt strict
+        imposant une réponse JSON structurée. La température est fixée à 0.05
+        pour un comportement quasi-déterministe.
+  \item \textbf{Fusion et cartographie~:} les résultats sont fusionnés,
+        dédupliqués, puis les compétences extraites sont cartographiées sur le
+        référentiel canonique (matching par similarité).
+\end{enumerate}
+
+\subsubsection{Marketplace interne et gestion du staffing}
+
+Le Talent Manager peut créer des projets, définir des rôles avec les
+compétences requises et l'effectif nécessaire, puis publier ces rôles sur le
+marketplace interne. Les collaborateurs consultent les offres, visualisent leur
+écart de compétences par rapport aux exigences, et soumettent une candidature.
+Le cycle de vie complet est géré par la plateforme~:
+
+\begin{enumerate}
+  \item Publication du rôle avec compétences requises
+  \item Candidature du collaborateur
+  \item Classement IA des candidatures par score de correspondance
+  \item Revue et décision par le Talent Manager (approbation / rejet avec motif)
+  \item Affectation au projet
+\end{enumerate}
+
+Un mode d'affectation directe est également disponible pour les cas où le
+Talent Manager identifie directement le collaborateur approprié.
+
+\subsubsection{Catalogue de formations}
+
+Un module de formation lie les compétences manquantes aux ressources
+pédagogiques disponibles (internes ou externes). Les collaborateurs peuvent
+s'inscrire, soumettre des preuves de complétion, et voir leur profil de
+compétences enrichi après validation par le Talent Manager.
+
+\subsubsection{Système de notifications en temps réel}
+
+Un système de notifications basé sur WebSocket informe les utilisateurs en
+temps réel des événements pertinents~: nouvelle candidature, décision de
+staffing, validation de formation, etc. Les notifications sont persistées en
+base de données et accessibles via un historique paginé.
+
+\subsection{Rôles et gouvernance}
+
+Trois rôles distincts structurent l'accès à la plateforme, avec une séparation
+stricte des responsabilités~:
+
+\begin{table}[H]
+  \centering
+  \caption{Rôles et responsabilités dans SofClimb}
+  \label{tab:roles}
+  \begin{tabularx}{\textwidth}{l l X}
+    \toprule
+    \textbf{Rôle} & \textbf{Intitulé} & \textbf{Responsabilités principales} \\
+    \midrule
+    \texttt{COLLABORATOR} & Collaborateur &
+      Gère son profil et ses compétences~; consulte le marketplace~;
+      postule aux rôles projets~; s'inscrit aux formations~;
+      reçoit les recommandations IA \\
+    \addlinespace
+    \texttt{TALENT\_MANAGER} & Talent Manager &
+      Administre le référentiel de compétences (catégories, skills)~;
+      crée et gère les projets~; pilote le cycle de staffing~;
+      valide les formations~; utilise l'IA pour le scoring \\
+    \addlinespace
+    \texttt{ADMIN} & Administrateur &
+      Provisionne les utilisateurs (manuel ou CSV)~; gère les
+      départements et les postes~; attribue les rôles~;
+      maintient l'intégrité du système \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Contrainte métier fondamentale~:} un collaborateur est strictement lié
+à \textbf{un seul poste officiel} et ne peut être affecté qu'à \textbf{un
+maximum d'un projet actif} à la fois (pas de fractionnement ni d'affectations
+multiples).
+
+% ────────────────────────────────────────────────────────────
+\section*{Conclusion}
+% ────────────────────────────────────────────────────────────
+
+L'étude préalable a mis en évidence les limites des solutions commerciales
+existantes face aux besoins spécifiques de Sofrecom Tunisie~: orientation
+externe, rigidité des modèles de compétences, absence d'extraction
+intelligente de CV, et coût prohibitif. Le tableau comparatif confirme que le
+développement d'une solution sur mesure est la réponse la plus pertinente.
+SofClimb, avec ses cinq composantes fonctionnelles et ses trois rôles clairement
+définis, répond point par point aux lacunes identifiées.
+
+Le chapitre suivant détaillera la méthodologie de développement adoptée, les
+choix technologiques et l'architecture logicielle de la plateforme.
