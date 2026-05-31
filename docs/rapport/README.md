@@ -28,7 +28,7 @@ grep -E 'Output written on main.pdf \([0-9]+ pages' main.log | tail -n1
 ## Résultat actuel
 
 - Fichier généré : `main.pdf`
-- Taille : ~204 KB
+- Taille observée lors de cette compilation : ~204 KB
 - Nombre de pages : 19
 - Warnings non bloquants observés :
   - `fancyhdr` : `\headheight` trop petit
