@@ -18,7 +18,7 @@ profil assistée par IA via un nouveau CV.
   \begin{tabular}{ll}
     \toprule
     \textbf{Durée} & 3 semaines \\
-    \textbf{Points de story} & 38 \\
+    \textbf{Points de story} & 37 \\
     \textbf{User Stories} & US-09 à US-17 \\
     \bottomrule
   \end{tabular}
@@ -28,27 +28,127 @@ profil assistée par IA via un nouveau CV.
 \section{Backlog du Sprint}
 % ────────────────────────────────────────────────────────────
 
-\begin{table}[H]
-  \centering
-  \caption{Backlog du Sprint 2}
-  \label{tab:backlog-sprint2}
-  \small
-  \begin{tabularx}{\textwidth}{c X l c}
-    \toprule
-    \textbf{ID} & \textbf{User Story} & \textbf{Rôle} & \textbf{Pts} \\
-    \midrule
-    US-09 & Modifier la biographie et le statut de mobilité & Collab. & 3 \\
-    US-10 & Gérer les informations de contact (LinkedIn, GitHub, téléphone) & Collab. & 2 \\
-    US-11 & Ajouter, modifier et supprimer les formations académiques & Collab. & 3 \\
-    US-12 & Ajouter, modifier et supprimer les expériences professionnelles & Collab. & 3 \\
-    US-13 & Ajouter, modifier et supprimer les certifications & Collab. & 3 \\
-    US-14 & Ajouter, modifier et supprimer l'historique de formations & Collab. & 3 \\
-    US-15 & Télécharger et supprimer le document CV & Collab. & 3 \\
-    US-16 & Mettre à jour le profil via un nouveau CV avec révision IA & Collab. & 13 \\
-    US-17 & Consulter le profil public d'un collaborateur & TM/Collab. & 5 \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+\setlength{\arrayrulewidth}{1pt}
+\begin{longtable}{|p{4.5cm}|p{4.5cm}|p{5.5cm}|p{0.6cm}|}
+  \caption{Backlog détaillé du Sprint 2} \label{tab:backlog-sprint2} \\
+  \hline
+  \rowcolor{headerbg}
+  \textbf{User Story} & \textbf{Tâche} & \textbf{Critères d'acceptation} & \textbf{SP} \\
+  \hline
+  \endfirsthead
+  \hline
+  \rowcolor{headerbg}
+  \textbf{User Story} & \textbf{Tâche} & \textbf{Critères d'acceptation} & \textbf{SP} \\
+  \hline
+  \endhead
+  \hline
+  \multicolumn{4}{|r|}{\textit{Suite page suivante}} \\
+  \hline
+  \endfoot
+  \hline
+  \endlastfoot
+
+  % ── US-09 ──
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux modifier ma biographie et mon statut de mobilité.}}
+  & Implémenter l'endpoint de mise à jour du profil (bio, statut de mobilité)
+  & L'endpoint PATCH accepte les champs bio (texte libre) et mobility\_status (enum). Les champs non fournis ne sont pas modifiés. La réponse retourne le profil mis à jour.
+  & 1 \\
+  \cline{2-4}
+  & Développer le dialogue d'édition « À propos »
+  & Le dialogue affiche un champ texte pour la biographie et un sélecteur pour le statut de mobilité. Les modifications sont sauvegardées et reflétées immédiatement dans la carte du profil.
+  & 2 \\
+  \hline
+
+  % ── US-10 ──
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux gérer mes informations de contact.}}
+  & Implémenter l'endpoint de mise à jour des contacts (téléphone, LinkedIn, GitHub)
+  & L'endpoint valide le format du numéro de téléphone et des URLs (LinkedIn, GitHub). Les champs invalides retournent une erreur 422 avec le détail du champ en erreur.
+  & 1 \\
+  \cline{2-4}
+  & Développer le dialogue d'édition des contacts
+  & Le dialogue affiche les trois champs avec validation en temps réel. Les URLs sont vérifiées côté client avant soumission. Un retour visuel confirme la sauvegarde.
+  & 1 \\
+  \hline
+
+  % ── US-11 ──
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux ajouter, modifier et supprimer mes entrées de formation académique.}}
+  & Implémenter les endpoints CRUD pour les formations académiques
+  & Les endpoints permettent la création (diplôme, établissement, dates), la modification et la suppression. Les entrées sont retournées triées par date de début décroissante.
+  & 1 \\
+  \cline{2-4}
+  & Développer le composant de liste et le dialogue de formulaire des formations
+  & La liste affiche les formations triées par date. Chaque entrée dispose de boutons modifier/supprimer. Le dialogue de formulaire valide les champs obligatoires et la cohérence des dates.
+  & 2 \\
+  \hline
+
+  % ── US-12 ──
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux ajouter, modifier et supprimer mes expériences professionnelles.}}
+  & Implémenter les endpoints CRUD pour les expériences professionnelles
+  & Les endpoints acceptent poste, entreprise, description et dates. La date de fin est optionnelle (expérience en cours). La validation rejette une date de fin antérieure à la date de début.
+  & 1 \\
+  \cline{2-4}
+  & Développer le composant de liste et le dialogue de formulaire des expériences
+  & La liste affiche les expériences avec un badge « En cours » si pas de date de fin. Le dialogue permet de cocher « Poste actuel » pour masquer la date de fin.
+  & 2 \\
+  \hline
+
+  % ── US-13 ──
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux ajouter, modifier et supprimer mes certifications.}}
+  & Implémenter les endpoints CRUD pour les certifications
+  & Les endpoints acceptent titre, organisme émetteur, date d'obtention et date d'expiration optionnelle. La validation vérifie la cohérence des dates.
+  & 1 \\
+  \cline{2-4}
+  & Développer le composant de liste et le dialogue de formulaire des certifications
+  & La liste affiche les certifications avec indicateur visuel d'expiration. Le dialogue valide les champs obligatoires et affiche un avertissement si la certification est expirée.
+  & 2 \\
+  \hline
+
+  % ── US-14 ──
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux ajouter, modifier et supprimer mon historique de formations suivies.}}
+  & Implémenter les endpoints CRUD pour les formations personnelles
+  & Les endpoints acceptent titre, organisme et dates. Les entrées sont retournées triées par date décroissante. La suppression est immédiate sans cascade.
+  & 1 \\
+  \cline{2-4}
+  & Développer le composant de liste et le dialogue de formulaire des formations personnelles
+  & La liste affiche les formations personnelles avec actions modifier/supprimer. Le dialogue de formulaire valide les champs obligatoires (titre, organisme, date).
+  & 2 \\
+  \hline
+
+  % ── US-15 ──
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux télécharger et supprimer mon document CV.}}
+  & Implémenter les endpoints de téléchargement et suppression du CV (PDF uniquement)
+  & L'endpoint d'upload accepte uniquement les fichiers PDF (validation MIME type). Le fichier précédent est automatiquement remplacé. L'endpoint de suppression retire le fichier et met à jour le champ cv\_url à null.
+  & 1 \\
+  \cline{2-4}
+  & Développer la carte CV avec téléchargement et suppression
+  & La carte affiche le nom du fichier CV actuel avec un lien de téléchargement. Un bouton permet de remplacer le CV (sélection fichier). Un bouton supprimer avec confirmation retire le document.
+  & 1 \\
+  \hline
+
+  % ── US-16 ──
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux mettre à jour mon profil via un nouveau CV avec sélection de sections et révision IA.}}
+  & Implémenter le parsing CV avec paramètre de sections sélectives
+  & L'endpoint accepte un PDF et un paramètre de sections à extraire. Le pipeline IA n'extrait que les sections demandées. Les compétences sont mappées au référentiel canonique. Les données existantes ne sont pas écrasées sans appel explicite de mise à jour.
+  & 5 \\
+  \cline{2-4}
+  & Développer l'assistant de mise à jour multi-étapes (upload, sélection de sections, révision, finalisation)
+  & L'assistant affiche quatre étapes~: upload du PDF, sélection des sections à mettre à jour, révision des données extraites (éditables), et finalisation avec récapitulatif. L'utilisateur peut revenir en arrière à chaque étape.
+  & 8 \\
+  \hline
+
+  % ── US-17 ──
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que Talent Manager ou collaborateur, je veux consulter la page de profil public d'un collaborateur.}}
+  & Implémenter les endpoints de récupération du profil public (complet et allégé)
+  & L'endpoint complet retourne toutes les sections (infos, compétences, formations, expériences, certifications). L'endpoint allégé (tiny) retourne uniquement nom, poste, département et avatar pour les aperçus en liste.
+  & 2 \\
+  \cline{2-4}
+  & Développer la page de profil public et le dialogue d'aperçu rapide
+  & La page affiche le profil complet avec toutes les sections organisées en cartes. Le dialogue d'aperçu rapide affiche un résumé compact (photo, nom, poste, top 5 compétences) depuis les listes.
+  & 3 \\
+  \hline
+
+\end{longtable}
+\setlength{\arrayrulewidth}{0.5pt}
 
 % ────────────────────────────────────────────────────────────
 \section{Conception}

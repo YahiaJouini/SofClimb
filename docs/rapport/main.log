@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.5.8)  31 MAY 2026 05:25
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.5.8)  31 MAY 2026 23:04
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -979,8 +979,8 @@ Package: subcaption 2020/10/07 v1.3j Sub-captions (AR)
 \c@subfigure=\count345
 \c@subtable=\count346
 )
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 10
-6.
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 13
+5.
 
 (/usr/share/texmf/tex/latex/lm/t1lmr.fd
 File: t1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
@@ -995,32 +995,32 @@ File: l3backend-pdftex.def 2022-01-12 L3 backend support: PDF output (pdfTeX)
 (./chapters/chapter6.aux) (./chapters/chapter7.aux) (./chapters/chapter8.aux))
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 106.
-LaTeX Font Info:    ... okay on input line 106.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 106.
-LaTeX Font Info:    ... okay on input line 106.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 106.
-LaTeX Font Info:    ... okay on input line 106.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 106.
-LaTeX Font Info:    ... okay on input line 106.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 106.
-LaTeX Font Info:    ... okay on input line 106.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 106.
-LaTeX Font Info:    ... okay on input line 106.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 106.
-LaTeX Font Info:    ... okay on input line 106.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 106.
-LaTeX Font Info:    ... okay on input line 106.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 106.
-LaTeX Font Info:    ... okay on input line 106.
-LaTeX Info: Redefining \degres on input line 106.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 135.
+LaTeX Font Info:    ... okay on input line 135.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 135.
+LaTeX Font Info:    ... okay on input line 135.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 135.
+LaTeX Font Info:    ... okay on input line 135.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 135.
+LaTeX Font Info:    ... okay on input line 135.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 135.
+LaTeX Font Info:    ... okay on input line 135.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 135.
+LaTeX Font Info:    ... okay on input line 135.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 135.
+LaTeX Font Info:    ... okay on input line 135.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 135.
+LaTeX Font Info:    ... okay on input line 135.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 135.
+LaTeX Font Info:    ... okay on input line 135.
+LaTeX Info: Redefining \degres on input line 135.
 Package french.ldf Info: Setting StandardItemizeEnv=true for
 (french.ldf)             compatibility with enumitem package,
-(french.ldf)             reported on input line 106.
+(french.ldf)             reported on input line 135.
 Package french.ldf Info: Setting StandardEnumerateEnv=true for
 (french.ldf)             compatibility with enumitem package,
-(french.ldf)             reported on input line 106.
-LaTeX Info: Redefining \up on input line 106.
+(french.ldf)             reported on input line 135.
+LaTeX Info: Redefining \up on input line 135.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -1038,8 +1038,8 @@ LaTeX Info: Redefining \up on input line 106.
 * \textheight=702.78308pt
 * \oddsidemargin=13.08827pt
 * \evensidemargin=13.08827pt
-* \topmargin=-41.1381pt
-* \headheight=15.0pt
+* \topmargin=-54.1381pt
+* \headheight=28.0pt
 * \headsep=25.0pt
 * \topskip=12.0pt
 * \footskip=30.0pt
@@ -1056,18 +1056,18 @@ LaTeX Info: Redefining \up on input line 106.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Info: Redefining \microtypecontext on input line 106.
-Package microtype Info: Applying patch `item' on input line 106.
-Package microtype Info: Applying patch `toc' on input line 106.
-Package microtype Info: Applying patch `eqnum' on input line 106.
-Package microtype Info: Applying patch `footnote' on input line 106.
+LaTeX Info: Redefining \microtypecontext on input line 135.
+Package microtype Info: Applying patch `item' on input line 135.
+Package microtype Info: Applying patch `toc' on input line 135.
+Package microtype Info: Applying patch `eqnum' on input line 135.
+Package microtype Info: Applying patch `footnote' on input line 135.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: Automatic font expansion enabled (level 2),
 (microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
 Package microtype Info: Using default expansion set `alltext-nott'.
-LaTeX Info: Redefining \showhyphens on input line 106.
+LaTeX Info: Redefining \showhyphens on input line 135.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
@@ -1097,7 +1097,7 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-Package hyperref Info: Link coloring OFF on input line 106.
+Package hyperref Info: Link coloring OFF on input line 135.
 
 (/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
@@ -1110,9 +1110,9 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count354
 )
-LaTeX Info: Redefining \ref on input line 106.
-LaTeX Info: Redefining \pageref on input line 106.
-LaTeX Info: Redefining \nameref on input line 106.
+LaTeX Info: Redefining \ref on input line 135.
+LaTeX Info: Redefining \pageref on input line 135.
+LaTeX Info: Redefining \nameref on input line 135.
 
 (./main.out) (./main.out)
 \@outlinefile=\write4
@@ -1122,35 +1122,35 @@ LaTeX Info: Redefining \nameref on input line 106.
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: End \AtBeginDocument code.
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 1
-30.
+59.
  (/usr/share/texmf/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 1
-30.
+59.
 
 (/usr/share/texmf/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-130.
+159.
 
 (/usr/share/texmf/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-130.
+159.
 
 (/usr/share/texmf/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 130.
+(Font)              <12> on input line 159.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 130.
+(Font)              <8> on input line 159.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 130.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 130
+(Font)              <6> on input line 159.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 159
 .
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
@@ -1159,7 +1159,7 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 130
+LaTeX Font Info:    Trying to load font information for U+msb on input line 159
 .
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -1180,15 +1180,15 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 \openout5 = `main.toc'.
 
 
-(./main.lof [7] [8])
+(./main.lof [7])
 \tf@lof=\write6
 \openout6 = `main.lof'.
 
- (./main.lot [9])
+ (./main.lot [8])
 \tf@lot=\write7
 \openout7 = `main.lot'.
 
- [10]
+ [9]
 \openout2 = `chapters/chapter1.aux'.
 
  (./chapters/chapter1.texpdfTeX warning (ext4): destination with the same ident
@@ -1206,6 +1206,10 @@ Chapitre 1.
 Package microtype Info: Character `029' is missing
 (microtype)             in font `T1/lmr/m/sc/12'.
 (microtype)             Ignoring protrusion settings for this character.
+
+LaTeX Font Warning: Font shape `T1/lmr/bx/sc' undefined
+(Font)              using `T1/lmr/bx/n' instead on input line 103.
+
 [3
 
 ] [4] [5] [6] [7] [8] [9] [10] [11]) [12]
@@ -1230,122 +1234,147 @@ Chapitre 3.
 
 
 ] [23]
-Underfull \hbox (badness 2680) in paragraph at lines 141--141
-\T1/lmr/m/n/12 (+20) ci-lite la le-vée des
+Underfull \hbox (badness 1509) in paragraph at lines 143--143
+[]|\T1/lmr/m/n/12 (+20) Définit et prio-rise
+ []
+
+
+Underfull \hbox (badness 5862) in paragraph at lines 143--143
+\T1/lmr/m/n/12 (+20) le Pro-duct Ba-ck-
+ []
+
+
+Underfull \hbox (badness 1270) in paragraph at lines 143--143
+\T1/lmr/m/n/12 (+20) ments ; ar-bitre les
+ []
+
+
+Underfull \hbox (badness 7012) in paragraph at lines 143--143
+[]|\T1/lmr/m/n/12 (+20) Veille au res-pect
+ []
+
+
+Underfull \hbox (badness 6658) in paragraph at lines 143--143
+\T1/lmr/m/n/12 (+20) de la mé-tho-do-lo-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 143--143
+[]|\T1/lmr/m/n/12 (+20) Conception, dé-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 143--143
+\T1/lmr/m/n/12 (+20) ve-lop-pe-ment full-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 143--143
+\T1/lmr/m/n/12 (+20) tests, do-cu-men-ta-
  []
 
 [24] [25]
-Overfull \hbox (59.37727pt too wide) in alignment at lines 179--183
+Overfull \hbox (190.9429pt too wide) in alignment at lines 183--189
  [] [] [] [] 
  []
 
 
-Overfull \hbox (59.37727pt too wide) in alignment at lines 183--187
+Overfull \hbox (190.9429pt too wide) in alignment at lines 189--194
  [] [] [] [] 
  []
 
 
-Overfull \hbox (59.37727pt too wide) in alignment at lines 187--190
+Overfull \hbox (190.9429pt too wide) in alignment at lines 194--198
  [] [] [] [] 
  []
 
 
-Overfull \hbox (59.37727pt too wide) in alignment at lines 190--192
+Overfull \hbox (190.9429pt too wide) in alignment at lines 198--200
  [] [] [] [] 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 199--199
+Underfull \hbox (badness 10000) in paragraph at lines 207--207
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 202--202
+Underfull \hbox (badness 10000) in paragraph at lines 210--210
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 205--205
+Underfull \hbox (badness 10000) in paragraph at lines 213--213
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 208--208
+Underfull \hbox (badness 10000) in paragraph at lines 216--216
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 211--211
+Underfull \hbox (badness 10000) in paragraph at lines 219--219
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 214--214
+Underfull \hbox (badness 10000) in paragraph at lines 222--222
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 217--217
+Underfull \hbox (badness 10000) in paragraph at lines 225--225
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 220--220
+Underfull \hbox (badness 10000) in paragraph at lines 228--228
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 229--229
+Underfull \hbox (badness 10000) in paragraph at lines 236--236
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 232--232
+Underfull \hbox (badness 10000) in paragraph at lines 239--239
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 235--235
+Underfull \hbox (badness 10000) in paragraph at lines 242--242
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 238--238
+Underfull \hbox (badness 10000) in paragraph at lines 245--245
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 241--241
+Underfull \hbox (badness 10000) in paragraph at lines 248--248
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 244--244
+Underfull \hbox (badness 10000) in paragraph at lines 251--251
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 247--247
+Underfull \hbox (badness 10000) in paragraph at lines 254--254
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 250--250
+Underfull \hbox (badness 10000) in paragraph at lines 257--257
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 253--253
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 262--262
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 265--265
+Underfull \hbox (badness 10000) in paragraph at lines 260--260
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
@@ -1390,776 +1419,1574 @@ Underfull \hbox (badness 10000) in paragraph at lines 289--289
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 298--298
+Underfull \hbox (badness 10000) in paragraph at lines 292--292
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 301--301
+Underfull \hbox (badness 10000) in paragraph at lines 295--295
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 304--304
+Underfull \hbox (badness 10000) in paragraph at lines 303--303
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 307--307
+Underfull \hbox (badness 10000) in paragraph at lines 306--306
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 310--310
+Underfull \hbox (badness 10000) in paragraph at lines 309--309
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 313--313
+Underfull \hbox (badness 10000) in paragraph at lines 312--312
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 316--316
+Underfull \hbox (badness 10000) in paragraph at lines 315--315
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 319--319
+Underfull \hbox (badness 10000) in paragraph at lines 318--318
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 322--322
+Underfull \hbox (badness 10000) in paragraph at lines 321--321
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 325--325
+Underfull \hbox (badness 10000) in paragraph at lines 324--324
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 328--328
+Underfull \hbox (badness 10000) in paragraph at lines 327--327
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 331--331
+Underfull \hbox (badness 10000) in paragraph at lines 330--330
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 334--334
+Underfull \hbox (badness 10000) in paragraph at lines 333--333
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 337--337
+Underfull \hbox (badness 10000) in paragraph at lines 336--336
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 340--340
+Underfull \hbox (badness 10000) in paragraph at lines 339--339
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 349--349
+Underfull \hbox (badness 10000) in paragraph at lines 342--342
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 352--352
+Underfull \hbox (badness 10000) in paragraph at lines 345--345
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 355--355
+Underfull \hbox (badness 10000) in paragraph at lines 353--353
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 358--358
+Underfull \hbox (badness 10000) in paragraph at lines 356--356
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 361--361
+Underfull \hbox (badness 10000) in paragraph at lines 359--359
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 364--364
+Underfull \hbox (badness 10000) in paragraph at lines 362--362
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 367--367
+Underfull \hbox (badness 10000) in paragraph at lines 365--365
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 370--370
+Underfull \hbox (badness 10000) in paragraph at lines 368--368
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 373--373
+Underfull \hbox (badness 10000) in paragraph at lines 371--371
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 376--376
+Underfull \hbox (badness 10000) in paragraph at lines 374--374
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 379--379
+Underfull \hbox (badness 10000) in paragraph at lines 377--377
 []|\T1/lmr/m/n/12 (+20) US-
  []
 
 
-Overfull \hbox (59.37727pt too wide) in alignment at lines 192--381
+Underfull \hbox (badness 10000) in paragraph at lines 380--380
+[]|\T1/lmr/m/n/12 (+20) US-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 383--383
+[]|\T1/lmr/m/n/12 (+20) US-
+ []
+
+
+Overfull \hbox (190.9429pt too wide) in alignment at lines 200--386
  [] [] [] [] 
  []
 
-[26] [27] [28] [29] [30]
-Underfull \hbox (badness 1616) in paragraph at lines 484--484
-[]|\T1/lmr/m/n/12 (+20) Composants ac-ces-sibles (Ra-dix UI + Tail-wind),
+[26] [27] [28] [29] [30] [31]
+Overfull \hbox (39.72635pt too wide) in alignment at lines 478--482
+ [] [] 
  []
 
-[31]
-<figures/technologies/react.png, id=1128, 160.6pt x 160.6pt>
+
+Overfull \hbox (39.72635pt too wide) in alignment at lines 482--484
+ [] [] 
+ []
+
+
+Overfull \hbox (39.72635pt too wide) in alignment at lines 484--486
+ [] [] 
+ []
+
+
+Overfull \hbox (39.72635pt too wide) in alignment at lines 486--488
+ [] [] 
+ []
+
+<figures/technologies/react.png, id=1082, 160.6pt x 160.6pt>
 File: figures/technologies/react.png Graphic file (type png)
 <use figures/technologies/react.png>
-Package pdftex.def Info: figures/technologies/react.png  used on input line 489
+Package pdftex.def Info: figures/technologies/react.png  used on input line 501
 .
-(pdftex.def)             Requested size: 35.28221pt x 35.28064pt.
-<figures/technologies/typescript.png, id=1130, 160.6pt x 160.6pt>
+(pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
+<figures/technologies/typescript.png, id=1084, 160.6pt x 160.6pt>
 File: figures/technologies/typescript.png Graphic file (type png)
 <use figures/technologies/typescript.png>
 Package pdftex.def Info: figures/technologies/typescript.png  used on input lin
-e 490.
-(pdftex.def)             Requested size: 35.28221pt x 35.28064pt.
-<figures/technologies/vitejs.png, id=1131, 160.6pt x 160.6pt>
+e 510.
+(pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
+<figures/technologies/vitejs.png, id=1085, 160.6pt x 160.6pt>
 File: figures/technologies/vitejs.png Graphic file (type png)
 <use figures/technologies/vitejs.png>
-Package pdftex.def Info: figures/technologies/vitejs.png  used on input line 49
-1.
-(pdftex.def)             Requested size: 35.28221pt x 35.28064pt.
-<figures/technologies/tanstack.png, id=1132, 160.6pt x 160.6pt>
+Package pdftex.def Info: figures/technologies/vitejs.png  used on input line 51
+9.
+(pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
+<figures/technologies/tanstack.png, id=1086, 160.6pt x 160.6pt>
 File: figures/technologies/tanstack.png Graphic file (type png)
 <use figures/technologies/tanstack.png>
 Package pdftex.def Info: figures/technologies/tanstack.png  used on input line 
-492.
-(pdftex.def)             Requested size: 35.28221pt x 35.28064pt.
-<figures/technologies/tailwindcss.png, id=1133, 160.6pt x 160.6pt>
+529.
+(pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
+<figures/technologies/tailwindcss.png, id=1087, 160.6pt x 160.6pt>
 File: figures/technologies/tailwindcss.png Graphic file (type png)
 <use figures/technologies/tailwindcss.png>
 Package pdftex.def Info: figures/technologies/tailwindcss.png  used on input li
-ne 493.
-(pdftex.def)             Requested size: 35.28221pt x 35.28064pt.
-<figures/technologies/shadcn.png, id=1134, 160.6pt x 160.6pt>
+ne 538.
+(pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
+<figures/technologies/shadcn.png, id=1088, 160.6pt x 160.6pt>
 File: figures/technologies/shadcn.png Graphic file (type png)
 <use figures/technologies/shadcn.png>
-Package pdftex.def Info: figures/technologies/shadcn.png  used on input line 49
-4.
-(pdftex.def)             Requested size: 35.28221pt x 35.28064pt.
-<figures/technologies/zustand.png, id=1135, 256.96pt x 256.96pt>
+Package pdftex.def Info: figures/technologies/shadcn.png  used on input line 54
+7.
+(pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
+<figures/technologies/zustand.png, id=1089, 256.96pt x 256.96pt>
 File: figures/technologies/zustand.png Graphic file (type png)
 <use figures/technologies/zustand.png>
-Package pdftex.def Info: figures/technologies/zustand.png  used on input line 4
-95.
-(pdftex.def)             Requested size: 35.28221pt x 35.28015pt.
-<figures/technologies/zod.png, id=1136, 96.36pt x 96.36pt>
+Package pdftex.def Info: figures/technologies/zustand.png  used on input line 5
+56.
+(pdftex.def)             Requested size: 51.21465pt x 51.21465pt.
+<figures/technologies/zod.png, id=1090, 96.36pt x 96.36pt>
 File: figures/technologies/zod.png Graphic file (type png)
 <use figures/technologies/zod.png>
-Package pdftex.def Info: figures/technologies/zod.png  used on input line 496.
-(pdftex.def)             Requested size: 35.28221pt x 35.2821pt.
- [32 <./figures/technologies/react.png> <./figures/technologies/typescript.png>
- <./figures/technologies/vitejs.png> <./figures/technologies/tanstack.png> <./f
-igures/technologies/tailwindcss.png> <./figures/technologies/shadcn.png (PNG co
-py)> <./figures/technologies/zustand.png> <./figures/technologies/zod.png>]
-<figures/technologies/python.png, id=1149, 160.6pt x 160.6pt>
+Package pdftex.def Info: figures/technologies/zod.png  used on input line 565.
+(pdftex.def)             Requested size: 51.21463pt x 51.21463pt.
+<figures/technologies/python.png, id=1091, 160.6pt x 160.6pt>
 File: figures/technologies/python.png Graphic file (type png)
 <use figures/technologies/python.png>
-Package pdftex.def Info: figures/technologies/python.png  used on input line 52
-7.
-(pdftex.def)             Requested size: 35.28221pt x 35.28064pt.
-<figures/technologies/fastapi.png, id=1150, 160.6pt x 160.6pt>
+Package pdftex.def Info: figures/technologies/python.png  used on input line 57
+8.
+(pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
+<figures/technologies/fastapi.png, id=1092, 160.6pt x 160.6pt>
 File: figures/technologies/fastapi.png Graphic file (type png)
 <use figures/technologies/fastapi.png>
 Package pdftex.def Info: figures/technologies/fastapi.png  used on input line 5
-28.
-(pdftex.def)             Requested size: 35.28221pt x 35.28064pt.
-<figures/technologies/sqlalchemy.png, id=1151, 301.125pt x 63.23625pt>
+88.
+(pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
+<figures/technologies/sqlalchemy.png, id=1093, 301.125pt x 63.23625pt>
 File: figures/technologies/sqlalchemy.png Graphic file (type png)
 <use figures/technologies/sqlalchemy.png>
 Package pdftex.def Info: figures/technologies/sqlalchemy.png  used on input lin
-e 529.
-(pdftex.def)             Requested size: 35.28221pt x 7.40854pt.
-<figures/technologies/pydantic.png, id=1152, 160.6pt x 160.6pt>
+e 597.
+(pdftex.def)             Requested size: 51.21353pt x 10.75484pt.
+<figures/technologies/pydantic.png, id=1094, 160.6pt x 160.6pt>
 File: figures/technologies/pydantic.png Graphic file (type png)
 <use figures/technologies/pydantic.png>
 Package pdftex.def Info: figures/technologies/pydantic.png  used on input line 
-530.
-(pdftex.def)             Requested size: 35.28221pt x 35.28064pt.
-<figures/technologies/pydantic_ai.png, id=1153, 160.6pt x 160.6pt>
+607.
+(pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
+<figures/technologies/pydantic_ai.png, id=1095, 160.6pt x 160.6pt>
 File: figures/technologies/pydantic_ai.png Graphic file (type png)
 <use figures/technologies/pydantic_ai.png>
 Package pdftex.def Info: figures/technologies/pydantic_ai.png  used on input li
-ne 557.
-(pdftex.def)             Requested size: 35.28221pt x 35.28064pt.
-<figures/technologies/groq.png, id=1154, 421.575pt x 421.575pt>
+ne 621.
+(pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
+<figures/technologies/groq.png, id=1096, 421.575pt x 421.575pt>
 File: figures/technologies/groq.png Graphic file (type png)
 <use figures/technologies/groq.png>
-Package pdftex.def Info: figures/technologies/groq.png  used on input line 558.
+Package pdftex.def Info: figures/technologies/groq.png  used on input line 631.
 
-(pdftex.def)             Requested size: 35.28221pt x 35.27696pt.
-[33 <./figures/technologies/python.png> <./figures/technologies/fastapi.png> <.
-/figures/technologies/sqlalchemy.png> <./figures/technologies/pydantic.png> <./
-figures/technologies/pydantic_ai.png> <./figures/technologies/groq.png (PNG cop
-y)>]
-<figures/technologies/postgresql.png, id=1164, 160.6pt x 160.6pt>
+(pdftex.def)             Requested size: 51.21078pt x 51.21078pt.
+<figures/technologies/postgresql.png, id=1097, 160.6pt x 160.6pt>
 File: figures/technologies/postgresql.png Graphic file (type png)
 <use figures/technologies/postgresql.png>
 Package pdftex.def Info: figures/technologies/postgresql.png  used on input lin
-e 581.
-(pdftex.def)             Requested size: 35.28221pt x 35.28064pt.
-<figures/technologies/docker.png, id=1165, 160.6pt x 160.6pt>
+e 645.
+(pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
+<figures/technologies/docker.png, id=1098, 160.6pt x 160.6pt>
 File: figures/technologies/docker.png Graphic file (type png)
 <use figures/technologies/docker.png>
-Package pdftex.def Info: figures/technologies/docker.png  used on input line 61
-3.
-(pdftex.def)             Requested size: 35.28221pt x 35.28064pt.
-<figures/technologies/bun.png, id=1166, 513.92pt x 513.92pt>
+Package pdftex.def Info: figures/technologies/docker.png  used on input line 65
+9.
+(pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
+<figures/technologies/bun.png, id=1099, 513.92pt x 513.92pt>
 File: figures/technologies/bun.png Graphic file (type png)
 <use figures/technologies/bun.png>
-Package pdftex.def Info: figures/technologies/bun.png  used on input line 614.
-(pdftex.def)             Requested size: 35.28221pt x 35.28015pt.
-<figures/technologies/git.png, id=1167, 160.6pt x 160.6pt>
+Package pdftex.def Info: figures/technologies/bun.png  used on input line 673.
+(pdftex.def)             Requested size: 51.21465pt x 51.21465pt.
+<figures/technologies/git.png, id=1100, 160.6pt x 160.6pt>
 File: figures/technologies/git.png Graphic file (type png)
 <use figures/technologies/git.png>
-Package pdftex.def Info: figures/technologies/git.png  used on input line 615.
-(pdftex.def)             Requested size: 35.28221pt x 35.28064pt.
-<figures/technologies/github.png, id=1168, 160.6pt x 160.6pt>
-File: figures/technologies/github.png Graphic file (type png)
-<use figures/technologies/github.png>
-Package pdftex.def Info: figures/technologies/github.png  used on input line 61
-6.
-(pdftex.def)             Requested size: 35.28221pt x 35.28064pt.
-<figures/technologies/ruff.png, id=1169, 160.6pt x 160.6pt>
+Package pdftex.def Info: figures/technologies/git.png  used on input line 682.
+(pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
+<figures/technologies/ruff.png, id=1101, 160.6pt x 160.6pt>
 File: figures/technologies/ruff.png Graphic file (type png)
 <use figures/technologies/ruff.png>
-Package pdftex.def Info: figures/technologies/ruff.png  used on input line 617.
+Package pdftex.def Info: figures/technologies/ruff.png  used on input line 692.
 
-(pdftex.def)             Requested size: 35.28221pt x 35.28064pt.
- [34 <./figures/technologies/postgresql.png> <./figures/technologies/docker.png
-> <./figures/technologies/bun.png> <./figures/technologies/git.png> <./figures/
-technologies/github.png> <./figures/technologies/ruff.png (PNG copy)>]
-[35]
+(pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
+
+Overfull \hbox (39.72635pt too wide) in alignment at lines 488--694
+ [] [] 
+ []
+
+[32 <./figures/technologies/react.png> <./figures/technologies/typescript.png> 
+<./figures/technologies/vitejs.png>] [33 <./figures/technologies/tanstack.png> 
+<./figures/technologies/tailwindcss.png> <./figures/technologies/shadcn.png (PN
+G copy)> <./figures/technologies/zustand.png> <./figures/technologies/zod.png>]
+[34 <./figures/technologies/python.png> <./figures/technologies/fastapi.png> <.
+/figures/technologies/sqlalchemy.png> <./figures/technologies/pydantic.png> <./
+figures/technologies/pydantic_ai.png>] [35 <./figures/technologies/groq.png (PN
+G copy)> <./figures/technologies/postgresql.png> <./figures/technologies/docker
+.png> <./figures/technologies/bun.png>] [36 <./figures/technologies/git.png> <.
+/figures/technologies/ruff.png (PNG copy)>]
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 681.
-) [36] [37]
+nput line 759.
+ [37]) [38]
 \openout2 = `chapters/chapter4.aux'.
 
  (./chapters/chapter4.tex
 Chapitre 4.
-[38
 
-
-
-
-]
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 115.
-
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 25.2232pt, for example:
-(fancyhdr)                \setlength{\headheight}{25.2232pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.2232pt}.
-
-[39]
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 25.2232pt, for example:
-(fancyhdr)                \setlength{\headheight}{25.2232pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.2232pt}.
-
-[40]
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 25.2232pt, for example:
-(fancyhdr)                \setlength{\headheight}{25.2232pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.2232pt}.
-
-[41]
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 25.2232pt, for example:
-(fancyhdr)                \setlength{\headheight}{25.2232pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.2232pt}.
-
-[42]
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 25.2232pt, for example:
-(fancyhdr)                \setlength{\headheight}{25.2232pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.2232pt}.
-
-[43]
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 25.2232pt, for example:
-(fancyhdr)                \setlength{\headheight}{25.2232pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.2232pt}.
-
-[44]
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 25.2232pt, for example:
-(fancyhdr)                \setlength{\headheight}{25.2232pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.2232pt}.
-
-[45]
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 25.2232pt, for example:
-(fancyhdr)                \setlength{\headheight}{25.2232pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.2232pt}.
-
-[46]
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 25.2232pt, for example:
-(fancyhdr)                \setlength{\headheight}{25.2232pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.2232pt}.
-
-[47]
-Underfull \hbox (badness 2057) in paragraph at lines 516--516
-[]|\T1/lmr/m/n/10.95 (+20) Données ex-traites et pro-fil pré-
+Overfull \hbox (41.61903pt too wide) in alignment at lines 31--37
+ [] [] [] [] 
  []
 
 
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 25.2232pt, for example:
-(fancyhdr)                \setlength{\headheight}{25.2232pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
+Overfull \hbox (41.61903pt too wide) in alignment at lines 37--42
+ [] [] [] [] 
+ []
 
-(fancyhdr)                \addtolength{\topmargin}{-10.2232pt}.
 
-[48])
+Overfull \hbox (41.61903pt too wide) in alignment at lines 42--46
+ [] [] [] [] 
+ []
 
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 25.2232pt, for example:
-(fancyhdr)                \setlength{\headheight}{25.2232pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
 
-(fancyhdr)                \addtolength{\topmargin}{-10.2232pt}.
+Overfull \hbox (41.61903pt too wide) in alignment at lines 46--48
+ [] [] [] [] 
+ []
 
-[49]
+
+Underfull \hbox (badness 1565) in paragraph at lines 51--51
+\T1/lmr/m/n/12 (+20) veux re-ce-voir un code
+ []
+
+
+Overfull \vbox (44.25543pt too high) detected at line 51
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 52--53
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Underfull \hbox (badness 2744) in paragraph at lines 53--54
+[]|\T1/lmr/m/n/12 (+20) L'endpoint gé-nère un code
+ []
+
+
+Overfull \vbox (44.25543pt too high) detected at line 62
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 63--64
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Underfull \hbox (badness 3168) in paragraph at lines 73--73
+[]\T1/lmr/m/n/12 (+20) En tant qu'uti-li-sa-teur,
+ []
+
+
+Overfull \vbox (44.25543pt too high) detected at line 73
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 74--75
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Underfull \hbox (badness 3168) in paragraph at lines 84--85
+[]|\T1/lmr/m/n/12 (+20) En tant qu'uti-li-sa-teur,
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 85--86
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Underfull \hbox (badness 2635) in paragraph at lines 86--87
+\T1/lmr/m/n/12 (+20) le menu uti-li-sa-teur ap-pelle
+ []
+
+
+Overfull \vbox (28.5943pt too high) detected at line 91
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 92--93
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Underfull \hbox (badness 5091) in paragraph at lines 92--93
+\T1/lmr/m/n/12 (+20) d'on-boar-ding ato-mique
+ []
+
+
+Underfull \hbox (badness 1178) in paragraph at lines 93--94
+[]|\T1/lmr/m/n/12 (+20) L'endpoint re-çoit l'en-semble
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 96--97
+[]|\T1/lmr/m/n/12 (+20) Développer l'as-sis-tant
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 96--97
+\T1/lmr/m/n/12 (+20) tep, Skill-Map-ping-Step,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 96--97
+\T1/lmr/m/n/12 (+20) Pro-fi-le-Re-viewS-tep,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 97--98
+[]|\T1/lmr/m/n/12 (+20) L'assistant af-fiche quatre
+ []
+
+
+Underfull \hbox (badness 1442) in paragraph at lines 97--98
+\T1/lmr/m/n/12 (+20) entre les étapes com-plé-tées.
+ []
+
+
+Underfull \hbox (badness 1178) in paragraph at lines 106--106
+\T1/lmr/m/n/12 (+20) la-bo-ra-teur, je veux té-
+ []
+
+
+Overfull \vbox (64.5832pt too high) detected at line 106
+ []
+
+
+Underfull \hbox (badness 1584) in paragraph at lines 108--109
+\T1/lmr/m/n/12 (+20) ca-no-nique. Les com-pé-tences
+ []
+
+
+Underfull \hbox (badness 1735) in paragraph at lines 112--113
+\T1/lmr/m/n/12 (+20) les don-nées sont pré-sen-tées
+ []
+
+
+Underfull \hbox (badness 1377) in paragraph at lines 117--117
+[]\T1/lmr/m/n/12 (+20) En tant qu'ad-mi-nis-tra-
+ []
+
+
+Overfull \vbox (26.26099pt too high) detected at line 117
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 118--119
+[]|\T1/lmr/m/n/12 (+20) Implémenter les end-
+ []
+
+
+Underfull \hbox (badness 3536) in paragraph at lines 123--124
+[]|\T1/lmr/m/n/12 (+20) Le ta-bleau af-fiche la liste
+ []
+
+
+Underfull \hbox (badness 1377) in paragraph at lines 132--132
+[]\T1/lmr/m/n/12 (+20) En tant qu'ad-mi-nis-tra-
+ []
+
+
+Overfull \vbox (26.26097pt too high) detected at line 132
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 133--134
+[]|\T1/lmr/m/n/12 (+20) Implémenter les end-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 133--134
+\T1/lmr/m/n/12 (+20) points CRUD pour
+ []
+
+
+Overfull \hbox (41.61903pt too wide) in alignment at lines 48--142
+ [] [] [] [] 
+ []
+
+[39
+
+
+
+
+] [40] [41] [42]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 201.
+ [43] [44] [45] [46] [47] [48] [49] [50]
+Underfull \hbox (badness 2057) in paragraph at lines 602--602
+[]|\T1/lmr/m/n/10.95 (+20) Données ex-traites et pro-fil pré-
+ []
+
+[51]) [52]
 \openout2 = `chapters/chapter5.aux'.
 
  (./chapters/chapter5.tex
 Chapitre 5.
-[50
+
+Overfull \hbox (41.61903pt too wide) in alignment at lines 32--38
+ [] [] [] [] 
+ []
+
+
+Overfull \hbox (41.61903pt too wide) in alignment at lines 38--43
+ [] [] [] [] 
+ []
+
+
+Overfull \hbox (41.61903pt too wide) in alignment at lines 43--47
+ [] [] [] [] 
+ []
+
+
+Overfull \hbox (41.61903pt too wide) in alignment at lines 47--49
+ [] [] [] [] 
+ []
+
+
+Overfull \vbox (26.26097pt too high) detected at line 52
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 53--54
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Underfull \hbox (badness 1062) in paragraph at lines 54--55
+\T1/lmr/m/n/12 (+20) champs bio (texte libre) et
+ []
+
+
+Underfull \hbox (badness 1430) in paragraph at lines 57--58
+[]|\T1/lmr/m/n/12 (+20) Développer le dia-logue
+ []
+
+
+Overfull \vbox (8.26651pt too high) detected at line 63
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 64--65
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Underfull \hbox (badness 7685) in paragraph at lines 64--65
+\T1/lmr/m/n/12 (+20) de mise à jour des
+ []
+
+
+Underfull \hbox (badness 1824) in paragraph at lines 65--66
+\T1/lmr/m/n/12 (+20) champs in-va-lides re-tournent
+ []
+
+
+Underfull \hbox (badness 1430) in paragraph at lines 68--69
+[]|\T1/lmr/m/n/12 (+20) Développer le dia-logue
+ []
+
+
+Underfull \hbox (badness 3815) in paragraph at lines 69--70
+\T1/lmr/m/n/12 (+20) champs avec va-li-da-tion en
+ []
+
+
+Overfull \vbox (46.58875pt too high) detected at line 74
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 75--76
+[]|\T1/lmr/m/n/12 (+20) Implémenter les end-
+ []
+
+
+Underfull \hbox (badness 2409) in paragraph at lines 76--77
+\T1/lmr/m/n/12 (+20) créa-tion (di-plôme, éta-blis-se-
+ []
+
+
+Underfull \hbox (badness 3579) in paragraph at lines 85--85
+\T1/lmr/m/n/12 (+20) teur, je veux ajou-ter,
+ []
+
+
+Underfull \hbox (badness 5417) in paragraph at lines 85--85
+\T1/lmr/m/n/12 (+20) mo-di-fier et sup-pri-mer
+ []
+
+
+Overfull \vbox (44.25543pt too high) detected at line 85
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 86--87
+[]|\T1/lmr/m/n/12 (+20) Implémenter les end-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 86--87
+\T1/lmr/m/n/12 (+20) ex-pé-riences pro-fes-sion-
+ []
+
+
+Underfull \hbox (badness 1033) in paragraph at lines 90--91
+\T1/lmr/m/n/12 (+20) de liste et le dia-logue
+ []
+
+
+Overfull \vbox (26.26097pt too high) detected at line 96
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 97--98
+[]|\T1/lmr/m/n/12 (+20) Implémenter les end-
+ []
+
+
+Overfull \vbox (44.25543pt too high) detected at line 107
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 108--109
+[]|\T1/lmr/m/n/12 (+20) Implémenter les end-
+ []
+
+
+Overfull \vbox (26.26097pt too high) detected at line 118
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 119--120
+[]|\T1/lmr/m/n/12 (+20) Implémenter les end-
+ []
+
+
+Underfull \hbox (badness 1888) in paragraph at lines 119--120
+\T1/lmr/m/n/12 (+20) et sup-pres-sion du CV
+ []
+
+
+Underfull \hbox (badness 1484) in paragraph at lines 123--124
+\T1/lmr/m/n/12 (+20) avec té-lé-char-ge-ment et
+ []
+
+
+Overfull \vbox (44.25543pt too high) detected at line 129
+ []
+
+
+Underfull \hbox (badness 1248) in paragraph at lines 134--135
+\T1/lmr/m/n/12 (+20) tions, ré-vi-sion, fi-na-li-sa-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 135--136
+[]|\T1/lmr/m/n/12 (+20) L'assistant af-fiche quatre
+ []
+
+
+Underfull \hbox (badness 5077) in paragraph at lines 135--136
+\T1/lmr/m/n/12 (+20) étapes : upload du PDF,
+ []
+
+
+Underfull \hbox (badness 5519) in paragraph at lines 135--136
+\T1/lmr/m/n/12 (+20) ex-traites (édi-tables), et fi-
+ []
+
+
+Underfull \hbox (badness 2229) in paragraph at lines 135--136
+\T1/lmr/m/n/12 (+20) na-li-sa-tion avec ré-ca-pi-tu-la-tif.
+ []
+
+
+Overfull \vbox (44.25543pt too high) detected at line 140
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 141--142
+[]|\T1/lmr/m/n/12 (+20) Implémenter les end-
+ []
+
+
+Underfull \hbox (badness 1983) in paragraph at lines 141--142
+\T1/lmr/m/n/12 (+20) points de ré-cu-pé-ra-tion
+ []
+
+
+Underfull \hbox (badness 6792) in paragraph at lines 142--143
+\T1/lmr/m/n/12 (+20) pé-tences, for-ma-tions, ex-pé-
+ []
+
+
+Overfull \hbox (41.61903pt too wide) in alignment at lines 49--150
+ [] [] [] [] 
+ []
+
+[53
 
 
 
 
-] [51]
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 1
+] [54] [55] [56] [57]
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 2
 54.
  (/usr/share/texmf/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
-Overfull \hbox (8.9357pt too wide) in paragraph at lines 169--170
+Overfull \hbox (8.9357pt too wide) in paragraph at lines 269--270
  [][] 
  []
 
-[52] [53] [54] [55] [56] [57] [58]) [59]
+[58] [59] [60] [61] [62] [63] [64]) [65]
 \openout2 = `chapters/chapter6.aux'.
 
  (./chapters/chapter6.tex
 Chapitre 6.
-[60
+
+Overfull \hbox (41.61903pt too wide) in alignment at lines 30--36
+ [] [] [] [] 
+ []
+
+
+Overfull \hbox (41.61903pt too wide) in alignment at lines 36--41
+ [] [] [] [] 
+ []
+
+
+Overfull \hbox (41.61903pt too wide) in alignment at lines 41--45
+ [] [] [] [] 
+ []
+
+
+Overfull \hbox (41.61903pt too wide) in alignment at lines 45--47
+ [] [] [] [] 
+ []
+
+
+Overfull \vbox (46.58875pt too high) detected at line 50
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 51--52
+[]|\T1/lmr/m/n/12 (+20) Implémenter les end-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 51--52
+\T1/lmr/m/n/12 (+20) points CRUD des
+ []
+
+
+Underfull \hbox (badness 1354) in paragraph at lines 52--53
+\T1/lmr/m/n/12 (+20) L'arbre est re-tourné pa-giné
+ []
+
+
+Underfull \hbox (badness 1132) in paragraph at lines 52--53
+\T1/lmr/m/n/12 (+20) sup-pres-sion en cas-cade sup-
+ []
+
+
+Underfull \hbox (badness 6157) in paragraph at lines 55--56
+\T1/lmr/m/n/12 (+20) ges-tion des ca-té-go-ries
+ []
+
+
+Overfull \vbox (44.25543pt too high) detected at line 61
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 62--63
+[]|\T1/lmr/m/n/12 (+20) Implémenter les end-
+ []
+
+
+Overfull \vbox (44.25543pt too high) detected at line 72
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 73--74
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Underfull \hbox (badness 1009) in paragraph at lines 74--75
+[]|\T1/lmr/m/n/12 (+20) L'endpoint ac-cepte un ca-te-
+ []
+
+
+Underfull \hbox (badness 1178) in paragraph at lines 77--78
+\T1/lmr/m/n/12 (+20) gé-né-ra-tion IA avec ta-
+ []
+
+
+Underfull \hbox (badness 2119) in paragraph at lines 78--79
+\T1/lmr/m/n/12 (+20) lignes, ou tout va-li-der. La
+ []
+
+
+Overfull \vbox (28.59428pt too high) detected at line 83
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 84--85
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Overfull \vbox (44.25543pt too high) detected at line 94
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 95--96
+[]|\T1/lmr/m/n/12 (+20) Implémenter les end-
+ []
+
+
+Underfull \hbox (badness 2689) in paragraph at lines 99--100
+[]|\T1/lmr/m/n/12 (+20) Développer les com-po-
+ []
+
+
+Underfull \hbox (badness 7344) in paragraph at lines 100--101
+[]|\T1/lmr/m/n/12 (+20) La sé-lec-tion mul-tiple per-
+ []
+
+
+Overfull \vbox (26.26097pt too high) detected at line 105
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 106--107
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Underfull \hbox (badness 1412) in paragraph at lines 110--111
+[]|\T1/lmr/m/n/12 (+20) Intégrer la sup-pres-sion
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 116--116
+\T1/lmr/m/n/12 (+20) une de-mande d'ajout
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 116--116
+\T1/lmr/m/n/12 (+20) d'une com-pé-tence au
+ []
+
+
+Overfull \vbox (44.25543pt too high) detected at line 116
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 117--118
+[]|\T1/lmr/m/n/12 (+20) Implémenter les end-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 121--122
+\T1/lmr/m/n/12 (+20) de-mandes de com-pé-
+ []
+
+
+Underfull \hbox (badness 2261) in paragraph at lines 122--123
+\T1/lmr/m/n/12 (+20) mis-sion va-lide que le nom
+ []
+
+
+Overfull \vbox (44.25543pt too high) detected at line 127
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 128--129
+[]|\T1/lmr/m/n/12 (+20) Implémenter les end-
+ []
+
+
+Underfull \hbox (badness 1472) in paragraph at lines 129--130
+\T1/lmr/m/n/12 (+20) tence dans le ré-fé-ren-tiel et
+ []
+
+
+Overfull \vbox (26.26097pt too high) detected at line 138
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 139--140
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Underfull \hbox (badness 1430) in paragraph at lines 143--144
+[]|\T1/lmr/m/n/12 (+20) Développer le dia-logue
+ []
+
+
+Overfull \vbox (62.2499pt too high) detected at line 149
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 150--151
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Underfull \hbox (badness 6157) in paragraph at lines 150--151
+\T1/lmr/m/n/12 (+20) (agré-ga-tion des sta-tis-
+ []
+
+
+Underfull \hbox (badness 2689) in paragraph at lines 154--155
+[]|\T1/lmr/m/n/12 (+20) Développer les com-po-
+ []
+
+
+Underfull \hbox (badness 3646) in paragraph at lines 154--155
+\T1/lmr/m/n/12 (+20) (ra-dar, com-plé-tion, ré-
+ []
+
+
+Overfull \hbox (41.61903pt too wide) in alignment at lines 47--159
+ [] [] [] [] 
+ []
+
+[66
 
 
 
 
-]
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 27.7595pt, for example:
-(fancyhdr)                \setlength{\headheight}{27.7595pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-12.7595pt}.
-
-[61]
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 27.7595pt, for example:
-(fancyhdr)                \setlength{\headheight}{27.7595pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-12.7595pt}.
-
-[62]
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 27.7595pt, for example:
-(fancyhdr)                \setlength{\headheight}{27.7595pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-12.7595pt}.
-
-[63]
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 27.7595pt, for example:
-(fancyhdr)                \setlength{\headheight}{27.7595pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-12.7595pt}.
-
-[64]
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 27.7595pt, for example:
-(fancyhdr)                \setlength{\headheight}{27.7595pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-12.7595pt}.
-
-[65]
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 27.7595pt, for example:
-(fancyhdr)                \setlength{\headheight}{27.7595pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-12.7595pt}.
-
-[66]
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 27.7595pt, for example:
-(fancyhdr)                \setlength{\headheight}{27.7595pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-12.7595pt}.
-
-[67])
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 27.7595pt, for example:
-(fancyhdr)                \setlength{\headheight}{27.7595pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-12.7595pt}.
-
-[68]
+] [67] [68] [69] [70] [71] [72] [73] [74] [75] [76] [77]) [78]
 \openout2 = `chapters/chapter7.aux'.
 
- (./chapters/chapter7.tex
+
+(./chapters/chapter7.tex
 Chapitre 7.
-[69
 
-
-
-
-]
-Overfull \hbox (21.843pt too wide) in paragraph at lines 128--129
- [][] 
+Overfull \hbox (41.61903pt too wide) in alignment at lines 33--39
+ [] [] [] [] 
  []
 
 
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 25.2232pt, for example:
-(fancyhdr)                \setlength{\headheight}{25.2232pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.2232pt}.
-
-[70]
-Overfull \hbox (28.32167pt too wide) in paragraph at lines 181--182
- [][] 
+Overfull \hbox (41.61903pt too wide) in alignment at lines 39--44
+ [] [] [] [] 
  []
 
 
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 25.2232pt, for example:
-(fancyhdr)                \setlength{\headheight}{25.2232pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.2232pt}.
-
-[71]
-Overfull \hbox (5.75563pt too wide) in paragraph at lines 260--261
- [][] 
+Overfull \hbox (41.61903pt too wide) in alignment at lines 44--48
+ [] [] [] [] 
  []
 
 
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 25.2232pt, for example:
-(fancyhdr)                \setlength{\headheight}{25.2232pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
+Overfull \hbox (41.61903pt too wide) in alignment at lines 48--50
+ [] [] [] [] 
+ []
 
-(fancyhdr)                \addtolength{\topmargin}{-10.2232pt}.
 
-[72]
+Overfull \vbox (28.59428pt too high) detected at line 53
+ []
 
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 25.2232pt, for example:
-(fancyhdr)                \setlength{\headheight}{25.2232pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
 
-(fancyhdr)                \addtolength{\topmargin}{-10.2232pt}.
+Underfull \hbox (badness 10000) in paragraph at lines 54--55
+[]|\T1/lmr/m/n/12 (+20) Implémenter les end-
+ []
 
-[73]
 
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 25.2232pt, for example:
-(fancyhdr)                \setlength{\headheight}{25.2232pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
+Underfull \hbox (badness 8000) in paragraph at lines 54--55
+\T1/lmr/m/n/12 (+20) points CRUD pro-jets
+ []
 
-(fancyhdr)                \addtolength{\topmargin}{-10.2232pt}.
 
-[74]
+Underfull \hbox (badness 10000) in paragraph at lines 55--56
+\T1/lmr/m/n/12 (+20) créa-tion (nom, des-crip-tion,
+ []
 
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 25.2232pt, for example:
-(fancyhdr)                \setlength{\headheight}{25.2232pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
 
-(fancyhdr)                \addtolength{\topmargin}{-10.2232pt}.
+Underfull \hbox (badness 8132) in paragraph at lines 55--56
+\T1/lmr/m/n/12 (+20) dates), la mo-di-fi-ca-tion et
+ []
 
-[75]
 
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 25.2232pt, for example:
-(fancyhdr)                \setlength{\headheight}{25.2232pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
+Underfull \hbox (badness 2158) in paragraph at lines 55--56
+\T1/lmr/m/n/12 (+20) l'ar-chi-vage. L'ar-chi-vage met
+ []
 
-(fancyhdr)                \addtolength{\topmargin}{-10.2232pt}.
 
-[76]
+Underfull \hbox (badness 3826) in paragraph at lines 55--56
+\T1/lmr/m/n/12 (+20) est pa-gi-née avec re-cherche
+ []
 
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 25.2232pt, for example:
-(fancyhdr)                \setlength{\headheight}{25.2232pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
 
-(fancyhdr)                \addtolength{\topmargin}{-10.2232pt}.
+Overfull \vbox (46.58875pt too high) detected at line 64
+ []
 
-[77]
 
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 25.2232pt, for example:
-(fancyhdr)                \setlength{\headheight}{25.2232pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
+Underfull \hbox (badness 10000) in paragraph at lines 65--66
+[]|\T1/lmr/m/n/12 (+20) Implémenter les end-
+ []
 
-(fancyhdr)                \addtolength{\topmargin}{-10.2232pt}.
 
-[78])
+Underfull \hbox (badness 1603) in paragraph at lines 70--71
+\T1/lmr/m/n/12 (+20) ta-logue (re-cherche + filtres
+ []
 
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 25.2232pt, for example:
-(fancyhdr)                \setlength{\headheight}{25.2232pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
 
-(fancyhdr)                \addtolength{\topmargin}{-10.2232pt}.
+Underfull \hbox (badness 2119) in paragraph at lines 70--71
+\T1/lmr/m/n/12 (+20) ca-té-go-rie). Les com-pé-tences
+ []
 
-[79]
+
+Overfull \vbox (28.59428pt too high) detected at line 75
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 76--77
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 76--77
+\T1/lmr/m/n/12 (+20) de bas-cu-le-ment de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 76--77
+\T1/lmr/m/n/12 (+20) l'état de pu-bli-ca-tion
+ []
+
+
+Overfull \vbox (28.59428pt too high) detected at line 86
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 87--88
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Underfull \hbox (badness 3029) in paragraph at lines 92--93
+[]|\T1/lmr/m/n/12 (+20) La mar-ket-place af-fiche des
+ []
+
+
+Overfull \vbox (26.26097pt too high) detected at line 97
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 98--99
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Underfull \hbox (badness 1067) in paragraph at lines 102--103
+\T1/lmr/m/n/12 (+20) de rôles et in-di-ca-teurs
+ []
+
+
+Underfull \hbox (badness 1163) in paragraph at lines 103--104
+\T1/lmr/m/n/12 (+20) tions du pro-jet et liste les
+ []
+
+
+Underfull \hbox (badness 2302) in paragraph at lines 103--104
+\T1/lmr/m/n/12 (+20) montre les com-pé-tences re-
+ []
+
+
+Overfull \vbox (10.59982pt too high) detected at line 108
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 109--110
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Overfull \vbox (8.26651pt too high) detected at line 119
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 120--121
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Overfull \vbox (26.26097pt too high) detected at line 130
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 131--132
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Underfull \hbox (badness 1057) in paragraph at lines 131--132
+\T1/lmr/m/n/12 (+20) de lis-ting des can-di-da-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 132--133
+\T1/lmr/m/n/12 (+20) di-da-tures de l'uti-li-sa-teur
+ []
+
+
+Underfull \hbox (badness 4726) in paragraph at lines 135--136
+[]|\T1/lmr/m/n/12 (+20) Développer le ta-bleau
+ []
+
+
+Overfull \vbox (28.59428pt too high) detected at line 141
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 142--143
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Overfull \vbox (44.25543pt too high) detected at line 152
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 153--154
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 153--154
+\T1/lmr/m/n/12 (+20) (ac-cep-ta-tion/-re-jet avec
+ []
+
+
+Overfull \vbox (44.25543pt too high) detected at line 163
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 164--165
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Underfull \hbox (badness 1275) in paragraph at lines 165--166
+\T1/lmr/m/n/12 (+20) chaque can-di-da-ture pen-ding
+ []
+
+
+Underfull \hbox (badness 4556) in paragraph at lines 168--169
+[]|\T1/lmr/m/n/12 (+20) Intégrer l'af-fi-chage du
+ []
+
+
+Overfull \vbox (26.26097pt too high) detected at line 174
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 175--176
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Underfull \hbox (badness 1430) in paragraph at lines 179--180
+[]|\T1/lmr/m/n/12 (+20) Développer le dia-logue
+ []
+
+
+Underfull \hbox (badness 1642) in paragraph at lines 179--180
+\T1/lmr/m/n/12 (+20) re-cherche de col-la-bo-ra-
+ []
+
+
+Overfull \vbox (8.26651pt too high) detected at line 185
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 186--187
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Overfull \vbox (26.26097pt too high) detected at line 196
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 197--198
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Underfull \hbox (badness 5231) in paragraph at lines 198--199
+\T1/lmr/m/n/12 (+20) bi-nables (sta-tut, pro-jet_id,
+ []
+
+
+Overfull \vbox (28.59428pt too high) detected at line 207
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 208--209
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Underfull \hbox (badness 1924) in paragraph at lines 208--209
+\T1/lmr/m/n/12 (+20) d'over-view TM (sta-tis-
+ []
+
+
+Underfull \hbox (badness 2005) in paragraph at lines 209--210
+\T1/lmr/m/n/12 (+20) nés, en-ton-noir can-di-da-tures,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 212--213
+[]|\T1/lmr/m/n/12 (+20) Développer les com-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 212--213
+\T1/lmr/m/n/12 (+20) po-sants gra-phiques
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 212--213
+\T1/lmr/m/n/12 (+20) du ta-bleau de bord
+ []
+
+
+Underfull \hbox (badness 1048) in paragraph at lines 213--214
+\T1/lmr/m/n/12 (+20) jauge cir-cu-laire de ca-pa-cité,
+ []
+
+
+Underfull \hbox (badness 1189) in paragraph at lines 213--214
+\T1/lmr/m/n/12 (+20) par sta-tut, en-ton-noir vi-suel
+ []
+
+
+Overfull \hbox (41.61903pt too wide) in alignment at lines 50--217
+ [] [] [] [] 
+ []
+
+[79
+
+
+
+
+] [80] [81] [82] [83] [84] [85]
+Overfull \hbox (21.843pt too wide) in paragraph at lines 288--289
+ [][] 
+ []
+
+[86]
+Overfull \hbox (28.32167pt too wide) in paragraph at lines 341--342
+ [][] 
+ []
+
+[87]
+Overfull \hbox (5.75563pt too wide) in paragraph at lines 420--421
+ [][] 
+ []
+
+[88] [89] [90] [91] [92] [93] [94]) [95]
 \openout2 = `chapters/chapter8.aux'.
 
  (./chapters/chapter8.tex
 Chapitre 8.
-[80
 
-
-
-
-]
-Overfull \hbox (7.61662pt too wide) in paragraph at lines 124--125
- [][] 
+Overfull \hbox (1.98627pt too wide) in paragraph at lines 6--6
+\T1/lmr/bx/n/24.88 (-20) No-ti-fi-ca-tions & Re-com-man-da-tions IA| 
  []
 
 
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 27.7595pt, for example:
-(fancyhdr)                \setlength{\headheight}{27.7595pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-12.7595pt}.
-
-[81]
-Overfull \hbox (24.68pt too wide) in paragraph at lines 178--179
- [][] 
+Overfull \hbox (41.61903pt too wide) in alignment at lines 33--39
+ [] [] [] [] 
  []
 
 
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 27.7595pt, for example:
-(fancyhdr)                \setlength{\headheight}{27.7595pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-12.7595pt}.
-
-[82]
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 27.7595pt, for example:
-(fancyhdr)                \setlength{\headheight}{27.7595pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-12.7595pt}.
-
-[83]
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 27.7595pt, for example:
-(fancyhdr)                \setlength{\headheight}{27.7595pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-12.7595pt}.
-
-[84]
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 27.7595pt, for example:
-(fancyhdr)                \setlength{\headheight}{27.7595pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-12.7595pt}.
-
-[85]
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 27.7595pt, for example:
-(fancyhdr)                \setlength{\headheight}{27.7595pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-12.7595pt}.
-
-[86]
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 27.7595pt, for example:
-(fancyhdr)                \setlength{\headheight}{27.7595pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-12.7595pt}.
-
-[87]
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 27.7595pt, for example:
-(fancyhdr)                \setlength{\headheight}{27.7595pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-12.7595pt}.
-
-[88]
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 27.7595pt, for example:
-(fancyhdr)                \setlength{\headheight}{27.7595pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-12.7595pt}.
-
-[89])
-
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 27.7595pt, for example:
-(fancyhdr)                \setlength{\headheight}{27.7595pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-12.7595pt}.
-
-[90] [91
+Overfull \hbox (41.61903pt too wide) in alignment at lines 39--44
+ [] [] [] [] 
+ []
 
 
+Overfull \hbox (41.61903pt too wide) in alignment at lines 44--48
+ [] [] [] [] 
+ []
 
-]
 
-Package fancyhdr Warning: \headheight is too small (15.0pt): 
-(fancyhdr)                Make it at least 27.7595pt, for example:
-(fancyhdr)                \setlength{\headheight}{27.7595pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
+Overfull \hbox (41.61903pt too wide) in alignment at lines 48--50
+ [] [] [] [] 
+ []
 
-(fancyhdr)                \addtolength{\topmargin}{-12.7595pt}.
 
-[92] [93
+Overfull \vbox (44.25543pt too high) detected at line 53
+ []
 
-] [94
 
-] [95]
-Overfull \hbox (4.9046pt too wide) in paragraph at lines 389--390
-[]\T1/lmr/m/n/12 (-20) Documentation of-fi-cielle Ty-peS-cript ^^V []$\T1/lmtt/
-m/n/12 https : / / www . typescriptlang . org / docs/$[] 
+Underfull \hbox (badness 10000) in paragraph at lines 54--55
+[]|\T1/lmr/m/n/12 (+20) Implémenter les end-
+ []
+
+
+Underfull \hbox (badness 1454) in paragraph at lines 59--60
+\T1/lmr/m/n/12 (+20) tions avec co-lonnes triables
+ []
+
+
+Overfull \vbox (28.59428pt too high) detected at line 64
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 65--66
+[]|\T1/lmr/m/n/12 (+20) Implémenter les end-
+ []
+
+
+Underfull \hbox (badness 1320) in paragraph at lines 66--67
+[]|\T1/lmr/m/n/12 (+20) L'endpoint re-tourne les ins-
+ []
+
+
+Underfull \hbox (badness 2799) in paragraph at lines 66--67
+\T1/lmr/m/n/12 (+20) crip-tions au sta-tut ^^S pen-
+ []
+
+
+Underfull \hbox (badness 1365) in paragraph at lines 75--75
+\T1/lmr/m/n/12 (+20) le ca-ta-logue de for-ma-
+ []
+
+
+Overfull \vbox (46.58875pt too high) detected at line 75
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 76--77
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Underfull \hbox (badness 1442) in paragraph at lines 77--78
+[]|\T1/lmr/m/n/12 (+20) L'endpoint re-tourne les for-
+ []
+
+
+Underfull \hbox (badness 1348) in paragraph at lines 77--78
+\T1/lmr/m/n/12 (+20) vertes). Le toggle ^^S ou-vert
+ []
+
+
+Underfull \hbox (badness 1924) in paragraph at lines 81--82
+[]|\T1/lmr/m/n/12 (+20) La grille af-fiche des cartes
+ []
+
+
+Overfull \vbox (26.26097pt too high) detected at line 86
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 87--88
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Overfull \vbox (26.26097pt too high) detected at line 97
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 98--99
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Overfull \vbox (26.26097pt too high) detected at line 108
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 109--110
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 109--110
+\T1/lmr/m/n/12 (+20) d'an-nu-la-tion d'ins-crip-
+ []
+
+
+Overfull \vbox (44.25543pt too high) detected at line 119
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 120--121
+[]|\T1/lmr/m/n/12 (+20) Implémenter les end-
+ []
+
+
+Underfull \hbox (badness 4291) in paragraph at lines 120--121
+\T1/lmr/m/n/12 (+20) points REST des no-
+ []
+
+
+Underfull \hbox (badness 3386) in paragraph at lines 120--121
+\T1/lmr/m/n/12 (+20) ti-fi-ca-tions et le ca-nal
+ []
+
+
+Underfull \hbox (badness 1062) in paragraph at lines 121--122
+\T1/lmr/m/n/12 (+20) Le ca-nal Web-So-cket pousse
+ []
+
+
+Underfull \hbox (badness 4144) in paragraph at lines 124--125
+\T1/lmr/m/n/12 (+20) de no-ti-fi-ca-tions (drop-
+ []
+
+
+Overfull \vbox (8.26651pt too high) detected at line 130
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 131--132
+[]|\T1/lmr/m/n/12 (+20) Implémenter les end-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 131--132
+\T1/lmr/m/n/12 (+20) points de mar-quage
+ []
+
+
+Underfull \hbox (badness 2809) in paragraph at lines 141--141
+\T1/lmr/m/n/12 (+20) man-da-tions de com-pé-
+ []
+
+
+Overfull \vbox (28.59428pt too high) detected at line 141
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 142--143
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Underfull \hbox (badness 1259) in paragraph at lines 143--144
+[]|\T1/lmr/m/n/12 (+20) L'endpoint ana-lyse le pro-fil
+ []
+
+
+Underfull \hbox (badness 7151) in paragraph at lines 146--147
+\T1/lmr/m/n/12 (+20) re-com-man-da-tions dans
+ []
+
+
+Underfull \hbox (badness 7558) in paragraph at lines 146--147
+\T1/lmr/m/n/12 (+20) l'in-ter-face des com-pé-
+ []
+
+
+Underfull \hbox (badness 3525) in paragraph at lines 152--152
+\T1/lmr/m/n/12 (+20) teur, je veux des re-
+ []
+
+
+Overfull \vbox (44.25543pt too high) detected at line 152
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 153--154
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Underfull \hbox (badness 1205) in paragraph at lines 158--159
+\T1/lmr/m/n/12 (+20) Les cartes de for-ma-tion af-
+ []
+
+
+Overfull \vbox (10.59982pt too high) detected at line 163
+ []
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 164--165
+[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+ []
+
+
+Overfull \hbox (41.61903pt too wide) in alignment at lines 50--173
+ [] [] [] [] 
  []
 
 [96
 
+
+
+
+] [97] [98] [99] [100] [101]
+Overfull \hbox (7.61662pt too wide) in paragraph at lines 244--245
+ [][] 
+ []
+
+
+Overfull \hbox (24.68pt too wide) in paragraph at lines 298--299
+ [][] 
+ []
+
+[102] [103] [104] [105] [106] [107] [108] [109]) [110] [111
+
+
+
+] [112] [113
+
+]
+[114
+
+] [115]
+Overfull \hbox (4.9046pt too wide) in paragraph at lines 418--419
+[]\T1/lmr/m/n/12 (-20) Documentation of-fi-cielle Ty-peS-cript ^^V []$\T1/lmtt/
+m/n/12 https : / / www . typescriptlang . org / docs/$[] 
+ []
+
+[116
+
 ] (./main.aux (./chapters/chapter1.aux) (./chapters/chapter2.aux)
 (./chapters/chapter3.aux) (./chapters/chapter4.aux) (./chapters/chapter5.aux)
 (./chapters/chapter6.aux) (./chapters/chapter7.aux) (./chapters/chapter8.aux))
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 7E7D0E696F406273170E41D167B70450;26614.
+(rerunfilecheck)             Checksum: 554DACEE925B55B0681BA3831C2709C9;25757.
  ) 
 Here is how much of TeX's memory you used:
- 33448 strings out of 480145
- 628438 string characters out of 5893301
- 1039383 words of memory out of 5000000
- 49963 multiletter control sequences out of 15000+600000
- 552589 words of font info for 228 fonts, out of 8000000 for 9000
+ 33492 strings out of 480145
+ 628540 string characters out of 5893301
+ 1042112 words of memory out of 5000000
+ 49968 multiletter control sequences out of 15000+600000
+ 561413 words of font info for 247 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 84i,12n,80p,1001b,1205s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 84i,12n,80p,1001b,1973s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}{/usr/share/texmf/fonts/enc/d
 vips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/shar
 e/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/enc/dvips/lm/l
 m-mathex.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}</usr/share/texmf/f
 onts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.
 pfb></usr/share/texmf/fonts/type1/public/lm/lmbx6.pfb></usr/share/texmf/fonts/t
-ype1/public/lm/lmcsc10.pfb></usr/share/texmf/fonts/type1/public/lm/lmex10.pfb><
-/usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1
-/public/lm/lmmi12.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi6.pfb></usr/s
-hare/texmf/fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf/fonts/type1/public
-/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/tex
-mf/fonts/type1/public/lm/lmr17.pfb></usr/share/texmf/fonts/type1/public/lm/lmr6
-.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/t
-ype1/public/lm/lmri12.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></
-usr/share/texmf/fonts/type1/public/lm/lmsy6.pfb></usr/share/texmf/fonts/type1/p
-ublic/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/sha
-re/texmf/fonts/type1/public/lm/lmtt12.pfb></usr/share/texlive/texmf-dist/fonts/
-type1/public/amsfonts/symbols/msam10.pfb>
-Output written on main.pdf (107 pages, 806352 bytes).
+ype1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></
+usr/share/texmf/fonts/type1/public/lm/lmmi12.pfb></usr/share/texmf/fonts/type1/
+public/lm/lmmi6.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb></usr/sha
+re/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/l
+m/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr17.pfb></usr/share/texmf
+/fonts/type1/public/lm/lmr6.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pf
+b></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/ty
+pe1/public/lm/lmri12.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></u
+sr/share/texmf/fonts/type1/public/lm/lmsy6.pfb></usr/share/texmf/fonts/type1/pu
+blic/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/shar
+e/texmf/fonts/type1/public/lm/lmtt12.pfb></usr/share/texlive/texmf-dist/fonts/t
+ype1/public/amsfonts/symbols/msam10.pfb>
+Output written on main.pdf (126 pages, 861572 bytes).
 PDF statistics:
- 1822 PDF objects out of 2073 (max. 8388607)
- 1612 compressed objects within 17 object streams
- 497 named destinations out of 1000 (max. 500000)
- 49361 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 1861 PDF objects out of 2073 (max. 8388607)
+ 1634 compressed objects within 17 object streams
+ 502 named destinations out of 1000 (max. 500000)
+ 53412 words of extra memory for PDF output out of 61914 (max. 10000000)
 

@@ -122,23 +122,26 @@ Les trois piliers empiriques de Scrum sont~:
   \centering
   \caption{Adaptation des rôles Scrum au contexte PFE}
   \label{tab:roles-scrum}
-  \begin{tabularx}{\textwidth}{l l X}
-    \toprule
+  \setlength{\arrayrulewidth}{1pt}
+  \begin{tabularx}{\textwidth}{|l|l|X|}
+    \hline
+    \rowcolor{headerbg}
     \textbf{Rôle Scrum} & \textbf{Personne} & \textbf{Responsabilité} \\
-    \midrule
+    \hline
     Product Owner & Encadrant entreprise (Sofrecom) &
       Définit et priorise le Product Backlog~; valide les incréments~;
       arbitre les choix fonctionnels \\
-    \addlinespace
+    \hline
     Scrum Master & Encadrant académique &
       Veille au respect de la méthodologie~; facilite la levée des
       obstacles~; garantit la qualité académique \\
-    \addlinespace
+    \hline
     Équipe de développement & Étudiant stagiaire &
       Conception, développement full-stack, pipeline IA,
       tests, documentation \\
-    \bottomrule
+    \hline
   \end{tabularx}
+  \setlength{\arrayrulewidth}{0.5pt}
 \end{table}
 
 \subsubsection{Éléments clés de Scrum}
@@ -172,28 +175,33 @@ Les trois piliers empiriques de Scrum sont~:
 % ────────────────────────────────────────────────────────────
 
 Le Product Backlog complet de SofClimb comprend \textbf{53 User Stories}
-réparties sur 5 sprints, pour un total de \textbf{245 points de story}
+réparties sur 5 sprints, pour un total de \textbf{251 points de story}
 (estimation Fibonacci). Chaque user story suit le format standardisé~:
 \textit{« En tant que [rôle], je veux [action], afin que [bénéfice] »}.
 
+\setlength{\arrayrulewidth}{1pt}
 \begin{longtable}{|p{1cm}|p{9.5cm}|p{2.5cm}|p{0.8cm}|}
+  \caption{Product Backlog détaillé de SofClimb} \label{tab:product-backlog} \\
   \hline
-  \textbf{ID} & \textbf{User Story (format : En tant que... je veux...)} & \textbf{Rôle} & \textbf{Pts} \\
+  \rowcolor{headerbg}
+  \textbf{ID} & \textbf{User Story} & \textbf{Rôle} & \textbf{Pts} \\
   \hline
   \endfirsthead
   \hline
+  \rowcolor{headerbg}
   \textbf{ID} & \textbf{User Story} & \textbf{Rôle} & \textbf{Pts} \\
   \hline
   \endhead
   \hline
-  \multicolumn{4}{r}{\textit{Suite page suivante}} \\
+  \multicolumn{4}{|r|}{\textit{Suite page suivante}} \\
+  \hline
   \endfoot
   \hline
   \endlastfoot
   
   % ══════ SPRINT 1 ══════
   \rowcolor{orangeColor!15}
-  \multicolumn{4}{l}{\textbf{\large \color{orangeColor}SPRINT 1 — Fondations, Authentification \& Infrastructure (33 pts)}} \\
+  \multicolumn{4}{|l|}{\textbf{\large \color{orangeColor}SPRINT 1 — Fondations, Authentification \& Infrastructure Admin (38 pts)}} \\
   \hline
   \rowcolor{white}
   US-01 & En tant qu'utilisateur, je veux recevoir un OTP par e-mail afin de me connecter de manière sécurisée & Tous & 3 \\
@@ -211,7 +219,7 @@ réparties sur 5 sprints, pour un total de \textbf{245 points de story}
   US-05 & En tant que collaborateur, je veux compléter un assistant d'onboarding (configuration manuelle) afin que mon profil soit correctement initialisé & Collab. & 8 \\
   \hline
   \rowcolor{white}
-  US-06 & En tant que collaborateur, je veux télécharger mon CV pendant l'onboarding afin que mon profil soit auto-complété par l'IA & Collab. & 8 \\
+  US-06 & En tant que collaborateur, je veux télécharger mon CV pendant l'onboarding afin que mon profil soit auto-complété par l'IA & Collab. & 13 \\
   \hline
   \rowcolor{white}
   US-07 & En tant qu'administrateur, je veux créer, modifier et supprimer des utilisateurs en masse via import CSV afin de provisionner rapidement les comptes & Admin & 5 \\
@@ -219,11 +227,10 @@ réparties sur 5 sprints, pour un total de \textbf{245 points de story}
   \rowcolor{white}
   US-08 & En tant qu'administrateur, je veux gérer les départements et les postes de travail afin de structurer l'organisation & Admin & 3 \\
   \hline
-  \addlinespace
   
   % ══════ SPRINT 2 ══════
   \rowcolor{orangeColor!15}
-  \multicolumn{4}{l}{\textbf{\large \color{orangeColor}SPRINT 2 — Construction du Profil Collaborateur (38 pts)}} \\
+  \multicolumn{4}{|l|}{\textbf{\large \color{orangeColor}SPRINT 2 — Construction du Profil Collaborateur (37 pts)}} \\
   \hline
   \rowcolor{white}
   US-09 & En tant que collaborateur, je veux modifier ma biographie et mon statut de mobilité afin d'exprimer mes aspirations & Collab. & 3 \\
@@ -244,7 +251,7 @@ réparties sur 5 sprints, pour un total de \textbf{245 points de story}
   US-14 & En tant que collaborateur, je veux gérer mon historique de formations personnelles afin de documenter ma formation continue & Collab. & 3 \\
   \hline
   \rowcolor{white}
-  US-15 & En tant que collaborateur, je veux télécharger et supprimer mon document CV afin de garder mon profil à jour & Collab. & 3 \\
+  US-15 & En tant que collaborateur, je veux télécharger et supprimer mon document CV afin de garder mon profil à jour & Collab. & 2 \\
   \hline
   \rowcolor{white}
   US-16 & En tant que collaborateur, je veux mettre à jour mon profil via un nouveau CV avec révision IA afin de synchroniser automatiquement mes compétences & Collab. & 13 \\
@@ -252,11 +259,10 @@ réparties sur 5 sprints, pour un total de \textbf{245 points de story}
   \rowcolor{white}
   US-17 & En tant que Talent Manager ou collaborateur, je veux consulter le profil public d'un collaborateur afin d'évaluer son adéquation avec les besoins & TM / Collab & 5 \\
   \hline
-  \addlinespace
   
   % ══════ SPRINT 3 ══════
   \rowcolor{orangeColor!15}
-  \multicolumn{4}{l}{\textbf{\large \color{orangeColor}SPRINT 3 — Écosystème des Compétences \& Dashboard (55 pts)}} \\
+  \multicolumn{4}{|l|}{\textbf{\large \color{orangeColor}SPRINT 3 — Écosystème des Compétences \& Tableau de Bord Collaborateur (47 pts)}} \\
   \hline
   \rowcolor{white}
   US-18 & En tant que Talent Manager, je veux créer et gérer les catégories hiérarchiques de compétences afin de structurer le référentiel & TM & 5 \\
@@ -277,10 +283,10 @@ réparties sur 5 sprints, pour un total de \textbf{245 points de story}
   US-23 & En tant que collaborateur, je veux retirer des compétences de mon profil afin de maintenir une description exacte & Collab. & 2 \\
   \hline
   \rowcolor{white}
-  US-24 & En tant que collaborateur, je veux soumettre une demande d'ajout de compétence inexistante afin de contribuer à l'évolution du catalogue & Collab. & 5 \\
+  US-24 & En tant que collaborateur, je veux soumettre une demande d'ajout de compétence inexistante afin de contribuer à l'évolution du catalogue & Collab. & 3 \\
   \hline
   \rowcolor{white}
-  US-25 & En tant que Talent Manager, je veux approuver ou rejeter les demandes de compétences afin de gouverner le référentiel & TM & 8 \\
+  US-25 & En tant que Talent Manager, je veux approuver ou rejeter les demandes de compétences afin de gouverner le référentiel & TM & 3 \\
   \hline
   \rowcolor{white}
   US-26 & En tant que Talent Manager, je veux activer/désactiver la vérification d'une compétence afin de valider les acquisitions & TM & 5 \\
@@ -288,11 +294,10 @@ réparties sur 5 sprints, pour un total de \textbf{245 points de story}
   \rowcolor{white}
   US-27 & En tant que collaborateur, je veux consulter mon tableau de bord (graphique radar, score de complétion, activité) afin de visualiser mon profil & Collab. & 8 \\
   \hline
-  \addlinespace
   
   % ══════ SPRINT 4 ══════
   \rowcolor{orangeColor!15}
-  \multicolumn{4}{l}{\textbf{\large \color{orangeColor}SPRINT 4 — Marketplace de Projets \& Staffing (73 pts)}} \\
+  \multicolumn{4}{|l|}{\textbf{\large \color{orangeColor}SPRINT 4 — Marketplace de Projets \& Staffing (76 pts)}} \\
   \hline
   \rowcolor{white}
   US-28 & En tant que Talent Manager, je veux créer, modifier et archiver des projets afin de gérer le portefeuille de missions & TM & 5 \\
@@ -301,16 +306,16 @@ réparties sur 5 sprints, pour un total de \textbf{245 points de story}
   US-29 & En tant que Talent Manager, je veux définir les rôles requis avec compétences et effectif cible afin de structurer les besoins & TM & 8 \\
   \hline
   \rowcolor{white}
-  US-30 & En tant que Talent Manager, je veux publier ou dépublier des rôles sur la marketplace afin de contrôler la visibilité & TM & 3 \\
+  US-30 & En tant que Talent Manager, je veux publier ou dépublier des rôles sur la marketplace afin de contrôler la visibilité & TM & 2 \\
   \hline
   \rowcolor{white}
   US-31 & En tant que collaborateur, je veux parcourir les rôles ouverts dans la marketplace afin de découvrir les opportunités & Collab. & 5 \\
   \hline
   \rowcolor{white}
-  US-32 & En tant que collaborateur, je veux consulter le détail complet d'un projet et ses rôles afin d'évaluer mon intérêt & Collab. & 3 \\
+  US-32 & En tant que collaborateur, je veux consulter le détail complet d'un projet et ses rôles afin d'évaluer mon intérêt & Collab. & 5 \\
   \hline
   \rowcolor{white}
-  US-33 & En tant que collaborateur, je veux postuler à un rôle de projet afin de manifester mon intérêt & Collab. & 5 \\
+  US-33 & En tant que collaborateur, je veux postuler à un rôle de projet afin de manifester mon intérêt & Collab. & 2 \\
   \hline
   \rowcolor{white}
   US-34 & En tant que collaborateur, je veux retirer une candidature afin de modifier mes choix & Collab. & 2 \\
@@ -339,11 +344,10 @@ réparties sur 5 sprints, pour un total de \textbf{245 points de story}
   \rowcolor{white}
   US-42 & En tant que Talent Manager, je veux consulter mon tableau de bord (capacité, rôles, tendances) afin d'avoir une vue stratégique & TM & 13 \\
   \hline
-  \addlinespace
   
   % ══════ SPRINT 5 ══════
   \rowcolor{orangeColor!15}
-  \multicolumn{4}{l}{\textbf{\large \color{orangeColor}SPRINT 5 — Formations, Notifications \& IA Avancée (46 pts)}} \\
+  \multicolumn{4}{|l|}{\textbf{\large \color{orangeColor}SPRINT 5 — Catalogue de Formations, Notifications \& Recommandations IA (53 pts)}} \\
   \hline
   \rowcolor{white}
   US-43 & En tant que Talent Manager, je veux créer et publier des programmes de formation avec compétences liées afin de proposer des formations pertinentes & TM & 5 \\
@@ -355,7 +359,7 @@ réparties sur 5 sprints, pour un total de \textbf{245 points de story}
   US-45 & En tant que collaborateur, je veux parcourir le catalogue de formations avec filtres afin de découvrir les opportunités de développement & Collab. & 3 \\
   \hline
   \rowcolor{white}
-  US-46 & En tant que collaborateur, je veux m'inscrire à un programme de formation afin de développer mes compétences & Collab. & 3 \\
+  US-46 & En tant que collaborateur, je veux m'inscrire à un programme de formation afin de développer mes compétences & Collab. & 2 \\
   \hline
   \rowcolor{white}
   US-47 & En tant que collaborateur, je veux soumettre une preuve de complétion (certificat, attestation) afin de documenter ma formation & Collab. & 5 \\
@@ -364,7 +368,7 @@ réparties sur 5 sprints, pour un total de \textbf{245 points de story}
   US-48 & En tant que collaborateur, je veux annuler mon inscription à une formation afin de modifier mes choix & Collab. & 2 \\
   \hline
   \rowcolor{white}
-  US-49 & En tant qu'utilisateur, je veux recevoir des notifications en temps réel pour les événements clés afin de rester informé & Tous & 5 \\
+  US-49 & En tant qu'utilisateur, je veux recevoir des notifications en temps réel pour les événements clés afin de rester informé & Tous & 8 \\
   \hline
   \rowcolor{white}
   US-50 & En tant qu'utilisateur, je veux marquer les notifications comme lues afin de gérer mon flux & Tous & 2 \\
@@ -373,12 +377,14 @@ réparties sur 5 sprints, pour un total de \textbf{245 points de story}
   US-51 & En tant que collaborateur, je veux recevoir des recommandations IA de compétences basées sur mes écarts afin de cibler mon développement & Collab. & 8 \\
   \hline
   \rowcolor{white}
-  US-52 & En tant que collaborateur, je veux recevoir des recommandations IA de formations pertinentes afin de progresser stratégiquement & Collab. & 8 \\
+  US-52 & En tant que collaborateur, je veux recevoir des recommandations IA de formations pertinentes afin de progresser stratégiquement & Collab. & 5 \\
   \hline
   \rowcolor{white}
   US-53 & En tant que Talent Manager, je veux parcourir et gérer le vivier de talents (filtres, recherche) afin d'identifier les ressources disponibles & TM & 5 \\
+  \hline
   
 \end{longtable}
+\setlength{\arrayrulewidth}{0.5pt}
 
 % ────────────────────────────────────────────────────────────
 \section{Planification de projet}
@@ -391,19 +397,27 @@ Le projet a été organisé en \textbf{cinq sprints} sur une durée totale de
   \centering
   \caption{Planification des sprints}
   \label{tab:planification-sprints}
-  \begin{tabularx}{\textwidth}{c X c c}
-    \toprule
+  \setlength{\arrayrulewidth}{1pt}
+  \begin{tabularx}{\textwidth}{|c|X|c|c|}
+    \hline
+    \rowcolor{headerbg}
     \textbf{Sprint} & \textbf{Objectif} & \textbf{Durée} & \textbf{Points} \\
-    \midrule
-    1 & Fondations, Authentification \& Infrastructure Admin & 3 sem. & 33 \\
-    2 & Construction du Profil Collaborateur & 3 sem. & 38 \\
-    3 & Écosystème des Compétences \& Tableau de Bord & 3 sem. & 47 \\
-    4 & Marketplace de Projets \& Staffing & 4 sem. & 73 \\
-    5 & Formations, Notifications, IA \& Vivier de Talents & 4 sem. & 54 \\
-    \midrule
-    \multicolumn{2}{r}{\textbf{Total}} & \textbf{17 sem.} & \textbf{245} \\
-    \bottomrule
+    \hline
+    1 & Fondations, Authentification \& Infrastructure Admin & 3 sem. & 38 \\
+    \hline
+    2 & Construction du Profil Collaborateur & 3 sem. & 37 \\
+    \hline
+    3 & Écosystème des Compétences \& Tableau de Bord Collaborateur & 3 sem. & 47 \\
+    \hline
+    4 & Marketplace de Projets \& Staffing & 4 sem. & 76 \\
+    \hline
+    5 & Catalogue de Formations, Notifications \& Recommandations IA & 4 sem. & 53 \\
+    \hline
+    \rowcolor{headerbg}
+    \multicolumn{2}{|r|}{\textbf{Total}} & \textbf{17 sem.} & \textbf{251} \\
+    \hline
   \end{tabularx}
+  \setlength{\arrayrulewidth}{0.5pt}
 \end{table}
 
 L'estimation utilise la suite de Fibonacci (1, 2, 3, 5, 8, 13) comme échelle
@@ -449,175 +463,239 @@ et le résultat obtenu.
 \section{Environnement de travail}
 % ────────────────────────────────────────────────────────────
 
-Cette section présente l'ensemble des technologies utilisées dans le
-développement de SofClimb, organisées par couche architecturale.
+Le développement de SofClimb mobilise un ensemble cohérent de technologies
+modernes, sélectionnées selon des critères de maturité, de performance et
+d'adéquation aux contraintes architecturales du projet. Le tableau ci-dessous
+présente l'inventaire complet, organisé par domaine fonctionnel.
 
-\subsection{Technologies Frontend}
+\vspace{8pt}
 
-\begin{table}[H]
-  \centering
-  \caption{Technologies frontend}
-  \label{tab:tech-frontend}
-  \begin{tabularx}{\textwidth}{l l X}
-    \toprule
-    \textbf{Technologie} & \textbf{Version} & \textbf{Rôle} \\
-    \midrule
-    React & 19.2 & Bibliothèque de construction d'interfaces utilisateur
-      composables, avec Server Components et transitions asynchrones \\
-    TypeScript & 5.9 & Typage statique strict, inférence avancée,
-      intégration IDE complète \\
-    Vite & 8.x & Serveur de développement instantané (modules ES natifs),
-      bundler optimisé pour la production \\
-    TanStack Router & 1.168 & Routage type-safe avec code-splitting
-      automatique et génération de fichiers de routes \\
-    TanStack Query & 5.95 & Gestion de l'état serveur (cache, revalidation,
-      stale-time, mutations optimistes) \\
-    Tailwind CSS & 4.2 & Framework CSS utility-first, tokens de design,
-      conformité à la charte Orange \\
-    shadcn/ui & — & Composants accessibles (Radix UI + Tailwind), contrôle
-      total du style \\
-    Zustand & 5.0 & Gestion d'état global légère, stores immuables
-      basés sur les hooks \\
-    Zod & 4.3 & Validation de schémas au runtime, inférence de types
-      TypeScript, intégration formulaires \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+% ── Table principale des technologies ────────────────────────
+\renewcommand{\arraystretch}{1.6}
+\setlength{\extrarowheight}{4pt}
+\arrayrulecolor{ruleGray}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.08\textwidth]{figures/technologies/react.png}\hspace{0.5cm}
-  \includegraphics[width=0.08\textwidth]{figures/technologies/typescript.png}\hspace{0.5cm}
-  \includegraphics[width=0.08\textwidth]{figures/technologies/vitejs.png}\hspace{0.5cm}
-  \includegraphics[width=0.08\textwidth]{figures/technologies/tanstack.png}\hspace{0.5cm}
-  \includegraphics[width=0.08\textwidth]{figures/technologies/tailwindcss.png}\hspace{0.5cm}
-  \includegraphics[width=0.08\textwidth]{figures/technologies/shadcn.png}\hspace{0.5cm}
-  \includegraphics[width=0.08\textwidth]{figures/technologies/zustand.png}\hspace{0.5cm}
-  \includegraphics[width=0.08\textwidth]{figures/technologies/zod.png}
-  \caption{Logos des technologies frontend}
-  \label{fig:logos-frontend}
-\end{figure}
+\begin{longtable}{|>{\centering\arraybackslash}m{3cm}|>{\arraybackslash}m{13cm}|}
 
-\subsection{Technologies Backend}
+  \caption{Inventaire technologique de SofClimb} \label{tab:tech-inventaire} \\
+  \hline
+  \endfirsthead
+  \hline
+  \endhead
+  \hline
+  \endfoot
+  \hline
+  \endlastfoot
 
-\begin{table}[H]
-  \centering
-  \caption{Technologies backend}
-  \label{tab:tech-backend}
-  \begin{tabularx}{\textwidth}{l l X}
-    \toprule
-    \textbf{Technologie} & \textbf{Version} & \textbf{Rôle} \\
-    \midrule
-    Python & 3.12+ & Langage interprété, écosystème riche pour le web
-      et l'IA, typage graduel (PEP 484) \\
-    FastAPI & 0.115+ & Framework ASGI asynchrone, documentation OpenAPI
-      automatique, validation par annotations de type \\
-    SQLAlchemy & 2.0+ & ORM avec support async/await natif, unit of work,
-      stratégies de chargement optimisées \\
-    Alembic & 1.13+ & Migrations de schéma versionnées, génération
-      automatique des différences \\
-    Pydantic & 2.x & Validation et sérialisation type-safe, mode strict,
-      performances natives (Rust) \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+  % ─────────────────────────────────────────────────────────
+  \techheader{Front-end}
+  % ─────────────────────────────────────────────────────────
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.08\textwidth]{figures/technologies/python.png}\hspace{0.5cm}
-  \includegraphics[width=0.08\textwidth]{figures/technologies/fastapi.png}\hspace{0.5cm}
-  \includegraphics[width=0.08\textwidth]{figures/technologies/sqlalchemy.png}\hspace{0.5cm}
-  \includegraphics[width=0.08\textwidth]{figures/technologies/pydantic.png}
-  \caption{Logos des technologies backend}
-  \label{fig:logos-backend}
-\end{figure}
+  \techrow
+    {figures/technologies/react.png}
+    {React 19}
+    {Bibliothèque JavaScript open source développée par Meta, dédiée à la
+     construction d'interfaces utilisateur fondées sur un modèle de composants
+     réutilisables. La version~19 introduit les Server Components et les
+     transitions asynchrones, réduisant la complexité de gestion d'état
+     et améliorant les performances de rendu des applications interactives.}
 
-\subsection{Intelligence Artificielle}
+  \techrow
+    {figures/technologies/typescript.png}
+    {TypeScript}
+    {Sur-ensemble typé de JavaScript développé par Microsoft, ajoutant un
+     système de types statiques qui détecte les erreurs à la compilation
+     plutôt qu'à l'exécution. Son intégration native dans les IDE améliore
+     la productivité des développeurs et garantit la maintenabilité du code
+     à grande échelle dans une architecture multi-modules.}
 
-\begin{table}[H]
-  \centering
-  \caption{Technologies d'intelligence artificielle}
-  \label{tab:tech-ia}
-  \begin{tabularx}{\textwidth}{l l X}
-    \toprule
-    \textbf{Technologie} & \textbf{Version} & \textbf{Rôle} \\
-    \midrule
-    Pydantic AI & 0.1+ & Framework d'orchestration d'agents LLM, pipelines
-      typés, observabilité intégrée \\
-    Groq & API & Plateforme d'inférence LLM sur matériel LPU, latence
-      ultra-faible pour la classification sémantique \\
-    Llama 3.3 70B & — & Modèle de langage utilisé pour l'extraction
-      structurée de données de CV \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+  \techrow
+    {figures/technologies/vitejs.png}
+    {Vite}
+    {Outil de build et serveur de développement exploitant les modules ES
+     natifs du navigateur pour un démarrage quasi-instantané et un
+     remplacement de modules à chaud (HMR) sans rechargement complet de la
+     page. Vite génère également des bundles de production optimisés
+     via Rollup avec découpage de code automatique.}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.08\textwidth]{figures/technologies/pydantic_ai.png}\hspace{0.5cm}
-  \includegraphics[width=0.08\textwidth]{figures/technologies/groq.png}
-  \caption{Logos des technologies IA}
-  \label{fig:logos-ia}
-\end{figure}
+  \techrow
+    {figures/technologies/tanstack.png}
+    {TanStack Router \& TanStack Query}
+    {TanStack Router est un routeur client entièrement type-safe intégrant
+     la gestion du cache d'URL et la validation des paramètres de route.
+     TanStack Query assure la synchronisation de l'état serveur avec le
+     cache client, éliminant les requêtes redondantes et gérant
+     automatiquement les données périmées selon une politique de
+     \textit{stale-time} configurable.}
 
-\subsection{Base de données}
+  \techrow
+    {figures/technologies/tailwindcss.png}
+    {Tailwind CSS v4}
+    {Framework CSS utilitaire qui génère à la compilation uniquement les
+     classes effectivement utilisées, produisant un fichier CSS minimal.
+     Tailwind CSS impose un système de design tokens cohérent éliminant
+     les valeurs arbitraires et garantissant une cohérence visuelle stricte
+     à l'échelle du projet, conforme aux standards Orange Group.}
 
-\begin{table}[H]
-  \centering
-  \caption{Système de gestion de base de données}
-  \label{tab:tech-db}
-  \begin{tabularx}{\textwidth}{l l X}
-    \toprule
-    \textbf{Technologie} & \textbf{Version} & \textbf{Rôle} \\
-    \midrule
-    PostgreSQL & 16+ & SGBD relationnel ACID, extensible, performant pour
-      les charges complexes (jointures, index, full-text) \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+  \techrow
+    {figures/technologies/shadcn.png}
+    {shadcn/ui}
+    {Bibliothèque de composants UI open source construite sur Radix UI et
+     Tailwind CSS, distribuée par copier-coller de code source plutôt que
+     par installation de package. Cette approche offre un contrôle total
+     sur le style et le comportement de chaque composant, garantissant une
+     intégration parfaite avec le système de design tokens de SofClimb.}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.08\textwidth]{figures/technologies/postgresql.png}
-  \caption{Logo PostgreSQL}
-  \label{fig:logo-postgresql}
-\end{figure}
+  \techrow
+    {figures/technologies/zustand.png}
+    {Zustand}
+    {Bibliothèque de gestion d'état global pour React, légère et sans
+     boilerplate, fondée sur un modèle de stores immuables basés sur des
+     hooks natifs. Zustand est utilisé dans SofClimb pour partager l'état
+     de l'utilisateur authentifié et les préférences de navigation entre
+     les composants distants de l'arborescence applicative.}
 
-\subsection{Infrastructure et outils de développement}
+  \techrow
+    {figures/technologies/zod.png}
+    {Zod}
+    {Bibliothèque TypeScript de validation de schémas en temps d'exécution,
+     permettant de définir la forme attendue des données et d'inférer
+     automatiquement les types TypeScript correspondants. Couplée à React
+     Hook Form via son résolveur officiel, Zod sécurise chaque formulaire
+     de SofClimb contre les données malformées côté client.}
 
-\begin{table}[H]
-  \centering
-  \caption{Infrastructure et outils de développement}
-  \label{tab:tech-infra}
-  \begin{tabularx}{\textwidth}{l l X}
-    \toprule
-    \textbf{Technologie} & \textbf{Version} & \textbf{Rôle} \\
-    \midrule
-    Docker & 24+ & Conteneurisation des services, isolation des
-      environnements, reproductibilité \\
-    Docker Compose & 2.x & Orchestration multi-conteneurs (backend,
-      PostgreSQL, volumes) via configuration YAML \\
-    Bun & 1.x & Runtime JavaScript/TypeScript ultra-rapide, gestionnaire
-      de paquets intégré, implémentation Zig \\
-    Git & 2.x & Système de contrôle de version distribué \\
-    GitHub & — & Hébergement du code, revue de code, suivi des issues \\
-    Ruff & 0.8+ & Linter et formateur Python basé sur Rust, 100x plus
-      rapide que Flake8/Black \\
-    VS Code & — & IDE principal avec extensions (Copilot, Python, ESLint) \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+  % ─────────────────────────────────────────────────────────
+  \techheader{Back-end \& API}
+  % ─────────────────────────────────────────────────────────
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.08\textwidth]{figures/technologies/docker.png}\hspace{0.5cm}
-  \includegraphics[width=0.08\textwidth]{figures/technologies/bun.png}\hspace{0.5cm}
-  \includegraphics[width=0.08\textwidth]{figures/technologies/git.png}\hspace{0.5cm}
-  \includegraphics[width=0.08\textwidth]{figures/technologies/github.png}\hspace{0.5cm}
-  \includegraphics[width=0.08\textwidth]{figures/technologies/ruff.png}
-  \caption{Logos des outils d'infrastructure et de développement}
-  \label{fig:logos-infra}
-\end{figure}
+  \techrow
+    {figures/technologies/python.png}
+    {Python 3.12+}
+    {Langage de programmation interprété de haut niveau privilégié pour
+     sa lisibilité et la richesse de son écosystème scientifique et web.
+     Python constitue la base d'exécution du backend et du pipeline
+     d'intelligence artificielle de SofClimb, avec ses améliorations du
+     typage structurel et de l'interpréteur.}
+
+  \techrow
+    {figures/technologies/fastapi.png}
+    {FastAPI}
+    {Framework web Python asynchrone haute performance fondé sur les
+     annotations de types PEP~484 et le standard ASGI. FastAPI génère
+     automatiquement la documentation OpenAPI interactive, délègue la
+     validation des requêtes à Pydantic et supporte nativement la
+     programmation asynchrone, garantissant des temps de réponse optimaux
+     sous charge concurrente.}
+
+  \techrow
+    {figures/technologies/sqlalchemy.png}
+    {SQLAlchemy 2.0 \& Alembic}
+    {SQLAlchemy est l'ORM Python de référence offrant une abstraction
+     complète du moteur relationnel avec support du paradigme async/await.
+     Alembic, son outil de migration associé, assure la gestion versionnée
+     et réversible du schéma de base de données par des scripts de
+     migration déclaratifs et reproductibles entre environnements.}
+
+  \techrow
+    {figures/technologies/pydantic.png}
+    {Pydantic v2}
+    {Bibliothèque Python de validation et de sérialisation de données
+     fondée sur les annotations de types. La version~2, réécrite en Rust,
+     décuple les performances de validation par rapport à la version
+     précédente. Elle constitue la couche de contrat entre l'API et les
+     données métier, garantissant l'intégrité stricte de chaque échange
+     dans l'architecture de SofClimb.}
+
+  % ─────────────────────────────────────────────────────────
+  \techheader{Intelligence Artificielle}
+  % ─────────────────────────────────────────────────────────
+
+  \techrow
+    {figures/technologies/pydantic_ai.png}
+    {Pydantic AI}
+    {Framework d'orchestration d'agents IA développé par l'équipe Pydantic,
+     permettant la construction de pipelines LLM typés, testables et
+     observables. Intégré au backend de SofClimb, il pilote l'extraction
+     structurée de données à partir de CV au format PDF en garantissant la
+     conformité des sorties au schéma Pydantic défini pour le profil
+     collaborateur.}
+
+  \techrow
+    {figures/technologies/groq.png}
+    {Groq}
+    {Service d'inférence LLM exploitant une architecture matérielle LPU
+     (\textit{Language Processing Unit}) propriétaire pour des vitesses
+     d'inférence plusieurs ordres de grandeur supérieures aux solutions
+     GPU classiques. SofClimb l'utilise pour la classification sémantique
+     des compétences extraites et la compréhension du contenu des CV
+     soumis par les collaborateurs.}
+
+  % ─────────────────────────────────────────────────────────
+  \techheader{Base de données}
+  % ─────────────────────────────────────────────────────────
+
+  \techrow
+    {figures/technologies/postgresql.png}
+    {PostgreSQL}
+    {Système de gestion de bases de données relationnelles open source
+     réputé pour sa conformité ACID stricte, son extensibilité par
+     extensions natives et ses performances sur les charges de travail
+     complexes. PostgreSQL constitue le référentiel de persistance central
+     de SofClimb, gérant le référentiel de compétences, les profils
+     collaborateurs, les projets et les décisions de staffing.}
+
+  % ─────────────────────────────────────────────────────────
+  \techheader{Infrastructure \& Déploiement}
+  % ─────────────────────────────────────────────────────────
+
+  \techrow
+    {figures/technologies/docker.png}
+    {Docker \& Docker Compose}
+    {Docker est la plateforme de conteneurisation permettant l'empaquetage
+     d'une application et de l'ensemble de ses dépendances dans une unité
+     isolée et reproductible entre environnements. Docker Compose orchestre
+     les services multi-conteneurs (API backend, base de données PostgreSQL)
+     en définissant leurs relations et configurations réseau dans un fichier
+     YAML déclaratif.}
+
+  % ─────────────────────────────────────────────────────────
+  \techheader{Outils de développement}
+  % ─────────────────────────────────────────────────────────
+
+  \techrow
+    {figures/technologies/bun.png}
+    {Bun}
+    {Environnement d'exécution JavaScript/TypeScript ultra-performant
+     intégrant nativement un gestionnaire de paquets, un bundler et un
+     runner de tests. Bun remplace Node.js et npm dans la chaîne de
+     développement frontend, réduisant significativement les temps
+     d'installation des dépendances et d'exécution des scripts de build
+     grâce à son implémentation native en Zig.}
+
+  \techrow
+    {figures/technologies/git.png}
+    {Git \& GitHub}
+    {Git est le système de contrôle de version distribué assurant le suivi
+     granulaire des modifications du code source et la gestion des branches
+     de développement. GitHub héberge le dépôt distant du projet et
+     centralise la revue de code, la gestion des issues et l'historique
+     complet des décisions d'implémentation de SofClimb.}
+
+  \techrow
+    {figures/technologies/ruff.png}
+    {Ruff}
+    {Linter et formateur de code Python développé par Astral, réécrit en
+     Rust pour des performances d'analyse statique jusqu'à cent fois
+     supérieures à ses équivalents historiques (Flake8, Black). Ruff
+     unifie la détection d'erreurs de style, la correction automatique
+     et le formatage du code backend en un seul outil configurable via
+     \texttt{pyproject.toml}.}
+
+\end{longtable}
+
+\renewcommand{\arraystretch}{1.0}
+\setlength{\extrarowheight}{0pt}
+\arrayrulecolor{black}
 
 % ────────────────────────────────────────────────────────────
 \section{Architecture logicielle}

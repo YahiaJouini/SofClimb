@@ -1,99 +1,107 @@
-# 🎓 SofClimb — Documentation du Projet Scrum
+# SofClimb — Documentation Scrum du Projet
 
 > **Plateforme Interne de Mobilité des Talents & Staffing Automatisé** — Sofrecom Tunisie / Orange Group
 
 ---
 
-## 1. 📋 Présentation du Projet
+## 1. Présentation du Projet
 
 | Champ | Détail |
 |-------|--------|
 | **Nom du projet** | SofClimb |
-| **Type** | Projet de Fin d'Études (PFE) |
-| **Entreprise d'accueil** | Sofrecom Tunisie / Orange Group |
-| **Mission** | Automatiser la mobilité interne des talents en alignant les profils de compétences des collaborateurs avec les besoins des projets de l'entreprise, grâce à une analyse des écarts assistée par IA |
-| **Méthodologie** | Scrum (Cadre Agile) |
+| **Type** | Projet de Fin d’Études (PFE) |
+| **Entreprise d’accueil** | Sofrecom Tunisie / Orange Group |
+| **Mission** | Automatiser la mobilité interne des talents en alignant les profils de compétences des collaborateurs avec les besoins des projets, via une analyse des écarts assistée par IA |
+| **Méthodologie** | Scrum |
 | **Durée totale** | 4 mois (17 semaines) |
-| **Stack Technique** | Python (FastAPI · SQLAlchemy 2.0 · Pydantic v2 · PostgreSQL) · TypeScript (React 19 · TanStack Router · TanStack Query · Vite · Bun) · Docker |
+| **Stack technique** | Python (FastAPI, SQLAlchemy 2.0, Pydantic v2, PostgreSQL) — TypeScript (React 19, TanStack Router, TanStack Query, Vite, Bun) — Docker |
 
 ---
 
-## 2. 👥 Équipe Scrum
+## 2. Équipe Scrum
 
 | Rôle | Personne | Responsabilité |
 |------|----------|----------------|
-| Product Owner | Encadrant entreprise (Sofrecom) | Définit et priorise le Backlog Produit ; valide les livrables selon la valeur métier |
-| Scrum Master | Encadrant académique | Veille à l'application des pratiques Scrum ; lève les obstacles |
-| Équipe de développement | Étudiant (Vous) | Implémentation full-stack : backend Python/FastAPI + frontend React/TypeScript |
+| Product Owner | Encadrant entreprise (Sofrecom) | Définit et priorise le Backlog Produit ; valide les livrables |
+| Scrum Master | Encadrant académique | Veille à l’application des pratiques Scrum ; lève les obstacles |
+| Équipe de développement | Étudiant | Implémentation full-stack : backend Python/FastAPI + frontend React/TypeScript |
 
 ---
 
-## 3. 📅 Cérémonies Scrum
+## 3. Cérémonies Scrum
 
 | Cérémonie | Fréquence | Durée | Objectif |
 |-----------|-----------|-------|----------|
-| Sprint Planning | Début de chaque sprint | 2 heures | Sélectionner les éléments du backlog, définir l'objectif du sprint, estimer l'effort |
-| Daily Standup | Quotidien | 15 min | Synchronisation sur l'avancement, les blocages, le plan du jour |
+| Sprint Planning | Début de chaque sprint | 2 heures | Sélectionner les éléments du backlog et définir l’objectif du sprint |
+| Daily Standup | Quotidien | 15 min | Synchronisation sur l’avancement et les blocages |
 | Sprint Review | Fin de chaque sprint | 1 heure | Démonstration du logiciel fonctionnel au Product Owner |
 | Sprint Rétrospective | Fin de chaque sprint | 45 min | Réflexion sur les améliorations du processus |
 | Backlog Refinement | Milieu de sprint | 1 heure | Affinage et ré-estimation des éléments à venir |
 
 ---
 
-## 4. 📐 Définition de Terminé (DoD)
+## 4. Définition de Terminé (DoD)
 
-Une User Story est considérée comme **Terminée** lorsque TOUTES les conditions suivantes sont remplies :
+Une User Story est considérée comme **Terminée** lorsque toutes les conditions suivantes sont remplies :
 
-- ✅ L'endpoint backend est implémenté et validé avec les schémas Pydantic v2
-- ✅ Les interactions base de données utilisent SQLAlchemy 2.0+ sans requêtes N+1
-- ✅ Le composant frontend est implémenté en TypeScript strict (sans `any`)
-- ✅ Le hook TanStack Query est configuré avec les bonnes clés de cache et le stale-time approprié
-- ✅ L'interface respecte le système de design Orange Group (sans couleurs ni espacements codés en dur)
-- ✅ La fonctionnalité est testée manuellement (scénario nominal + cas limites)
-- ✅ Le code est revu et fusionné dans la branche main
-- ✅ Aucune régression sur les fonctionnalités précédemment livrées
+- L’endpoint backend est implémenté avec validation Pydantic v2
+- Les interactions base de données utilisent SQLAlchemy 2.0 sans requêtes N+1
+- Le composant frontend est implémenté en TypeScript strict
+- Le hook TanStack Query est configuré avec les bonnes clés de cache
+- L’interface respecte le système de design (tokens CSS, pas de valeurs codées en dur)
+- La fonctionnalité est testée manuellement (scénario nominal + cas limites)
+- Le code est fusionné dans la branche main
+- Aucune régression sur les fonctionnalités précédentes
 
 ---
 
-## 5. 🗓️ Vue d'Ensemble des Sprints
+## 5. Vue d’Ensemble des Sprints
 
 | Sprint | Objectif | Durée | Points |
 |--------|----------|-------|--------|
-| Sprint 1 | Fondations, Authentification & Infrastructure Admin | 3 semaines | 33 pts |
-| Sprint 2 | Construction du Profil Collaborateur | 3 semaines | 38 pts |
-| Sprint 3 | Écosystème des Compétences, Gestion des Catégories & Tableau de Bord Collaborateur | 3 semaines | 47 pts |
-| Sprint 4 | Marketplace de Projets, Entonnoir de Staffing & Tableau de Bord TM | 4 semaines | 73 pts |
-| Sprint 5 | Catalogue de Formations, Notifications, IA & Vivier de Talents | 4 semaines | 54 pts |
-| **Total** | | **17 semaines ≈ 4 mois** | **245 pts** |
+| Sprint 1 | Fondations, Authentification et Infrastructure Admin | 3 semaines | 38 |
+| Sprint 2 | Construction du Profil Collaborateur | 3 semaines | 37 |
+| Sprint 3 | Écosystème des Compétences et Tableau de Bord Collaborateur | 3 semaines | 47 |
+| Sprint 4 | Marketplace de Projets et Staffing | 4 semaines | 76 |
+| Sprint 5 | Catalogue de Formations, Notifications et Recommandations IA | 4 semaines | 53 |
+| **Total** | | **17 semaines** | **251** |
 
-> 📏 L'estimation utilise les **Points de Story Fibonacci** : 1 · 2 · 3 · 5 · 8 · 13
-
----
-
-## 6. 🏃 Détail des Sprints
+> Estimation en **Points de Story Fibonacci** : 1, 2, 3, 5, 8, 13
 
 ---
 
-### ✅ Sprint 1 — Fondations, Authentification & Infrastructure Admin
+## 6. Sprint Backlogs
 
-> **Objectif :** « Un nouvel utilisateur peut se connecter via OTP, compléter l'onboarding, et un administrateur peut gérer les utilisateurs, les départements et les postes. »
+---
+
+### Sprint 1 — Fondations, Authentification et Infrastructure Admin
+
+> **Objectif :** « Un utilisateur peut se connecter via OTP, compléter l’onboarding, et un administrateur peut gérer les utilisateurs, les départements et les postes. »
 >
-> **Durée :** 3 semaines | **Total :** 33 points de story
+> **Durée :** 3 semaines | **Total :** 38 points
 
-#### 📋 Backlog du Sprint 1
+| User Story | Tâche | Critères d’acceptation | SP |
+|---|---|---|:---:|
+| En tant qu’utilisateur, je veux recevoir un code OTP par e-mail pour me connecter de manière sécurisée. | Implémenter l’endpoint de demande d’OTP avec envoi d’e-mail | L’utilisateur saisit son adresse e-mail et reçoit un code OTP à 6 chiffres. Un message de confirmation s’affiche sans révéler si l’adresse existe. Le code expire après un délai défini. | 2 |
+| | Développer le formulaire de connexion (saisie e-mail) | | 1 |
+| En tant qu’utilisateur, je veux vérifier mon OTP et recevoir un token d’accès pour utiliser la plateforme. | Implémenter l’endpoint de vérification OTP avec génération JWT | L’utilisateur saisit le code OTP reçu. Si le code est valide, un token d’accès et un refresh token (cookie httpOnly) sont délivrés. Si le code est invalide ou expiré, un message d’erreur explicite s’affiche. | 2 |
+| | Développer l’interface de vérification du code OTP | | 1 |
+| En tant qu’utilisateur, je veux que ma session soit rafraîchie automatiquement pour ne pas être déconnecté. | Implémenter l’endpoint de rafraîchissement du token via cookie httpOnly | La session est prolongée automatiquement sans intervention de l’utilisateur. Si le refresh token est invalide, l’utilisateur est redirigé vers la page de connexion. | 1 |
+| | Configurer l’intercepteur frontend pour le renouvellement automatique | | 1 |
+| En tant qu’utilisateur, je veux me déconnecter pour mettre fin à ma session. | Implémenter l’endpoint de déconnexion avec suppression du cookie | Le bouton de déconnexion dans le menu utilisateur met fin à la session. Le refresh token est invalidé côté serveur. L’utilisateur est redirigé vers la page de connexion. | 1 |
+| En tant que nouveau collaborateur, je veux compléter un assistant d'onboarding pour initialiser mon profil. | Implémenter l'endpoint d'onboarding atomique (profil complet en une requête) | L'assistant guide le collaborateur à travers les étapes : informations de base, compétences, formations, expériences. L'utilisateur peut naviguer entre les étapes avant de finaliser. Le profil est créé intégralement à la soumission finale. | 3 |
+| | Développer l'assistant multi-étapes (BasicInfoStep, SkillMappingStep, ProfileReviewStep, FinalizationStep) | | 3 |
+| | Créer le composant de barre latérale de progression de l'onboarding | | 2 |
+| En tant que nouveau collaborateur, je veux télécharger mon CV pendant l’onboarding pour que mon profil soit auto-complété par l’IA. | Implémenter le pipeline IA d’extraction de CV (PDF vers données structurées) | Le collaborateur peut télécharger un fichier PDF. L’IA extrait automatiquement les informations de base, les formations, les expériences, les certifications et les compétences. Les compétences extraites sont mappées au référentiel existant ou signalées comme non reconnues. L’utilisateur peut réviser et corriger les données avant validation. | 8 |
+| | Développer le composant de téléchargement CV et l’étape de révision des résultats IA | | 5 |
+| En tant qu’administrateur, je veux créer, modifier, supprimer et importer des utilisateurs en masse via CSV. | Implémenter les endpoints CRUD utilisateurs et l’import CSV en lot | L’administrateur peut créer un utilisateur en renseignant e-mail, rôle, département et poste. La liste des utilisateurs est paginée avec recherche et filtres par rôle et département. L’import CSV crée les utilisateurs en lot avec rapport des erreurs éventuelles. La suppression d’un utilisateur est définitive après confirmation. | 2 |
+| | Développer le tableau des utilisateurs avec filtres et pagination | | 2 |
+| | Développer le formulaire de création/édition et le dialogue d’import CSV | | 1 |
+| En tant qu’administrateur, je veux gérer les départements et les postes de travail. | Implémenter les endpoints CRUD pour départements et postes | L’administrateur peut créer, modifier et supprimer des départements et des postes. Un département ou poste ne peut être supprimé que s’il n’est pas assigné à un utilisateur actif. Les listes sont consultables avec recherche. | 1 |
+| | Développer les interfaces de gestion des départements et des postes | | 2 |
 
-| ID | User Story | Rôle | Points |
-|----|-----------|------|--------|
-| US-01 | En tant qu'utilisateur, je veux recevoir un OTP par e-mail pour me connecter de manière sécurisée | Tous | 3 |
-| US-02 | En tant qu'utilisateur, je veux vérifier mon OTP et recevoir un token JWT pour accéder à la plateforme | Tous | 3 |
-| US-03 | En tant qu'utilisateur, je veux que ma session soit rafraîchie automatiquement pour ne pas être déconnecté inopinément | Tous | 2 |
-| US-04 | En tant qu'utilisateur, je veux me déconnecter et invalider ma session | Tous | 1 |
-| US-05 | En tant que nouveau collaborateur, je veux compléter un assistant d'onboarding (configuration manuelle) pour que mon profil soit correctement initialisé | Collaborateur | 8 |
-| US-06 | En tant que nouveau collaborateur, je veux télécharger mon CV pendant l'onboarding pour que mon profil soit auto-complété par l'IA | Collaborateur | 8 |
-| US-07 | En tant qu'administrateur, je veux créer, modifier, supprimer et importer des utilisateurs en masse via un fichier CSV | Admin | 5 |
-| US-08 | En tant qu'administrateur, je veux gérer les départements et les postes de travail | Admin | 3 |
 
-#### 🔧 Endpoints Backend
+#### Endpoints Backend
 
 | Méthode | Endpoint | Description |
 |---------|----------|-------------|
@@ -121,7 +129,7 @@ Une User Story est considérée comme **Terminée** lorsque TOUTES les condition
 | `PATCH` | `/api/v1/admin/positions/{position_id}` | Modifier un poste |
 | `DELETE` | `/api/v1/admin/positions/{position_id}` | Supprimer un poste |
 
-#### 🖥️ Composants Frontend
+#### Composants Frontend
 
 <details>
 <summary><strong>Authentification</strong></summary>
@@ -204,37 +212,45 @@ Une User Story est considérée comme **Terminée** lorsque TOUTES les condition
 
 </details>
 
-#### 🔁 Rétrospective Sprint 1
+#### Rétrospective Sprint 1
 
-| ✅ Ce qui s'est bien passé | ⚠️ Ce qui a été difficile | 🔄 À améliorer | 📌 Éléments reportés |
+| Ce qui s'est bien passé | Ce qui a été difficile | À améliorer | Éléments reportés |
 |---------------------------|--------------------------|----------------|---------------------|
 | | | | |
 
 ---
 
-### ✅ Sprint 2 — Construction du Profil Collaborateur
+### Sprint 2 — Construction du Profil Collaborateur
 
-> **Objectif :** « Un collaborateur peut construire un profil professionnel complet avec sa biographie, son statut de mobilité, ses informations de contact, toutes ses sections de carrière, et une gestion de CV assistée par IA. »
+> **Objectif :** « Un collaborateur peut construire un profil professionnel complet avec sa biographie, ses contacts, ses sections de carrière et une mise à jour de profil assistée par IA via CV. »
 >
-> **Durée :** 3 semaines | **Total :** 38 points de story
+> **Durée :** 3 semaines | **Total :** 37 points
 
-#### 📋 Backlog du Sprint 2
+| User Story | Tâche | Critères d’acceptation | SP |
+|---|---|---|:---:|
+| En tant que collaborateur, je veux modifier ma biographie et mon statut de mobilité. | Implémenter l’endpoint de mise à jour du profil (bio, statut de mobilité) | Le collaborateur peut modifier sa biographie en texte libre et sélectionner un statut de mobilité parmi les options disponibles. Les modifications sont sauvegardées et reflétées immédiatement dans le profil. | 1 |
+| | Développer le dialogue d’édition « À propos » | | 2 |
+| En tant que collaborateur, je veux gérer mes informations de contact. | Implémenter l’endpoint de mise à jour des contacts (téléphone, LinkedIn, GitHub) | Le collaborateur peut renseigner son numéro de téléphone, son URL LinkedIn et son URL GitHub. Les URLs sont validées côté client et serveur. | 1 |
+| | Développer le dialogue d’édition des contacts | | 1 |
+| En tant que collaborateur, je veux ajouter, modifier et supprimer mes entrées de formation académique. | Implémenter les endpoints CRUD pour les formations académiques | Le collaborateur peut ajouter une formation avec diplôme, établissement, dates de début et de fin. Les entrées sont triées par date. La modification et la suppression sont accessibles depuis chaque entrée. | 1 |
+| | Développer le composant de liste et le dialogue de formulaire des formations | | 2 |
+| En tant que collaborateur, je veux ajouter, modifier et supprimer mes expériences professionnelles. | Implémenter les endpoints CRUD pour les expériences professionnelles | Le collaborateur peut ajouter une expérience avec poste, entreprise, description et dates. L’expérience en cours peut ne pas avoir de date de fin. | 1 |
+| | Développer le composant de liste et le dialogue de formulaire des expériences | | 2 |
+| En tant que collaborateur, je veux ajouter, modifier et supprimer mes certifications. | Implémenter les endpoints CRUD pour les certifications | Le collaborateur peut ajouter une certification avec titre, organisme émetteur, date d’obtention et date d’expiration optionnelle. | 1 |
+| | Développer le composant de liste et le dialogue de formulaire des certifications | | 2 |
+| En tant que collaborateur, je veux ajouter, modifier et supprimer mon historique de formations suivies. | Implémenter les endpoints CRUD pour les formations personnelles | Le collaborateur peut enregistrer les formations suivies avec titre, organisme et dates. | 1 |
+| | Développer le composant de liste et le dialogue de formulaire des formations personnelles | | 2 |
+| En tant que collaborateur, je veux télécharger et supprimer mon document CV. | Implémenter les endpoints de téléchargement et suppression du CV (PDF uniquement) | Le collaborateur peut télécharger un fichier CV au format PDF. Le fichier précédent est remplacé. La suppression retire le document du profil. | 1 |
+| | Développer la carte CV avec téléchargement et suppression | | 1 |
+| En tant que collaborateur, je veux mettre à jour mon profil via un nouveau CV avec sélection de sections et révision IA. | Implémenter le parsing CV avec paramètre de sections sélectives | Le collaborateur choisit les sections à mettre à jour (informations, formations, expériences, certifications, compétences). Le pipeline IA extrait uniquement les sections demandées. Les résultats sont présentés pour révision avant application. Les compétences sont mappées au référentiel canonique. Les données existantes ne sont pas écrasées sans consentement. | 5 |
+| | Développer l’assistant de mise à jour multi-étapes (upload, sélection de sections, révision, finalisation) | | 8 |
+| En tant que Talent Manager ou collaborateur, je veux consulter la page de profil public d’un collaborateur. | Implémenter les endpoints de récupération du profil public (complet et allégé) | La page de profil affiche les informations de base, les compétences avec niveaux, les formations, les expériences et les certifications. Le profil allégé est utilisé pour les aperçus rapides dans les listes. | 2 |
+| | Développer la page de profil public et le dialogue d’aperçu rapide | | 3 |
 
-| ID | User Story | Rôle | Points |
-|----|-----------|------|--------|
-| US-09 | En tant que collaborateur, je veux modifier ma biographie et mon statut de mobilité | Collaborateur | 3 |
-| US-10 | En tant que collaborateur, je veux gérer mes informations de contact (LinkedIn, GitHub, téléphone, adresse) | Collaborateur | 2 |
-| US-11 | En tant que collaborateur, je veux ajouter, modifier et supprimer mes entrées de formation académique | Collaborateur | 3 |
-| US-12 | En tant que collaborateur, je veux ajouter, modifier et supprimer mes expériences professionnelles | Collaborateur | 3 |
-| US-13 | En tant que collaborateur, je veux ajouter, modifier et supprimer mes certifications | Collaborateur | 3 |
-| US-14 | En tant que collaborateur, je veux ajouter, modifier et supprimer mon historique de formations personnelles | Collaborateur | 3 |
-| US-15 | En tant que collaborateur, je veux télécharger et supprimer mon document CV | Collaborateur | 3 |
-| US-16 | En tant que collaborateur, je veux mettre à jour mon profil via un nouveau CV avec sélection de sections et révision assistée par IA | Collaborateur | 13 |
-| US-17 | En tant que Talent Manager ou collaborateur, je veux consulter la page de profil public de n'importe quel collaborateur | TM / Collab | 5 |
 
-> ⚠️ **Note :** Le champ `weekly_capacity_hours` est géré par le système — il n'est pas modifiable par le collaborateur. Le formulaire `EditAboutDialog` n'expose que `bio` et `mobility_status`.
+> **Note :** Le champ `weekly_capacity_hours` est géré par le système — il n'est pas modifiable par le collaborateur. Le formulaire `EditAboutDialog` n'expose que `bio` et `mobility_status`.
 
-#### 🔧 Endpoints Backend
+#### Endpoints Backend
 
 | Méthode | Endpoint | Description |
 |---------|----------|-------------|
@@ -263,7 +279,7 @@ Une User Story est considérée comme **Terminée** lorsque TOUTES les condition
 | `GET` | `/api/v1/profiles/{collaborator_id}` | Récupérer le profil public complet |
 | `GET` | `/api/v1/profiles/{collaborator_id}/tiny` | Récupérer le profil allégé (pour aperçus) |
 
-#### 🖥️ Composants Frontend
+#### Composants Frontend
 
 <details>
 <summary><strong>Page de Profil</strong></summary>
@@ -334,36 +350,45 @@ Une User Story est considérée comme **Terminée** lorsque TOUTES les condition
 
 </details>
 
-#### 🔁 Rétrospective Sprint 2
+#### Rétrospective Sprint 2
 
-| ✅ Ce qui s'est bien passé | ⚠️ Ce qui a été difficile | 🔄 À améliorer | 📌 Éléments reportés |
+| Ce qui s'est bien passé | Ce qui a été difficile | À améliorer | Éléments reportés |
 |---------------------------|--------------------------|----------------|---------------------|
 | | | | |
 
 ---
 
-### ✅ Sprint 3 — Écosystème des Compétences, Gestion des Catégories & Tableau de Bord Collaborateur
+### Sprint 3 — Écosystème des Compétences et Tableau de Bord Collaborateur
 
-> **Objectif :** « Le Talent Manager gouverne l'ensemble de la taxonomie des compétences ; les collaborateurs gèrent leur portefeuille de compétences ; un tableau de bord collaborateur offre une visibilité immédiate sur les écarts de compétences et la santé du profil. »
+> **Objectif :** « Le Talent Manager gouverne la taxonomie des compétences ; les collaborateurs gèrent leur portefeuille de compétences ; un tableau de bord offre une visibilité sur la santé du profil. »
 >
-> **Durée :** 3 semaines | **Total :** 47 points de story
+> **Durée :** 3 semaines | **Total :** 47 points
 
-#### 📋 Backlog du Sprint 3
+| User Story | Tâche | Critères d’acceptation | SP |
+|---|---|---|:---:|
+| En tant que Talent Manager, je veux créer et gérer les catégories de compétences selon une structure hiérarchique. | Implémenter les endpoints CRUD des catégories avec support parent-enfant | Le Talent Manager peut créer des catégories racines et des sous-catégories. L’arbre des catégories est paginé et consultable avec recherche. La suppression d’une catégorie parente supprime ses enfants en cascade. | 2 |
+| | Développer l’interface de gestion des catégories avec affichage en grille | | 3 |
+| En tant que Talent Manager, je veux créer, modifier et supprimer des compétences dans les catégories. | Implémenter les endpoints CRUD des compétences avec suppression en masse | Le Talent Manager peut créer une compétence en lui assignant un nom et une catégorie. La liste des compétences est paginée avec filtres par catégorie et recherche textuelle. La suppression en masse est disponible via sélection multiple. | 2 |
+| | Développer le tableau de compétences avec formulaire et sélection multiple | | 3 |
+| En tant que Talent Manager, je veux générer par IA un lot de compétences pour une catégorie donnée. | Implémenter l’endpoint de génération IA qui propose des compétences à partir du contexte de la catégorie | Le Talent Manager sélectionne une catégorie et lance la génération. L’IA propose une liste de compétences pertinentes. Le Talent Manager peut réviser, modifier ou supprimer chaque suggestion dans un tableau intermédiaire avant de confirmer l’ajout en masse. | 3 |
+| | Développer le dialogue de génération IA avec tableau de staging pour révision | | 5 |
+| En tant que collaborateur, je veux parcourir le catalogue de compétences filtré par catégorie. | Implémenter l’endpoint de navigation des compétences avec filtre catégorie en cascade | Le collaborateur peut naviguer dans le catalogue via la barre latérale de catégories. La sélection d’une catégorie parente affiche aussi les compétences des sous-catégories. Les compétences déjà dans le profil sont exclues du catalogue. | 1 |
+| | Développer la grille de navigation avec barre latérale de catégories | | 2 |
+| En tant que collaborateur, je veux ajouter des compétences à mon profil et définir mes niveaux de maîtrise. | Implémenter les endpoints d’ajout en lot et de mise à jour du niveau de maîtrise (échelle 1-5) | Le collaborateur peut sélectionner plusieurs compétences et les ajouter à son profil en une action. Le niveau de maîtrise est défini sur une échelle de 1 à 5 via un tiroir dédié. La modification du niveau est immédiate. | 2 |
+| | Développer les composants de sélection de compétences et le tiroir de niveau de maîtrise | | 3 |
+| En tant que collaborateur, je veux retirer des compétences de mon profil. | Implémenter l’endpoint de suppression de compétences en lot | Le collaborateur peut supprimer une ou plusieurs compétences de son profil. La suppression est confirmée par un dialogue. | 1 |
+| | Intégrer la suppression dans l’interface existante | | 1 |
+| En tant que collaborateur, je veux soumettre une demande d’ajout d’une compétence au référentiel. | Implémenter les endpoints de soumission et d’annulation de demande | Le collaborateur peut proposer une compétence absente du référentiel via un formulaire en texte libre. La demande apparaît dans un onglet « Mes demandes » avec son statut (en attente, approuvée, refusée). Le collaborateur peut annuler une demande en attente. | 1 |
+| | Développer l’onglet des demandes de compétences avec formulaire de soumission | | 2 |
+| En tant que Talent Manager, je veux approuver ou rejeter les demandes de compétences des collaborateurs. | Implémenter les endpoints d’approbation et de refus en masse | Le Talent Manager consulte la file des demandes en attente. L’approbation crée la compétence dans le référentiel et l’ajoute automatiquement au profil du demandeur. Le refus en masse permet de traiter plusieurs demandes simultanément. | 2 |
+| | Développer l’interface de file de demandes avec dialogue d’approbation | | 1 |
+| En tant que Talent Manager, je veux vérifier ou invalider une compétence d’un collaborateur. | Implémenter l’endpoint de basculement de l’état de vérification d’une compétence | Le Talent Manager peut consulter la liste des collaborateurs et accéder à leurs compétences. Il peut marquer une compétence comme vérifiée ou retirer la vérification. L’état vérifié est visible sur le profil du collaborateur. | 2 |
+| | Développer le dialogue de vérification des compétences dans la liste des collaborateurs | | 3 |
+| En tant que collaborateur, je veux un tableau de bord affichant mon radar de compétences, la complétion de mon profil et mes candidatures. | Implémenter l’endpoint d’overview collaborateur (agrégation des statistiques) | Le tableau de bord affiche : le pourcentage de complétion du profil, un résumé des compétences par catégorie, un graphique radar des compétences par rapport aux exigences du poste, le statut des candidatures en cours, l’affectation de projet active et les recommandations de formations. | 3 |
+| | Développer les composants du tableau de bord (radar, complétion, résumé, candidatures, affectation) | | 5 |
 
-| ID | User Story | Rôle | Points |
-|----|-----------|------|--------|
-| US-18 | En tant que Talent Manager, je veux créer et gérer les catégories de compétences selon une structure hiérarchique en arbre | Talent Manager | 5 |
-| US-19 | En tant que Talent Manager, je veux créer, modifier et supprimer des compétences dans les catégories | Talent Manager | 5 |
-| US-20 | En tant que Talent Manager, je veux générer par IA un lot de compétences pour une catégorie donnée | Talent Manager | 8 |
-| US-21 | En tant que collaborateur, je veux parcourir le catalogue de compétences filtré par catégorie | Collaborateur | 3 |
-| US-22 | En tant que collaborateur, je veux ajouter des compétences à mon profil et définir mes niveaux de maîtrise | Collaborateur | 5 |
-| US-23 | En tant que collaborateur, je veux retirer des compétences de mon profil | Collaborateur | 2 |
-| US-24 | En tant que collaborateur, je veux soumettre une demande d'ajout d'une nouvelle compétence à la plateforme | Collaborateur | 3 |
-| US-25 | En tant que Talent Manager, je veux approuver ou rejeter les demandes de compétences des collaborateurs | Talent Manager | 3 |
-| US-26 | En tant que Talent Manager, je veux activer ou désactiver le statut de vérification d'une compétence pour un collaborateur | Talent Manager | 5 |
-| US-27 | En tant que collaborateur, je veux un tableau de bord d'aperçu affichant mon radar d'écarts de compétences, la complétion de mon profil, le résumé des compétences, mon affectation actuelle, le statut de mes candidatures et les recommandations de formation | Collaborateur | 8 |
 
-#### 🔧 Endpoints Backend
+#### Endpoints Backend
 
 | Méthode | Endpoint | Description |
 |---------|----------|-------------|
@@ -395,7 +420,7 @@ Une User Story est considérée comme **Terminée** lorsque TOUTES les condition
 | `POST` | `/api/v1/talent-manager/skill-requests/{request_id}/reject` | Rejeter une demande de compétence |
 | `PATCH` | `/api/v1/talent-manager/collaborators/{collaborator_id}/skills/{skill_id}/verify` | Basculer l'état de vérification d'une compétence |
 
-#### 🖥️ Composants Frontend
+#### Composants Frontend
 
 <details>
 <summary><strong>TM — Catégories</strong></summary>
@@ -481,41 +506,55 @@ Une User Story est considérée comme **Terminée** lorsque TOUTES les condition
 
 </details>
 
-#### 🔁 Rétrospective Sprint 3
+#### Rétrospective Sprint 3
 
-| ✅ Ce qui s'est bien passé | ⚠️ Ce qui a été difficile | 🔄 À améliorer | 📌 Éléments reportés |
+| Ce qui s'est bien passé | Ce qui a été difficile | À améliorer | Éléments reportés |
 |---------------------------|--------------------------|----------------|---------------------|
 | | | | |
 
 ---
 
-### ✅ Sprint 4 — Marketplace de Projets, Entonnoir de Staffing & Tableau de Bord TM
+### Sprint 4 — Marketplace de Projets et Staffing
 
-> **Objectif :** « Le Talent Manager publie des besoins de projet et utilise l'IA pour classer les candidatures ; les collaborateurs découvrent et postulent aux rôles ; le tableau de bord TM offre une visibilité opérationnelle complète sur le staffing. »
+> **Objectif :** « Le Talent Manager publie des besoins de projet et utilise l’IA pour évaluer les candidatures ; les collaborateurs découvrent et postulent aux rôles ; le tableau de bord TM offre une visibilité opérationnelle sur le staffing. »
 >
-> **Durée :** 4 semaines | **Total :** 73 points de story
+> **Durée :** 4 semaines | **Total :** 76 points
 
-#### 📋 Backlog du Sprint 4
+| User Story | Tâche | Critères d’acceptation | SP |
+|---|---|---|:---:|
+| En tant que Talent Manager, je veux créer, modifier et archiver des projets. | Implémenter les endpoints CRUD projets avec archivage | Le Talent Manager peut créer un projet avec nom, description, dates de début et de fin. La liste des projets est paginée avec recherche. L’archivage retire le projet de la vue active sans le supprimer. | 2 |
+| | Développer le tableau de projets et le formulaire de création/édition | | 3 |
+| En tant que Talent Manager, je veux définir des rôles au sein d’un projet avec les compétences requises et l’effectif. | Implémenter les endpoints CRUD des rôles de projet avec liaison de compétences | Le Talent Manager peut ajouter un rôle avec titre, description, compétences requises (sélection depuis le référentiel), effectif cible et capacité horaire. Les compétences requises sont affichées sous forme de badges. La modification et la suppression sont accessibles depuis la page de détail du projet. | 3 |
+| | Développer le dialogue de création de rôle avec sélection multiple de compétences | | 5 |
+| En tant que Talent Manager, je veux publier ou dépublier des rôles de projet. | Implémenter l’endpoint de basculement de l’état de publication (brouillon/publié) | Le Talent Manager peut publier un rôle pour le rendre visible dans la marketplace. La dépublication retire le rôle de la marketplace sans supprimer les candidatures existantes. | 1 |
+| | Intégrer le bouton de publication dans la carte de rôle | | 1 |
+| En tant que collaborateur, je veux parcourir les rôles de projets ouverts dans une marketplace. | Implémenter l’endpoint de la marketplace avec pagination et recherche | La marketplace affiche uniquement les projets ayant au moins un rôle publié. Chaque carte projet indique le nombre de rôles ouverts et les compétences demandées. La recherche textuelle filtre par nom de projet ou de rôle. | 2 |
+| | Développer la page marketplace avec cartes de projets et aperçu rapide | | 3 |
+| En tant que collaborateur, je veux consulter le détail d’un projet et de ses rôles. | Implémenter l’endpoint de détail projet avec calcul de l’écart de compétences | La page de détail affiche la description du projet, les dates, et la liste des rôles avec leurs compétences requises. Pour chaque rôle, l’écart de compétences du collaborateur est calculé et affiché. | 2 |
+| | Développer la page de détail projet avec cartes de rôles et indicateurs d'écart | | 3 |
+| En tant que collaborateur, je veux postuler à un rôle de projet. | Implémenter l’endpoint de candidature | Le collaborateur peut postuler à un rôle publié en un clic. Une seule candidature par rôle est autorisée. La candidature est enregistrée avec un statut « en attente ». | 1 |
+| | Intégrer le bouton de candidature dans la carte de rôle | | 1 |
+| En tant que collaborateur, je veux retirer ma candidature. | Implémenter l’endpoint de retrait de candidature | Le collaborateur peut retirer une candidature en attente. Le retrait est confirmé par un dialogue. La candidature disparaît de la liste. | 1 |
+| | Intégrer l’action de retrait dans l’interface des candidatures | | 1 |
+| En tant que collaborateur, je veux voir toutes mes candidatures et leurs statuts. | Implémenter l’endpoint de listing des candidatures personnelles | Le collaborateur accède à un tableau listant toutes ses candidatures avec le nom du projet, le rôle, la date de candidature et le statut (en attente, acceptée, rejetée, retirée). | 1 |
+| | Développer le tableau des candidatures avec colonnes et dialogue de détail | | 2 |
+| En tant que collaborateur, je veux voir mes affectations de projets actives et passées. | Implémenter l’endpoint de récupération des projets affectés | Le collaborateur voit ses projets actifs avec le rôle occupé, les dates et le statut. Les projets terminés sont affichés dans une section séparée. | 1 |
+| | Développer la page « Mes projets » avec cartes d’affectation | | 2 |
+| En tant que Talent Manager, je veux examiner les candidatures et les approuver ou rejeter avec motif. | Implémenter l'endpoint de revue de candidature (acceptation/rejet avec motif) | Le Talent Manager accède aux candidatures par rôle depuis la page de détail projet. Il peut accepter une candidature (ce qui crée une affectation) ou la rejeter avec un motif obligatoire. Si l'effectif cible est atteint, le rôle se ferme automatiquement. | 5 |
+| | Développer le dialogue de candidatures avec actions d’acceptation et de rejet | | 3 |
+| En tant que Talent Manager, je veux utiliser l'IA pour classer les candidatures en attente pour un rôle. | Implémenter l'endpoint de classement IA (score 0-100 par candidat avec justification) | Le Talent Manager peut lancer un classement IA sur les candidatures en attente d'un rôle. Chaque candidat reçoit un score de 0 à 100 basé sur la correspondance de compétences. Une justification en une à deux phrases est générée pour chaque candidat. Les candidats sont triés par score décroissant. | 5 |
+| | Intégrer l’affichage du classement IA dans le dialogue des candidatures | | 3 |
+| En tant que Talent Manager, je veux affecter directement un collaborateur à un rôle. | Implémenter l'endpoint d'affectation directe (sans candidature) | Le Talent Manager peut rechercher un collaborateur et l'affecter directement à un rôle. L'affectation vérifie que le collaborateur n'est pas déjà assigné à un autre projet actif. Le roster du projet est mis à jour immédiatement. | 3 |
+| | Développer le dialogue d’affectation directe avec recherche de collaborateurs | | 2 |
+| En tant que Talent Manager, je veux désaffecter un collaborateur d’un rôle. | Implémenter l’endpoint de désaffectation | Le Talent Manager peut retirer un collaborateur d’un rôle depuis le roster du projet. La désaffectation libère la capacité du collaborateur. | 1 |
+| | Intégrer l’action de désaffectation dans le tableau du roster | | 1 |
+| En tant que Talent Manager, je veux visualiser l’entonnoir de staffing global. | Implémenter l’endpoint de listing de toutes les candidatures avec filtres (statut, projet, rôle) | Le Talent Manager accède à une vue centralisée de toutes les candidatures. Le tableau est filtrable par statut, projet et rôle. La pagination et la recherche sont disponibles. | 2 |
+| | Développer la page d’entonnoir de staffing avec tableau filtrable | | 3 |
+| En tant que Talent Manager, je veux un tableau de bord avec des indicateurs de staffing. | Implémenter l’endpoint d’overview TM (statistiques agrégées : capacité, rôles, candidatures, compétences) | Le tableau de bord affiche : la jauge de capacité globale, le nombre de rôles ouverts par statut, la distribution des projets (actifs/terminés), l’entonnoir des candidatures (postulé vers accepté), l’écart entre les compétences demandées et disponibles, le compteur d’actions en attente et les statistiques du vivier de talents. | 5 |
+| | Développer les composants graphiques du tableau de bord TM (jauge, graphiques, entonnoir, compteurs) | | 8 |
 
-| ID | User Story | Rôle | Points |
-|----|-----------|------|--------|
-| US-28 | En tant que Talent Manager, je veux créer, modifier et archiver des projets | Talent Manager | 5 |
-| US-29 | En tant que Talent Manager, je veux définir des rôles au sein d'un projet avec les compétences requises, l'effectif et les dates | Talent Manager | 8 |
-| US-30 | En tant que Talent Manager, je veux publier ou dépublier des rôles de projet sur la marketplace | Talent Manager | 3 |
-| US-31 | En tant que collaborateur, je veux parcourir les rôles de projets ouverts dans une marketplace | Collaborateur | 5 |
-| US-32 | En tant que collaborateur, je veux consulter le détail complet d'un projet et de ses rôles | Collaborateur | 3 |
-| US-33 | En tant que collaborateur, je veux postuler à un rôle de projet | Collaborateur | 3 |
-| US-34 | En tant que collaborateur, je veux retirer ma candidature | Collaborateur | 2 |
-| US-35 | En tant que collaborateur, je veux voir toutes mes candidatures et leurs statuts | Collaborateur | 3 |
-| US-36 | En tant que collaborateur, je veux voir mes affectations de projets actives et passées | Collaborateur | 3 |
-| US-37 | En tant que Talent Manager, je veux examiner les candidatures et les approuver ou rejeter avec un motif | Talent Manager | 8 |
-| US-38 | En tant que Talent Manager, je veux utiliser l'IA pour classer et scorer automatiquement les candidatures en attente pour un rôle | Talent Manager | 8 |
-| US-39 | En tant que Talent Manager, je veux affecter directement un collaborateur à un rôle | Talent Manager | 5 |
-| US-40 | En tant que Talent Manager, je veux désaffecter un collaborateur d'un rôle | Talent Manager | 2 |
-| US-41 | En tant que Talent Manager, je veux visualiser l'entonnoir de staffing de tous les projets et rôles | Talent Manager | 5 |
-| US-42 | En tant que Talent Manager, je veux un tableau de bord avec des graphiques sur la capacité, les rôles ouverts, le vivier de talents, la distribution des projets, l'écart de demande de compétences, l'entonnoir de candidatures et les actions en attente | Talent Manager | 13 |
 
-#### 🔧 Endpoints Backend
+#### Endpoints Backend
 
 | Méthode | Endpoint | Description |
 |---------|----------|-------------|
@@ -544,7 +583,7 @@ Une User Story est considérée comme **Terminée** lorsque TOUTES les condition
 | `GET` | `/api/v1/talent-manager/collaborators/talent-pool` | Lister le vivier de talents complet |
 | `GET` | `/api/v1/talent-manager/collaborators/{collaborator_id}` | Récupérer le profil d'un collaborateur |
 
-#### 🖥️ Composants Frontend
+#### Composants Frontend
 
 <details>
 <summary><strong>Collaborateur — Marketplace</strong></summary>
@@ -639,39 +678,49 @@ Une User Story est considérée comme **Terminée** lorsque TOUTES les condition
 
 </details>
 
-#### 🔁 Rétrospective Sprint 4
+#### Rétrospective Sprint 4
 
-| ✅ Ce qui s'est bien passé | ⚠️ Ce qui a été difficile | 🔄 À améliorer | 📌 Éléments reportés |
+| Ce qui s'est bien passé | Ce qui a été difficile | À améliorer | Éléments reportés |
 |---------------------------|--------------------------|----------------|---------------------|
 | | | | |
 
 ---
 
-### ✅ Sprint 5 — Catalogue de Formations, Notifications, IA & Vivier de Talents
+### Sprint 5 — Catalogue de Formations, Notifications et Recommandations IA
 
-> **Objectif :** « Les collaborateurs s'inscrivent à des formations pour combler leurs écarts de compétences, reçoivent des notifications en temps réel et bénéficient des recommandations IA ; le Talent Manager gère le cycle de vie complet des inscriptions et le vivier de talents. »
+> **Objectif :** « Les collaborateurs s’inscrivent à des formations pour combler leurs écarts de compétences, reçoivent des notifications en temps réel et bénéficient de recommandations IA ; le Talent Manager gère les inscriptions et le vivier de talents. »
 >
-> **Durée :** 4 semaines | **Total :** 54 points de story
+> **Durée :** 4 semaines | **Total :** 53 points
 
-#### 📋 Backlog du Sprint 5
+| User Story | Tâche | Critères d’acceptation | SP |
+|---|---|---|:---:|
+| En tant que Talent Manager, je veux créer et gérer des programmes de formation liés à des compétences. | Implémenter les endpoints CRUD du catalogue de formations (avec type, durée, catégorie) | Le Talent Manager peut créer une formation avec titre, description, type (en ligne, présentiel, atelier, certification, bootcamp), durée, dates, et catégorie de compétences associée. La liste est paginée avec recherche et filtres par catégorie et type. | 2 |
+| | Développer le tableau du catalogue avec formulaire de création/édition | | 3 |
+| En tant que Talent Manager, je veux gérer les demandes de vérification d’inscriptions. | Implémenter les endpoints de listing et de revue des vérifications en attente | Le Talent Manager consulte la file des inscriptions soumises pour vérification. Il peut visualiser les pièces jointes (certificats) soumises par le collaborateur. L’approbation marque la formation comme complétée. Le rejet retourne l’inscription à l’état actif. | 3 |
+| | Développer l’interface de vérification avec dialogue de revue et visualiseur de pièces jointes | | 5 |
+| En tant que collaborateur, je veux parcourir le catalogue de formations filtré par catégorie et type. | Implémenter l’endpoint de navigation du catalogue (filtres : catégorie, recherche, type, disponibilité) | Le collaborateur peut parcourir les formations disponibles via une grille avec cartes. Le filtrage se fait par catégorie (barre latérale), par type de formation et par disponibilité immédiate (toggle « ouvert maintenant »). La recherche textuelle est disponible. | 1 |
+| | Développer la grille du catalogue avec cartes de formation et filtres | | 2 |
+| En tant que collaborateur, je veux m’inscrire à un programme de formation. | Implémenter l’endpoint d’inscription à une formation | Le collaborateur peut s’inscrire à une formation depuis la carte du catalogue. Une seule inscription active par formation est autorisée. L’inscription est confirmée par un retour visuel. | 1 |
+| | Intégrer l’action d’inscription dans la carte de formation | | 1 |
+| En tant que collaborateur, je veux soumettre une preuve de complétion de formation. | Implémenter l’endpoint de soumission avec pièce jointe | Le collaborateur peut soumettre un certificat ou une preuve de complétion sous forme de fichier. La soumission fait passer l’inscription au statut « en attente de vérification ». Le fichier est stocké et accessible au Talent Manager. | 2 |
+| | Développer le dialogue de soumission avec upload de pièce jointe | | 3 |
+| En tant que collaborateur, je veux annuler mon inscription à une formation. | Implémenter l’endpoint d’annulation d’inscription | Le collaborateur peut annuler une inscription active. L’annulation est confirmée par un dialogue. L’inscription est retirée de la liste. | 1 |
+| | Intégrer l’action d’annulation dans le tableau des inscriptions | | 1 |
+| En tant qu'utilisateur, je veux recevoir des notifications en temps réel pour les événements de la plateforme. | Implémenter les endpoints REST des notifications et le canal WebSocket | L'utilisateur reçoit une notification en temps réel lors des événements : changement de statut de candidature, approbation ou refus de demande de compétence, mise à jour de formation, nouvelle affectation. L'icône de cloche affiche le compteur de notifications non lues. Le dropdown affiche les notifications récentes groupées par date. | 5 |
+| | Développer le composant de notifications (dropdown, badge, connexion WebSocket) | | 3 |
+| En tant que collaborateur, je veux marquer les notifications comme lues. | Implémenter les endpoints de marquage individuel et en masse | Le collaborateur peut marquer une notification comme lue individuellement. Un bouton « tout marquer comme lu » est disponible. Le compteur de non lues se met à jour en temps réel. | 1 |
+| | Intégrer les actions de lecture dans l’interface de notifications | | 1 |
+| En tant que collaborateur, je veux des recommandations de compétences générées par IA. | Implémenter l’endpoint de recommandations IA (avec validation trigram anti-hallucination) | L’IA analyse le profil du collaborateur (poste, formations, expériences, certifications) et propose 5 à 12 compétences pertinentes à acquérir. Chaque recommandation est accompagnée d’une justification. Seules les compétences existant dans le référentiel sont proposées (validation par similarité trigram). Si le profil est insuffisant (moins de 2 sections renseignées), un message indique de compléter le profil. | 5 |
+| | Développer l’onglet des recommandations dans l’interface des compétences | | 3 |
+| En tant que collaborateur, je veux des recommandations de formations lors de la consultation d’un rôle. | Implémenter l’endpoint de recommandations de formations par écart de compétences | Lors de la consultation d’un rôle dans la marketplace, le collaborateur voit les formations recommandées pour combler l’écart de compétences avec ce rôle. Jusqu’à 3 formations sont proposées, correspondant aux compétences manquantes. | 3 |
+| | Intégrer l’affichage des recommandations dans la page de détail du projet | | 2 |
+| En tant que Talent Manager, je veux parcourir et gérer le vivier de talents. | Implémenter l’endpoint du vivier de talents avec filtres et tri avancés | Le Talent Manager accède à la liste complète des collaborateurs avec filtres par département, poste et recherche. Le tri est disponible par nom, e-mail et date de création. Le profil complet est consultable depuis la liste. | 2 |
+| | Développer l’interface du vivier de talents avec tableau filtrable et accès au profil | | 3 |
 
-| ID | User Story | Rôle | Points |
-|----|-----------|------|--------|
-| US-43 | En tant que Talent Manager, je veux créer et publier des programmes de formation liés à des compétences | Talent Manager | 5 |
-| US-44 | En tant que Talent Manager, je veux gérer les demandes de vérification d'inscriptions (approbation/rejet avec révision des preuves jointes) | Talent Manager | 8 |
-| US-45 | En tant que collaborateur, je veux parcourir le catalogue de formations filtré par catégorie, type de formation et disponibilité immédiate | Collaborateur | 3 |
-| US-46 | En tant que collaborateur, je veux m'inscrire à un programme de formation | Collaborateur | 3 |
-| US-47 | En tant que collaborateur, je veux soumettre une preuve de complétion de formation | Collaborateur | 5 |
-| US-48 | En tant que collaborateur, je veux annuler mon inscription à une formation | Collaborateur | 2 |
-| US-49 | En tant qu'utilisateur, je veux recevoir des notifications pour les événements clés de la plateforme | Tous | 5 |
-| US-50 | En tant que collaborateur, je veux marquer les notifications comme lues individuellement ou toutes à la fois | Collaborateur | 2 |
-| US-51 | En tant que collaborateur, je veux des recommandations de compétences générées par IA basées sur mes écarts de compétences | Collaborateur | 8 |
-| US-52 | En tant que collaborateur, je veux des recommandations de formations générées par IA lors de la consultation d'un rôle | Collaborateur | 8 |
-| US-53 | En tant que Talent Manager, je veux parcourir et gérer le vivier de talents complet avec filtrage et tri | Talent Manager | 5 |
 
-> ⚠️ **Note sur US-45 :** Les filtres du composant `CatalogBrowseContent` sont : `categoryId` (via la barre latérale de catégories), `search`, `trainingType` (INTERNE / EXTERNE) et le toggle `openNow`. Il n'y a pas de filtre par compétence dans le frontend.
+> **Note sur US-45 :** Les filtres du composant `CatalogBrowseContent` sont : `categoryId` (via la barre latérale de catégories), `search`, `trainingType` (INTERNE / EXTERNE) et le toggle `openNow`. Il n'y a pas de filtre par compétence dans le frontend.
 
-#### 🔧 Endpoints Backend
+#### Endpoints Backend
 
 | Méthode | Endpoint | Description |
 |---------|----------|-------------|
@@ -695,7 +744,7 @@ Une User Story est considérée comme **Terminée** lorsque TOUTES les condition
 | `PATCH` | `/api/v1/talent-manager/training-catalog/verifications/{enrollment_id}` | Examiner une inscription (approbation/rejet) |
 | `GET` | `/api/v1/talent-manager/collaborators/talent-pool` | Parcourir le vivier de talents (recherche, filtre, tri) |
 
-#### 🖥️ Composants Frontend
+#### Composants Frontend
 
 <details>
 <summary><strong>Collaborateur — Catalogue de Formations</strong></summary>
@@ -736,47 +785,33 @@ Une User Story est considérée comme **Terminée** lorsque TOUTES les condition
 
 </details>
 
-#### 🔁 Rétrospective Sprint 5
+#### Rétrospective Sprint 5
 
-| ✅ Ce qui s'est bien passé | ⚠️ Ce qui a été difficile | 🔄 À améliorer | 📌 Éléments reportés |
+| Ce qui s'est bien passé | Ce qui a été difficile | À améliorer | Éléments reportés |
 |---------------------------|--------------------------|----------------|---------------------|
 | | | | |
 
 ---
 
-## 7. 📊 Graphique de Vélocité & Calendrier
+## 7. Vélocité
 
 ```
-         Mois 1             Mois 2             Mois 3             Mois 4
-┌──────────────────┐ ┌──────────────────┐ ┌──────────────────┐ ┌──────────────────┐
-│    Sprint 1      │ │    Sprint 2      │ │    Sprint 3      │ │    Sprint 4      │
-│   (3 semaines)   │ │   (3 semaines)   │ │   (3 semaines)   │ │   (4 semaines)   │
-│     33 pts       │ │     38 pts       │ │     47 pts       │ │     73 pts       │
-└──────────────────┘ └──────────────────┘ └──────────────────┘ └──────────────────┘
-                                                               ┌──────────────────┐
-                                                               │    Sprint 5      │
-                                                               │   (4 semaines)   │
-                                                               │     54 pts       │
-                                                               └──────────────────┘
-```
-
-```
-Sprint 1  █████████████████████████████████                      33 pts  (3 sem.)
-Sprint 2  ██████████████████████████████████████                 38 pts  (3 sem.)
+Sprint 1  ██████████████████████████████████████                 38 pts  (3 sem.)
+Sprint 2  █████████████████████████████████████                  37 pts  (3 sem.)
 Sprint 3  ███████████████████████████████████████████████        47 pts  (3 sem.)
-Sprint 4  █████████████████████████████████████████████████████████████████████████  73 pts  (4 sem.)
-Sprint 5  ██████████████████████████████████████████████████████ 54 pts  (4 sem.)
+Sprint 4  ████████████████████████████████████████████████████████████████████████████  76 pts  (4 sem.)
+Sprint 5  █████████████████████████████████████████████████████ 53 pts  (4 sem.)
           0        10        20        30        40        50        60        70        80
 ```
 
-> **Total : 245 pts / 17 semaines ≈ 4 mois**
+> **Total : 251 pts / 17 semaines**
 
 ---
 
-## 8. 🗃️ Référence des Rôles Plateforme
+## 8. Référence des Rôles
 
-| Valeur Enum | Intitulé | Responsabilité |
-|-------------|----------|----------------|
-| `COLLABORATOR` | Collaborateur | Offre de talents — gère son profil, postule aux rôles, s'inscrit aux formations |
-| `TALENT_MANAGER` | Talent Manager | Autorité métier — gouverne la taxonomie, gère les projets, pilote le staffing |
-| `ADMIN` | Administrateur Système | Propriétaire de l'infrastructure — provisionnement des utilisateurs, départements, postes |
+| Rôle | Intitulé | Responsabilité |
+|------|----------|----------------|
+| `COLLABORATOR` | Collaborateur | Gère son profil, postule aux rôles, s’inscrit aux formations |
+| `TALENT_MANAGER` | Talent Manager | Gouverne la taxonomie, gère les projets, pilote le staffing |
+| `ADMIN` | Administrateur | Provisionne les utilisateurs, départements et postes |

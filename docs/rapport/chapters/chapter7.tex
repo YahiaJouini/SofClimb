@@ -19,7 +19,7 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   \begin{tabular}{ll}
     \toprule
     \textbf{Durée} & 4 semaines \\
-    \textbf{Points de story} & 73 \\
+    \textbf{Points de story} & 76 \\
     \textbf{User Stories} & US-28 à US-42 \\
     \bottomrule
   \end{tabular}
@@ -29,33 +29,193 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
 \section{Backlog du Sprint}
 % ────────────────────────────────────────────────────────────
 
-\begin{table}[H]
-  \centering
-  \caption{Backlog du Sprint 4}
-  \label{tab:backlog-sprint4}
-  \small
-  \begin{tabularx}{\textwidth}{c X l c}
-    \toprule
-    \textbf{ID} & \textbf{User Story} & \textbf{Rôle} & \textbf{Pts} \\
-    \midrule
-    US-28 & Créer et gérer des projets (CRUD) & TM & 5 \\
-    US-29 & Définir les rôles requis pour un projet (compétences, headcount) & TM & 8 \\
-    US-30 & Publier un projet sur la marketplace & TM & 3 \\
-    US-31 & Explorer la marketplace des projets disponibles & Collab. & 5 \\
-    US-32 & Consulter le détail d'un projet et ses rôles & Collab. & 3 \\
-    US-33 & Candidater à un rôle de projet & Collab. & 5 \\
-    US-34 & Suivre l'état de mes candidatures & Collab. & 3 \\
-    US-35 & Annuler une candidature en attente & Collab. & 2 \\
-    US-36 & Consulter les candidatures reçues pour un projet & TM & 5 \\
-    US-37 & Voir le classement IA des candidatures & TM & 8 \\
-    US-38 & Accepter ou rejeter une candidature & TM & 5 \\
-    US-39 & Assigner directement un collaborateur à un rôle & TM & 5 \\
-    US-40 & Visualiser le funnel de staffing d'un projet & TM & 8 \\
-    US-41 & Voir le tableau de bord Talent Manager (stats projets) & TM & 5 \\
-    US-42 & Consulter le talent pool global & TM & 3 \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+\setlength{\arrayrulewidth}{1pt}
+\begin{longtable}{|p{4.5cm}|p{4.5cm}|p{5.5cm}|p{0.6cm}|}
+  \caption{Backlog détaillé du Sprint 4} \label{tab:backlog-sprint4} \\
+  \hline
+  \rowcolor{headerbg}
+  \textbf{User Story} & \textbf{Tâche} & \textbf{Critères d'acceptation} & \textbf{SP} \\
+  \hline
+  \endfirsthead
+  \hline
+  \rowcolor{headerbg}
+  \textbf{User Story} & \textbf{Tâche} & \textbf{Critères d'acceptation} & \textbf{SP} \\
+  \hline
+  \endhead
+  \hline
+  \multicolumn{4}{|r|}{\textit{Suite page suivante}} \\
+  \hline
+  \endfoot
+  \hline
+  \endlastfoot
+
+  % ── US-28 ──
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que Talent Manager, je veux créer, modifier et archiver des projets.}}
+  & Implémenter les endpoints CRUD projets avec archivage
+  & Les endpoints permettent la création (nom, description, dates), la modification et l'archivage. L'archivage met le statut à « archived » sans suppression physique. La liste est paginée avec recherche textuelle.
+  & 2 \\
+  \cline{2-4}
+  & Développer le tableau de projets et le formulaire de création/édition
+  & Le tableau affiche les projets actifs avec colonnes triables (nom, date, statut). Un formulaire modal permet la création/édition avec validation des dates. Un bouton archiver avec confirmation retire le projet de la vue active.
+  & 3 \\
+  \hline
+
+  % ── US-29 ──
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que Talent Manager, je veux définir des rôles au sein d'un projet avec les compétences requises et l'effectif.}}
+  & Implémenter les endpoints CRUD des rôles de projet avec liaison de compétences
+  & Les endpoints acceptent titre, description, skill\_ids (depuis le référentiel), effectif cible et capacité horaire. La suppression d'un rôle n'est possible que s'il n'a aucune affectation active.
+  & 3 \\
+  \cline{2-4}
+  & Développer le dialogue de création de rôle avec sélection multiple de compétences
+  & Le dialogue affiche un formulaire avec sélection multiple de compétences depuis le catalogue (recherche + filtres catégorie). Les compétences sélectionnées apparaissent en badges. L'effectif et la capacité sont des champs numériques validés.
+  & 5 \\
+  \hline
+
+  % ── US-30 ──
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que Talent Manager, je veux publier ou dépublier des rôles de projet.}}
+  & Implémenter l'endpoint de basculement de l'état de publication (brouillon/publié)
+  & L'endpoint bascule le statut entre draft et published. La publication rend le rôle visible dans la marketplace. La dépublication conserve les candidatures existantes mais empêche les nouvelles.
+  & 1 \\
+  \cline{2-4}
+  & Intégrer le bouton de publication dans la carte de rôle
+  & Un toggle ou bouton indique l'état actuel (Brouillon/Publié). Le basculement est immédiat avec feedback visuel. Un badge coloré distingue les rôles publiés des brouillons.
+  & 1 \\
+  \hline
+
+  % ── US-31 ──
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux parcourir les rôles de projets ouverts dans une marketplace.}}
+  & Implémenter l'endpoint de la marketplace avec pagination et recherche
+  & L'endpoint retourne les projets ayant au moins un rôle publié. Les résultats sont paginés avec recherche textuelle (nom projet/rôle). Chaque projet inclut le nombre de rôles ouverts et les compétences demandées agrégées.
+  & 2 \\
+  \cline{2-4}
+  & Développer la page marketplace avec cartes de projets et aperçu rapide
+  & La marketplace affiche des cartes projet avec nom, description courte, nombre de rôles ouverts et badges de compétences. Un aperçu rapide au clic affiche les détails sans navigation complète.
+  & 3 \\
+  \hline
+
+  % ── US-32 ──
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux consulter le détail d'un projet et de ses rôles.}}
+  & Implémenter l'endpoint de détail projet avec calcul de l'écart de compétences
+  & L'endpoint retourne le projet complet avec ses rôles et pour chaque rôle le skill-gap calculé par rapport au profil de l'utilisateur connecté. Le gap indique les compétences manquantes et celles en dessous du niveau requis.
+  & 2 \\
+  \cline{2-4}
+  & Développer la page de détail projet avec cartes de rôles et indicateurs d'écart
+  & La page affiche les informations du projet et liste les rôles en cartes. Chaque carte montre les compétences requises avec indicateur visuel (vert=acquise, orange=niveau insuffisant, rouge=manquante). Un pourcentage de correspondance est affiché.
+  & 3 \\
+  \hline
+
+  % ── US-33 ──
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux postuler à un rôle de projet.}}
+  & Implémenter l'endpoint de candidature
+  & L'endpoint crée une candidature avec statut « pending ». Une seule candidature par utilisateur par rôle est autorisée (unicité vérifiée, erreur 409 si doublon). Le collaborateur ne peut pas postuler s'il a déjà un projet actif.
+  & 1 \\
+  \cline{2-4}
+  & Intégrer le bouton de candidature dans la carte de rôle
+  & Le bouton « Postuler » est visible sur les rôles publiés. Il est désactivé si déjà postulé (avec label « Candidature envoyée »). Un feedback toast confirme la soumission.
+  & 1 \\
+  \hline
+
+  % ── US-34 ──
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux retirer ma candidature.}}
+  & Implémenter l'endpoint de retrait de candidature
+  & L'endpoint supprime la candidature uniquement si le statut est « pending ». Les candidatures acceptées ou rejetées ne peuvent pas être retirées. La réponse retourne 204 No Content.
+  & 1 \\
+  \cline{2-4}
+  & Intégrer l'action de retrait dans l'interface des candidatures
+  & Un bouton « Retirer » est visible uniquement sur les candidatures en attente. Un dialogue de confirmation précède la suppression. La candidature disparaît de la liste après retrait.
+  & 1 \\
+  \hline
+
+  % ── US-35 ──
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux voir toutes mes candidatures et leurs statuts.}}
+  & Implémenter l'endpoint de listing des candidatures personnelles
+  & L'endpoint retourne les candidatures de l'utilisateur connecté avec projet, rôle, date et statut. Les résultats sont triés par date décroissante et paginés.
+  & 1 \\
+  \cline{2-4}
+  & Développer le tableau des candidatures avec colonnes et dialogue de détail
+  & Le tableau affiche les colonnes~: projet, rôle, date, statut (badge coloré). Un clic ouvre un dialogue de détail avec les informations complètes et le motif de rejet le cas échéant.
+  & 2 \\
+  \hline
+
+  % ── US-36 ──
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux voir mes affectations de projets actives et passées.}}
+  & Implémenter l'endpoint de récupération des projets affectés
+  & L'endpoint retourne les affectations groupées en actives et terminées. Chaque affectation inclut le projet, le rôle, les dates de début/fin et le statut.
+  & 1 \\
+  \cline{2-4}
+  & Développer la page « Mes projets » avec cartes d'affectation
+  & La page affiche deux sections~: « Projet actif » (carte unique avec détails du rôle) et « Historique » (liste des projets terminés). Chaque carte montre le rôle occupé et la période.
+  & 2 \\
+  \hline
+
+  % ── US-37 ──
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que Talent Manager, je veux examiner les candidatures et les approuver ou rejeter avec motif.}}
+  & Implémenter l'endpoint de revue de candidature (acceptation/rejet avec motif)
+  & L'acceptation crée une affectation et met à jour le statut. Le motif est obligatoire pour le rejet. Si l'effectif cible est atteint après acceptation, le rôle passe automatiquement en statut « filled ».
+  & 5 \\
+  \cline{2-4}
+  & Développer le dialogue de candidatures avec actions d'acceptation et de rejet
+  & Le dialogue liste les candidatures par rôle avec profil résumé du candidat. Les boutons Accepter/Rejeter sont individuels. Le rejet ouvre un champ motif obligatoire. L'acceptation affiche un récapitulatif avant confirmation.
+  & 3 \\
+  \hline
+
+  % ── US-38 ──
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que Talent Manager, je veux utiliser l'IA pour classer les candidatures en attente pour un rôle.}}
+  & Implémenter l'endpoint de classement IA (score 0-100 par candidat avec justification)
+  & L'endpoint calcule un score de correspondance (0-100) pour chaque candidature pending d'un rôle. La justification (1-2 phrases) est générée par l'IA. Les résultats sont retournés triés par score décroissant.
+  & 5 \\
+  \cline{2-4}
+  & Intégrer l'affichage du classement IA dans le dialogue des candidatures
+  & Un bouton « Classement IA » déclenche le calcul. Les résultats s'affichent avec barre de score, badge de pourcentage et justification sous chaque candidat. Le tri visuel reflète le classement.
+  & 3 \\
+  \hline
+
+  % ── US-39 ──
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que Talent Manager, je veux affecter directement un collaborateur à un rôle.}}
+  & Implémenter l'endpoint d'affectation directe (sans candidature)
+  & L'endpoint accepte un user\_id et un role\_id. La validation vérifie que le collaborateur n'a pas de projet actif. L'affectation est créée directement sans passer par une candidature. L'effectif du rôle est mis à jour.
+  & 3 \\
+  \cline{2-4}
+  & Développer le dialogue d'affectation directe avec recherche de collaborateurs
+  & Le dialogue affiche un champ de recherche avec autocomplétion des collaborateurs (nom, poste). Le collaborateur sélectionné montre son résumé de compétences et le skill-gap. Un bouton « Affecter » confirme l'action.
+  & 2 \\
+  \hline
+
+  % ── US-40 ──
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que Talent Manager, je veux désaffecter un collaborateur d'un rôle.}}
+  & Implémenter l'endpoint de désaffectation
+  & L'endpoint met fin à l'affectation (date de fin = maintenant). La capacité du rôle est libérée. Le collaborateur redevient disponible pour un nouveau projet.
+  & 1 \\
+  \cline{2-4}
+  & Intégrer l'action de désaffectation dans le tableau du roster
+  & Un bouton « Désaffecter » est visible sur chaque ligne du roster. Un dialogue de confirmation précède l'action. La ligne disparaît du roster actif après désaffectation.
+  & 1 \\
+  \hline
+
+  % ── US-41 ──
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que Talent Manager, je veux visualiser l'entonnoir de staffing global.}}
+  & Implémenter l'endpoint de listing de toutes les candidatures avec filtres (statut, projet, rôle)
+  & L'endpoint retourne toutes les candidatures avec filtres combinables (statut, projet\_id, role\_id). La pagination et la recherche par nom de candidat sont supportées. Les compteurs par statut sont inclus dans la réponse.
+  & 2 \\
+  \cline{2-4}
+  & Développer la page d'entonnoir de staffing avec tableau filtrable
+  & La page affiche un tableau avec filtres en en-tête (dropdowns statut/projet/rôle). Les compteurs par statut sont affichés en haut (cards de statistiques). Le tableau est paginé avec tri par colonnes.
+  & 3 \\
+  \hline
+
+  % ── US-42 ──
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que Talent Manager, je veux un tableau de bord avec des indicateurs de staffing.}}
+  & Implémenter l'endpoint d'overview TM (statistiques agrégées~: capacité, rôles, candidatures, compétences)
+  & L'endpoint retourne les KPIs agrégés~: jauge de capacité, rôles ouverts par statut, distribution projets actifs/terminés, entonnoir candidatures, top compétences demandées vs disponibles, actions en attente, et statistiques du vivier.
+  & 5 \\
+  \cline{2-4}
+  & Développer les composants graphiques du tableau de bord TM (jauge, graphiques, entonnoir, compteurs)
+  & Le tableau de bord affiche~: jauge circulaire de capacité, graphique en barres des rôles par statut, entonnoir visuel des candidatures, compteurs d'actions en attente (badges), et graphique radar des compétences demandées vs disponibles.
+  & 8 \\
+  \hline
+
+\end{longtable}
+\setlength{\arrayrulewidth}{0.5pt}
 
 % ────────────────────────────────────────────────────────────
 \section{Conception}
