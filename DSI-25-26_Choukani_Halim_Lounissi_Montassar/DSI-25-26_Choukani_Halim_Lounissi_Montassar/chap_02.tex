@@ -1,0 +1,88 @@
+\chapter{Étude préalable}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+Dans ce chapitre, nous commencerons par présenter l’existant en comparant les fonctionnalités clés de JIRA, ClickUp et MS Project, avant de formuler des critiques sur leurs limites respectives. Enfin, nous proposerons TaskFlow, une solution innovante intelligent et de collaboration et conclurons par les points essentiels retenus pour la suite du rapport.
+
+\section{Étude de l’existant }
+Pour sélectionner l’outil le plus adapté à la gestion de projet, il est essentiel d’étudier les forces et les limites des solutions majeures du marché.
+Nous comparerons ici JIRA, ClickUp et Microsoft Project selon plusieurs critères clés : collaboration, gestion des tâches, visualisation (Gantt, tableaux), reporting, gestion des ressources et facilité d’utilisation.
+
+\subsection*{Comparaison des fonctionnalités}
+\setlength{\arrayrulewidth}{1pt} 
+\begin{longtable}{|p{3cm}|p{3.5cm}|p{3.5cm}|p{3.5cm}|}
+  \hline
+  \rowcolor{headerbg}
+  \textbf{Fonctionnalité} & \textbf{JIRA} & \textbf{ClickUp} & \textbf{MS Project} \\
+  \hline
+  \endfirsthead
+
+  \hline
+  \rowcolor{headerbg}
+  \textbf{Fonctionnalité} & \textbf{JIRA} & \textbf{ClickUp} & \textbf{MS Project} \\
+  \hline
+  \endhead
+
+  \endfoot
+
+
+  \endlastfoot
+
+  Idéal pour & Équipes logiciel Agile & Gestion de projet générale & Planification de projets à grande échelle \\
+  \hline
+  Gestion des tâches & Suivi des incidents & Tâches, docs, tableaux blancs & Tâches, diagrammes de Gantt \\
+  \hline
+  Collaboration & Nécessite Confluence & Docs et chat intégrés & Limité, nécessite Teams \\
+  \hline
+  Diagrammes de Gantt & (Limité, nécessite des extensions) & Intégré & De premier ordre \\
+  \hline
+  Gestion des ressources & Nécessite des plugins & Basique & Avancé (coûts, capacité, charge) \\
+  \hline
+  Reporting & Avancé (JQL, rapports Agile) & Tableaux de bord personnalisés & Analyses de niveau entreprise \\
+  \hline
+  Suivi du temps & Nécessite des extensions & Intégré & Suivi de la charge de travail intégré \\
+  \hline
+  Facilité d’utilisation & Courbe d’apprentissage abrupte & Interface simple & Complexe, nécessite une formation \\
+  \hline
+  Intégrations & Outils DevOps & Applications de productivité & Microsoft 365 (Excel, Teams) \\
+\hline
+\caption{Comparaison des fonctionnalités: Jira, ClickUp et Ms Project}
+\end{longtable}
+\setlength{\arrayrulewidth}{0.4pt} 
+
+
+\section{Critiques de l’existant}
+Malgré leurs qualités respectives, JIRA, ClickUp et MS Project présentent des limites communes et spécifiques :
+
+\subsection*{Limites communes}
+\begin{itemize}
+  \item[$\bullet$] \textbf{Absence d’optimisation automatique:} aucune de ces applications ne propose, nativement, une planification automatique optimisée
+prenant en compte simultanément les ressources disponibles, leurs compétences spécifiques requises pour chaque tâche et les dépendances des tâches
+  \item[$\bullet$] \textbf{Dépendance aux extensions:} bon nombre de fonctionnalités (Gantt, suivi du temps, gestion avancée des ressources) nécessitent des plugins payants.
+  \item[$\bullet$] \textbf{Coût total de possession élevé:} licences, formation et maintenance des extensions génèrent un budget conséquent.
+  \item[$\bullet$] \textbf{Rigidité méthodologique:} chaque outil reste calibré pour un cadre (Agile, Waterfall) et peine à supporter des approches hybrides sans configurations lourdes.
+\end{itemize}
+
+\subsection*{Critiques spécifiques}
+\begin{itemize}
+  \item[$\bullet$] \textbf{JIRA:} Courbe d’apprentissage importante, dépendance à l’écosystème Atlassian et coût des plugins élevé.
+  \item[$\bullet$] \textbf{ClickUp:} Interface polyvalente mais manque de profondeur pour les Gantt avancés et l’analyse de charge sur de très gros volumes.
+  \item[$\bullet$] \textbf{MS Project:} Logiciel lourd, moins intuitif, collaboration en temps réel limitée, nécessite Teams/SharePoint.
+\end{itemize}
+\section{Solution proposée}
+Fort de l’analyse de l’existant et afin de répondre aux enjeux de digitalisation et d’optimisation des ressources, nous proposons de développer \textbf{TaskFlow}, une plateforme intelligente et collaborative permettant :
+\begin{itemize}
+  \item[$\bullet$] \textbf{Création et gestion de tâches} : interface ergonomique pour ajouter, modifier et supprimer des tâches, avec définition de dépendances (Finish-to-Start, Start-to-Start, Sous-tâches) et priorisation automatique ou manuelle.
+  \item[$\bullet$] \textbf{Assignation intelligente des collaborateurs} : moteur d’IA prenant en compte le profil des ressources (compétences, disponibilité) et les contraintes de projet pour proposer des assignations optimales.
+    \item[$\bullet$] \textbf{Collaboration intégrée} : commentaires, mentions, chat en temps réel et notifications contextuelles pour maintenir l’engagement et la communication entre les membres du projet.
+  \item[$\bullet$] \textbf{Ordonnancement automatique }: algorithme d’optimisation visant à minimiser la durée totale du projet et à équilibrer la charge de travail.
+  \item[$\bullet$] \textbf{Tableau de bord dynamique} : visualisation sous forme de chartes des informations sur le projet.
+
+  \item[$\bullet$] \textbf{Rapports et analyses} :génération de rapports personnalisés (avancement, coûts, performance) pour le suivi des projets, l’aide à la décision et l’optimisation des ressources.
+\end{itemize}
+
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+Pour conclure, ce chapitre met en lumière comment l’analyse comparative des outils existants a permis d’identifier leurs forces et faiblesses, et présentera TaskFlow comme une réponse innovante aux besoins d’automatisation de la planification des projets, d’optimisation et de simplification de la collaboration. 
+
+%Le chapitre suivant proposera alors la mise en œuvre technique et méthodologique.

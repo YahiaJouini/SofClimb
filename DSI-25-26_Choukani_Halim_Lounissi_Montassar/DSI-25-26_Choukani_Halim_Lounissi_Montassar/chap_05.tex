@@ -1,0 +1,376 @@
+\chapter{ Sprint 2: Gestion de projet et des tâches }
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+Au niveau du sprint 2, on va concentrer nos efforts sur la gestion de projet et des tâches en suivant un processus en plusieurs étapes. D’abord la définition des typologies et attributs des tâches, puis la constitution du sprint backlog des user stories prioritaires. Ensuite, la conception est élaborée en utilisant des diagrammes de cas d'utilisation, de séquence et de classes, accompagnés d'un dictionnaire des attributs. Le suivi de l’avancement se fait via un outil de type Jira, avant de passer à la réalisation des fonctionnalités. Enfin, l’ensemble est validé par des tests unitaires et d’API afin de garantir la robustesse des livrables et préparer le sprint suivant.
+
+
+%À Sprint 2, l’intégration de fonctionnalités portant sur la gestion des projets ainsi que des tâches doit être effectuée. Une tâche peut être caractérisée par un statut (À faire, En cours, À relire, Terminé), un niveau de difficulté (Facile, Moyen, Difficile),aussi un niveau de qualité et une marge de temps. Le système gère également les sous-tâches, les dépendances de type Finish-to-Start, ainsi que les tâches parallèles Start-to-Start. Un chef de projet a le droit de créer, modifier, évaluer, assigner ou désassigner des tâches. Les utilisateurs d'une application ont le droit de visualiser la liste ou le board Kanban, avec la possibilité de mettre à jour le statut des tâches qui leur sont confiées.
+
+
+\section{Définition d'une tâche}
+Une tâche peut être définie comme une activité ou un ensemble d'activités spécifiques à réaliser dans un certain laps de temps. Elle est généralement attribuée à un individu ou une équipe et doit viser l'atteinte d'un objectif particulier.
+
+\textbf{ \large Types de tâches :}
+
+\begin{itemize}
+  \item [$\bullet$] \textbf{Tâche indépendante :} Elle peut être réalisée sans attendre d’autres tâches.
+  \item[$\bullet$] \textbf{Tâche composée :} Une tâche qui regroupe plusieurs sous-tâches.
+  \item[$\bullet$] \textbf{Tâche dépendante :} Elle ne peut commencer qu’après la fin d’une autre tâche.
+  \item[$\bullet$] \textbf{Tâche parallèle :} Peut être exécutée en même temps qu’une ou plusieurs autres.
+\end{itemize}
+
+\newpage{}
+\section{Sprint Backlog}
+
+\input{sprint_backlog_2.tex}
+
+\section{Conception}
+\subsection{Diagramme de cas d’utilisation}
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/usecase2.pdf}
+    \caption{Diagramme de cas d'utilisation de Sprint 2}
+    \label{fig:enter-label}
+\end{figure}
+
+
+
+\newpage
+\subsection{Description textuelle}
+
+\captionsetup[longtable]{justification=centering}
+\setlength{\arrayrulewidth}{1pt} 
+\begin{longtable}{|p{3.5cm}|p{12.5cm}|}
+\hline
+\rowcolor{headerbg}
+\textbf{Élément} & \textbf{Description} \\
+\hline
+\textbf{Titre} & Gestion de projet et des tâches \\
+\hline
+\textbf{Acteurs} & Utilisateur, Chef de projet \\
+\hline
+\textbf{Objectif} & Permettre à l’utilisateur ou au chef de projet d’interagir avec les tâches, ressources, projets et membres selon leurs rôles. \\
+\hline
+\textbf{Précondition} & L’utilisateur doit être authentifié via l’application. \\
+\hline
+\textbf{Postcondition} & Les actions sont exécutées et les données mises à jour dans le système. \\
+\hline
+\textbf{Scénario nominal} & 
+\setcounter{enumi}{0}
+\begin{enumerate}[start=1, label=\arabic*.]
+            \item  L’utilisateur ou le chef de projet s’authentifie via email/mot de passe ou via un service tiers (Google, GitHub).
+            \item  Une fois connecté: 
+            \begin{itemize}
+                \item [$\bullet$] L’utilisateur peut: 
+                \begin{itemize}
+                    \item [$\bullet$] Consulter la liste des tâches et les ressources disponibles
+                    \item [$\bullet$] Modifier le statut des tâches qui lui sont assignées.
+                \end{itemize}
+            \end{itemize}
+            \begin{itemize}
+                \item [$\bullet$] Le chef de projet peut: 
+                \begin{itemize}
+                    \item [$\bullet$] Créer un projet en remplissant un formulaire.
+                    \item [$\bullet$] Ajouter et Retirer les collaborateurs.
+                    \item [$\bullet$] Gérer les tâches (créer, modifier, supprimer)
+                    \item [$\bullet$] Évaluer les tâches (durée, complexité).
+                    \item [$\bullet$] Définir des dépendances entre les tâches.
+                    \item [$\bullet$] Assigner/Retirer un collaborateur à une tâche.% \item [$\bullet$] Retirer un collaborateur assigné à une tâche.
+                
+                \end{itemize}
+                \vspace{-0.8cm}
+            \end{itemize}
+        \end{enumerate} \\
+\hline
+\textbf{Scénario alternatif} & 
+
+\begin{enumerate}[start=1, label=\arabic*.]
+    \item Erreur de saisie lors de la création ou modification: 
+        Si un champ est invalide le système affiche un message d’erreur.
+    \item Échec d’opération: 
+         Si une action échoue, un message d’erreur est affiché.
+\end{enumerate}
+\\
+\hline
+\caption{Description textuelles de Cas d’utilisation : sprint 2}
+\end{longtable}
+\setlength{\arrayrulewidth}{0.4pt} 
+
+\subsection{Diagramme de classe}
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/class_diagrams/sprint2.pdf}
+    \caption{Diagramme de classe de gestion de sprint 2}
+    \label{fig:enter-label}
+\end{figure}
+
+
+\newpage{}
+
+
+\setlength{\arrayrulewidth}{1pt} 
+\begin{longtable}{|p{5cm}|p{10cm}|}
+\hline
+\rowcolor{headerbg}
+\textbf{Attribut} & \textbf{Remarque / Clarification nécessaire} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Attribut} & \textbf{Remarque / Clarification nécessaire} \\
+\hline
+\endhead
+
+
+
+\texttt{rôle (Collaborateur)} & Rôle du collaborateur dans un projet (ex. : développeur, etc.).\\ \hline
+
+\texttt{status (Projet)} & Préciser les états possibles : NON COMMENCÉ, EN COURS, TERMINÉ. \\ \hline
+
+\texttt{qualité (Tâche)} & Évaluation du résultat de la tâche sur une échelle de 0 à 5. \\ \hline
+
+\texttt{difficulté (Tâche)} & Niveau d'avancement de la tâche : À faire, En cours, En révision, Terminé. \\ \hline
+
+\caption{Extrait de dictionnaire des données de sprint 2}
+\end{longtable}
+\setlength{\arrayrulewidth}{0.4pt} 
+
+\subsection{Diagramme de séquence}
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/sequence_diagrams/sprint2_1.pdf}
+    \caption{Diagramme de séquence : Envoyer une invitation au projet} 
+    \label{fig:enter-label}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 2/Sequence_AcceptInvitation.pdf}
+    \caption{Diagramme de séquence : Accepter une invitation au projet}
+    \label{fig:enter-label}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/sequence_diagrams/sprint2_3.pdf}
+    \caption{Diagramme de séquence : Supprimer une tâche}
+    \label{fig:enter-label}
+\end{figure}
+
+\section{Gestion de projet}
+Après avoir examiné la partie conceptuelle, nous allons maintenant exposer la gestion de ce sprint avec Jira:
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 2/captureJira.png}
+    \caption{User Stories dans Jira pour le Sprint 2. }
+    \label{fig:enter-label}
+\end{figure}
+\section{Réalisation}
+\subsection{Création du projet:}
+Au début du sprint 2, nous avons mis en place la page de création du projet où on peut insérer les données du projet et le créer.
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 2/Realisations_Créer_projet.png}
+    \caption{Interface de création de projet.}
+    \label{}
+\end{figure}
+Et voici la page du projet après la création :
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 2/page projet.png}
+    \caption{Interface du projet.}
+    \label{}
+\end{figure}
+\subsection{Ajouter un collaborateur:}
+Pour la partie de l'ajout de collaborateurs, le chef de projet envoie une invitation à l'utilisateur, après ça l'utilisateur accepte l'invitation pour rejoindre le projet.
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 2/Realisations - Envoye invitation.png}
+    \caption{Interface d’envoi d’invitation.}
+    \label{}
+\end{figure}
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 2/Realisations -Accept invitation.png}
+    \caption{Interface d’acceptation d’invitation.}
+    \label{}
+\end{figure}
+\subsection{Créer une tâche :}
+Dans cette étape, le chef de projet clique sur le bouton "Ajouter une tâche", une boîte de dialogue s'affiche avec un formulaire pour l'ajout d'une tâche.
+Ensuite, le chef de projet sélectionne "Créer tâche". Une fois que les données sont valides, l'API enregistre la tâche et affiche un statut d'acceptation. Après le déroulement de ce processus, une fenêtre pop-up s'affiche indiquant que la tâche est bien créée.
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 2/Realisations - Creat task.png}
+    \caption{Interface de création de tâche.}
+    \label{}
+\end{figure}
+
+\subsection{Liste des tâches :}
+Les tâches créées dans un projet sont affichées sous deux formats complémentaires : une liste et un tableau \textbf{Kanban}.
+La vue en liste permet de visualiser rapidement l'ensemble des tâches avec leurs principales informations. Cette vue facilite la lecture globale du projet et permet d'appliquer des filtres précis (statut, difficulté, date, assignée) pour affiner l'affichage selon les besoins de l'utilisateur.
+L’utilisateur peut cliquer sur une tâche pour afficher instantanément un panneau à droite contenant des informations détaillées. Il est également possible de modifier ou supprimer la tâche à partir de ce panneau. Pour accéder à la page dédiée d'une tâche, l’utilisateur doit cliquer sur le nom de celle-ci.
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 2/sp2_22.jpeg}
+    \caption{Interface de la liste des tâches.}
+    \label{}
+\end{figure}
+
+L'utilisateur peut facilement basculer à la vue de tableau Kanban, ce qui permet une gestion visuelle de l'avancement du projet, chaque colonne du tableau représente un statut.
+Les tâches sont affichées sous forme de cartes que l'utilisateur peut glisser-déposer (drag & drop) d'une colonne à une autre pour mettre à jour leur statut.
+L'utilisateur peut seulement changer les tâches en vert en respectant les rôles et le privilège.
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 2/sp2_23.jpeg}
+    \caption{Interface du tableau Kanban des tâches.}
+    \label{}
+\end{figure}
+
+\subsection{Page de détail d'une tâche:}
+Cette page est dédiée à une tâche spécifique et présente l’ensemble de ses informations détaillées, ainsi que les utilisateurs assignés.
+
+Le chef de projet peut, depuis cette page :
+    \begin{itemize}
+        \item [$\bullet$] Modifier ou supprimer la tâche,
+        \item [$\bullet$] Assigner manuellement des membres à la tâche,
+        \item [$\bullet$] Définir une tâche parente via une interface intuitive.
+    \end{itemize}
+    
+La sélection d’une tâche parente se fait à l’aide d’une fenêtre de recherche, dans laquelle l'utilisateur peut consulter la liste des autres tâches du projet avec leur statut, difficulté et membres assignés. Une fois la tâche parente sélectionnée, une confirmation visuelle ("Tâche parente ajoutée avec succès !") s’affiche.
+
+À noter que les tâches liées telles que sous-tâches, tâches précédentes et tâches parallèles ne sont pas affichées dans cette interface, mais peuvent être gérées dans d'autres vues spécifiques du système.
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 2/sp2_24.jpeg}
+    \caption{Interface de détail d'une tâche}
+    \label{}
+\end{figure}
+
+
+\subsection{Les Dépendances de la tâche :}
+L’interface permet au chef de projet de gérer les dépendances d’une tâche selon trois catégories bien distinctes :
+
+\begin{itemize}
+    \item[$\bullet$] \textbf{Sous-tâches} : tâches incluses dans la tâche actuelle.
+    \item[$\bullet$] \textbf{Tâches précédentes} : tâches qui doivent être terminées avant de démarrer celle-ci.
+    \item[$\bullet$] \textbf{Tâches parallèles} : tâches qui doivent être commencées en même temps que celle-ci.
+\end{itemize}
+Pour chacune de ces catégories, l’utilisateur peut rechercher et associer d’autres tâches du projet via un champ de recherche intégré. Lorsqu’une tâche est sélectionnée, elle s’affiche dans la section correspondante avec ses informations essentielles.
+
+L’utilisateur peut également dissocier une tâche liée à tout moment. Lors de cette action, une boîte de confirmation s’affiche pour éviter toute suppression accidentelle.
+
+% Il est important de noter que certaines règles de cohérence sont respectées :
+% \begin{itemize}
+%     \item[$\bullet$] Une tâche ne peut pas être dépendante d’elle-même.
+%     \item[$\bullet$] Une tâche ne peut pas être marquée comme précédente si elle commence après la tâche actuelle.
+%     \item[$\bullet$] Lorsqu’une dépendance est ajoutée, elle peut influencer l’ordre logique du projet.
+% \end{itemize}
+
+
+
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 2/sp2_25.jpeg}
+    \caption{Interface des dépendances de la tâche.}
+    \label{}
+\end{figure}
+
+
+
+\subsection{Assigner manuellement un utilisateur à une tâche:}
+Dans cette partie, le chef de projet clique sur le bouton "Recherche les utilisateurs". Après ça, une liste des collaborateurs s'affiche, puis il sélectionne le membre.
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 2/Realisations - Assigner.png}
+    \caption{Interface d’assignation à une tâche.}
+    \label{}
+\end{figure}
+\section{Test de sprint}
+Les tests effectués dans ce sprint sont les suivants :
+\subsection{Tests Unitaires des méthodes de Projet}
+\textbf{Objectif :} Tester les fonctionnalités critiques de la création du projet et la création d'une tâche.
+
+\vspace{0.5em}
+
+\textbf{Outils utilisés :}JUnit 5,Spring Boot Test et MockMvc.
+\subsubsection{Préparer le contexte de test :}
+Création d'une classe test, avec l'annotation @SpringBootTest et @AutoConfigureMockMvc.
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.8\linewidth]{img/Sprint 2/preparationTest.png}
+    \caption{Déclaration de la classe ProjectControllerTest }
+    \label{}
+\end{figure}
+\subsubsection{Écriture des cas de test pour création projet}
+\textbf{création avec données valides :}
+Dans ce test, quand on fournit toutes les données valides on vérifie que la création fonctionne correctement. Si tout se déroule comme prévu, l'API doit répondre avec un statut 200 OK.
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 2/test_creation_valid.png}
+    \caption{La méthode de teste testAddProjectSuccess }
+    \label{}
+\end{figure}
+\textbf{Résultat du test :}\\
+Après avoir exécuté le test de l'ajout d'un nouveau projet, on trouve ce résultat
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.9\linewidth]{img/Sprint 2/resultTest1.png}
+    \caption{Résultat de teste Ajouter un projet }
+    \label{}
+\end{figure}
+
+\textbf{création avec données non valides :}
+Dans ce test, quand on fournit une date de debut superieur à le date de fin éstime on vérifie que l'API répondre avec un statut 413 (Bad Request).
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 2/test_creation_nonvalid.png}
+    \caption{La méthode de teste testAddProjectBadRequest }
+    \label{}
+\end{figure}
+\textbf{Résultat du test :}\\
+Après avoir exécuté le test de l'ajout d'un nouveau projet avec des données non valides, on trouve ce résultat :
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.9\linewidth]{img/Sprint 2/resultTest2.png}
+    \caption{Résultat de teste Ajouter un projet avec des données non valides }
+    \label{}
+\end{figure}
+\subsection{Test de l’API de création d'une tâche}
+\textbf{Objectif :} Ce test a pour but de vérifier que le chef de projet peut créer des tâches.
+\subsubsection{Insérer le jeton dans postman :}
+L'API est sécurisée avec Spring Security. Pour cela, on doit utiliser un jeton valid pour créer la tâche. Le jeton doit être l'un des jetons du chef de projet de ce projet.
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.9\linewidth]{img/Sprint 2/postman_addtask_token.png}
+    \caption{Ajout de jeton dans Postman }
+    \label{}
+\end{figure}
+\subsubsection{Insérer les données du tâche :}
+Pour ce test, on doit insérer les données d'une tâche, les données doivent être valides, par exemple le projet doit exister, le rapporteur aussi.
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.5\linewidth]{img/Sprint 2/taskDataTest.png}
+    \caption{Ajout des données d'une tâche.}
+    \label{}
+\end{figure}
+\subsubsection{Exécuter le test :}
+À cette étape, nous allons exécuter le test. L'API doit fournir un résultat d'acceptation.
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.85\linewidth]{img/Sprint 2/resultatTestPostman.png}
+    \caption{Resultat de test postman.}
+    \label{}
+\end{figure}
+
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+À Sprint 2, l’intégration de fonctionnalités portant sur la gestion des projets ainsi que des tâches doit être effectuée. Une tâche peut être caractérisée par un statut (À faire, En cours, À relire, Terminé), un niveau de difficulté (Facile, Moyen, Difficile), un niveau de qualité et une marge de temps… Le système gère également les sous-tâches, les dépendances de type Finish-to-Start, ainsi que les tâches parallèles Start-to-Start. Un chef de projet a le droit de créer, modifier, évaluer, assigner ou désassigner des tâches. Les utilisateurs d'une application ont le droit de visualiser la liste ou le board Kanban, avec la possibilité de mettre à jour le statut des tâches qui leur sont confiées.

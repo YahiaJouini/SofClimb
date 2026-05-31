@@ -1,0 +1,501 @@
+\chapter{ Sprint 1 : Authentification }
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+Ce chapitre décrit le Sprint 1, consacré à l’implémentation des bases de l’authentification et de la gestion sécurisée des comptes utilisateurs. Il couvre l’accès à l’application via email/mot de passe et OAuth (Google, GitHub), avec des fonctionnalités comme la récupération de mot de passe et l’authentification à deux facteurs. Le chapitre présente d’abord le Sprint Backlog, puis la conception (diagrammes UML), la réalisation et les tests (unitaires et fonctionnels)
+
+% Ce chapitre inaugure le Sprint 1, dédié à la mise en place des fondations de l’authentification et de la gestion sécurisée des comptes utilisateurs. Il vise à instaurer un accès robuste à l’application, combinant un processus classique (email/mot de passe) et des flux OAuth (Google, GitHub), renforcés par la récupération de mot de passe et l’authentification à deux facteurs.\\
+
+% Nous débuterons par la présentation du Sprint Backlog, structuré en un tableau synthétique des user stories, tâches, critères d’acceptation et story points. Viendront ensuite la conception, illustrée par des diagrammes UML, puis la phase de réalisation, détaillant l’implémentation des différents cas d’usage (inscription, connexion, réinitialisation, déconnexion et gestion de profil).\\
+
+% Enfin, la partie Tests présentera les tests unitaires (JUnit, MockMvc) et fonctionnels (Postman), avant de clore sur une courte conclusion soulignant la stabilité et la sécurité apportées par ce premier sprint.
+
+
+
+
+
+%Le Sprint 1 se concentre sur l'implémentation des fonctionnalités essentielles liées à l'authentification des utilisateurs. L'objectif principal de ce premier sprint est de garantir un accès sécurisé à l'application en permettant aux utilisateurs de se connecter via des moyens standards (email et mot de passe) ou par des services tiers tels que Google et Github.
+
+%Ce sprint inclut également la gestion de la réinitialisation du mot de passe, la possibilité pour les utilisateurs de consulter et de modifier leur profil, ainsi que l'ajout de l'authentification à deux facteurs (2FA) pour renforcer la sécurité des comptes.
+
+%Par ailleurs, une attention particulière est portée à la gestion des erreurs, comme les tentatives de connexion invalides et l'expiration des codes, afin d'assurer une expérience utilisateur optimale et sécurisée.
+
+%Les étapes de conception, de développement et de test du Sprint 1 fournissent une base solide pour la sécurisation de l'application et la gestion des utilisateurs, permettant de préparer les fonctionnalités suivantes du projet.
+
+\section{Sprint Backlog}
+\textbf{Méthode d’estimation:} L’estimation des tâches a été réalisée selon la méthode des Story Points, qui permet d’évaluer l’effort relatif à fournir pour chaque tâche. Les valeurs attribuées suivent la suite de Fibonacci (1, 2, 3, 5, 8), facilitant la prise de décision rapide tout en tenant compte de la complexité, du risque et du volume de travail.\\
+
+\input{sprint_backlog_1.tex}
+
+\newpage
+\section{Conception}
+\subsection{Diagramme de cas d’utilisation}
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1.2\linewidth, angle=90]{img/cas_util_sp1.pdf}
+    \caption{Diagramme de cas d'utilisation de sprint 1}
+    \label{fig:enter-label}
+\end{figure}
+
+
+
+\newpage
+\subsection{Description textuelle}
+
+\captionsetup[longtable]{justification=centering}
+\setlength{\arrayrulewidth}{1pt} 
+\begin{longtable}{|p{4cm}|p{11cm}|}
+
+\hline
+\rowcolor{headerbg}
+\textbf{Élément} & \textbf{Description} \\
+\hline
+\textbf{Titre} & S’authentifier \\
+\hline
+\textbf{Acteurs} & Utilisateur\\
+\hline
+\textbf{Objectif} & Permettre à l’utilisateur de se connecter à l’application en utilisant son adresse e-mail et son mot de passe ou via des services tiers comme Google et Github. \\
+\hline
+\textbf{Précondition} & L’utilisateur doit être enregistré dans la base de données de l’application. \\
+\hline
+\textbf{Postcondition} & L’utilisateur est authentifié et accède à son compte. \\
+\hline
+\textbf{Scénario nominal} & \setcounter{enumi}{0}
+\begin{enumerate}[start=1, label=\arabic*.]
+           \item  L’utilisateur accède à l’application et sélectionne une méthode d’authentification.
+            \item  Le système affiche la page de connexion.
+            \item  L’utilisateur choisit une méthode parmi les suivantes : authentification classique, via Google ou via GitHub.
+            \item  Si l’utilisateur choisit l’authentification par email et mot de passe :
+            \begin{itemize}
+                \item [$\bullet$] Il saisit son adresse e-mail et son mot de passe.
+                \item [$\bullet$] Il soumet le formulaire en cliquant sur `Se connecter'.
+                \item [$\bullet$] Le système vérifie les informations.
+                \item [$\bullet$] Si elles sont valides, l’utilisateur est redirigé vers sa page d’accueil.
+            \end{itemize}
+            \item  Si l’authentification à deux facteurs est activée :
+            \begin{itemize}
+                \item [$\bullet$]Le système envoie un code OTP par e-mail.
+                \item [$\bullet$]L’utilisateur entre le code reçu.
+                \item [$\bullet$]Le système valide le code et accorde l’accès.
+            \end{itemize}
+        \end{enumerate} \\
+\hline
+\textbf{Scénario alternatif} & 
+
+\begin{enumerate}[start=1, label=\arabic*.]
+    \item Erreur dans l'authentification
+        \begin{itemize}
+            \item[$\bullet$] Si un champ obligatoire est vide ou si les informations sont incorrectes, le système affiche un message d'erreur.
+            \item[$\bullet$] L'utilisateur doit corriger les informations et soumettre à nouveau le formulaire.
+        \end{itemize}
+    
+    \item Échec multiple de connexion
+        \begin{itemize}
+            \item[$\bullet$] Si le nombre de tentatives incorrects atteint 5, un email d'alerte est envoyé à l'utilisateur.
+        \end{itemize}
+    
+    \item Mot de passe oublié
+        \begin{itemize}
+            \item[$\bullet$] L'utilisateur peut accéder à la page de réinitialisation du mot de passe.
+            \item[$\bullet$] Le système envoie un lien de réinitialisation à l'adresse e-mail de l'utilisateur.
+        \end{itemize}
+    
+    \item Authentification par un service tiers
+        \begin{itemize}
+            \item[$\bullet$] L'utilisateur choisit Google ou Github pour se connecter.
+            \item[$\bullet$] Le système redirige vers la page de connexion du fournisseur.
+            \item[$\bullet$] Une fois l'authentification réussie, l'utilisateur est redirigé vers son espace personnel.
+        \end{itemize}
+\end{enumerate}
+\hline
+\caption{Description textuelles de Cas d’utilisation : sprint 1  }
+\end{longtable}
+\setlength{\arrayrulewidth}{0.4pt} 
+
+
+
+\subsection{Diagramme de séquence}
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/sequence_diagrams/sprint1_2.pdf}
+    \caption{Diagramme de sequence d'Authentification avec identifiant et mot de passe} 
+    \label{fig:enter-label}
+\end{figure}
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/sequence_diagrams/sprint1_1.pdf}
+    \caption{Diagramme de sequence d'Authentification avec Google/Github (OAuth)}
+    \label{fig:enter-label}
+\end{figure}
+
+
+\subsection{Diagramme de classe}
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.3\linewidth]{img/class_diagrams/sprint1.pdf}
+    \caption{Diagramme de classe de sprint 1}
+    \label{fig:enter-label}
+\end{figure}
+
+
+
+\setlength{\arrayrulewidth}{1pt} 
+\begin{longtable}{|l|l|}
+
+
+\hline
+\rowcolor{headerbg}
+\textbf{Attribut} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+
+\textbf{Attribut} & \textbf{Description} \\
+\hline
+\endhead
+
+\texttt{fonction} & Titre d'emploi à l'utilisateur \\ \hline
+\texttt{urlPhotoProfil} & URL ou chemin vers la photo de profil \\ \hline
+\texttt{numeroTelephone} & Numéro de téléphone de l'utilisateur \\ \hline
+\texttt{activation} & Statut d'activation du compte \\ \hline
+\texttt{twoFactorAuth} & Statut de l'authentification à deux facteurs \\ \hline
+\texttt{bio} & Biographie de l'utilisateur 
+\hline
+\caption{Extrait de dictionnaire des données de sprint 1} 
+
+\end{longtable}
+\setlength{\arrayrulewidth}{0.4pt} 
+\section{Gestion de projet}
+Pour la méthodologie \textbf{Agile Scrum}, le Sprint 1 était axé sur la mise en œuvre des composants de gestion de profil et d'authentification système. La planification ainsi que l'exécution du suivi ont été réalisées à l'aide de Jira, une application qui propose une représentation visuelle basée sur des tickets de l'état d'avancement du projet.
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Jira_sprint_1.png}
+    \caption{User Stories implémentés dans Jira pour le Sprint 1.}
+    \label{fig:enter-label}
+\end{figure}
+Voici un exemple détaillé de la \textbf{User Story 1} liée à l'inscription d'un utilisateur:
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Jira_sprint_2.png}
+    \caption{ Détail de la User Story 1.}
+    \label{fig:enter-label}
+\end{figure}
+
+
+
+
+
+\newpage{}
+\section{Réalisation}
+Dans cette section, nous détaillons la mise en œuvre des fonctionnalités principales liées à l'authentification et à la gestion des utilisateurs dans notre application. L'objectif est d'offrir une expérience utilisateur fluide, sécurisée et intuitive, depuis l'inscription jusqu'à la personnalisation du profil.
+\subsection{Inscription de l'utilisateur}
+Dans notre projet, l'utilisateur peut s'inscrire à travers une page d'inscription simple et claire, composée de 4 étapes.
+
+
+\begin{enumerate}[start=1, label=\arabic*.]
+  \item Saisir le nom, le prénom et l'adresse e-mail et l'email doit être unique.
+  \item L'utilisateur peut ajouter une photo de profil, un numéro de téléphone et un titre(fonction). cette étape est optionnelle.
+  \item Utiliser un mot de passe fort, puis cliquer sur "S'inscrire".
+  \item Un email de validation est envoyé et l'utilisateur doit vérifier son compte pour l'activer. Avant l'activation il sera redirigé vers la page d'accueil.
+\end{enumerate}
+
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/signup.jpeg}
+    \caption{Interface d'inscription de l'utilisateur en plusieurs étapes}
+    \label{fig:enter-label}
+\end{figure}
+
+
+\subsection{Connexion de l'utilisateur}
+Dans notre application l'utilisateur peut s'authentifier de plusieurs manières et via une interface de connexion simple. Trois méthodes de connexion sont proposées: connexion classique, via Google ou via Github. Il y a trois cas principaux: 
+
+\begin{enumerate}[start=1, label=\arabic*.]
+  \item \textbf{Cas 1: Connexion classique avec email et mot de passe} \\
+L'utilisateur saisir son email et mot de passe, puis clique sur 'Se Connecter'. Si les identifiants sont valides il redirigé vers la page d'acceuil.
+
+  \item \textbf{Cas 2: Connexion classique avec deux facteurs d'authentification} \\
+  Après la connexion classique. L'utilisateur est redirigé vers une page de vérification. Un email est envoyé et il doit saisir le code OTP de vérification pour accéder à l'accueil.
+  \item \textbf{Cas 3: Connexion via Google ou Github} \\
+  L'utilisateur peut s'authentifier via d'autres services :
+Connexion avec Google : une fenêtre s’ouvre pour choisir un compte Google
+Connexion avec Github : l'utilisateur est redirigé vers l’interface Github pour saisir ses identifiants.
+Si la connexion est terminée, l’utilisateur est redirigé automatiquement vers la page d’accueil.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.9\linewidth]{img/login.jpeg}
+    \caption{Interface de connexion de l'utilisateur en plusieurs étapes}
+    \label{fig:enter-label}
+\end{figure}
+\subsection{Réinitialisation de mot de passe}
+Nous expliquons comment réinitialiser le mot de passe, Ce processus se fait en 4 étapes simples: 
+
+\begin{enumerate}[start=1, label=\arabic*.]
+  \item Cliquez sur 'Mot de passe oublié' dans la page de Login.
+  \item Saisissez votre email pour recevoir un code de vérification (OTP).
+  \item Saisissez le code (OTP) que vous avez reçu par email.
+  \item Créez un nouveau mot de passe.
+\end{enumerate}
+Le code OTP est valable pendant \textbf{10 minutes}. Cela assure sécurité.
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/reset_passw.jpeg}
+    \caption{Interface de réinitialisation de mot de passe en plusieurs étapes}
+    \label{fig:enter-label}
+\end{figure}
+
+\subsection{Déconnexion}
+La fonctionnalité de déconnexion permet à l’utilisateur de mettre fin à sa session en toute sécurité. Elle est accessible via le menu latéral de la plateforme. 
+
+% Lorsqu’un utilisateur clique sur le bouton Logout, une boîte de dialogue de confirmation apparaît afin d’éviter toute déconnexion accidentelle. 
+
+% \begin{enumerate}[start=1, label=\arabic*.]
+%   \item \textbf{Cancel:} pour annuler l'action et rester connecté.
+%   \item \textbf{Logout:}  pour confirmer la déconnexion. Une fois cliqué, la session de l’utilisateur est fermée et il est redirigé vers la page de Login.
+% \end{enumerate}
+
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/logout.png}
+    \caption{Interface de déconnexion}
+    \label{fig:enter-label}
+\end{figure}
+
+Cette approche garantit une meilleure expérience utilisateur tout en assurant la sécurité des données personnelles.
+
+\subsection{Profil d’utilisateur}
+Le profil d’utilisateur permet à chaque membre de personnaliser et gérer ses informations personnelles. En offrant une interface intuitive pour accéder à ses données, les modifier et configurer ses préférences.
+
+
+
+
+
+\begin{enumerate}[start=1, label=\arabic*.]
+  \item \textbf{Informations de profil:} \\
+  L'utilisateur peut visualiser et éditer ses informations.
+    \item \textbf{Paramètres:} \\ 
+    Depuis le profil, l’utilisateur peut accéder aux paramètres de l’application, où il peut :
+        \begin{itemize}
+            \item[$\bullet$] Changer la langue de l’interface.
+            \item[$\bullet$] Activer/désactiver la double authentification (2FA).
+        \end{itemize}
+\end{enumerate}
+
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Profile.png}
+    \caption{Interface du profil d’utilisateur}
+    \label{fig:enter-label}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Test de sprint}
+
+\subsection{Tests Unitaires des Méthodes d’Authentification}
+
+\textbf{Objectif :} Tester les fonctionnalités critiques d'inscription et de connexion d'un utilisateur pour valider le bon fonctionnement de la logique métier, la gestion des erreurs et le comportement attendu des API.
+
+\vspace{0.5em}
+
+\textbf{Outils utilisés :}
+\begin{itemize}
+  \item[$\bullet$] JUnit 5 : Framework de tests.
+  \item[$\bullet$] Spring Boot Test : Fournit l’environnement de test pour les applications Spring Boot.
+  \item[$\bullet$] MockMvc : Permet de simuler les appels HTTP sur le contrôleur REST.
+\end{itemize}
+
+
+\subsubsection{Préparer le contexte de test}
+Créer une classe de test, annotée avec \textbf{@SpringBootTest} et \textbf{@AutoConfigureMockMvc}.
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/userControllerTest.png}
+    \caption{déclaration de la classe UserControllerTest}
+    \label{fig:enter-label}
+\end{figure}
+
+\subsubsection{Écriture des cas de test pour signUp}
+\vspace{0.5em}
+
+\textbf{Inscription avec données valides:} 
+
+Dans ce test, on vérifie que l'inscription fonctionne correctement quand on fournit toutes les données valides. Si tout se passe bien, l'API doit répondre avec un \textbf{statut 200 OK}.
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/testSignUp_success.png}
+    \caption{La méthode de teste testSignUpSuccess}
+    \label{fig:enter-label}
+\end{figure}
+ Le but est de s'assurer que l'enregistrement ne renvoie pas d'erreur dans les conditions normales.\\
+\textbf{Résultat du test :}\\
+Après avoir exécuté le test de l'inscription avec des données valides, on trouve ce résultat :
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.9\linewidth]{img/resultatTestSignupSuccess.png}
+    \caption{Résultat de teste d'inscription avec des données valides }
+    \label{}
+\end{figure}
+\textbf{Cas d’mail invalide:} 
+
+Dans ce test, on vérifie que l'inscription échoue si l'utilisateur entre un email mal formé (ex : "invalid-email"). On envoie la requête avec les autres champs valides, mais un email invalide. L’API doit renvoyer un \textbf{statut 406 Not Acceptable}, ce qui confirme que la validation fonctionne bien côté serveur.
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/testSignUp_invalid.png}
+    \caption{La méthode de teste testSignUpInvalidEmail}
+    \label{fig:enter-label}
+\end{figure}
+\textbf{Résultat du test :}\\
+Après avoir exécuté le test de l'inscription avec email non valid, on trouve ce résultat :
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.9\linewidth]{img/resultatTestSignupInvalidEmail.png}
+    \caption{Résultat de teste d'inscription avec email non valid }
+    \label{}
+\end{figure}
+
+
+% \subsubsection{Écriture des cas de test pour login}
+% \vspace{0.5em}
+
+% \textbf{Connexion avec email et mot de passe correct:} 
+
+% Ce test vérifie que lorsqu’un utilisateur entre un email et un mot de passe corrects, la connexion fonctionne.
+% On simule un utilisateur existant avec un mot de passe valide, et on simule la génération du token JWT.
+% L’API doit répondre avec un \textbf{statut 202 Accepted} et retourner un champ jwt dans la réponse.
+
+% \begin{figure}[H]
+% \centering
+%     \includegraphics[width=0.9\linewidth]{img/testLogin_Success.png}
+%     \caption{La méthode de teste testLoginSuccess}
+%     \label{fig:enter-label}
+% \end{figure}
+% \textbf{Résultat du test :}\\
+% Après avoir exécuté le test de Login avec des données correctes, on trouve ce résultat :
+% \begin{figure}[H]
+% \centering
+%     \includegraphics[width=0.9\linewidth]{img/resultatTestLoginSuccess.png}
+%     \caption{Résultat de teste de Login avec des données correctes }
+%     \label{}
+% \end{figure}
+% \textbf{Mot de passe incorrect:} 
+
+% Ce test vérifie que si l’utilisateur entre un mot de passe invalide (mauvais), la connexion échoue.
+% On simule un utilisateur existant, mais on fait en sorte que la validation du mot de passe échoue (validatePassword() retourne false).
+% L’API doit alors répondre avec un \textbf{statut 400 Bad Request}.
+
+% \begin{figure}[H]
+% \centering
+%     \includegraphics[width=0.9\linewidth]{img/testLogin_WrongPassword.png}
+%     \caption{La méthode de teste testLoginWrongPassword}
+%     \label{fig:enter-label}
+% \end{figure}
+% \textbf{Résultat du test :}\\
+% Après avoir exécuté le test de Login avec un mot de passe incorrect, on trouve ce résultat :
+% \begin{figure}[H]
+% \centering
+%     \includegraphics[width=0.9\linewidth]{img/resultatTestLoginWrongPassword.png}
+%     \caption{Résultat de teste de Login avec un mot de passe incorrect }
+%     \label{}
+% \end{figure}
+
+
+
+\subsection{Test de l'API de Réinitialisation du Mot de Passe}
+\textbf{Objectif :} Ce test a pour but de vérifier que l’utilisateur peut réinitialiser son mot de passe en trois étapes :
+
+\vspace{0.5em}
+
+\begin{itemize}
+  \item Envoi du code OTP par e-mail.
+  \item Vérification de l'OTP et génération d’un jeton de réinitialisation.
+  \item Réinitialisation du mot de passe avec le jeton obtenu.
+\end{itemize}
+
+\subsubsection{Envoi du code OTP à l'adresse e-mail}
+\vspace{0.5em}
+cette première requête permet de demander l’envoi d’un code OTP à l’utilisateur. Le corps de la requête contient uniquement l'adresse e-mail. le serveur renvoie un \textbf{statut 200.}
+
+\textbf{Requête Postman:} 
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/postman1.png}
+    \caption{Requête Postman: Envoi du code OTP}
+    \label{fig:enter-label}
+\end{figure}
+
+\subsubsection{Vérification du code OTP et génération du jeton de réinitialisation}
+\vspace{0.5em}
+Cette étape permet de valider le code OTP et d'obtenir un jeton de réinitialisation du mot de passe \textbf{'RPToken'}. Ce token sera utilisé dans l’étape suivante pour changer le mot de passe.
+
+\textbf{Requête Postman:} 
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/postman2.png}
+    \caption{Requête Postman: Vérification du code OTP}
+    \label{fig:enter-label}
+\end{figure}
+
+\subsubsection{Réinitialisation du mot de passe avec le token}
+\vspace{0.5em}
+Une fois le RPToken obtenu, on l'utilise dans le header Authorization pour envoyer une requête permettant de réinitialiser le mot de passe. En cas de succès, la réponse retourne le \textbf{statut 200}.
+
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/postman3.png}
+    \caption{Postman: l’en-tête Authorization}
+    \label{fig:enter-label}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/postman4.png}
+    \caption{Requête Postman: Réinitialisation du mot de passe}
+    \label{fig:enter-label}
+\end{figure}
+
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+Ce premier sprint a permis de mettre en place les fonctionnalités essentielles d’authentification et de gestion de compte utilisateur, constituant ainsi la base sécurisée de notre application. L'utilisateur peut désormais s'inscrire, se connecter de manière classique ou via des services externes (Google, Github), réinitialiser son mot de passe, gérer son profil, et se déconnecter en toute sécurité.
+
+Toutes ces fonctionnalités ont été rigoureusement testées à l’aide de tests unitaires et d’outils tels que Postman pour garantir leur bon fonctionnement. L’ensemble des cas de test a été validé avec succès, assurant la robustesse de notre logique métier et la fiabilité des interactions entre le frontend et le backend.
+
+Ce sprint marque une étape cruciale dans le développement de notre application, en posant des fondations solides pour les prochaines fonctionnalités, tout en assurant une expérience utilisateur fluide et sécurisée.

@@ -1,0 +1,181 @@
+\definecolor{headerbg}{HTML}{e5e6ff}
+\setlength{\arrayrulewidth}{1pt} 
+\begin{longtable}{|>{\raggedright\arraybackslash}p{5cm}|>{\raggedright\arraybackslash}p{5cm}|>{\raggedright\arraybackslash}p{5cm}|>{\raggedright\arraybackslash}c|}
+\hline
+\rowcolor{headerbg}
+\textbf{User Story} & \textbf{Tâche} & \textbf{Critères d'acceptation} & \textbf{\rotatebox{90}{story point}} \\
+\hline
+
+\endfirsthead
+
+
+\endfoot
+\multirow{2}{4cm}{
+En tant qu'utilisateur, je veux m'inscrire avec mon email et un mot de passe pour accéder à l'application. }
+
+& Créer le formulaire d'inscription.
+&Le formulaire doit contenir les champs requis et être visuellement accessible.  &3 \\  
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui vérifie les informations saisies et gère les erreurs en affichant des messages clairs en cas de problème.
+& L'utilisateur doit être informé par un message explicite si une information est incorrecte, manquante ou déjà utilisée.  &2 \\
+\cline{2-4}
+
+& Créer une fonctionnalité d’inscription qui permet d’envoyer les informations au serveur.
+&Les informations doivent être correctement envoyées et traitées par le serveur.  & 3\\
+
+
+\hline
+
+%----------------------------------------------------------
+\multirow{2}{4cm}{
+En tant qu'utilisateur, je veux recevoir un email de confirmation après mon inscription afin de vérifier mon email.
+} 
+& Créer une interface OTP (One-time password) pour permettre à l’utilisateur de saisir le code reçu.
+& L’interface doit permettre la saisie du code et informer l’utilisateur en cas d’erreur. &2 \\  
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui envoie le code par email pour la vérification.
+&  L'utilisateur doit recevoir un code sur son email.  &3 \\ 
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui valide le code et active le compte.
+& L’utilisateur doit pouvoir confirmer son compte avec un code valide.  &3 \\ 
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui permet de redemander un code en cas de non-réception.
+& L’utilisateur doit pouvoir recevoir un nouveau code si nécessaire.  & 2\\ 
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui gère les erreurs
+& L’utilisateur doit recevoir un message clair pour chaque type d’erreur rencontré.  &2 \\ 
+\hline
+
+%----------------------------------------------------------
+\multirow{2}{4cm}{
+En tant qu'utilisateur, je veux me connecter avec Google afin de faciliter l'accès
+}
+
+& Implémenter une fonctionnalité qui permet la connexion avec Google pour un accès rapide.
+& L’utilisateur doit pouvoir se connecter via son compte Google en un click.  &3 \\  
+\cline{2-4}
+
+& Intégrer le bouton de Sign-In par Google dans la page de login.
+& Le bouton de connexion avec Google doit être présent sur la page de login et facile à utiliser.  & 1\\
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui gère l’authentification pour assurer la sécurité de la connexion.
+& L’accès doit être sécurisé et l’utilisateur doit s'identifier correctement. & 2\\
+\hline
+
+%----------------------------------------------------------
+\multirow{2}{4cm}{
+En tant qu'utilisateur, je veux me connecter avec GitHub afin de faciliter l'accès.
+}
+& Implémenter une fonctionnalité qui permet la connexion avec GitHub pour un accès rapide.
+& L’utilisateur doit pouvoir se connecter via son compte GitHub facilement.  &3 \\
+\cline{2-4}
+
+& Ajouter le bouton "Se connecter avec GitHub" sur la page de login.
+& Le bouton doit être visible et accessible sur la page de connexion.  & 1\\
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui gère l’authentification pour assurer la connexion sécurisée avec GitHub.
+& L’utilisateur doit s'authentifir correctement et rediriger après connexion à la page d'accueil.  & 2\\
+\cline{2-4}
+
+\hline
+%----------------------------------------------------------
+\multirow{2}{4cm}{
+En tant qu'utilisateur, je veux activer la double authentification (2FA) afin de renforcer la sécurité de mon compte.
+}
+
+& Implémenter une fonctionnalité qui active la double authentification (2FA).
+& L’utilisateur doit pouvoir activer/désactiver la 2FA dans son compte.  &3 \\  
+\cline{2-4}
+
+& Utiliser l’interface OTP (One-time password) pour la deuxième vérification après la connexion (2FA).
+& Après connexion, l’utilisateur doit entrer un code OTP (One-time password) valide pour accéder à son compte.  & 2\\ 
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui gère le code OTP (One-time password) et sa validation.
+& L'utilisateur doit recevoir un code OTP (One-time password) unique et pouvoir l'utiliser dans un délai de 10 minutes avant son expiration..  &3\\ 
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui gère les erreurs de double authentification.
+& Un message d’erreur doit être affiché en cas de code expiré, invalide ou échec de validation  &1 \\ 
+\hline
+
+%----------------------------------------------------------
+\multirow{2}{4cm}{
+En tant qu'utilisateur, je veux voir une alerte en cas de tentative de connexion suspecte afin de pouvoir réagir rapidement et protéger mon compte.
+}
+
+&  Développer une fonctionnalité qui envoie une alerte en cas de tentative de connexion suspecte.
+&  Si un utilisateur effectue plus de 5 tentatives de connexion dans un intervalle de 5 minutes, une alerte doit être déclenchée..  &3 \\
+\cline{2-4}
+
+
+& Implémenter une fonctionnalité qui envoie un email d’alerte en cas de tentative suspecte.
+& L’utilisateur doit recevoir un email en cas de tentative suspecte. &2\\
+\hline
+
+\multirow{4}{4cm}{
+En tant qu'utilisateur, je veux pouvoir réinitialiser mon mot de passe en cas d’oubli via un email sécurisé afin de retrouver l'accès à mon compte en toute sécurité.
+}
+& Créer l'interface de réinitialisation du mot de passe
+& L'utilisateur doit voir un champ pour entrer son email et un bouton pour soumettre la demande.  &2 \\  
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui envoie un code de réinitialisation par email.
+& L'utilisateur reçoit un email contenant un code valide  &3 \\  
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui vérifie le code de réinitialisation et génère un accès temporaire.
+& L'utilisateur ne peut accéder à la modification du mot de passe que si le code est valide.  &3 \\  
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui réinitialise le mot de passe avec un accès temporaire.
+& L'utilisateur reçoit une confirmation après un changement de mot de passe réussi.  &2 \\  
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui gère les erreurs.
+& Un message d'erreur clair doit être affiché en cas de problème (code invalide, expiré, trop de tentatives, email non enregistré).  &2 \\  
+\hline
+
+\multirow{2}{4cm}{
+En tant qu'utilisateur, je veux consulter mon profil afin de visualiser mes informations personnelles.
+}
+& Implémenter l’interface de consultation du profil
+& L'utilisateur doit pouvoir accéder à son profil via une interface dédiée.  &2 \\  
+\cline{2-4}
+& Implémenter une fonctionnalité qui récupère et affiche les informations du profil.
+& Les informations du profil doivent être correctement récupérées et affichées de manière claire et organisée.  &2 \\
+\hline
+
+\multirow{2}{4cm}{
+En tant qu'utilisateur, je veux gérer mon profil afin de modifier mes informations personnelles selon mes besoins.
+}
+
+& Implémenter l’interface de modification du profil
+& L'utilisateur doit voir une interface lui permettant de modifier ses informations.  &2 \\  
+\cline{2-4}
+& Implémenter une fonctionnalité qui valide et enregistre les modifications du profil.
+& Les modifications doivent être validées avant l'enregistrement, avec un message d'erreur en cas d'invalidité.  &3 \\
+
+\hline
+
+\multirow{2}{4cm}{
+En tant qu'utilisateur, je veux me déconnecter afin de sécuriser mon compte lorsqu'il n'est plus utilisé.
+} 
+& Ajouter un bouton de déconnexion  
+& Le bouton de déconnexion doit être visible uniquement lorsque l'utilisateur est connecté.  &2 \\  
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui redirige l'utilisateur après la déconnexion.
+& L'utilisateur doit être redirigé vers la page de connexion ou une autre page accessible sans authentification.
+  &1 \\
+\hline
+\caption{Sprint Backlog de Sprint 1}
+\end{longtable}
+\setlength{\arrayrulewidth}{0.4pt} 

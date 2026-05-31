@@ -1,0 +1,77 @@
+\documentclass[a4paper,12pt]{./tpl/isetpfe}
+
+% Graphics path
+\usepackage{graphicx}
+\graphicspath{{./img/}}
+% Preamble
+\usepackage{caption}
+% Load custom commands and definitions
+\input{./tpl/new_commands}
+
+% Index package and column type
+\usepackage{makeidx}
+\makeindex
+\usepackage{array}
+
+% Optional: uncomment if hyperlinks are needed
+\usepackage{hyperref}
+
+\begin{document}
+
+    % Global configurations (font, style, etc.)
+    \input{global_config}
+    
+    % Front matter: title, signatures, dedications, etc.
+    \frontmatter
+        \afterpage{\blankpage}
+        \setcounter{page}{1}
+        \input{dedicaces}
+        \thispagestyle{empty}
+
+        \input{dedicaces2}
+        \thispagestyle{empty}
+
+        \input{dedicacespecial}
+        \thispagestyle{empty}
+        
+        \input{remerciement}
+        \thispagestyle{empty}
+        
+        \setcounter{secnumdepth}{3}
+        \setcounter{tocdepth}{2}
+        \dominitoc
+        
+        \tableofcontents
+        \adjustmtc
+        \thispagestyle{empty}
+        
+        \listoffigures
+        \thispagestyle{empty}
+        
+        \listoftables
+        \thispagestyle{empty}
+
+    % Main content chapters
+    \mainmatter
+        \input{introduction} \clearpage
+        \input{chap_01}      \clearpage
+        \input{chap_02}      \clearpage
+        \input{chap_03}      \clearpage
+        \input{chap_04}      \clearpage
+        \input{chap_05}      \clearpage
+        \input{chap_06}      \clearpage
+        \input{chap_07}      \clearpage
+        \input{chap_08}      \clearpage
+        \input{conclusion}   \clearpage
+
+    % Bibliography
+     \printbibliography[title={Médiagraphie}] % Title left empty by default
+    % Annexes
+        %\input{annexes}
+        %\clearpage
+
+    % Resume (back matter)
+    %\backmatter
+    %    \input{./tpl/resume}
+    
+\end{document}

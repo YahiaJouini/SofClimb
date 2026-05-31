@@ -1,0 +1,178 @@
+\definecolor{headerbg}{HTML}{e5e6ff}
+\setlength{\arrayrulewidth}{1pt} 
+\begin{longtable}{|>{\raggedright\arraybackslash}p{5cm}|>{\raggedright\arraybackslash}p{5cm}|>{\raggedright\arraybackslash}p{5cm}|>{\raggedright\arraybackslash}c|}
+\hline
+\rowcolor{headerbg}
+\textbf{User Story} & \textbf{Tâche} & \textbf{Critères d'acceptation} & \textbf{\rotatebox{90}{story point}} \\
+\hline
+\endfirsthead
+
+\endfoot
+
+\multirow{2}{4cm}{
+En tant que chef de projet, je veux créer un projet afin de lancer et organiser le travail.
+} & Implémenter un formulaire d'ajout.
+& Le formulaire doit contenir les champs requis et être visuellement accessible.  & 3 \\  
+\cline{2-4}& Implémenter une fonctionnalité qui vérifie les informations saisies et gère les erreurs en affichant des messages clairs en cas de problème.
+& L'utilisateur doit être informé par un message explicite si une information est incorrecte, manquante ou déjà utilisée.  & 2 \\
+\cline{2-4}
+
+& Créer une fonctionnalité d’ajout qui permet d’envoyer les informations au serveur.
+&Les informations doivent être correctement envoyées et traitées par le serveur.  & 2\\
+
+
+\hline
+
+%----------------------------------------------------------
+\multirow{2}{4cm}{
+En tant que chef de projet, je veux ajouter des collaborateurs d’un projet afin de constituer l’équipe.
+}
+& Créer une interface pour la recherche d'utilisateurs
+& Le chef de projet peut voir la liste des collaborateurs et les affectés à un projet donné. &3 \\  
+\cline{2-4}&  Implémenter une fonctionnalité qui envoie l'invitation aux utilisateurs.
+&  L'utilisateur doit recevoir une invitation.  &2 \\ 
+\cline{2-4}
+
+& Créer une interface pour les invitations à deux boutons (accepter, refuser).
+&  L'utilisateur doit accepter ou refuser l'invitation.  &3 \\ 
+\cline{2-4}
+
+\hline
+
+
+%----------------------------------------------------------
+\multirow{2}{4cm}{
+En tant que chef de projet, je veux retirer des collaborateurs d’un projet afin de gérer efficacement les membres du projet selon les besoins.
+} & Implémenter une fonctionnalité qui affiche la liste des membres de l'équipe dans l'interface du projet.
+& Le chef de projet peut visualiser la liste des collaborateurs.  & 2\\ 
+\cline{2-4}
+
+& Ajouter un bouton "Retirer" pour chaque collaborateur.
+& Le bouton est fonctionnel pour chaque ligne.  &1 \\
+\cline{2-4}
+
+& Implémenter l’interface de confirmation avant le retrait d’un collaborateur.
+& Une boîte de dialogue s’ouvre à chaque clic sur “Retirer”, avec bouton “Confirmer” ou “Annuler”. & 1\\
+\hline
+
+\multirow{2}{4cm}{En tant que chef de projet, je veux créer des tâches afin d'initier le projet.} & Ajouter un formulaire avec titre, description, date de fin …etc.
+& Tous les champs sont présents dans le formulaire.  & 2\\  
+\cline{2-4}
+& Implémenter une fonctionnalité qui valide et enregistre la tâche dans la base de données.
+& La tâche est enregistrée dans la base de données uniquement si tous les champs requis sont valides, sinon un message d’erreur s’affiche.  & 3\\
+\hline
+
+\multirow{2}{4cm}{En tant que chef de projet, je veux modifier des tâches afin d’ajuster le travail.} & Créer une interface de modification de tâche.
+& L’interface permet de charger les données existantes de la tâche à modifier. &3 \\  
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui permet la modification des champs (titre, description, date, etc.).
+& Le chef de projet peut modifier les champs de la tâche et voir les changements.  &3 \\  
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui valide et enregistre les modifications.
+& Les modifications sont enregistrées dans la base uniquement si tous les champs requis sont valides.  &3 \\
+\hline
+
+\multirow{2}{4cm}{En tant que chef de projet, je veux supprimer des tâches afin de retirer celles qui ne sont plus nécessaires.} & Implémenter une fonctionnalité qui supprime une tâche existante depuis l’interface.
+& Ajouter un bouton "Supprimer" pour chaque tâche affichée, visible uniquement par le chef de projet.  & 3\\
+\cline{2-4}
+& Implémenter l’interface de confirmation avant la suppression d’une tâche.
+& Le chef de projet voit une boîte de confirmation avec les boutons "Confirmer" et "Annuler" avant toute suppression de tâche.  & 3\\
+
+\hline
+
+\multirow{2}{4cm}{ En tant que chef de projet, je veux définir des tâches qui peuvent démarrer en parallèle afin de mieux planifier les tâches simultanées (Start-to-Start). } & Ajouter une interface pour lister les tâches parallèles.
+& Une section dédiée affiche toutes les tâches liées en Start-to-Start avec la tâche sélectionnée. & 2\\  
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui permet la recherche et l’ajout de tâches parallèles.
+& Le chef de projet peut rechercher une tâche existante et l’ajouter à la liste des tâches parallèles.  & 3\\  
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui dissocie une tâche parallèle.
+& Le chef de projet peut retirer une tâche de la liste parallèle sans la supprimer du projet.  & 2\\
+\hline
+
+En tant que chef de projet, je veux définir une tâche précédente afin que la tâche actuelle ne démarre qu’après la fin d’une autre (Finish-to-Start). & Ajouter une interface pour afficher les tâches précédentes
+& L’interface montre clairement les tâches précédentes liée à la tâche actuelle. & 2\\  
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui permet la recherche et la sélection d’une tâche précédente.
+& Le chef de projet peut rechercher une tâche et l’associer comme tâche précédente.  & 3\\  
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui dissocie une tâche précédente.
+& Le chef de projet peut dissocier une tâche précédente sans la supprimer du projet.  & 2\\
+\hline
+
+\multirow{2}{4cm}{En tant que chef de projet, je veux définir des sous-tâches afin de mieux structurer le travail à accomplir dans une tâche principale. } 
+& Ajouter une interface pour afficher les sous-tâches.
+& Les sous-tâches sont affichées sous la tâche principale dans une liste organisée. &3 \\  
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui permet la recherche et la sélection d’une sous-tâche.
+& Le chef de projet peut rechercher des sous-tâches par titre ou description et les sélectionner facilement.  &3 \\  
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui dissocie une sous-tâche de la tâche principale.
+& Le chef de projet peut dissocier une sous-tâche de la tâche principale sans la supprimer définitivement.  &2 \\
+\hline
+
+\multirow{2}{4cm}{En tant que chef de projet, je veux évaluer les tâches sur une échelle de niveau de qualité afin d'améliorer les résultats.}
+& Implémenter une fonctionnalité qui permet la sélection du niveau de qualité.
+& Le chef de projet peut sélectionner un niveau de qualité depuis un menu déroulant. &3 \\  
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui affiche le niveau de qualité dans les détails de la tâche.
+& Une fois enregistré, le niveau de qualité est visible dans la vue de la tâche.  &3 \\  
+\hline
+
+
+En tant qu'utilisateur, je veux voir une liste de toutes les tâches afin de suivre facilement leur progression.
+& Créer une interface d’affichage en liste des taches
+& L’utilisateur peut voir les tâches dans une liste avec les infos principales. &2 \\  
+\cline{2-4}
+
+& Implémenter une fonctionnalité de filtres et tri (par statut, date, priorité, etc.).
+& L’utilisateur peut filtrer et trier les tâches selon différents critères pour une meilleure lisibilité. &3 \\  
+\cline{2-4}
+
+& Implémenter une fonctionnalité d’affichage en board (Kanban).
+& L’utilisateur peut voir les tâches sous forme de colonnes selon leur statut (À faire, En cours, En révision,  Terminé). &5 \\  
+\cline{2-4}
+
+& Ajouter un bouton pour basculer entre l'affichage en liste et board
+& L’utilisateur peut passer facilement d’un affichage à l’autre. &2 \\  
+\hline
+
+
+\multirow{2}{4cm}{ En tant que chef de projet, je veux assigner un utilisateur à une tâche afin de clarifier les responsabilités et assurer le suivi. }
+& Créer une interface pour la recherche des utilisateurs parmi les membres du projet
+& Le chef de projet peut voir et rechercher des collaborateurs dans la liste. &3 \\  
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui assigne un utilisateur à une tâche.
+& Le chef de projet peut cliquer sur un utilisateur dans la liste pour l’assigner à une tâche. &2 \\  
+\hline
+
+ En tant que chef de projet, je veux annuler l’assignation d’un utilisateur à une tâche afin de réattribuer la tâche ou ajuster l’organisation. 
+& Ajouter une icône de suppression pour chaque assigné
+& Le chef de projet voit une icône de suppression à côté de chaque assigné et peut l’utiliser pour retirer l’assigné. &2 \\  
+\cline{2-4}
+
+& Implémenter l’interface de confirmation avant le retrait d’un assigné d’une tâche
+& Une boîte de dialogue s’ouvre lors du clic sur l’icône de suppression, avec les boutons "Confirmer" et "Annuler". &1 \\  
+\hline
+
+\multirow{2}{4cm}{ En tant qu’utilisateur, je veux modifier le statut d’une tâche qui m’a été assignée afin de refléter son avancement. }
+& Ajouter une option de changement de statut dans l’interface de la tâche.
+& L’utilisateur peut modifier le statut d’une tâche qui lui a été assignée. &2 \\  
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui permet le glisser-déposer dans le board pour changer de colonne (statut).
+& L’utilisateur peut faire glisser la tâche d’une colonne à une autre dans le board Kanban. &3 \\  
+\hline
+\caption{Sprint Backlog de Sprint 2}
+\end{longtable}
+\setlength{\arrayrulewidth}{0.4pt} 

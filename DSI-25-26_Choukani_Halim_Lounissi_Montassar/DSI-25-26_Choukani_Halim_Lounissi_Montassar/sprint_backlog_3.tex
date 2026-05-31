@@ -1,0 +1,197 @@
+\definecolor{headerbg}{HTML}{e5e6ff}
+\renewcommand{\arraystretch}{1} % Optional: space between rows
+\setlength{\arrayrulewidth}{1pt} 
+\begin{longtable}{|>{\raggedright\arraybackslash}p{5cm}|>{\raggedright\arraybackslash}p{5cm}|>{\raggedright\arraybackslash}p{5cm}|>{\raggedright\arraybackslash}c|}
+\hline
+\rowcolor{headerbg}
+\textbf{User Story} & \textbf{Tâche} & \textbf{Critères d'acceptation} & \textbf{\rotatebox{90}{story point}} \\
+\hline
+
+\endfirsthead
+
+\endfoot
+
+%----------------------------------------------------------
+En tant que chef de projet, je veux ajouter des ressources afin de disposer des moyens nécessaires pour mener à bien le projet.
+& Ajouter une bouton pour acceder a l'interface d'ajout
+& Un bouton “Ajouter une ressource” est visible dans la section dédiée du projet.  &1 \\
+\cline{2-4}
+& Créer l’interface d’ajout de ressources.
+& Le formulaire comprend les champs requis et effectue une validation.  & 3\\
+\cline{2-4}
+
+\hline
+En tant qu'utilisateur, je veux voir une liste de toutes les ressources pour le projet afin d’avoir une vue d’ensemble des moyens disponibles.
+& Créer une interface de visualisation des ressources.
+& Une section claire affiche les ressources avec leurs infos clés : nom, type, note(description), quantité, disponibilité, etc.  &3 \\  
+\cline{2-4}
+
+& Implémenter une fonctionnalité de barre de recherche.
+& L’utilisateur peut filtrer ou rechercher les ressources par nom.  &3 \\  
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui gère le cas où aucune ressource n’est encore disponible.
+& Un message comme "Aucune ressource disponible" est affiché proprement.  &1 \\  
+\cline{2-4}
+
+\hline
+
+%----------------------------------------------------------
+\multirow{3}{4cm}{En tant que chef de projet, je veux modifier des ressources afin de mettre à jour les informations.}
+
+& Créer l’interface de modification de ressource.
+& Interface créée avec un bouton "Modifier" est visible à côté de chaque ressource.  &2 \\  
+\cline{2-4}
+
+& Créer le formulaire de modification pré-rempli avec les données de la ressource.
+& Les champs sont remplis automatiquement avec les valeurs existantes.  & 2\\ 
+\cline{2-4}
+
+& Implémenter une fonctionnalité qui valide les données du formulaire avant la modification.
+& Si les champs sont valides, le système modifie cette ressource.  &2 \\ 
+\cline{2-4}
+\hline
+
+%----------------------------------------------------------
+\multirow{2}{4cm}{En tant que chef de projet, je veux supprimer des ressources afin de retirer celles qui ne sont plus utiles au projet.}
+
+&  Créer un bouton “Supprimer” avec une icône  dans la liste des ressources.
+& Le bouton est visible pour chaque ressource.  &1\\
+\cline{2-4}
+
+
+& Implémenter une fonctionnalité de fenêtre de confirmation avant la suppression.
+& Une boîte de dialogue demande confirmation avant la suppression définitive. &1 \\
+\hline
+
+
+%----------------------------------------------------------
+
+En tant que chef de projet, je veux identifier les ressources nécessaires aux tâches afin d’optimiser l'utilisation des équipements.
+
+&  Créer un bouton d’ajout permettant d’ouvrir le formulaire d’ajout de ressources.
+&   Le bouton doit être accessible uniquement par le chef de projet.
+&1 \\
+\cline{2-4}
+& Créer un formulaire permettant d’ajouter les ressources nécessaires aux tâches.
+& Les données saisies dans le formulaire doivent être validées et correctement enregistrées dans le système.
+&3  \\
+
+\hline
+
+
+En tant que chef de projet, je veux modifier les ressources nécessaires aux tâches afin d’adapter les besoins du projet en fonction de son évolution.
+
+&  Créer un bouton permettant d’ouvrir le formulaire de modification. 
+&  Le bouton doit être accessible uniquement par le chef de projet. &1 \\
+\cline{2-4}
+&  Implémenter une fonctionnalité de boîte de dialogue contenant un formulaire de modification. 
+&  Les données doivent être validées et correctement mises à jour dans le système &3 \\
+\hline
+
+
+En tant que chef de projet, je veux supprimer une ressource nécessaire à une tâche afin d’ajuster les allocations.
+
+&  Ajouter un bouton de suppression pour chaque ressource 
+&  Le bouton doit être visible uniquement pour le chef de projet et ouvrir une boîte de dialogue &1 \\
+\cline{2-4}
+& Implémenter une fonctionnalité qui supprime la ressource après confirmation.
+& La ressource doit être supprimée définitivement après la confirmation.
+& 2 \\
+\hline
+
+
+\multirow{3}{4cm}{En tant que chef de projet, je veux assigner les ressources nécessaires aux tâches afin de garantir leur bonne réalisation.}
+
+& Créer une liste de toutes les ressources disponibles.
+& La liste doit afficher toutes les ressources disponibles.
+&1 \\
+\cline{2-4}
+& Ajouter un bouton pour assigner une ressource à une tâche.
+& Le bouton doit être visible uniquement par le chef de projet.
+&1\\
+\cline{2-4}
+&  Créer un formulaire permettant de spécifier la quantité ou la consommation de la ressource.
+& Le formulaire doit valider les données saisies et les enregistrer correctement.
+&3 \\
+
+\hline
+
+
+
+\multirow{2}{4cm}{En tant que chef de projet, je veux modifier les ressources assignées aux tâches afin d’optimiser leur utilisation selon l’avancement du projet.}
+
+&  Implémenter une fonctionnalité qui permet de modifier chaque ressource assignée à partir d'un bouton de modification.
+&  Le bouton doit être visible uniquement par le chef de projet. &2 \\
+\cline{2-4}
+& Implémenter une fonctionnalité qui affiche un formulaire pour modifier la quantité ou la consommation de la ressource.
+&  Les nouvelles valeurs doivent être validées et enregistrées correctement. &3 \\
+
+\hline
+
+
+
+
+
+En tant que chef de projet, je veux retirer les ressources assignées aux tâches afin de réallouer ou supprimer celles qui ne sont plus nécessaires.
+
+&  Implémenter une fonctionnalité qui permet de retirer chaque ressource assignée à partir d'un bouton de retirer.
+&   Le bouton doit être visible uniquement par le chef de projet  &2 \\
+
+\cline{2-4}
+& Implémenter une fonctionnalité qui affiche une boîte de dialogue de confirmation avant la disassociation.
+&  La ressource doit être retirée uniquement après confirmation explicite &1 \\
+
+\hline
+
+En tant qu'utilisateur, je veux consulter les ressources assignées aux tâches afin de comprendre les moyens alloués à chaque tâche.
+
+& Implémenter une fonctionnalité qui affiche une liste des ressources assignées dans la page de chaque tâche.
+&  La liste doit être visible par tous les utilisateurs &2 \\
+\hline
+
+En tant qu'utilisateur, je veux visualiser un graphique des ressources assignées dans la page d'une tâche, afin d’identifier les surcharges.
+
+&  Créer une charte en barre pour les ressources énergétiques assignées, affichant la consommation disponible et la consommation de la tâche
+&  La charte doit permettre de visualiser clairement la consommation de chaque ressource et la disponibilité restante &3 \\
+\cline{2-4}
+& Créer une charte de Gantt pour les ressources matérielles assignées, avec la quantité, la date de début et la date de fin de l'utilisation 
+& La charte doit afficher les ressources assignées sur une période avec des barres de durée & 5 \\
+
+\hline
+
+%----------------------------------------------------------
+
+En tant qu'utilisateur, je veux ajouter une pièce jointe à la tâche qui m'a été créée ou assignée afin de fournir des informations ou documents complémentaires.
+
+& Créer un formulaire pour l'ajout de fichier avec une validation de la taille.
+& Le champ de fichier doit accepter tous les types de fichier (PNG,JPG,PDF,TXT) et un message d'erreur s'affiche lorsque la taille du fichier dépasse la taille maximale.  &3 \
+\hline
+
+%----------------------------------------------------------
+
+En tant qu'utilisateur, je veux consulter les pièces jointes à la tâche qui m'a été créée ou assignée afin de pouvoir accéder aux documents nécessaires.
+
+& implémenter une fonctionnalité qui affiche une liste de toutes les pièces Jointes.
+& Toutes les pièces jointes d'une tâche sont affichées.  &2 \\
+\hline
+
+%----------------------------------------------------------
+
+En tant qu'utilisateur, je veux télécharger les pièces jointes à la tâche qui m'a été créée ou assignée afin d’accéder aux documents nécessaires pour accomplir la tâche.
+
+& Créer un bouton de téléchargement.
+& Le téléchargement d'une pièce jointe commence lorsque on clique sur le bouton.   &2 \\
+
+\hline
+%----------------------------------------------------------
+
+En tant qu'utilisateur, je veux retirer un ou plusieurs pièces jointes à la tâche qui m'a été créée ou assignée afin de supprimer des documents obsolètes ou incorrects.
+
+& Créer un bouton de suppression avec couleur rouge et une icône indiquant que ce bouton est pour la suppression.
+& Lorsque on clique sur le bouton, la pièce jointe sélectionnée est supprimée.   &3 \\
+
+\hline
+\caption{Sprint Backlog de Sprint 3}
+\end{longtable}
+\setlength{\arrayrulewidth}{0.4pt} 

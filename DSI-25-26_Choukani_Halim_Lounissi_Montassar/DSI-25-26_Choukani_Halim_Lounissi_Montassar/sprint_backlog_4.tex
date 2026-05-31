@@ -1,0 +1,206 @@
+\definecolor{headerbg}{HTML}{e5e6ff}
+\setlength{\arrayrulewidth}{1pt} 
+\renewcommand{\arraystretch}{1}
+
+% Custom column types
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}} % left aligned, vertically centered
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}   % centered, vertically centered
+\setlist[itemize]{left=0em} 
+\begin{longtable}{|>{\raggedright\arraybackslash}p{5cm}|>{\raggedright\arraybackslash}p{5cm}|>{\raggedright\arraybackslash}p{5cm}|>{\raggedright\arraybackslash}c|}
+\hline
+\rowcolor{headerbg}
+\textbf{User Story} & \textbf{Tâche} & \textbf{Critères d'acceptation} & \textbf{\rotatebox{90}{story point}} \\
+\hline
+
+\endfirsthead
+
+\endfoot
+
+%----------------------------------------------------------
+\multirow{2}{=}{En tant qu’utilisateur, je veux pouvoir discuter avec les membres de mon projet via un chat intégré afin de faciliter la communication et la collaboration en interne.}
+
+& Développer l’interface de chat.
+&  La zone de saisie permet d’envoyer des messages texte. & \multirow{5}{*}{8} \\ \cline{3-3}
+& &La zone permet également d’ajouter et d’envoyer des pièces jointes. & \\ \cline{3-3}
+& &La liste des messages s’actualise en temps réel sans recharger la page.& \\ \cline{3-3}
+& &Chaque message affiche le nom, l’avatar de l’auteur.& \\ \cline{3-3}
+& &Le design inclut une représentation claire des réponses. & \\ \cline{2-4}
+
+& Implémenter le back-end de messagerie.
+& 
+Les messages sont stockés en base de données avec auteur, contenu, date et références aux pièces jointes.& \multirow{4}{*}{8} \\ \cline{3-3}
+& & Les pièces jointes sont correctement enregistrées et récupérables. & \\ \cline{3-3}
+& &Un service WebSocket diffuse à tous les participants connectés: Tout nouveau message, Toute modification ou suppression de message. & \\
+
+\hline
+
+%----------------------------------------------------------
+\multirow{2}{=}{En tant qu’utilisateur, je veux pouvoir commenter une tâche afin de partager des informations, poser des questions ou faire un suivi clair avec mon équipe.}
+& Créer l’interface de saisie et d’affichage des commentaires. 
+&
+Chaque tâche affiche un bouton “Ajouter un commentaire” accompagné d’une zone de texte. & \multirow{3}{*}{2} \\ \cline{3-3}
+& &Les commentaires s’affichent dans l’ordre chronologique sous la tâche. & \\ \cline{3-3}
+& &L’interface permet d’éditer ou supprimer son propre commentaire. & \\ \cline{2-4}
+
+& Mettre en place le back-end de gestion des commentaires
+&  Les commentaires sont enregistrés avec référence à la tâche et à l’auteur.
+  Les nouvelles entrées rafraîchissent la liste sans recharger la page.
+
+& 2 \\
+\hline
+
+\multirow{2}{=}{En tant qu’utilisateur, je veux pouvoir mentionner un collègue dans un commentaire afin de l’impliquer directement ou de l’alerter sur un point précis.}
+& Ajouter la sélection automatique de mention (@) dans le champ de commentaire
+&  À partir du caractère “@”, un menu déroulant propose les noms des collaborateurs du projet.  & \multirow{3}{*}{3} \\ \cline{3-3}
+ & &Sélectionner un nom insère la mention formatée (ex. @Halim Choukani). & \\ \cline{3-3}
+ & &Le menu se ferme si on clique en dehors ou si l’on appuie sur Échap. & \\ \cline{2-4}
+
+& Envoyer une notification au collègue mentionné
+& 
+Le collègue reçoit une notification in-app et par email indiquant la mention.
+& 3 \\
+\hline
+%----------------------------------------------------------
+\multirow{2}{=}{En tant qu’utilisateur, je veux pouvoir poser des questions à une IA sur un projet afin d’obtenir des conseils ou des suggestions sur son exécution.}
+& Créer l’interface de chat IA 
+& 
+La zone de saisie permet d’envoyer des questions libres.  & \multirow{2}{*}{2} \\ \cline{3-3}
+ & &Les réponses de l’IA s’affichent avec une mise en forme lisible. & \\ \cline{2-4}
+
+
+&  Intégrer le service IA au back-end
+& Les questions sont routées vers une API d’IA 'cerebras cloud' et les réponses renvoyées.& \multirow{2}{*}{3} \\ \cline{3-3}
+ &&En cas d’erreur d’API, un message d’erreur générique s’affiche. & \\ \cline{3-3}
+ &&Les échanges IA/utilisateur sont stockés pour un historique consultable. & \\ \cline{2-4}
+
+
+\hline
+%----------------------------------------------------------
+\multirow{2}{=}{En tant que chef de projet, je veux que l’IA génère automatiquement une description pour chaque tâche afin de faciliter sa compréhension et sa gestion.}
+& Appeler l’IA pour pré-remplir la description lors de la création ou modification de tâche
+    
+&  
+Une icône apparaît sous le champ Description dans le formulaire de création ou de modification de tâche. & \multirow{3}{*}{2} \\ \cline{3-3}
+&&L’IA génère un texte descriptif en se basant sur le titre et le contexte du projet.& \\ \cline{3-3}
+&&L’utilisateur peut librement modifier la description générée. & \\ \cline{2-4}
+
+\hline
+
+
+%----------------------------------------------------------
+\multirow{2}{=}{En tant que chef de projet, je veux pouvoir sélectionner les critères d’optimisation (dépendances, ressources, collaborateurs) avant que l’IA ne lance la planification, afin de garder le contrôle stratégique sur les priorités du projet.}
+
+& Implémenter l’interface de sélection des critères d’optimisation 
+& 
+L’utilisateur peut cocher ou décocher les options : ressources, collaborateurs, ou les deux.& \multirow{3}{*}{2} \\ \cline{3-3}
+&&L’interface est claire et intuitive. & \\ \cline{2-4}
+
+& Intégrer un bouton qui ouvre le popup contenant cette interface
+& 
+Le bouton est visible uniquement pour le chef de projet.& \multirow{2}{*}{2} \\ \cline{3-3}
+&& Le clic sur le bouton ouvre correctement le popup. & \\ \cline{2-4}
+
+& Intégrer le bouton qui lance l’optimisation
+& Le clic déclenche correctement le processus d’optimisation.
+& 2 \\
+
+
+\hline
+
+%----------------------------------------------------------
+%\multirow{2}{=}{En tant que chef de projet, je veux que l’IA optimise la planification des tâches en assignant intelligemment les ressources nécessaires.}
+
+En tant que chef de projet, je veux que l’IA planifie automatiquement les tâches en optimisant le temps, l’utilisation des ressources et l’assignation des collaborateurs selon les critères choisis afin d’améliorer l’efficacité et la réussite du projet.
+& Implémenter la fonction qui analyse les données d'entrée du projet.
+& 
+Le système lit correctement la liste des tâches. & \multirow{3}{*}{2} \\ \cline{3-3}
+&& Les données sont validées avant toute tentative d’optimisation.  & \\ \cline{2-4}
+
+& Implémenter la fonctionnalité qui identifier les ressources des tâches.
+& Le système doit identifier les ressources nécessaires pour chaque tâche.
+& 3 \\
+\cline{2-4}
+
+& Implémenter la fonctionnalité qui assigne les ressources nécessaires de chaque tâche.
+&  Le système doit assigner les ressources nécessaires en prenant en considération la capacité maximale de chaque ressource.
+& 5 \\
+\cline{2-4}
+
+& Implémenter la fonctionnalité qui assigne les collaborateurs nécessaires à chaque tâche.
+&  Le système doit identifier les collaborateurs nécessaires de chaque tâche en utilisant le contexte de la tâche et la liste des compétences de chaque collaborateur. & \multirow{3}{*}{5} \\ \cline{3-3}
+ &&Le système doit assigner les collaborateurs nécessaires en tenant compte de la disponibilité de chaque collaborateur.  & \\ \cline{2-4}
+
+& Implémenter la fonctionnalité qui optimise la planification en utilisant l'assignation des ressources et l'assignation des collaborateurs.
+& Le système doit générer un planning optimal en réordonnant les tâches pour minimiser le makespan tout en respectant capacités des ressources et disponibilités des collaborateurs.
+& 13 \\
+\cline{2-4}
+
+
+
+
+
+& Implémenter l'interface qui affiche les étapes d'optimisation.
+& Une icône s'affiche lorsque une étape est complétée.
+& 5 \\
+\cline{2-4}
+& Implémenter un bouton qui affiche le résultat de l'optimisation.
+&  Lorsque on clique sur le bouton, le résultat de l'optimisation s'affiche avec une interface de comparaison.
+& 2 \\
+
+\hline
+
+\multirow{2}{=}{En tant que chef de projet, je veux accepter les changements d’optimisation après visualisation, afin de sauvegarder la planification optimisée.}
+
+& Implémenter une interface comparative affichant toutes les tâches modifiées
+& 
+ Affichage clair des anciennes et nouvelles informations pour chaque tâche.
+ Les tâches modifiées sont bien identifiées visuellement.
+
+& 2 \\
+\cline{2-4}
+& Intégrer un bouton « Enregistrer les changements »
+& 
+ Le bouton déclenche la sauvegarde de la planification optimisée.  & \multirow{3}{*}{3} \\ \cline{3-3}
+ && Accessible uniquement après visualisation des résultats. & \\\cline{2-4}
+
+& Implémenter la fonctionnalité de sauvegarde des données optimisées
+& 
+ Toutes les modifications sont enregistrées dans la base de données.  & \multirow{3}{*}{3} \\ \cline{3-3}
+ && Les données du projet sont mises à jour correctement. & 3 \\\cline{2-4}
+
+\hline
+
+
+%----------------------------------------------------------
+\multirow{2}{=}{En tant qu’utilisateur, je veux visualiser un diagramme de Gantt afin de mieux comprendre l’ordonnancement des tâches et leurs dépendances.}
+& Intégrer un composant Gantt dans l’interface projet
+&   Les tâches s’affichent sous forme de barres horizontales avec dates de début et de fin. & \multirow{3}{*}{3} \\ \cline{3-3}
+    && Les dépendances (flèches) sont tracées entre tâches liées. & 3 \\\cline{2-4}
+& Charger les données de tâches et de dépendances
+& 
+Les dépendances sont converties en liens visuels sur le Gantt.
+& 3 \\
+\hline
+
+\multirow{3}{=}{En tant que chef de projet, je veux pouvoir modifier les dates des tâches directement à partir du diagramme de Gantt afin de faciliter la planification manuelle.}
+&  Activer le drag-and-drop et l’étirement des barres de tâches
+&  Le glisser-déposer ou l’étirement latéral d’une barre met à jour visuellement sa date de début et/ou de fin. & \multirow{2}{*}{2} \\ \cline{3-3}
+  && Les contraintes de dépendance sont signalées en temps réel & \\\cline{2-4}
+
+& Enregistrer les nouvelles dates côté back-end 
+&   Les dates de début et de fin modifiées sont correctement sauvegardées en base de données. & \multirow{2}{*}{3} \\ \cline{3-3}
+&&  En cas d’échec de sauvegarde, le client reçoit un message d’erreur clair et la barre retourne à sa position initiale.  & \\\cline{2-4}
+\hline
+
+En tant que chef de projet, je veux pouvoir supprimer les relations entre les tâches directement à partir du diagramme de Gantt afin de faciliter l’élimination des dépendances inutiles.& Activer la suppression de dépendances dans l’UI Gantt
+&   Un double-clic sur une flèche de dépendance propose l’option Supprimer la dépendance. & \multirow{3}{*}{3} \\ \cline{3-3}
+&&  Une fenêtre de confirmation modal demande à l’utilisateur de valider la suppression. & \\ \cline{3-3}
+&&  La flèche disparaît immédiatement du diagramme une fois la suppression confirmée.&  \\ \cline{2-4}
+
+& Mettre à jour la suppression côté serveur
+&   L’appel API supprime la dépendance de la base de données. & \multirow{2}{*}{2} \\ \cline{3-3}
+&&    En cas d’erreur, la flèche est restaurée et un message indique l’échec.& \\  \cline{2-4}
+\hline
+\caption{Sprint Backlog de Sprint 4}
+\end{longtable}
+\setlength{\arrayrulewidth}{0.4pt} 

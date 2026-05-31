@@ -1,0 +1,134 @@
+\definecolor{headerbg}{HTML}{e5e6ff}
+\definecolor{sprints}{HTML}{ccceff}
+\renewcommand{\arraystretch}{1}
+\setlength{\arrayrulewidth}{1pt} 
+\begin{longtable}{|p{16cm}|c|}
+\hline
+
+\rowcolor{headerbg}
+\textbf{User Story} & \textbf{\rotatebox{90}{Priorité}} \\
+\hline
+\endfirsthead
+
+\endfoot
+
+\multicolumn{2}{|>{\columncolor{sprints}}c|}{SPRINT-1 : Gestion de l'Authentification}
+\\\hline
+
+En tant qu'utilisateur, je veux m'inscrire avec mon email et un mot de passe pour accéder à l'application.& 1
+\\\hline
+
+En tant qu'utilisateur, je veux recevoir un email de confirmation après mon inscription afin de vérifier mon email.&  3
+\\\hline
+
+En tant qu'utilisateur, je veux me connecter avec Google afin de faciliter l'accès.& 2
+\\\hline
+
+En tant qu'utilisateur, je veux me connecter avec GitHub afin de faciliter l'accès. &1
+\\\hline
+
+En tant qu'utilisateur, je veux activer la double authentification (2FA) afin de renforcer la sécurité de mon compte.&1\\\hline
+
+En tant qu'utilisateur, je veux voir une alerte en cas de tentative de connexion suspecte afin de pouvoir réagir rapidement et protéger mon compte.& 5 \\\hline
+
+En tant qu'utilisateur, je veux pouvoir réinitialiser mon mot de passe en cas d’oubli via un email sécurisé afin de retrouver l'accès à mon compte en toute sécurité.& 2 \\\hline
+
+En tant qu'utilisateur, je veux consulter mon profil afin de visualiser mes informations personnelles.& 5 \\\hline
+
+En tant qu'utilisateur, je veux gérer mon profil afin de modifier mes informations personnelles selon mes besoins.& 6 \\\hline
+
+En tant qu'utilisateur, je veux me déconnecter afin de sécuriser mon compte lorsqu'il n'est plus utilisé.& 1 \\\hline
+
+
+\multicolumn{2}{|>{\columncolor{sprints}}c|}{SPRINT-2 : Gestion de projet et des tâches}
+\\\hline
+
+En tant que chef de projet, je veux créer un projet afin de lancer et organiser le travail.& 1\\\hline
+
+En tant que chef de projet, je veux ajouter des collaborateurs d’un projet afin de constituer l’équipe.&  2\\\hline
+
+En tant que chef de projet, je veux retirer des collaborateurs d’un projet afin de gérer efficacement les membres du projet selon les besoins.& 4\\\hline
+
+En tant que chef de projet, je veux créer des tâches afin d'initier le projet.&1 \\\hline
+
+En tant que chef de projet, je veux modifier des tâches afin d’ajuster le travail.& 2 \\ \hline
+
+En tant que chef de projet, je veux supprimer des tâches afin de retirer celles qui ne sont plus nécessaires.& 3 \\ \hline
+
+En tant que chef de projet, je veux définir des tâches qui peuvent démarrer en parallèle afin de mieux planifier les tâches simultanées (Start-to-Start). & 4\\ \hline
+
+En tant que chef de projet, je veux définir une tâche précédente afin que la tâche actuelle ne démarre qu’après la fin d’une autre (Finish-to-Start).& 4 \\ \hline
+
+En tant que chef de projet, je veux définir des sous-tâches afin de mieux structurer le travail à accomplir dans une tâche principale.& 5 \\ \hline
+
+En tant que chef de projet, je veux évaluer les tâches sur une échelle de niveau de qualité afin d'améliorer les résultats.& 7 \\ \hline
+
+En tant qu'utilisateur, je veux voir une liste de toutes les tâches afin de suivre facilement leur progression.& 2 \\ \hline
+
+
+En tant que chef de projet, je veux assigner un utilisateur à une tâche afin de clarifier les responsabilités et assurer le suivi.& 3 \\ \hline
+
+
+En tant que chef de projet, je veux annuler l’assignation d’un utilisateur à une tâche afin de réattribuer la tâche ou ajuster l’organisation.& 5 \\ \hline
+
+En tant qu’utilisateur, je veux modifier le statut d’une tâche qui m’a été assignée afin de refléter son avancement. & 3 \\ \hline
+
+
+
+
+\multicolumn{2}{|>{\columncolor{sprints}}c|}{SPRINT-3 : Gestion de ressource}
+\\\hline
+
+En tant que chef de projet, je veux ajouter des ressources afin de disposer des moyens nécessaires pour mener à bien le projet. & 3 \\ \hline
+En tant qu'utilisateur, je veux voir une liste de toutes les ressources pour le projet afin d’avoir une vue d’ensemble des moyens disponibles. & 4 \\ \hline
+En tant que chef de projet, je veux modifier des ressources afin de mettre à jour les informations.& 4 \\ \hline
+En tant que chef de projet, je veux supprimer des ressources afin de retirer celles qui ne sont plus utiles au projet.& 5 \\ \hline
+En tant que chef de projet, je veux identifier les ressources nécessaires aux tâches afin d’optimiser l'utilisation des équipements.& 3 \\ \hline
+En tant que chef de projet, je veux modifier les ressources nécessaires aux tâches afin d’adapter les besoins du projet en fonction de son évolution.& 5 \\ \hline
+En tant que chef de projet, je veux supprimer une ressource nécessaire à une tâche afin d’ajuster les allocations.& 6 \\ \hline
+En tant que chef de projet, je veux assigner les ressources nécessaires aux tâches afin de garantir leur bonne réalisation.& 3 \\ \hline
+En tant que chef de projet, je veux modifier les ressources assignées aux tâches afin d’optimiser leur utilisation selon l’avancement du projet.& 5 \\ \hline
+En tant que chef de projet, je veux retirer les ressources assignées aux tâches afin de réallouer ou supprimer celles qui ne sont plus nécessaires.& 6 \\ \hline
+En tant qu'utilisateur, je veux consulter les ressources assignées aux tâches afin de comprendre les moyens alloués à chaque tâche.& 4 \\ \hline
+
+En tant qu'utilisateur, je veux visualiser un graphique des ressources assignées dans la page d'une tâche, afin d’identifier les surcharges.& 7 \\ \hline
+
+En tant qu'utilisateur, je veux ajouter une pièce jointe à la tâche qui m'a été créée ou assignée afin de fournir des informations ou documents complémentaires.& 4 \\ \hline
+En tant qu'utilisateur, je veux consulter les pièces jointes à la tâche qui m'a été créée ou assignée afin de pouvoir accéder aux documents nécessaires. & 5 \\ \hline
+En tant qu'utilisateur, je veux télécharger les pièces jointes à la tâche qui m'a été créée ou assignée afin d’accéder aux documents nécessaires pour accomplir la tâche.& 5 \\ \hline
+En tant qu'utilisateur, je veux retirer un ou plusieurs pièces jointes à la tâche qui m'a été créée ou assignée afin de supprimer des documents obsolètes ou incorrects.& 6 \\ \hline
+
+%-------------------------------------------------------------------
+
+\multicolumn{2}{|>{\columncolor{sprints}}c|}{SPRINT-4 : Intégration de l’IA et gestion d’espace collaboratif}
+\\\hline
+
+En tant qu’utilisateur, je veux pouvoir discuter avec les membres de mon projet via un chat intégré afin de faciliter la communication et la collaboration en interne.& 7 \\ \hline
+En tant qu’utilisateur, je veux pouvoir commenter une tâche afin de partager des informations, poser des questions ou faire un suivi clair avec mon équipe.& 3 \\ \hline
+En tant qu’utilisateur, je veux pouvoir mentionner un collègue dans un commentaire afin de l’impliquer directement ou de l’alerter sur un point précis.& 4 \\ \hline
+En tant qu’utilisateur, je veux pouvoir poser des questions à une IA sur un projet afin d’obtenir des conseils ou des suggestions sur son exécution.& 6 \\ \hline
+En tant que chef de projet, je veux que l’IA génère automatiquement une description pour chaque tâche afin de faciliter sa compréhension et sa gestion.& 5 \\ \hline
+En tant que chef de projet, je veux pouvoir sélectionner les critères d’optimisation (dépendances, ressources, collaborateurs) avant que l’IA ne lance la planification, afin de garder le contrôle stratégique sur les priorités du projet.& 4 \\ \hline
+En tant que chef de projet, je veux que l’IA planifie automatiquement les tâches en optimisant le temps, l’utilisation des ressources et l’assignation des collaborateurs selon les critères choisis afin d’améliorer l’efficacité et la réussite du projet.& 1 \\ \hline
+En tant que chef de projet, je veux accepter les changements d’optimisation après visualisation, afin de sauvegarder la planification optimisée.& 3 \\ \hline
+En tant qu’utilisateur, je veux visualiser un diagramme de Gantt afin de mieux comprendre l’ordonnancement des tâches et leurs dépendances.& 2 \\ \hline
+En tant que chef de projet, je veux pouvoir modifier les dates des tâches directement à partir du diagramme de Gantt afin de faciliter la planification manuelle.& 4 \\ \hline
+En tant que chef de projet, je veux pouvoir supprimer les relations entre les tâches directement à partir du diagramme de Gantt afin de faciliter l’élimination des dépendances inutiles.& 5 \\ \hline
+
+
+%--------------------------------------
+
+\multicolumn{2}{|>{\columncolor{sprints}}c|}{SPRINT-5 : Administration et Rapport}
+\\\hline
+
+En tant que chef de projet, je veux télécharger un fichier PDF qui possède les statistiques de mon projet afin de pouvoir analyser les résultats facilement. & 4 \\ \hline
+En tant qu'administrateur, je veux visualiser les statistiques de la plateforme sous forme de chartes afin de suivre et analyser les performances globales.& 7 \\ \hline
+En tant qu'administrateur, je veux consulter la liste des utilisateurs de la plateforme afin de gérer efficacement les comptes et les accès.& 5 \\ \hline
+En tant qu'administrateur, je veux bloquer un utilisateur dans la plateforme afin de restreindre l’accès en cas de comportement inapproprié ou de non-conformité.& 6 \\ \hline
+En tant qu'administrateur, je veux débloquer un utilisateur dans la plateforme afin de rétablir son accès lorsqu’il est à nouveau conforme aux règles.& 6 \\ \hline
+En tant qu'administrateur, je veux consulter la liste des projets dans la plateforme afin de superviser et assurer le bon déroulement des activités.& 5 \\ \hline
+
+
+\caption{Product Backlog}
+\end{longtable}
+\setlength{\arrayrulewidth}{0.4pt} 

@@ -1,0 +1,326 @@
+\chapter{ Sprint 3 : Gestion de ressources }
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+La réalisation de la gestion des ressources et des pièces jointes dans les tâches sera effectuée au sprint 3. Après la définition du sprint backlog des user stories prioritaires. La conception à travers les diagrammes de cas d’utilisation, de séquence, et de classes avec le dictionnaire des attributs; La gestion des ressources est le point central de tout cela, à travers les fonctionnalités : ajout, modification, suppression et assignation des ressources aux tâches, gestion des pièces jointes. Le suivi des tâches et de l’avancement à travers Jira. La validation finale avec les tests unitaires et d’API pour assurer la fiabilité des livrables pour un autre sprint.
+
+
+\section{Sprint Backlog}
+
+\input{sprint_backlog_3.tex}
+
+
+\newpage
+\section{Conception}
+\subsection{Diagramme de cas d’utilisation}
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1.2\linewidth, angle=90]{img/Sprint 3/CasUtilisation_Sprint3.pdf}
+    \caption{Diagramme de cas d'utilisation Sprint 3}
+    \label{fig:enter-label}
+\end{figure}
+
+
+
+
+\newpage
+\subsection{Description textuelle}
+
+\captionsetup[longtable]{justification=centering}
+\renewcommand{\arraystretch}{1}
+\setlength{\arrayrulewidth}{1pt} 
+\begin{longtable}{|p{4cm}|p{11cm}|}
+\hline
+\rowcolor{headerbg}
+\textbf{Élément} & \textbf{Description} \\
+\hline
+\textbf{Titre} & Gestion de ressources et pièces jointes \\
+\hline
+\textbf{Acteurs} & Utilisateur, Chef de projet \\
+\hline
+\textbf{Objectif} & Permettre à l’utilisateur ou au chef de projet d’interagir avec les ressources et les pièces jointes selon leurs rôles. \\
+\hline
+\textbf{Précondition} & L’utilisateur doit être authentifié via l’application. \\
+\hline
+\textbf{Postcondition} & Les actions sont exécutées et les données mises à jour dans le système. \\
+\hline
+\textbf{Scénario nominal} & 
+\setcounter{enumi}{0}
+\begin{enumerate}[start=1, label=\arabic*.]
+            \item  L’utilisateur ou le chef de projet s’authentifie via email/mot de passe ou via un service tiers (Google, GitHub).
+            \item  Une fois connecté: 
+            \begin{itemize}
+                \item [$\bullet$] L’utilisateur peut: 
+                \begin{itemize}
+                    \item [$\bullet$] Consulter les ressources disponibles.
+                    \item [$\bullet$] Consulter les pièces jointes d’une tâche assignée.
+                    \item [$\bullet$] Ajouter une pièce jointe à une tâche assignée.
+                    \item [$\bullet$] Supprimer une pièce jointe d’une tâche assignée.
+                    \item [$\bullet$] Télécharger une pièce jointe d’une tâche assignée.
+                \end{itemize}
+            \end{itemize}
+            \begin{itemize}
+                \item [$\bullet$] Le chef de projet peut: 
+                \begin{itemize}
+                    \item [$\bullet$] Gérer les ressources(Créer, Modifier, Supprimer).
+                    \item [$\bullet$] Assigner une ressource à une tâche.
+                    \item [$\bullet$] Identifier les ressources nécessaires aux tâches.
+                    \item [$\bullet$] Ajouter une pièce jointes aux tâches.
+                    \item [$\bullet$] Supprimer une pièce jointe.
+                    \item [$\bullet$] Télécharger une pièce jointe.
+                \end{itemize}
+            \end{itemize}
+        \end{enumerate} \\
+\hline
+\textbf{Scénario alternatif} & 
+
+\begin{enumerate}[start=1, label=\arabic*.]
+    \item Erreur de saisie lors de la création ou modification: Si un champ obligatoire est vide ou invalide le système affiche un message d’erreur.
+    
+    \item Action non autorisée: Si un utilisateur tente d’accéder à une fonction réservée au chef de projet, le système redirige l’utilisateur vers une page accessible.
+    
+    \item Échec d’opération: Si une action échoue, un message d’erreur est affiché.
+\end{enumerate}
+\hline
+\caption{Description textuelles de Cas d'utilisation: sprint 3}
+\end{longtable}
+\setlength{\arrayrulewidth}{0.4pt} 
+\subsection{Diagramme de séquence}
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/sequence_diagrams/sprint3_1.pdf}
+    \caption{Diagramme de séquence : Créer une ressource} 
+    \label{fig:enter-label}
+\end{figure}
+
+\subsection{Diagramme de classe}
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/class_diagrams/sprint3.pdf}
+    \caption{Diagramme de classe de sprint 3 }
+    \label{DiagremmmeClasseSprint3}
+\end{figure}
+
+\newpage{}
+
+\setlength{\arrayrulewidth}{1pt} 
+\begin{longtable}{|l|l|}
+\hline
+\rowcolor{headerbg}
+\textbf{Attribut} & \textbf{Description} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Attribut} & \textbf{Description} \\
+\hline
+\endhead
+
+
+\texttt{mesureUnitaire} & Unité de mesure (ex : kWh) \\ \hline
+\texttt{quantité} & Quantité de ressource temporaire \\ \hline
+\texttt{consommationTotale} & Quantité totale d’énergie consommée \\ \hline
+\texttt{consommationMaximale} & Limite maximale de consommation d’énergie \\ \hline
+\texttt{quantité} & Quantité totale disponible de matériel \\ \hline
+\caption{Extrait de dictionnaire des données de sprint 3}
+\end{longtable}
+\setlength{\arrayrulewidth}{0.4pt} 
+\section{Gestion de projet}
+Pour la gestion du projet de ce sprint, voici une capture de Jira indiquant les user story et leur assignant :
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 3/jira.png}
+    \caption{Capture JIRA Sprint 3 }
+    \label{}
+\end{figure}
+
+\newpage{}
+\section{Réalisation}
+
+
+\subsection{Gestion des ressources}
+
+\subsubsection{Ajout de ressources}
+Dans notre application, le chef de projet peut ajouter des ressources. Il y a trois types de ressources, Matériel, Temporaire et Énergétique.
+
+Cette page est accessible par tous les membres et seulement le chef de projet peut ajouter des ressources.
+La liste affiche les informations importantes des ressources, avec une barre de recherche et un filtre de type.
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 3/add_ress.jpeg}
+    \caption{Interface d’ajout de ressources par le chef de projet.}
+    \label{}
+\end{figure}
+
+\subsubsection{Affichage d’une ressource}
+Pour afficher toutes les informations d'une ressource, l'utilisateur peut double-cliquer sur la ressource ou cliquer sur l’icône œil à côté de chaque ressource.  
+Une boîte de dialogue va s’afficher avec tous les détails nécessaires.
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 3/view_ress.jpeg}
+    \caption{Interface de la vue d’une ressource.}
+    \label{}
+\end{figure}
+
+\subsubsection{Modification d’une ressource}
+Pour modifier une ressource, le chef de projet peut cliquer sur l’icône crayon à côté de la ressource. Une boîte de dialogue s’ouvre, permettant de changer les informations nécessaires et de sauvegarder les modifications.
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 3/edit_ress.jpeg}
+    \caption{Interface de modification d’une ressource.}
+    \label{}
+\end{figure}
+
+\subsubsection{Suppression d’une ressource}
+Pour supprimer une ressource, l’utilisateur peut cliquer sur l’icône poubelle. Une boîte de confirmation apparaît pour valider ou annuler la suppression afin d’éviter les suppressions accidentelles.
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 3/delete_ress.jpeg}
+    \caption{Interface de suppression d’une ressource.}
+    \label{}
+\end{figure} 
+
+\subsection{Assignation des ressources a une tâche}
+\subsubsection{Les ressources assignées}
+Pour assigner une ressource à une tâche spécifique, le chef de projet doit se rendre sur la page de la tâche, puis accéder à la section des ressources disponibles. Après cela, le bouton « Assigner » devient visible pour le chef de projet. Une boîte de dialogue s’ouvre : selon le type de ressource, les champs affichés varient.
+
+Pour une ressource énergétique, seul le champ de consommation est requis. 
+
+Pour une ressource temporaire, seul le champ de quantité est nécessaire.  
+
+Pour une ressource matérielle, il faut indiquer la quantité et la période.
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 3/assigner_ress.jpeg}
+    \caption{Interface d’assignation d’une ressource énergétique.}
+    \label{}
+\end{figure} 
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 3/assigner_mat_ress.jpeg}
+    \caption{Interface d’assignation d’une ressource matérielle.}
+    \label{}
+\end{figure} 
+
+
+
+\subsubsection{Modification ou suppression des ressources assignées}
+Cette interface présente les ressources actuellement assignées à une tâche spécifique du projet.
+Le chef de projet peut modifier les ressources via une fenêtre de dialogue accessible par une icône. Les changements sont enregistrés après sauvegarde, sauf en cas d’erreur, comme une quantité insuffisante.
+Pour dissocier une ressource d'une tâche, il faut cliquer sur l’icône de dissociation (corbeille) puis confirmer l’action.
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 3/eddit_assigned_ress.jpeg}
+    \caption{Modification d'une ressource assignée à une tâche}
+    \label{}
+\end{figure}
+
+\subsubsection{Allocation énergétique - barre chart}
+Cette section permet de visualiser l’allocation des ressources énergétiques associées à une tâche sous forme de graphique à barres. 
+
+Les barres représentent visuellement la partie assignée, le total disponible et la limite maximale pour chaque ressource. Cette représentation facilite le suivi de la consommation énergétique. Par exemple, dans le cas du Gas-oil pour engins, 50 litres sont assignés, soit 10\% de la capacité totale de 500 litres. Il reste donc 240 litres disponibles, ce qui représente 48\% de la quantité totale.
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 3/ress_bar_chartt.jpeg}
+    \caption{Interface d’allocation des ressources énergétiques par tâche.}
+    \label{}
+\end{figure}
+
+
+\subsection{Chronologie matérielle - Gantt}
+La fonctionnalité de chronologie matérielle permet de visualiser sous forme de diagramme de Gantt. La répartition dans le temps des ressources matérielles affectées à une tâche spécifique.
+
+Cette vue détaillée est particulièrement utile pour analyser l'utilisation du matériel, l'utilisateur peut choisir d'afficher la chronologie selon trois niveaux de granularité : jour, semaine ou mois. Cette flexibilité permet d’adapter l’affichage en fonction de la durée et de la complexité de la tâche sélectionnée.
+
+Chaque ligne du diagramme représente une ressource matérielle utilisée dans cette tâche avec une barre horizontale indiquant sa période d'affectation. En survolant cette barre, une info-bulle s'affiche contenant les informations suivantes : Nom de la ressource, Catégorie, Quantité utilisée, Coût et Période d'utilisation.
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 3/ress_gantt.jpeg}
+    \caption{Interface de la chronologie matérielle - Gantt.}
+    \label{}
+\end{figure}
+
+\subsection{Identification des ressources nécessaires}
+Le chef de projet peut aussi identifier les ressources sans assignation réelle, comme des notes à assigner plus tard. Une section simple dans la page d'une tâche permet d'indiquer les ressources nécessaires à cette tâche. %Le chef de projet peut ajouter, modifier ou supprimer ces ressources nécessaires de manière simple et efficace.
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 3/necessary_ress.jpeg}
+    \caption{Interface d’identification des ressources nécessaires}
+    \label{}
+\end{figure}
+
+
+\subsection{Interface d’attachement de fichiers}
+
+Cette interface permet au chef de projet d’ajouter des fichiers attachés à une tâche spécifique.
+Le chef de projet clique sur le bouton “Attacher un fichier” pour ouvrir un sélecteur de fichiers local, puis l’interface affiche un aperçu des fichiers choisis avant validation.
+
+Une fois le fichier validé, un message de confirmation s'affiche en bas de l’écran : "Chargement réussi", indiquant que le fichier a bien été transféré et stocké côté serveur. Cette étape assure au chef de projet que l’opération a été menée à bien.
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 3/attachement_ui2.jpeg}
+    \caption{Interface d’attachement — sélection de fichiers}
+    \label{fig:attachement_ui1}
+\end{figure}
+
+Le chef de projet dispose d’icônes simples et intuitives pour télécharger ou supprimer un fichier attaché (icône de téléchargement et icône de corbeille). Cette approche permet une gestion rapide et efficace des fichiers liés aux tâches.
+
+Tous les utilisateurs, quant à eux, peuvent visualiser les fichiers joints de manière simple et claire via un aperçu intégré ou une ouverture en fenêtre modale. En permettant à chacun d’accéder rapidement aux documents liés sans passer par des téléchargements inutiles.
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 3/attachement_ui1.jpeg}
+    \caption{Interface de pièces jointes}
+    \label{fig:attachement_ui2}
+\end{figure}
+
+
+\section{Test unitaire}
+\subsection* {Tests des méthodes de Ressource}
+\textbf{Objectif :} Tester les fonctionnalités de la création de la ressource et l'affectation à une tâche.
+
+\subsubsection{Création d'une ressource (Matériel) :}
+Dans ce test, quand on fournit toutes les données de la ressource, on vérifie que la création fonctionne correctement.Si tout se déroule comme prévu, l'API doit répondre avec un statut 200 OK.
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 3/testAddResourceMaterial_Success.png}
+    \caption{La méthode de teste testAddResourceMaterialSuccess }
+    \label{}
+\end{figure}
+\textbf{Résultat du test :}\\
+Après avoir exécuté le test de la création du nouveau ressource matérielle, on a eu ce résultat :
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.9\linewidth]{img/Sprint 3/resultatTest1.png}
+    \caption{Résultat de teste testAddResourceMaterialSuccess }
+    \label{}
+\end{figure}
+\subsubsection{Affectation d'une ressource à une tâche:}
+Dans ce test, quand on ajoute une ressource et l'affecte à une tâche spécifique, on vérifie que l'affectation fonctionne correctement.Si tout se déroule comme prévu, l'API doit répondre avec un statut 200 OK.
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Sprint 3/testAssignResourceToTask_Success.png}
+    \caption{La méthode de teste d'Affectation }
+    \label{}
+\end{figure}
+\textbf{Résultat du test :}\\
+Après avoir exécuté le test de l'assignation de la ressource matérielle à une tâche, on a eu ce résultat:
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.9\linewidth]{img/Sprint 3/resultatTest2.png}
+    \caption{Résultat de teste d'Affectation }
+    \label{}
+\end{figure}
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+Le Sprint 3 a contribué à la gestion des tâches grâce à l’ajout de la possibilité d’associer des ressources et des pièces jointes. L’amélioration apportée facilite la coopération dans l’équipe, donne plus d’organisation dans les informations se rapportant aux tâches, et contribue de fait à la mise en œuvre plus fluide et structurée des projets.

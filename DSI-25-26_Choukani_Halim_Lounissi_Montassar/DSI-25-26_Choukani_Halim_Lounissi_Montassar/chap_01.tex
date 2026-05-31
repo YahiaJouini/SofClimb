@@ -1,0 +1,248 @@
+
+\chapter{Présentation du cadre du projet  }
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+Dans le présent chapitre, est posé le cadre général du projet. Nous allons dans un premier temps décrire l’entreprise chargée de porter cette initiative ainsi que ses domaines d’activités avant d’aborder l’objet même du projet et son cahier des charges. L’objectif est de donner une vue d’ensemble de son environnement, de ses besoins et des principales fonctionnalités qui orienteront la suite de notre travail.
+
+\section{Présentation de l’entreprise }
+Turing Academy est un institut privé tunisien reconnu par l'État délivrant des diplômes BTS accrédités en informatique. Les programmes, examens, stages et la délivrance des diplômes sont entièrement contrôlés par l'État tunisien.
+
+\section{Les domaines d’activités }
+Turing Academy se concentre sur la formation supérieure en informatique, avec des programmes structurés :
+\begin{itemize}
+    \item[$\bullet$] \textbf{Formation diplômante en informatique}:
+    \begin{itemize}
+        \item[$\bullet$] BTS en Développement Web
+        \item[$\bullet$] BTS en Informatique de Gestion
+    \end{itemize}
+    \item[$\bullet$] \textbf{Mobilité académique internationale}:
+    La Turing Academy donne à ses diplômés l’opportunité de poursuivre leurs études à l’étranger notamment à la German International University (GIU Berlin) en Allemagne où, ils peuvent obtenir jusqu’à 120 crédits européens ECTS et ainsi obtenir un Bachelor of Science en Media engineering and Technology en 3 semestres.
+    \item [$\bullet$] \textbf{Accompagnement administratif et logistique}:\\
+    Turing Academy propose un soutien personnalisé pour :
+    \begin{itemize}
+        \item[$\bullet$] Les démarches d’admission
+        \item[$\bullet$] La recherche de logement
+        \item[$\bullet$] L'installation en Tunisie et en Allemagne pour les étudiants internationaux
+    \end{itemize}
+\end{itemize}
+
+\section{Présentation du projet }
+Au sein de l’établissement Turing Academy, notre projet de fin d’études s’inscrit dans une démarche orientée vers deux objectifs de recherche principaux : 
+\begin{itemize}
+    \item[$\bullet$] Améliorer la gestion des projets collaboratifs.
+    \item[$\bullet$] Automatiser l’affectation des ressources et collaborateurs.
+\end{itemize}
+
+Pour ce faire, nous visons le développement d’une application web, dédiée à la planification, à l’assignation et au suivi des tâches des équipes projet, intégrant un moteur d’optimisation pouvant analyser les compétences, le temps de travail et les disponibilités des collaborateurs et s’agissant des besoins des missions et celui des ressources à mobiliser afin de faire des propositions d’affectation cohérentes, efficaces et prenant en compte les contraintes de l’établissement.
+
+L’application devrait ainsi transformer le mode de gouvernance des chefs de projet en réduisant les délais de l’affectation des charges de travail, améliorant la distribution du travail et contribuant à l’accroissement de la performance collective.
+\section{ Cahier des charges }
+\subsection{Contexte du Projet}
+L’ambition de l’application de gestion de projet est de concevoir une solution collaborative et intelligente permettant aux équipes de mieux organiser et de mieux suivre leur projet. Elle dispose de fonctionnalités parfaitement adaptées aux approches classiques de gestion de projet tout en tirant parti des potentialités de l’intelligence artificielle pour mieux gérer la planification et la répartition des ressources.
+
+\subsection{Objectifs}
+Le projet proposé a pour but de réunir toutes les fonctionnalités existantes pour la gestion de projets et d’y adjoindre une solution d’IA afin d’optimiser la planification des tâches sous contraintes, en tenant compte des ressources disponibles. Cela conduit à une automatisation de la tâche de gestion de projet tout en proportionnant une vue d’ensemble précise et efficiente de l’avancement des tâches et de l’utilisation des ressources. Ce choix technique novateur répond à deux objectifs : faciliter la prise de décision et améliorer la performance des équipes en aidant à optimiser les processus de planification.
+
+\subsection{Public cible}
+
+\begin{itemize}
+    \item[$\bullet$] \textbf{Chef de Projet} : Un utilisateur qui a des droits supplémentaires pour créer et gérer des projets, assigner des tâches aux membres de l'équipe, suivre l'avancement des projets, et valider ou rejeter les tâches. Le chef de projet est responsable de l'organisation du travail de l'équipe.
+    
+    \item[$\bullet$] \textbf{Collaborateurs} : Un membre de l'équipe qui travaille sur des tâches spécifiques au sein des projets, reçoit des notifications et des affectations de tâches, et peut commenter et suivre l'état des tâches.
+    \item[$\bullet$] \textbf{Administrateur} : Un utilisateur avec des droits d'administration sur l'ensemble de l'application. L'administrateur peut créer, modifier ou supprimer des comptes utilisateurs, gérer les autorisations, et assurer la sécurité de la plateforme.
+    
+\end{itemize}
+
+\subsection{Besoins Fonctionnels}
+
+\subsubsection{Gestion des Tâches :} 
+
+Permettre la création, la modification, et la suppression de tâches, avec la possibilité d'ajouter des dépendances entre elles pour structurer efficacement le flux de travail.
+
+Les types de dépendances pris en charge incluent :
+\begin{itemize}
+    \item[$\bullet$] \textbf{Fin à Début (Finish-to-Start) }
+
+% \footnote{\href{https://www.reussirsesprojets.com/dependances-taches-projet/} }
+Il s’agit de la dépendance la plus courante, où la tâche de gauche doit être terminée avant de pouvoir commencer celle de droite. Ces tâches s’enchaînent généralement en cascade et se traitent les unes à la suite des autres \cite{tasksdependencies}. 
+
+   
+    \item[$\bullet$] \textbf{ Début à Début (Start-to-Start) :} La tâche Y ne peut démarrer que si la tâche X est elle-même débutée (mais pas forcément terminée). Dès que la tâche X est lancée, la tâche Y peut débuter à n’importe quel moment. \cite{tasksdependencies}
+     \item[$\bullet$] \textbf{Sous-tâches (Sub-Tasks) :}  
+    Permet de décomposer une tâche principale en plusieurs sous-tâches pour affiner la planification, l’estimation des durées et l’affectation des ressources.  
+    
+\end{itemize}
+
+
+\subsubsection{Optimisation de la planification :}  
+Utiliser l’intelligence artificielle pour optimiser la planification des tâches en fonction de la disponibilité des collaborateurs et des ressources, tout en respectant les dépendances entre les tâches.
+
+
+\subsubsection{Gestion des Ressources :} 
+Assurer une gestion efficace des ressources disponibles et attribuer automatiquement les tâches en fonction de la charge de travail et des compétences des ressources.
+
+\subsubsection{Tableaux de Bord et Suivi : }Offrir des dashboards partagés pour suivre la progression des tâches, visualiser les dépendances et les échéances, et permettre aux managers d'avoir une vue d'ensemble de l'état du projet.
+
+\subsubsection{Collaboration et Communication :} Intégrer des fonctionnalités de collaboration comme des commentaires, mentions, messagerie instantanée et notifications pour faciliter la communication entre les membres du projet.
+
+\subsubsection{Rapports et Analyses :} Générer des rapports personnalisés pour l’analyse de l'avancement des projets.
+
+\subsection{Besoins Non Fonctionnels}
+
+\subsubsection{Performance : }
+Le système doit être capable de gérer un grand nombre de tâches et de ressources sans affecter la réactivité de l’application, notamment lors de l’optimisation de la planification des tâches avec l’IA.
+
+\subsubsection{Sécurité : }
+Les données des projets et des utilisateurs doivent être protégées par des mécanismes de sécurité robustes, incluant le cryptage des données sensibles, l’authentification des utilisateurs et la gestion des rôles et permissions.
+
+\subsubsection{Usabilité :}
+L'interface utilisateur doit être simple, intuitive et facile à prendre en main, permettant à des utilisateurs non-techniques de l'utiliser efficacement sans une formation approfondie.
+
+\subsubsection{Maintenabilité :  }
+Le code doit être bien structuré, documenté et facile à maintenir et à faire évoluer dans le temps, pour intégrer de nouvelles fonctionnalités ou corriger des bugs.
+
+\subsection{Maquettes}
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Maquettes/inscription.png}
+    \caption{Maquette de l’interface de l'inscription}
+    \label{fig:enter-label}
+\end{figure}
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.9\linewidth]{img/Maquettes/profile.png}
+    \caption{Maquette de l’interface de page profil}
+    \label{fig:enter-label}
+\end{figure}
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.9\linewidth]{img/Maquettes/changeProfile.png}
+    \caption{Maquette de l’interface de modification de profil}
+    \label{fig:enter-label}
+\end{figure}
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.9\linewidth]{img/Maquettes/timeline.png}
+    \caption{Maquette de l’interface du projet}
+    \label{fig:enter-label}
+\end{figure}
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.9\linewidth]{img/Maquettes/taskPage.png}
+    \caption{Maquette de l’interface du tâche}
+    \label{fig:enter-label}
+\end{figure}
+\newpage{}
+
+\subsection{technologies à utiliser}
+Le choix des technologies logicielles s’appuie sur la modularité et la facilité de maintenance, tout en garantissant des performances optimales et une intégration fluide entre les couches.
+
+
+\definecolor{headerbg}{HTML}{e5e6ff}
+\captionsetup[longtable]{justification=centering}
+\setlength{\arrayrulewidth}{1pt} 
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4cm}|>{\raggedright\arraybackslash}p{12cm}|}
+\hline
+\rowcolor{headerbg}
+\textbf{Partie} & \textbf{Technologies à utiliser} \\
+\hline
+
+Front-End & React.js, Tailwind CSS \\
+\hline
+Back-End & Spring Boot \\
+\hline
+Intelligence Artificielle & Python, FastAPI, OR-Tools (CP-SAT), Sentence-Transformers \\
+\hline
+Base de Données & MongoDB \\
+\hline
+
+\caption{Technologies à utiliser}
+\end{longtable}
+\setlength{\arrayrulewidth}{0.4pt} 
+
+% \subsubsection{\textbf{Front-End :}} 
+
+        
+% \begin{figure}[H]
+% \begin{minipage}[t]{0.30\textwidth}
+%     \centering
+%     \vspace{0.5em} % Ajustement vertical fin
+%     \includegraphics[width=0.9\linewidth, height=4cm, keepaspectratio]{img/react.png}
+%     \caption{ReactJs framework}
+%     \label{fig:tech-stack}
+% \end{minipage}
+% \hfill
+% \begin{minipage}[t]{0.70\textwidth}  
+%     \begin{itemize}
+%         \item[$\bullet$] \textbf{Framework} : React.js, ses hooks et sa riche écosystème de bibliothèques.  
+%         \item[$\bullet$] \textbf{Styling} : Tailwind CSS pour une approche utilitaire facilitant la création de composants (components) réutilisables.
+%         \item[$\bullet$] \textbf{Build} : Vite pour un bundling rapide et une optimisation des ressources en production.
+%     \end{itemize}
+% \end{minipage}
+% \end{figure}
+
+% \subsubsection{ \textbf{Back-End :}} 
+% \begin{figure}[H]
+% \begin{minipage}[t]{0.30\textwidth}
+%     \centering
+%     \vspace{0.5em} % Ajustement vertical fin
+%     \includegraphics[width=0.9\linewidth, height=4cm, keepaspectratio]{img/spring-boot.png}
+%     \caption{Spring Boot framework}
+%     \label{fig:tech-stack}
+% \end{minipage}
+% \hfill
+% \begin{minipage}[t]{0.70\textwidth}  
+%     \begin{itemize}
+%         \item[$\bullet$] \textbf{Framework} : Spring Boot pour son démarrage rapide, son injection de dépendances et sa robustesse en production.
+%         \item[$\bullet$] \textbf{API} : RESTful avec Swagger/OpenAPI pour la documentation automatique.  
+%         \item[$\bullet$] \textbf{temps réel} : WebSockets via Spring WebSocket ou STOMP pour la gestion des mises à jour en temps réel (notifications, états de tâches, etc.).  
+%         \item[$\bullet$] \textbf{Sécurité} : Spring Security avec OAuth2 / JWT pour l’authentification et la gestion des autorisations.
+%     \end{itemize}
+% \end{minipage}
+% \end{figure}
+
+% \subsubsection{  \textbf{Intelligence Artificielle \& Machine Learning: }} 
+
+% \begin{figure}[H]
+% \begin{minipage}[t]{0.30\textwidth}
+%     \centering
+%     \vspace{0.5em} % Ajustement vertical fin
+%     \includegraphics[width=0.9\linewidth, height=4cm, keepaspectratio]{img/07zc8JF7Dz6mjyCXq.jpg}
+%     \caption{FastAPI framework}
+%     \label{fig:tech-stack}
+% \end{minipage}
+% \hfill
+% \begin{minipage}[t]{0.70\textwidth}  
+%     \begin{itemize}
+%         \item[$\bullet$] Python + FastAPI (ASGI/Uvicorn)  
+%         \item[$\bullet$] Pydantic pour la validation JSON  
+%         \item[$\bullet$] OR-Tools CP-SAT
+%         \item[$\bullet$] Sentence-Transformers (all-MiniLM-L6-v2)
+%     \end{itemize}
+% \end{minipage}
+% \end{figure}
+
+% \subsubsection{ \textbf{Base de Données :} } 
+
+% \begin{figure}[H]
+% \begin{minipage}[t]{0.30\textwidth}
+%     \centering
+%     \vspace{0.5em} % Ajustement vertical fin
+%     \includegraphics[width=0.9\linewidth, height=4cm, keepaspectratio]{img/mongodb_thumbnail.png}
+%     \caption{MongoDB Database}
+%     \label{fig:tech-stack}
+% \end{minipage}
+% \hfill
+% \begin{minipage}[t]{0.70\textwidth}  
+%     \begin{itemize}
+%         \item[$\bullet$] MongoDB pour une gestion flexible des documents JSON, adaptée aux schémas évolutifs des projets et des ressources.
+%     \end{itemize}
+% \end{minipage}
+% \end{figure}
+
+
+
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+En conclusion, ce chapitre a permis de définir le contexte organisationnel, les acteurs impliqués et les objectifs fonctionnels et non fonctionnels de l’application. Nous avons également exposé les technologies retenues pour assurer à la fois performance, sécurité et maintenabilité. Forts de cette base, nous pouvons désormais entrer dans le détail de la conception et du développement de chaque composant du système.

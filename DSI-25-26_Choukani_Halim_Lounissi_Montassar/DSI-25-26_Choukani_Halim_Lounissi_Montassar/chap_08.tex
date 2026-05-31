@@ -1,0 +1,193 @@
+\chapter{ Sprint 5: Administration et rapport}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+Le Sprint 5 est une étape cruciale de notre projet qui concerne l’administration de la plateforme et la création de rapports complets. Nous avons introduit de nouvelles fonctionnalités pour permettre aux administrateurs et aux chefs de projet d’avoir plus d’informations analytiques, créer des rapports au format PDF et CSV et surveiller les projets et les utilisateurs en totalité. L’interface de l’administrateur s’est complétée par des statistiques visuelles pour assurer une vue d’ensemble en temps réel de l’activité de l’application. Ces améliorations facilitent la bonne gestion de l’activité et la prise de décision chez chaque partie.
+\section{Sprint Backlog}
+
+\input{sprint_backlog_5.tex}
+
+
+\newpage
+\section{Conception}
+\subsection{Diagramme de cas d’utilisation}
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/cas5.pdf}
+    \caption{Diagramme de cas d'utilisation de sprint 5} 
+    \label{fig:enter-label}
+\end{figure}
+\newpage{}
+
+\renewcommand{\arraystretch}{1}
+\setlength{\extrarowheight}{0pt}
+
+\setlist[itemize]{nosep, left=0pt}
+\setlist[enumerate]{nosep, left=0pt}
+
+\captionsetup[longtable]{justification=centering}
+\setlength{\arrayrulewidth}{1pt} 
+\begin{longtable}{|p{4cm}|p{11cm}|}
+\hline
+\rowcolor{headerbg}
+\textbf{Élément} & \textbf{Description} \\
+\hline
+\textbf{Titre} & Administration et rapport \\
+\hline
+\textbf{Acteurs} & Chef de projet, Administrateur \\
+\hline
+\textbf{Objectif} & Permettre aux acteurs autorisés de consulter, générer et télécharger des rapports PDF et des exports CSV (statistiques du projet, listes d’utilisateurs, liste des projets, chartes d’analyses) selon leur rôle. \\
+\hline
+\textbf{Précondition} & 
+\begin{itemize}[leftmargin=*]
+  \item[$\bullet$] L’acteur est connecté.
+  \item[$\bullet$] Il dispose du rôle Chef de projet (pour les statistiques de son projet) ou Administrateur (pour l’ensemble de la plateforme).
+\end{itemize} \\
+\hline
+\textbf{Postcondition} & 
+\begin{itemize}[leftmargin=*]
+  \item[$\bullet$] Le ou les fichiers PDF/CSV demandés sont générés et téléchargés par l’acteur.
+  \item[$\bullet$] Les opérations d’export sont loggées.
+\end{itemize} \\
+\hline
+\textbf{Scénario nominal} & 
+\begin{enumerate}[start=1, label=\arabic*.]
+  \item L’acteur se connecte à la plateforme.
+  \item Le système détecte son rôle et propose les options appropriées :
+    \begin{itemize}[leftmargin=*]
+      \item[$\bullet$] \textbf{Chef de projet} :
+        \begin{itemize}[leftmargin=*]
+          \item Sélection du projet concerné.
+          \item Option « Exporter PDF ».
+          \item Génération du PDF et téléchargement.
+        \end{itemize}
+      \item[$\bullet$] \textbf{Administrateur} :
+        \begin{itemize}[leftmargin=*]
+          \item Accès aux statistiques globales de la plateforme.
+          \item Consultation de la liste de tous les projets et de tous les utilisateurs.
+          \item Actions de blocage/déblocage d’un utilisateur.
+          \item Options « Télécharger liste des utilisateurs », « Télécharger liste des projets » et « Télécharger chartes d’analyses ».
+          \item Génération des CSV et téléchargement.
+        \end{itemize}
+    \end{itemize}
+  \item Il ferme ensuite la session.
+\end{enumerate} \\
+\hline
+\caption{Description textuelles de Cas d'utilisation: sprint 5}
+\end{longtable}
+\setlength{\arrayrulewidth}{0.4pt} 
+
+
+\subsection{Diagramme de classe}
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.25 \linewidth]{img/class_diagrams/sprint5.pdf}
+    \caption{Diagramme de classe de sprint 5}
+    \label{DiagremmmeClasseSprint3}
+\end{figure}
+
+\section{Gestion de projet}
+Pour la gestion du projet de ce sprint, voici une capture de Jira indiquant les user story et leur assignant :
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.9\linewidth]{img/Sprint 5/gp.png}
+    \caption{Capture Jira de Sprint 5} 
+    \label{fig:enter-label}
+\end{figure}
+\section{Réalisation}
+
+\subsection{Exportation du rapport de projet}
+Dans la page de projet, le chef de projet peut exporter facilement le rapport du projet. Comme illustré dans la figure ci-dessous, l'application génère rapidement un rapport contenant toutes les informations essentielles. Le rapport est produit au format PDF.
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1 \linewidth]{img/pdf.pdf}
+    \caption{Aperçu du rapport de projet généré en PDF}
+    \label{dbAdminaa}
+\end{figure}
+
+
+\subsection{Tableau de bord de l’administrateur (Dashboard) }
+Dans notre application, le tableau de bord de l’administrateur permet de gérer l’application et de visualiser l’ensemble des statistiques.
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1 \linewidth]{img/Sprint 5/admindashboard.png}
+    \caption{ Interface du tableau de bord de l’Admin. }
+    \label{dbAdmin}
+\end{figure}
+\subsection{Interface de liste des utilisateurs}
+Dans la section "Utilisateurs", une liste de tous les utilisateurs est affichée, accompagnée d’une barre de recherche et d’un bouton permettant d’exporter la liste au format CSV.
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1 \linewidth]{img/admin_users.png}
+    \caption{ Interface de liste des utilisateurs }
+    \label{dbAdminuser}
+\end{figure}
+
+\subsection{Interface de liste des projets}
+
+Dans la section "Projets", une liste de tous les projets est affichée, accompagnée d’une barre de recherche et d’un bouton permettant d’exporter la liste au format CSV.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{img/admin_projet.png}
+  \caption{Interface de liste des projets}
+  \label{fig:admin_projets}
+\end{figure}
+
+\subsection{Partie Analytiques}
+
+\subsubsection{Indicateurs Clés de Performance (KPI)}
+
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\arrayrulewidth}{1pt} 
+\begin{longtable}{|P{2.8cm}|P{4cm}|P{5.3cm}|P{3cm}|}
+\hline
+\rowcolor[HTML]{E7E6E6} 
+\textbf{KPI} & \textbf{Description} & \textbf{Formule} & \textbf{Type de charte} \\ \hline
+\endfirsthead
+
+\hline
+\rowcolor[HTML]{E7E6E6} 
+\textbf{KPI} & \textbf{Description} & \textbf{Formule} & \textbf{Type de charte} \\ \hline
+\endhead
+
+Croissance des Utilisateurs & Nombre de nouveaux utilisateurs par rapport au nombre total d'utilisateurs & \(\frac{\text{NB nouveaux utilisateurs ce mois}}{\text{NB total d'utilisateurs}}*100 \) & Carte/indicateur \\ \hline
+Projets Actifs & Nombre total de projets actifs & Nombre total de projets actifs & Carte/indicateur \\ \hline
+Tâches Terminées & Nombre de tâches terminées & Nombre de tâches terminées & Carte/indicateur \\ \hline
+Moyenne des Tâches terminées par Jour & Nombre moyen de tâches terminées par jour & \(\frac{\text{Nombre total de tâches terminées}}{\text{Nombre de jours}}\) & Carte/indicateur \\ \hline
+Budget Moyen par Tâche & Budget moyen par tâche & \(\frac{\text{Budget total des tâche}}{\text{NB total tâches}}\) & Carte/indicateur \\ \hline
+Répartition Statuts Tâches & Statut actuel des tâches & \(\frac{\text{NB tâches par statut}}{\text{NB total tâches}}\) & Diagramme en anneau \\ \hline
+Répartition Statuts Projets & Statut actuel des projets & \(\frac{\text{NB projets par statut}}{\text{NB total projets}}\) & Diagramme en anneau \\ \hline
+\caption{Tableau des KPI du Tableau de Bord Admin}
+\end{longtable}
+\setlength{\arrayrulewidth}{0.4pt} 
+\subsubsection {Interface d’Analyse}
+
+Dans la section "Analytiques", les statistiques de l’application sont présentées sous forme de graphiques illustrant :
+\begin{itemize}[leftmargin=*]
+  \item[$\bullet$] La répartition des tâches et des projets par statut.
+  \item[$\bullet$] Les performances des collaborateurs.
+  \item[$\bullet$] Des indicateurs chiffrés rapides (moyenne de durée d’une tâche en jours, nombre de tâches en retard, budget moyen par tâche, etc.).
+\end{itemize}
+L’administrateur dispose également de filtres temporels et peut exporter exporter les chartes.
+ 
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1 \linewidth]{img/Sprint 5/charts.png}
+    \caption{ Réalisation : Interface des analytiques }
+    \label{dbAdmin}
+\end{figure}
+\section{Test multi-navigateur}
+On a effectué, par ce sprint, un test multinavigateur pour vérifier l'adaptabilité de l'affichage des interfaces aux plusieurs types d'écran:
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1 \linewidth]{img/Sprint 5/multinav.png}
+    \caption{ Réalisation : Test multi-navigateur }
+    \label{dbAdmin}
+\end{figure}
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+En conclusion, ce sprint se concentre sur l'administration de la plateforme, la génération des rapports et l'affichage des statistiques globales de l'application. Les objectifs prévus dans le Sprint Backlog ont bien été atteints puisqu’un tableau de bord administrateur a été mis en place permettant d’avoir une vue centrale des utilisateurs, des projets et des KPI dans des graphiques interactifs.

@@ -1,0 +1,284 @@
+\chapter{ Sprint 4 : Intégration de l'IA et gestion d'espace collaboratif}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+Le Sprint 4 se concentre sur l’intégration de l’intelligence artificielle et la mise en place d’un espace collaboratif pour améliorer la planification et la communication. Nous commençons par présenter le backlog spécifique de ce sprint, puis détaillons la conception à travers des diagrammes de cas d’utilisation, de séquence et de classe. Ensuite, nous illustrons l’enchaînement des phases CRISP-DM appliquées à notre micro-service d’optimisation par IA. La partie réalisation fait la part belle aux fonctionnalités de discussion en temps réel, à l’optimisation automatique du planning, au diagramme de Gantt interactif, à la génération automatique de descriptions de tâches et à l’interface de chat avec l’IA. Enfin, nous validons ces fonctionnalités par une série de tests.
+
+% Le Sprint 4 se concentre sur l'optimisation de la planification du projet en utilisant l'intelligence artificielle et il met également l'accent sur la communication entre les membres du projet pour améliorer la collaboration du projet.
+
+\section{Sprint Backlog}
+\input{sprint_backlog_4.tex}
+
+\section{Conception}
+\subsection{Diagramme de cas d’utilisation}
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1.2\linewidth, angle=90]{img/usecase4.pdf}
+    \caption{Diagramme de cas d'utilisation de Sprint 4}
+    \label{fig:enter-label}
+\end{figure}
+\newpage{}
+\subsection{Description textuelle}
+
+\captionsetup[longtable]{justification=centering}
+\setlength{\arrayrulewidth}{1pt} 
+\begin{longtable}{|p{4cm}|p{11cm}|}
+\hline
+\rowcolor{headerbg}
+\textbf{Élément} & \textbf{Description} \\
+\hline
+\textbf{Titre} & Intégration de l’IA et gestion d’un espace collaboratif \\
+\hline
+\textbf{Acteurs} & Utilisateur, Chef de projet \\
+\hline
+\textbf{Objectif} & Fournir un espace collaboratif de gestion de projet combinant fonctionnalités classiques et assistance par intelligence artificielle pour automatiser la rédaction et optimiser la planification des tâches. \\
+\hline
+\textbf{Précondition} & 
+ L’acteur (utilisateur ou chef de projet) est authentifié.
+ \\
+\hline
+\textbf{Postcondition} & 
+\begin{itemize}[leftmargin=*]
+  \item[$\bullet$] Les vues collaboratives sont actualisées.
+  \item[$\bullet$] Les descriptions de tâches générées ou modifiées sont enregistrées.
+  \item[$\bullet$] La planification optimisée est sauvegardée.
+\end{itemize} \\
+\hline
+\textbf{Scénario nominal} & 
+\begin{enumerate}[start=1, label=\arabic*.]
+  \item L’acteur se connecte.
+  \item Selon son profil : 
+    \begin{itemize}[leftmargin=*]
+      \item[$\bullet$] L’utilisateur peut :
+        \begin{itemize}[leftmargin=*]
+          \item[$\bullet$] Visualiser le diagramme de Gantt.
+          \item[$\bullet$] L’utilisateur peut accéder à la page de discussion du projet (envoyer des messages, ajouter des pièces jointes, supprimer et modifier ses messages).
+          \item[$\bullet$] Commenter une tâche ou mentionner un collègue.
+          \item[$\bullet$] Poser une question contextuelle au module IA.
+          \item[$\bullet$] Générer automatiquement la description d’une tâche avec l’IA.
+        \end{itemize}
+      \item[$\bullet$] Le chef de projet peut également :
+        \begin{itemize}[leftmargin=*]
+          \item[$\bullet$] Gérer le diagramme de Gantt (modifier les dates des tâches, supprimer les dépendances entre tâches).
+          \item[$\bullet$] Optimiser la planification du projet en sélectionnant des critères d’optimisation.
+        \end{itemize}
+    \end{itemize}
+  \item L’acteur relit, ajuste si besoin et valide les modifications ou la nouvelle planification.
+  \item Le système met à jour la base de données et rafraîchit l’interface collaborative pour tous les participants.
+\end{enumerate} \\
+\hline
+\textbf{Scénarios alternatifs} & 
+\textbf{Indisponibilité du service IA :}
+En cas de timeout ou d’erreur réseau, le service ne répond pas, un message propose de réessayer ultérieurement.
+ \\
+\hline
+\caption{Description textuelles de Cas d’utilisation : sprint 4}
+\end{longtable}
+\setlength{\arrayrulewidth}{0.4pt} 
+\subsection{Diagramme de séquence}
+
+\subsubsection{Ajouter un commentaire à une tâche}
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/sequence_diagrams/sprint4_1.pdf}
+    \caption{Diagramme de séquence : Ajouter un commentaire dans une tâche} 
+    \label{fig:enter-label}
+\end{figure}
+
+\subsubsection{Optimisation de la planification des tâches}
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/sequence_diagrams/sprint4_2.pdf}
+    \caption{Diagramme de séquence : optimisation de la planification des tâches.} 
+    \label{fig:enter-label}
+\end{figure}
+
+
+\subsection{Diagramme de classe}
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1 \linewidth]{img/class_diagrams/sprint4.pdf}
+    \caption{Diagramme de classe de sprint 4 }
+    \label{DiagremmmeClasseSprint3}
+\end{figure}
+
+
+\renewcommand{\arraystretch}{1}
+\setlength{\arrayrulewidth}{1pt} 
+\begin{longtable}{|p{5cm}|p{10cm}|}
+\hline
+\rowcolor{headerbg}
+\textbf{Attribut} & \textbf{Remarque / Clarification nécessaire} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Attribut} & \textbf{Remarque / Clarification nécessaire} \\
+\hline
+\endhead
+
+\texttt{rôle (message)}& Indique l’origine du message. C’est une énumération dont les valeurs possibles sont : \textbf{USER}, \textbf{SYSTEM} ou \textbf{ASSISTANT}  \\ \hline
+
+\texttt{estModifié (messageDétaillé)}&  Boolean signale, par sa valeur (\textbf{true} ou \textbf{false}), si le message détaillé a été altéré après sa création ou demeure dans son état initial. \\ \hline
+
+\caption{Extrait de dictionnaire des données de sprint 4}
+\end{longtable}
+\setlength{\arrayrulewidth}{0.4pt} 
+\newpage{}
+\section{Cycle CRISP-DM pour l’optimisation par IA}
+Le diagramme suivant illustre les six phases du cycle CRISP-DM appliqué à l’optimisation de la planification de projet par IA :
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1 \linewidth]{img/crisp_vf.png}
+    \caption{ Cycle CRISP-DM appliqué à un micro-service d’optimisation par IA }
+    \label{DiagremmmeClasseSprint3}
+\end{figure}
+
+\section{Gestion de projet}
+Pour la gestion du projet de ce sprint, voici une capture de Jira indiquant les user story et leur assignation :
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1 \linewidth]{img/Sprint 4/jira.png}
+    \caption{ Capture JIRA de Sprint 4 }
+    \label{DiagremmmeClasseSprint3}
+\end{figure}
+\section{Réalisation}
+\subsection{Discussions en Temps Réel}
+
+La section Discussions constitue un espace de communication intégré au projet, permettant à chaque collaborateur de dialoguer de manière fluide, structurée et instantanée. Chaque message affiche clairement :
+\begin{itemize}
+    \item[$\bullet$]Le nom et l’avatar de l’auteur,
+    \item[$\bullet$]La date et l’heure d’envoi,
+    \item[$\bullet$]Un indicateur (édité) lorsque le contenu a été modifié par rapport à sa version d’origine,
+    \item[$\bullet$]La possibilité de répondre en fil pour conserver la cohérence des échanges,
+    \item[$\bullet$]L’ajout et la gestion de pièces jointes (PDF, images, vidéos…), avec options de visualisation ou de téléchargement.
+\end{itemize}
+Grâce aux WebSockets, toute modification (ajout, édition ou suppression d’un message ou d’une pièce jointe) se synchronise en temps réel chez tous les utilisateurs connectés, assurant une traçabilité et une historisation fiables des échanges.
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1 \linewidth]{img/Discussions.jpeg}
+    \caption{Interface de Discussions et Gestion en Temps Réel}
+    \label{Interface de Discussions}
+\end{figure}
+
+
+\subsection{Optimisation de la planification des tâches}
+Le chef de projet peut optimiser la planification des tâches en ouvrant la fenêtre popup d’optimisation. L’application offre plusieurs options: il est possible d’optimiser avec ou sans l’assignation des collaborateurs, ainsi qu’avec ou sans l’affectation des ressources nécessaires. Une fois la configuration choisie et la confirmation de le chef de projet, l’application lance le processus d’optimisation.
+
+Cette phase peut prendre un certain temps. En cas d’erreur, un message d’erreur s’affiche. Sinon, une fois l’optimisation terminée, les tâches modifiées seront mises en évidence et pourront être visualisées en cliquant sur le bouton "Afficher les résultats" (Show the results).
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1 \linewidth]{img/optimize.png}
+    \caption{Interface de lancement de l’optimisation.}
+    \label{Interface de Discussions}
+\end{figure}
+
+Cette interface s’ouvre avant le lancement du processus d’optimisation et offre une vue claire et comparative des modifications proposées :
+
+\begin{itemize}
+    \item[$\bullet$] Pour chaque tâche, la date actuelle et la date optimisée sont affichées côte à côte.
+    \item[$\bullet$]Les tâches modifiées portent un badge bleu "Modified".
+    \item[$\bullet$]Les nouvelles ressources ou nouveaux collaborateurs sont signalés par un badge "New".
+    \item[$\bullet$]Les éléments supprimés sont indiqués par un texte barré.
+\end{itemize}
+
+Cette interface récapitule tous les changements suggérés sans les appliquer immédiatement ; pour les valider et les intégrer au projet, l’utilisateur doit confirmer ces modifications.
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1 \linewidth]{img/optimize2.png}
+    \caption{Interface de validation des changements}
+    \label{Interface de Discussions}
+\end{figure}
+
+\subsection{Diagramme de Gantt et gestion dynamique des tâches}
+Dans notre application, les tâches sont présentées sous la forme d’un diagramme de Gantt offrant trois modes d’affichage (jour, semaine, mois). Le tableau se compose de trois colonnes : nom de la tâche, date de début et date de fin estimée.
+
+\vspace{0.3cm}
+Chaque tâche apparaît sous forme de barre horizontale et les dépendances sont visualisées par des flèches :
+\begin{itemize}
+    \item[$\bullet$] Les flèches bleues symbolisent la contrainte de type 'Terminer → Commencer' (finish-to-start) : la tâche successeur ne peut démarrer qu’une fois la tâche prédécesseur achevée.
+    \item[$\bullet$] Les flèches vertes illustrent la contrainte de type 'Commencer → Commencer' (start-to-start) : la tâche successeur peut débuter dès que la tâche prédécesseur a démarré.
+\end{itemize}
+
+\vspace{0.3cm}
+L’interface permet :
+\begin{itemize}
+    \item[$\bullet$] Le glisser-déposer ou étirement de la barre pour ajuster les dates et la durée,
+    \item[$\bullet$] La suppression d’une dépendance,
+    \item[$\bullet$] Le double-clic sur une tâche pour ouvrir une fenêtre modale détaillée.
+\end{itemize}
+Un icône cloud signale l’état de synchronisation (en cours ou terminé), toutes les modifications sont automatiquement propagées et sauvegardées en base de données. Les sous-tâches sont affichées sous forme d’arborescence, et les droits d’accès garantissent que seul le chef de projet autorisé peut effectuer des changements.
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1 \linewidth]{img/Gantt.png}
+    \caption{Interface du diagramme de Gantt}
+    \label{Interface du diagramme de Gantt}
+\end{figure}
+
+\subsection{Générer une description du tâche }
+Dans notre application, nous avons intégré une API LLM pour assister le chef de projet dans la création rapide d'une description claire, en se basant sur le nom de la tâche et le contexte du projet, Cette action est rapide et permet au chef de projet de générer une nouvelle description s’il n’est pas satisfait du résultat.
+De plus, une fonctionnalité de retour en arrière permet de restaurer la version précédente de la description si nécessaire.
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1 \linewidth]{img/Sprint 4/autoDesc.png}
+    \caption{Interface de génération de description de tâche.}
+    \label{Générer une description du tâche}
+\end{figure}
+
+\subsection{Conversation avec le système d' IA}
+Dans notre application, nous avons intégré l'API LLM pour aider l'utilisateur à gérer son projet en utilisant une simple conversation avec un IA, l'utilisateur peut: envoyer un message à l'IA, ajouter une nouvelle conversation, supprimer une conversation, envoyer les détails du projet en utilisant "/project" dans le champ du message et recherche une conversation.
+\end{itemize}
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.95 \linewidth]{img/Sprint 4/ChatAI.png}
+    \caption{Interface de chat avec IA.}
+    \label{Chat avec AI}
+\end{figure}
+\section{Test de sprint}
+\subsection{Tests Unitaires : Conversation avec LLM}
+Dans cette partie, on a testé l'envoi d'un message à l'IA, la méthode a le message comme un paramètre et elle retourne la réponse de l'IA à ce message. On a d'abord initialisé les variables du test nécessaire :
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1 \linewidth]{img/Sprint 4/testU1.png}
+    \caption{Initialisation des variables}
+    \label{}
+\end{figure}
+Puis on a implémenté la méthode du test :
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1 \linewidth]{img/Sprint 4/testU2.png}
+    \caption{Méthode du test : Envoi message}
+    \label{}
+\end{figure}
+Après exécuter le test, on trouve ce résultat :
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1 \linewidth]{img/Sprint 4/resultatTest.png}
+    \caption{Résultat du test : Envoi message}
+    \label{}
+\end{figure}
+\subsection{Tests Unitaires : Optimiser la planification du projet}
+Dans cette partie, on a testé l'API d'optimisation de la planification du projet, la méthode de test envoie les données du projet pour la planification, après ça elle les envoie à l'URI de l'optimisation "/schedule" :
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1 \linewidth]{img/Sprint 4/pytestCode.png}
+    \caption{Méthode du test : Optimisation de la planification}
+    \label{}
+\end{figure}
+Après avoir exécuté le test avec la commande :
+\begin{lstlisting}[language=bash]
+    python -m pytest tests/
+\end{lstlisting}
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1 \linewidth]{img/Sprint 4/testPython.png}
+    \caption{Résultat du test : Optimisation de la planification}
+    \label{}
+\end{figure}
+
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+Au terme de ce Sprint 4, nous avons enrichi notre application d’un module d’optimisation et d’un espace de collaboration en temps réel. La planification automatique, couplée à une interface de validation claire. Les outils de discussion instantanée et de génération de contenu par LLM renforcent la productivité et la cohérence des échanges. Les tests menés confirment la robustesse de l’API d’optimisation et la fiabilité du chat IA.

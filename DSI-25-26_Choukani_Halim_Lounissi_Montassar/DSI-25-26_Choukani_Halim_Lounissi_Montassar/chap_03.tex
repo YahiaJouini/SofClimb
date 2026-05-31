@@ -1,0 +1,451 @@
+\chapter{ Méthodologie et environnement de travail }
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+Dans ce chapitre, nous détaillons la méthodologie adoptée pour piloter le développement de TaskFlow ainsi que l’environnement technique qui la supporte. Nous commencerons par justifier le choix de la méthode Agile et du framework Scrum, avant de présenter l’ensemble des outils et plateformes mis en œuvre pour assurer la planification, le suivi et la qualité du projet. Nous décrirons ensuite l’architecture logicielle retenue. Enfin, nous expliciterons les avantages de cette configuration, tant pour la maintenabilité que pour l’expérience utilisateur et la montée en charge.  
+
+\section{Choix de la méthode de gestion de projet}
+
+\subsection{Les méthodes de gestion de projet}
+Une méthode de gestion de projet est un ensemble de bonnes pratiques, de processus et d'outils permettant de planifier, d'exécuter et de contrôler un projet de manière structurée. Les deux grandes familles sont décrites dans le tableau ci-dessous.
+% sont :
+% \begin{itemize}
+% \item[$\bullet$] \textbf{Méthodes traditionnelles} : dite méthode en cascade. Chaque étape est suivie dans l’ordre chronologique. On ne passe pas à l’étape suivante du projet sans que la précédente soit terminée. Tout est planifié à l’avance, le planning et les rôles de chacun sont minutieusement définis. Pas de place pour l’imprévu. Ce type de méthode ne peut pas prendre en compte l’évolution des besoins d’un client ou d’un contexte et ne tolère aucun imprévu. \cite{gestion_de_projet}
+
+% \item[$\bullet$] \textbf{Méthodes Agile} : les besoins du client sont placés au cœur des projets. Cette méthode flexible consiste à découper un projet en plusieurs petits projets, de sorte que le client puisse valider chaque étape au fur et à mesure. La méthode Agile est un parfait moyen de s’assurer la satisfaction de ses clients et un minimum de retours à la fin du projet. \cite{gestion_de_projet}
+% \end{itemize}
+
+
+\definecolor{headerbg}{HTML}{e5e6ff}
+\setlength{\arrayrulewidth}{1pt} 
+\begin{longtable}{|p{3cm}|p{6cm}|p{7cm}|}
+\hline
+\rowcolor{headerbg}
+\textbf{Méthode} & \textbf{Avantages} & \textbf{Inconvénients} \\
+\hline
+\endfirsthead
+
+\endfoot
+
+
+\textbf{Agile}
+
+
+& 
+\begin{itemize}[left=0pt, topsep=0pt, itemsep=0pt, parsep=0pt, partopsep=0pt]
+    \item[] { Flexibilité }
+    \item[] { Livraisons fréquentes }
+    \item[] { Collaboration renforcée }
+    \item[] { Amélioration continue }
+    \item[] { Réduction des risques }
+\end{itemize}
+
+& 
+\begin{itemize}[left=0pt, topsep=0pt, itemsep=0pt, parsep=0pt, partopsep=0pt]
+    \item[] { Moins de prévisibilité }
+    \item[] { Documentation limitée }
+    \item[] { Dépendance à l'implication du client }
+    \item[] { Risque de dérive du périmètre }
+\end{itemize}
+
+\\  
+
+\hline
+
+\textbf{Traditionnelle}
+
+
+& 
+\begin{itemize}[left=0pt, topsep=0pt, itemsep=0pt, parsep=0pt, partopsep=0pt]
+    \item[] { Planification détaillée }
+    \item[] { Budget et délais définis }
+    \item[] { Documentation exhaustive }
+    \item[] { Structure hiérarchique claire }
+\end{itemize}
+
+& 
+\begin{itemize}[left=0pt, topsep=0pt, itemsep=0pt, parsep=0pt, partopsep=0pt]
+    \item[] { Rigidité  }
+    \item[] { Livraison tardive }
+    \item[] { Moins d'implication du client }
+    \item[] { Risque d'effet tunnel }
+\end{itemize}
+\\  
+
+\hline
+
+\caption{Comparaison entre méthode traditionnelle et méthode Agile}
+\end{longtable}
+\setlength{\arrayrulewidth}{0.4pt} 
+
+\subsection*{Pourquoi choisir la méthode Agile ?}
+
+Dans notre projet, plusieurs raisons motivent le choix de la méthode Agile :
+
+
+\begin{itemize}
+\item[$\bullet$] Adaptation aux besoins changeants.
+\item[$\bullet$] Livraison incrémentale : chaque incrément apporte une version fonctionnelle de TaskFlow, facilitant les tests utilisateurs et la validation métier.
+\item[$\bullet$] Visibilité et transparence : des revues de sprint régulières garantissent un suivi précis de l’avancement.
+\item[$\bullet$] Amélioration continue : les rétrospectives Scrum permettent d’affiner les processus, d’accroître la productivité et d’améliorer la qualité du code.
+\end{itemize}
+
+\subsection{Les méthodologies Agile}
+Parmi les nombreuses approches Agile (Kanban, Extreme Programming, Lean, etc.), Scrum est la plus répandue pour le développement logiciel. En conclusion, les méthodes Agile se distinguent par leur flexibilité, leur orientation client et leur cycle court d'itérations, chacune apportant des principes et des pratiques adaptés à différents contextes.
+
+\subsection{Méthodologie SCRUM}
+Scrum est une méthode de développement agile, c'est-à-dire une méthode avec des cycles qui alternent phase d'écriture du code et phase de test à un rythme rapide. Aujourd’hui Scrum s’est imposée comme la plus répandue des méthodes agiles. \cite{scrum_book}
+\subsubsection{Rôles Scrum}
+
+\setlength{\arrayrulewidth}{1pt} 
+\begin{longtable}{|p{5cm}|p{12cm}|}
+\hline
+\rowcolor{headerbg}
+\textbf{Rôle} & \textbf{Personne(s)} \\
+\hline
+\endfirsthead
+
+\endfoot
+Product Owner& Madame MOSBAHI Olfa\\  
+\hline
+
+Scrum Master&Madame MANSOURI Lamia
+\hline
+
+Équipe de développement& Monsieur CHOUKANI Halim et Monsieur LOUNISSI Montassar
+\hline
+
+\caption{Répartition des rôles}
+\end{longtable}
+\setlength{\arrayrulewidth}{0.4pt} 
+
+
+
+\subsubsection{Éléments Clés de Scrum:}
+\begin{description}
+  \item[Sprint :] Un Sprint est une courte période de temps pendant laquelle une équipe Scrum travaille pour terminer une quantité de travail définie. \cite{sprint}
+  
+\item[Product Backlog :] Le product backlog est une liste ordonnée et émergente d’éléments que l’on prévoit de faire afin de répondre à un product goal. Il s’agit d’un artefact Scrum et de l’outil principal du product owner. \cite{product_backlog} 
+\item[Sprint Backlog :] Un backlog de sprint décrit les tâches et activités spécifiques d'un sprint pour une équipe de projet. Il extrait des tâches du backlog produit. \cite{sprint_backlog} 
+\item[User Story :] Les user stories sont également des éléments constitutifs de plus grands frameworks Agile, comme les epics et les initiatives. \cite{user_story} 
+\end{description}
+
+\subsection{Product Backlog}
+Le product backlog suivant présente l'ensemble des fonctionnalités du projet, organisées par sprints thématiques et priorisées sur une échelle de 1 à 7 (1 étant la priorité maximale).
+\\
+\input{product_backlog}
+
+\section{Planification de projet}
+
+% \subsection{Diagramme de Gantt}
+Voici le diagramme de Gantt de notre projet :
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/ganttttttt.pdf}
+    \caption{Diagramme de Gantt de notre projet}
+    \label{fig:enter-label}
+\end{figure}
+
+
+%\section{Diagramme de classe global}
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/class_diagrams/global.pdf}
+    \caption{Diagramme de classe global}
+    \label{fig:enter-label}
+\end{figure}
+
+
+
+\section{Test logiciel}
+Afin de garantir la qualité de notre produit, nous avons eu recours à divers outils de test logiciel.
+
+
+
+\definecolor{headerbg}{HTML}{ffffff}
+
+\renewcommand{\arraystretch}{1}
+\setlength{\extrarowheight}{0pt}
+\setlist[itemize]{nosep, left=0pt, after=\vspace{0pt}}
+\setlist[enumerate]{nosep, left=0pt, after=\vspace{0pt}}
+
+\renewcommand{\arraystretch}{0.95}
+\setlength{\extrarowheight}{0pt}
+\setlist[itemize]{left=0em}
+\setlength{\arrayrulewidth}{1pt}
+\begin{longtable}{|p{5cm}|p{11cm}|}
+
+    \hline
+    \rowcolor{headerbg}
+    &
+    \\
+    \endfirsthead
+
+
+
+
+
+
+\begin{minipage}[t]{5cm}
+\vspace*{0pt}   
+  \centering
+  \includegraphics[width=0.6\linewidth,keepaspectratio]{img/Junit.png}
+\end{minipage} 
+&
+\textbf{JUnit} et \textbf{Mockito} sont des frameworks Java complémentaires permettant respectivement d’écrire des tests unitaires et de simuler le comportement des dépendances pour isoler les composants testés.
+
+
+
+\\\hline
+
+\begin{minipage}[t]{5cm}
+\vspace*{0pt}   
+  \centering
+  \includegraphics[width=0.6\linewidth,keepaspectratio]{img/postman.png}\\[2pt]
+\end{minipage} 
+&
+
+\textbf{Postman} est un outil qui facilite l’envoi de requêtes HTTP et la gestion d’APIs pour tester, documenter et automatiser les échanges entre client et serveur.
+
+\\\hline
+
+\begin{minipage}[t]{5cm}
+\vspace*{0pt}   
+  \centering
+  \includegraphics[width=0.6\linewidth,keepaspectratio]{img/pytestlogo.png}\\[2pt]
+\end{minipage} 
+&
+
+\textbf{PyTest} est un framework de test Python. Il peut être utilisé pour écrire divers types de tests logiciels, y compris des tests unitaires, des tests d’intégration etc.
+
+\\\hline
+
+\caption{Outils de test utilisés}
+%\label{table:outils-test}
+\end{longtable}
+
+
+\section{Environnement de travail}
+Cette section détaille l’environnement technique mis en place pour le projet. Elle couvre les frameworks utilisés, ainsi que les outils de développement employés et le système de gestion de base de données adopté.
+\definecolor{headerbg}{HTML}{e5e6ff}
+\newpage{}
+\begin{longtable}{|p{5cm}|p{11cm}|}
+    \hline
+    \rowcolor{headerbg}
+    \multicolumn{2}{|c|}{\textbf{Front-end}} \\
+    \hline
+    \begin{minipage}[t]{5cm}
+      \vspace*{0pt}   
+        \centering
+        \includegraphics[width=0.7\linewidth]{img/react.png}
+        \vspace*{0.4cm}   
+    \end{minipage}
+    & 
+    \textbf{React:} Utilisé pour concevoir des interfaces utilisateur dynamiques et réactives côté client, en facilitant la création de composants réutilisables.\\
+    
+    \hline
+    
+    
+    \begin{minipage}[t]{5cm}
+      \vspace*{0pt}   
+        \centering
+        \includegraphics[width=0.8\linewidth]{img/tailwind-css-logo-vector.png}
+        \vspace*{0.4cm}   
+    \end{minipage}
+    & \textbf{Tailwind:} Bibliothèque de composants basée sur Tailwind CSS, utilisée pour construire rapidement des interfaces modernes et réactives avec un design cohérent. \\
+    \hline
+
+    \rowcolor{headerbg}
+    \multicolumn{2}{|c|}{\textbf{Back-end \& API}} \\
+    \hline
+
+    \begin{minipage}[t]{5cm}
+      \vspace*{0pt}   
+        \centering
+        \includegraphics[width=0.5\linewidth]{img/spring-boot.png}
+        \vspace*{0.4cm}   
+    \end{minipage}
+    & \textbf{Spring Boot:} Framework Java employé pour développer des applications back-end robustes et sécurisées, notamment des API REST. \\
+    \hline
+
+    \begin{minipage}[t]{5cm}
+      \vspace*{0pt}   
+        \centering
+        \includegraphics[width=0.5\linewidth]{img/07zc8JF7Dz6mjyCXq.jpg}
+        \vspace*{0.4cm}   
+    \end{minipage}
+    & \textbf{FastAPI:} Framework Python rapide et moderne, utilisé pour créer des API web performantes et faciles à maintenir.
+    \\
+    \hline
+
+    \rowcolor{headerbg}
+    \multicolumn{2}{|c|}{\textbf{Optimisation}} \\
+    \hline
+
+    \begin{minipage}[t]{5cm}
+      \vspace*{0pt}   
+        \centering
+        \includegraphics[width=0.8\linewidth]{img/gtools.jpg}
+        \vspace*{0.4cm}   
+    \end{minipage}
+    & \textbf{OR-Tools:} Bibliothèque développée par Google pour résoudre des problèmes d’optimisation combinatoire comme la planification, la programmation linéaire et les contraintes. \\
+    \hline
+
+    \rowcolor{headerbg}
+    \multicolumn{2}{|c|}{\textbf{Base de données}} \\
+    \hline
+    
+    \begin{minipage}[t]{5cm}
+      \vspace*{0pt}   
+        \centering
+        \includegraphics[width=0.3\linewidth]{img/mongodb_thumbnail.png} \\
+        \vspace*{0.4cm}   
+    \end{minipage}
+    & \textbf{MongoDB:} Base de données NoSQL orientée documents, utilisée pour stocker des données flexibles et évolutives. \\
+    \hline
+
+    \rowcolor{headerbg}
+    \multicolumn{2}{|c|}{\textbf{Environnements de développement}} \\
+    \hline
+
+    \begin{minipage}[t]{5cm}
+      \vspace*{0pt}   
+        \centering
+        \includegraphics[width=0.4\linewidth]{img/vscode.png} \\
+        \vspace*{0.4cm}   
+    \end{minipage}
+    & \textbf{Vs code:} Éditeur de code source léger et personnalisable, offrant de nombreuses extensions pour faciliter le développement. \\
+    \hline
+
+   \begin{minipage}[t]{5cm}
+      \vspace*{0pt}   
+        \centering
+        \includegraphics[width=0.5\linewidth]{img/intelliJ.png} \\
+        \vspace*{0.4cm}   
+    \end{minipage}
+    & \textbf{IntelliJ IDEA:} Environnement de développement intégré (IDE) puissant, principalement utilisé pour le développement Java, avec de nombreuses fonctionnalités pour améliorer la productivité. \\
+    \hline
+
+    \rowcolor{headerbg}
+    \multicolumn{2}{|c|}{\textbf{Collaboration \& gestion de projet}} \\
+    \hline
+
+   \begin{minipage}[t]{5cm}
+      \vspace*{0pt}   
+        \centering
+        \includegraphics[width=0.5\linewidth]{img/GitHub-logo.png} \\
+        \vspace*{0.4cm}   
+    \end{minipage}
+    & \textbf{GitHub:} Plateforme de gestion de code source et de collaboration, basée sur Git, facilitant le versionnage et le travail en équipe. \\
+    \hline
+
+   \begin{minipage}[t]{5cm}
+      \vspace*{0pt}   
+        \centering
+        \includegraphics[width=0.5\linewidth]{img/Gestion de projet/logoJira.png} \\
+        \vspace*{0.4cm}   
+    \end{minipage}
+    & \textbf{Jira:} Outil de gestion de projet et de suivi des tâches, utilisé pour organiser et planifier le travail en équipe. \\
+    \hline
+\caption{Environnement technique du projet}
+  
+\end{longtable}
+\setlength{\arrayrulewidth}{0.4pt} 
+
+\section{Architecture logicielle}
+
+L’architecture logicielle de TaskFlow s’appuie sur un couplage faible entre le front‑end et le back‑end, favorisant l’évolutivité, la maintenabilité et la modularité. Le front‑end React consomme les services exposés par l’API REST développée sous Spring Boot, Spring Boot communique également via REST avec un microservice FastAPI, tandis que les échanges en temps réel sont gérés par un canal WebSocket.
+
+\subsection{Architecture API REST}
+\label{subsec:rest}
+L’API REST constitue l’interface principale entre le client et le serveur. Elle respecte les principes suivants :
+\begin{itemize}
+\item[$\bullet$] \textbf{Uniformité de l’interface} : utilisation des verbes HTTP (GET, POST, PUT, DELETE) pour opérer sur les ressources.
+\item[$\bullet$] \textbf{Stateless} : chaque requête contient toutes les informations nécessaires, sans conservation de contexte côté serveur.
+\item[$\bullet$]  \textbf{Représentation des ressources} : échanges au format JSON, clairement documentés via Swagger/OpenAPI.
+\end{itemize}
+
+
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/Gestion de projet/REST.png}
+    \caption{Architecture API REST \cite{rest_api_image}}
+    \label{fig:enter-label}
+\end{figure}
+
+
+\subsection{Pattern MVC}
+\label{subsec:mvc}
+Pour structurer le code du back-end, nous avons adopté le pattern Model-View-Controller (MVC) :
+\begin{itemize}
+\item[$\bullet$] \textbf{Model} : représente les entités métier (Projects, Tasks, Users) et leur mapping JPA vers la base MongoDB.
+\item[$\bullet$]  \textbf{Controller} : expose les endpoints REST (services HTTP) et traduit les requêtes du client en appels aux services métier.
+\item[$\bullet$]  \textbf{View} : dans le contexte d’une API, la vue correspond aux objets de transfert (DTO) sérialisés au format JSON.
+\end{itemize}
+Cette séparation claire améliore la testabilité et facilite l’évolution de chaque couche.
+
+
+\subsection{Communication temps réel via WebSocket}
+\label{subsec:websocket}
+Afin de gérer les mises à jour en temps réel, nous avons intégré une communication WebSocket :
+\begin{itemize}
+\item[$\bullet$] \textbf{Spring Boot WebSocket} : configuration d’un endpoint \texttt{/ws} et gestion des sessions client.
+\item[$\bullet$] \textbf{SockJS et STOMP} : sur le front React, utilisation de la bibliothèque \texttt{@stomp/stompjs} pour se connecter et s’abonner aux topics.
+\item[$\bullet$] \textbf{Flux WebSocket} :
+
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=1\linewidth]{img/websocket.png}
+    \caption{Flux WebSocket entre Spring Boot et React}
+    \label{fig:enter-label}
+\end{figure}
+
+\subsection{Bénéfices de cette architecture}
+Ce couplage REST/MVC/WebSocket permet de :
+\begin{itemize}
+\item[$\bullet$] Déployer indépendamment le front-end et le back-end.
+\item[$\bullet$] Garantir la cohérence des données tout en offrant une expérience utilisateur réactive.
+\item[$\bullet$]  Simplifier la montée en charge grâce à des services stateless et à une gestion optimisée des connexions WebSocket.
+\end{itemize}
+
+
+
+
+
+
+% Dans cette partie nous expliquons l'architecture utilisé pour développer notre application, specifiquement l'architecture API REST.
+
+% Une API REST (également appelée API RESTful ou API Web RESTful) est une interface de programmation d’applications (API) conforme aux principes de conception du style architectural REST (Representational State Transfer ).\cite{rest_api}\\
+% \subsection{Fonctionnement d'une API REST :}\\
+% Les API REST utilisent HTTP comme une méthode de communication. Les plus operations utilisé dans le protocole HTTP sont :
+% \begin{itemize}
+%     \item[$\bullet$] \textbf{GET :}Récupérer une ressource.
+%     \item[$\bullet$] \textbf{POST :}Créer une nouvelle ressource.
+%     \item[$\bullet$] \textbf{PUT :}Mettre à jour une ressource existante.
+%     \item[$\bullet$] \textbf{DELETE :}Supprimer une ressource.
+% \end{itemize}
+% \subsection{Représentations des ressources :}\\
+% Les ressources sont généralement représentées sous forme de documents JSON (JavaScript Object Notation) ou XML (eXtensible Markup Language), ces représentations sont utilisées pour échanger des données entre le client et le serveur. Mais dans notre projet nous avons utilisé JSON comme une représentation de ressource.
+
+% \subsection{Avantages des API REST :}
+% Il existe différentes architectures d'API comme SOAP, mais nous avons choisi REST grâce à ses avantages :
+% \begin{itemize}
+%     \item[$\bullet$] \textbf{Évolutivité :}Les API REST sont plus flexibles que les autres API, elles peuvent évoluer en fonction de votre activité. Ces API ne sont pas un protocole, mais un style d'architecture, elles ne conservent pas les demandes passées des clients : elles sont donc moins encombrées que les autres types d'API comme SOAP.\cite{rest_api_avantage}
+%     \item[$\bullet$] \textbf{Flexibilité :}Les API REST peuvent gérer de nombreuses demandes d'API, et elles ne sont pas limitées par le format. Par exemple, ces API peuvent être utilisées pour aider les utilisateurs à se connecter à un site, intégrer des logiciels destinés aux équipes internes, créer des tableaux de bord et gérer des solutions de paiement. En fin de compte, les API REST n'ont pas de limite : elles peuvent s'adapter à tous les types d'activité.\cite{rest_api_avantage}
+%     \item[$\bullet$] \textbf{Indépendance :}Avec une API RESTful, l'interface uniforme sépare le client et le serveur, permettant ainsi aux clients de communiquer simultanément avec différents serveurs. Grâce à cet aspect, vous pouvez développer presque tout ce que vous voulez et profiter de la flexibilité et de l'évolutivité de l'API.\cite{rest_api_avantage}
+%     \item[$\bullet$] \textbf{Indépendance par rapport aux formats :}Les API REST peuvent exécuter des requêtes et renvoyer des informations dans plusieurs formats de données, notamment JSON, HTML et XML, car elles utilisent le protocole HTTP. Comme elle ne nécessite pas de format spécifique, une API RESTful est plus rapide et moins encombrée, ce qui en fait la solution idéale pour les sites Web et les applications.\cite{rest_api_avantage}
+% \end{itemize}
+
+% \begin{figure}[H]
+% \centering
+%     \includegraphics[width=1\linewidth]{img/Gestion de projet/REST.png}
+%     \caption{Architecture API REST \cite{rest_api_image}}
+%     \label{fig:enter-label}
+% \end{figure}
+
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+En conclusion, ce chapitre a posé le cadre méthodologique et technique de TaskFlow en présentant le choix de la méthode Scrum, ses rôles et artefacts, ainsi que l’architecture et l’environnement de travail retenus. Il prépare ainsi le terrain pour le déroulement du premier sprint, dont les étapes seront détaillées dans le chapitre suivant.

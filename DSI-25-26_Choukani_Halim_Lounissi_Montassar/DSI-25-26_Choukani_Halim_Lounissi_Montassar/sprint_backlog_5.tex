@@ -1,0 +1,70 @@
+\definecolor{headerbg}{HTML}{e5e6ff}
+
+
+\renewcommand{\arraystretch}{1}
+\setlength{\extrarowheight}{0pt}
+\setlist[itemize]{nosep, left=0pt, after=\vspace{0pt}}
+\setlist[enumerate]{nosep, left=0pt, after=\vspace{0pt}}
+
+\renewcommand{\arraystretch}{0.95}
+\setlength{\extrarowheight}{0pt}
+\setlist[itemize]{left=0em}
+\setlength{\arrayrulewidth}{1pt} 
+\begin{longtable}{|>{\raggedright\arraybackslash}p{5cm}|>{\raggedright\arraybackslash}p{5cm}|>{\raggedright\arraybackslash}p{5cm}|>{\raggedright\arraybackslash}c|}
+\hline
+\rowcolor{headerbg}
+\textbf{User Story} & \textbf{Tâche} & \textbf{Critères d'acceptation} & \textbf{\rotatebox{90}{Priorité}} \\
+\hline
+
+%----------------------------------------------------------
+\multirow{2}{=}{En tant que chef de projet, je veux télécharger un fichier PDF qui possède les statistiques de mon projet afin de pouvoir analyser les résultats facilement.}& Créer le bouton de téléchargement.
+&   Le bouton doit être visible.  & \multirow{2}{*}{1} \\ \cline{3-3}
+&& Lorsque on clique sur le bouton, le fichier PDF va être téléchargé.& \\ \cline{2-4}
+& Implémenter la fonction qui convertira les statistiques du projet en un fichier PDF.
+&    Le fichier PDF doit posséder toutes les statistiques du projet. & \multirow{2}{*}{2} \\ \cline{3-3}
+&&   Les statistiques doivent être claires et correctes.&  \\ \hline
+%----------------------------------------------------------
+En tant qu'administrateur, je veux visualiser les statistiques de la plateforme sous forme de chartes afin de suivre et analyser les performances globales.
+& Créer une interface qui affiche les statistiques de la plateforme.
+& Les chartes doivent être correctes, claires et visibles.
+& 1 \\
+\hline
+%----------------------------------------------------------
+\multirow{2}{=}{En tant qu'administrateur, je veux consulter la liste des utilisateurs de la plateforme afin de gérer efficacement les comptes et les accès.}
+& Créer une table qui affiche la liste des utilisateurs avec un champ de recherche.
+&  La liste des utilisateurs est affichée correctement avec les données de chaque utilisateur (nom, prénom, email, rôle, etc).
+
+& 2 \\
+\cline{2-4}
+& Implémenter la fonction de recherche.
+&  
+L'interface de la liste d'utilisateurs affiche seulement les utilisateurs à rechercher.
+
+& 2 \\
+\hline
+%----------------------------------------------------------
+En tant qu'administrateur, je veux bloquer un utilisateur dans la plateforme afin de restreindre l’accès en cas de comportement inapproprié ou de non-conformité.
+
+& Créer le bouton qui bloque l'utilisateur selon son état. \vspace{1.8cm}
+& Lorsqu'on clique sur le bouton, le système bloque l'utilisateur sélectionné.
+
+& 2 \\
+\hline
+En tant qu'administrateur, je veux débloquer un utilisateur dans la plateforme afin de rétablir son accès lorsqu’il est à nouveau conforme aux règles.
+& Créer le bouton qui débloquer l'utilisateur selon son état. \vspace{1.8cm}
+&   Lorsqu'on clique sur le bouton, le système débloque l'utilisateur sélectionné
+& 2 \\
+\hline
+\multirow{2}{=}{En tant qu'administrateur, je veux consulter la liste des projets dans la plateforme afin de superviser et assurer le bon déroulement des activités.}
+& Créer une table qui affiche la liste des projets avec un champ de recherche.
+&   La liste des projets est affichée correctement avec les données de chaque projet (nom, description, créateur, etc).
+
+& 2 \\
+\cline{2-4}
+& Implémenter la fonction de recherche.
+&   L'interface de la liste des projets affiche seulement les projets à rechercher.
+& 2 \\
+\hline
+\caption{Sprint Backlog de Sprint 5}
+\end{longtable}
+\setlength{\arrayrulewidth}{0.4pt} 
