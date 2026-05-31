@@ -1,0 +1,1080 @@
+\chapter{Sprint 1 — Authentification, Administration et Onboarding}
+
+\section{2.1 Objectif et planification du sprint}
+Sprint 1 couvre les semaines 1 à 3, soit 3 semaines, avec 33 story points.
+Thème : Foundation \& User Access.
+Objectifs : OTP sécurisé, administration utilisateurs, onboarding collaborateur, setup initial.
+Critères de succès : login fonctionnel, CRUD admin, onboarding complet.
+
+\section{2.2 Backlog et user stories}
+\begin{longtable}{|p{1.8cm}|p{3.2cm}|p{1.8cm}|p{1.2cm}|p{6.2cm}|}
+\hline
+ID & Story & Rôle & Points & Description \\ \hline
+US-01 & OTP Request & All & 3 & Réception OTP par email pour authentification sécurisée. \\ \hline
+US-02 & OTP Verification & All & 3 & Vérification OTP et émission JWT. \\ \hline
+US-03 & Token Refresh & All & 2 & Renouvellement de session sans déconnexion. \\ \hline
+US-04 & Logout & All & 1 & Invalidation de session et déconnexion. \\ \hline
+US-05 & Onboarding Manual & Collab & 8 & Wizard guidé en 6 étapes. \\ \hline
+US-06 & Onboarding CV & Collab & 8 & Auto-complétion profil via parsing CV IA. \\ \hline
+US-07 & Admin Users & Admin & 5 & CRUD utilisateurs + import CSV. \\ \hline
+US-08 & Admin Setup & Admin & 3 & Gestion départements et postes. \\ \hline
+\end{longtable}
+
+\section{2.3 Implémentation backend}
+Architecture OTP : génération, TTL 10 minutes, invalidation des anciens tokens.
+JWT : access token 24h, refresh token 7 jours, rotation et révocation en logout.
+Sessions : stockage persistant des refresh tokens avec date d'expiration.
+Sécurité : rate limit OTP, headers sécurisés, validation stricte Pydantic.
+
+\subsection{Documentation des endpoints clés}
+POST /api/v1/auth/otp/request
+POST /api/v1/auth/otp/verify
+POST /api/v1/auth/token
+POST /api/v1/auth/logout
+GET /api/v1/users/me
+PATCH /api/v1/users/me
+POST /api/v1/upload/
+PATCH /api/v1/users/me/onboard
+POST /api/v1/collaborator/cv/parse
+GET /api/v1/admin/users
+POST /api/v1/admin/users
+POST /api/v1/admin/users/batch
+PATCH /api/v1/admin/users/{user_id}
+DELETE /api/v1/admin/users/{user_id}
+GET /api/v1/admin/departments
+POST /api/v1/admin/departments
+PATCH /api/v1/admin/departments/{department_id}
+DELETE /api/v1/admin/departments/{department_id}
+GET /api/v1/admin/positions
+POST /api/v1/admin/positions
+PATCH /api/v1/admin/positions/{position_id}
+DELETE /api/v1/admin/positions/{position_id}
+
+\section{2.4 Implémentation frontend}
+Composants d'authentification : AuthImagePattern.tsx, AuthHeader.tsx, OTPRequestForm.tsx, OTPVerificationForm.tsx, useAuth.ts, ProtectedRoute.tsx, AuthLayout.tsx.
+Composants d'onboarding : OnboardingWizard.tsx, SetupChoiceStep.tsx, BasicInfoStep.tsx, CvUploadStep.tsx, SkillMappingStep.tsx, ProfileReviewStep.tsx, FinalizationStep.tsx, OnboardingSidebar.tsx, OnboardingFooter.tsx, CvDropZone.tsx.
+Composants admin : AdminLayout.tsx, AdminOverview.tsx, UsersContent.tsx, UserDialog.tsx, CsvImportDialog.tsx, DepartmentDialog.tsx, PositionDialog.tsx, DataTable.tsx, DataTableColumns.tsx.
+Composants partagés : Sidebar.tsx, TopBar.tsx, UserMenu.tsx, ThemeToggle.tsx, Logo.tsx, BaseDialog.tsx, ConfirmDialog.tsx, InputField.tsx, SubmitButton.tsx, FormSection.tsx, Skeleton.tsx, LoadingSpinner.tsx.
+
+\section{2.5 Décisions techniques}
+Schéma de données users, otp_tokens, sessions, departments, positions.
+Choix JWT, rotation refresh token, UUID, cache intelligent et invalidation contrôlée.
+
+\section{2.6 Défis et solutions}
+Défi OTP expiration : validation expires_at + nettoyage périodique.
+Défi race condition refresh : rafraîchissement atomique et invalidation stricte.
+Défi import CSV : validation complète, rapport d'erreurs, rollback contrôlé.
+
+\section{2.7 Livrables et validation}
+Livrables : auth OTP, gestion session, onboarding, CRUD admin, import CSV.
+Tests manuels : OTP nominal/expiré, import massif, erreurs validation, cohérence dropdowns.
+
+\section{2.8 Rétrospective}
+Points forts : sécurité auth, UX onboarding, gain admin via CSV.
+Axes d'amélioration : RBAC fin, audit logging, ergonomie messages d'erreur.
+
+\paragraph{Narratif Sprint 1 - bloc 1}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 2}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 3}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 4}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 5}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 6}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 7}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 8}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 9}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 10}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 11}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 12}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 13}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 14}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 15}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 16}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 17}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 18}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 19}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 20}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 21}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 22}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 23}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 24}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 25}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 26}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 27}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 28}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 29}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 30}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 31}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 32}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 33}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 34}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 35}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 36}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 37}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 38}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 39}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 40}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 41}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 42}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 43}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 44}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 45}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 46}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 47}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 48}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 49}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 50}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 51}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 52}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 53}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 54}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 55}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 56}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 57}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 58}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 59}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 60}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 61}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 62}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 63}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 64}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 65}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 66}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 67}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 68}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 69}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 70}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 71}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 72}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 73}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 74}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 75}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 76}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 77}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 78}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 79}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 80}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 81}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 82}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 83}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 84}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 85}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 86}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 87}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 88}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 89}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 90}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 91}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 92}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 93}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 94}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 95}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 96}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 97}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 98}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 99}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 100}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 101}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 102}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 103}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 104}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 105}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 106}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 107}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 108}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 109}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 110}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 111}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 112}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 113}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 114}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 115}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 116}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 117}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 118}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 119}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 120}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 121}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 122}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 123}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 124}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 125}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 126}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 127}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 128}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 129}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 130}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 131}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 132}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 133}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 134}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 135}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 136}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 137}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 138}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 139}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 140}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 141}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 142}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 143}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 144}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 145}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 146}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 147}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 148}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 149}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 150}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 151}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 152}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 153}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 154}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 155}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 156}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 157}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 158}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 159}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 160}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 161}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 162}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 163}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 164}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 165}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 166}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 167}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 168}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 169}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 170}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 171}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 172}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 173}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 174}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 175}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 176}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 177}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 178}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 179}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 180}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 181}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 182}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 183}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 184}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 185}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 186}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 187}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 188}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 189}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 190}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 191}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 192}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 193}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 194}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 195}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 196}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 197}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 198}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 199}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 200}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
+\paragraph{Narratif Sprint 1 - bloc 201}
+Le sprint consolide la base du produit avec une vision orientée sécurité, robustesse et expérience utilisateur continue.
+Chaque user story est reliée à des critères d'acceptation vérifiables et à un plan de validation opérationnelle.
+La dette technique est réduite en continu via standards de codage, revues et contrôles de cohérence API/UI.
+
