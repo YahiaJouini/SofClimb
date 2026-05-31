@@ -1,0 +1,174 @@
+\chapter{Architecture logicielle et intégration technologique}
+
+\section{Introduction}
+Ce chapitre présente l'architecture transversale de SofClimb et intègre le
+contenu technologique issu de l'inventaire séparé fourni dans
+\texttt{technologies.pdf}. L'objectif est de montrer comment les choix de stack
+servent directement les besoins de performance, de maintenabilité et
+d'évolutivité du projet.
+
+\section{Vue d'ensemble de l'architecture}
+SofClimb suit une architecture client--serveur découplée organisée autour de
+quatre couches :
+
+\begin{enumerate}
+  \item une couche \textbf{présentation} en React 19/TypeScript ;
+  \item une couche \textbf{API métier} en FastAPI ;
+  \item une couche \textbf{persistance} en PostgreSQL via SQLAlchemy 2.0 ;
+  \item une couche \textbf{IA et traitements spécialisés} pour le parsing de CV,
+        les recommandations et l'aide au ranking.
+\end{enumerate}
+
+Cette séparation favorise une évolution indépendante du frontend et du backend,
+tout en gardant une cohérence de contrat via OpenAPI et les schémas Pydantic.
+
+\placeholderfigure{Schéma d'architecture globale de SofClimb}{Diagramme attendu : frontend React, API FastAPI, pipeline IA, PostgreSQL, stockage de fichiers et flux principaux entre les rôles Collaborateur, Talent Manager et Admin.}{fig:global-architecture}
+
+\section{Architecture frontend}
+Le frontend utilise \textbf{React 19} pour la composition d'interfaces
+réactives et \textbf{TypeScript} pour le typage strict des contrats de données
+\cite{react19,typescript}. \textbf{Vite} a été retenu pour la rapidité de son
+serveur de développement et l'efficacité de la chaîne de build \cite{vite}. Le
+projet s'appuie également sur \textbf{TanStack Query} pour la gestion de l'état
+serveur, \textbf{TanStack Router} pour une navigation structurée, et des
+bibliothèques comme \textbf{Zod}, \textbf{Zustand}, \textbf{Tailwind CSS} et
+\textbf{shadcn/ui} pour la validation côté client, l'état global ponctuel et la
+construction d'une interface cohérente.
+
+Ces choix répondent à trois besoins :
+\begin{itemize}
+  \item réutiliser des composants métier sur plusieurs parcours ;
+  \item sécuriser la manipulation des données échangées avec l'API ;
+  \item garder une expérience utilisateur fluide malgré la richesse fonctionnelle
+        du produit.
+\end{itemize}
+
+\section{Architecture backend}
+Le backend de SofClimb repose sur \textbf{FastAPI} \cite{fastapi}, choisi pour
+ses performances, sa compatibilité native avec l'asynchrone et sa documentation
+OpenAPI automatique. \textbf{SQLAlchemy 2.0} assure l'accès à la base selon une
+approche orientée domaine et compatible \textit{async/await}
+\cite{sqlalchemy}. \textbf{Pydantic v2} joue un rôle central dans la validation
+et la sérialisation des données \cite{pydantic}.
+
+Le backend expose plusieurs groupes d'endpoints, synthétisés à partir de
+\texttt{API\_SPEC.md} :
+
+\begin{table}[htbp]
+  \centering
+  \caption{Synthèse des domaines API de SofClimb}
+  \label{tab:api-domains}
+  \begin{tabular}{|p{3.4cm}|p{9.7cm}|}
+    \hline
+    \textbf{Domaine} & \textbf{Responsabilités principales} \\
+    \hline
+    Authentification & OTP, vérification, rafraîchissement de session, déconnexion. \\
+    \hline
+    Profil collaborateur & Gestion du profil courant, contact, CV, expériences, formations, certifications et aperçu public. \\
+    \hline
+    Compétences & Navigation dans le référentiel, auto-déclaration, demandes de skills, validation talent manager. \\
+    \hline
+    Projets et staffing & Création de projets et de rôles, publication, candidatures, revue, affectation et roster. \\
+    \hline
+    Formations & Catalogue, inscriptions, soumission de preuves et vérifications. \\
+    \hline
+    Notifications & Centre de notifications, vue compacte et marquage comme lu. \\
+    \hline
+    Administration & Utilisateurs, départements, positions et indicateurs de gouvernance. \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\section{Architecture des données}
+Le schéma relationnel décrit dans \texttt{SCHEMA.md} a été conçu pour couvrir
+les grands sous-domaines du produit. On peut le regrouper comme suit :
+
+\begin{itemize}
+  \item \textbf{Gouvernance :} utilisateurs, départements, positions ;
+  \item \textbf{Profil collaborateur :} entité collaborateur, expériences,
+        formations, certifications, compétences collaborateur ;
+  \item \textbf{Référentiel métier :} catégories, compétences et demandes de
+        compétences ;
+  \item \textbf{Staffing :} projets, rôles projet, candidatures, affectations ;
+  \item \textbf{Apprentissage :} catalogue de formations, inscriptions,
+        vérifications ;
+  \item \textbf{Pilotage :} notifications et statuts métiers associés.
+\end{itemize}
+
+Le modèle privilégie une base relationnelle normalisée afin de garantir la
+cohérence des données, la traçabilité des décisions et la facilité des analyses
+futures. La présence d'énumérations canoniques (statuts de candidatures,
+origines des compétences, rôles système, types de notification) simplifie les
+contrats entre backend et frontend.
+
+\section{Flux de données principaux}
+
+\subsection{Flux d'onboarding et d'import CV}
+Le premier flux majeur commence par l'authentification, se poursuit par
+l'onboarding, puis se prolonge éventuellement par l'import du CV. Le fichier PDF
+est téléversé, analysé par le pipeline dédié et transformé en données
+structurées avant d'être revu par le collaborateur.
+
+\subsection{Flux de staffing}
+Le talent manager publie un projet et ses rôles, le collaborateur consulte le
+marketplace, candidate, puis le talent manager examine les dossiers et prend une
+décision de revue ou d'affectation. Les changements d'état alimentent le système
+de notifications.
+
+\subsection{Flux de montée en compétences}
+Lorsqu'un écart de compétences est identifié, SofClimb peut recommander des
+compétences à acquérir ou des formations pertinentes. Le collaborateur s'inscrit
+à une formation, soumet un justificatif et le talent manager vérifie la
+complétion. Le résultat peut ensuite enrichir le profil de compétences.
+
+\section{Intégration de l'intelligence artificielle}
+L'intégration IA repose sur un pipeline maîtrisé plutôt que sur des appels LLM
+directs et opaques. \textbf{Pydantic AI} permet d'encadrer les échanges avec le
+modèle, tandis que \textbf{Groq} fournit l'inférence pour les traitements de CV
+et d'assistance métier \cite{pydanticai,groq}. Les bibliothèques
+\textbf{pdfplumber} et \textbf{PyMuPDF} servent à fiabiliser l'extraction de
+texte depuis les CV PDF \cite{pdfplumber,pymupdf}.
+
+Le choix de cette architecture répond à quatre objectifs :
+\begin{enumerate}
+  \item limiter les erreurs de structure dans les sorties IA ;
+  \item rendre les traitements observables et réessayables ;
+  \item conserver des résultats réconciliables avec le schéma relationnel ;
+  \item garder le contrôle métier côté utilisateur humain.
+\end{enumerate}
+
+\section{Résumé des choix technologiques}
+Les technologies majeures intégrées dans la solution sont résumées dans le
+Tableau~\ref{tab:tech-summary}. Ce tableau reprend les éléments utiles de
+\texttt{technologies.pdf} en les repositionnant dans l'architecture du projet.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Synthèse des technologies intégrées dans SofClimb}
+  \label{tab:tech-summary}
+  \begin{tabular}{|p{3.1cm}|p{4.2cm}|p{5.8cm}|}
+    \hline
+    \textbf{Couche} & \textbf{Technologies} & \textbf{Apport principal} \\
+    \hline
+    Frontend & React 19, TypeScript, Vite, TanStack Query/Router & Construction d'interfaces réactives, typage fort, navigation structurée et synchronisation des données. \\
+    \hline
+    UI et ergonomie & Tailwind CSS, shadcn/ui, Zustand, Zod & Cohérence visuelle, composants réutilisables, validation client et gestion d'état ponctuelle. \\
+    \hline
+    Backend & Python, FastAPI, SQLAlchemy 2.0, Pydantic v2 & API performante, validation stricte, persistance asynchrone et contrats de données robustes. \\
+    \hline
+    IA & Pydantic AI, Groq, pdfplumber, PyMuPDF & Parsing de CV, extraction structurée et aide à la décision. \\
+    \hline
+    Données & PostgreSQL & Stockage relationnel fiable, normalisé et extensible. \\
+    \hline
+    Infrastructure & Docker, Docker Compose, Bun, GitHub & Exécution reproductible, chaîne de développement rapide et collaboration outillée. \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\section*{Conclusion}
+L'architecture de SofClimb montre qu'un produit de mobilité interne efficace
+repose autant sur la structuration des données que sur la qualité de ses
+interfaces et de ses mécanismes d'assistance. Les choix technologiques retenus
+sont cohérents avec les exigences du projet : rapidité de développement,
+fiabilité des contrats, évolutivité et capacité à intégrer l'IA sans compromettre
+la maîtrise fonctionnelle.

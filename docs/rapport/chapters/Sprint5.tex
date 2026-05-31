@@ -1,0 +1,133 @@
+\chapter{Sprint 5 -- Formations, notifications, IA et finalisation}
+
+\section{Objectif du sprint}
+Le dernier sprint avait pour objectif de fermer la boucle métier de SofClimb en
+ajoutant les briques qui rendent la plateforme réellement intelligente et
+opérationnelle : catalogue de formations, notifications, parsing de CV,
+recommandations et assistance IA au talent manager.
+
+\section{Backlog du sprint}
+\begin{longtable}{|p{1.5cm}|p{4.4cm}|p{7.8cm}|p{1.7cm}|}
+\caption{User stories du Sprint 5}\label{tab:sprint5-stories}\\
+\hline
+\textbf{ID} & \textbf{Acteur} & \textbf{User story} & \textbf{Priorité} \\
+\hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Acteur} & \textbf{User story} & \textbf{Priorité} \\
+\hline
+\endhead
+US5.1 & Talent Manager & En tant que talent manager, je souhaite publier un catalogue de formations et suivre les inscriptions afin de piloter la montée en compétences. & Haute \\
+\hline
+US5.2 & Collaborateur & En tant que collaborateur, je souhaite m'inscrire à une formation et soumettre une preuve de complétion. & Haute \\
+\hline
+US5.3 & Collaborateur & En tant que collaborateur, je souhaite recevoir des notifications sur mes actions et mes candidatures afin de suivre mon parcours. & Moyenne \\
+\hline
+US5.4 & Collaborateur & En tant que collaborateur, je souhaite parser automatiquement mon CV et obtenir des recommandations de compétences. & Haute \\
+\hline
+US5.5 & Talent Manager & En tant que talent manager, je souhaite bénéficier d'une aide au classement des candidatures afin d'accélérer le staffing. & Haute \\
+\hline
+US5.6 & Système & En tant que plateforme, je souhaite recommander des formations pertinentes pour combler les écarts d'un rôle projet. & Moyenne \\
+\hline
+\end{longtable}
+
+\section{Implémentation technique}
+
+\subsection{Backend réalisé}
+Le Sprint 5 a consolidé les dernières briques métier :
+
+\begin{itemize}
+  \item notifications : \texttt{/api/v1/notifications},
+        \texttt{/api/v1/notifications/dropdown},
+        \texttt{/api/v1/notifications/read-all} ;
+  \item catalogue collaborateur : \texttt{/api/v1/collaborator/training-catalog},
+        \texttt{/api/v1/collaborator/training-catalog/\{catalog\_id\}/enroll},
+        \texttt{/api/v1/collaborator/training-catalog/enrollments} et la
+        soumission de preuves ;
+  \item catalogue talent manager :
+        \texttt{/api/v1/talent-manager/training-catalog} et les endpoints de
+        vérification associés ;
+  \item IA collaborateur : \texttt{/api/v1/collaborator/cv/parse},
+        \texttt{/api/v1/collaborator/recommendations/skills} et
+        \texttt{/api/v1/collaborator/projects/roles/\{role\_id\}/training-recommendations} ;
+  \item IA talent manager :
+        \texttt{/api/v1/talent-manager/projects/roles/\{role\_id\}/ai-recommend}
+        et \texttt{/api/v1/talent-manager/projects/roles/\{role\_id\}/rank-applications}.
+\end{itemize}
+
+Le pipeline d'analyse de CV mobilise des technologies dédiées comme
+\textit{pdfplumber}, \textit{PyMuPDF}, \textit{Pydantic AI} et l'inférence LLM
+via Groq \cite{pdfplumber,pymupdf,pydanticai,groq}. Le principe retenu consiste
+à extraire le texte, le découper en fragments, solliciter le modèle de langage,
+fusionner les résultats puis les valider par schéma strict. Cette conception
+réduit les risques d'hallucination brute et rend le traitement plus robuste.
+
+\subsection{Frontend réalisé}
+Les composants livrés ou consolidés sur ce sprint sont les suivants :
+
+\begin{itemize}
+  \item notifications et interactions globales :
+        \texttt{NotificationsDropdown.tsx} et \texttt{AnimatedDropdown.tsx} ;
+  \item vue d'ensemble collaborateur : \texttt{CollaboratorOverview.tsx},
+        \texttt{ProfileCompletionCard.tsx}, \texttt{SkillsSummaryCard.tsx},
+        \texttt{SkillGapRadar.tsx}, \texttt{ApplicationsStatusCard.tsx},
+        \texttt{CurrentAssignmentCard.tsx} et
+        \texttt{TrainingRecommendationsCard.tsx} ;
+  \item catalogue de formations côté talent manager :
+        \texttt{TrainingCatalogContent.tsx},
+        \texttt{TrainingCatalogDialog.tsx} et
+        \texttt{EnrolledCollaboratorsDialog.tsx} ;
+  \item parcours CV intelligent : \texttt{CvProfileReviewBody.tsx} ainsi que les
+        étapes de mapping et de revue déjà mises en place dans les sprints
+        précédents.
+\end{itemize}
+
+\section{Décisions d'architecture}
+Ce sprint a transformé SofClimb en système en boucle fermée. Les décisions clés
+sont :
+
+\begin{enumerate}
+  \item \textbf{Relier recommandation et montée en compétences} : lorsqu'un rôle
+        projet révèle un écart, le système doit proposer une action (formation,
+        skill à développer, candidature à préparer) ;
+  \item \textbf{Conserver l'humain dans la boucle} : les recommandations et les
+        classements IA assistent la décision sans la remplacer ;
+  \item \textbf{Notifier les changements d'état} pour éviter les pertes
+        d'information dans un processus impliquant plusieurs acteurs et plusieurs
+        étapes asynchrones.
+\end{enumerate}
+
+\section{Livrables du sprint}
+Le Sprint 5 a livré :
+
+\begin{itemize}
+  \item un catalogue de formations complet avec inscriptions et vérifications ;
+  \item un centre de notifications ;
+  \item un parsing de CV assisté par IA ;
+  \item des recommandations de compétences et de formations ;
+  \item une aide au classement des candidatures pour le talent manager ;
+  \item des composants de tableau de bord et de synthèse finale.
+\end{itemize}
+
+\placeholderfigure{Interface de classement assisté par IA}{Capture attendue : écran talent manager de recommandation ou de ranking des candidatures pour un rôle projet.}{fig:sprint5-ranking}
+
+\placeholderfigure{Graphiques du tableau de bord TM}{Capture attendue : indicateurs visuels de suivi du staffing, des compétences ou des inscriptions aux formations.}{fig:sprint5-dashboard}
+
+\placeholderfigure{Catalogue de formations}{Capture attendue : consultation du catalogue, inscription et suivi des vérifications de complétion.}{fig:sprint5-training}
+
+\section{Défis rencontrés et solutions apportées}
+Le défi majeur de ce sprint résidait dans l'intégration pragmatique de l'IA.
+L'objectif n'était pas d'ajouter une couche technologique superficielle, mais de
+fournir une valeur métier mesurable. Pour cela, les traitements IA ont été
+encadrés par des validations strictes et positionnés à des endroits précis du
+produit : import du profil, recommandation et aide au staffing. Un autre défi a
+concerné la cohérence entre actions métier et notifications ; il a été traité
+par la centralisation des événements significatifs dans le système.
+
+\section{Sprint review et rétrospective}
+La revue du Sprint 5 a démontré que SofClimb couvrait désormais l'ensemble de sa
+proposition de valeur : référentiel de compétences, parcours collaborateur,
+marketplace, formation et assistance IA. La rétrospective finale a mis en avant
+la pertinence d'un développement incrémental : les briques IA n'auraient pas eu
+de valeur sans la qualité des sprints précédents, qui ont structuré les données
+et les parcours métier nécessaires.

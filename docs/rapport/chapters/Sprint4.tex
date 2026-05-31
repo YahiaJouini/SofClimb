@@ -1,0 +1,114 @@
+\chapter{Sprint 4 -- Marketplace projet et processus de staffing}
+
+\section{Objectif du sprint}
+L'objectif du Sprint 4 était de relier enfin les compétences disponibles aux
+besoins opérationnels de l'entreprise. Ce sprint devait permettre au talent
+manager de publier des projets et des rôles, et au collaborateur d'explorer le
+marketplace, de candidater et de suivre ses opportunités internes.
+
+\section{Backlog du sprint}
+\begin{longtable}{|p{1.5cm}|p{4.4cm}|p{7.8cm}|p{1.7cm}|}
+\caption{User stories du Sprint 4}\label{tab:sprint4-stories}\\
+\hline
+\textbf{ID} & \textbf{Acteur} & \textbf{User story} & \textbf{Priorité} \\
+\hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Acteur} & \textbf{User story} & \textbf{Priorité} \\
+\hline
+\endhead
+US4.1 & Talent Manager & En tant que talent manager, je souhaite créer des projets et des rôles afin de matérialiser les besoins de staffing. & Haute \\
+\hline
+US4.2 & Collaborateur & En tant que collaborateur, je souhaite consulter les opportunités du marketplace interne afin d'identifier les rôles qui correspondent à mon profil. & Haute \\
+\hline
+US4.3 & Collaborateur & En tant que collaborateur, je souhaite candidater à un rôle et suivre l'état de ma candidature. & Haute \\
+\hline
+US4.4 & Talent Manager & En tant que talent manager, je souhaite examiner les candidatures et affecter directement un collaborateur lorsque cela est pertinent. & Haute \\
+\hline
+US4.5 & Talent Manager & En tant que talent manager, je souhaite visualiser l'équipe affectée à un projet afin d'assurer le suivi de sa constitution. & Moyenne \\
+\hline
+\end{longtable}
+
+\section{Implémentation technique}
+
+\subsection{Backend réalisé}
+Le backend a introduit le sous-domaine projet/staffing, structuré autour des
+entités \texttt{projects}, \texttt{project\_roles}, \texttt{applications} et
+\texttt{assignments} documentées dans \texttt{SCHEMA.md}. Les endpoints majeurs
+sont :
+
+\begin{itemize}
+  \item côté collaborateur : \texttt{/api/v1/collaborator/projects},
+        \texttt{/api/v1/collaborator/projects/\{project\_id\}},
+        \texttt{/api/v1/collaborator/projects/roles/\{role\_id\}/apply},
+        \texttt{/api/v1/collaborator/projects/applications} et
+        \texttt{/api/v1/collaborator/my-projects} ;
+  \item côté talent manager : \texttt{/api/v1/talent-manager/projects/},
+        \texttt{/api/v1/talent-manager/projects/\{project\_id\}/roles},
+        \texttt{/api/v1/talent-manager/projects/roles/\{role\_id\}/publish},
+        \texttt{/api/v1/talent-manager/projects/roles/\{role\_id\}/assign},
+        \texttt{/api/v1/talent-manager/projects/applications} et
+        \texttt{/api/v1/talent-manager/projects/applications/\{application\_id\}/review}.
+\end{itemize}
+
+\subsection{Frontend réalisé}
+Le frontend a décliné ces parcours en deux univers complémentaires.
+
+\begin{itemize}
+  \item \textbf{Marketplace collaborateur :}
+        \texttt{MarketplaceContent.tsx},
+        \texttt{MarketplaceProjectCard.tsx},
+        \texttt{MarketplaceDetailContent.tsx},
+        \texttt{MarketplaceRoleCard.tsx},
+        \texttt{MarketplaceQuickViewDialog.tsx},
+        \texttt{RoleSummaryList.tsx},
+        \texttt{MyApplicationsContent.tsx} et
+        \texttt{ApplicationDetailsDialog.tsx} ;
+  \item \textbf{Gestion projet talent manager :}
+        \texttt{ProjectsContent.tsx}, \texttt{ProjectDialog.tsx},
+        \texttt{ProjectDetailsContent.tsx}, \texttt{ProjectRolesList.tsx},
+        \texttt{RoleDialog.tsx}, \texttt{ApplicationsDialog.tsx},
+        \texttt{DirectAssignDialog.tsx}, \texttt{RejectionDialog.tsx},
+        \texttt{TeamRosterTab.tsx} et \texttt{TeamRosterDialog.tsx}.
+\end{itemize}
+
+\section{Décisions d'architecture}
+Les choix suivants ont structuré ce sprint :
+
+\begin{enumerate}
+  \item \textbf{Modéliser séparément projet et rôle} pour permettre à un même
+        projet de porter plusieurs besoins de compétences ;
+  \item \textbf{Distinguer candidature et affectation} afin de tracer les étapes
+        du processus de staffing ;
+  \item \textbf{Préparer le terrain aux recommandations IA} en exposant les
+        compétences requises au niveau du rôle projet et non du seul projet.
+\end{enumerate}
+
+\section{Livrables du sprint}
+Les livrables du Sprint 4 comprennent :
+
+\begin{itemize}
+  \item un module complet de gestion de projets et de rôles ;
+  \item un marketplace interne de consultation et de candidature ;
+  \item un espace de revue et d'affectation des candidatures ;
+  \item une vue \textit{My Projects} pour le suivi des affectations côté
+        collaborateur.
+\end{itemize}
+
+\placeholderfigure{Interface du marketplace interne}{Capture attendue : liste des projets, détail d'un rôle et dialogue de candidature.}{fig:sprint4-marketplace}
+
+\section{Défis rencontrés et solutions apportées}
+Le défi principal a été de traduire un processus RH souvent informel en un flux
+numérique clair. La séparation entre projets, rôles, candidatures et affectations
+s'est révélée indispensable pour conserver la traçabilité des décisions.
+L'autre difficulté concernait la présentation des opportunités au collaborateur :
+il fallait fournir un niveau de détail suffisant sans surcharger l'interface.
+Un système de cartes, de dialogues rapides et de vues détaillées a permis de
+maintenir cet équilibre.
+
+\section{Sprint review et rétrospective}
+La revue a montré que le coeur métier de SofClimb fonctionnait désormais de
+façon tangible : les besoins projet pouvaient être publiés et transformés en
+candidatures puis en affectations. En rétrospective, ce sprint a confirmé que la
+qualité du modèle de données conditionne directement la fluidité du processus de
+staffing et la qualité des futurs calculs de matching.

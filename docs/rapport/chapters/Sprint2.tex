@@ -1,0 +1,111 @@
+\chapter{Sprint 2 -- Profil collaborateur et parcours CV}
+
+\section{Objectif du sprint}
+L'objectif du deuxième sprint était de transformer le compte utilisateur créé au
+Sprint 1 en un \textit{profil professionnel exploitable}. Ce sprint devait
+permettre au collaborateur de renseigner ses informations personnelles, ses
+expériences, ses formations, ses certifications et son CV, tout en préparant le
+terrain au pipeline d'analyse automatisée.
+
+\section{Backlog du sprint}
+\begin{longtable}{|p{1.5cm}|p{4.4cm}|p{7.8cm}|p{1.7cm}|}
+\caption{User stories du Sprint 2}\label{tab:sprint2-stories}\\
+\hline
+\textbf{ID} & \textbf{Acteur} & \textbf{User story} & \textbf{Priorité} \\
+\hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Acteur} & \textbf{User story} & \textbf{Priorité} \\
+\hline
+\endhead
+US2.1 & Collaborateur & En tant que collaborateur, je souhaite consulter et modifier mon profil professionnel afin de refléter ma situation réelle. & Haute \\
+\hline
+US2.2 & Collaborateur & En tant que collaborateur, je souhaite ajouter mes expériences, formations et certifications pour valoriser mon parcours. & Haute \\
+\hline
+US2.3 & Collaborateur & En tant que collaborateur, je souhaite téléverser et remplacer mon CV afin d'accélérer la complétion de mon profil. & Haute \\
+\hline
+US2.4 & Collaborateur & En tant que collaborateur, je souhaite disposer d'un aperçu public de mon profil afin qu'il soit consultable dans les parcours de staffing. & Moyenne \\
+\hline
+US2.5 & Système & En tant que plateforme, je souhaite préparer les données du profil à une future analyse IA et à une réutilisation dans les modules de matching. & Haute \\
+\hline
+\end{longtable}
+
+\section{Implémentation technique}
+
+\subsection{Backend réalisé}
+Le backend du Sprint 2 a étendu l'API pour couvrir l'ensemble du cycle de vie du
+profil collaborateur :
+
+\begin{itemize}
+  \item profil : \texttt{/api/v1/collaborator/profile/me},
+        \texttt{/api/v1/collaborator/profile/contact},
+        \texttt{/api/v1/collaborator/profile/cv} ;
+  \item éducation : \texttt{/api/v1/collaborator/education} ;
+  \item certifications : \texttt{/api/v1/collaborator/certification} ;
+  \item expériences : \texttt{/api/v1/collaborator/work-experience} ;
+  \item formations personnelles : \texttt{/api/v1/collaborator/training} ;
+  \item vues publiques : \texttt{/api/v1/profiles/\{collaborator\_id\}} et
+        \texttt{/api/v1/profiles/\{collaborator\_id\}/tiny}.
+\end{itemize}
+
+Le modèle de données s'est enrichi avec les tables d'expérience, de formation,
+de certification et les informations détaillées du collaborateur. Cette phase a
+posé la base des futures évaluations de compétences et des recommandations.
+
+\subsection{Frontend réalisé}
+Le Sprint 2 a livré les interfaces de gestion du profil :
+
+\begin{itemize}
+  \item cartes principales : \texttt{ProfileCard.tsx}, \texttt{AboutCard.tsx},
+        \texttt{ContactCard.tsx}, \texttt{CvCard.tsx} et
+        \texttt{LeftSection.tsx} ;
+  \item dialogues d'édition : \texttt{EditProfileDialog.tsx},
+        \texttt{EditAboutDialog.tsx}, \texttt{EditContactDialog.tsx} ;
+  \item blocs métiers : \texttt{Education.tsx}, \texttt{Certification.tsx},
+        \texttt{Experience.tsx}, \texttt{Training.tsx} et leurs dialogues
+        associés ;
+  \item mise à jour guidée via CV : \texttt{CvUpdateModal.tsx},
+        \texttt{UpdateUploadStep.tsx}, \texttt{UpdateBasicInfoStep.tsx},
+        \texttt{UpdateSkillMappingStep.tsx}, \texttt{UpdateReviewStep.tsx} et
+        \texttt{UpdateFinalizeStep.tsx} ;
+  \item visualisation publique : \texttt{CollaboratorProfilePage.tsx}.
+\end{itemize}
+
+\section{Décisions d'architecture}
+Deux orientations fortes ont guidé ce sprint.
+
+\begin{enumerate}
+  \item \textbf{Découper le profil en sous-domaines} (about, contact,
+        expériences, formations, certifications, CV) pour limiter les écrans
+        monolithiques et faciliter la réutilisation des composants.
+  \item \textbf{Traiter le CV comme une source complémentaire et non unique}
+        afin de laisser au collaborateur la maîtrise de ses données, même après
+        passage dans le pipeline automatisé.
+\end{enumerate}
+
+\section{Livrables du sprint}
+Les livrables majeurs du Sprint 2 sont :
+
+\begin{itemize}
+  \item un espace profil complet et modulaire ;
+  \item des formulaires CRUD pour les expériences, certifications et formations ;
+  \item un mécanisme d'upload et de remplacement du CV ;
+  \item une vue publique légère du profil exploitable par les acteurs métier.
+\end{itemize}
+
+\placeholderfigure{Interface de construction du profil collaborateur}{Capture attendue : fiche profil, sections d'expérience/formation/certification et bloc CV.}{fig:sprint2-profile}
+
+\section{Défis rencontrés et solutions apportées}
+Le défi principal a consisté à concilier richesse de l'information et simplicité
+d'usage. Une saisie trop dense aurait pénalisé l'adoption ; une saisie trop
+pauvre aurait réduit la qualité des recommandations futures. La solution retenue
+combine donc formulaires ciblés, édition incrémentale et import guidé à partir
+du CV, ce qui réduit la friction tout en améliorant progressivement la qualité
+du profil.
+
+\section{Sprint review et rétrospective}
+La revue de sprint a montré que SofClimb cessait d'être un simple portail
+sécurisé pour devenir un véritable référentiel de profils. La rétrospective a
+souligné l'importance d'un modèle de données cohérent et d'interfaces de saisie
+modulaires. Elle a également confirmé que la qualité du profil constitue le
+pré-requis de tout moteur de matching ou de recommandation crédible.

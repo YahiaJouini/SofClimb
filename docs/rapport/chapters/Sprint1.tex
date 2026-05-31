@@ -1,0 +1,128 @@
+\chapter{Sprint 1 -- Fondations, authentification et administration}
+
+\section{Objectif du sprint}
+L'objectif du premier sprint était de rendre la plateforme exploitable de bout
+en bout sur ses fondations : initialisation de l'architecture, sécurisation de
+l'accès, parcours d'onboarding et mise en place des premiers écrans
+administratifs. Le résultat attendu était un incrément exécutable permettant à
+un utilisateur de s'authentifier, d'accéder à son espace personnel et à un
+administrateur de piloter les données de base de l'organisation.
+
+\section{Backlog du sprint}
+\begin{longtable}{|p{1.5cm}|p{4.4cm}|p{7.8cm}|p{1.7cm}|}
+\caption{User stories du Sprint 1}\label{tab:sprint1-stories}\\
+\hline
+\textbf{ID} & \textbf{Acteur} & \textbf{User story} & \textbf{Priorité} \\
+\hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Acteur} & \textbf{User story} & \textbf{Priorité} \\
+\hline
+\endhead
+US1.1 & Collaborateur & En tant qu'utilisateur, je souhaite demander un code OTP et vérifier mon identité afin d'accéder de manière sécurisée à la plateforme. & Haute \\
+\hline
+US1.2 & Collaborateur & En tant qu'utilisateur nouvellement connecté, je souhaite finaliser mon onboarding pour personnaliser mon espace et initialiser mon profil. & Haute \\
+\hline
+US1.3 & Administrateur & En tant qu'administrateur, je souhaite créer, modifier et supprimer des comptes afin de maîtriser l'accès au système. & Haute \\
+\hline
+US1.4 & Administrateur & En tant qu'administrateur, je souhaite importer des utilisateurs par lot pour accélérer le provisioning initial. & Moyenne \\
+\hline
+US1.5 & Administrateur & En tant qu'administrateur, je souhaite gérer les départements et les positions afin de structurer les données RH de référence. & Haute \\
+\hline
+US1.6 & Système & En tant que plateforme, je souhaite disposer d'un socle de navigation et d'un thème cohérent afin d'offrir une expérience homogène dès le premier incrément. & Moyenne \\
+\hline
+\end{longtable}
+
+\section{Implémentation technique}
+
+\subsection{Backend réalisé}
+Le socle backend a été construit autour de FastAPI \cite{fastapi} avec une API
+REST documentée automatiquement. Les principaux points d'entrée livrés durant ce
+sprint sont :
+
+\begin{itemize}
+  \item authentification : \texttt{/api/v1/auth/otp/request},
+        \texttt{/api/v1/auth/otp/verify}, \texttt{/api/v1/auth/logout} et
+        \texttt{/api/v1/auth/token} ;
+  \item gestion du profil courant : \texttt{/api/v1/users/me},
+        \texttt{/api/v1/users/me/onboard} et \texttt{/api/v1/upload/} ;
+  \item administration : \texttt{/api/v1/admin/users},
+        \texttt{/api/v1/admin/users/batch}, \texttt{/api/v1/admin/departments},
+        \texttt{/api/v1/admin/positions} et \texttt{/api/v1/admin/overview}.
+\end{itemize}
+
+Ces endpoints ont été adossés au modèle relationnel initial (utilisateurs,
+départements, positions) et à une validation stricte des requêtes et réponses
+via Pydantic v2 \cite{pydantic}. Le stockage des données d'identité et des
+relations de gouvernance s'appuie sur PostgreSQL via SQLAlchemy 2.0
+asynchrone \cite{sqlalchemy,postgresql}.
+
+\subsection{Frontend réalisé}
+Le frontend a fourni les premiers parcours utilisateurs en React 19
+\cite{react19}. Les composants structurants identifiés dans
+\texttt{COMPONENTS.md} sont notamment :
+
+\begin{itemize}
+  \item \textbf{Authentification :} \texttt{auth/Verification.tsx},
+        \texttt{auth/Header.tsx} et \texttt{auth/AuthImagePattern.tsx} ;
+  \item \textbf{Onboarding :} \texttt{SetupChoiceStep.tsx},
+        \texttt{BasicInfoStep.tsx}, \texttt{CvUploadStep.tsx},
+        \texttt{SkillMappingStep.tsx}, \texttt{ProfileReviewStep.tsx} et
+        \texttt{FinalizationStep.tsx} ;
+  \item \textbf{Administration :} \texttt{admin/users/UsersContent.tsx},
+        \texttt{CsvImportDialog.tsx}, \texttt{UserDialog.tsx},
+        \texttt{admin/departments/DepartmentDialog.tsx},
+        \texttt{admin/positions/PositionDialog.tsx} et le tableau de bord
+        \texttt{admin/overview/AdminOverview.tsx}.
+\end{itemize}
+
+Le couple TanStack Router/TanStack Query structure respectivement la navigation
+et la récupération des données côté client, tandis que Vite accélère les cycles
+de développement et de build \cite{tanstack,vite}.
+
+\section{Décisions d'architecture}
+Trois décisions majeures ont été prises durant ce sprint :
+
+\begin{enumerate}
+  \item \textbf{Séparer clairement les rôles applicatifs} afin de préparer très
+        tôt la montée en complexité métier ;
+  \item \textbf{Centraliser les données de gouvernance} (départements,
+        positions, rôles) pour éviter les incohérences dans les sprints
+        suivants ;
+  \item \textbf{Mettre l'onboarding au centre du premier incrément} afin que les
+        données collectées dès l'entrée utilisateur puissent alimenter la suite
+        du parcours collaborateur et IA.
+\end{enumerate}
+
+\section{Livrables du sprint}
+À la fin du Sprint 1, les livrables suivants étaient disponibles :
+
+\begin{itemize}
+  \item une base applicative full-stack fonctionnelle ;
+  \item un parcours d'authentification OTP et de gestion de session ;
+  \item un onboarding guidé ;
+  \item des écrans d'administration pour les utilisateurs, départements et
+        positions ;
+  \item un tableau de bord administrateur initial montrant des indicateurs de
+        gouvernance et d'adoption.
+\end{itemize}
+
+\placeholderfigure{Flux d'authentification et d'onboarding}{Capture attendue : saisie OTP, écran de vérification, étapes d'onboarding et validation finale du profil.}{fig:sprint1-auth}
+
+\section{Défis rencontrés et solutions apportées}
+Le principal défi de ce sprint était d'établir un socle suffisamment propre pour
+supporter l'ensemble des évolutions futures. Le choix d'une séparation nette
+entre responsabilités (authentification, administration, données de référence et
+profil courant) a limité la dette technique. Un second défi concernait
+l'expérience du premier accès : l'onboarding a été pensé comme un parcours guidé
+plutôt qu'une simple fiche statique, ce qui a réduit les risques d'abandon et de
+profil incomplet.
+
+\section{Sprint review et rétrospective}
+La revue du sprint a confirmé que la plateforme était prête à accueillir les
+modules métier. La démonstration a montré qu'un utilisateur pouvait accéder à
+l'application et qu'un administrateur disposait déjà d'un premier périmètre de
+pilotage. En rétrospective, deux enseignements se dégagent : d'une part, le
+cadrage précoce des rôles applicatifs facilite la suite du développement ;
+d'autre part, la qualité de l'onboarding conditionne fortement la qualité des
+données exploitées dans les sprints ultérieurs.

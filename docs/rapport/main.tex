@@ -82,6 +82,19 @@
   numberstyle=\tiny\color{gray},
 }
 
+% ── Macro de placeholder visuel ───────────────────────────────
+\newcommand{\placeholderfigure}[3]{%
+  \begin{figure}[htbp]
+    \centering
+    \fbox{\begin{minipage}[c][5cm][c]{0.85\textwidth}
+      \centering\textbf{Emplacement réservé}\\[0.5em]
+      \small #2
+    \end{minipage}}
+    \caption{#1}
+    \label{#3}
+  \end{figure}
+}
+
 % ── Métadonnées PDF ──────────────────────────────────────────
 \hypersetup{
   pdftitle={Rapport de Stage PFE — SofClimb},
@@ -147,8 +160,8 @@ pipeline d'intelligence artificielle d'extraction et d'analyse de CV basé sur
 le modèle de langage Groq LLM, un moteur de calcul d'écarts de compétences,
 un marketplace interne de postes projet et un module de gestion des formations.
 Le backend est développé avec FastAPI et PostgreSQL~; le frontend avec React\,19,
-TypeScript et TanStack Router. La méthode Scrum a été adoptée comme cadre de
-développement agile.
+TypeScript, Vite, TanStack Router et TanStack Query. La méthode Scrum a été
+adoptée comme cadre de développement agile.
 
 \textbf{Mots-clés~:} mobilité interne, staffing, intelligence artificielle,
 extraction de CV, FastAPI, React, Scrum.
@@ -162,16 +175,14 @@ extraction de CV, FastAPI, React, Scrum.
 \pagenumbering{arabic}
 
 \include{chapters/chapter1}
-
-% Chapitres suivants (à créer)
-% \include{chapters/chapter2}
-% \include{chapters/chapter3}
-% \include{chapters/chapter4}
-
-% ── Conclusion générale ──────────────────────────────────────
-\chapter*{Conclusion Générale}
-\addcontentsline{toc}{chapter}{Conclusion Générale}
-[À rédiger après les autres chapitres]
+\include{chapters/Sprint1}
+\include{chapters/Sprint2}
+\include{chapters/Sprint3}
+\include{chapters/Sprint4}
+\include{chapters/Sprint5}
+\include{chapters/Architecture}
+\include{chapters/Deployment}
+\include{chapters/Conclusion}
 
 % ── Bibliographie ────────────────────────────────────────────
 \chapter*{Références}
@@ -181,38 +192,93 @@ extraction de CV, FastAPI, React, Scrum.
 
 \bibitem{scrumguide}
   K.~Schwaber et J.~Sutherland,
-  \textit{The Scrum Guide — The Definitive Guide to Scrum: The Rules of the Game},
+  \textit{The Scrum Guide --- The Definitive Guide to Scrum: The Rules of the Game},
   Scrum.org, 2020.
+
+\bibitem{talentmanagement}
+  E.~Gallardo-Gallardo and M.~Thunnissen,
+  \textit{Standing on the shoulders of giants? A critical review of empirical talent management research},
+  Employee Relations, vol.~38, no.~1, pp.~31--56, 2016.
 
 \bibitem{fastapi}
   S.~Ramirez,
   \textit{FastAPI Documentation},
-  \url{https://fastapi.tiangolo.com}, 2023.
+  \url{https://fastapi.tiangolo.com}, 2024.
+
+\bibitem{postgresql}
+  PostgreSQL Global Development Group,
+  \textit{PostgreSQL Documentation},
+  \url{https://www.postgresql.org/docs/}, 2024.
 
 \bibitem{react19}
   Meta Platforms,
-  \textit{React 19 Documentation},
+  \textit{React Documentation},
   \url{https://react.dev}, 2024.
+
+\bibitem{typescript}
+  Microsoft,
+  \textit{TypeScript Documentation},
+  \url{https://www.typescriptlang.org/docs/}, 2024.
+
+\bibitem{vite}
+  Evan You and the Vite Team,
+  \textit{Vite Documentation},
+  \url{https://vite.dev/guide/}, 2024.
 
 \bibitem{groq}
   Groq Inc.,
-  \textit{Groq API Documentation — LLM Inference},
+  \textit{Groq API Documentation},
   \url{https://console.groq.com/docs}, 2024.
 
 \bibitem{pydantic}
-  S.~Colvin et al.,
-  \textit{Pydantic v2 Documentation},
-  \url{https://docs.pydantic.dev}, 2023.
+  Pydantic Team,
+  \textit{Pydantic Documentation},
+  \url{https://docs.pydantic.dev}, 2024.
 
 \bibitem{sqlalchemy}
   M.~Bayer,
   \textit{SQLAlchemy 2.0 Documentation},
-  \url{https://docs.sqlalchemy.org}, 2023.
+  \url{https://docs.sqlalchemy.org}, 2024.
 
 \bibitem{tanstack}
   T.~Linsley,
   \textit{TanStack Router \& Query Documentation},
   \url{https://tanstack.com}, 2024.
+
+\bibitem{pydanticai}
+  Pydantic Team,
+  \textit{Pydantic AI Documentation},
+  \url{https://ai.pydantic.dev/}, 2024.
+
+\bibitem{pdfplumber}
+  J.~Uieda,
+  \textit{pdfplumber Documentation},
+  \url{https://github.com/jsvine/pdfplumber}, 2024.
+
+\bibitem{pymupdf}
+  PyMuPDF Team,
+  \textit{PyMuPDF Documentation},
+  \url{https://pymupdf.readthedocs.io/}, 2024.
+
+\bibitem{docker}
+  Docker Inc.,
+  \textit{Docker Documentation},
+  \url{https://docs.docker.com/}, 2024.
+
+\bibitem{bun}
+  Bun Authors,
+  \textit{Bun Documentation},
+  \url{https://bun.sh/docs}, 2024.
+
+\bibitem{ruff}
+  Astral,
+  \textit{Ruff Documentation},
+  \url{https://docs.astral.sh/ruff/}, 2024.
+
+\bibitem{github}
+  GitHub,
+  \textit{GitHub Documentation},
+  \url{https://docs.github.com/}, 2024.
 
 \end{thebibliography}
 

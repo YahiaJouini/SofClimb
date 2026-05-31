@@ -1,0 +1,116 @@
+\chapter{Sprint 3 -- Référentiel de compétences et validation métier}
+
+\section{Objectif du sprint}
+Ce sprint avait pour but de structurer le coeur métier de SofClimb : le
+référentiel de compétences. Il s'agissait de permettre aux collaborateurs de
+gérer leurs compétences, au talent manager d'administrer la taxonomie
+catégories/skills, et au système de distinguer les compétences validées,
+recommandées ou demandées.
+
+\section{Backlog du sprint}
+\begin{longtable}{|p{1.5cm}|p{4.4cm}|p{7.8cm}|p{1.7cm}|}
+\caption{User stories du Sprint 3}\label{tab:sprint3-stories}\\
+\hline
+\textbf{ID} & \textbf{Acteur} & \textbf{User story} & \textbf{Priorité} \\
+\hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Acteur} & \textbf{User story} & \textbf{Priorité} \\
+\hline
+\endhead
+US3.1 & Collaborateur & En tant que collaborateur, je souhaite ajouter, mettre à jour et retirer mes compétences avec un niveau de maîtrise. & Haute \\
+\hline
+US3.2 & Collaborateur & En tant que collaborateur, je souhaite demander l'ajout d'une compétence absente du référentiel. & Haute \\
+\hline
+US3.3 & Talent Manager & En tant que talent manager, je souhaite gérer les catégories et compétences afin de maintenir une taxonomie canonique. & Haute \\
+\hline
+US3.4 & Talent Manager & En tant que talent manager, je souhaite valider ou rejeter les demandes de compétences pour assurer la qualité du référentiel. & Haute \\
+\hline
+US3.5 & Talent Manager & En tant que talent manager, je souhaite générer des compétences assistées par IA pour accélérer l'enrichissement du catalogue. & Moyenne \\
+\hline
+US3.6 & Système & En tant que plateforme, je souhaite distinguer l'origine d'une compétence afin de tracer les données issues du CV, des recommandations ou des validations manuelles. & Moyenne \\
+\hline
+\end{longtable}
+
+\section{Implémentation technique}
+
+\subsection{Backend réalisé}
+Les APIs de ce sprint couvrent deux axes : la gestion des compétences côté
+collaborateur et l'administration du référentiel côté talent manager.
+
+\begin{itemize}
+  \item référentiel public : \texttt{/api/v1/category},
+        \texttt{/api/v1/skills}, \texttt{/api/v1/skills/cascading-search} et
+        \texttt{/api/v1/skills/collaborator/browse} ;
+  \item compétences collaborateur : \texttt{/api/v1/collaborator/skills} et
+        \texttt{/api/v1/collaborator/skills/\{skill\_id\}} ;
+  \item demandes : \texttt{/api/v1/collaborator/skill-requests},
+        \texttt{/api/v1/talent-manager/skill-requests} et
+        \texttt{/api/v1/talent-manager/skill-requests/\{request\_id\}/approve} ;
+  \item administration métier :
+        \texttt{/api/v1/talent-manager/categories} et
+        \texttt{/api/v1/talent-manager/skills}, dont
+        \texttt{/api/v1/talent-manager/skills/ai-generate} pour l'assistance IA.
+\end{itemize}
+
+Le schéma de données documenté dans \texttt{SCHEMA.md} introduit notamment les
+notions de catégories, compétences, compétences collaborateur et demandes de
+compétences, ainsi que l'énumération \texttt{SkillOrigin} permettant de tracer
+l'origine d'une compétence (manuelle, extraction CV, recommandation IA,
+demande, complétion de formation).
+
+\subsection{Frontend réalisé}
+Le frontend a décliné ce référentiel en deux espaces :
+
+\begin{itemize}
+  \item espace collaborateur : \texttt{MySkillsTab.tsx},
+        \texttt{BrowseGrid.tsx}, \texttt{SelectionChipBar.tsx},
+        \texttt{ProficiencyDrawer.tsx}, \texttt{RequestedSkillsTab.tsx} et
+        \texttt{RecommendationsTab.tsx} ;
+  \item espace talent manager : \texttt{SkillsContent.tsx},
+        \texttt{SkillDialog.tsx}, \texttt{AIGenerateModal.tsx},
+        \texttt{StagingTable.tsx}, \texttt{VerificationsContent.tsx},
+        \texttt{VerificationReviewDialog.tsx} et
+        \texttt{AttachmentsViewerDialog.tsx}.
+\end{itemize}
+
+\section{Décisions d'architecture}
+Ce sprint a été structurant pour la cohérence globale du produit.
+
+\begin{enumerate}
+  \item \textbf{Imposer une taxonomie canonique} plutôt qu'une saisie libre des
+        compétences, afin d'améliorer la qualité du matching et des tableaux de
+        bord ;
+  \item \textbf{Séparer validation métier et auto-déclaration} pour préserver un
+        équilibre entre fluidité utilisateur et fiabilité de la donnée ;
+  \item \textbf{Tracer l'origine des compétences} afin de rendre les décisions IA
+        explicables et auditables.
+\end{enumerate}
+
+\section{Livrables du sprint}
+Le Sprint 3 a livré :
+
+\begin{itemize}
+  \item un référentiel complet de catégories et de compétences ;
+  \item un espace de gestion des compétences collaborateur ;
+  \item un workflow de demande/approbation ;
+  \item une première intégration d'assistance IA dans la génération de skills ;
+  \item un espace de revue des vérifications côté talent manager.
+\end{itemize}
+
+\placeholderfigure{Tableau de bord de gestion des compétences}{Capture attendue : onglet \textit{My Skills}, catalogue de compétences et écran talent manager de validation.}{fig:sprint3-skills}
+
+\section{Défis rencontrés et solutions apportées}
+La difficulté principale était de concilier souplesse métier et cohérence des
+données. Autoriser une création anarchique des skills aurait dégradé la qualité
+du référentiel. À l'inverse, un contrôle trop rigide aurait freiné l'adoption.
+Le workflow de demandes validées par le talent manager a constitué un compromis
+robuste. L'autre défi concernait la lisibilité du niveau de maîtrise ; il a été
+traité via des composants dédiés et un langage visuel homogène dans l'interface.
+
+\section{Sprint review et rétrospective}
+La revue a confirmé que SofClimb possédait désormais son vocabulaire métier
+central. La rétrospective a montré que la qualité d'un produit de mobilité
+interne dépend d'abord de la qualité de son référentiel de compétences. Elle a
+aussi mis en évidence la valeur d'une supervision humaine sur les sorties ou
+suggestions assistées par IA.

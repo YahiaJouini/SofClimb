@@ -1,0 +1,114 @@
+\chapter{Déploiement et infrastructure}
+
+\section{Introduction}
+Ce chapitre présente l'environnement de déploiement de SofClimb et les choix
+infrastructurels retenus pour garantir une exécution reproductible en
+local, en démonstration et en préproduction.
+
+\section{Environnement technique retenu}
+SofClimb s'appuie sur une infrastructure légère mais suffisante pour un projet
+de PFE industrialisable. Le dépôt met à disposition un fichier
+\texttt{backend/docker-compose.yaml} permettant d'orchestrer les services
+principaux : le backend applicatif et la base de données PostgreSQL.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Services d'infrastructure principaux}
+  \label{tab:deployment-services}
+  \begin{tabular}{|p{3.3cm}|p{3.5cm}|p{6.3cm}|}
+    \hline
+    \textbf{Service} & \textbf{Technologie} & \textbf{Rôle} \\
+    \hline
+    API backend & Conteneur Docker construit localement & Exécuter l'application FastAPI, exposer les endpoints REST et porter le pipeline métier/IA. \\
+    \hline
+    Base de données & PostgreSQL 16 & Persister les données utilisateurs, compétences, projets, candidatures, formations et notifications. \\
+    \hline
+    Frontend & Application React/Vite exécutée via Bun lors du développement & Fournir l'interface utilisateur et consommer l'API REST. \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\section{Conteneurisation avec Docker}
+Le recours à \textbf{Docker} et \textbf{Docker Compose} \cite{docker} offre
+plusieurs avantages :
+
+\begin{itemize}
+  \item homogénéité des environnements entre développeurs ;
+  \item réduction des problèmes liés aux dépendances système ;
+  \item facilitation de l'installation de PostgreSQL et de l'API ;
+  \item possibilité de préparer un passage futur vers un déploiement cloud ou CI.
+\end{itemize}
+
+Le fichier de composition déclare notamment le backend, la base PostgreSQL, les
+variables d'environnement nécessaires et un volume persistant pour les données de
+la base. Cette configuration suffit à créer un environnement autonome pour les
+démonstrations et les tests fonctionnels.
+
+\section{Configuration de la base PostgreSQL}
+PostgreSQL constitue la pierre angulaire de la persistance. Son choix se justifie
+par sa robustesse transactionnelle, son support avancé des relations et sa
+compatibilité naturelle avec SQLAlchemy 2.0 \cite{postgresql,sqlalchemy}. Dans
+SofClimb, PostgreSQL héberge :
+
+\begin{itemize}
+  \item les données d'identité et de rôles applicatifs ;
+  \item le référentiel de compétences ;
+  \item les éléments de profil collaborateur ;
+  \item les projets, rôles, candidatures et affectations ;
+  \item les catalogues de formation, inscriptions et notifications.
+\end{itemize}
+
+L'usage d'un volume Docker garantit la conservation des données entre deux
+redémarrages des conteneurs, ce qui est essentiel pour un projet démonstratif ou
+itératif.
+
+\section{Gestion des variables d'environnement}
+Le déploiement repose sur un ensemble de variables externes définissant par
+exemple le port applicatif, les identifiants PostgreSQL, ou encore les paramètres
+d'accès au fournisseur d'inférence LLM. Cette approche présente trois avantages :
+
+\begin{enumerate}
+  \item ne pas exposer d'informations sensibles dans le code source ;
+  \item faciliter la différenciation entre environnement local, démonstration et
+        environnement cible ;
+  \item rendre le système plus facilement automatisable.
+\end{enumerate}
+
+\section{Chaîne de développement et qualité}
+La chaîne de développement s'appuie sur des outils cohérents avec la stack du
+projet : \textbf{Bun} pour la partie frontend, \textbf{Ruff} pour le linting et
+le formatage Python, \textbf{Git/GitHub} pour le versionnement et la revue de
+code \cite{bun,ruff,github}. Cette outillage renforce la maintenabilité du
+produit et la reproductibilité des livraisons.
+
+\section{Considérations de sécurité et d'exploitabilité}
+Même dans un contexte PFE, plusieurs bonnes pratiques ont été retenues :
+
+\begin{itemize}
+  \item authentification sécurisée par OTP et sessions applicatives ;
+  \item séparation des rôles \texttt{COLLABORATOR}, \texttt{TALENT\_MANAGER} et
+        \texttt{ADMIN} ;
+  \item validation stricte des entrées API ;
+  \item externalisation des secrets par variables d'environnement ;
+  \item traçabilité des statuts métier et des notifications.
+\end{itemize}
+
+\section{Scénario de déploiement cible}
+À terme, le déploiement cible peut être résumé comme suit :
+
+\begin{enumerate}
+  \item démarrage de PostgreSQL dans un conteneur persistant ;
+  \item lancement de l'API FastAPI dans un conteneur applicatif ;
+  \item exécution ou build du frontend React/Vite ;
+  \item configuration des accès au fournisseur LLM et au stockage des fichiers ;
+  \item exécution des tests et vérifications avant mise à disposition.
+\end{enumerate}
+
+Cette stratégie reste volontairement simple, mais elle fournit une base saine
+pour une industrialisation future.
+
+\section*{Conclusion}
+Le déploiement de SofClimb s'appuie sur une infrastructure sobre mais robuste,
+adaptée à la fois au contexte académique du PFE et à une montée en maturité
+future. Docker, PostgreSQL et l'externalisation de la configuration constituent
+les principaux leviers de reproductibilité et de maintenabilité de la solution.
