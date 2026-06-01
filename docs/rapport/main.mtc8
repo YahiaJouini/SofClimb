@@ -1,0 +1,18 @@
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {4.1}Backlog du Sprint}{\reset@font\mtcSfont 38}{section.4.1}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {4.2}Conception}{\reset@font\mtcSfont 42}{section.4.2}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {4.2.1}Diagramme de cas d'utilisation}{\reset@font\mtcSSfont 42}{subsection.4.2.1}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {4.2.2}Diagramme de séquence~: Authentification OTP}{\reset@font\mtcSSfont 42}{subsection.4.2.2}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {4.2.3}Diagramme de classes}{\reset@font\mtcSSfont 44}{subsection.4.2.3}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {4.3}Réalisation}{\reset@font\mtcSfont 45}{section.4.3}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {4.3.1}Endpoints implémentés}{\reset@font\mtcSSfont 45}{subsection.4.3.1}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {4.3.2}Authentification par OTP}{\reset@font\mtcSSfont 45}{subsection.4.3.2}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {4.3.3}Assistant d'onboarding}{\reset@font\mtcSSfont 47}{subsection.4.3.3}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Parcours manuel}{\reset@font\mtcSSSfont 47}{subsubsection*.42}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Parcours assisté par IA (CV Upload)}{\reset@font\mtcSSSfont 47}{subsubsection*.43}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {4.3.4}Administration des utilisateurs}{\reset@font\mtcSSfont 48}{subsection.4.3.4}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode CRUD utilisateurs}{\reset@font\mtcSSSfont 48}{subsubsection*.47}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Import en masse par CSV}{\reset@font\mtcSSSfont 48}{subsubsection*.48}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {4.3.5}Gestion des départements et postes}{\reset@font\mtcSSfont 49}{subsection.4.3.5}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {4.3.6}Tableau de bord administrateur}{\reset@font\mtcSSfont 49}{subsection.4.3.6}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {4.4}Tests}{\reset@font\mtcSfont 50}{section.4.4}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {4.5}Rétrospective}{\reset@font\mtcSfont 51}{section.4.5}}

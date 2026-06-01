@@ -1,0 +1,136 @@
+@startuml Sprint1_UseCases
+
+skinparam dpi 150
+skinparam defaultFontName "Helvetica"
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam roundCorner 6
+skinparam ArrowColor #333
+skinparam ArrowFontColor #333
+skinparam ActorBackgroundColor #fff5e6
+skinparam ActorBorderColor #d2541c
+skinparam UsecaseBackgroundColor #fdfbf7
+skinparam UsecaseBorderColor #555
+skinparam ClassBackgroundColor #f5f7fb
+skinparam ClassBorderColor #3344aa
+skinparam ParticipantBackgroundColor #fff5e6
+skinparam ParticipantBorderColor #d2541c
+skinparam DatabaseBackgroundColor #e6f0ff
+skinparam DatabaseBorderColor #3344aa
+skinparam ComponentBackgroundColor #fff5e6
+skinparam ComponentBorderColor #d2541c
+skinparam ActivityBackgroundColor #f5f7fb
+skinparam ActivityBorderColor #3344aa
+skinparam ActivityDiamondBackgroundColor #fff5e6
+skinparam ActivityDiamondBorderColor #d2541c
+skinparam NoteBackgroundColor #fffaf0
+skinparam NoteBorderColor #d2541c
+skinparam StateBackgroundColor #fdfbf7
+skinparam StateBorderColor #d2541c
+skinparam PackageBackgroundColor #fafafa
+skinparam PackageBorderColor #888
+
+left to right direction
+title Diagramme de cas d\'utilisation — Sprint 1
+
+' ═══════════════════════════════════════════════════════
+' ACTEURS
+' ═══════════════════════════════════════════════════════
+actor "Utilisateur" as User
+actor "Collaborateur" as Collab
+actor "Administrateur" as Admin
+
+
+' Alignement vertical des acteurs
+Collab -[hidden]down-> Admin
+User -[hidden]down-> Collab
+
+
+
+' ═══════════════════════════════════════════════════════
+' CAS D'UTILISATION
+' ═══════════════════════════════════════════════════════
+rectangle "SofClimb — Sprint 1" {
+
+    ' ── Colonne 1 : Authentification ──────────────────
+    usecase "Demander un OTP\npar e-mail" as UC1
+    usecase "Vérifier l'OTP et\nobtenir un token" as UC2
+    usecase "Rafraîchir la session" as UC3
+    usecase "Se déconnecter" as UC4
+
+    ' ── Colonne 2 : Onboarding ────────────────────────
+    usecase "Choisir le mode\nd'onboarding" as UC5
+    usecase "Télécharger un CV\n(PDF)" as UC7
+    usecase "Réviser les données\nextraites" as UC8
+    usecase "Compléter l'onboarding\nmanuellement" as UC6
+    usecase "Sélectionner ses\ncompétences" as UC9
+    usecase "Finaliser l'onboarding" as UC10
+
+    ' ── Colonne 3 : Administration ────────────────────
+    usecase "Lister les utilisateurs" as UC11
+    usecase "Créer un utilisateur" as UC12
+    usecase "Modifier un utilisateur" as UC13
+    usecase "Supprimer un utilisateur" as UC14
+    usecase "Importer des utilisateurs\n(batch CSV)" as UC15
+    usecase "Gérer les départements\n(CRUD)" as UC16
+    usecase "Gérer les postes\n(CRUD)" as UC17
+
+    ' ── Colonne 4 : Système IA ────────────────────────
+    usecase "Extraire les données\ndu CV (pipeline IA)" as UC18
+    usecase "Mapper les compétences\nau référentiel" as UC19
+
+    ' ── Layout : colonnes verticales ──────────────────
+    UC18 -[hidden]down-> UC19
+}
+actor "Système IA" as AI
+Admin -[hidden]down-> AI
+' ═══════════════════════════════════════════════════════
+' ASSOCIATIONS — Utilisateur (Authentification)
+' ═══════════════════════════════════════════════════════
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+
+' ═══════════════════════════════════════════════════════
+' ASSOCIATIONS — Collaborateur (Onboarding)
+' ═══════════════════════════════════════════════════════
+Collab --> UC5
+Collab --> UC10
+
+' ═══════════════════════════════════════════════════════
+' ASSOCIATIONS — Administrateur (Admin)
+' ═══════════════════════════════════════════════════════
+Admin --> UC11
+Admin --> UC12
+Admin --> UC13
+Admin --> UC14
+Admin --> UC15
+Admin --> UC16
+Admin --> UC17
+
+' ═══════════════════════════════════════════════════════
+' ASSOCIATIONS — Système IA
+' ═══════════════════════════════════════════════════════
+UC18 <-- AI
+UC19 <-- AI
+
+' ═══════════════════════════════════════════════════════
+' RELATIONS ENTRE CAS (UML 2.5)
+' ═══════════════════════════════════════════════════════
+UC7 ..> UC18 : <<include>>
+UC18 ..> UC19 : <<include>>
+UC7 ..> UC8 : <<include>>
+UC5 <.. UC6 : <<extend>>
+UC5 <.. UC7 : <<extend>>
+UC6 ..> UC9 : <<include>>
+UC10 ..> UC9 : <<include>>
+
+' ═══════════════════════════════════════════════════════
+' HERITAGE ACTEURS
+' ═══════════════════════════════════════════════════════
+Admin --|> User
+Collab --|> User
+
+
+@enduml

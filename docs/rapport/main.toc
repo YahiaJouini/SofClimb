@@ -7,7 +7,7 @@
 \contentsline {section}{\numberline {1.1}Présentation de l'organisme d'accueil}{3}{section.1.1}%
 \contentsline {subsection}{\numberline {1.1.1}Le Groupe Orange}{3}{subsection.1.1.1}%
 \contentsline {subsection}{\numberline {1.1.2}Sofrecom Tunisie}{4}{subsection.1.1.2}%
-\contentsline {subsection}{\numberline {1.1.3}Contexte du stage et rôle dans le projet}{4}{subsection.1.1.3}%
+\contentsline {subsection}{\numberline {1.1.3}Contexte du stage et rôle dans le projet}{5}{subsection.1.1.3}%
 \contentsline {section}{\numberline {1.2}Contexte et problématique}{5}{section.1.2}%
 \contentsline {subsection}{\numberline {1.2.1}Besoin initial}{5}{subsection.1.2.1}%
 \contentsline {subsection}{\numberline {1.2.2}Problèmes identifiés}{5}{subsection.1.2.2}%
@@ -56,7 +56,7 @@
 \contentsline {subsubsection}{Pipeline d'extraction de CV par IA}{19}{subsubsection*.22}%
 \contentsline {subsubsection}{Marketplace interne et gestion du staffing}{20}{subsubsection*.23}%
 \contentsline {subsubsection}{Catalogue de formations}{20}{subsubsection*.24}%
-\contentsline {subsubsection}{Système de notifications en temps réel}{21}{subsubsection*.25}%
+\contentsline {subsubsection}{Système de notifications en temps réel}{20}{subsubsection*.25}%
 \contentsline {subsection}{\numberline {2.4.3}Rôles et gouvernance}{21}{subsection.2.4.3}%
 \contentsline {chapter}{\numberline {3}Méthodologie et environnement de travail}{22}{chapter.3}%
 \contentsline {section}{\numberline {3.1}Choix de la méthode de gestion de projet}{22}{section.3.1}%
@@ -68,9 +68,9 @@
 \contentsline {subsubsection}{Éléments clés de Scrum}{25}{subsubsection*.31}%
 \contentsline {subsection}{\numberline {3.1.5}Product Backlog}{26}{subsection.3.1.5}%
 \contentsline {section}{\numberline {3.2}Planification de projet}{30}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Tests logiciels}{31}{section.3.3}%
-\contentsline {section}{\numberline {3.4}Environnement de travail}{32}{section.3.4}%
-\contentsline {section}{\numberline {3.5}Architecture logicielle}{35}{section.3.5}%
+\contentsline {section}{\numberline {3.3}Tests logiciels}{30}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Environnement de travail}{31}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Architecture logicielle}{34}{section.3.5}%
 \contentsline {subsection}{\numberline {3.5.1}Architecture API REST}{35}{subsection.3.5.1}%
 \contentsline {subsection}{\numberline {3.5.2}Architecture client-serveur découplée}{35}{subsection.3.5.2}%
 \contentsline {subsection}{\numberline {3.5.3}Organisation du backend (Domain-Driven Design)}{36}{subsection.3.5.3}%
@@ -94,79 +94,79 @@
 \contentsline {section}{\numberline {4.4}Tests}{50}{section.4.4}%
 \contentsline {section}{\numberline {4.5}Rétrospective}{51}{section.4.5}%
 \contentsline {chapter}{\numberline {5}Sprint 2 — Construction du Profil Collaborateur}{52}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Backlog du Sprint}{52}{section.5.1}%
+\contentsline {section}{\numberline {5.1}Backlog du Sprint}{53}{section.5.1}%
 \contentsline {section}{\numberline {5.2}Conception}{56}{section.5.2}%
 \contentsline {subsection}{\numberline {5.2.1}Diagramme de cas d'utilisation}{57}{subsection.5.2.1}%
-\contentsline {subsection}{\numberline {5.2.2}Diagramme de séquence~: Pipeline d'extraction de CV}{57}{subsection.5.2.2}%
-\contentsline {subsection}{\numberline {5.2.3}Diagramme de classes~: Profil Collaborateur}{58}{subsection.5.2.3}%
+\contentsline {subsection}{\numberline {5.2.2}Diagramme de séquence~: Modification du profil}{57}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Diagramme de classes~: Profil Collaborateur}{59}{subsection.5.2.3}%
 \contentsline {section}{\numberline {5.3}Réalisation}{59}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Endpoints implémentés}{59}{subsection.5.3.1}%
-\contentsline {subsection}{\numberline {5.3.2}Page de profil collaborateur}{59}{subsection.5.3.2}%
-\contentsline {subsection}{\numberline {5.3.3}Sections CRUD du profil}{60}{subsection.5.3.3}%
+\contentsline {subsection}{\numberline {5.3.1}Endpoints implémentés}{60}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Page de profil collaborateur}{60}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Sections CRUD du profil}{61}{subsection.5.3.3}%
 \contentsline {subsection}{\numberline {5.3.4}Mise à jour du profil par CV (Assistant IA)}{61}{subsection.5.3.4}%
 \contentsline {subsection}{\numberline {5.3.5}Profil public}{62}{subsection.5.3.5}%
-\contentsline {subsection}{\numberline {5.3.6}Détail technique du pipeline d'extraction}{62}{subsection.5.3.6}%
-\contentsline {subsubsection}{Extraction duale du texte}{62}{subsubsection*.64}%
-\contentsline {subsubsection}{Segmentation intelligente}{62}{subsubsection*.65}%
-\contentsline {subsubsection}{Analyse LLM concurrente}{62}{subsubsection*.66}%
-\contentsline {subsubsection}{Filtre de pollution}{63}{subsubsection*.67}%
-\contentsline {section}{\numberline {5.4}Tests}{63}{section.5.4}%
-\contentsline {section}{\numberline {5.5}Rétrospective}{64}{section.5.5}%
-\contentsline {chapter}{\numberline {6}Sprint 3 — Écosystème des Compétences \& Tableau de Bord Collaborateur}{65}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Backlog du Sprint}{65}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Conception}{70}{section.6.2}%
-\contentsline {subsection}{\numberline {6.2.1}Diagramme de cas d'utilisation}{70}{subsection.6.2.1}%
-\contentsline {subsection}{\numberline {6.2.2}Diagramme de séquence~: Demande et approbation de compétence}{71}{subsection.6.2.2}%
-\contentsline {subsection}{\numberline {6.2.3}Diagramme de classes~: Écosystème des compétences}{71}{subsection.6.2.3}%
-\contentsline {section}{\numberline {6.3}Réalisation}{72}{section.6.3}%
-\contentsline {subsection}{\numberline {6.3.1}Endpoints implémentés}{72}{subsection.6.3.1}%
-\contentsline {subsection}{\numberline {6.3.2}Gestion de la taxonomie par le Talent Manager}{72}{subsection.6.3.2}%
+\contentsline {subsection}{\numberline {5.3.6}Détail technique du pipeline d'extraction}{63}{subsection.5.3.6}%
+\contentsline {subsubsection}{Extraction duale du texte}{63}{subsubsection*.64}%
+\contentsline {subsubsection}{Segmentation intelligente}{63}{subsubsection*.65}%
+\contentsline {subsubsection}{Analyse LLM concurrente}{63}{subsubsection*.66}%
+\contentsline {subsubsection}{Filtre de pollution}{64}{subsubsection*.67}%
+\contentsline {section}{\numberline {5.4}Tests}{64}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Rétrospective}{65}{section.5.5}%
+\contentsline {chapter}{\numberline {6}Sprint 3 — Écosystème des Compétences \& Tableau de Bord Collaborateur}{66}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Backlog du Sprint}{67}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Conception}{71}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Diagramme de cas d'utilisation}{71}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}Diagramme de séquence~: Demande et approbation de compétence}{72}{subsection.6.2.2}%
+\contentsline {subsection}{\numberline {6.2.3}Diagramme de classes~: Écosystème des compétences}{72}{subsection.6.2.3}%
+\contentsline {section}{\numberline {6.3}Réalisation}{73}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}Endpoints implémentés}{73}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}Gestion de la taxonomie par le Talent Manager}{73}{subsection.6.3.2}%
 \contentsline {subsubsection}{Interface de gestion des catégories}{73}{subsubsection*.75}%
-\contentsline {subsubsection}{Gestion des compétences}{73}{subsubsection*.77}%
-\contentsline {subsection}{\numberline {6.3.3}Portefeuille de compétences du collaborateur}{74}{subsection.6.3.3}%
-\contentsline {subsection}{\numberline {6.3.4}Système de demande de compétences}{75}{subsection.6.3.4}%
-\contentsline {subsection}{\numberline {6.3.5}Tableau de bord collaborateur}{75}{subsection.6.3.5}%
-\contentsline {section}{\numberline {6.4}Tests}{76}{section.6.4}%
-\contentsline {section}{\numberline {6.5}Rétrospective}{77}{section.6.5}%
-\contentsline {chapter}{\numberline {7}Sprint 4 — Marketplace de Projets \& Staffing Automatisé}{78}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Backlog du Sprint}{78}{section.7.1}%
-\contentsline {section}{\numberline {7.2}Conception}{85}{section.7.2}%
-\contentsline {subsection}{\numberline {7.2.1}Diagramme de cas d'utilisation}{85}{subsection.7.2.1}%
-\contentsline {subsection}{\numberline {7.2.2}Diagramme de séquence~: Cycle de vie d'une candidature}{86}{subsection.7.2.2}%
-\contentsline {subsection}{\numberline {7.2.3}Diagramme de classes~: Marketplace}{87}{subsection.7.2.3}%
-\contentsline {subsection}{\numberline {7.2.4}Algorithme de ranking IA}{87}{subsection.7.2.4}%
-\contentsline {section}{\numberline {7.3}Réalisation}{88}{section.7.3}%
-\contentsline {subsection}{\numberline {7.3.1}Endpoints implémentés}{88}{subsection.7.3.1}%
-\contentsline {subsection}{\numberline {7.3.2}Gestion des projets par le Talent Manager}{88}{subsection.7.3.2}%
-\contentsline {subsubsection}{Création et configuration}{88}{subsubsection*.90}%
-\contentsline {subsection}{\numberline {7.3.3}Marketplace (vue collaborateur)}{89}{subsection.7.3.3}%
-\contentsline {subsection}{\numberline {7.3.4}Gestion des candidatures et staffing}{90}{subsection.7.3.4}%
-\contentsline {subsubsection}{Vue des candidatures (TM)}{90}{subsubsection*.94}%
-\contentsline {subsubsection}{Assignment direct}{90}{subsubsection*.95}%
-\contentsline {subsection}{\numberline {7.3.5}Funnel de staffing}{91}{subsection.7.3.5}%
-\contentsline {subsection}{\numberline {7.3.6}Dashboard Talent Manager}{91}{subsection.7.3.6}%
-\contentsline {section}{\numberline {7.4}Tests}{92}{section.7.4}%
-\contentsline {section}{\numberline {7.5}Rétrospective}{93}{section.7.5}%
-\contentsline {chapter}{\numberline {8}Sprint 5 — Catalogue de Formations, Notifications \& Recommandations IA}{94}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Backlog du Sprint}{94}{section.8.1}%
-\contentsline {section}{\numberline {8.2}Conception}{99}{section.8.2}%
-\contentsline {subsection}{\numberline {8.2.1}Diagramme de cas d'utilisation}{100}{subsection.8.2.1}%
-\contentsline {subsection}{\numberline {8.2.2}Diagramme de séquence~: Cycle d'inscription et validation}{101}{subsection.8.2.2}%
-\contentsline {subsection}{\numberline {8.2.3}Architecture WebSocket}{101}{subsection.8.2.3}%
-\contentsline {subsection}{\numberline {8.2.4}Diagramme de classes~: Formations \& Notifications}{102}{subsection.8.2.4}%
-\contentsline {section}{\numberline {8.3}Réalisation}{102}{section.8.3}%
-\contentsline {subsection}{\numberline {8.3.1}Endpoints implémentés}{103}{subsection.8.3.1}%
-\contentsline {subsection}{\numberline {8.3.2}Catalogue de formations}{103}{subsection.8.3.2}%
-\contentsline {subsection}{\numberline {8.3.3}Cycle d'inscription}{104}{subsection.8.3.3}%
-\contentsline {subsection}{\numberline {8.3.4}Notifications temps réel}{104}{subsection.8.3.4}%
-\contentsline {subsubsection}{Backend (FastAPI)}{105}{subsubsection*.109}%
-\contentsline {subsubsection}{Frontend (React)}{105}{subsubsection*.110}%
-\contentsline {subsection}{\numberline {8.3.5}Recommandations IA}{105}{subsection.8.3.5}%
-\contentsline {subsubsection}{Recommandations de compétences}{105}{subsubsection*.112}%
-\contentsline {subsubsection}{Recommandations de formations}{106}{subsubsection*.113}%
-\contentsline {subsection}{\numberline {8.3.6}Talent pool intelligent}{106}{subsection.8.3.6}%
-\contentsline {section}{\numberline {8.4}Tests}{107}{section.8.4}%
-\contentsline {section}{\numberline {8.5}Rétrospective}{108}{section.8.5}%
-\contentsline {chapter}{Conclusion Générale}{109}{chapter*.118}%
-\contentsline {chapter}{Références Bibliographiques}{111}{chapter*.119}%
-\contentsline {chapter}{Webographie}{114}{chapter*.121}%
+\contentsline {subsubsection}{Gestion des compétences}{74}{subsubsection*.77}%
+\contentsline {subsection}{\numberline {6.3.3}Portefeuille de compétences du collaborateur}{75}{subsection.6.3.3}%
+\contentsline {subsection}{\numberline {6.3.4}Système de demande de compétences}{76}{subsection.6.3.4}%
+\contentsline {subsection}{\numberline {6.3.5}Tableau de bord collaborateur}{76}{subsection.6.3.5}%
+\contentsline {section}{\numberline {6.4}Tests}{77}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Rétrospective}{78}{section.6.5}%
+\contentsline {chapter}{\numberline {7}Sprint 4 — Marketplace de Projets \& Staffing Automatisé}{79}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Backlog du Sprint}{80}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Conception}{86}{section.7.2}%
+\contentsline {subsection}{\numberline {7.2.1}Diagramme de cas d'utilisation}{87}{subsection.7.2.1}%
+\contentsline {subsection}{\numberline {7.2.2}Diagramme de séquence~: Cycle de vie d'une candidature}{88}{subsection.7.2.2}%
+\contentsline {subsection}{\numberline {7.2.3}Diagramme de classes~: Marketplace}{89}{subsection.7.2.3}%
+\contentsline {subsection}{\numberline {7.2.4}Algorithme de ranking IA}{89}{subsection.7.2.4}%
+\contentsline {section}{\numberline {7.3}Réalisation}{89}{section.7.3}%
+\contentsline {subsection}{\numberline {7.3.1}Endpoints implémentés}{90}{subsection.7.3.1}%
+\contentsline {subsection}{\numberline {7.3.2}Gestion des projets par le Talent Manager}{90}{subsection.7.3.2}%
+\contentsline {subsubsection}{Création et configuration}{90}{subsubsection*.90}%
+\contentsline {subsection}{\numberline {7.3.3}Marketplace (vue collaborateur)}{91}{subsection.7.3.3}%
+\contentsline {subsection}{\numberline {7.3.4}Gestion des candidatures et staffing}{92}{subsection.7.3.4}%
+\contentsline {subsubsection}{Vue des candidatures (TM)}{92}{subsubsection*.94}%
+\contentsline {subsubsection}{Assignment direct}{92}{subsubsection*.95}%
+\contentsline {subsection}{\numberline {7.3.5}Funnel de staffing}{93}{subsection.7.3.5}%
+\contentsline {subsection}{\numberline {7.3.6}Dashboard Talent Manager}{93}{subsection.7.3.6}%
+\contentsline {section}{\numberline {7.4}Tests}{94}{section.7.4}%
+\contentsline {section}{\numberline {7.5}Rétrospective}{95}{section.7.5}%
+\contentsline {chapter}{\numberline {8}Sprint 5 — Catalogue de Formations, Notifications \& Recommandations IA}{96}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Backlog du Sprint}{97}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Conception}{102}{section.8.2}%
+\contentsline {subsection}{\numberline {8.2.1}Diagramme de cas d'utilisation}{102}{subsection.8.2.1}%
+\contentsline {subsection}{\numberline {8.2.2}Diagramme de séquence~: Cycle d'inscription et validation}{103}{subsection.8.2.2}%
+\contentsline {subsection}{\numberline {8.2.3}Architecture WebSocket}{103}{subsection.8.2.3}%
+\contentsline {subsection}{\numberline {8.2.4}Diagramme de classes~: Formations \& Notifications}{104}{subsection.8.2.4}%
+\contentsline {section}{\numberline {8.3}Réalisation}{104}{section.8.3}%
+\contentsline {subsection}{\numberline {8.3.1}Endpoints implémentés}{105}{subsection.8.3.1}%
+\contentsline {subsection}{\numberline {8.3.2}Catalogue de formations}{105}{subsection.8.3.2}%
+\contentsline {subsection}{\numberline {8.3.3}Cycle d'inscription}{106}{subsection.8.3.3}%
+\contentsline {subsection}{\numberline {8.3.4}Notifications temps réel}{106}{subsection.8.3.4}%
+\contentsline {subsubsection}{Backend (FastAPI)}{107}{subsubsection*.109}%
+\contentsline {subsubsection}{Frontend (React)}{107}{subsubsection*.110}%
+\contentsline {subsection}{\numberline {8.3.5}Recommandations IA}{107}{subsection.8.3.5}%
+\contentsline {subsubsection}{Recommandations de compétences}{107}{subsubsection*.112}%
+\contentsline {subsubsection}{Recommandations de formations}{108}{subsubsection*.113}%
+\contentsline {subsection}{\numberline {8.3.6}Talent pool intelligent}{108}{subsection.8.3.6}%
+\contentsline {section}{\numberline {8.4}Tests}{109}{section.8.4}%
+\contentsline {section}{\numberline {8.5}Rétrospective}{110}{section.8.5}%
+\contentsline {chapter}{Conclusion Générale}{111}{chapter*.118}%
+\contentsline {chapter}{Références Bibliographiques}{113}{chapter*.119}%
+\contentsline {chapter}{Webographie}{116}{chapter*.121}%
