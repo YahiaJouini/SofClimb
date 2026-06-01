@@ -11,7 +11,7 @@
 \usepackage[french]{babel}
 
 % ── Mise en page ─────────────────────────────────────────────
-\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=2.5cm, headheight=14pt, headsep=12mm]{geometry}
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm, headheight=14pt, headsep=12mm]{geometry}
 \usepackage{setspace}
 \onehalfspacing
 
@@ -26,18 +26,20 @@
 \definecolor{orangeColor}{RGB}{255, 102, 0}
 \definecolor{darkGray}{RGB}{50, 50, 50}
 \definecolor{lightGray}{RGB}{245, 245, 245}
-\definecolor{headerbg}{HTML}{FFF3E0}   % Orange clair pour en-têtes de tableaux
+\definecolor{headerbg}{HTML}{e5e6ff}   % Bleu clair pour en-têtes de tableaux (standard technologies.tex)
 \definecolor{sprintbg}{HTML}{FFF8F0}   % Fond très léger pour sections sprint
 \definecolor{ruleGray}{RGB}{180, 180, 180} % Couleur des lignes de tableaux tech
 
 % ── En-têtes & pieds de page ─────────────────────────────────
 \usepackage{fancyhdr}
+\usepackage{truncate}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\textcolor{darkGray}{SofClimb — Rapport de PFE}}
+\fancyhead[L]{\small\textcolor{darkGray}{SofClimb — PFE}}
 \fancyhead[R]{\small\textcolor{darkGray}{\leftmark}}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\chaptermark}[1]{\markboth{\MakeUppercase{\chaptername}\ \thechapter\ --\ \truncate{0.45\textwidth}{#1}}{}}
 
 % ── Style des pages d'ouverture de chapitre ──────────────────
 \fancypagestyle{plain}{%
@@ -88,6 +90,12 @@
 \usepackage{tocloft}
 \renewcommand{\cftchapfont}{\bfseries\color{orangeColor}}
 \renewcommand{\cftsecfont}{\color{darkGray}}
+
+% ── Mini tables des matières par chapitre ────────────────────
+\usepackage{minitoc}
+\setcounter{minitocdepth}{2}
+\mtcsetfont{minitoc}{section}{\small\rmfamily}
+\mtcsetfont{minitoc}{subsection}{\footnotesize\rmfamily}
 
 % ── Code source ──────────────────────────────────────────────
 \usepackage{listings}
@@ -206,6 +214,7 @@ développement agile, avec une organisation en cinq sprints sur dix-sept semaine
 \textbf{Mots-clés~:} mobilité interne, staffing, intelligence artificielle,
 extraction de CV, FastAPI, React, Scrum, écarts de compétences.
 
+\dominitoc
 \tableofcontents
 \listoffigures
 \listoftables

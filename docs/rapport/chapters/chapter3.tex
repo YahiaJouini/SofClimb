@@ -4,6 +4,8 @@
 % ============================================================
 
 \chapter{Méthodologie et environnement de travail}
+\minitoc
+\vspace{1cm}
 
 \section*{Introduction}
 Ce chapitre présente le cadre méthodologique et technique dans lequel SofClimb
@@ -182,20 +184,20 @@ réparties sur 5 sprints, pour un total de \textbf{251 points de story}
 \setlength{\arrayrulewidth}{1pt}
 \setlength{\LTleft}{0pt}
 \setlength{\LTright}{0pt}
-\begin{longtable}{|p{1.2cm}|p{9.5cm}|p{2.5cm}|p{0.8cm}|}
+\begin{longtable}{|m{1.2cm}|m{11.5cm}|m{0.8cm}|}
   \caption{Product Backlog détaillé de SofClimb} \label{tab:product-backlog} \\
   \hline
   \rowcolor{headerbg}
-  \textbf{ID} & \textbf{User Story} & \textbf{Rôle} & \textbf{Pts} \\
+  \textbf{ID} & \textbf{User Story} & \textbf{Pts} \\
   \hline
   \endfirsthead
   \hline
   \rowcolor{headerbg}
-  \textbf{ID} & \textbf{User Story} & \textbf{Rôle} & \textbf{Pts} \\
+  \textbf{ID} & \textbf{User Story} & \textbf{Pts} \\
   \hline
   \endhead
   \hline
-  \multicolumn{4}{|r|}{\textit{Suite page suivante}} \\
+  \multicolumn{3}{|r|}{\textit{Suite page suivante}} \\
   \hline
   \endfoot
   \hline
@@ -203,186 +205,186 @@ réparties sur 5 sprints, pour un total de \textbf{251 points de story}
   
   % ══════ SPRINT 1 ══════
   \rowcolor{orangeColor!15}
-  \multicolumn{4}{|p{13.3cm}|}{\cellcolor{orangeColor!15}\textbf{\normalsize \color{orangeColor}SPRINT 1 — Fondations, Authentification \& Infrastructure Admin (38 pts)}} \\
+  \multicolumn{3}{|m{13.3cm}|}{\cellcolor{orangeColor!15}\textbf{\normalsize \color{orangeColor}SPRINT 1 — Fondations, Authentification \& Infrastructure Admin (38 pts)}} \\
   \hline
   \rowcolor{white}
-  US-01 & En tant qu'utilisateur, je veux recevoir un OTP par e-mail afin de me connecter de manière sécurisée & Tous & 3 \\
+  US-01 & En tant qu'utilisateur, je veux recevoir un OTP par e-mail afin de me connecter de manière sécurisée & 3 \\
   \hline
   \rowcolor{white}
-  US-02 & En tant qu'utilisateur, je veux vérifier mon OTP et recevoir un token JWT afin d'accéder à la plateforme & Tous & 3 \\
+  US-02 & En tant qu'utilisateur, je veux vérifier mon OTP et recevoir un token JWT afin d'accéder à la plateforme & 3 \\
   \hline
   \rowcolor{white}
-  US-03 & En tant qu'utilisateur, je veux que ma session soit rafraîchie automatiquement afin de ne pas être déconnecté inopinément & Tous & 2 \\
+  US-03 & En tant qu'utilisateur, je veux que ma session soit rafraîchie automatiquement afin de ne pas être déconnecté inopinément & 2 \\
   \hline
   \rowcolor{white}
-  US-04 & En tant qu'utilisateur, je veux me déconnecter et invalider ma session afin de sécuriser mon compte & Tous & 1 \\
+  US-04 & En tant qu'utilisateur, je veux me déconnecter et invalider ma session afin de sécuriser mon compte & 1 \\
   \hline
   \rowcolor{white}
-  US-05 & En tant que collaborateur, je veux compléter un assistant d'onboarding (configuration manuelle) afin que mon profil soit correctement initialisé & Collab. & 8 \\
+  US-05 & En tant que collaborateur, je veux compléter un assistant d'onboarding (configuration manuelle) afin que mon profil soit correctement initialisé & 8 \\
   \hline
   \rowcolor{white}
-  US-06 & En tant que collaborateur, je veux télécharger mon CV pendant l'onboarding afin que mon profil soit auto-complété par l'IA & Collab. & 13 \\
+  US-06 & En tant que collaborateur, je veux télécharger mon CV pendant l'onboarding afin que mon profil soit auto-complété par l'IA & 13 \\
   \hline
   \rowcolor{white}
-  US-07 & En tant qu'administrateur, je veux créer, modifier et supprimer des utilisateurs en masse via import CSV afin de provisionner rapidement les comptes & Admin & 5 \\
+  US-07 & En tant qu'administrateur, je veux créer, modifier et supprimer des utilisateurs en masse via import CSV afin de provisionner rapidement les comptes & 5 \\
   \hline
   \rowcolor{white}
-  US-08 & En tant qu'administrateur, je veux gérer les départements et les postes de travail afin de structurer l'organisation & Admin & 3 \\
+  US-08 & En tant qu'administrateur, je veux gérer les départements et les postes de travail afin de structurer l'organisation & 3 \\
   \hline
   
   % ══════ SPRINT 2 ══════
   \rowcolor{orangeColor!15}
-  \multicolumn{4}{|p{13.3cm}|}{\cellcolor{orangeColor!15}\textbf{\normalsize \color{orangeColor}SPRINT 2 — Construction du Profil Collaborateur (37 pts)}} \\
+  \multicolumn{3}{|m{13.3cm}|}{\cellcolor{orangeColor!15}\textbf{\normalsize \color{orangeColor}SPRINT 2 — Construction du Profil Collaborateur (37 pts)}} \\
   \hline
   \rowcolor{white}
-  US-09 & En tant que collaborateur, je veux modifier ma biographie et mon statut de mobilité afin d'exprimer mes aspirations & Collab. & 3 \\
+  US-09 & En tant que collaborateur, je veux modifier ma biographie et mon statut de mobilité afin d'exprimer mes aspirations & 3 \\
   \hline
   \rowcolor{white}
-  US-10 & En tant que collaborateur, je veux gérer mes informations de contact (LinkedIn, GitHub, téléphone) afin de faciliter les échanges & Collab. & 2 \\
+  US-10 & En tant que collaborateur, je veux gérer mes informations de contact (LinkedIn, GitHub, téléphone) afin de faciliter les échanges & 2 \\
   \hline
   \rowcolor{white}
-  US-11 & En tant que collaborateur, je veux ajouter, modifier et supprimer mes formations académiques afin de documenter mon parcours & Collab. & 3 \\
+  US-11 & En tant que collaborateur, je veux ajouter, modifier et supprimer mes formations académiques afin de documenter mon parcours & 3 \\
   \hline
   \rowcolor{white}
-  US-12 & En tant que collaborateur, je veux ajouter, modifier et supprimer mes expériences professionnelles afin de valoriser mon expertise & Collab. & 3 \\
+  US-12 & En tant que collaborateur, je veux ajouter, modifier et supprimer mes expériences professionnelles afin de valoriser mon expertise & 3 \\
   \hline
   \rowcolor{white}
-  US-13 & En tant que collaborateur, je veux ajouter, modifier et supprimer mes certifications afin de prouver mes qualifications & Collab. & 3 \\
+  US-13 & En tant que collaborateur, je veux ajouter, modifier et supprimer mes certifications afin de prouver mes qualifications & 3 \\
   \hline
   \rowcolor{white}
-  US-14 & En tant que collaborateur, je veux gérer mon historique de formations personnelles afin de documenter ma formation continue & Collab. & 3 \\
+  US-14 & En tant que collaborateur, je veux gérer mon historique de formations personnelles afin de documenter ma formation continue & 3 \\
   \hline
   \rowcolor{white}
-  US-15 & En tant que collaborateur, je veux télécharger et supprimer mon document CV afin de garder mon profil à jour & Collab. & 2 \\
+  US-15 & En tant que collaborateur, je veux télécharger et supprimer mon document CV afin de garder mon profil à jour & 2 \\
   \hline
   \rowcolor{white}
-  US-16 & En tant que collaborateur, je veux mettre à jour mon profil via un nouveau CV avec révision IA afin de synchroniser automatiquement mes compétences & Collab. & 13 \\
+  US-16 & En tant que collaborateur, je veux mettre à jour mon profil via un nouveau CV avec révision IA afin de synchroniser automatiquement mes compétences & 13 \\
   \hline
   \rowcolor{white}
-  US-17 & En tant que Talent Manager ou collaborateur, je veux consulter le profil public d'un collaborateur afin d'évaluer son adéquation avec les besoins & TM / Collab & 5 \\
+  US-17 & En tant que Talent Manager ou collaborateur, je veux consulter le profil public d'un collaborateur afin d'évaluer son adéquation avec les besoins & 5 \\
   \hline
   
   % ══════ SPRINT 3 ══════
   \rowcolor{orangeColor!15}
-  \multicolumn{4}{|p{13.3cm}|}{\cellcolor{orangeColor!15}\textbf{\normalsize \color{orangeColor}SPRINT 3 — Écosystème des Compétences \& Tableau de Bord Collaborateur (47 pts)}} \\
+  \multicolumn{3}{|m{13.3cm}|}{\cellcolor{orangeColor!15}\textbf{\normalsize \color{orangeColor}SPRINT 3 — Écosystème des Compétences \& Tableau de Bord Collaborateur (47 pts)}} \\
   \hline
   \rowcolor{white}
-  US-18 & En tant que Talent Manager, je veux créer et gérer les catégories hiérarchiques de compétences afin de structurer le référentiel & TM & 5 \\
+  US-18 & En tant que Talent Manager, je veux créer et gérer les catégories hiérarchiques de compétences afin de structurer le référentiel & 5 \\
   \hline
   \rowcolor{white}
-  US-19 & En tant que Talent Manager, je veux créer, modifier et supprimer des compétences dans les catégories afin de maintenir le catalogue à jour & TM & 5 \\
+  US-19 & En tant que Talent Manager, je veux créer, modifier et supprimer des compétences dans les catégories afin de maintenir le catalogue à jour & 5 \\
   \hline
   \rowcolor{white}
-  US-20 & En tant que Talent Manager, je veux générer par IA un lot de compétences pour une catégorie afin d'accélérer l'enrichissement du catalogue & TM & 8 \\
+  US-20 & En tant que Talent Manager, je veux générer par IA un lot de compétences pour une catégorie afin d'accélérer l'enrichissement du catalogue & 8 \\
   \hline
   \rowcolor{white}
-  US-21 & En tant que collaborateur, je veux parcourir le catalogue de compétences filtré par catégorie afin de découvrir les compétences disponibles & Collab. & 3 \\
+  US-21 & En tant que collaborateur, je veux parcourir le catalogue de compétences filtré par catégorie afin de découvrir les compétences disponibles & 3 \\
   \hline
   \rowcolor{white}
-  US-22 & En tant que collaborateur, je veux ajouter des compétences à mon portefeuille et définir mon niveau de maîtrise afin de documenter mon expertise & Collab. & 5 \\
+  US-22 & En tant que collaborateur, je veux ajouter des compétences à mon portefeuille et définir mon niveau de maîtrise afin de documenter mon expertise & 5 \\
   \hline
   \rowcolor{white}
-  US-23 & En tant que collaborateur, je veux retirer des compétences de mon profil afin de maintenir une description exacte & Collab. & 2 \\
+  US-23 & En tant que collaborateur, je veux retirer des compétences de mon profil afin de maintenir une description exacte & 2 \\
   \hline
   \rowcolor{white}
-  US-24 & En tant que collaborateur, je veux soumettre une demande d'ajout de compétence inexistante afin de contribuer à l'évolution du catalogue & Collab. & 3 \\
+  US-24 & En tant que collaborateur, je veux soumettre une demande d'ajout de compétence inexistante afin de contribuer à l'évolution du catalogue & 3 \\
   \hline
   \rowcolor{white}
-  US-25 & En tant que Talent Manager, je veux approuver ou rejeter les demandes de compétences afin de gouverner le référentiel & TM & 3 \\
+  US-25 & En tant que Talent Manager, je veux approuver ou rejeter les demandes de compétences afin de gouverner le référentiel & 3 \\
   \hline
   \rowcolor{white}
-  US-26 & En tant que Talent Manager, je veux activer/désactiver la vérification d'une compétence afin de valider les acquisitions & TM & 5 \\
+  US-26 & En tant que Talent Manager, je veux activer/désactiver la vérification d'une compétence afin de valider les acquisitions & 5 \\
   \hline
   \rowcolor{white}
-  US-27 & En tant que collaborateur, je veux consulter mon tableau de bord (graphique radar, score de complétion, activité) afin de visualiser mon profil & Collab. & 8 \\
+  US-27 & En tant que collaborateur, je veux consulter mon tableau de bord (graphique radar, score de complétion, activité) afin de visualiser mon profil & 8 \\
   \hline
   
   % ══════ SPRINT 4 ══════
   \rowcolor{orangeColor!15}
-  \multicolumn{4}{|p{13.3cm}|}{\cellcolor{orangeColor!15}\textbf{\normalsize \color{orangeColor}SPRINT 4 — Marketplace de Projets \& Staffing (76 pts)}} \\
+  \multicolumn{3}{|m{13.3cm}|}{\cellcolor{orangeColor!15}\textbf{\normalsize \color{orangeColor}SPRINT 4 — Marketplace de Projets \& Staffing (76 pts)}} \\
   \hline
   \rowcolor{white}
-  US-28 & En tant que Talent Manager, je veux créer, modifier et archiver des projets afin de gérer le portefeuille de missions & TM & 5 \\
+  US-28 & En tant que Talent Manager, je veux créer, modifier et archiver des projets afin de gérer le portefeuille de missions & 5 \\
   \hline
   \rowcolor{white}
-  US-29 & En tant que Talent Manager, je veux définir les rôles requis avec compétences et effectif cible afin de structurer les besoins & TM & 8 \\
+  US-29 & En tant que Talent Manager, je veux définir les rôles requis avec compétences et effectif cible afin de structurer les besoins & 8 \\
   \hline
   \rowcolor{white}
-  US-30 & En tant que Talent Manager, je veux publier ou dépublier des rôles sur la marketplace afin de contrôler la visibilité & TM & 2 \\
+  US-30 & En tant que Talent Manager, je veux publier ou dépublier des rôles sur la marketplace afin de contrôler la visibilité & 2 \\
   \hline
   \rowcolor{white}
-  US-31 & En tant que collaborateur, je veux parcourir les rôles ouverts dans la marketplace afin de découvrir les opportunités & Collab. & 5 \\
+  US-31 & En tant que collaborateur, je veux parcourir les rôles ouverts dans la marketplace afin de découvrir les opportunités & 5 \\
   \hline
   \rowcolor{white}
-  US-32 & En tant que collaborateur, je veux consulter le détail complet d'un projet et ses rôles afin d'évaluer mon intérêt & Collab. & 5 \\
+  US-32 & En tant que collaborateur, je veux consulter le détail complet d'un projet et ses rôles afin d'évaluer mon intérêt & 5 \\
   \hline
   \rowcolor{white}
-  US-33 & En tant que collaborateur, je veux postuler à un rôle de projet afin de manifester mon intérêt & Collab. & 2 \\
+  US-33 & En tant que collaborateur, je veux postuler à un rôle de projet afin de manifester mon intérêt & 2 \\
   \hline
   \rowcolor{white}
-  US-34 & En tant que collaborateur, je veux retirer une candidature afin de modifier mes choix & Collab. & 2 \\
+  US-34 & En tant que collaborateur, je veux retirer une candidature afin de modifier mes choix & 2 \\
   \hline
   \rowcolor{white}
-  US-35 & En tant que collaborateur, je veux voir l'état de toutes mes candidatures afin de suivre mon parcours & Collab. & 3 \\
+  US-35 & En tant que collaborateur, je veux voir l'état de toutes mes candidatures afin de suivre mon parcours & 3 \\
   \hline
   \rowcolor{white}
-  US-36 & En tant que collaborateur, je veux consulter mes affectations actives et passées afin de suivre mon historique & Collab. & 3 \\
+  US-36 & En tant que collaborateur, je veux consulter mes affectations actives et passées afin de suivre mon historique & 3 \\
   \hline
   \rowcolor{white}
-  US-37 & En tant que Talent Manager, je veux examiner et approuver/rejeter les candidatures reçues afin de valider les profils & TM & 8 \\
+  US-37 & En tant que Talent Manager, je veux examiner et approuver/rejeter les candidatures reçues afin de valider les profils & 8 \\
   \hline
   \rowcolor{white}
-  US-38 & En tant que Talent Manager, je veux voir un classement IA des candidatures pour chaque rôle afin de prioriser les meilleurs profils & TM & 8 \\
+  US-38 & En tant que Talent Manager, je veux voir un classement IA des candidatures pour chaque rôle afin de prioriser les meilleurs profils & 8 \\
   \hline
   \rowcolor{white}
-  US-39 & En tant que Talent Manager, je veux affecter directement un collaborateur à un rôle afin de répondre aux urgences & TM & 5 \\
+  US-39 & En tant que Talent Manager, je veux affecter directement un collaborateur à un rôle afin de répondre aux urgences & 5 \\
   \hline
   \rowcolor{white}
-  US-40 & En tant que Talent Manager, je veux désaffecter un collaborateur afin de gérer les transitions & TM & 2 \\
+  US-40 & En tant que Talent Manager, je veux désaffecter un collaborateur afin de gérer les transitions & 2 \\
   \hline
   \rowcolor{white}
-  US-41 & En tant que Talent Manager, je veux visualiser l'entonnoir de staffing d'un projet afin de suivre la progression du recrutement & TM & 5 \\
+  US-41 & En tant que Talent Manager, je veux visualiser l'entonnoir de staffing d'un projet afin de suivre la progression du recrutement & 5 \\
   \hline
   \rowcolor{white}
-  US-42 & En tant que Talent Manager, je veux consulter mon tableau de bord (capacité, rôles, tendances) afin d'avoir une vue stratégique & TM & 13 \\
+  US-42 & En tant que Talent Manager, je veux consulter mon tableau de bord (capacité, rôles, tendances) afin d'avoir une vue stratégique & 13 \\
   \hline
   
   % ══════ SPRINT 5 ══════
   \rowcolor{orangeColor!15}
-  \multicolumn{4}{|p{13.3cm}|}{\cellcolor{orangeColor!15}\textbf{\normalsize \color{orangeColor}SPRINT 5 — Catalogue de Formations, Notifications \& Recommandations IA (53 pts)}} \\
+  \multicolumn{3}{|m{13.3cm}|}{\cellcolor{orangeColor!15}\textbf{\normalsize \color{orangeColor}SPRINT 5 — Catalogue de Formations, Notifications \& Recommandations IA (53 pts)}} \\
   \hline
   \rowcolor{white}
-  US-43 & En tant que Talent Manager, je veux créer et publier des programmes de formation avec compétences liées afin de proposer des formations pertinentes & TM & 5 \\
+  US-43 & En tant que Talent Manager, je veux créer et publier des programmes de formation avec compétences liées afin de proposer des formations pertinentes & 5 \\
   \hline
   \rowcolor{white}
-  US-44 & En tant que Talent Manager, je veux valider ou rejeter les preuves de complétion de formation afin de certifier les acquisitions & TM & 8 \\
+  US-44 & En tant que Talent Manager, je veux valider ou rejeter les preuves de complétion de formation afin de certifier les acquisitions & 8 \\
   \hline
   \rowcolor{white}
-  US-45 & En tant que collaborateur, je veux parcourir le catalogue de formations avec filtres afin de découvrir les opportunités de développement & Collab. & 3 \\
+  US-45 & En tant que collaborateur, je veux parcourir le catalogue de formations avec filtres afin de découvrir les opportunités de développement & 3 \\
   \hline
   \rowcolor{white}
-  US-46 & En tant que collaborateur, je veux m'inscrire à un programme de formation afin de développer mes compétences & Collab. & 2 \\
+  US-46 & En tant que collaborateur, je veux m'inscrire à un programme de formation afin de développer mes compétences & 2 \\
   \hline
   \rowcolor{white}
-  US-47 & En tant que collaborateur, je veux soumettre une preuve de complétion (certificat, attestation) afin de documenter ma formation & Collab. & 5 \\
+  US-47 & En tant que collaborateur, je veux soumettre une preuve de complétion (certificat, attestation) afin de documenter ma formation & 5 \\
   \hline
   \rowcolor{white}
-  US-48 & En tant que collaborateur, je veux annuler mon inscription à une formation afin de modifier mes choix & Collab. & 2 \\
+  US-48 & En tant que collaborateur, je veux annuler mon inscription à une formation afin de modifier mes choix & 2 \\
   \hline
   \rowcolor{white}
-  US-49 & En tant qu'utilisateur, je veux recevoir des notifications en temps réel pour les événements clés afin de rester informé & Tous & 8 \\
+  US-49 & En tant qu'utilisateur, je veux recevoir des notifications en temps réel pour les événements clés afin de rester informé & 8 \\
   \hline
   \rowcolor{white}
-  US-50 & En tant qu'utilisateur, je veux marquer les notifications comme lues afin de gérer mon flux & Tous & 2 \\
+  US-50 & En tant qu'utilisateur, je veux marquer les notifications comme lues afin de gérer mon flux & 2 \\
   \hline
   \rowcolor{white}
-  US-51 & En tant que collaborateur, je veux recevoir des recommandations IA de compétences basées sur mes écarts afin de cibler mon développement & Collab. & 8 \\
+  US-51 & En tant que collaborateur, je veux recevoir des recommandations IA de compétences basées sur mes écarts afin de cibler mon développement & 8 \\
   \hline
   \rowcolor{white}
-  US-52 & En tant que collaborateur, je veux recevoir des recommandations IA de formations pertinentes afin de progresser stratégiquement & Collab. & 5 \\
+  US-52 & En tant que collaborateur, je veux recevoir des recommandations IA de formations pertinentes afin de progresser stratégiquement & 5 \\
   \hline
   \rowcolor{white}
-  US-53 & En tant que Talent Manager, je veux parcourir et gérer le vivier de talents (filtres, recherche) afin d'identifier les ressources disponibles & TM & 5 \\
+  US-53 & En tant que Talent Manager, je veux parcourir et gérer le vivier de talents (filtres, recherche) afin d'identifier les ressources disponibles & 5 \\
   \hline
   
 \end{longtable}
@@ -473,10 +475,9 @@ présente l'inventaire complet, organisé par domaine fonctionnel.
 \vspace{8pt}
 
 % ── Table principale des technologies ────────────────────────
-\definecolor{headerbg}{HTML}{e5e6ff}
 \setlength{\arrayrulewidth}{1pt}
 
-\begin{longtable}{|p{4cm}|p{10.5cm}|}
+\begin{longtable}{|>{\centering\arraybackslash}m{4cm}|>{\centering\arraybackslash}m{10.5cm}|}
     \hline
     \rowcolor{headerbg}
     \multicolumn{2}{|c|}{\textbf{Front-end}} \\
@@ -713,7 +714,6 @@ présente l'inventaire complet, organisé par domaine fonctionnel.
 \label{tab:tech-inventaire}
 \end{longtable}
 \setlength{\arrayrulewidth}{0.5pt}
-\definecolor{headerbg}{HTML}{FFF3E0} % Restore original header color
 
 % ────────────────────────────────────────────────────────────
 \section{Architecture logicielle}
