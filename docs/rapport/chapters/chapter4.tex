@@ -50,7 +50,7 @@ utilisateurs, départements et postes.
   \endlastfoot
 
   % ── US-01 ──
-  \multirow{2}{*}{\parbox{4cm}{En tant qu'utilisateur, je veux recevoir un code OTP par e-mail pour me connecter de manière sécurisée.}}
+  \multirow{2}{*}{\parbox{4.5cm}{En tant qu'utilisateur, je veux recevoir un code OTP par e-mail pour me connecter de manière sécurisée.}}
   & Implémenter l'endpoint de demande d'OTP avec envoi d'e-mail
   & L'endpoint génère un code OTP à 6 chiffres, le persiste avec une durée d'expiration définie, et déclenche l'envoi d'un e-mail. La réponse HTTP est identique que l'adresse existe ou non (anti-énumération).
   & 2 \\
@@ -61,7 +61,7 @@ utilisateurs, départements et postes.
   \hline
 
   % ── US-02 ──
-  \multirow{2}{*}{\parbox{4cm}{En tant qu'utilisateur, je veux vérifier mon OTP et recevoir un token d'accès pour utiliser la plateforme.}}
+  \multirow{2}{*}{\parbox{4.5cm}{En tant qu'utilisateur, je veux vérifier mon OTP et recevoir un token d'accès pour utiliser la plateforme.}}
   & Implémenter l'endpoint de vérification OTP avec génération JWT
   & Si le code est valide et non expiré, un access token JWT et un refresh token (cookie httpOnly) sont délivrés. Si le code est invalide ou expiré, une erreur 401 est retournée avec un message explicite.
   & 2 \\
@@ -72,7 +72,7 @@ utilisateurs, départements et postes.
   \hline
 
   % ── US-03 ──
-  \multirow{2}{*}{\parbox{4cm}{En tant qu'utilisateur, je veux que ma session soit rafraîchie automatiquement pour ne pas être déconnecté.}}
+  \multirow{2}{*}{\parbox{4.5cm}{En tant qu'utilisateur, je veux que ma session soit rafraîchie automatiquement pour ne pas être déconnecté.}}
   & Implémenter l'endpoint de rafraîchissement du token via cookie httpOnly
   & L'endpoint lit le refresh token depuis le cookie httpOnly, vérifie sa validité et retourne un nouvel access token. Si le refresh token est expiré ou invalide, une erreur 401 est retournée.
   & 1 \\
@@ -90,7 +90,7 @@ utilisateurs, départements et postes.
   \hline
 
   % ── US-05 ──
-  \multirow{3}{*}{\parbox{4cm}{En tant que nouveau collaborateur, je veux compléter un assistant d'onboarding pour initialiser mon profil.}}
+  \multirow{3}{*}{\parbox{4.5cm}{En tant que nouveau collaborateur, je veux compléter un assistant d'onboarding pour initialiser mon profil.}}
   & Implémenter l'endpoint d'onboarding atomique (profil complet en une requête)
   & L'endpoint reçoit l'ensemble des données du profil (infos de base, compétences, formations, expériences) et crée le profil complet en une seule transaction. En cas d'erreur de validation, aucune donnée n'est persistée.
   & 3 \\
@@ -105,7 +105,7 @@ utilisateurs, départements et postes.
   \hline
 
   % ── US-06 ──
-  \multirow{2}{*}{\parbox{4cm}{En tant que nouveau collaborateur, je veux télécharger mon CV pendant l'onboarding pour que mon profil soit auto-complété par l'IA.}}
+  \multirow{2}{*}{\parbox{4.5cm}{En tant que nouveau collaborateur, je veux télécharger mon CV pendant l'onboarding pour que mon profil soit auto-complété par l'IA.}}
   & Implémenter le pipeline IA d'extraction de CV (PDF vers données structurées)
   & Le pipeline accepte un fichier PDF, extrait le texte, le segmente en chunks, appelle le LLM en parallèle, fusionne les résultats et mappe les compétences extraites au référentiel canonique. Les compétences non reconnues sont signalées séparément.
   & 8 \\
@@ -116,7 +116,7 @@ utilisateurs, départements et postes.
   \hline
 
   % ── US-07 ──
-  \multirow{3}{*}{\parbox{4cm}{En tant qu'administrateur, je veux créer, modifier, supprimer et importer des utilisateurs en masse via CSV.}}
+  \multirow{3}{*}{\parbox{4.5cm}{En tant qu'administrateur, je veux créer, modifier, supprimer et importer des utilisateurs en masse via CSV.}}
   & Implémenter les endpoints CRUD utilisateurs et l'import CSV en lot
   & Les endpoints permettent la création (e-mail, rôle, département, poste), la modification, la suppression et l'import CSV en lot. L'import retourne un rapport détaillant les succès et les erreurs ligne par ligne.
   & 2 \\
@@ -131,7 +131,7 @@ utilisateurs, départements et postes.
   \hline
 
   % ── US-08 ──
-  \multirow{2}{*}{\parbox{4cm}{En tant qu'administrateur, je veux gérer les départements et les postes de travail.}}
+  \multirow{2}{*}{\parbox{4.5cm}{En tant qu'administrateur, je veux gérer les départements et les postes de travail.}}
   & Implémenter les endpoints CRUD pour départements et postes
   & Les endpoints permettent la création, la modification et la suppression. La suppression est refusée avec un message d'erreur si le département ou le poste est assigné à un utilisateur actif.
   & 1 \\
@@ -155,57 +155,7 @@ principaux et leurs interactions avec le système~:
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[
-    actor/.style={circle, draw, minimum size=0.8cm, font=\small},
-    usecase/.style={ellipse, draw, align=center, minimum width=3.5cm,
-      minimum height=1.2cm, font=\small},
-    >=Stealth
-  ]
-    % Acteurs
-    \node[actor] (user) at (-5, 0) {U};
-    \node[below=0.1cm of user, font=\small] {Utilisateur};
-
-    \node[actor] (collab) at (-5, -4) {C};
-    \node[below=0.1cm of collab, font=\small] {Collaborateur};
-
-    \node[actor] (admin) at (7, -2) {A};
-    \node[below=0.1cm of admin, font=\small] {Admin};
-
-    % Cas d'utilisation - Auth
-    \node[usecase] (uc1) at (1, 1.5) {Demander un OTP};
-    \node[usecase] (uc2) at (1, 0) {Vérifier l'OTP};
-    \node[usecase] (uc3) at (1, -1.5) {Rafraîchir la session};
-    \node[usecase] (uc4) at (1, -3) {Se déconnecter};
-
-    % Cas d'utilisation - Onboarding
-    \node[usecase] (uc5) at (1, -4.5) {Compléter\\l'onboarding};
-    \node[usecase] (uc6) at (1, -6) {Télécharger\\un CV (IA)};
-
-    % Cas d'utilisation - Admin
-    \node[usecase] (uc7) at (4, 1.5) {Gérer les\\utilisateurs};
-    \node[usecase] (uc8) at (4, -0.5) {Importer\\CSV};
-    \node[usecase] (uc9) at (4, -2.5) {Gérer\\départements};
-    \node[usecase] (uc10) at (4, -4.5) {Gérer\\postes};
-
-    % Relations
-    \draw[->] (user) -- (uc1);
-    \draw[->] (user) -- (uc2);
-    \draw[->] (user) -- (uc3);
-    \draw[->] (user) -- (uc4);
-    \draw[->] (collab) -- (uc5);
-    \draw[->] (collab) -- (uc6);
-    \draw[->] (admin) -- (uc7);
-    \draw[->] (admin) -- (uc8);
-    \draw[->] (admin) -- (uc9);
-    \draw[->] (admin) -- (uc10);
-
-    % Include
-    \draw[dashed, ->] (uc7) -- node[above, font=\tiny] {$\ll$include$\gg$} (uc8);
-
-    % Cadre
-    \node[draw, dashed, fit=(uc1)(uc2)(uc3)(uc4)(uc5)(uc6)(uc7)(uc8)(uc9)(uc10),
-      inner sep=0.5cm, label={[font=\small]above:SofClimb — Sprint 1}] {};
-  \end{tikzpicture}
+  \includegraphics[width=\textwidth]{figures/uc-diagram-sprint1.png}
   \caption{Diagramme de cas d'utilisation — Sprint 1}
   \label{fig:uc-sprint1}
 \end{figure}
