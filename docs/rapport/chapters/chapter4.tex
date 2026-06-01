@@ -4,6 +4,8 @@
 % ============================================================
 
 \chapter{Sprint 1 — Fondations, Authentification \& Infrastructure Admin}
+\minitoc
+\vspace{1cm}
 
 \section*{Introduction}
 Ce chapitre couvre la réalisation du premier sprint de SofClimb. L'objectif
@@ -30,7 +32,7 @@ utilisateurs, départements et postes.
 \setlength{\arrayrulewidth}{1pt}
 \setlength{\LTleft}{0pt}
 \setlength{\LTright}{0pt}
-\begin{longtable}{|p{4cm}|p{4.2cm}|p{5.5cm}|p{0.6cm}|}
+\begin{longtable}{|m{4cm}|m{4.2cm}|m{5.5cm}|m{0.6cm}|}
   \caption{Backlog détaillé du Sprint 1} \label{tab:backlog-sprint1} \\
   \hline
   \rowcolor{headerbg}
@@ -196,6 +198,7 @@ système~:
   \small
   \begin{tabularx}{\textwidth}{l l X}
     \toprule
+    \rowcolor{headerbg}
     \textbf{Méthode} & \textbf{Endpoint} & \textbf{Description} \\
     \midrule
     POST & /auth/otp/request & Demander un OTP par e-mail \\
@@ -430,6 +433,7 @@ Un tableau de bord offre une vue synthétique de l'état du système~:
   \small
   \begin{tabularx}{\textwidth}{c X X c}
     \toprule
+    \rowcolor{headerbg}
     \textbf{\#} & \textbf{Scénario} & \textbf{Résultat attendu} & \textbf{Statut} \\
     \midrule
     T1 & Demande OTP avec e-mail valide & OTP reçu par e-mail en $<$ 10s &
@@ -466,6 +470,7 @@ Un tableau de bord offre une vue synthétique de l'état du système~:
   \label{tab:retro-sprint1}
   \begin{tabularx}{\textwidth}{l X}
     \toprule
+    \rowcolor{headerbg}
     \textbf{Catégorie} & \textbf{Observations} \\
     \midrule
     \textcolor{green!60!black}{Ce qui a bien fonctionné} &

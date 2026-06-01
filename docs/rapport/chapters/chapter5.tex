@@ -4,6 +4,8 @@
 % ============================================================
 
 \chapter{Sprint 2 — Construction du Profil Collaborateur}
+\minitoc
+\vspace{1cm}
 
 \section*{Introduction}
 Ce chapitre couvre la réalisation du deuxième sprint, dédié à la construction
@@ -31,7 +33,7 @@ profil assistée par IA via un nouveau CV.
 \setlength{\arrayrulewidth}{1pt}
 \setlength{\LTleft}{0pt}
 \setlength{\LTright}{0pt}
-\begin{longtable}{|p{4cm}|p{4.2cm}|p{5.5cm}|p{0.6cm}|}
+\begin{longtable}{|m{4cm}|m{4.2cm}|m{5.5cm}|m{0.6cm}|}
   \caption{Backlog détaillé du Sprint 2} \label{tab:backlog-sprint2} \\
   \hline
   \rowcolor{headerbg}
@@ -363,6 +365,7 @@ données structurées~:
   \small
   \begin{tabularx}{\textwidth}{l l X}
     \toprule
+    \rowcolor{headerbg}
     \textbf{Méthode} & \textbf{Endpoint} & \textbf{Description} \\
     \midrule
     GET & /collaborator/profile/me & Récupérer le profil complet \\
@@ -562,6 +565,7 @@ référentiel technique canonique.
   \small
   \begin{tabularx}{\textwidth}{c X X c}
     \toprule
+    \rowcolor{headerbg}
     \textbf{\#} & \textbf{Scénario} & \textbf{Résultat attendu} & \textbf{Statut} \\
     \midrule
     T1 & Modification de la biographie & Bio mise à jour, réponse 200 &
@@ -598,6 +602,7 @@ référentiel technique canonique.
   \label{tab:retro-sprint2}
   \begin{tabularx}{\textwidth}{l X}
     \toprule
+    \rowcolor{headerbg}
     \textbf{Catégorie} & \textbf{Observations} \\
     \midrule
     \textcolor{green!60!black}{Ce qui a bien fonctionné} &

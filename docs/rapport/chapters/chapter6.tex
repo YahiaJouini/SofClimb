@@ -4,6 +4,8 @@
 % ============================================================
 
 \chapter{Sprint 3 — Écosystème des Compétences \& Tableau de Bord Collaborateur}
+\minitoc
+\vspace{1cm}
 
 \section*{Introduction}
 Ce chapitre couvre le troisième sprint, dédié à l'écosystème des compétences~:
@@ -29,7 +31,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
 \setlength{\arrayrulewidth}{1pt}
 \setlength{\LTleft}{0pt}
 \setlength{\LTright}{0pt}
-\begin{longtable}{|p{4cm}|p{4.2cm}|p{5.5cm}|p{0.6cm}|}
+\begin{longtable}{|m{4cm}|m{4.2cm}|m{5.5cm}|m{0.6cm}|}
   \caption{Backlog détaillé du Sprint 3} \label{tab:backlog-sprint3} \\
   \hline
   \rowcolor{headerbg}
@@ -355,6 +357,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   \small
   \begin{tabularx}{\textwidth}{l l X}
     \toprule
+    \rowcolor{headerbg}
     \textbf{Méthode} & \textbf{Endpoint} & \textbf{Description} \\
     \midrule
     GET & /categories & Lister les catégories \\
@@ -545,6 +548,7 @@ Le tableau de bord offre une vue synthétique et actionnable du profil~:
   \small
   \begin{tabularx}{\textwidth}{c X X c}
     \toprule
+    \rowcolor{headerbg}
     \textbf{\#} & \textbf{Scénario} & \textbf{Résultat attendu} & \textbf{Statut} \\
     \midrule
     T1 & Création d'une catégorie & Catégorie créée, 201 &
@@ -581,6 +585,7 @@ Le tableau de bord offre une vue synthétique et actionnable du profil~:
   \label{tab:retro-sprint3}
   \begin{tabularx}{\textwidth}{l X}
     \toprule
+    \rowcolor{headerbg}
     \textbf{Catégorie} & \textbf{Observations} \\
     \midrule
     \textcolor{green!60!black}{Ce qui a bien fonctionné} &
