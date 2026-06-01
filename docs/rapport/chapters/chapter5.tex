@@ -29,7 +29,9 @@ profil assistée par IA via un nouveau CV.
 % ────────────────────────────────────────────────────────────
 
 \setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{|p{4cm}|p{4cm}|p{5cm}|p{0.6cm}|}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\begin{longtable}{|p{4cm}|p{4.2cm}|p{5.5cm}|p{0.6cm}|}
   \caption{Backlog détaillé du Sprint 2} \label{tab:backlog-sprint2} \\
   \hline
   \rowcolor{headerbg}
@@ -226,7 +228,7 @@ données structurées~:
     \node[participant] (api) at (2.8, 0) {API};
     \node[participant] (pipe) at (5.6, 0) {Pipeline};
     \node[participant] (extractor) at (8.4, 0) {Extractor};
-    \node[participant] (groq) at (11.2, 0) {Groq LLM};
+    \node[participant] (llm) at (11.2, 0) {DeepSeek LLM};
     \node[participant] (mapper) at (14, 0) {Mapper};
 
     % Lifelines
@@ -234,7 +236,7 @@ données structurées~:
     \draw[dashed] (api.south) -- ++(0, -10.5);
     \draw[dashed] (pipe.south) -- ++(0, -10.5);
     \draw[dashed] (extractor.south) -- ++(0, -10.5);
-    \draw[dashed] (groq.south) -- ++(0, -10.5);
+    \draw[dashed] (llm.south) -- ++(0, -10.5);
     \draw[dashed] (mapper.south) -- ++(0, -10.5);
 
     % Étape 1 : Upload
@@ -247,7 +249,7 @@ données structurées~:
     \draw[msg] (8.4, -3.2) -- node[above] {texte brut (best score)} (5.6, -3.2);
 
     % Étape 3 : Chunking
-    \draw[msg] (5.6, -3.8) -- node[above] {chunk\_text(1800, 120)} (5.6, -3.8);
+    \draw[msg] (5.6, -3.8) -- node[above] {chunk\_text(16000, 200)} (5.6, -3.8);
 
     % Étape 4 : LLM parallèle
     \draw[msg] (5.6, -4.5) -- node[above] {chunk[1..N] (parallel)} (11.2, -4.5);
@@ -528,16 +530,16 @@ densité de lignes. L'extraction avec le meilleur score est retenue.
 
 \subsubsection{Segmentation intelligente}
 
-Le texte est découpé en fragments de 1\,800 caractères avec un chevauchement
-de 120 caractères. Le découpage respecte les frontières naturelles~: sauts
+Le texte est découpé en fragments de 16\,000 caractères avec un chevauchement
+de 200 caractères. Le découpage respecte les frontières naturelles~: sauts
 de paragraphe en priorité, puis fins de phrase.
 
 \subsubsection{Analyse LLM concurrente}
 
-Chaque fragment est envoyé au modèle Groq LLM via \texttt{Pydantic AI} avec~:
+Chaque fragment est envoyé au modèle DeepSeek V4 Flash via \texttt{Pydantic AI} et OpenRouter avec~:
 \begin{itemize}
-  \item Un prompt strict imposant une réponse JSON conforme au schéma Pydantic
-  \item Une température de 0.05 (quasi-déterministe)
+  \item Un prompt strict imposant une sortie structurée (\textit{NativeOutput} Pydantic)
+  \item Une température de 0.0 (déterministe)
   \item Un sémaphore limitant la concurrence à 5 appels simultanés
   \item Une stratégie de réessai exponentiel (2 tentatives max, délai 2s/4s)
 \end{itemize}
@@ -607,7 +609,7 @@ référentiel technique canonique.
     \textcolor{orange}{Difficultés rencontrées} &
       L'ingénierie des prompts LLM a nécessité de nombreuses itérations pour
       obtenir des réponses JSON cohérentes~; la gestion de la concurrence
-      (sémaphore) a dû être ajustée pour éviter les rate limits de l'API Groq~;
+      (sémaphore) a dû être ajustée pour éviter les rate limits de l'API OpenRouter~;
       la déduplication des compétences extraites est un problème non trivial. \\
     \addlinespace
     \textcolor{blue}{Améliorations} &

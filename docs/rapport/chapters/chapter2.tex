@@ -350,17 +350,22 @@ SofClimb. Il opère en quatre étapes séquentielles~:
 \begin{enumerate}
   \item \textbf{Extraction du texte brut~:} traitement du fichier PDF par une
         stratégie d'extraction duale (\textit{pdfplumber} + \textit{PyMuPDF})
-        avec scoring automatique de qualité.
+        avec scoring automatique de qualité et sélection du meilleur résultat.
   \item \textbf{Segmentation~:} découpage du texte en fragments
-        (\textit{chunks}) de 1\,800 caractères avec chevauchement de 120
-        caractères, respectant les frontières naturelles du texte.
+        (\textit{chunks}) de 16\,000 caractères avec chevauchement de 200
+        caractères, respectant les frontières naturelles du texte (paragraphes,
+        phrases).
   \item \textbf{Analyse LLM concurrente~:} chaque fragment est traité en
-        parallèle par le modèle Groq LLM (Llama 3.3 70B) avec un prompt strict
-        imposant une réponse JSON structurée. La température est fixée à 0.05
-        pour un comportement quasi-déterministe.
-  \item \textbf{Fusion et cartographie~:} les résultats sont fusionnés,
-        dédupliqués, puis les compétences extraites sont cartographiées sur le
-        référentiel canonique (matching par similarité).
+        parallèle (sémaphore de 5) par le modèle DeepSeek V4 Flash via
+        OpenRouter avec un prompt strict imposant une sortie structurée
+        (\textit{NativeOutput} Pydantic). La température est fixée à 0.0
+        pour un comportement déterministe.
+  \item \textbf{Fusion et cartographie bipartite~:} les résultats sont
+        fusionnés et dédupliqués, puis les compétences extraites sont
+        cartographiées sur le référentiel canonique via une stratégie en deux
+        passes~: correspondance par similarité trigram (\textit{pg\_trgm}) en
+        PostgreSQL, suivie d'un matching LLM pour les synonymes et
+        abréviations non résolus.
 \end{enumerate}
 
 \subsubsection{Marketplace interne et gestion du staffing}

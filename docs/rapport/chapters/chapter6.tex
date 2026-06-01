@@ -27,7 +27,9 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
 % ────────────────────────────────────────────────────────────
 
 \setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{|p{4cm}|p{4cm}|p{5cm}|p{0.6cm}|}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\begin{longtable}{|p{4cm}|p{4.2cm}|p{5.5cm}|p{0.6cm}|}
   \caption{Backlog détaillé du Sprint 3} \label{tab:backlog-sprint3} \\
   \hline
   \rowcolor{headerbg}
@@ -181,7 +183,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
     \node[below=0.1cm of collab, font=\small] {Collaborateur};
 
     \node[actor] (ia) at (-5, -5) {IA};
-    \node[below=0.1cm of ia, font=\small] {IA Groq};
+    \node[below=0.1cm of ia, font=\small] {IA DeepSeek};
 
     % Cas d'utilisation — TM
     \node[usecase] (uc1) at (1, 0) {Gérer\\catégories};
@@ -421,7 +423,7 @@ compétences. Il peut~:
   \item Ajouter manuellement une compétence (nom + description)
   \item Modifier ou supprimer une compétence existante
   \item \textbf{Générer par IA~:} un bouton « Générer par IA » invoque le LLM
-        Groq qui propose N compétences pertinentes pour la catégorie donnée.
+        DeepSeek qui propose N compétences pertinentes pour la catégorie donnée.
         Le TM peut accepter ou rejeter chaque proposition.
 \end{itemize}
 

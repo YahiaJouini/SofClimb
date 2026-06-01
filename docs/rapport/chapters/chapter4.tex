@@ -28,7 +28,9 @@ utilisateurs, départements et postes.
 % ────────────────────────────────────────────────────────────
 
 \setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{|p{4cm}|p{4cm}|p{5cm}|p{0.6cm}|}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\begin{longtable}{|p{4cm}|p{4.2cm}|p{5.5cm}|p{0.6cm}|}
   \caption{Backlog détaillé du Sprint 1} \label{tab:backlog-sprint1} \\
   \hline
   \rowcolor{headerbg}
@@ -214,50 +216,7 @@ Le processus d'authentification s'effectue en quatre étapes~:
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[
-    participant/.style={rectangle, draw, minimum width=2cm,
-      minimum height=0.7cm, font=\small\bfseries},
-    msg/.style={->, >=Stealth, font=\small},
-    note/.style={rectangle, draw, dashed, fill=yellow!10, font=\tiny,
-      align=left}
-  ]
-    % Participants
-    \node[participant] (client) at (0, 0) {Client};
-    \node[participant] (api) at (4, 0) {FastAPI};
-    \node[participant] (db) at (8, 0) {PostgreSQL};
-    \node[participant] (email) at (12, 0) {SMTP};
-
-    % Lifelines
-    \draw[dashed] (client.south) -- ++(0, -11);
-    \draw[dashed] (api.south) -- ++(0, -11);
-    \draw[dashed] (db.south) -- ++(0, -11);
-    \draw[dashed] (email.south) -- ++(0, -11);
-
-    % Étape 1 : Demande OTP
-    \draw[msg] (0, -1.5) -- node[above, font=\tiny] {POST /auth/otp/request} (4, -1.5);
-    \draw[msg] (4, -2) -- node[above, font=\tiny] {Vérifier utilisateur} (8, -2);
-    \draw[msg] (8, -2.5) -- node[above, font=\tiny] {Utilisateur trouvé} (4, -2.5);
-    \draw[msg] (4, -3) -- node[above, font=\tiny] {Générer OTP (6 chiffres)} (8, -3);
-    \draw[msg] (4, -3.5) -- node[above, font=\tiny] {Envoyer e-mail OTP} (12, -3.5);
-    \draw[msg] (4, -4) -- node[above, font=\tiny] {200 OK} (0, -4);
-
-    % Étape 2 : Vérification OTP
-    \draw[msg] (0, -5) -- node[above, font=\tiny] {POST /auth/otp/verify \{code\}} (4, -5);
-    \draw[msg] (4, -5.5) -- node[above, font=\tiny] {Valider OTP + expiry} (8, -5.5);
-    \draw[msg] (8, -6) -- node[above, font=\tiny] {OTP valide} (4, -6);
-    \draw[msg] (4, -6.5) -- node[above, font=\tiny] {Générer JWT (access + refresh)} (4, -6.5);
-    \draw[msg] (4, -7) -- node[above, font=\tiny] {200 \{accessToken, refreshToken\}} (0, -7);
-
-    % Étape 3 : Refresh
-    \draw[msg] (0, -8) -- node[above, font=\tiny] {POST /auth/token \{refreshToken\}} (4, -8);
-    \draw[msg] (4, -8.5) -- node[above, font=\tiny] {Vérifier refresh token} (4, -8.5);
-    \draw[msg] (4, -9) -- node[above, font=\tiny] {200 \{newAccessToken\}} (0, -9);
-
-    % Étape 4 : Logout
-    \draw[msg] (0, -10) -- node[above, font=\tiny] {POST /auth/logout} (4, -10);
-    \draw[msg] (4, -10.5) -- node[above, font=\tiny] {Invalider session} (8, -10.5);
-    \draw[msg] (4, -11) -- node[above, font=\tiny] {200 OK} (0, -11);
-  \end{tikzpicture}
+  \includegraphics[width=0.85\textwidth]{figures/seq-diagram-sprint1.png}
   \caption{Diagramme de séquence — Flux d'authentification OTP}
   \label{fig:seq-auth}
 \end{figure}
@@ -269,62 +228,7 @@ système~:
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[
-    class/.style={rectangle, draw, minimum width=4cm, font=\small},
-    >=Stealth
-  ]
-    % User
-    \node[class] (user) at (0, 0) {
-      \begin{tabular}{c}
-        \textbf{User} \\ \hline
-        id: UUID \\
-        email: String \\
-        first\_name: String \\
-        last\_name: String \\
-        system\_role: Enum \\
-        is\_onboarded: Boolean \\
-        avatar\_url: String? \\
-        created\_at: DateTime \\
-      \end{tabular}
-    };
-
-    % OTP
-    \node[class] (otp) at (6, 1) {
-      \begin{tabular}{c}
-        \textbf{OTP} \\ \hline
-        id: UUID \\
-        user\_id: FK(User) \\
-        code: String \\
-        expires\_at: DateTime \\
-        is\_used: Boolean \\
-      \end{tabular}
-    };
-
-    % Department
-    \node[class] (dept) at (6, -3) {
-      \begin{tabular}{c}
-        \textbf{Department} \\ \hline
-        id: UUID \\
-        name: String \\
-        description: String? \\
-      \end{tabular}
-    };
-
-    % Position
-    \node[class] (pos) at (0, -5) {
-      \begin{tabular}{c}
-        \textbf{Position} \\ \hline
-        id: UUID \\
-        title: String \\
-        department\_id: FK \\
-      \end{tabular}
-    };
-
-    % Relations
-    \draw[->] (user) -- node[above, font=\tiny] {1..*} (otp);
-    \draw[->] (user.south) -- node[left, font=\tiny] {N:1} (pos.north);
-    \draw[->] (pos) -- node[above, font=\tiny] {N:1} (dept);
-  \end{tikzpicture}
+  \includegraphics[angle=90, height=0.85\textheight]{figures/class-diagram-sprint1.png}
   \caption{Diagramme de classes — Sprint 1 (entités fondamentales)}
   \label{fig:class-sprint1}
 \end{figure}

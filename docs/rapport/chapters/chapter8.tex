@@ -30,7 +30,9 @@ d'aide à la décision.
 % ────────────────────────────────────────────────────────────
 
 \setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{|p{4cm}|p{4cm}|p{5cm}|p{0.6cm}|}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\begin{longtable}{|p{4cm}|p{4.2cm}|p{5.5cm}|p{0.6cm}|}
   \caption{Backlog détaillé du Sprint 5} \label{tab:backlog-sprint5} \\
   \hline
   \rowcolor{headerbg}
@@ -198,7 +200,7 @@ d'aide à la décision.
     \node[below=0.1cm of all, font=\small] {Tous};
 
     \node[actor] (ia) at (-5.5, -7) {IA};
-    \node[below=0.1cm of ia, font=\small] {IA Groq};
+    \node[below=0.1cm of ia, font=\small] {IA DeepSeek};
 
     % Cas — Formations TM
     \node[usecase] (uc1) at (-2, 0) {Gérer\\formations};
