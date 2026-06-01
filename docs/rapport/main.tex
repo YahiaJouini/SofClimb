@@ -11,7 +11,7 @@
 \usepackage[french]{babel}
 
 % ── Mise en page ─────────────────────────────────────────────
-\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=2.5cm, headheight=28pt]{geometry}
+\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=2.5cm, headheight=14pt, headsep=12mm]{geometry}
 \usepackage{setspace}
 \onehalfspacing
 
@@ -39,20 +39,31 @@
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
+% ── Style des pages d'ouverture de chapitre ──────────────────
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
 % ── Style des titres de chapitres ────────────────────────────
 \usepackage{titlesec}
 \titleformat{\chapter}[display]
   {\normalfont\huge\bfseries\color{orangeColor}}
   {\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-20pt}{30pt}
 \titleformat{\section}
   {\normalfont\Large\bfseries\color{darkGray}}
   {\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{20pt}{10pt}
 \titleformat{\subsection}
   {\normalfont\large\bfseries\color{darkGray}}
   {\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{16pt}{8pt}
 \titleformat{\subsubsection}
   {\normalfont\normalsize\bfseries}
   {\thesubsubsection}{1em}{}
+\titlespacing*{\subsubsection}{0pt}{12pt}{6pt}
 
 % ── Tableaux ─────────────────────────────────────────────────
 \usepackage{booktabs}

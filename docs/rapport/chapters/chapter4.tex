@@ -28,7 +28,7 @@ utilisateurs, départements et postes.
 % ────────────────────────────────────────────────────────────
 
 \setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{|p{4.5cm}|p{4.5cm}|p{5.5cm}|p{0.6cm}|}
+\begin{longtable}{|p{4cm}|p{4cm}|p{5cm}|p{0.6cm}|}
   \caption{Backlog détaillé du Sprint 1} \label{tab:backlog-sprint1} \\
   \hline
   \rowcolor{headerbg}
@@ -48,7 +48,7 @@ utilisateurs, départements et postes.
   \endlastfoot
 
   % ── US-01 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant qu'utilisateur, je veux recevoir un code OTP par e-mail pour me connecter de manière sécurisée.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant qu'utilisateur, je veux recevoir un code OTP par e-mail pour me connecter de manière sécurisée.}}
   & Implémenter l'endpoint de demande d'OTP avec envoi d'e-mail
   & L'endpoint génère un code OTP à 6 chiffres, le persiste avec une durée d'expiration définie, et déclenche l'envoi d'un e-mail. La réponse HTTP est identique que l'adresse existe ou non (anti-énumération).
   & 2 \\
@@ -59,7 +59,7 @@ utilisateurs, départements et postes.
   \hline
 
   % ── US-02 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant qu'utilisateur, je veux vérifier mon OTP et recevoir un token d'accès pour utiliser la plateforme.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant qu'utilisateur, je veux vérifier mon OTP et recevoir un token d'accès pour utiliser la plateforme.}}
   & Implémenter l'endpoint de vérification OTP avec génération JWT
   & Si le code est valide et non expiré, un access token JWT et un refresh token (cookie httpOnly) sont délivrés. Si le code est invalide ou expiré, une erreur 401 est retournée avec un message explicite.
   & 2 \\
@@ -70,7 +70,7 @@ utilisateurs, départements et postes.
   \hline
 
   % ── US-03 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant qu'utilisateur, je veux que ma session soit rafraîchie automatiquement pour ne pas être déconnecté.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant qu'utilisateur, je veux que ma session soit rafraîchie automatiquement pour ne pas être déconnecté.}}
   & Implémenter l'endpoint de rafraîchissement du token via cookie httpOnly
   & L'endpoint lit le refresh token depuis le cookie httpOnly, vérifie sa validité et retourne un nouvel access token. Si le refresh token est expiré ou invalide, une erreur 401 est retournée.
   & 1 \\
@@ -88,7 +88,7 @@ utilisateurs, départements et postes.
   \hline
 
   % ── US-05 ──
-  \multirow{3}{*}{\parbox{4.5cm}{En tant que nouveau collaborateur, je veux compléter un assistant d'onboarding pour initialiser mon profil.}}
+  \multirow{3}{*}{\parbox{4cm}{En tant que nouveau collaborateur, je veux compléter un assistant d'onboarding pour initialiser mon profil.}}
   & Implémenter l'endpoint d'onboarding atomique (profil complet en une requête)
   & L'endpoint reçoit l'ensemble des données du profil (infos de base, compétences, formations, expériences) et crée le profil complet en une seule transaction. En cas d'erreur de validation, aucune donnée n'est persistée.
   & 3 \\
@@ -103,7 +103,7 @@ utilisateurs, départements et postes.
   \hline
 
   % ── US-06 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que nouveau collaborateur, je veux télécharger mon CV pendant l'onboarding pour que mon profil soit auto-complété par l'IA.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que nouveau collaborateur, je veux télécharger mon CV pendant l'onboarding pour que mon profil soit auto-complété par l'IA.}}
   & Implémenter le pipeline IA d'extraction de CV (PDF vers données structurées)
   & Le pipeline accepte un fichier PDF, extrait le texte, le segmente en chunks, appelle le LLM en parallèle, fusionne les résultats et mappe les compétences extraites au référentiel canonique. Les compétences non reconnues sont signalées séparément.
   & 8 \\
@@ -114,7 +114,7 @@ utilisateurs, départements et postes.
   \hline
 
   % ── US-07 ──
-  \multirow{3}{*}{\parbox{4.5cm}{En tant qu'administrateur, je veux créer, modifier, supprimer et importer des utilisateurs en masse via CSV.}}
+  \multirow{3}{*}{\parbox{4cm}{En tant qu'administrateur, je veux créer, modifier, supprimer et importer des utilisateurs en masse via CSV.}}
   & Implémenter les endpoints CRUD utilisateurs et l'import CSV en lot
   & Les endpoints permettent la création (e-mail, rôle, département, poste), la modification, la suppression et l'import CSV en lot. L'import retourne un rapport détaillant les succès et les erreurs ligne par ligne.
   & 2 \\
@@ -129,7 +129,7 @@ utilisateurs, départements et postes.
   \hline
 
   % ── US-08 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant qu'administrateur, je veux gérer les départements et les postes de travail.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant qu'administrateur, je veux gérer les départements et les postes de travail.}}
   & Implémenter les endpoints CRUD pour départements et postes
   & Les endpoints permettent la création, la modification et la suppression. La suppression est refusée avec un message d'erreur si le département ou le poste est assigné à un utilisateur actif.
   & 1 \\
