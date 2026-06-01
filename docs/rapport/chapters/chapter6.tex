@@ -27,7 +27,9 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
 % ────────────────────────────────────────────────────────────
 
 \setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{|p{4.5cm}|p{4.5cm}|p{5.5cm}|p{0.6cm}|}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\begin{longtable}{|p{4cm}|p{4.2cm}|p{5.5cm}|p{0.6cm}|}
   \caption{Backlog détaillé du Sprint 3} \label{tab:backlog-sprint3} \\
   \hline
   \rowcolor{headerbg}
@@ -47,7 +49,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   \endlastfoot
 
   % ── US-18 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que Talent Manager, je veux créer et gérer les catégories de compétences selon une structure hiérarchique.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que Talent Manager, je veux créer et gérer les catégories de compétences selon une structure hiérarchique.}}
   & Implémenter les endpoints CRUD des catégories avec support parent-enfant
   & Les endpoints permettent la création de catégories racines et de sous-catégories (parent\_id). L'arbre est retourné paginé avec recherche textuelle. La suppression en cascade supprime les enfants associés.
   & 2 \\
@@ -58,7 +60,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   \hline
 
   % ── US-19 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que Talent Manager, je veux créer, modifier et supprimer des compétences dans les catégories.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que Talent Manager, je veux créer, modifier et supprimer des compétences dans les catégories.}}
   & Implémenter les endpoints CRUD des compétences avec suppression en masse
   & Les endpoints acceptent nom et catégorie\_id. La liste est paginée avec filtres par catégorie et recherche textuelle. L'endpoint de suppression en masse accepte un tableau d'IDs.
   & 2 \\
@@ -69,7 +71,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   \hline
 
   % ── US-20 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que Talent Manager, je veux générer par IA un lot de compétences pour une catégorie donnée.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que Talent Manager, je veux générer par IA un lot de compétences pour une catégorie donnée.}}
   & Implémenter l'endpoint de génération IA qui propose des compétences à partir du contexte de la catégorie
   & L'endpoint accepte un category\_id et retourne une liste de suggestions IA. Les compétences déjà existantes dans la catégorie sont exclues des suggestions. Le temps de réponse est inférieur à 10 secondes.
   & 3 \\
@@ -80,7 +82,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   \hline
 
   % ── US-21 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux parcourir le catalogue de compétences filtré par catégorie.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux parcourir le catalogue de compétences filtré par catégorie.}}
   & Implémenter l'endpoint de navigation des compétences avec filtre catégorie en cascade
   & L'endpoint retourne les compétences filtrées par catégorie (incluant les sous-catégories). Les compétences déjà présentes dans le profil de l'utilisateur sont marquées ou exclues via un paramètre query.
   & 1 \\
@@ -91,7 +93,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   \hline
 
   % ── US-22 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux ajouter des compétences à mon profil et définir mes niveaux de maîtrise.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux ajouter des compétences à mon profil et définir mes niveaux de maîtrise.}}
   & Implémenter les endpoints d'ajout en lot et de mise à jour du niveau de maîtrise (échelle 1-5)
   & L'endpoint d'ajout accepte un tableau de skill\_ids et les associe au profil. L'endpoint de mise à jour du niveau accepte une valeur entre 1 et 5. Les valeurs hors plage retournent une erreur 422.
   & 2 \\
@@ -102,7 +104,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   \hline
 
   % ── US-23 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux retirer des compétences de mon profil.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux retirer des compétences de mon profil.}}
   & Implémenter l'endpoint de suppression de compétences en lot
   & L'endpoint accepte un tableau de skill\_ids à dissocier du profil. La suppression est idempotente (pas d'erreur si déjà absent). La réponse confirme le nombre de compétences retirées.
   & 1 \\
@@ -113,7 +115,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   \hline
 
   % ── US-24 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux soumettre une demande d'ajout d'une compétence au référentiel.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux soumettre une demande d'ajout d'une compétence au référentiel.}}
   & Implémenter les endpoints de soumission et d'annulation de demande
   & L'endpoint de soumission accepte un nom de compétence et une catégorie suggérée. L'annulation n'est possible que si le statut est « en attente ». Les doublons (même nom) sont rejetés avec erreur 409.
   & 1 \\
@@ -124,7 +126,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   \hline
 
   % ── US-25 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que Talent Manager, je veux approuver ou rejeter les demandes de compétences des collaborateurs.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que Talent Manager, je veux approuver ou rejeter les demandes de compétences des collaborateurs.}}
   & Implémenter les endpoints d'approbation et de refus en masse
   & L'approbation crée la compétence dans le référentiel et l'ajoute au profil du demandeur. Le refus en masse accepte un tableau d'IDs. L'approbation vérifie l'absence de doublon avant création.
   & 2 \\
@@ -135,7 +137,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   \hline
 
   % ── US-26 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que Talent Manager, je veux vérifier ou invalider une compétence d'un collaborateur.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que Talent Manager, je veux vérifier ou invalider une compétence d'un collaborateur.}}
   & Implémenter l'endpoint de basculement de l'état de vérification d'une compétence
   & L'endpoint bascule le champ is\_verified (toggle). Seul le Talent Manager peut appeler cet endpoint (vérification du rôle). L'historique de vérification est tracé (date, vérificateur).
   & 2 \\
@@ -146,7 +148,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   \hline
 
   % ── US-27 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux un tableau de bord affichant mon radar de compétences, la complétion de mon profil et mes candidatures.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux un tableau de bord affichant mon radar de compétences, la complétion de mon profil et mes candidatures.}}
   & Implémenter l'endpoint d'overview collaborateur (agrégation des statistiques)
   & L'endpoint retourne~: pourcentage de complétion du profil, compétences groupées par catégorie avec niveaux, statut des candidatures actives, projet affecté, et indicateurs de gap par rapport au poste.
   & 3 \\
@@ -181,7 +183,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
     \node[below=0.1cm of collab, font=\small] {Collaborateur};
 
     \node[actor] (ia) at (-5, -5) {IA};
-    \node[below=0.1cm of ia, font=\small] {IA Groq};
+    \node[below=0.1cm of ia, font=\small] {IA DeepSeek};
 
     % Cas d'utilisation — TM
     \node[usecase] (uc1) at (1, 0) {Gérer\\catégories};
@@ -421,7 +423,7 @@ compétences. Il peut~:
   \item Ajouter manuellement une compétence (nom + description)
   \item Modifier ou supprimer une compétence existante
   \item \textbf{Générer par IA~:} un bouton « Générer par IA » invoque le LLM
-        Groq qui propose N compétences pertinentes pour la catégorie donnée.
+        DeepSeek qui propose N compétences pertinentes pour la catégorie donnée.
         Le TM peut accepter ou rejeter chaque proposition.
 \end{itemize}
 

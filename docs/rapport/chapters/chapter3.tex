@@ -180,7 +180,9 @@ réparties sur 5 sprints, pour un total de \textbf{251 points de story}
 \textit{« En tant que [rôle], je veux [action], afin que [bénéfice] »}.
 
 \setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{|p{1cm}|p{9.5cm}|p{2.5cm}|p{0.8cm}|}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\begin{longtable}{|p{1.2cm}|p{9.5cm}|p{2.5cm}|p{0.8cm}|}
   \caption{Product Backlog détaillé de SofClimb} \label{tab:product-backlog} \\
   \hline
   \rowcolor{headerbg}
@@ -621,14 +623,13 @@ présente l'inventaire complet, organisé par domaine fonctionnel.
      collaborateur.}
 
   \techrow
-    {figures/technologies/groq.png}
-    {Groq}
-    {Service d'inférence LLM exploitant une architecture matérielle LPU
-     (\textit{Language Processing Unit}) propriétaire pour des vitesses
-     d'inférence plusieurs ordres de grandeur supérieures aux solutions
-     GPU classiques. SofClimb l'utilise pour la classification sémantique
-     des compétences extraites et la compréhension du contenu des CV
-     soumis par les collaborateurs.}
+    {figures/technologies/openrouter.png}
+    {OpenRouter}
+    {Passerelle unifiée d'accès aux modèles de langage de grande taille
+     (LLM), offrant une API compatible OpenAI avec routage intelligent
+     vers les fournisseurs les plus performants. SofClimb l'utilise
+     comme point d'accès unique au modèle DeepSeek V4 Flash pour
+     l'extraction structurée de CV et la génération de compétences.}
 
   % ─────────────────────────────────────────────────────────
   \techheader{Base de données}
@@ -730,7 +731,7 @@ découplée}~:
     \textit{[INSÉRER SCHÉMA : Architecture client-serveur —\\
     Client (React SPA) $\leftrightarrow$ API REST (FastAPI)
     $\leftrightarrow$ PostgreSQL\\
-    + Pipeline IA (Groq) + WebSocket (Notifications)]}
+    + Pipeline IA (OpenRouter / DeepSeek) + WebSocket (Notifications)]}
   \vspace{3cm}}}
   \caption{Architecture globale de SofClimb}
   \label{fig:architecture-globale}
@@ -745,8 +746,8 @@ découplée}~:
         encapsulant la logique métier.
   \item \textbf{Couche persistance~:} PostgreSQL accessible via SQLAlchemy 2.0
         en mode asynchrone (\texttt{asyncpg}).
-  \item \textbf{Couche IA~:} pipeline d'extraction de CV appelant l'API Groq
-        de manière asynchrone avec gestion de concurrence.
+  \item \textbf{Couche IA~:} pipeline d'extraction de CV appelant l'API
+        OpenRouter (modèle DeepSeek V4 Flash) de manière asynchrone avec gestion de concurrence.
   \item \textbf{Couche temps réel~:} connexion WebSocket pour les notifications
         push avec authentification par token.
 \end{itemize}
@@ -788,8 +789,8 @@ de Scrum a été justifié par les caractéristiques du projet (périmètre évo
 composant IA, supervision périodique). Le Product Backlog de 53 User Stories
 a été détaillé, ainsi que la planification en cinq sprints sur dix-sept semaines.
 L'environnement de travail couvre un stack technologique moderne et cohérent~:
-FastAPI et PostgreSQL côté serveur, React 19 et TypeScript côté client, Groq LLM
-pour l'intelligence artificielle, le tout conteneurisé avec Docker.
+FastAPI et PostgreSQL côté serveur, React 19 et TypeScript côté client, DeepSeek
+V4 Flash via OpenRouter pour l'intelligence artificielle, le tout conteneurisé avec Docker.
 L'architecture REST découplée et l'organisation DDD du backend constituent les
 fondations techniques sur lesquelles repose la réalisation détaillée dans les
 chapitres suivants.

@@ -30,7 +30,9 @@ d'aide à la décision.
 % ────────────────────────────────────────────────────────────
 
 \setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{|p{4.5cm}|p{4.5cm}|p{5.5cm}|p{0.6cm}|}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\begin{longtable}{|p{4cm}|p{4.2cm}|p{5.5cm}|p{0.6cm}|}
   \caption{Backlog détaillé du Sprint 5} \label{tab:backlog-sprint5} \\
   \hline
   \rowcolor{headerbg}
@@ -50,7 +52,7 @@ d'aide à la décision.
   \endlastfoot
 
   % ── US-43 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que Talent Manager, je veux créer et gérer des programmes de formation liés à des compétences.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que Talent Manager, je veux créer et gérer des programmes de formation liés à des compétences.}}
   & Implémenter les endpoints CRUD du catalogue de formations (avec type, durée, catégorie)
   & Les endpoints acceptent titre, description, type (enum~: en ligne, présentiel, atelier, certification, bootcamp), durée, dates et catégorie\_id. La liste est paginée avec recherche textuelle et filtres combinables (catégorie, type).
   & 2 \\
@@ -61,7 +63,7 @@ d'aide à la décision.
   \hline
 
   % ── US-44 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que Talent Manager, je veux gérer les demandes de vérification d'inscriptions.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que Talent Manager, je veux gérer les demandes de vérification d'inscriptions.}}
   & Implémenter les endpoints de listing et de revue des vérifications en attente
   & L'endpoint retourne les inscriptions au statut « pending\_verification » avec le fichier de preuve associé. L'approbation passe le statut à « completed ». Le rejet repasse le statut à « active » avec motif optionnel.
   & 3 \\
@@ -72,7 +74,7 @@ d'aide à la décision.
   \hline
 
   % ── US-45 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux parcourir le catalogue de formations filtré par catégorie et type.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux parcourir le catalogue de formations filtré par catégorie et type.}}
   & Implémenter l'endpoint de navigation du catalogue (filtres~: catégorie, recherche, type, disponibilité)
   & L'endpoint retourne les formations filtrées par catégorie, type et disponibilité (dates ouvertes). Le toggle « ouvert maintenant » filtre sur les formations dont la date de début n'est pas dépassée.
   & 1 \\
@@ -83,7 +85,7 @@ d'aide à la décision.
   \hline
 
   % ── US-46 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux m'inscrire à un programme de formation.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux m'inscrire à un programme de formation.}}
   & Implémenter l'endpoint d'inscription à une formation
   & L'endpoint crée une inscription avec statut « active ». Une seule inscription active par formation par utilisateur est autorisée (erreur 409 si doublon). La réponse retourne l'inscription créée.
   & 1 \\
@@ -94,7 +96,7 @@ d'aide à la décision.
   \hline
 
   % ── US-47 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux soumettre une preuve de complétion de formation.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux soumettre une preuve de complétion de formation.}}
   & Implémenter l'endpoint de soumission avec pièce jointe
   & L'endpoint accepte un fichier (PDF/image) et met à jour le statut de l'inscription à « pending\_verification ». Le fichier est stocké avec référence dans l'inscription. Seules les inscriptions au statut « active » peuvent soumettre.
   & 2 \\
@@ -105,7 +107,7 @@ d'aide à la décision.
   \hline
 
   % ── US-48 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux annuler mon inscription à une formation.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux annuler mon inscription à une formation.}}
   & Implémenter l'endpoint d'annulation d'inscription
   & L'endpoint supprime l'inscription uniquement si le statut est « active ». Les inscriptions en vérification ou complétées ne peuvent pas être annulées. La réponse retourne 204 No Content.
   & 1 \\
@@ -116,7 +118,7 @@ d'aide à la décision.
   \hline
 
   % ── US-49 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant qu'utilisateur, je veux recevoir des notifications en temps réel pour les événements de la plateforme.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant qu'utilisateur, je veux recevoir des notifications en temps réel pour les événements de la plateforme.}}
   & Implémenter les endpoints REST des notifications et le canal WebSocket
   & Les endpoints REST gèrent le listing paginé et le marquage. Le canal WebSocket pousse les notifications en temps réel (candidature, compétence, formation, affectation). La reconnexion automatique est gérée côté serveur.
   & 5 \\
@@ -127,7 +129,7 @@ d'aide à la décision.
   \hline
 
   % ── US-50 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux marquer les notifications comme lues.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux marquer les notifications comme lues.}}
   & Implémenter les endpoints de marquage individuel et en masse
   & L'endpoint individuel accepte un notification\_id. L'endpoint en masse marque toutes les notifications non lues de l'utilisateur. Le compteur est recalculé après chaque opération.
   & 1 \\
@@ -138,7 +140,7 @@ d'aide à la décision.
   \hline
 
   % ── US-51 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux des recommandations de compétences générées par IA.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux des recommandations de compétences générées par IA.}}
   & Implémenter l'endpoint de recommandations IA (avec validation trigram anti-hallucination)
   & L'endpoint analyse le profil (poste, formations, expériences, certifications) et retourne 5 à 12 compétences recommandées. Chaque recommandation inclut une justification. La validation trigram garantit que seules les compétences du référentiel sont proposées. Si le profil a moins de 2 sections renseignées, une erreur 422 est retournée.
   & 5 \\
@@ -149,7 +151,7 @@ d'aide à la décision.
   \hline
 
   % ── US-52 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux des recommandations de formations lors de la consultation d'un rôle.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux des recommandations de formations lors de la consultation d'un rôle.}}
   & Implémenter l'endpoint de recommandations de formations par écart de compétences
   & L'endpoint accepte un role\_id et retourne jusqu'à 3 formations correspondant aux compétences manquantes du collaborateur pour ce rôle. Les formations sont triées par pertinence (nombre de compétences couvertes).
   & 3 \\
@@ -160,7 +162,7 @@ d'aide à la décision.
   \hline
 
   % ── US-53 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que Talent Manager, je veux parcourir et gérer le vivier de talents.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que Talent Manager, je veux parcourir et gérer le vivier de talents.}}
   & Implémenter l'endpoint du vivier de talents avec filtres et tri avancés
   & L'endpoint retourne les collaborateurs avec filtres (département, poste, recherche textuelle). Le tri est disponible par nom, e-mail et date de création. La pagination est obligatoire.
   & 2 \\
@@ -198,7 +200,7 @@ d'aide à la décision.
     \node[below=0.1cm of all, font=\small] {Tous};
 
     \node[actor] (ia) at (-5.5, -7) {IA};
-    \node[below=0.1cm of ia, font=\small] {IA Groq};
+    \node[below=0.1cm of ia, font=\small] {IA DeepSeek};
 
     % Cas — Formations TM
     \node[usecase] (uc1) at (-2, 0) {Gérer\\formations};

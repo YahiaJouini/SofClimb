@@ -186,7 +186,7 @@ Ce rapport présente la conception et le développement de SofClimb, une
 plateforme web de mobilité interne et de staffing automatisé réalisée au sein
 de Sofrecom Tunisie, filiale du Groupe Orange. La plateforme intègre un
 pipeline d'intelligence artificielle d'extraction et d'analyse de CV basé sur
-le modèle de langage Groq LLM, un moteur de calcul d'écarts de compétences,
+le modèle de langage DeepSeek V4 Flash via OpenRouter, un moteur de calcul d'écarts de compétences,
 un marketplace interne de postes projet et un module de gestion des formations.
 Le backend est développé avec FastAPI et PostgreSQL~; le frontend avec React\,19,
 TypeScript et TanStack Router. La méthode Scrum a été adoptée comme cadre de
@@ -230,7 +230,7 @@ Du point de vue technique, la plateforme a été développée selon une
 architecture client-serveur découplée~: un backend RESTful en FastAPI
 (Python) adossé à PostgreSQL, et un frontend réactif en React\,19
 (TypeScript strict) avec TanStack Router. Le pipeline d'intelligence
-artificielle, exploitant le modèle de langage Groq LLM, assure
+artificielle, exploitant le modèle de langage DeepSeek V4 Flash via OpenRouter, assure
 l'extraction automatisée des données de CV en quatre étapes séquentielles
 (extraction, segmentation, analyse concurrente, fusion). Le système de
 notifications en temps réel, basé sur WebSocket, garantit une réactivité
@@ -363,15 +363,15 @@ interne data-driven au sein du Groupe Orange.
   \url{https://zod.dev}, 2024.
 
 % ── Intelligence Artificielle ──
-\bibitem{groq}
-  Groq Inc.,
-  \textit{Groq API Documentation — LLM Inference},
-  \url{https://console.groq.com/docs}, 2024.
+\bibitem{openrouter}
+  OpenRouter Inc.,
+  \textit{OpenRouter API Documentation — Unified LLM Access},
+  \url{https://openrouter.ai/docs}, 2024.
 
-\bibitem{llama}
-  Meta AI,
-  \textit{Llama 3.3 70B Model Card},
-  \url{https://ai.meta.com/llama/}, 2024.
+\bibitem{deepseek}
+  DeepSeek AI,
+  \textit{DeepSeek V4 Flash — Model Documentation},
+  \url{https://platform.deepseek.com/}, 2025.
 
 % ── Infrastructure ──
 \bibitem{docker}
@@ -416,7 +416,7 @@ interne data-driven au sein du Groupe Orange.
   \item Documentation officielle Tailwind CSS — \url{https://tailwindcss.com/docs}
   \item Documentation officielle Vite — \url{https://vitejs.dev}
   \item Documentation officielle TypeScript — \url{https://www.typescriptlang.org/docs/}
-  \item Documentation Groq Console — \url{https://console.groq.com/docs}
+  \item Documentation OpenRouter — \url{https://openrouter.ai/docs}
   \item Documentation Docker — \url{https://docs.docker.com}
   \item Documentation Bun — \url{https://bun.sh/docs}
   \item Documentation Zustand — \url{https://zustand-demo.pmnd.rs/}

@@ -29,7 +29,9 @@ profil assistée par IA via un nouveau CV.
 % ────────────────────────────────────────────────────────────
 
 \setlength{\arrayrulewidth}{1pt}
-\begin{longtable}{|p{4.5cm}|p{4.5cm}|p{5.5cm}|p{0.6cm}|}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\begin{longtable}{|p{4cm}|p{4.2cm}|p{5.5cm}|p{0.6cm}|}
   \caption{Backlog détaillé du Sprint 2} \label{tab:backlog-sprint2} \\
   \hline
   \rowcolor{headerbg}
@@ -49,7 +51,7 @@ profil assistée par IA via un nouveau CV.
   \endlastfoot
 
   % ── US-09 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux modifier ma biographie et mon statut de mobilité.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux modifier ma biographie et mon statut de mobilité.}}
   & Implémenter l'endpoint de mise à jour du profil (bio, statut de mobilité)
   & L'endpoint PATCH accepte les champs bio (texte libre) et mobility\_status (enum). Les champs non fournis ne sont pas modifiés. La réponse retourne le profil mis à jour.
   & 1 \\
@@ -60,7 +62,7 @@ profil assistée par IA via un nouveau CV.
   \hline
 
   % ── US-10 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux gérer mes informations de contact.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux gérer mes informations de contact.}}
   & Implémenter l'endpoint de mise à jour des contacts (téléphone, LinkedIn, GitHub)
   & L'endpoint valide le format du numéro de téléphone et des URLs (LinkedIn, GitHub). Les champs invalides retournent une erreur 422 avec le détail du champ en erreur.
   & 1 \\
@@ -71,7 +73,7 @@ profil assistée par IA via un nouveau CV.
   \hline
 
   % ── US-11 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux ajouter, modifier et supprimer mes entrées de formation académique.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux ajouter, modifier et supprimer mes entrées de formation académique.}}
   & Implémenter les endpoints CRUD pour les formations académiques
   & Les endpoints permettent la création (diplôme, établissement, dates), la modification et la suppression. Les entrées sont retournées triées par date de début décroissante.
   & 1 \\
@@ -82,7 +84,7 @@ profil assistée par IA via un nouveau CV.
   \hline
 
   % ── US-12 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux ajouter, modifier et supprimer mes expériences professionnelles.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux ajouter, modifier et supprimer mes expériences professionnelles.}}
   & Implémenter les endpoints CRUD pour les expériences professionnelles
   & Les endpoints acceptent poste, entreprise, description et dates. La date de fin est optionnelle (expérience en cours). La validation rejette une date de fin antérieure à la date de début.
   & 1 \\
@@ -93,7 +95,7 @@ profil assistée par IA via un nouveau CV.
   \hline
 
   % ── US-13 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux ajouter, modifier et supprimer mes certifications.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux ajouter, modifier et supprimer mes certifications.}}
   & Implémenter les endpoints CRUD pour les certifications
   & Les endpoints acceptent titre, organisme émetteur, date d'obtention et date d'expiration optionnelle. La validation vérifie la cohérence des dates.
   & 1 \\
@@ -104,7 +106,7 @@ profil assistée par IA via un nouveau CV.
   \hline
 
   % ── US-14 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux ajouter, modifier et supprimer mon historique de formations suivies.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux ajouter, modifier et supprimer mon historique de formations suivies.}}
   & Implémenter les endpoints CRUD pour les formations personnelles
   & Les endpoints acceptent titre, organisme et dates. Les entrées sont retournées triées par date décroissante. La suppression est immédiate sans cascade.
   & 1 \\
@@ -115,7 +117,7 @@ profil assistée par IA via un nouveau CV.
   \hline
 
   % ── US-15 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux télécharger et supprimer mon document CV.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux télécharger et supprimer mon document CV.}}
   & Implémenter les endpoints de téléchargement et suppression du CV (PDF uniquement)
   & L'endpoint d'upload accepte uniquement les fichiers PDF (validation MIME type). Le fichier précédent est automatiquement remplacé. L'endpoint de suppression retire le fichier et met à jour le champ cv\_url à null.
   & 1 \\
@@ -126,7 +128,7 @@ profil assistée par IA via un nouveau CV.
   \hline
 
   % ── US-16 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que collaborateur, je veux mettre à jour mon profil via un nouveau CV avec sélection de sections et révision IA.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux mettre à jour mon profil via un nouveau CV avec sélection de sections et révision IA.}}
   & Implémenter le parsing CV avec paramètre de sections sélectives
   & L'endpoint accepte un PDF et un paramètre de sections à extraire. Le pipeline IA n'extrait que les sections demandées. Les compétences sont mappées au référentiel canonique. Les données existantes ne sont pas écrasées sans appel explicite de mise à jour.
   & 5 \\
@@ -137,7 +139,7 @@ profil assistée par IA via un nouveau CV.
   \hline
 
   % ── US-17 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que Talent Manager ou collaborateur, je veux consulter la page de profil public d'un collaborateur.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que Talent Manager ou collaborateur, je veux consulter la page de profil public d'un collaborateur.}}
   & Implémenter les endpoints de récupération du profil public (complet et allégé)
   & L'endpoint complet retourne toutes les sections (infos, compétences, formations, expériences, certifications). L'endpoint allégé (tiny) retourne uniquement nom, poste, département et avatar pour les aperçus en liste.
   & 2 \\
@@ -226,7 +228,7 @@ données structurées~:
     \node[participant] (api) at (2.8, 0) {API};
     \node[participant] (pipe) at (5.6, 0) {Pipeline};
     \node[participant] (extractor) at (8.4, 0) {Extractor};
-    \node[participant] (groq) at (11.2, 0) {Groq LLM};
+    \node[participant] (llm) at (11.2, 0) {DeepSeek LLM};
     \node[participant] (mapper) at (14, 0) {Mapper};
 
     % Lifelines
@@ -234,7 +236,7 @@ données structurées~:
     \draw[dashed] (api.south) -- ++(0, -10.5);
     \draw[dashed] (pipe.south) -- ++(0, -10.5);
     \draw[dashed] (extractor.south) -- ++(0, -10.5);
-    \draw[dashed] (groq.south) -- ++(0, -10.5);
+    \draw[dashed] (llm.south) -- ++(0, -10.5);
     \draw[dashed] (mapper.south) -- ++(0, -10.5);
 
     % Étape 1 : Upload
@@ -247,7 +249,7 @@ données structurées~:
     \draw[msg] (8.4, -3.2) -- node[above] {texte brut (best score)} (5.6, -3.2);
 
     % Étape 3 : Chunking
-    \draw[msg] (5.6, -3.8) -- node[above] {chunk\_text(1800, 120)} (5.6, -3.8);
+    \draw[msg] (5.6, -3.8) -- node[above] {chunk\_text(16000, 200)} (5.6, -3.8);
 
     % Étape 4 : LLM parallèle
     \draw[msg] (5.6, -4.5) -- node[above] {chunk[1..N] (parallel)} (11.2, -4.5);
@@ -528,16 +530,16 @@ densité de lignes. L'extraction avec le meilleur score est retenue.
 
 \subsubsection{Segmentation intelligente}
 
-Le texte est découpé en fragments de 1\,800 caractères avec un chevauchement
-de 120 caractères. Le découpage respecte les frontières naturelles~: sauts
+Le texte est découpé en fragments de 16\,000 caractères avec un chevauchement
+de 200 caractères. Le découpage respecte les frontières naturelles~: sauts
 de paragraphe en priorité, puis fins de phrase.
 
 \subsubsection{Analyse LLM concurrente}
 
-Chaque fragment est envoyé au modèle Groq LLM via \texttt{Pydantic AI} avec~:
+Chaque fragment est envoyé au modèle DeepSeek V4 Flash via \texttt{Pydantic AI} et OpenRouter avec~:
 \begin{itemize}
-  \item Un prompt strict imposant une réponse JSON conforme au schéma Pydantic
-  \item Une température de 0.05 (quasi-déterministe)
+  \item Un prompt strict imposant une sortie structurée (\textit{NativeOutput} Pydantic)
+  \item Une température de 0.0 (déterministe)
   \item Un sémaphore limitant la concurrence à 5 appels simultanés
   \item Une stratégie de réessai exponentiel (2 tentatives max, délai 2s/4s)
 \end{itemize}
@@ -607,7 +609,7 @@ référentiel technique canonique.
     \textcolor{orange}{Difficultés rencontrées} &
       L'ingénierie des prompts LLM a nécessité de nombreuses itérations pour
       obtenir des réponses JSON cohérentes~; la gestion de la concurrence
-      (sémaphore) a dû être ajustée pour éviter les rate limits de l'API Groq~;
+      (sémaphore) a dû être ajustée pour éviter les rate limits de l'API OpenRouter~;
       la déduplication des compétences extraites est un problème non trivial. \\
     \addlinespace
     \textcolor{blue}{Améliorations} &

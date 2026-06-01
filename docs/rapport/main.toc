@@ -56,7 +56,7 @@
 \contentsline {subsubsection}{Pipeline d'extraction de CV par IA}{19}{subsubsection*.22}%
 \contentsline {subsubsection}{Marketplace interne et gestion du staffing}{20}{subsubsection*.23}%
 \contentsline {subsubsection}{Catalogue de formations}{20}{subsubsection*.24}%
-\contentsline {subsubsection}{Système de notifications en temps réel}{20}{subsubsection*.25}%
+\contentsline {subsubsection}{Système de notifications en temps réel}{21}{subsubsection*.25}%
 \contentsline {subsection}{\numberline {2.4.3}Rôles et gouvernance}{21}{subsection.2.4.3}%
 \contentsline {chapter}{\numberline {3}Méthodologie et environnement de travail}{22}{chapter.3}%
 \contentsline {section}{\numberline {3.1}Choix de la méthode de gestion de projet}{22}{section.3.1}%
@@ -79,8 +79,8 @@
 \contentsline {section}{\numberline {4.2}Conception}{43}{section.4.2}%
 \contentsline {subsection}{\numberline {4.2.1}Diagramme de cas d'utilisation}{43}{subsection.4.2.1}%
 \contentsline {subsection}{\numberline {4.2.2}Diagramme de séquence~: Authentification OTP}{43}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.2.3}Diagramme de classes}{44}{subsection.4.2.3}%
-\contentsline {section}{\numberline {4.3}Réalisation}{45}{section.4.3}%
+\contentsline {subsection}{\numberline {4.2.3}Diagramme de classes}{45}{subsection.4.2.3}%
+\contentsline {section}{\numberline {4.3}Réalisation}{46}{section.4.3}%
 \contentsline {subsection}{\numberline {4.3.1}Endpoints implémentés}{46}{subsection.4.3.1}%
 \contentsline {subsection}{\numberline {4.3.2}Authentification par OTP}{46}{subsection.4.3.2}%
 \contentsline {subsection}{\numberline {4.3.3}Assistant d'onboarding}{48}{subsection.4.3.3}%
@@ -108,7 +108,7 @@
 \contentsline {subsection}{\numberline {5.3.6}Détail technique du pipeline d'extraction}{63}{subsection.5.3.6}%
 \contentsline {subsubsection}{Extraction duale du texte}{63}{subsubsection*.64}%
 \contentsline {subsubsection}{Segmentation intelligente}{63}{subsubsection*.65}%
-\contentsline {subsubsection}{Analyse LLM concurrente}{63}{subsubsection*.66}%
+\contentsline {subsubsection}{Analyse LLM concurrente}{64}{subsubsection*.66}%
 \contentsline {subsubsection}{Filtre de pollution}{64}{subsubsection*.67}%
 \contentsline {section}{\numberline {5.4}Tests}{64}{section.5.4}%
 \contentsline {section}{\numberline {5.5}Rétrospective}{65}{section.5.5}%

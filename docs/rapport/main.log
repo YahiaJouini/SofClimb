@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.5.8)  31 MAY 2026 23:04
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.5.8)  1 JUN 2026 14:33
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1274,429 +1274,174 @@ Underfull \hbox (badness 10000) in paragraph at lines 143--143
  []
 
 [24] [25]
-Overfull \hbox (190.9429pt too wide) in alignment at lines 183--189
- [] [] [] [] 
+Overfull \hbox (441.01773pt too wide) detected at line 186
+[]
  []
 
 
-Overfull \hbox (190.9429pt too wide) in alignment at lines 189--194
- [] [] [] [] 
+Overfull \hbox (190.9429pt too wide) in alignment at lines 185--191
+[] [] [] []
  []
 
 
-Overfull \hbox (190.9429pt too wide) in alignment at lines 194--198
- [] [] [] [] 
+Overfull \hbox (190.9429pt too wide) in alignment at lines 191--196
+[] [] [] []
  []
 
 
-Overfull \hbox (190.9429pt too wide) in alignment at lines 198--200
- [] [] [] [] 
+Overfull \hbox (190.9429pt too wide) in alignment at lines 196--200
+[] [] [] []
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 207--207
-[]|\T1/lmr/m/n/12 (+20) US-
+Overfull \hbox (190.9429pt too wide) in alignment at lines 200--202
+[] [] [] []
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 210--210
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 213--213
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 216--216
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 219--219
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 222--222
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 225--225
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 228--228
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 236--236
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 239--239
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 242--242
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 245--245
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 248--248
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 251--251
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 254--254
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 257--257
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 260--260
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 268--268
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 271--271
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 274--274
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 277--277
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 280--280
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 283--283
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 286--286
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 289--289
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 292--292
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 295--295
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 303--303
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 306--306
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 309--309
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 312--312
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 315--315
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 318--318
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 321--321
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 324--324
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 327--327
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 330--330
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 333--333
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 336--336
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 339--339
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 342--342
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 345--345
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 353--353
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 356--356
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 359--359
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 362--362
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 365--365
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 368--368
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 371--371
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 374--374
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 377--377
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 380--380
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 383--383
-[]|\T1/lmr/m/n/12 (+20) US-
- []
-
-
-Overfull \hbox (190.9429pt too wide) in alignment at lines 200--386
- [] [] [] [] 
+Overfull \hbox (190.9429pt too wide) in alignment at lines 202--388
+[] [] [] []
  []
 
 [26] [27] [28] [29] [30] [31]
-Overfull \hbox (39.72635pt too wide) in alignment at lines 478--482
- [] [] 
+Overfull \hbox (441.01773pt too wide) detected at line 482
+[]
  []
 
 
-Overfull \hbox (39.72635pt too wide) in alignment at lines 482--484
- [] [] 
+Overfull \hbox (39.72635pt too wide) in alignment at lines 480--484
+[] []
  []
 
 
 Overfull \hbox (39.72635pt too wide) in alignment at lines 484--486
- [] [] 
+[] []
  []
 
 
 Overfull \hbox (39.72635pt too wide) in alignment at lines 486--488
- [] [] 
+[] []
+ []
+
+
+Overfull \hbox (39.72635pt too wide) in alignment at lines 488--490
+[] []
  []
 
 <figures/technologies/react.png, id=1082, 160.6pt x 160.6pt>
 File: figures/technologies/react.png Graphic file (type png)
 <use figures/technologies/react.png>
-Package pdftex.def Info: figures/technologies/react.png  used on input line 501
+Package pdftex.def Info: figures/technologies/react.png  used on input line 503
 .
 (pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
 <figures/technologies/typescript.png, id=1084, 160.6pt x 160.6pt>
 File: figures/technologies/typescript.png Graphic file (type png)
 <use figures/technologies/typescript.png>
 Package pdftex.def Info: figures/technologies/typescript.png  used on input lin
-e 510.
+e 512.
 (pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
 <figures/technologies/vitejs.png, id=1085, 160.6pt x 160.6pt>
 File: figures/technologies/vitejs.png Graphic file (type png)
 <use figures/technologies/vitejs.png>
-Package pdftex.def Info: figures/technologies/vitejs.png  used on input line 51
-9.
+Package pdftex.def Info: figures/technologies/vitejs.png  used on input line 52
+1.
 (pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
 <figures/technologies/tanstack.png, id=1086, 160.6pt x 160.6pt>
 File: figures/technologies/tanstack.png Graphic file (type png)
 <use figures/technologies/tanstack.png>
 Package pdftex.def Info: figures/technologies/tanstack.png  used on input line 
-529.
+531.
 (pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
 <figures/technologies/tailwindcss.png, id=1087, 160.6pt x 160.6pt>
 File: figures/technologies/tailwindcss.png Graphic file (type png)
 <use figures/technologies/tailwindcss.png>
 Package pdftex.def Info: figures/technologies/tailwindcss.png  used on input li
-ne 538.
+ne 540.
 (pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
 <figures/technologies/shadcn.png, id=1088, 160.6pt x 160.6pt>
 File: figures/technologies/shadcn.png Graphic file (type png)
 <use figures/technologies/shadcn.png>
 Package pdftex.def Info: figures/technologies/shadcn.png  used on input line 54
-7.
+9.
 (pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
 <figures/technologies/zustand.png, id=1089, 256.96pt x 256.96pt>
 File: figures/technologies/zustand.png Graphic file (type png)
 <use figures/technologies/zustand.png>
 Package pdftex.def Info: figures/technologies/zustand.png  used on input line 5
-56.
+58.
 (pdftex.def)             Requested size: 51.21465pt x 51.21465pt.
 <figures/technologies/zod.png, id=1090, 96.36pt x 96.36pt>
 File: figures/technologies/zod.png Graphic file (type png)
 <use figures/technologies/zod.png>
-Package pdftex.def Info: figures/technologies/zod.png  used on input line 565.
+Package pdftex.def Info: figures/technologies/zod.png  used on input line 567.
 (pdftex.def)             Requested size: 51.21463pt x 51.21463pt.
 <figures/technologies/python.png, id=1091, 160.6pt x 160.6pt>
 File: figures/technologies/python.png Graphic file (type png)
 <use figures/technologies/python.png>
-Package pdftex.def Info: figures/technologies/python.png  used on input line 57
-8.
+Package pdftex.def Info: figures/technologies/python.png  used on input line 58
+0.
 (pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
 <figures/technologies/fastapi.png, id=1092, 160.6pt x 160.6pt>
 File: figures/technologies/fastapi.png Graphic file (type png)
 <use figures/technologies/fastapi.png>
 Package pdftex.def Info: figures/technologies/fastapi.png  used on input line 5
-88.
+90.
 (pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
 <figures/technologies/sqlalchemy.png, id=1093, 301.125pt x 63.23625pt>
 File: figures/technologies/sqlalchemy.png Graphic file (type png)
 <use figures/technologies/sqlalchemy.png>
 Package pdftex.def Info: figures/technologies/sqlalchemy.png  used on input lin
-e 597.
+e 599.
 (pdftex.def)             Requested size: 51.21353pt x 10.75484pt.
 <figures/technologies/pydantic.png, id=1094, 160.6pt x 160.6pt>
 File: figures/technologies/pydantic.png Graphic file (type png)
 <use figures/technologies/pydantic.png>
 Package pdftex.def Info: figures/technologies/pydantic.png  used on input line 
-607.
+609.
 (pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
 <figures/technologies/pydantic_ai.png, id=1095, 160.6pt x 160.6pt>
 File: figures/technologies/pydantic_ai.png Graphic file (type png)
 <use figures/technologies/pydantic_ai.png>
 Package pdftex.def Info: figures/technologies/pydantic_ai.png  used on input li
-ne 621.
+ne 623.
 (pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
-<figures/technologies/groq.png, id=1096, 421.575pt x 421.575pt>
-File: figures/technologies/groq.png Graphic file (type png)
-<use figures/technologies/groq.png>
-Package pdftex.def Info: figures/technologies/groq.png  used on input line 631.
-
-(pdftex.def)             Requested size: 51.21078pt x 51.21078pt.
+<figures/technologies/openrouter.png, id=1096, 642.4pt x 642.4pt>
+File: figures/technologies/openrouter.png Graphic file (type png)
+<use figures/technologies/openrouter.png>
+Package pdftex.def Info: figures/technologies/openrouter.png  used on input lin
+e 632.
+(pdftex.def)             Requested size: 51.2068pt x 51.2068pt.
 <figures/technologies/postgresql.png, id=1097, 160.6pt x 160.6pt>
 File: figures/technologies/postgresql.png Graphic file (type png)
 <use figures/technologies/postgresql.png>
 Package pdftex.def Info: figures/technologies/postgresql.png  used on input lin
-e 645.
+e 646.
 (pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
 <figures/technologies/docker.png, id=1098, 160.6pt x 160.6pt>
 File: figures/technologies/docker.png Graphic file (type png)
 <use figures/technologies/docker.png>
-Package pdftex.def Info: figures/technologies/docker.png  used on input line 65
-9.
+Package pdftex.def Info: figures/technologies/docker.png  used on input line 66
+0.
 (pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
 <figures/technologies/bun.png, id=1099, 513.92pt x 513.92pt>
 File: figures/technologies/bun.png Graphic file (type png)
 <use figures/technologies/bun.png>
-Package pdftex.def Info: figures/technologies/bun.png  used on input line 673.
+Package pdftex.def Info: figures/technologies/bun.png  used on input line 674.
 (pdftex.def)             Requested size: 51.21465pt x 51.21465pt.
 <figures/technologies/git.png, id=1100, 160.6pt x 160.6pt>
 File: figures/technologies/git.png Graphic file (type png)
 <use figures/technologies/git.png>
-Package pdftex.def Info: figures/technologies/git.png  used on input line 682.
+Package pdftex.def Info: figures/technologies/git.png  used on input line 683.
 (pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
 <figures/technologies/ruff.png, id=1101, 160.6pt x 160.6pt>
 File: figures/technologies/ruff.png Graphic file (type png)
 <use figures/technologies/ruff.png>
-Package pdftex.def Info: figures/technologies/ruff.png  used on input line 692.
+Package pdftex.def Info: figures/technologies/ruff.png  used on input line 693.
 
 (pdftex.def)             Requested size: 51.21414pt x 51.21414pt.
 
-Overfull \hbox (39.72635pt too wide) in alignment at lines 488--694
- [] [] 
+Overfull \hbox (39.72635pt too wide) in alignment at lines 490--695
+[] []
  []
 
 [32 <./figures/technologies/react.png> <./figures/technologies/typescript.png> 
@@ -1705,198 +1450,283 @@ Overfull \hbox (39.72635pt too wide) in alignment at lines 488--694
 G copy)> <./figures/technologies/zustand.png> <./figures/technologies/zod.png>]
 [34 <./figures/technologies/python.png> <./figures/technologies/fastapi.png> <.
 /figures/technologies/sqlalchemy.png> <./figures/technologies/pydantic.png> <./
-figures/technologies/pydantic_ai.png>] [35 <./figures/technologies/groq.png (PN
-G copy)> <./figures/technologies/postgresql.png> <./figures/technologies/docker
-.png> <./figures/technologies/bun.png>] [36 <./figures/technologies/git.png> <.
-/figures/technologies/ruff.png (PNG copy)>]
+figures/technologies/pydantic_ai.png>] [35 <./figures/technologies/openrouter.p
+ng> <./figures/technologies/postgresql.png> <./figures/technologies/docker.png>
+ <./figures/technologies/bun.png>] [36 <./figures/technologies/git.png> <./figu
+res/technologies/ruff.png (PNG copy)>]
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 759.
+nput line 760.
  [37]) [38]
 \openout2 = `chapters/chapter4.aux'.
 
  (./chapters/chapter4.tex
 Chapitre 4.
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 31--37
- [] [] [] [] 
+Overfull \hbox (441.01773pt too wide) detected at line 34
+[]
  []
 
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 37--42
- [] [] [] [] 
+Overfull \hbox (18.85674pt too wide) in alignment at lines 33--39
+[] [] [] []
  []
 
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 42--46
- [] [] [] [] 
+Overfull \hbox (18.85674pt too wide) in alignment at lines 39--44
+[] [] [] []
  []
 
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 46--48
- [] [] [] [] 
+Overfull \hbox (18.85674pt too wide) in alignment at lines 44--48
+[] [] [] []
  []
 
 
-Underfull \hbox (badness 1565) in paragraph at lines 51--51
+Overfull \hbox (18.85674pt too wide) in alignment at lines 48--50
+[] [] [] []
+ []
+
+
+Underfull \hbox (badness 1565) in paragraph at lines 53--53
 \T1/lmr/m/n/12 (+20) veux re-ce-voir un code
  []
 
 
-Overfull \vbox (44.25543pt too high) detected at line 51
+Overfull \vbox (44.25543pt too high) detected at line 53
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 52--53
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+Overfull \hbox (14.22638pt too wide) in paragraph at lines 53--54
+[]|[]| 
  []
 
 
-Underfull \hbox (badness 2744) in paragraph at lines 53--54
+Underfull \hbox (badness 8094) in paragraph at lines 54--55
+\T1/lmr/m/n/12 (+20) de de-mande d'OTP
+ []
+
+
+Underfull \hbox (badness 2744) in paragraph at lines 55--56
 []|\T1/lmr/m/n/12 (+20) L'endpoint gé-nère un code
  []
 
 
-Overfull \vbox (44.25543pt too high) detected at line 62
+Underfull \hbox (badness 2582) in paragraph at lines 58--59
+[]|\T1/lmr/m/n/12 (+20) Développer le for-mu-
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 63--64
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+Overfull \vbox (44.25543pt too high) detected at line 64
  []
 
 
-Underfull \hbox (badness 3168) in paragraph at lines 73--73
+Overfull \hbox (14.22638pt too wide) in paragraph at lines 64--65
+[]|[]| 
+ []
+
+
+Underfull \hbox (badness 6332) in paragraph at lines 65--66
+\T1/lmr/m/n/12 (+20) de vé-ri-fi-ca-tion OTP
+ []
+
+
+Underfull \hbox (badness 2277) in paragraph at lines 69--70
+[]|\T1/lmr/m/n/12 (+20) Développer l'in-ter-face
+ []
+
+
+Underfull \hbox (badness 3168) in paragraph at lines 75--75
 []\T1/lmr/m/n/12 (+20) En tant qu'uti-li-sa-teur,
  []
 
 
-Overfull \vbox (44.25543pt too high) detected at line 73
+Overfull \vbox (44.25543pt too high) detected at line 75
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 74--75
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+Overfull \hbox (14.22638pt too wide) in paragraph at lines 75--76
+[]|[]| 
  []
 
 
-Underfull \hbox (badness 3168) in paragraph at lines 84--85
-[]|\T1/lmr/m/n/12 (+20) En tant qu'uti-li-sa-teur,
+Underfull \hbox (badness 1122) in paragraph at lines 76--77
+\T1/lmr/m/n/12 (+20) to-ken via co-okie htt-
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 85--86
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+Underfull \hbox (badness 10000) in paragraph at lines 80--81
+[]|\T1/lmr/m/n/12 (+20) Configurer l'in-ter-cep-
  []
 
 
-Underfull \hbox (badness 2635) in paragraph at lines 86--87
+Underfull \hbox (badness 10000) in paragraph at lines 80--81
+\T1/lmr/m/n/12 (+20) teur fron-tend pour
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 80--81
+\T1/lmr/m/n/12 (+20) le re-nou-vel-le-ment
+ []
+
+
+Underfull \hbox (badness 3746) in paragraph at lines 87--88
+\T1/lmr/m/n/12 (+20) de dé-con-nexion avec
+ []
+
+
+Underfull \hbox (badness 2635) in paragraph at lines 88--89
 \T1/lmr/m/n/12 (+20) le menu uti-li-sa-teur ap-pelle
  []
 
 
-Overfull \vbox (28.5943pt too high) detected at line 91
+Overfull \vbox (28.5943pt too high) detected at line 93
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 92--93
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+Overfull \hbox (14.22638pt too wide) in paragraph at lines 93--94
+[]|[]| 
  []
 
 
-Underfull \hbox (badness 5091) in paragraph at lines 92--93
-\T1/lmr/m/n/12 (+20) d'on-boar-ding ato-mique
- []
-
-
-Underfull \hbox (badness 1178) in paragraph at lines 93--94
+Underfull \hbox (badness 1178) in paragraph at lines 95--96
 []|\T1/lmr/m/n/12 (+20) L'endpoint re-çoit l'en-semble
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 96--97
+Underfull \hbox (badness 2020) in paragraph at lines 98--99
 []|\T1/lmr/m/n/12 (+20) Développer l'as-sis-tant
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 96--97
-\T1/lmr/m/n/12 (+20) tep, Skill-Map-ping-Step,
+Underfull \hbox (badness 2080) in paragraph at lines 98--99
+\T1/lmr/m/n/12 (+20) multi-étapes (Ba-si-cIn-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 96--97
-\T1/lmr/m/n/12 (+20) Pro-fi-le-Re-viewS-tep,
+Underfull \hbox (badness 6842) in paragraph at lines 98--99
+\T1/lmr/m/n/12 (+20) foS-tep, Skill-Map-ping-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 97--98
+Underfull \hbox (badness 7722) in paragraph at lines 98--99
+\T1/lmr/m/n/12 (+20) Step, Pro-fi-le-Re-viewS-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 99--100
 []|\T1/lmr/m/n/12 (+20) L'assistant af-fiche quatre
  []
 
 
-Underfull \hbox (badness 1442) in paragraph at lines 97--98
+Underfull \hbox (badness 1442) in paragraph at lines 99--100
 \T1/lmr/m/n/12 (+20) entre les étapes com-plé-tées.
  []
 
 
-Underfull \hbox (badness 1178) in paragraph at lines 106--106
+Underfull \hbox (badness 1178) in paragraph at lines 108--108
 \T1/lmr/m/n/12 (+20) la-bo-ra-teur, je veux té-
  []
 
 
-Overfull \vbox (64.5832pt too high) detected at line 106
+Overfull \vbox (64.5832pt too high) detected at line 108
  []
 
 
-Underfull \hbox (badness 1584) in paragraph at lines 108--109
+Overfull \hbox (14.22638pt too wide) in paragraph at lines 108--109
+[]|[]| 
+ []
+
+
+Underfull \hbox (badness 3449) in paragraph at lines 109--110
+[]|\T1/lmr/m/n/12 (+20) Implémenter le pi-pe-
+ []
+
+
+Underfull \hbox (badness 1584) in paragraph at lines 110--111
 \T1/lmr/m/n/12 (+20) ca-no-nique. Les com-pé-tences
  []
 
 
-Underfull \hbox (badness 1735) in paragraph at lines 112--113
+Underfull \hbox (badness 1735) in paragraph at lines 114--115
 \T1/lmr/m/n/12 (+20) les don-nées sont pré-sen-tées
  []
 
 
-Underfull \hbox (badness 1377) in paragraph at lines 117--117
+Underfull \hbox (badness 1377) in paragraph at lines 119--119
 []\T1/lmr/m/n/12 (+20) En tant qu'ad-mi-nis-tra-
  []
 
 
-Overfull \vbox (26.26099pt too high) detected at line 117
+Overfull \vbox (26.26099pt too high) detected at line 119
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 118--119
+Overfull \hbox (14.22638pt too wide) in paragraph at lines 119--120
+[]|[]| 
+ []
+
+
+Underfull \hbox (badness 2653) in paragraph at lines 120--121
 []|\T1/lmr/m/n/12 (+20) Implémenter les end-
  []
 
 
-Underfull \hbox (badness 3536) in paragraph at lines 123--124
+Underfull \hbox (badness 1817) in paragraph at lines 120--121
+\T1/lmr/m/n/12 (+20) points CRUD uti-li-sa-
+ []
+
+
+Underfull \hbox (badness 5147) in paragraph at lines 124--125
+\T1/lmr/m/n/12 (+20) des uti-li-sa-teurs avec
+ []
+
+
+Underfull \hbox (badness 3536) in paragraph at lines 125--126
 []|\T1/lmr/m/n/12 (+20) Le ta-bleau af-fiche la liste
  []
 
 
-Underfull \hbox (badness 1377) in paragraph at lines 132--132
+Underfull \hbox (badness 2582) in paragraph at lines 128--129
+[]|\T1/lmr/m/n/12 (+20) Développer le for-mu-
+ []
+
+
+Underfull \hbox (badness 1377) in paragraph at lines 134--134
 []\T1/lmr/m/n/12 (+20) En tant qu'ad-mi-nis-tra-
  []
 
 
-Overfull \vbox (26.26097pt too high) detected at line 132
+Overfull \vbox (26.26097pt too high) detected at line 134
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 133--134
+Overfull \hbox (14.22638pt too wide) in paragraph at lines 134--135
+[]|[]| 
+ []
+
+
+Underfull \hbox (badness 2653) in paragraph at lines 135--136
 []|\T1/lmr/m/n/12 (+20) Implémenter les end-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 133--134
-\T1/lmr/m/n/12 (+20) points CRUD pour
+Underfull \hbox (badness 3803) in paragraph at lines 139--140
+[]|\T1/lmr/m/n/12 (+20) Développer les in-ter-
  []
 
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 48--142
- [] [] [] [] 
+Underfull \hbox (badness 2564) in paragraph at lines 139--140
+\T1/lmr/m/n/12 (+20) faces de ges-tion des
+ []
+
+
+Underfull \hbox (badness 5217) in paragraph at lines 139--140
+\T1/lmr/m/n/12 (+20) dé-par-te-ments et des
+ []
+
+
+Overfull \hbox (18.85674pt too wide) in alignment at lines 50--144
+[] [] [] []
  []
 
 [39
@@ -1906,9 +1736,26 @@ Overfull \hbox (41.61903pt too wide) in alignment at lines 48--142
 
 ] [40] [41] [42]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 201.
- [43] [44] [45] [46] [47] [48] [49] [50]
-Underfull \hbox (badness 2057) in paragraph at lines 602--602
+(Font)              <5> on input line 203.
+<figures/seq-diagram-sprint1.png, id=1182, 4300.065pt x 8222.72pt>
+File: figures/seq-diagram-sprint1.png Graphic file (type png)
+<use figures/seq-diagram-sprint1.png>
+Package pdftex.def Info: figures/seq-diagram-sprint1.png  used on input line 21
+9.
+(pdftex.def)             Requested size: 374.86775pt x 716.80122pt.
+ [43]
+Overfull \vbox (35.61813pt too high) has occurred while \output is active []
+
+
+[44 <./figures/seq-diagram-sprint1.png>]
+<figures/class-diagram-sprint1.png, id=1193, 8222.72pt x 5178.34625pt>
+File: figures/class-diagram-sprint1.png Graphic file (type png)
+<use figures/class-diagram-sprint1.png>
+Package pdftex.def Info: figures/class-diagram-sprint1.png  used on input line 
+231.
+(pdftex.def)             Requested size: 8222.70007pt x 5178.3337pt.
+ [45 <./figures/class-diagram-sprint1.png>] [46] [47] [48] [49] [50]
+Underfull \hbox (badness 2057) in paragraph at lines 506--506
 []|\T1/lmr/m/n/10.95 (+20) Données ex-traites et pro-fil pré-
  []
 
@@ -1918,204 +1765,169 @@ Underfull \hbox (badness 2057) in paragraph at lines 602--602
  (./chapters/chapter5.tex
 Chapitre 5.
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 32--38
- [] [] [] [] 
+Overfull \hbox (441.01773pt too wide) detected at line 35
+[]
  []
 
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 38--43
- [] [] [] [] 
+Overfull \hbox (18.85674pt too wide) in alignment at lines 34--40
+[] [] [] []
  []
 
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 43--47
- [] [] [] [] 
+Overfull \hbox (18.85674pt too wide) in alignment at lines 40--45
+[] [] [] []
  []
 
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 47--49
- [] [] [] [] 
+Overfull \hbox (18.85674pt too wide) in alignment at lines 45--49
+[] [] [] []
  []
 
 
-Overfull \vbox (26.26097pt too high) detected at line 52
+Overfull \hbox (18.85674pt too wide) in alignment at lines 49--51
+[] [] [] []
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 53--54
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+Overfull \vbox (26.26097pt too high) detected at line 54
  []
 
 
-Underfull \hbox (badness 1062) in paragraph at lines 54--55
+Underfull \hbox (badness 1062) in paragraph at lines 56--57
 \T1/lmr/m/n/12 (+20) champs bio (texte libre) et
  []
 
 
-Underfull \hbox (badness 1430) in paragraph at lines 57--58
-[]|\T1/lmr/m/n/12 (+20) Développer le dia-logue
+Overfull \vbox (26.26097pt too high) detected at line 65
  []
 
 
-Overfull \vbox (8.26651pt too high) detected at line 63
- []
-
-
-Underfull \hbox (badness 2753) in paragraph at lines 64--65
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
- []
-
-
-Underfull \hbox (badness 7685) in paragraph at lines 64--65
+Underfull \hbox (badness 3168) in paragraph at lines 66--67
 \T1/lmr/m/n/12 (+20) de mise à jour des
  []
 
 
-Underfull \hbox (badness 1824) in paragraph at lines 65--66
+Underfull \hbox (badness 10000) in paragraph at lines 66--67
+\T1/lmr/m/n/12 (+20) contacts (té-lé-phone,
+ []
+
+
+Underfull \hbox (badness 1824) in paragraph at lines 67--68
 \T1/lmr/m/n/12 (+20) champs in-va-lides re-tournent
  []
 
 
-Underfull \hbox (badness 1430) in paragraph at lines 68--69
-[]|\T1/lmr/m/n/12 (+20) Développer le dia-logue
- []
-
-
-Underfull \hbox (badness 3815) in paragraph at lines 69--70
+Underfull \hbox (badness 3815) in paragraph at lines 71--72
 \T1/lmr/m/n/12 (+20) champs avec va-li-da-tion en
  []
 
 
-Overfull \vbox (46.58875pt too high) detected at line 74
+Overfull \vbox (46.58875pt too high) detected at line 76
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 75--76
+Underfull \hbox (badness 2653) in paragraph at lines 77--78
 []|\T1/lmr/m/n/12 (+20) Implémenter les end-
  []
 
 
-Underfull \hbox (badness 2409) in paragraph at lines 76--77
+Underfull \hbox (badness 2409) in paragraph at lines 78--79
 \T1/lmr/m/n/12 (+20) créa-tion (di-plôme, éta-blis-se-
  []
 
 
-Underfull \hbox (badness 3579) in paragraph at lines 85--85
-\T1/lmr/m/n/12 (+20) teur, je veux ajou-ter,
+Overfull \vbox (44.25543pt too high) detected at line 87
  []
 
 
-Underfull \hbox (badness 5417) in paragraph at lines 85--85
-\T1/lmr/m/n/12 (+20) mo-di-fier et sup-pri-mer
- []
-
-
-Overfull \vbox (44.25543pt too high) detected at line 85
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 86--87
+Underfull \hbox (badness 2653) in paragraph at lines 88--89
 []|\T1/lmr/m/n/12 (+20) Implémenter les end-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 86--87
-\T1/lmr/m/n/12 (+20) ex-pé-riences pro-fes-sion-
+Overfull \vbox (26.26097pt too high) detected at line 98
  []
 
 
-Underfull \hbox (badness 1033) in paragraph at lines 90--91
-\T1/lmr/m/n/12 (+20) de liste et le dia-logue
- []
-
-
-Overfull \vbox (26.26097pt too high) detected at line 96
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 97--98
+Underfull \hbox (badness 2653) in paragraph at lines 99--100
 []|\T1/lmr/m/n/12 (+20) Implémenter les end-
  []
 
 
-Overfull \vbox (44.25543pt too high) detected at line 107
+Overfull \vbox (44.25543pt too high) detected at line 109
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 108--109
+Underfull \hbox (badness 2653) in paragraph at lines 110--111
 []|\T1/lmr/m/n/12 (+20) Implémenter les end-
  []
 
 
-Overfull \vbox (26.26097pt too high) detected at line 118
+Overfull \vbox (26.26097pt too high) detected at line 120
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 119--120
+Underfull \hbox (badness 2653) in paragraph at lines 121--122
 []|\T1/lmr/m/n/12 (+20) Implémenter les end-
  []
 
 
-Underfull \hbox (badness 1888) in paragraph at lines 119--120
-\T1/lmr/m/n/12 (+20) et sup-pres-sion du CV
+Underfull \hbox (badness 3954) in paragraph at lines 121--122
+\T1/lmr/m/n/12 (+20) points de té-lé-char-ge-
  []
 
 
-Underfull \hbox (badness 1484) in paragraph at lines 123--124
-\T1/lmr/m/n/12 (+20) avec té-lé-char-ge-ment et
+Overfull \vbox (62.2499pt too high) detected at line 131
  []
 
 
-Overfull \vbox (44.25543pt too high) detected at line 129
+Underfull \hbox (badness 2020) in paragraph at lines 136--137
+[]|\T1/lmr/m/n/12 (+20) Développer l'as-sis-tant
  []
 
 
-Underfull \hbox (badness 1248) in paragraph at lines 134--135
-\T1/lmr/m/n/12 (+20) tions, ré-vi-sion, fi-na-li-sa-
+Underfull \hbox (badness 1331) in paragraph at lines 136--137
+\T1/lmr/m/n/12 (+20) étapes (upload, sé-lec-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 135--136
+Underfull \hbox (badness 10000) in paragraph at lines 137--138
 []|\T1/lmr/m/n/12 (+20) L'assistant af-fiche quatre
  []
 
 
-Underfull \hbox (badness 5077) in paragraph at lines 135--136
+Underfull \hbox (badness 5077) in paragraph at lines 137--138
 \T1/lmr/m/n/12 (+20) étapes : upload du PDF,
  []
 
 
-Underfull \hbox (badness 5519) in paragraph at lines 135--136
+Underfull \hbox (badness 5519) in paragraph at lines 137--138
 \T1/lmr/m/n/12 (+20) ex-traites (édi-tables), et fi-
  []
 
 
-Underfull \hbox (badness 2229) in paragraph at lines 135--136
+Underfull \hbox (badness 2229) in paragraph at lines 137--138
 \T1/lmr/m/n/12 (+20) na-li-sa-tion avec ré-ca-pi-tu-la-tif.
  []
 
 
-Overfull \vbox (44.25543pt too high) detected at line 140
+Overfull \vbox (44.25543pt too high) detected at line 142
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 141--142
+Underfull \hbox (badness 2653) in paragraph at lines 143--144
 []|\T1/lmr/m/n/12 (+20) Implémenter les end-
  []
 
 
-Underfull \hbox (badness 1983) in paragraph at lines 141--142
-\T1/lmr/m/n/12 (+20) points de ré-cu-pé-ra-tion
- []
-
-
-Underfull \hbox (badness 6792) in paragraph at lines 142--143
+Underfull \hbox (badness 6792) in paragraph at lines 144--145
 \T1/lmr/m/n/12 (+20) pé-tences, for-ma-tions, ex-pé-
  []
 
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 49--150
- [] [] [] [] 
+Overfull \hbox (18.85674pt too wide) in alignment at lines 51--152
+[] [] [] []
  []
 
 [53
@@ -2125,11 +1937,11 @@ Overfull \hbox (41.61903pt too wide) in alignment at lines 49--150
 
 ] [54] [55] [56] [57]
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 2
-54.
+56.
  (/usr/share/texmf/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
-Overfull \hbox (8.9357pt too wide) in paragraph at lines 269--270
+Overfull \hbox (8.9357pt too wide) in paragraph at lines 271--272
  [][] 
  []
 
@@ -2139,213 +1951,203 @@ Overfull \hbox (8.9357pt too wide) in paragraph at lines 269--270
  (./chapters/chapter6.tex
 Chapitre 6.
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 30--36
- [] [] [] [] 
+Overfull \hbox (441.01773pt too wide) detected at line 33
+[]
  []
 
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 36--41
- [] [] [] [] 
+Overfull \hbox (18.85674pt too wide) in alignment at lines 32--38
+[] [] [] []
  []
 
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 41--45
- [] [] [] [] 
+Overfull \hbox (18.85674pt too wide) in alignment at lines 38--43
+[] [] [] []
  []
 
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 45--47
- [] [] [] [] 
+Overfull \hbox (18.85674pt too wide) in alignment at lines 43--47
+[] [] [] []
  []
 
 
-Overfull \vbox (46.58875pt too high) detected at line 50
+Overfull \hbox (18.85674pt too wide) in alignment at lines 47--49
+[] [] [] []
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 51--52
+Overfull \vbox (46.58875pt too high) detected at line 52
+ []
+
+
+Underfull \hbox (badness 2653) in paragraph at lines 53--54
 []|\T1/lmr/m/n/12 (+20) Implémenter les end-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 51--52
-\T1/lmr/m/n/12 (+20) points CRUD des
+Underfull \hbox (badness 1337) in paragraph at lines 53--54
+\T1/lmr/m/n/12 (+20) té-go-ries avec sup-port
  []
 
 
-Underfull \hbox (badness 1354) in paragraph at lines 52--53
+Underfull \hbox (badness 1354) in paragraph at lines 54--55
 \T1/lmr/m/n/12 (+20) L'arbre est re-tourné pa-giné
  []
 
 
-Underfull \hbox (badness 1132) in paragraph at lines 52--53
+Underfull \hbox (badness 1132) in paragraph at lines 54--55
 \T1/lmr/m/n/12 (+20) sup-pres-sion en cas-cade sup-
  []
 
 
-Underfull \hbox (badness 6157) in paragraph at lines 55--56
-\T1/lmr/m/n/12 (+20) ges-tion des ca-té-go-ries
+Underfull \hbox (badness 2277) in paragraph at lines 57--58
+[]|\T1/lmr/m/n/12 (+20) Développer l'in-ter-face
  []
 
 
-Overfull \vbox (44.25543pt too high) detected at line 61
+Overfull \vbox (46.58875pt too high) detected at line 63
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 62--63
+Underfull \hbox (badness 2653) in paragraph at lines 64--65
 []|\T1/lmr/m/n/12 (+20) Implémenter les end-
  []
 
 
-Overfull \vbox (44.25543pt too high) detected at line 72
+Overfull \vbox (46.58875pt too high) detected at line 74
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 73--74
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+Underfull \hbox (badness 10000) in paragraph at lines 75--76
+\T1/lmr/m/n/12 (+20) pro-pose des com-pé-
  []
 
 
-Underfull \hbox (badness 1009) in paragraph at lines 74--75
+Underfull \hbox (badness 10000) in paragraph at lines 75--76
+\T1/lmr/m/n/12 (+20) tences à par-tir du
+ []
+
+
+Underfull \hbox (badness 1009) in paragraph at lines 76--77
 []|\T1/lmr/m/n/12 (+20) L'endpoint ac-cepte un ca-te-
  []
 
 
-Underfull \hbox (badness 1178) in paragraph at lines 77--78
-\T1/lmr/m/n/12 (+20) gé-né-ra-tion IA avec ta-
- []
-
-
-Underfull \hbox (badness 2119) in paragraph at lines 78--79
+Underfull \hbox (badness 2119) in paragraph at lines 80--81
 \T1/lmr/m/n/12 (+20) lignes, ou tout va-li-der. La
  []
 
 
-Overfull \vbox (28.59428pt too high) detected at line 83
+Overfull \vbox (44.25543pt too high) detected at line 85
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 84--85
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+Overfull \vbox (62.2499pt too high) detected at line 96
  []
 
 
-Overfull \vbox (44.25543pt too high) detected at line 94
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 95--96
+Underfull \hbox (badness 2653) in paragraph at lines 97--98
 []|\T1/lmr/m/n/12 (+20) Implémenter les end-
  []
 
 
-Underfull \hbox (badness 2689) in paragraph at lines 99--100
-[]|\T1/lmr/m/n/12 (+20) Développer les com-po-
- []
-
-
-Underfull \hbox (badness 7344) in paragraph at lines 100--101
+Underfull \hbox (badness 7344) in paragraph at lines 102--103
 []|\T1/lmr/m/n/12 (+20) La sé-lec-tion mul-tiple per-
  []
 
 
-Overfull \vbox (26.26097pt too high) detected at line 105
+Overfull \vbox (28.59428pt too high) detected at line 107
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 106--107
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+Underfull \hbox (badness 5189) in paragraph at lines 112--113
+\T1/lmr/m/n/12 (+20) dans l'in-ter-face exis-
  []
 
 
-Underfull \hbox (badness 1412) in paragraph at lines 110--111
-[]|\T1/lmr/m/n/12 (+20) Intégrer la sup-pres-sion
+Overfull \vbox (44.25543pt too high) detected at line 118
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 116--116
-\T1/lmr/m/n/12 (+20) une de-mande d'ajout
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 116--116
-\T1/lmr/m/n/12 (+20) d'une com-pé-tence au
- []
-
-
-Overfull \vbox (44.25543pt too high) detected at line 116
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 117--118
+Underfull \hbox (badness 2653) in paragraph at lines 119--120
 []|\T1/lmr/m/n/12 (+20) Implémenter les end-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 121--122
+Underfull \hbox (badness 2547) in paragraph at lines 119--120
+\T1/lmr/m/n/12 (+20) points de sou-mis-sion
+ []
+
+
+Underfull \hbox (badness 3396) in paragraph at lines 123--124
 \T1/lmr/m/n/12 (+20) de-mandes de com-pé-
  []
 
 
-Underfull \hbox (badness 2261) in paragraph at lines 122--123
+Underfull \hbox (badness 2261) in paragraph at lines 124--125
 \T1/lmr/m/n/12 (+20) mis-sion va-lide que le nom
  []
 
 
-Overfull \vbox (44.25543pt too high) detected at line 127
+Underfull \hbox (badness 1436) in paragraph at lines 129--129
+[]\T1/lmr/m/n/12 (+20) En tant que Ta-lent
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 128--129
+Overfull \vbox (62.2499pt too high) detected at line 129
+ []
+
+
+Underfull \hbox (badness 2653) in paragraph at lines 130--131
 []|\T1/lmr/m/n/12 (+20) Implémenter les end-
  []
 
 
-Underfull \hbox (badness 1472) in paragraph at lines 129--130
+Underfull \hbox (badness 1472) in paragraph at lines 131--132
 \T1/lmr/m/n/12 (+20) tence dans le ré-fé-ren-tiel et
  []
 
 
-Overfull \vbox (26.26097pt too high) detected at line 138
+Underfull \hbox (badness 2277) in paragraph at lines 134--135
+[]|\T1/lmr/m/n/12 (+20) Développer l'in-ter-face
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 139--140
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+Overfull \vbox (44.25543pt too high) detected at line 140
  []
 
 
-Underfull \hbox (badness 1430) in paragraph at lines 143--144
-[]|\T1/lmr/m/n/12 (+20) Développer le dia-logue
+Underfull \hbox (badness 3746) in paragraph at lines 141--142
+\T1/lmr/m/n/12 (+20) de vé-ri-fi-ca-tion d'une
  []
 
 
-Overfull \vbox (62.2499pt too high) detected at line 149
+Overfull \vbox (80.24435pt too high) detected at line 151
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 150--151
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+Underfull \hbox (badness 10000) in paragraph at lines 152--153
+\T1/lmr/m/n/12 (+20) d'over-view col-la-bo-ra-
  []
 
 
-Underfull \hbox (badness 6157) in paragraph at lines 150--151
-\T1/lmr/m/n/12 (+20) (agré-ga-tion des sta-tis-
+Underfull \hbox (badness 4954) in paragraph at lines 152--153
+\T1/lmr/m/n/12 (+20) teur (agré-ga-tion des
  []
 
 
-Underfull \hbox (badness 2689) in paragraph at lines 154--155
-[]|\T1/lmr/m/n/12 (+20) Développer les com-po-
+Underfull \hbox (badness 2591) in paragraph at lines 156--157
+\T1/lmr/m/n/12 (+20) sants du ta-bleau de
  []
 
 
-Underfull \hbox (badness 3646) in paragraph at lines 154--155
-\T1/lmr/m/n/12 (+20) (ra-dar, com-plé-tion, ré-
+Underfull \hbox (badness 3449) in paragraph at lines 156--157
+\T1/lmr/m/n/12 (+20) bord (ra-dar, com-plé-
  []
 
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 47--159
- [] [] [] [] 
+Overfull \hbox (18.85674pt too wide) in alignment at lines 49--161
+[] [] [] []
  []
 
 [66
@@ -2360,308 +2162,263 @@ Overfull \hbox (41.61903pt too wide) in alignment at lines 47--159
 (./chapters/chapter7.tex
 Chapitre 7.
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 33--39
- [] [] [] [] 
+Overfull \hbox (441.01773pt too wide) detected at line 36
+[]
  []
 
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 39--44
- [] [] [] [] 
+Overfull \hbox (18.85674pt too wide) in alignment at lines 35--41
+[] [] [] []
  []
 
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 44--48
- [] [] [] [] 
+Overfull \hbox (18.85674pt too wide) in alignment at lines 41--46
+[] [] [] []
  []
 
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 48--50
- [] [] [] [] 
+Overfull \hbox (18.85674pt too wide) in alignment at lines 46--50
+[] [] [] []
  []
 
 
-Overfull \vbox (28.59428pt too high) detected at line 53
+Overfull \hbox (18.85674pt too wide) in alignment at lines 50--52
+[] [] [] []
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 54--55
+Underfull \hbox (badness 2626) in paragraph at lines 55--55
+\T1/lmr/m/n/12 (+20) mo-di-fier et ar-chi-ver
+ []
+
+
+Overfull \vbox (28.59428pt too high) detected at line 55
+ []
+
+
+Underfull \hbox (badness 2653) in paragraph at lines 56--57
 []|\T1/lmr/m/n/12 (+20) Implémenter les end-
  []
 
 
-Underfull \hbox (badness 8000) in paragraph at lines 54--55
-\T1/lmr/m/n/12 (+20) points CRUD pro-jets
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 55--56
+Underfull \hbox (badness 10000) in paragraph at lines 57--58
 \T1/lmr/m/n/12 (+20) créa-tion (nom, des-crip-tion,
  []
 
 
-Underfull \hbox (badness 8132) in paragraph at lines 55--56
+Underfull \hbox (badness 8132) in paragraph at lines 57--58
 \T1/lmr/m/n/12 (+20) dates), la mo-di-fi-ca-tion et
  []
 
 
-Underfull \hbox (badness 2158) in paragraph at lines 55--56
+Underfull \hbox (badness 2158) in paragraph at lines 57--58
 \T1/lmr/m/n/12 (+20) l'ar-chi-vage. L'ar-chi-vage met
  []
 
 
-Underfull \hbox (badness 3826) in paragraph at lines 55--56
+Underfull \hbox (badness 3826) in paragraph at lines 57--58
 \T1/lmr/m/n/12 (+20) est pa-gi-née avec re-cherche
  []
 
 
-Overfull \vbox (46.58875pt too high) detected at line 64
+Overfull \vbox (62.2499pt too high) detected at line 66
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 65--66
+Underfull \hbox (badness 2653) in paragraph at lines 67--68
 []|\T1/lmr/m/n/12 (+20) Implémenter les end-
  []
 
 
-Underfull \hbox (badness 1603) in paragraph at lines 70--71
+Underfull \hbox (badness 2903) in paragraph at lines 71--72
+\T1/lmr/m/n/12 (+20) sé-lec-tion mul-tiple de
+ []
+
+
+Underfull \hbox (badness 1603) in paragraph at lines 72--73
 \T1/lmr/m/n/12 (+20) ta-logue (re-cherche + filtres
  []
 
 
-Underfull \hbox (badness 2119) in paragraph at lines 70--71
+Underfull \hbox (badness 2119) in paragraph at lines 72--73
 \T1/lmr/m/n/12 (+20) ca-té-go-rie). Les com-pé-tences
  []
 
 
-Overfull \vbox (28.59428pt too high) detected at line 75
+Overfull \vbox (28.59428pt too high) detected at line 77
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 76--77
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 76--77
+Underfull \hbox (badness 10000) in paragraph at lines 78--79
 \T1/lmr/m/n/12 (+20) de bas-cu-le-ment de
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 76--77
+Underfull \hbox (badness 4353) in paragraph at lines 78--79
 \T1/lmr/m/n/12 (+20) l'état de pu-bli-ca-tion
  []
 
 
-Overfull \vbox (28.59428pt too high) detected at line 86
+Underfull \hbox (badness 10000) in paragraph at lines 82--83
+\T1/lmr/m/n/12 (+20) pu-bli-ca-tion dans la
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 87--88
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+Overfull \vbox (46.58875pt too high) detected at line 88
  []
 
 
-Underfull \hbox (badness 3029) in paragraph at lines 92--93
+Underfull \hbox (badness 3029) in paragraph at lines 94--95
 []|\T1/lmr/m/n/12 (+20) La mar-ket-place af-fiche des
  []
 
 
-Overfull \vbox (26.26097pt too high) detected at line 97
+Overfull \vbox (26.26097pt too high) detected at line 99
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 98--99
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
- []
-
-
-Underfull \hbox (badness 1067) in paragraph at lines 102--103
-\T1/lmr/m/n/12 (+20) de rôles et in-di-ca-teurs
- []
-
-
-Underfull \hbox (badness 1163) in paragraph at lines 103--104
+Underfull \hbox (badness 1163) in paragraph at lines 105--106
 \T1/lmr/m/n/12 (+20) tions du pro-jet et liste les
  []
 
 
-Underfull \hbox (badness 2302) in paragraph at lines 103--104
+Underfull \hbox (badness 2302) in paragraph at lines 105--106
 \T1/lmr/m/n/12 (+20) montre les com-pé-tences re-
  []
 
 
-Overfull \vbox (10.59982pt too high) detected at line 108
+Overfull \vbox (10.59982pt too high) detected at line 110
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 109--110
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+Underfull \hbox (badness 7308) in paragraph at lines 115--116
+\T1/lmr/m/n/12 (+20) can-di-da-ture dans la
  []
 
 
-Overfull \vbox (8.26651pt too high) detected at line 119
+Overfull \vbox (8.26651pt too high) detected at line 121
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 120--121
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+Underfull \hbox (badness 1270) in paragraph at lines 132--132
+\T1/lmr/m/n/12 (+20) ra-teur, je veux voir
  []
 
 
-Overfull \vbox (26.26097pt too high) detected at line 130
+Underfull \hbox (badness 2368) in paragraph at lines 132--132
+\T1/lmr/m/n/12 (+20) toutes mes can-di-da-
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 131--132
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+Overfull \vbox (26.26097pt too high) detected at line 132
  []
 
 
-Underfull \hbox (badness 1057) in paragraph at lines 131--132
-\T1/lmr/m/n/12 (+20) de lis-ting des can-di-da-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 132--133
+Underfull \hbox (badness 10000) in paragraph at lines 134--135
 \T1/lmr/m/n/12 (+20) di-da-tures de l'uti-li-sa-teur
  []
 
 
-Underfull \hbox (badness 4726) in paragraph at lines 135--136
-[]|\T1/lmr/m/n/12 (+20) Développer le ta-bleau
+Overfull \vbox (28.59428pt too high) detected at line 143
  []
 
 
-Overfull \vbox (28.59428pt too high) detected at line 141
+Underfull \hbox (badness 5050) in paragraph at lines 148--149
+\T1/lmr/m/n/12 (+20) Mes pro-jets ^^T avec
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 142--143
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+Overfull \vbox (44.25543pt too high) detected at line 154
  []
 
 
-Overfull \vbox (44.25543pt too high) detected at line 152
+Underfull \hbox (badness 1199) in paragraph at lines 165--165
+\T1/lmr/m/n/12 (+20) na-ger, je veux uti-li-
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 153--154
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+Overfull \vbox (46.58875pt too high) detected at line 165
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 153--154
-\T1/lmr/m/n/12 (+20) (ac-cep-ta-tion/-re-jet avec
- []
-
-
-Overfull \vbox (44.25543pt too high) detected at line 163
- []
-
-
-Underfull \hbox (badness 2753) in paragraph at lines 164--165
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
- []
-
-
-Underfull \hbox (badness 1275) in paragraph at lines 165--166
+Underfull \hbox (badness 1275) in paragraph at lines 167--168
 \T1/lmr/m/n/12 (+20) chaque can-di-da-ture pen-ding
  []
 
 
-Underfull \hbox (badness 4556) in paragraph at lines 168--169
-[]|\T1/lmr/m/n/12 (+20) Intégrer l'af-fi-chage du
+Underfull \hbox (badness 1221) in paragraph at lines 170--171
+\T1/lmr/m/n/12 (+20) dia-logue des can-di-da-
  []
 
 
-Overfull \vbox (26.26097pt too high) detected at line 174
+Overfull \vbox (26.26097pt too high) detected at line 176
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 175--176
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+Underfull \hbox (badness 10000) in paragraph at lines 177--178
+\T1/lmr/m/n/12 (+20) d'af-fec-ta-tion di-recte
  []
 
 
-Underfull \hbox (badness 1430) in paragraph at lines 179--180
-[]|\T1/lmr/m/n/12 (+20) Développer le dia-logue
+Underfull \hbox (badness 10000) in paragraph at lines 181--182
+\T1/lmr/m/n/12 (+20) d'af-fec-ta-tion di-recte
  []
 
 
-Underfull \hbox (badness 1642) in paragraph at lines 179--180
-\T1/lmr/m/n/12 (+20) re-cherche de col-la-bo-ra-
+Underfull \hbox (badness 10000) in paragraph at lines 181--182
+\T1/lmr/m/n/12 (+20) avec re-cherche de
  []
 
 
-Overfull \vbox (8.26651pt too high) detected at line 185
+Overfull \vbox (26.26097pt too high) detected at line 187
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 186--187
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+Underfull \hbox (badness 10000) in paragraph at lines 192--193
+[]|\T1/lmr/m/n/12 (+20) Intégrer l'ac-tion de
  []
 
 
-Overfull \vbox (26.26097pt too high) detected at line 196
+Overfull \vbox (28.59428pt too high) detected at line 198
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 197--198
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
- []
-
-
-Underfull \hbox (badness 5231) in paragraph at lines 198--199
+Underfull \hbox (badness 5231) in paragraph at lines 200--201
 \T1/lmr/m/n/12 (+20) bi-nables (sta-tut, pro-jet_id,
  []
 
 
-Overfull \vbox (28.59428pt too high) detected at line 207
+Overfull \vbox (28.59428pt too high) detected at line 209
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 208--209
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
- []
-
-
-Underfull \hbox (badness 1924) in paragraph at lines 208--209
-\T1/lmr/m/n/12 (+20) d'over-view TM (sta-tis-
- []
-
-
-Underfull \hbox (badness 2005) in paragraph at lines 209--210
+Underfull \hbox (badness 2005) in paragraph at lines 211--212
 \T1/lmr/m/n/12 (+20) nés, en-ton-noir can-di-da-tures,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 212--213
-[]|\T1/lmr/m/n/12 (+20) Développer les com-
+Underfull \hbox (badness 6284) in paragraph at lines 214--215
+\T1/lmr/m/n/12 (+20) sants gra-phiques du
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 212--213
-\T1/lmr/m/n/12 (+20) po-sants gra-phiques
+Underfull \hbox (badness 1132) in paragraph at lines 214--215
+\T1/lmr/m/n/12 (+20) ta-bleau de bord TM
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 212--213
-\T1/lmr/m/n/12 (+20) du ta-bleau de bord
- []
-
-
-Underfull \hbox (badness 1048) in paragraph at lines 213--214
+Underfull \hbox (badness 1048) in paragraph at lines 215--216
 \T1/lmr/m/n/12 (+20) jauge cir-cu-laire de ca-pa-cité,
  []
 
 
-Underfull \hbox (badness 1189) in paragraph at lines 213--214
+Underfull \hbox (badness 1189) in paragraph at lines 215--216
 \T1/lmr/m/n/12 (+20) par sta-tut, en-ton-noir vi-suel
  []
 
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 50--217
- [] [] [] [] 
+Overfull \hbox (18.85674pt too wide) in alignment at lines 52--219
+[] [] [] []
  []
 
 [79
@@ -2670,17 +2427,17 @@ Overfull \hbox (41.61903pt too wide) in alignment at lines 50--217
 
 
 ] [80] [81] [82] [83] [84] [85]
-Overfull \hbox (21.843pt too wide) in paragraph at lines 288--289
+Overfull \hbox (21.843pt too wide) in paragraph at lines 290--291
  [][] 
  []
 
 [86]
-Overfull \hbox (28.32167pt too wide) in paragraph at lines 341--342
+Overfull \hbox (28.32167pt too wide) in paragraph at lines 343--344
  [][] 
  []
 
 [87]
-Overfull \hbox (5.75563pt too wide) in paragraph at lines 420--421
+Overfull \hbox (5.75563pt too wide) in paragraph at lines 422--423
  [][] 
  []
 
@@ -2695,222 +2452,207 @@ Overfull \hbox (1.98627pt too wide) in paragraph at lines 6--6
  []
 
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 33--39
- [] [] [] [] 
+Overfull \hbox (441.01773pt too wide) detected at line 36
+[]
  []
 
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 39--44
- [] [] [] [] 
+Overfull \hbox (18.85674pt too wide) in alignment at lines 35--41
+[] [] [] []
  []
 
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 44--48
- [] [] [] [] 
+Overfull \hbox (18.85674pt too wide) in alignment at lines 41--46
+[] [] [] []
  []
 
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 48--50
- [] [] [] [] 
+Overfull \hbox (18.85674pt too wide) in alignment at lines 46--50
+[] [] [] []
  []
 
 
-Overfull \vbox (44.25543pt too high) detected at line 53
+Overfull \hbox (18.85674pt too wide) in alignment at lines 50--52
+[] [] [] []
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 54--55
+Overfull \vbox (46.58875pt too high) detected at line 55
+ []
+
+
+Underfull \hbox (badness 2653) in paragraph at lines 56--57
 []|\T1/lmr/m/n/12 (+20) Implémenter les end-
  []
 
 
-Underfull \hbox (badness 1454) in paragraph at lines 59--60
+Underfull \hbox (badness 1286) in paragraph at lines 56--57
+\T1/lmr/m/n/12 (+20) points CRUD du ca-
+ []
+
+
+Underfull \hbox (badness 1454) in paragraph at lines 61--62
 \T1/lmr/m/n/12 (+20) tions avec co-lonnes triables
  []
 
 
-Overfull \vbox (28.59428pt too high) detected at line 64
+Overfull \vbox (28.59428pt too high) detected at line 66
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 65--66
+Underfull \hbox (badness 2653) in paragraph at lines 67--68
 []|\T1/lmr/m/n/12 (+20) Implémenter les end-
  []
 
 
-Underfull \hbox (badness 1320) in paragraph at lines 66--67
+Underfull \hbox (badness 1320) in paragraph at lines 68--69
 []|\T1/lmr/m/n/12 (+20) L'endpoint re-tourne les ins-
  []
 
 
-Underfull \hbox (badness 2799) in paragraph at lines 66--67
+Underfull \hbox (badness 2799) in paragraph at lines 68--69
 \T1/lmr/m/n/12 (+20) crip-tions au sta-tut ^^S pen-
  []
 
 
-Underfull \hbox (badness 1365) in paragraph at lines 75--75
-\T1/lmr/m/n/12 (+20) le ca-ta-logue de for-ma-
+Underfull \hbox (badness 2277) in paragraph at lines 71--72
+[]|\T1/lmr/m/n/12 (+20) Développer l'in-ter-face
  []
 
 
-Overfull \vbox (46.58875pt too high) detected at line 75
+Overfull \vbox (46.58875pt too high) detected at line 77
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 76--77
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
- []
-
-
-Underfull \hbox (badness 1442) in paragraph at lines 77--78
+Underfull \hbox (badness 1442) in paragraph at lines 79--80
 []|\T1/lmr/m/n/12 (+20) L'endpoint re-tourne les for-
  []
 
 
-Underfull \hbox (badness 1348) in paragraph at lines 77--78
+Underfull \hbox (badness 1348) in paragraph at lines 79--80
 \T1/lmr/m/n/12 (+20) vertes). Le toggle ^^S ou-vert
  []
 
 
-Underfull \hbox (badness 1924) in paragraph at lines 81--82
+Underfull \hbox (badness 1924) in paragraph at lines 83--84
 []|\T1/lmr/m/n/12 (+20) La grille af-fiche des cartes
  []
 
 
-Overfull \vbox (26.26097pt too high) detected at line 86
+Overfull \vbox (26.26097pt too high) detected at line 88
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 87--88
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+Overfull \vbox (26.26097pt too high) detected at line 99
  []
 
 
-Overfull \vbox (26.26097pt too high) detected at line 97
+Underfull \hbox (badness 10000) in paragraph at lines 100--101
+\T1/lmr/m/n/12 (+20) de sou-mis-sion avec
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 98--99
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+Underfull \hbox (badness 10000) in paragraph at lines 104--105
+\T1/lmr/m/n/12 (+20) de sou-mis-sion avec
  []
 
 
-Overfull \vbox (26.26097pt too high) detected at line 108
+Overfull \vbox (26.26097pt too high) detected at line 110
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 109--110
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+Underfull \hbox (badness 1681) in paragraph at lines 121--121
+\T1/lmr/m/n/12 (+20) réel pour les évé-ne-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 109--110
-\T1/lmr/m/n/12 (+20) d'an-nu-la-tion d'ins-crip-
+Underfull \hbox (badness 5050) in paragraph at lines 121--121
+\T1/lmr/m/n/12 (+20) ments de la pla-te-
  []
 
 
-Overfull \vbox (44.25543pt too high) detected at line 119
+Overfull \vbox (62.2499pt too high) detected at line 121
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 120--121
+Underfull \hbox (badness 2653) in paragraph at lines 122--123
 []|\T1/lmr/m/n/12 (+20) Implémenter les end-
  []
 
 
-Underfull \hbox (badness 4291) in paragraph at lines 120--121
-\T1/lmr/m/n/12 (+20) points REST des no-
- []
-
-
-Underfull \hbox (badness 3386) in paragraph at lines 120--121
-\T1/lmr/m/n/12 (+20) ti-fi-ca-tions et le ca-nal
- []
-
-
-Underfull \hbox (badness 1062) in paragraph at lines 121--122
+Underfull \hbox (badness 1062) in paragraph at lines 123--124
 \T1/lmr/m/n/12 (+20) Le ca-nal Web-So-cket pousse
  []
 
 
-Underfull \hbox (badness 4144) in paragraph at lines 124--125
-\T1/lmr/m/n/12 (+20) de no-ti-fi-ca-tions (drop-
+Underfull \hbox (badness 4543) in paragraph at lines 126--127
+\T1/lmr/m/n/12 (+20) sant de no-ti-fi-ca-tions
  []
 
 
-Overfull \vbox (8.26651pt too high) detected at line 130
+Underfull \hbox (badness 10000) in paragraph at lines 126--127
+\T1/lmr/m/n/12 (+20) (drop-down, badge,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 131--132
+Overfull \vbox (26.26097pt too high) detected at line 132
+ []
+
+
+Underfull \hbox (badness 2653) in paragraph at lines 133--134
 []|\T1/lmr/m/n/12 (+20) Implémenter les end-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 131--132
-\T1/lmr/m/n/12 (+20) points de mar-quage
+Underfull \hbox (badness 2318) in paragraph at lines 143--143
+\T1/lmr/m/n/12 (+20) ra-teur, je veux des
  []
 
 
-Underfull \hbox (badness 2809) in paragraph at lines 141--141
-\T1/lmr/m/n/12 (+20) man-da-tions de com-pé-
+Underfull \hbox (badness 2809) in paragraph at lines 143--143
+\T1/lmr/m/n/12 (+20) re-com-man-da-tions de
  []
 
 
-Overfull \vbox (28.59428pt too high) detected at line 141
+Overfull \vbox (46.58875pt too high) detected at line 143
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 142--143
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
- []
-
-
-Underfull \hbox (badness 1259) in paragraph at lines 143--144
+Underfull \hbox (badness 1259) in paragraph at lines 145--146
 []|\T1/lmr/m/n/12 (+20) L'endpoint ana-lyse le pro-fil
  []
 
 
-Underfull \hbox (badness 7151) in paragraph at lines 146--147
-\T1/lmr/m/n/12 (+20) re-com-man-da-tions dans
+Underfull \hbox (badness 2318) in paragraph at lines 154--154
+\T1/lmr/m/n/12 (+20) ra-teur, je veux des
  []
 
 
-Underfull \hbox (badness 7558) in paragraph at lines 146--147
-\T1/lmr/m/n/12 (+20) l'in-ter-face des com-pé-
+Underfull \hbox (badness 2809) in paragraph at lines 154--154
+\T1/lmr/m/n/12 (+20) re-com-man-da-tions de
  []
 
 
-Underfull \hbox (badness 3525) in paragraph at lines 152--152
-\T1/lmr/m/n/12 (+20) teur, je veux des re-
+Overfull \vbox (44.25543pt too high) detected at line 154
  []
 
 
-Overfull \vbox (44.25543pt too high) detected at line 152
- []
-
-
-Underfull \hbox (badness 2753) in paragraph at lines 153--154
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
- []
-
-
-Underfull \hbox (badness 1205) in paragraph at lines 158--159
+Underfull \hbox (badness 1205) in paragraph at lines 160--161
 \T1/lmr/m/n/12 (+20) Les cartes de for-ma-tion af-
  []
 
 
-Overfull \vbox (10.59982pt too high) detected at line 163
+Overfull \vbox (26.26097pt too high) detected at line 165
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 164--165
-[]|\T1/lmr/m/n/12 (+20) Implémenter l'end-point
+Underfull \hbox (badness 2277) in paragraph at lines 170--171
+[]|\T1/lmr/m/n/12 (+20) Développer l'in-ter-face
  []
 
 
-Overfull \hbox (41.61903pt too wide) in alignment at lines 50--173
- [] [] [] [] 
+Overfull \hbox (18.85674pt too wide) in alignment at lines 52--175
+[] [] [] []
  []
 
 [96
@@ -2919,12 +2661,12 @@ Overfull \hbox (41.61903pt too wide) in alignment at lines 50--173
 
 
 ] [97] [98] [99] [100] [101]
-Overfull \hbox (7.61662pt too wide) in paragraph at lines 244--245
+Overfull \hbox (7.61662pt too wide) in paragraph at lines 246--247
  [][] 
  []
 
 
-Overfull \hbox (24.68pt too wide) in paragraph at lines 298--299
+Overfull \hbox (24.68pt too wide) in paragraph at lines 300--301
  [][] 
  []
 
@@ -2951,18 +2693,15 @@ m/n/12 https : / / www . typescriptlang . org / docs/$[]
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 554DACEE925B55B0681BA3831C2709C9;25757.
  ) 
 Here is how much of TeX's memory you used:
- 33492 strings out of 480145
- 628540 string characters out of 5893301
- 1042112 words of memory out of 5000000
- 49968 multiletter control sequences out of 15000+600000
- 561413 words of font info for 247 fonts, out of 8000000 for 9000
+ 33470 strings out of 480145
+ 628545 string characters out of 5893301
+ 1038762 words of memory out of 5000000
+ 49947 multiletter control sequences out of 15000+600000
+ 561186 words of font info for 245 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  84i,12n,80p,1001b,1973s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}{/usr/share/texmf/fonts/enc/d
@@ -2983,10 +2722,10 @@ sr/share/texmf/fonts/type1/public/lm/lmsy6.pfb></usr/share/texmf/fonts/type1/pu
 blic/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/shar
 e/texmf/fonts/type1/public/lm/lmtt12.pfb></usr/share/texlive/texmf-dist/fonts/t
 ype1/public/amsfonts/symbols/msam10.pfb>
-Output written on main.pdf (126 pages, 861572 bytes).
+Output written on main.pdf (126 pages, 2573959 bytes).
 PDF statistics:
- 1861 PDF objects out of 2073 (max. 8388607)
- 1634 compressed objects within 17 object streams
+ 1867 PDF objects out of 2073 (max. 8388607)
+ 1635 compressed objects within 17 object streams
  502 named destinations out of 1000 (max. 500000)
- 53412 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 53422 words of extra memory for PDF output out of 61914 (max. 10000000)
 
