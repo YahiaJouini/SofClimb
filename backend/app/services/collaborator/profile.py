@@ -12,6 +12,7 @@ from app.core.exceptions import CollaboratorNotFoundException
 from app.database.models.collaborator import Collaborator
 from app.database.models.contact_info import ContactInformation
 from app.database.models.enum import NotificationType
+from app.database.models.user import User
 from app.database.models.work_experience import WorkExperience
 from app.schemas.collaborator.collaborator import (
     CollaboratorMeOut,
@@ -72,7 +73,8 @@ class CollaboratorProfileService:
         result = await self.db.execute(
             select(Collaborator)
             .options(
-                joinedload(Collaborator.user),
+                joinedload(Collaborator.user).joinedload(User.job_position),
+                joinedload(Collaborator.user).joinedload(User.department),
                 joinedload(Collaborator.contact_info),
                 selectinload(Collaborator.work_experiences),
             )
@@ -93,6 +95,8 @@ class CollaboratorProfileService:
             last_name=user.last_name,
             image_url=user.image_url,
             system_role=user.system_role,
+            job_position_title=user.job_position.title if user.job_position else None,
+            department_name=user.department.name if user.department else None,
             bio=collaborator.bio,
             years_of_experience=_compute_years_of_experience(collaborator.work_experiences),
             mobility_status=collaborator.mobility_status,

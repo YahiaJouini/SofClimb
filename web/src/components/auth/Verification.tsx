@@ -1,6 +1,6 @@
 import { useNavigate, useRouter } from "@tanstack/react-router"
 import { REGEXP_ONLY_DIGITS } from "input-otp"
-import { AlertCircle } from "lucide-react"
+import { ShieldSecurity, Sms, Timer1, RefreshCircle } from "iconsax-react"
 import { useState } from "react"
 import { toast } from "react-hot-toast"
 import { useAuthStore } from "@/store/auth"
@@ -76,13 +76,18 @@ const Verification = ({ email }: Props) => {
   }
 
   return (
-    <div className="flex w-full flex-col items-center gap-6 ">
-      <div className="text-center">
-        <h2 className="text-xl font-semibold">Verification Required</h2>
-        <p className="text-muted-foreground mt-2 text-sm">
-          Verification code sent to{" "}
-          <span className="text-foreground font-medium">{email}</span>
-        </p>
+    <div className="flex w-full flex-col items-center gap-6">
+      <div className="flex flex-col items-center gap-3 text-center">
+        <div className="flex size-14 items-center justify-center rounded-xl bg-primary/10">
+          <ShieldSecurity size={28} variant="Bold" color="currentColor" className="text-primary" />
+        </div>
+        <div>
+          <h2 className="text-2xl font-semibold">Check Your Inbox</h2>
+          <p className="text-muted-foreground mt-1.5 text-[0.9rem] leading-relaxed">
+            We sent a 6-digit verification code to{" "}
+            <span className="text-foreground font-medium">{email}</span>
+          </p>
+        </div>
       </div>
       <InputOTP
         onChange={(val) =>
@@ -118,14 +123,22 @@ const Verification = ({ email }: Props) => {
         />
       </div>
 
-      <div className="bg-background flex w-full items-start gap-2 rounded-md p-3 text-sm">
-        <AlertCircle className="mt-0.5 h-4.5 w-4.5 shrink-0 text-primary" />
-        <p>
-          Please check your spam or junk folder if you don't see the
-          verification email in your inbox.
-        </p>
+      <div className="flex w-full flex-col gap-2 px-1">
+        <div className="flex items-center gap-2">
+          <Sms size={16} variant="Bold" color="currentColor" className="shrink-0 text-primary" />
+          <p className="text-muted-foreground text-xs">
+            Check your spam or junk folder if it doesn’t appear within a minute.
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          <Timer1 size={16} variant="Bold" color="currentColor" className="shrink-0 text-primary" />
+          <p className="text-muted-foreground text-xs">
+            The code expires in 5 minutes. Request a new one if it lapses.
+          </p>
+        </div>
       </div>
-      <p className="text-sm">
+      <p className="flex items-center gap-1.5 text-sm">
+        <RefreshCircle size={18} variant="Bold" color="currentColor" className="text-muted-foreground" />
         Didn&apos;t receive the code?{" "}
         <button
           type="button"

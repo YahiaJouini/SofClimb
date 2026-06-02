@@ -1,4 +1,4 @@
-import { Setting4 } from "iconsax-react"
+import { Setting4, TickCircle } from "iconsax-react"
 import { Bar, BarChart, XAxis, YAxis } from "recharts"
 import {
   ChartContainer,
@@ -43,10 +43,41 @@ export function SkillGapRadar({ data }: SkillGapRadarProps) {
           </div>
           <div className="text-center">
             <p className="text-foreground text-sm font-medium">
-              No target position set
+              No job position assigned yet
             </p>
             <p className="text-muted-foreground text-xs">
-              Set your job position in your profile to see skill gap analysis
+              Skill gap analysis will appear once a position is assigned to your
+              account
+            </p>
+          </div>
+        </div>
+      </ChartCard>
+    )
+  }
+
+  if (data.total_required === 0) {
+    return (
+      <ChartCard
+        title="Skill Gap Analysis"
+        icon={Setting4}
+        description={`Position: ${data.target_position}`}
+      >
+        <div className="flex h-56 flex-col items-center justify-center gap-3">
+          <div className="bg-muted flex h-12 w-12 items-center justify-center rounded-full">
+            <TickCircle
+              size={24}
+              color="currentColor"
+              variant="Bold"
+              className="text-muted-foreground"
+            />
+          </div>
+          <div className="text-center">
+            <p className="text-foreground text-sm font-medium">
+              No open roles matching your position
+            </p>
+            <p className="text-muted-foreground text-xs">
+              When projects need a {data.target_position}, your skill gap will
+              be shown here
             </p>
           </div>
         </div>

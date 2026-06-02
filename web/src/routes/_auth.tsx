@@ -1,5 +1,6 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router"
 import AuthImagePattern from "../components/auth/AuthImagePattern"
+import { Logo } from "@/components/global/Logo"
 import { useAuthStore } from "@/store/auth"
 import { getRoleLandingPath } from "@/lib/auth-redirect"
 
@@ -19,14 +20,19 @@ export const Route = createFileRoute("/_auth")({
 function Layout() {
   return (
     <div className="grid h-screen md:grid-cols-2">
-      <div className="flex-center bg-muted h-full w-full overflow-y-auto">
-        <div className="my-5 w-[90%] md:max-w-3/4 xl:max-w-md">
-          <Outlet />
+      <div className="relative flex h-full w-full flex-col bg-background overflow-y-auto">
+        <div className="absolute left-6 top-6">
+          <Logo />
+        </div>
+        <div className="flex-center flex-1">
+          <div className="my-5 w-[90%] md:max-w-3/4 xl:max-w-md">
+            <Outlet />
+          </div>
         </div>
       </div>
 <AuthImagePattern
-  title="Shape Your Internal Career Path"
-  subtitle="Discover projects, grow your skills, and unlock new opportunities within Sofrecom."
+  title="Your Skills. Your Next Move."
+  subtitle="Sofclimb maps your expertise to real project needs across the organization — bridging the gap between where you are and where you want to be."
 />
     </div>
   )
