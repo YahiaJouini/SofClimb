@@ -2,7 +2,7 @@ import { skillsFiltersSchema } from "@/schema/filters"
 import { createFileRoute } from "@tanstack/react-router"
 
 import { useNavigate } from "@tanstack/react-router"
-import { Award, Layers, Plus, Sparkles } from "lucide-react"
+import { Award, Layers, Plus, Sparkles, Trash2 } from "lucide-react"
 import { useState } from "react"
 
 import { PageHeader } from "@/components/global/PageHeader"
@@ -19,6 +19,7 @@ import {
   useCreateSkill,
   useDeleteSkill,
   useUpdateSkill,
+  useBulkDeleteSkills,
 } from "@/hooks/mutations/talent-manager/useSkillMutations"
 import type { SkillsFiltersType } from "@/schema/filters"
 import type { Category } from "@/types/category"
@@ -42,11 +43,14 @@ function TMSkillsPage() {
   const [pendingDeleteId, setPendingDeleteId] = useState<TMSkill["id"] | null>(
     null,
   )
+  const [selectedIds, setSelectedIds] = useState<number[]>([])
+  const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false)
   const [showAIModal, setShowAIModal] = useState(false)
 
   const { mutateAsync: createSkill } = useCreateSkill()
   const { mutateAsync: updateSkill } = useUpdateSkill()
   const { mutateAsync: deleteSkill } = useDeleteSkill()
+  const { mutateAsync: bulkDelete } = useBulkDeleteSkills()
 
   const closeDialog = () => setDialogState({ mode: null })
 
@@ -105,6 +109,19 @@ function TMSkillsPage() {
             onSearchChange={(value) => updateSearch({ search: value, page: 1 })}
             onEdit={(skill) => setDialogState({ mode: "edit", skill })}
             onDelete={(id) => setPendingDeleteId(id)}
+            onSelectionChange={setSelectedIds}
+            bulkActionSlot={
+              <Button
+                variant="destructive"
+                size="sm"
+                className="ml-auto gap-2"
+                disabled={selectedIds.length === 0}
+                onClick={() => setBulkDeleteOpen(true)}
+              >
+                <Trash2 className="h-4 w-4" />
+                Delete selected ({selectedIds.length})
+              </Button>
+            }
           />
         ) : (
           <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
@@ -159,6 +176,23 @@ function TMSkillsPage() {
         confirmText="Delete"
         successMessage="Skill deleted!"
         onConfirm={() => deleteSkill(pendingDeleteId!)}
+      />
+
+      <ConfirmDialog
+        open={bulkDeleteOpen}
+        onOpenChange={(open) => {
+          if (!open) setBulkDeleteOpen(false)
+        }}
+        resourceName="Skills"
+        title={`Delete ${selectedIds.length} skill${selectedIds.length === 1 ? "" : "s"}?`}
+        description={`This will permanently remove ${selectedIds.length} selected skill${selectedIds.length === 1 ? "" : "s"}. This action cannot be undone.`}
+        confirmText="Delete All"
+        successMessage="Skills deleted!"
+        onConfirm={async () => {
+          await bulkDelete(selectedIds)
+          setSelectedIds([])
+          setBulkDeleteOpen(false)
+        }}
       />
 
       <AIGenerateModal

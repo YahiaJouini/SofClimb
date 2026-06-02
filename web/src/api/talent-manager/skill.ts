@@ -57,6 +57,12 @@ export const deleteSkill = async (id: number): Promise<void> => {
   await apiClient.delete(`/talent-manager/skills/${id}`)
 }
 
+export const bulkDeleteSkills = async (skillIds: number[]): Promise<void> => {
+  await apiClient.post("/talent-manager/skills/bulk-delete", {
+    skill_ids: skillIds,
+  })
+}
+
 export const aiGenerateSkills = async (
   payload: AIGenerateRequest,
 ): Promise<AIGenerateResponse> => {
