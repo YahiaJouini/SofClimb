@@ -5,6 +5,7 @@ import {
   People,
 } from "iconsax-react"
 import { Badge } from "@/components/ui/badge"
+import { STATUS_VARIANT } from "@/config/constants"
 import { TeamMemberRow, LeadRow, MetricPill } from "./shared"
 import type { MyProject } from "@/types/collaborator/my-projects"
 
@@ -42,7 +43,7 @@ export function ProjectCard({ project, onMemberClick }: Props) {
             </p>
           </div>
         </div>
-        <Badge variant="default" className="text-[10px] font-semibold uppercase shrink-0">
+        <Badge variant={STATUS_VARIANT[project.project_status] ?? "default"} className="text-[10px] font-semibold uppercase shrink-0">
           {project.project_status}
         </Badge>
       </div>
