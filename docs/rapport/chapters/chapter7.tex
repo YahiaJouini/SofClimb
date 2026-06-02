@@ -56,11 +56,11 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   % ── US-28 ──
   \multirow{2}{*}{\parbox{4cm}{En tant que Talent Manager, je veux créer, modifier et archiver des projets.}}
   & Implémenter les endpoints CRUD projets avec archivage
-  & Les endpoints permettent la création (nom, description, dates), la modification et l'archivage. L'archivage met le statut à « archived » sans suppression physique. La liste est paginée avec recherche textuelle.
+  & Les endpoints permettent la création (nom, description, dates, chef de projet), la modification et l'archivage. L'archivage met le statut à « archived » sans suppression physique. La liste est paginée avec recherche textuelle.
   & 2 \\
   \cline{2-4}
   & Développer le tableau de projets et le formulaire de création/édition
-  & Le tableau affiche les projets actifs avec colonnes triables (nom, date, statut). Un formulaire modal permet la création/édition avec validation des dates. Un bouton archiver avec confirmation retire le projet de la vue active.
+  & Le tableau affiche les projets avec colonnes~: nom, chef de projet, statut, progression staffing et timeline. Un formulaire modal permet la création/édition avec sélection du chef de projet et validation des dates. Un bouton archiver avec confirmation retire le projet de la vue active.
   & 3 \\
   \hline
 
@@ -104,14 +104,14 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   & 2 \\
   \cline{2-4}
   & Développer la page de détail projet avec cartes de rôles et indicateurs d'écart
-  & La page affiche les informations du projet et liste les rôles en cartes. Chaque carte montre les compétences requises avec indicateur visuel (vert=acquise, orange=niveau insuffisant, rouge=manquante). Un pourcentage de correspondance est affiché.
+  & La page affiche les informations du projet et liste les rôles en cartes. Chaque carte montre les compétences requises avec indicateur visuel (vert=correspondance 100\%, ambre=correspondance $\geq$50\%, gris=correspondance <50\%). Un pourcentage de correspondance est affiché.
   & 3 \\
   \hline
 
   % ── US-33 ──
   \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux postuler à un rôle de projet.}}
   & Implémenter l'endpoint de candidature
-  & L'endpoint crée une candidature avec statut « pending ». Une seule candidature par utilisateur par rôle est autorisée (unicité vérifiée, erreur 409 si doublon). Le collaborateur ne peut pas postuler s'il a déjà un projet actif.
+  & L'endpoint crée une candidature avec statut « pending ». Une seule candidature par utilisateur par rôle est autorisée (unicité vérifiée, erreur 409 si doublon). Le collaborateur ne peut pas postuler si sa capacité horaire hebdomadaire est insuffisante.
   & 1 \\
   \cline{2-4}
   & Intégrer le bouton de candidature dans la carte de rôle
@@ -122,7 +122,7 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   % ── US-34 ──
   \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux retirer ma candidature.}}
   & Implémenter l'endpoint de retrait de candidature
-  & L'endpoint supprime la candidature uniquement si le statut est « pending ». Les candidatures acceptées ou rejetées ne peuvent pas être retirées. La réponse retourne 204 No Content.
+  & L'endpoint supprime la candidature uniquement si le statut est « pending » ou « under\_review ». Les candidatures en statut terminal (acceptées, rejetées, affectées) ne peuvent pas être retirées. La réponse retourne 204 No Content.
   & 1 \\
   \cline{2-4}
   & Intégrer l'action de retrait dans l'interface des candidatures
@@ -177,7 +177,7 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   % ── US-39 ──
   \multirow{2}{*}{\parbox{4cm}{En tant que Talent Manager, je veux affecter directement un collaborateur à un rôle.}}
   & Implémenter l'endpoint d'affectation directe (sans candidature)
-  & L'endpoint accepte un user\_id et un role\_id. La validation vérifie que le collaborateur n'a pas de projet actif. L'affectation est créée directement sans passer par une candidature. L'effectif du rôle est mis à jour.
+  & L'endpoint accepte un user\_id et un role\_id. La validation vérifie que la capacité horaire hebdomadaire du collaborateur est suffisante. L'affectation est créée directement sans passer par une candidature. L'effectif du rôle est mis à jour.
   & 3 \\
   \cline{2-4}
   & Développer le dialogue d'affectation directe avec recherche de collaborateurs
@@ -203,7 +203,7 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   & 2 \\
   \cline{2-4}
   & Développer la page d'entonnoir de staffing avec tableau filtrable
-  & La page affiche un tableau avec filtres en en-tête (dropdowns statut/projet/rôle). Les compteurs par statut sont affichés en haut (cards de statistiques). Le tableau est paginé avec tri par colonnes.
+  & La page affiche un tableau paginé avec filtres en en-tête (dropdowns statut/projet/rôle). La recherche par nom de candidat est disponible.
   & 3 \\
   \hline
 
@@ -214,7 +214,7 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   & 5 \\
   \cline{2-4}
   & Développer les composants graphiques du tableau de bord TM (jauge, graphiques, entonnoir, compteurs)
-  & Le tableau de bord affiche~: jauge circulaire de capacité, graphique en barres des rôles par statut, entonnoir visuel des candidatures, compteurs d'actions en attente (badges), et graphique radar des compétences demandées vs disponibles.
+  & Le tableau de bord affiche~: jauge circulaire de capacité (ProgressRing), distribution des projets par statut (graphique donut), entonnoir des candidatures (barres horizontales par statut), graphique des rôles ouverts (barres horizontales), compteurs d'actions en attente, et cards de statistiques clés.
   & 8 \\
   \hline
 
@@ -229,225 +229,60 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[
-    actor/.style={circle, draw, minimum size=0.8cm, font=\small},
-    usecase/.style={ellipse, draw, align=center, minimum width=2.8cm,
-      minimum height=1cm, font=\scriptsize},
-    >=Stealth
-  ]
-    % Acteurs
-    \node[actor] (tm) at (-5.5, -3) {TM};
-    \node[below=0.1cm of tm, font=\small] {Talent Manager};
-
-    \node[actor] (collab) at (8, -3) {C};
-    \node[below=0.1cm of collab, font=\small] {Collaborateur};
-
-    \node[actor] (ia) at (1, -8) {IA};
-    \node[below=0.1cm of ia, font=\small] {IA Ranking};
-
-    % Cas d'utilisation — TM
-    \node[usecase] (uc1) at (-2, 0) {Gérer\\projets};
-    \node[usecase] (uc2) at (-2, -1.5) {Définir\\rôles};
-    \node[usecase] (uc3) at (-2, -3) {Publier\\projet};
-    \node[usecase] (uc4) at (-2, -4.5) {Consulter\\candidatures};
-    \node[usecase] (uc5) at (-2, -6) {Classement\\IA};
-    \node[usecase] (uc6) at (-2, -7.5) {Accepter/\\rejeter};
-
-    % Cas d'utilisation — Collab
-    \node[usecase] (uc7) at (4, 0) {Explorer\\marketplace};
-    \node[usecase] (uc8) at (4, -1.5) {Voir détail\\projet};
-    \node[usecase] (uc9) at (4, -3) {Candidater\\à un rôle};
-    \node[usecase] (uc10) at (4, -4.5) {Suivre mes\\candidatures};
-    \node[usecase] (uc11) at (4, -6) {Annuler\\candidature};
-
-    % Cas d'utilisation — TM extras
-    \node[usecase] (uc12) at (1, -1.5) {Assignment\\direct};
-    \node[usecase] (uc13) at (1, -3.5) {Funnel\\staffing};
-    \node[usecase] (uc14) at (1, -5.5) {Dashboard\\TM};
-
-    % Relations TM
-    \draw[->] (tm) -- (uc1);
-    \draw[->] (tm) -- (uc2);
-    \draw[->] (tm) -- (uc3);
-    \draw[->] (tm) -- (uc4);
-    \draw[->] (tm) -- (uc5);
-    \draw[->] (tm) -- (uc6);
-    \draw[->] (tm) -- (uc12);
-    \draw[->] (tm) -- (uc13);
-    \draw[->] (tm) -- (uc14);
-
-    % Relations Collab
-    \draw[->] (collab) -- (uc7);
-    \draw[->] (collab) -- (uc8);
-    \draw[->] (collab) -- (uc9);
-    \draw[->] (collab) -- (uc10);
-    \draw[->] (collab) -- (uc11);
-
-    % Include IA
-    \draw[dashed, ->] (uc5) -- node[right, font=\tiny] {$\ll$include$\gg$} (ia);
-
-    % Cadre
-    \node[draw, dashed, fit=(uc1)(uc2)(uc3)(uc4)(uc5)(uc6)(uc7)(uc8)(uc9)(uc10)(uc11)(uc12)(uc13)(uc14),
-      inner sep=0.4cm, label={[font=\small]above:SofClimb — Sprint 4}] {};
-  \end{tikzpicture}
-  \caption{Diagramme de cas d'utilisation — Sprint 4}
+  \includegraphics[width=\textwidth]{figures/uc-diagram-sprint4.png}
+  \caption{Diagramme de cas d'utilisation du sprint 4}
   \label{fig:uc-sprint4}
 \end{figure}
 
-\subsection{Diagramme de séquence~: Cycle de vie d'une candidature}
+\subsection{Diagramme de séquence}
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[
-    participant/.style={rectangle, draw, minimum width=1.8cm,
-      minimum height=0.6cm, font=\tiny\bfseries},
-    msg/.style={->, >=Stealth, font=\tiny},
-  ]
-    % Participants
-    \node[participant] (collab) at (0, 0) {Collaborateur};
-    \node[participant] (api) at (3.5, 0) {API};
-    \node[participant] (db) at (7, 0) {DB};
-    \node[participant] (ia) at (10.5, 0) {IA Ranking};
-    \node[participant] (tmui) at (14, 0) {TM};
-
-    % Lifelines
-    \draw[dashed] (collab.south) -- ++(0, -12);
-    \draw[dashed] (api.south) -- ++(0, -12);
-    \draw[dashed] (db.south) -- ++(0, -12);
-    \draw[dashed] (ia.south) -- ++(0, -12);
-    \draw[dashed] (tmui.south) -- ++(0, -12);
-
-    % 1. Candidature
-    \draw[msg] (0, -1) -- node[above] {POST /applications \{role\_id\}} (3.5, -1);
-    \draw[msg] (3.5, -1.5) -- node[above] {Vérifier éligibilité} (7, -1.5);
-    \draw[msg] (3.5, -2) -- node[above] {Créer Application (PENDING)} (7, -2);
-    \draw[msg] (3.5, -2.5) -- node[above] {201 Created} (0, -2.5);
-
-    % 2. TM consulte
-    \draw[msg] (14, -3.5) -- node[above] {GET /tm/projects/\{id\}/applications} (3.5, -3.5);
-    \draw[msg] (3.5, -4) -- node[above] {Liste candidatures} (14, -4);
-
-    % 3. IA Ranking
-    \draw[msg] (14, -5) -- node[above] {GET /tm/projects/\{id\}/ranking} (3.5, -5);
-    \draw[msg] (3.5, -5.5) -- node[above] {Calculer skill gap} (10.5, -5.5);
-    \draw[msg] (10.5, -6) -- node[above] {Score matching (\%)} (3.5, -6);
-    \draw[msg] (3.5, -6.5) -- node[above] {Ranking trié par score} (14, -6.5);
-
-    % 4. Décision
-    \draw[msg] (14, -7.5) -- node[above] {PATCH /applications/\{id\} \{ACCEPTED\}} (3.5, -7.5);
-    \draw[msg] (3.5, -8) -- node[above] {Update status} (7, -8);
-    \draw[msg] (3.5, -8.5) -- node[above] {Assign collaborator to role} (7, -8.5);
-    \draw[msg] (3.5, -9) -- node[above] {200 OK} (14, -9);
-
-    % 5. Notification
-    \draw[msg] (3.5, -10) -- node[above] {Notification WebSocket} (0, -10);
-    \draw[msg] (0, -10.5) -- node[above] {« Candidature acceptée »} (0, -10.5);
-  \end{tikzpicture}
-  \caption{Diagramme de séquence — Cycle de vie d'une candidature}
+  \includegraphics[width=\textwidth]{figures/seq-diagram-sprint4.png}
+  \caption{Diagramme de séquence du sprint 4}
   \label{fig:seq-application}
 \end{figure}
 
-\subsection{Diagramme de classes~: Marketplace}
+\subsection{Diagramme de classes}
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[
-    class/.style={rectangle, draw, minimum width=3.5cm, font=\small},
-    >=Stealth
-  ]
-    % Project
-    \node[class] (proj) at (0, 0) {
-      \begin{tabular}{c}
-        \textbf{Project} \\ \hline
-        id: UUID \\
-        name: String \\
-        description: Text \\
-        status: Enum \\
-        start\_date: Date \\
-        end\_date: Date? \\
-        created\_by: FK(User) \\
-      \end{tabular}
-    };
-
-    % ProjectRole
-    \node[class] (role) at (6, 0) {
-      \begin{tabular}{c}
-        \textbf{ProjectRole} \\ \hline
-        id: UUID \\
-        project\_id: FK \\
-        title: String \\
-        headcount: Integer \\
-        seniority\_level: Enum \\
-      \end{tabular}
-    };
-
-    % RoleSkill (M:N)
-    \node[class] (rs) at (11, 0) {
-      \begin{tabular}{c}
-        \textbf{RoleSkill} \\ \hline
-        role\_id: FK \\
-        skill\_id: FK \\
-        is\_mandatory: Boolean \\
-      \end{tabular}
-    };
-
-    % Application
-    \node[class] (app) at (3, -5) {
-      \begin{tabular}{c}
-        \textbf{Application} \\ \hline
-        id: UUID \\
-        role\_id: FK \\
-        collaborator\_id: FK \\
-        status: Enum \\
-        match\_score: Float? \\
-        applied\_at: DateTime \\
-      \end{tabular}
-    };
-
-    % Assignment
-    \node[class] (assign) at (9, -5) {
-      \begin{tabular}{c}
-        \textbf{Assignment} \\ \hline
-        id: UUID \\
-        role\_id: FK \\
-        collaborator\_id: FK \\
-        assigned\_by: FK(User) \\
-        assigned\_at: DateTime \\
-      \end{tabular}
-    };
-
-    % Relations
-    \draw[->] (role) -- node[above, font=\tiny] {N:1} (proj);
-    \draw[->] (rs) -- node[above, font=\tiny] {N:1} (role);
-    \draw[->] (app) -- node[left, font=\tiny] {N:1} (role);
-    \draw[->] (assign) -- node[right, font=\tiny] {N:1} (role);
-  \end{tikzpicture}
-  \caption{Diagramme de classes — Marketplace \& Staffing}
+  \includegraphics[width=0.85\textwidth]{figures/class-diagram-sprint4.png}
+  \caption{Diagramme de classes du sprint 4}
   \label{fig:class-sprint4}
 \end{figure}
 
 \subsection{Algorithme de ranking IA}
 
-L'algorithme de classement des candidatures repose sur le calcul du
-\textbf{skill gap} entre le profil du candidat et les exigences du rôle~:
+L'algorithme de classement des candidatures utilise une approche hybride en
+deux étapes~:
+
+\textbf{Étape 1 — Scoring mathématique (Python)~:}
+
+Le score de correspondance est calculé par intersection ensembliste entre
+les compétences vérifiées du candidat et les compétences requises du rôle~:
 
 \[
-  \text{score}(c, r) = \frac{\sum_{s \in S_r} w_s \cdot \min\left(
-    \frac{\text{level}(c, s)}{\text{required\_level}(r, s)}, 1.0
-  \right)}{\sum_{s \in S_r} w_s} \times 100
+  \text{score}(c, r) = \frac{|S_c \cap S_r|}{|S_r|} \times 100
 \]
 
 Où~:
 \begin{itemize}
   \item $S_r$ = ensemble des compétences requises pour le rôle $r$
-  \item $w_s$ = poids de la compétence (2.0 si mandatory, 1.0 sinon)
-  \item $\text{level}(c, s)$ = niveau numérique du candidat $c$ pour la
-        compétence $s$ (Débutant=1, Intermédiaire=2, Avancé=3, Expert=4)
-  \item $\text{required\_level}(r, s)$ = niveau minimal requis
+  \item $S_c$ = ensemble des compétences vérifiées du candidat $c$
 \end{itemize}
 
-Le score est borné à 100\% (pas de bonus pour surqualification). Les
-candidatures sont triées par score décroissant pour présenter au TM un
+Le score représente le pourcentage de compétences requises que le candidat
+possède. Il est naturellement borné entre 0 et 100\%.
+
+\textbf{Étape 2 — Justification par LLM~:}
+
+Pour les candidats les mieux classés, un appel au LLM (DeepSeek via
+OpenRouter) génère une justification textuelle (1-2 phrases) expliquant
+l'adéquation du candidat au rôle. Le LLM ne modifie pas le score calculé
+mathématiquement.
+
+Les candidatures sont triées par score décroissant pour présenter au TM un
 classement objectif et reproductible.
 
 % ────────────────────────────────────────────────────────────
@@ -502,15 +337,15 @@ Le Talent Manager gère le cycle de vie complet des projets~:
 \subsubsection{Création et configuration}
 
 \begin{enumerate}
-  \item \textbf{Informations générales~:} nom, description, dates de début et
-        fin prévisionnelles, statut initial (brouillon).
+  \item \textbf{Informations générales~:} nom, description, chef de projet (lead),
+        dates de début et fin prévisionnelles, statut initial (brouillon).
   \item \textbf{Définition des rôles~:} pour chaque rôle, le TM spécifie~:
         \begin{itemize}
           \item Intitulé du poste
           \item Nombre de positions à pourvoir (headcount)
-          \item Niveau de séniorité requis
-          \item Compétences requises (sélection dans le catalogue), avec
-                distinction obligatoire/souhaitable
+          \item Capacité horaire hebdomadaire
+          \item Compétences requises (sélection dans le catalogue via filtre
+                par catégorie)
         \end{itemize}
   \item \textbf{Publication~:} une fois configuré, le projet est publié et
         apparaît sur la marketplace.
@@ -569,10 +404,12 @@ de mobilité interne. Elle propose~:
 Pour chaque projet, le TM accède à~:
 \begin{itemize}
   \item La liste des candidatures par rôle
-  \item Le classement IA avec le score de matching en pourcentage
+  \item Le classement IA avec le score de matching en pourcentage et
+        justification textuelle
   \item Le détail du skill gap pour chaque candidat (compétences couvertes vs
         manquantes)
-  \item Les actions~: accepter, rejeter, ou ouvrir le profil public
+  \item Les actions~: démarrer la revue (Start Review), approuver et affecter,
+        rejeter avec motif, ou consulter le profil du candidat
 \end{itemize}
 
 \subsubsection{Assignment direct}
@@ -596,14 +433,16 @@ passer par le processus de candidature. Cette fonctionnalité est utile pour~:
 
 \subsection{Funnel de staffing}
 
-Le funnel de staffing offre une visualisation en entonnoir de l'état de
-recrutement de chaque projet~:
+Le funnel de staffing (Talent Pipeline) offre une vue centralisée de toutes
+les candidatures à travers tous les projets~:
 
 \begin{itemize}
-  \item \textbf{Total des candidatures} reçues
-  \item \textbf{En évaluation}~: candidatures en cours d'examen
-  \item \textbf{Acceptées}~: candidatures retenues
-  \item \textbf{Postes pourvus}~: collaborateurs assignés vs headcount total
+  \item \textbf{Tableau paginé} de l'ensemble des candidatures
+  \item \textbf{Filtres par statut} (Pending, Under Review, Approved, Rejected,
+        Assigned, Withdrawn) via dropdown multi-sélection
+  \item \textbf{Colonnes~:} candidat (avatar + nom + poste), projet et rôle,
+        date de candidature, statut (badge coloré), actions
+  \item \textbf{Recherche} par nom de candidat
 \end{itemize}
 
 \begin{figure}[H]
@@ -619,11 +458,22 @@ recrutement de chaque projet~:
 
 Le tableau de bord du TM agrège les métriques clés~:
 \begin{itemize}
-  \item Nombre de projets actifs/publiés/archivés
-  \item Taux de staffing global (postes pourvus / postes totaux)
-  \item Top 5 compétences les plus demandées
-  \item Candidatures en attente d'action
-  \item Tendance des candidatures sur les 4 dernières semaines
+  \item \textbf{StatCards~:} nombre total de collaborateurs (dont non affectés),
+        taux d'utilisation (\%), nombre de candidatures (dont pending),
+        nombre de projets (dont actifs)
+  \item \textbf{Jauge de capacité~:} ProgressRing montrant le pourcentage
+        d'utilisation global (heures assignées / heures disponibles)
+  \item \textbf{Actions en attente~:} compteurs de skill requests, formations
+        à vérifier, candidatures en attente (avec liens directs)
+  \item \textbf{Distribution des projets~:} graphique donut par statut
+        (actifs / terminés / archivés)
+  \item \textbf{Pipeline de candidatures~:} graphique à barres horizontales
+        par statut (Pending, In Review, Approved, Rejected, Assigned, Withdrawn)
+  \item \textbf{Rôles ouverts~:} graphique à barres horizontales montrant les
+        plus grands écarts de staffing (headcount non pourvu)
+  \item \textbf{Skill Demand vs Supply~:} graphique à barres groupées
+        montrant le top 10 des compétences les plus demandées avec l'écart
+        entre demande et offre
 \end{itemize}
 
 \begin{figure}[H]
@@ -692,10 +542,10 @@ Le tableau de bord du TM agrège les métriques clés~:
     \midrule
     \textcolor{green!60!black}{Ce qui a bien fonctionné} &
       L'algorithme de matching produit des classements cohérents et
-      explicables~; la marketplace offre une UX fluide~; le funnel de staffing
-      donne une excellente visibilité au TM sur l'avancement du recrutement~;
-      la contrainte « un projet actif max par collaborateur » simplifie la
-      logique d'état. \\
+      explicables~; la marketplace offre une UX fluide~; le tableau Talent
+      Pipeline donne une excellente visibilité au TM sur l'avancement du
+      recrutement~; la contrainte de capacité horaire simplifie la gestion
+      des affectations multiples. \\
     \addlinespace
     \textcolor{orange}{Difficultés rencontrées} &
       La gestion des transitions d'état des candidatures (PENDING → ACCEPTED /
