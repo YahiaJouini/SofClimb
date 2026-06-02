@@ -73,6 +73,8 @@ export type LedProject = {
 export type MyProjectsResponse = {
   assigned_projects: MyProject[]
   led_projects: LedProject[]
+  past_assigned_projects: MyProject[]
+  past_led_projects: LedProject[]
   total_allocated_hours: number
   weekly_capacity_hours: number
 }

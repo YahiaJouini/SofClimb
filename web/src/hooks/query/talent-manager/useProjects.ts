@@ -14,6 +14,7 @@ export const useProjects = (params: {
   page?: number
   size?: number
   search?: string | null
+  status?: string | null
 }) => {
   return useQuery({
     queryKey: projectKeys.list(params),

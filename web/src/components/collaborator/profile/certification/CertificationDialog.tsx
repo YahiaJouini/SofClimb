@@ -56,7 +56,16 @@ export function CertificationDialog(
 
   useEffect(() => {
     if (open) {
-      form.reset(isUpdate ? defaultValues : CERTIFICATION_INITIAL_VALUES)
+      form.reset(
+        isUpdate
+          ? {
+              title: defaultValues.title,
+              issuer: defaultValues.issuer,
+              issue_date: defaultValues.issue_date,
+              expiration_date: defaultValues.expiration_date ?? undefined,
+            }
+          : CERTIFICATION_INITIAL_VALUES,
+      )
       if (isUpdate && defaultValues.attachments) {
         setPendingAttachments(
           defaultValues.attachments.map((att) => ({ state: "EXISTING", data: att }))
