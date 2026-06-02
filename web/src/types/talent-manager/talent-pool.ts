@@ -11,6 +11,7 @@ export type TalentPoolItem = Pick<
   job_position: string | null
   mobility_status: string | null
   skills_count: number
+  unverified_skills_count: number
   is_onboarded: boolean
   created_at: ISODateTimeString | null
 }
