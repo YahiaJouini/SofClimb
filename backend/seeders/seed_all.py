@@ -1,16 +1,17 @@
 """
-SOFCLIMB HIGH-FIDELITY SEEDER
+SOFCLIMB CORE DATABASE SEEDER
 ═══════════════════════════════
-Produces a realistic demo environment with:
-  • 6 users (1 Admin, 1 Talent Manager, 3 Collaborators, 1 Pending Onboard)
-  • 11 skills across 4 categories
-  • 3 active projects with mixed role states (headcount-aware 1:N)
-  • 3 active assignments:
-      - Karim  20h on DataPipe (pipeline_role, headcount=1, FULFILLED)
-      - Youssef 20h on GreenConnect (k8s_role, headcount=2, 1/2 filled → OPEN)
-      - Ines   15h on GreenConnect (devops_role, headcount=1, FULFILLED)
-  • 2 applications (PENDING + UNDER_REVIEW) with audit trail
-  • 2 training catalog entries + 1 enrollment
+Seeds the development database with:
+  • 4 Departments & 12 Positions
+  • 20 Nested Technical Categories
+  • 1 Admin User
+  • 1 Talent Manager User
+  • ~130 Skills across all categories (created by Talent Manager)
+  • 2 Active Collaborators (Yahia, Anas)
+  • 1 Onboarding Collaborator (invited state)
+
+Execution order enforces FK dependency chain.
+All tables are truncated before seeding (dev-only, clean state).
 """
 
 import asyncio
@@ -25,99 +26,118 @@ if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
 from app.database.database import engine, SessionLocal  # noqa: E402
-from seeders.users import seed_users  # noqa: E402
+from seeders.departments import seed_departments_and_positions  # noqa: E402
+from seeders.categories import seed_categories  # noqa: E402
+from seeders.admin import seed_admin  # noqa: E402
+from seeders.talent_manager import seed_talent_manager  # noqa: E402
+from seeders.skills import seed_skills  # noqa: E402
+from seeders.collaborators import seed_active_collaborators  # noqa: E402
+from seeders.onboarding import seed_onboarding_collaborator  # noqa: E402
 
 
-async def clear_database(session):
-    print("Clearing database completely (TRUNCATE CASCADE)...")
-    tables = [
-        "project_application_history",
-        "project_applications",
-        "training_enrollments",
-        "attachments",
-        "work_experiences",
-        "educations",
-        "certifications",
-        "collaborator_skills",
-        "contact_information",
-        "collaborator_positions",
-        "collaborators",
-        "talent_managers",
-        "project_assignments",
-        "project_need_skills",
-        "project_roles",
-        "projects",
-        "training_catalog_skills",
-        "training_catalog",
-        "trainings",
-        "skills",
-        "categories",
-        "notifications",
-        "otps",
-        "users",
-        "departments",
-        "positions",
-    ]
-    # We use TRUNCATE CASCADE for a definitive wipe
-    truncate_query = f"TRUNCATE TABLE {', '.join(tables)} CASCADE;"
+TABLES_TO_TRUNCATE = [
+    "project_application_history",
+    "project_applications",
+    "training_enrollments",
+    "attachments",
+    "work_experiences",
+    "educations",
+    "certifications",
+    "collaborator_skills",
+    "contact_information",
+    "collaborator_positions",
+    "project_assignments",
+    "collaborators",
+    "talent_managers",
+    "project_need_skills",
+    "project_roles",
+    "projects",
+    "training_catalog_skills",
+    "training_catalog",
+    "trainings",
+    "skill_requests",
+    "skills",
+    "categories",
+    "notifications",
+    "otps",
+    "users",
+    "departments",
+    "positions",
+]
+
+
+async def clear_database(session) -> None:
+    """Truncate all tables with CASCADE for a clean dev state."""
+    print("[SEEDER] Truncating all tables (CASCADE)...")
+    truncate_query = f"TRUNCATE TABLE {', '.join(TABLES_TO_TRUNCATE)} CASCADE;"
     await session.execute(text(truncate_query))
     await session.commit()
-    print("Database cleared completely.")
+    print("[SEEDER] Database cleared.\n")
 
 
-async def seed_all():
+async def seed_all() -> None:
+    print()
     print("═══════════════════════════════════════════")
-    print("      SOFCLIMB HIGH-FIDELITY SEEDER")
+    print("       SOFCLIMB CORE DATABASE SEEDER")
     print("═══════════════════════════════════════════")
+    print()
 
     async with SessionLocal() as session:
         try:
-            # 1. Cleanup
+            # ── 0. Clean State ────────────────────────────────────────────
             await clear_database(session)
 
-            # 2. Users (Foundation for FKs in skills/projects)
-            await seed_users(session)
+            # ── 1. Departments & Positions (Independent) ──────────────────
+            print("[SEEDER] [1/7] Starting Departments & Positions seeding...")
+            dept_map, pos_map = await seed_departments_and_positions(session)
             await session.commit()
 
-            # # 3. Taxonomy
-            # skill_map = await seed_taxonomy(session)
-            # await session.commit()
-            #
-            # # 4. Profiles
-            # await seed_profiles(session, skill_map)
-            # await session.commit()
-            #
-            # # 5. Projects & Assignments
-            # k8s_role_id = await seed_projects(session, skill_map)
-            # await session.commit()
-            #
-            # # 6. Trainings & Bridge (Applications/Enrollments)
-            # await seed_trainings_and_bridge(session, skill_map, k8s_role_id)
-            # await session.commit()
+            # ── 2. Categories (Self-referencing tree) ─────────────────────
+            print("[SEEDER] [2/7] Starting Categories tree seeding...")
+            await seed_categories(session)
+            await session.commit()
 
-            print("\n═══════════════════════════════════════════")
-            print("      ALL SEEDERS COMPLETED SUCCESSFULLY")
-            print("═══════════════════════════════════════════")
+            # ── 3. Admin User ─────────────────────────────────────────────
+            print("[SEEDER] [3/7] Starting Admin user seeding...")
+            await seed_admin(session, dept_map, pos_map)
+            await session.commit()
+
+            # ── 4. Talent Manager User ────────────────────────────────────
+            print("[SEEDER] [4/7] Starting Talent Manager seeding...")
+            await seed_talent_manager(session, dept_map, pos_map)
+            await session.commit()
+
+            # ── 5. Skills (Depends on Categories + Talent Manager) ────────
+            print("[SEEDER] [5/7] Starting Skills seeding...")
+            skill_count = await seed_skills(session)
+            await session.commit()
+            print(f"[SEEDER] [5/7] SUCCESS: Created {skill_count} skills across all categories.")
+
+            # ── 6. Active Collaborators ───────────────────────────────────
+            print("[SEEDER] [6/7] Starting Active Collaborators seeding...")
+            await seed_active_collaborators(session, dept_map, pos_map)
+            await session.commit()
+
+            # ── 7. Onboarding Collaborator ────────────────────────────────
+            print("[SEEDER] [7/7] Starting Onboarding Collaborator seeding...")
+            await seed_onboarding_collaborator(session, dept_map, pos_map)
+            await session.commit()
+
+            # ── Done ──────────────────────────────────────────────────────
             print()
-            print("  Demo Capacity State:")
-            print("  ├─ Karim:   20h / 40h  (DataPipe ETL — Pipeline Engineer)")
-            print("  ├─ Youssef: 20h / 32h  (GreenConnect — K8s Architect, 1/2 slots)")
-            print("  ├─ Ines:    15h / 40h  (GreenConnect — DevOps Engineer)")
-            print("  │")
-            print("  1:N Showcase (headcount > 1):")
-            print("  ├─ GreenConnect K8s Architect:  headcount=2, 1/2 filled (OPEN)")
-            print("  └─ AIFlow MLOps Engineer:       headcount=2, 0/2 filled (OPEN)")
-            print("  │")
-            print("  Pipeline:")
-            print("  ├─ Karim → GreenConnect K8s role:   PENDING")
-            print("  └─ Ines  → AIFlow MLOps role:       UNDER_REVIEW")
+            print("═══════════════════════════════════════════")
+            print("[SEEDER] Database seeding completed successfully.")
+            print("═══════════════════════════════════════════")
             print()
 
         except Exception as e:
             await session.rollback()
-            print(f"\nFATAL ERROR DURING SEEDING: {e}")
+            print()
+            print("╔══════════════════════════════════════════╗")
+            print("║  FATAL ERROR DURING SEEDING             ║")
+            print("╚══════════════════════════════════════════╝")
+            print(f"  Error: {e}")
             import traceback
-
             traceback.print_exc()
             sys.exit(1)
         finally:

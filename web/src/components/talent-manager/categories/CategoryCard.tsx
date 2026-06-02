@@ -39,7 +39,7 @@ type CategoryCardProps = {
     slug: string
     parent_id: number | null
   }) => void
-  onDelete: (id: number) => void
+  onDelete: (category: { id: number; name: string; totalSubcategories: number; totalSkills: number }) => void
   onAddSubcategory: (parent: { id: number; name: string }) => void
   /** Depth level for visual nesting (0 = root) */
   depth?: number
@@ -54,6 +54,16 @@ const fmt = new Intl.DateTimeFormat("en-GB", {
   month: "short",
   year: "numeric",
 })
+
+// ─── Helper: count all descendants recursively ──────────────────────
+
+function countAllDescendants(node: TMCategoryTree): number {
+  let count = node.subcategories.length
+  for (const child of node.subcategories) {
+    count += countAllDescendants(child)
+  }
+  return count
+}
 
 // ─── Recursive Subcategory Node ─────────────────────────────────────
 
@@ -171,7 +181,12 @@ function SubcategoryNode({
             variant="ghost"
             size="icon"
             className="text-muted-foreground hover:text-destructive h-7 w-7"
-            onClick={() => onDelete(node.id)}
+            onClick={() => onDelete({
+              id: node.id,
+              name: node.name,
+              totalSubcategories: countAllDescendants(node),
+              totalSkills: node.total_skill_count,
+            })}
           >
             <Trash size="15" color="currentColor" />
           </Button>
@@ -332,7 +347,12 @@ export function CategoryCard({
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
-                onClick={() => onDelete(category.id)}
+                onClick={() => onDelete({
+                  id: category.id,
+                  name: category.name,
+                  totalSubcategories: countAllDescendants(category),
+                  totalSkills: category.total_skill_count,
+                })}
                 className="text-destructive focus:bg-destructive/10 focus:text-destructive flex cursor-pointer items-center gap-2.5 py-2"
               >
                 <Trash size="16" color="currentColor" />

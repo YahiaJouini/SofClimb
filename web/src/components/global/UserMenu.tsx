@@ -36,6 +36,12 @@ export function UserMenu() {
     }
   }
 
+  const handleProfile = () => {
+    if (user.system_role === "COLLABORATOR") {
+      navigate({ to: "/collaborator/profile" })
+    }
+  }
+
   return (
     <AnimatedDropdown
       className="w-60"
@@ -57,22 +63,27 @@ export function UserMenu() {
             <p className="text-sm font-semibold leading-tight text-foreground truncate">
               {user.first_name} {user.last_name}
             </p>
-            <p className="text-xs leading-none capitalize text-muted-foreground mt-1.5 truncate">
+            <p className="text-xs leading-none text-muted-foreground mt-1.5 truncate">
+              {user.email}
+            </p>
+            <p className="text-xs leading-none capitalize text-muted-foreground/70 mt-1 truncate">
               {formattedRole}
             </p>
           </div>
           
           <div className="p-1.5 flex flex-col gap-0.5">
-            <button
-              onClick={() => {
-                close()
-                // Navigate to profile
-              }}
-              className="flex w-full cursor-pointer items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-muted"
-            >
-              <UserIcon className="h-4 w-4 text-muted-foreground" />
-              <span>Profile</span>
-            </button>
+            {user.system_role === "COLLABORATOR" && (
+              <button
+                onClick={() => {
+                  close()
+                  handleProfile()
+                }}
+                className="flex w-full cursor-pointer items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-muted"
+              >
+                <UserIcon className="h-4 w-4 text-muted-foreground" />
+                <span>My Profile</span>
+              </button>
+            )}
             <button
               onClick={() => {
                 handleLogout()

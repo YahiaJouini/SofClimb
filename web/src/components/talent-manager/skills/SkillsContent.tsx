@@ -17,6 +17,8 @@ type Props = {
   onSearchChange: (search: string | null) => void
   onEdit: (skill: TMSkill) => void
   onDelete: (id: TMSkill["id"]) => void
+  onSelectionChange?: (selectedIds: number[]) => void
+  bulkActionSlot?: React.ReactNode
 }
 
 export function SkillsContent({
@@ -26,6 +28,8 @@ export function SkillsContent({
   onSearchChange,
   onEdit,
   onDelete,
+  onSelectionChange,
+  bulkActionSlot,
 }: Props) {
 
   const userRole = useAuthStore((s) => s.user?.system_role)
@@ -56,15 +60,19 @@ export function SkillsContent({
         pages={data?.pages ?? 0}
         onPageChange={onPageChange}
         onPageSizeChange={onPageSizeChange}
-        enableRowSelection={false}
+        enableRowSelection
+        onSelectionChange={onSelectionChange}
         initialColumnVisibility={{ updated_by: false }}
         isLoading={isFetching}
         toolbarSlot={
-          <SearchInput
-            value={params.search}
-            onSearchChange={onSearchChange}
-            placeholder="Search skills..."
-          />
+          <div className="flex w-full items-center gap-3">
+            <SearchInput
+              value={params.search}
+              onSearchChange={onSearchChange}
+              placeholder="Search skills..."
+            />
+            {bulkActionSlot}
+          </div>
         }
         emptyState={
           <div className="flex flex-1 flex-col items-center justify-center gap-3">

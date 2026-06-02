@@ -3,6 +3,7 @@ import {
   createSkill,
   updateSkill,
   deleteSkill,
+  bulkDeleteSkills,
   tmSkillKeys,
 } from "@/api/talent-manager/skill"
 import { categoryKeys } from "@/api/category"
@@ -38,6 +39,18 @@ export const useDeleteSkill = () => {
 
   return useMutation({
     mutationFn: (id: number) => deleteSkill(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: tmSkillKeys.all })
+      queryClient.invalidateQueries({ queryKey: categoryKeys.all })
+    },
+  })
+}
+
+export const useBulkDeleteSkills = () => {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: (skillIds: number[]) => bulkDeleteSkills(skillIds),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: tmSkillKeys.all })
       queryClient.invalidateQueries({ queryKey: categoryKeys.all })

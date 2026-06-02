@@ -74,7 +74,12 @@ export function CertificationDialog(
     )
     try {
       const uploadedAttachments = await processAttachments(pendingAttachments)
-      const payload = { ...cleanEmptyStrings(values), attachments: uploadedAttachments }
+      const cleaned = cleanEmptyStrings(values)
+      const payload = {
+        ...cleaned,
+        expiration_date: values.expiration_date || null,
+        attachments: uploadedAttachments,
+      }
 
       if (props.mode === "update") {
         await props.onUpdate(payload)
@@ -179,6 +184,7 @@ export function CertificationDialog(
                   onBlur={field.onBlur}
                   label="Expiration Date"
                   hasError={!!fieldState.error}
+                  clearable
                   disabledDates={(date) => {
                     const issue = form.getValues("issue_date")
                     return issue ? date < new Date(issue) : false

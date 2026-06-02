@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { DocumentText, Link21, Maximize4, ExportSquare } from "iconsax-react"
 import { MediaViewer } from "./MediaViewer"
+import { getFileUrl } from "@/lib/file-url"
 import type { AttachmentOut } from "@/types/attachment"
 
 type Props = {
@@ -49,7 +50,7 @@ export default function MediaAttachmentList({ attachments }: Props) {
                   type: kind,
                 })
               } else {
-                window.open(attachment.url, "_blank", "noopener noreferrer")
+                window.open(getFileUrl(attachment.url), "_blank", "noopener noreferrer")
               }
             }}
             className="group border-border bg-card hover:border-primary/50 hover:bg-secondary/40 relative flex h-14 w-60 flex-shrink-0 items-center gap-3 rounded-md border p-1.5 text-left transition-colors duration-200"
@@ -58,7 +59,7 @@ export default function MediaAttachmentList({ attachments }: Props) {
             <div className="bg-secondary text-muted-foreground group-hover:bg-background group-hover:text-primary relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded transition-colors">
               {kind === "image" ? (
                 <img
-                  src={attachment.url}
+                  src={getFileUrl(attachment.url)}
                   alt={label}
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
                   loading="lazy"
