@@ -33,7 +33,7 @@ type Props = {
     slug: string
     parent_id: number | null
   }) => void
-  onDelete: (id: number) => void
+  onDelete: (category: { id: number; name: string; totalSubcategories: number; totalSkills: number }) => void
   onAddSubcategory: (parent: { id: number; name: string }) => void
 }
 

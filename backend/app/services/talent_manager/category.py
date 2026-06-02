@@ -5,7 +5,7 @@ from typing import Any
 from fastapi import HTTPException, status
 from fastapi_pagination import Params
 from fastapi_pagination.ext.sqlalchemy import paginate
-from sqlalchemy import exists, func, select
+from sqlalchemy import delete, exists, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased, selectinload
 
@@ -364,11 +364,13 @@ class CategoryManagementService:
 
         return await self._get_full_category_out(category.id)
 
-    async def delete_category(self, category_id: int) -> None:
+    async def delete_category(self, category_id: int) -> dict[str, int]:
+        """Delete a category and cascade-delete all subcategories and their skills.
+
+        Returns counts of deleted subcategories and skills for API response context.
+        """
         result = await self.db.execute(
-            select(Category)
-            .where(Category.id == category_id)
-            .options(selectinload(Category.subcategories))
+            select(Category).where(Category.id == category_id)
         )
         category = result.scalar_one_or_none()
 
@@ -377,15 +379,39 @@ class CategoryManagementService:
                 status_code=status.HTTP_404_NOT_FOUND, detail="Category not found."
             )
 
-        # Guardrail: reject deleting a category that has subcategories
-        if category.subcategories:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Cannot delete a category containing subcategories. Remove all subcategories first.",
-            )
+        # Collect all descendant category IDs via recursive CTE
+        anchor = (
+            select(Category.id).where(Category.parent_id == category_id)
+        )
+        descendants_cte = anchor.cte(name="descendants", recursive=True)
+        recursive_part = select(Category.id).where(
+            Category.parent_id == descendants_cte.c.id
+        )
+        descendants_cte = descendants_cte.union_all(recursive_part)
 
-        await self.db.delete(category)
+        desc_result = await self.db.execute(select(descendants_cte.c.id))
+        descendant_ids = [row[0] for row in desc_result.all()]
+
+        # Count skills that will be cascade-deleted (in target + all descendants)
+        all_category_ids = [category_id] + descendant_ids
+        skill_count_result = await self.db.execute(
+            select(func.count(Skill.id)).where(
+                Skill.category_id.in_(all_category_ids)
+            )
+        )
+        deleted_skills = skill_count_result.scalar_one()
+
+        # Use raw DELETE to let the DB CASCADE handle all children/skills
+        # (ORM .delete() fails because relationships use lazy="raise")
+        await self.db.execute(
+            delete(Category).where(Category.id == category_id)
+        )
         await self.db.commit()
+
+        return {
+            "deleted_subcategories": len(descendant_ids),
+            "deleted_skills": deleted_skills,
+        }
 
     # ------------------------------------------------------------------
     # Private mappers and fetchers

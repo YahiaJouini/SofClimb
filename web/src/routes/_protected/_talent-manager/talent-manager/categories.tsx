@@ -32,6 +32,13 @@ type DialogState = {
   parentContext?: ParentContext
 }
 
+type PendingDelete = {
+  id: number
+  name: string
+  totalSubcategories: number
+  totalSkills: number
+} | null
+
 // ─── Page ───────────────────────────────────────────────────────────
 
 function CategoriesPage() {
@@ -39,7 +46,7 @@ function CategoriesPage() {
   const navigate = useNavigate()
 
   const [dialogState, setDialogState] = useState<DialogState>({ mode: null })
-  const [pendingDeleteId, setPendingDeleteId] = useState<number | null>(null)
+  const [pendingDelete, setPendingDelete] = useState<PendingDelete>(null)
 
   const { create, update, remove } = useCategoryMutations()
 
@@ -84,7 +91,7 @@ function CategoriesPage() {
             editTarget: category,
           })
         }
-        onDelete={(id) => setPendingDeleteId(id)}
+        onDelete={(category) => setPendingDelete(category)}
         onAddSubcategory={(parent) =>
           setDialogState({
             mode: "create",
@@ -133,14 +140,18 @@ function CategoriesPage() {
 
       {/* ── Delete Confirmation ────────────────────────────────── */}
       <ConfirmDialog
-        open={pendingDeleteId !== null}
-        onOpenChange={(open) => !open && setPendingDeleteId(null)}
+        open={pendingDelete !== null}
+        onOpenChange={(open) => !open && setPendingDelete(null)}
         resourceName="Category"
-        title="Delete category?"
-        description="This will permanently remove the category. If it contains subcategories, you must remove them first."
+        title={`Delete "${pendingDelete?.name}"?`}
+        description={
+          pendingDelete?.totalSubcategories
+            ? `This will permanently delete this category along with ${pendingDelete.totalSubcategories} subcategor${pendingDelete.totalSubcategories === 1 ? "y" : "ies"} and ${pendingDelete.totalSkills} skill${pendingDelete.totalSkills === 1 ? "" : "s"}.`
+            : `This will permanently delete this category and its ${pendingDelete?.totalSkills ?? 0} skill${(pendingDelete?.totalSkills ?? 0) === 1 ? "" : "s"}. This action cannot be undone.`
+        }
         confirmText="Delete"
         successMessage="Category deleted"
-        onConfirm={() => remove.mutateAsync(pendingDeleteId!)}
+        onConfirm={() => remove.mutateAsync(pendingDelete!.id)}
       />
     </div>
   )

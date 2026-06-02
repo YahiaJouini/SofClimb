@@ -66,5 +66,8 @@ async def delete_category(
     category_id: int,
     service: CategoryManagementService = Depends(get_category_service),
 ):
-    await service.delete_category(category_id)
-    return ResponseSchema[None](data=None, message="Category deleted successfully")
+    counts = await service.delete_category(category_id)
+    return ResponseSchema[None](
+        data=None,
+        message=f"Category deleted successfully (removed {counts['deleted_subcategories']} subcategories and {counts['deleted_skills']} skills)",
+    )
