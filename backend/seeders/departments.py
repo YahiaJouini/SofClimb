@@ -48,5 +48,5 @@ async def seed_departments_and_positions(session: AsyncSession) -> tuple[dict[st
 
     dept_count = len(dept_map)
     pos_count = len(pos_map)
-    print(f"[SEEDER] [1/6] SUCCESS: Created {dept_count} departments and {pos_count} positions.")
+    print(f"[SEEDER] [1/7] SUCCESS: Created {dept_count} departments and {pos_count} positions.")
     return dept_map, pos_map

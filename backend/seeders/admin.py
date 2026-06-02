@@ -21,4 +21,4 @@ async def seed_admin(session: AsyncSession, dept_map: dict[str, int], pos_map: d
     session.add(admin)
     await session.flush()
 
-    print("[SEEDER] [3/6] SUCCESS: Created 1 Admin user.")
+    print("[SEEDER] [3/7] SUCCESS: Created 1 Admin user.")

@@ -54,4 +54,4 @@ async def seed_active_collaborators(session: AsyncSession, dept_map: dict[str, i
 
     await session.flush()
 
-    print(f"[SEEDER] [5/6] SUCCESS: Created {len(collaborators)} active collaborators.")
+    print(f"[SEEDER] [6/7] SUCCESS: Created {len(collaborators)} active collaborators.")
