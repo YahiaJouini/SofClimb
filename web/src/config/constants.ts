@@ -22,6 +22,7 @@ export const STATUS_VARIANT: Record<
   DRAFT: "outline",
   ACTIVE: "default",
   COMPLETED: "secondary",
+  ARCHIVED: "secondary",
   CANCELLED: "destructive",
 }
 

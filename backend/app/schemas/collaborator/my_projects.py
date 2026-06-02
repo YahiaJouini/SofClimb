@@ -84,6 +84,8 @@ class MyProjectsResponse(BaseModel):
 
     assigned_projects: list[MyProjectOut]
     led_projects: list[LedProjectOut]
+    past_assigned_projects: list[MyProjectOut]
+    past_led_projects: list[LedProjectOut]
     total_allocated_hours: int
     weekly_capacity_hours: int
 

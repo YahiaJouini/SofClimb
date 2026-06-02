@@ -82,8 +82,12 @@ class TMProjectService(TMProjectBaseService):
         self,
         params: Params,
         search: str | None = None,
+        status_filter: ProjectStatus | None = None,
     ) -> PaginatedResponse[ProjectOut]:
-        base_filter = Project.status != ProjectStatus.ARCHIVED
+        if status_filter == ProjectStatus.ARCHIVED:
+            base_filter = Project.status == ProjectStatus.ARCHIVED
+        else:
+            base_filter = Project.status != ProjectStatus.ARCHIVED
 
         if search:
             pattern = f"%{search}%"
@@ -307,7 +311,66 @@ class TMProjectService(TMProjectBaseService):
                 reference_url=NotificationPaths.MY_PROJECTS,
             )
         await self.db.commit()
+    async def delete_project(self, project_id: uuid.UUID) -> None:
+        """Hard-delete a project and all related data (roles, applications, assignments)."""
+        from sqlalchemy import delete as sa_delete
 
+        project = await self._load_project_with_lead(project_id)
+        project_name = project.name
+
+        # Get all role IDs for this project
+        role_ids_stmt = select(ProjectRole.id).where(
+            ProjectRole.project_id == project_id
+        )
+        role_ids_result = await self.db.execute(role_ids_stmt)
+        role_ids = [row[0] for row in role_ids_result.all()]
+
+        if role_ids:
+            # Delete application history
+            app_ids_stmt = select(ProjectApplication.id).where(
+                ProjectApplication.project_role_id.in_(role_ids)
+            )
+            app_ids_result = await self.db.execute(app_ids_stmt)
+            app_ids = [row[0] for row in app_ids_result.all()]
+
+            if app_ids:
+                await self.db.execute(
+                    sa_delete(ProjectApplicationHistory).where(
+                        ProjectApplicationHistory.application_id.in_(app_ids)
+                    )
+                )
+
+            # Delete applications
+            await self.db.execute(
+                sa_delete(ProjectApplication).where(
+                    ProjectApplication.project_role_id.in_(role_ids)
+                )
+            )
+
+            # Delete assignments
+            await self.db.execute(
+                sa_delete(ProjectAssignment).where(
+                    ProjectAssignment.project_role_id.in_(role_ids)
+                )
+            )
+
+            # Delete role-skill associations
+            await self.db.execute(
+                sa_delete(ProjectNeedSkill).where(
+                    ProjectNeedSkill.project_role_id.in_(role_ids)
+                )
+            )
+
+            # Delete roles
+            await self.db.execute(
+                sa_delete(ProjectRole).where(
+                    ProjectRole.project_id == project_id
+                )
+            )
+
+        # Delete the project itself
+        await self.db.delete(project)
+        await self.db.commit()
     # --- Private Project Data Loaders ---
 
     async def _load_project_with_lead(self, project_id: uuid.UUID) -> Project:
