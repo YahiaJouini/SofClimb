@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { UserAvatar } from "@/components/global/UserAvatar"
 import { Button } from "@/components/ui/button"
-import { Edit2 } from "iconsax-react"
+import { Edit2, Briefcase, Building } from "iconsax-react"
 import ProfileSectionCard from "./ProfileSectionCard"
 import { EditProfileDialog } from "./EditProfileDialog"
 import { useUpdateUser } from "@/hooks/query/useUser"
@@ -38,9 +38,23 @@ export function ProfileCard({ collaborator }: ProfileCardProps) {
         <h3 className="text-xl font-bold tracking-tight">
           {collaborator.first_name} {collaborator.last_name}
         </h3>
-        <p className="text-muted-foreground text-sm font-medium capitalize tracking-wide">
-          {collaborator.system_role.toLowerCase()}
-        </p>
+        <div className="text-muted-foreground flex items-center justify-center gap-3 text-sm">
+          {collaborator.job_position_title && (
+            <span className="flex items-center gap-1">
+              <Briefcase size="14" variant="Bold" color="currentColor" />
+              {collaborator.job_position_title}
+            </span>
+          )}
+          {collaborator.job_position_title && collaborator.department_name && (
+            <span className="text-border">•</span>
+          )}
+          {collaborator.department_name && (
+            <span className="flex items-center gap-1">
+              <Building size="14" variant="Bold" color="currentColor" />
+              {collaborator.department_name}
+            </span>
+          )}
+        </div>
       </div>
 
       <EditProfileDialog

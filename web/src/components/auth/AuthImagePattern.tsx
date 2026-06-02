@@ -12,7 +12,7 @@ const AuthImagePattern = ({
           {[...Array(9)].map((_, i) => (
             <div
               key={i}
-              className={`bg-primary/20 aspect-square rounded-2xl ${
+              className={`bg-primary/40 aspect-square rounded-2xl ${
                 i % 2 === 0 ? "animate-pulse" : ""
               }`}
             />

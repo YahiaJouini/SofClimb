@@ -19,6 +19,8 @@ export type Collaborator = Pick<
   User,
   "id" | "email" | "first_name" | "last_name" | "system_role" | "image_url"
 > & {
+  job_position_title?: string | null
+  department_name?: string | null
   bio?: string
   years_of_experience?: number
   mobility_status?: MobilityStatus

@@ -29,7 +29,7 @@ function UnauthorizedPage() {
     <div className="flex min-h-screen w-full items-center justify-center bg-background p-4">
       <div className="flex max-w-md flex-col items-center text-center">
         <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-destructive/10 ring-8 ring-destructive/5">
-          <ShieldCross size="40" className="text-destructive" variant="Bulk" />
+          <ShieldCross size="60" className="text-destructive" variant="Bulk" color="currentColor"/>
         </div>
         
         <h1 className="mb-2 text-2xl font-bold tracking-tight text-foreground">
