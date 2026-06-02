@@ -1,0 +1,107 @@
+@startuml Sprint3_UseCases
+
+skinparam dpi 150
+skinparam defaultFontName "Helvetica"
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam roundCorner 6
+skinparam ArrowColor #333
+skinparam ArrowFontColor #333
+skinparam ActorBackgroundColor #fff5e6
+skinparam ActorBorderColor #d2541c
+skinparam UsecaseBackgroundColor #fdfbf7
+skinparam UsecaseBorderColor #555
+skinparam ClassBackgroundColor #f5f7fb
+skinparam ClassBorderColor #3344aa
+skinparam ParticipantBackgroundColor #fff5e6
+skinparam ParticipantBorderColor #d2541c
+skinparam DatabaseBackgroundColor #e6f0ff
+skinparam DatabaseBorderColor #3344aa
+skinparam ComponentBackgroundColor #fff5e6
+skinparam ComponentBorderColor #d2541c
+skinparam ActivityBackgroundColor #f5f7fb
+skinparam ActivityBorderColor #3344aa
+skinparam ActivityDiamondBackgroundColor #fff5e6
+skinparam ActivityDiamondBorderColor #d2541c
+skinparam NoteBackgroundColor #fffaf0
+skinparam NoteBorderColor #d2541c
+skinparam StateBackgroundColor #fdfbf7
+skinparam StateBorderColor #d2541c
+skinparam PackageBackgroundColor #fafafa
+skinparam PackageBorderColor #888
+
+left to right direction
+title Diagramme de cas d'utilisation — Sprint 3
+
+' ═══════════════════════════════════════════════════════
+' ACTEURS
+' ═══════════════════════════════════════════════════════
+actor "Collaborateur" as Collab
+actor "Talent Manager" as TM
+
+' ═══════════════════════════════════════════════════════
+' CAS D'UTILISATION
+' ═══════════════════════════════════════════════════════
+rectangle "SofClimb — Sprint 3" {
+
+    ' ── Colonne 1 : Gouvernance Taxonomie (TM) ────────
+    usecase "Gérer les catégories\nde compétences (CRUD)" as UC1
+    usecase "Gérer les compétences\n(CRUD)" as UC2
+    usecase "Générer des compétences\npar IA" as UC3
+
+    ' ── Colonne 2 : Portefeuille Collaborateur ────────
+    usecase "Parcourir le catalogue\nde compétences" as UC4
+    usecase "Ajouter des compétences\nau profil" as UC5
+    usecase "Mettre à jour le\nniveau de maîtrise" as UC6
+    usecase "Retirer des compétences\ndu profil" as UC7
+
+    ' ── Colonne 3 : Demandes de Compétences ───────────
+    usecase "Soumettre une demande\nde compétence" as UC8
+    usecase "Annuler une demande\nde compétence" as UC9
+    usecase "Approuver ou rejeter\nles demandes" as UC10
+
+    ' ── Colonne 4 : Vérification ──────────────────────
+    usecase "Vérifier une compétence\nd'un collaborateur" as UC11
+
+    ' ── Colonne 5 : Tableau de Bord ───────────────────
+    usecase "Consulter le tableau\nde bord collaborateur" as UC12
+
+    ' ── Colonne 6 : Système IA ────────────────────────
+    usecase "Générer un lot de\ncompétences pour une catégorie" as UC13
+
+}
+
+actor "Système IA" as AI
+
+' ═══════════════════════════════════════════════════════
+' ASSOCIATIONS — Talent Manager (Gouvernance)
+' ═══════════════════════════════════════════════════════
+TM --> UC1
+TM --> UC2
+TM --> UC3
+TM --> UC10
+TM --> UC11
+
+' ═══════════════════════════════════════════════════════
+' ASSOCIATIONS — Collaborateur (Portefeuille)
+' ═══════════════════════════════════════════════════════
+Collab --> UC4
+Collab --> UC5
+Collab --> UC6
+Collab --> UC7
+Collab --> UC8
+Collab --> UC9
+Collab --> UC12
+
+' ═══════════════════════════════════════════════════════
+' ASSOCIATIONS — Système IA
+' ═══════════════════════════════════════════════════════
+UC13 <-- AI
+
+' ═══════════════════════════════════════════════════════
+' RELATIONS ENTRE CAS (UML 2.5)
+' ═══════════════════════════════════════════════════════
+UC3 ..> UC13 : <<include>>
+
+
+@enduml

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.5.8)  2 JUN 2026 15:59
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.5.8)  2 JUN 2026 23:36
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1537,167 +1537,173 @@ Underfull \hbox (badness 10000) in alignment at lines 204--390
 [] [] []
  []
 
-[26] [27] [28] [29] [30]
-Underfull \hbox (badness 10000) in alignment at lines 480--485
+[26] [27] [28] [29]
+<figures/gantt-sprints.png, id=1068, 6424.0pt x 1104.125pt>
+File: figures/gantt-sprints.png Graphic file (type png)
+<use figures/gantt-sprints.png>
+Package pdftex.def Info: figures/gantt-sprints.png  used on input line 433.
+(pdftex.def)             Requested size: 455.24411pt x 78.24011pt.
+ [30 <./figures/gantt-sprints.png>]
+Underfull \hbox (badness 10000) in alignment at lines 477--482
 [] []
  []
 
 
-Underfull \hbox (badness 10000) in alignment at lines 485--487
+Underfull \hbox (badness 10000) in alignment at lines 482--484
 [] []
  []
 
 
-Underfull \hbox (badness 10000) in alignment at lines 487--489
+Underfull \hbox (badness 10000) in alignment at lines 484--486
 [] []
  []
 
 
-Underfull \hbox (badness 10000) in alignment at lines 489--491
+Underfull \hbox (badness 10000) in alignment at lines 486--488
 [] []
  []
 
-<figures/technologies/react.png, id=1074, 160.6pt x 160.6pt>
+<figures/technologies/react.png, id=1083, 160.6pt x 160.6pt>
 File: figures/technologies/react.png Graphic file (type png)
 <use figures/technologies/react.png>
-Package pdftex.def Info: figures/technologies/react.png  used on input line 496
+Package pdftex.def Info: figures/technologies/react.png  used on input line 493
 .
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/typescript.png, id=1076, 160.6pt x 160.6pt>
+<figures/technologies/typescript.png, id=1084, 160.6pt x 160.6pt>
 File: figures/technologies/typescript.png Graphic file (type png)
 <use figures/technologies/typescript.png>
 Package pdftex.def Info: figures/technologies/typescript.png  used on input lin
-e 506.
+e 503.
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/vitejs.png, id=1077, 160.6pt x 160.6pt>
+<figures/technologies/vitejs.png, id=1085, 160.6pt x 160.6pt>
 File: figures/technologies/vitejs.png Graphic file (type png)
 <use figures/technologies/vitejs.png>
 Package pdftex.def Info: figures/technologies/vitejs.png  used on input line 51
-6.
+3.
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/tanstack.png, id=1078, 160.6pt x 160.6pt>
+<figures/technologies/tanstack.png, id=1086, 160.6pt x 160.6pt>
 File: figures/technologies/tanstack.png Graphic file (type png)
 <use figures/technologies/tanstack.png>
 Package pdftex.def Info: figures/technologies/tanstack.png  used on input line 
-526.
+523.
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/tailwindcss.png, id=1079, 160.6pt x 160.6pt>
+<figures/technologies/tailwindcss.png, id=1087, 160.6pt x 160.6pt>
 File: figures/technologies/tailwindcss.png Graphic file (type png)
 <use figures/technologies/tailwindcss.png>
 Package pdftex.def Info: figures/technologies/tailwindcss.png  used on input li
-ne 536.
+ne 533.
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/shadcn.png, id=1080, 160.6pt x 160.6pt>
+<figures/technologies/shadcn.png, id=1088, 160.6pt x 160.6pt>
 File: figures/technologies/shadcn.png Graphic file (type png)
 <use figures/technologies/shadcn.png>
 Package pdftex.def Info: figures/technologies/shadcn.png  used on input line 54
-6.
+3.
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/zustand.png, id=1081, 256.96pt x 256.96pt>
+<figures/technologies/zustand.png, id=1089, 256.96pt x 256.96pt>
 File: figures/technologies/zustand.png Graphic file (type png)
 <use figures/technologies/zustand.png>
 Package pdftex.def Info: figures/technologies/zustand.png  used on input line 5
-56.
+53.
 (pdftex.def)             Requested size: 56.9055pt x 56.90385pt.
-<figures/technologies/zod.png, id=1082, 96.36pt x 96.36pt>
+<figures/technologies/zod.png, id=1090, 96.36pt x 96.36pt>
 File: figures/technologies/zod.png Graphic file (type png)
 <use figures/technologies/zod.png>
-Package pdftex.def Info: figures/technologies/zod.png  used on input line 566.
+Package pdftex.def Info: figures/technologies/zod.png  used on input line 563.
 (pdftex.def)             Requested size: 56.9055pt x 56.90482pt.
-<figures/technologies/python.png, id=1083, 160.6pt x 160.6pt>
+<figures/technologies/python.png, id=1091, 160.6pt x 160.6pt>
 File: figures/technologies/python.png Graphic file (type png)
 <use figures/technologies/python.png>
-Package pdftex.def Info: figures/technologies/python.png  used on input line 58
-0.
+Package pdftex.def Info: figures/technologies/python.png  used on input line 57
+7.
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/fastapi.png, id=1084, 160.6pt x 160.6pt>
+<figures/technologies/fastapi.png, id=1092, 160.6pt x 160.6pt>
 File: figures/technologies/fastapi.png Graphic file (type png)
 <use figures/technologies/fastapi.png>
 Package pdftex.def Info: figures/technologies/fastapi.png  used on input line 5
-90.
+87.
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/sqlalchemy.png, id=1085, 301.125pt x 63.23625pt>
+<figures/technologies/sqlalchemy.png, id=1093, 301.125pt x 63.23625pt>
 File: figures/technologies/sqlalchemy.png Graphic file (type png)
 <use figures/technologies/sqlalchemy.png>
 Package pdftex.def Info: figures/technologies/sqlalchemy.png  used on input lin
-e 600.
+e 597.
 (pdftex.def)             Requested size: 56.9055pt x 11.94939pt.
-<figures/technologies/pydantic.png, id=1086, 160.6pt x 160.6pt>
+<figures/technologies/pydantic.png, id=1094, 160.6pt x 160.6pt>
 File: figures/technologies/pydantic.png Graphic file (type png)
 <use figures/technologies/pydantic.png>
 Package pdftex.def Info: figures/technologies/pydantic.png  used on input line 
-610.
+607.
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/pydantic_ai.png, id=1087, 160.6pt x 160.6pt>
+<figures/technologies/pydantic_ai.png, id=1095, 160.6pt x 160.6pt>
 File: figures/technologies/pydantic_ai.png Graphic file (type png)
 <use figures/technologies/pydantic_ai.png>
 Package pdftex.def Info: figures/technologies/pydantic_ai.png  used on input li
-ne 624.
+ne 621.
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/groq.png, id=1088, 421.575pt x 421.575pt>
+<figures/technologies/groq.png, id=1096, 421.575pt x 421.575pt>
 File: figures/technologies/groq.png Graphic file (type png)
 <use figures/technologies/groq.png>
-Package pdftex.def Info: figures/technologies/groq.png  used on input line 634.
+Package pdftex.def Info: figures/technologies/groq.png  used on input line 631.
 
 (pdftex.def)             Requested size: 56.9055pt x 56.90373pt.
-<figures/technologies/openrouter.png, id=1089, 642.4pt x 642.4pt>
+<figures/technologies/openrouter.png, id=1097, 642.4pt x 642.4pt>
 File: figures/technologies/openrouter.png Graphic file (type png)
 <use figures/technologies/openrouter.png>
 Package pdftex.def Info: figures/technologies/openrouter.png  used on input lin
-e 644.
+e 641.
 (pdftex.def)             Requested size: 56.9055pt x 56.90189pt.
-<figures/technologies/postgresql.png, id=1090, 160.6pt x 160.6pt>
+<figures/technologies/postgresql.png, id=1098, 160.6pt x 160.6pt>
 File: figures/technologies/postgresql.png Graphic file (type png)
 <use figures/technologies/postgresql.png>
 Package pdftex.def Info: figures/technologies/postgresql.png  used on input lin
-e 658.
+e 655.
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/docker.png, id=1091, 160.6pt x 160.6pt>
+<figures/technologies/docker.png, id=1099, 160.6pt x 160.6pt>
 File: figures/technologies/docker.png Graphic file (type png)
 <use figures/technologies/docker.png>
-Package pdftex.def Info: figures/technologies/docker.png  used on input line 67
-2.
+Package pdftex.def Info: figures/technologies/docker.png  used on input line 66
+9.
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/bun.png, id=1092, 513.92pt x 513.92pt>
+<figures/technologies/bun.png, id=1100, 513.92pt x 513.92pt>
 File: figures/technologies/bun.png Graphic file (type png)
 <use figures/technologies/bun.png>
-Package pdftex.def Info: figures/technologies/bun.png  used on input line 686.
+Package pdftex.def Info: figures/technologies/bun.png  used on input line 683.
 (pdftex.def)             Requested size: 56.9055pt x 56.89993pt.
-<figures/technologies/git.png, id=1093, 160.6pt x 160.6pt>
+<figures/technologies/git.png, id=1101, 160.6pt x 160.6pt>
 File: figures/technologies/git.png Graphic file (type png)
 <use figures/technologies/git.png>
-Package pdftex.def Info: figures/technologies/git.png  used on input line 696.
+Package pdftex.def Info: figures/technologies/git.png  used on input line 693.
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/ruff.png, id=1094, 160.6pt x 160.6pt>
+<figures/technologies/ruff.png, id=1102, 160.6pt x 160.6pt>
 File: figures/technologies/ruff.png Graphic file (type png)
 <use figures/technologies/ruff.png>
-Package pdftex.def Info: figures/technologies/ruff.png  used on input line 706.
+Package pdftex.def Info: figures/technologies/ruff.png  used on input line 703.
 
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
 
-Overfull \hbox (455.24411pt too wide) detected at line 713
+Overfull \hbox (455.24411pt too wide) detected at line 710
 []
  []
 
 
-Underfull \hbox (badness 10000) in alignment at lines 491--715
+Underfull \hbox (badness 10000) in alignment at lines 488--712
 [] []
  []
 
 [31 <./figures/technologies/react.png> <./figures/technologies/typescript.png> 
-<./figures/technologies/vitejs.png>] [32 <./figures/technologies/tanstack.png> 
-<./figures/technologies/tailwindcss.png> <./figures/technologies/shadcn.png (PN
-G copy)> <./figures/technologies/zustand.png> <./figures/technologies/zod.png> 
-<./figures/technologies/python.png>] [33 <./figures/technologies/fastapi.png> <
-./figures/technologies/sqlalchemy.png> <./figures/technologies/pydantic.png> <.
-/figures/technologies/pydantic_ai.png> <./figures/technologies/groq.png (PNG co
-py)> <./figures/technologies/openrouter.png>] [34 <./figures/technologies/postg
-resql.png> <./figures/technologies/docker.png> <./figures/technologies/bun.png>
- <./figures/technologies/git.png> <./figures/technologies/ruff.png (PNG copy)>]
-[35]
+<./figures/technologies/vitejs.png> <./figures/technologies/tanstack.png>]
+[32 <./figures/technologies/tailwindcss.png> <./figures/technologies/shadcn.png
+ (PNG copy)> <./figures/technologies/zustand.png> <./figures/technologies/zod.p
+ng> <./figures/technologies/python.png> <./figures/technologies/fastapi.png>]
+[33 <./figures/technologies/sqlalchemy.png> <./figures/technologies/pydantic.pn
+g> <./figures/technologies/pydantic_ai.png> <./figures/technologies/groq.png (P
+NG copy)> <./figures/technologies/openrouter.png> <./figures/technologies/postg
+resql.png>] [34 <./figures/technologies/docker.png> <./figures/technologies/bun
+.png> <./figures/technologies/git.png> <./figures/technologies/ruff.png (PNG co
+py)>]
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 777.
-) [36] [37]
+nput line 774.
+ [35]) [36]
 \openout2 = `chapters/chapter4.aux'.
 
  (./chapters/chapter4.tex
@@ -1972,36 +1978,36 @@ Overfull \hbox (4.63036pt too wide) in alignment at lines 52--146
 [] [] [] []
  []
 
-[38
+[37
 
 
 
 
-] [39] [40] [41]
-<figures/uc-diagram-sprint1.png, id=1179, 2627.8175pt x 1758.57pt>
+] [38] [39] [40]
+<figures/uc-diagram-sprint1.png, id=1177, 2627.8175pt x 1758.57pt>
 File: figures/uc-diagram-sprint1.png Graphic file (type png)
 <use figures/uc-diagram-sprint1.png>
 Package pdftex.def Info: figures/uc-diagram-sprint1.png  used on input line 160
 .
 (pdftex.def)             Requested size: 455.24411pt x 304.64166pt.
-<figures/seq-diagram-sprint1.png, id=1180, 4300.065pt x 8222.72pt>
+<figures/seq-diagram-sprint1.png, id=1178, 4300.065pt x 8222.72pt>
 File: figures/seq-diagram-sprint1.png Graphic file (type png)
 <use figures/seq-diagram-sprint1.png>
 Package pdftex.def Info: figures/seq-diagram-sprint1.png  used on input line 17
 1.
 (pdftex.def)             Requested size: 386.96027pt x 739.88742pt.
- [42 <./figures/uc-diagram-sprint1.png>]
+ [41 <./figures/uc-diagram-sprint1.png>]
 Overfull \vbox (58.70433pt too high) has occurred while \output is active []
 
 
-[43 <./figures/seq-diagram-sprint1.png>]
-<figures/class-diagram-sprint1.png, id=1191, 8222.72pt x 5178.34625pt>
+[42 <./figures/seq-diagram-sprint1.png>]
+<figures/class-diagram-sprint1.png, id=1189, 8222.72pt x 5178.34625pt>
 File: figures/class-diagram-sprint1.png Graphic file (type png)
 <use figures/class-diagram-sprint1.png>
 Package pdftex.def Info: figures/class-diagram-sprint1.png  used on input line 
 183.
 (pdftex.def)             Requested size: 8222.70007pt x 5178.3337pt.
- [44 <./figures/class-diagram-sprint1.png>] [45] [46] [47] [48] [49] [50]) [51]
+ [43 <./figures/class-diagram-sprint1.png>] [44] [45] [46] [47] [48] [49]) [50]
 \openout2 = `chapters/chapter5.aux'.
 
  (./chapters/chapter5.tex
@@ -2017,7 +2023,7 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <7> on input line 2.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <5> on input line 2.
-) [52
+) [51
 
 
 
@@ -2188,30 +2194,30 @@ Overfull \hbox (4.63036pt too wide) in alignment at lines 53--154
 [] [] [] []
  []
 
-[53] [54] [55]
-<figures/uc-diagram-sprint2.png, id=1284, 1552.80125pt x 1604.99625pt>
+[52] [53] [54]
+<figures/uc-diagram-sprint2.png, id=1282, 1552.80125pt x 1604.99625pt>
 File: figures/uc-diagram-sprint2.png Graphic file (type png)
 <use figures/uc-diagram-sprint2.png>
 Package pdftex.def Info: figures/uc-diagram-sprint2.png  used on input line 165
 .
 (pdftex.def)             Requested size: 455.24411pt x 470.53096pt.
- [56]
-<figures/seq-diagram-sprint2.png, id=1289, 6966.025pt x 7477.9375pt>
+ [55]
+<figures/seq-diagram-sprint2.png, id=1287, 6966.025pt x 7477.9375pt>
 File: figures/seq-diagram-sprint2.png Graphic file (type png)
 <use figures/seq-diagram-sprint2.png>
 Package pdftex.def Info: figures/seq-diagram-sprint2.png  used on input line 17
 8.
 (pdftex.def)             Requested size: 455.24411pt x 488.59329pt.
- [57 <./figures/uc-diagram-sprint2.png>]
-<figures/class-diagram-sprint2.png, id=1297, 8222.72pt x 4526.9125pt>
+ [56 <./figures/uc-diagram-sprint2.png>]
+<figures/class-diagram-sprint2.png, id=1293, 8222.72pt x 4526.9125pt>
 File: figures/class-diagram-sprint2.png Graphic file (type png)
 <use figures/class-diagram-sprint2.png>
 Package pdftex.def Info: figures/class-diagram-sprint2.png  used on input line 
 187.
 (pdftex.def)             Requested size: 455.24411pt x 250.60422pt.
- [58 <./figures/seq-diagram-sprint2.png>] [59 <./figures/class-diagram-sprint2.
-png>] [60] [61]
-[62] [63] [64]) [65]
+ [57 <./figures/seq-diagram-sprint2.png>] [58 <./figures/class-diagram-sprint2.
+png>] [59] [60]
+[61] [62] [63]) [64]
 \openout2 = `chapters/chapter6.aux'.
 
  (./chapters/chapter6.tex
@@ -2220,7 +2226,7 @@ Chapitre 6.
 
 \openout3 = `main.mtc'.
 
-(./main.mtc6) [66
+(./main.mtc6) [65
 
 
 
@@ -2448,6 +2454,15 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-0.1595pt}.
 
+[66]
+
+Package fancyhdr Warning: \headheight is too small (14.0pt): 
+(fancyhdr)                Make it at least 14.1595pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.1595pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-0.1595pt}.
+
 [67]
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
@@ -2467,16 +2482,7 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.1595pt}.
 
 [69]
-
-Package fancyhdr Warning: \headheight is too small (14.0pt): 
-(fancyhdr)                Make it at least 14.1595pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.1595pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-0.1595pt}.
-
-[70]
-<figures/uc-diagram-sprint3.png, id=1384, 1335.99126pt x 1583.9175pt>
+<figures/uc-diagram-sprint3.png, id=1382, 1335.99126pt x 1583.9175pt>
 File: figures/uc-diagram-sprint3.png Graphic file (type png)
 <use figures/uc-diagram-sprint3.png>
 Package pdftex.def Info: figures/uc-diagram-sprint3.png  used on input line 174
@@ -2491,8 +2497,8 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-0.1595pt}.
 
-[71]
-<figures/seq-diagram-sprint3.png, id=1389, 7697.75874pt x 8222.72pt>
+[70]
+<figures/seq-diagram-sprint3.png, id=1387, 7697.75874pt x 8222.72pt>
 File: figures/seq-diagram-sprint3.png Graphic file (type png)
 <use figures/seq-diagram-sprint3.png>
 Package pdftex.def Info: figures/seq-diagram-sprint3.png  used on input line 18
@@ -2507,8 +2513,8 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-0.1595pt}.
 
-[72 <./figures/uc-diagram-sprint3.png>]
-<figures/class-diagram-sprint3.png, id=1396, 4143.48pt x 8221.71625pt>
+[71 <./figures/uc-diagram-sprint3.png>]
+<figures/class-diagram-sprint3.png, id=1393, 4143.48pt x 8221.71625pt>
 File: figures/class-diagram-sprint3.png Graphic file (type png)
 <use figures/class-diagram-sprint3.png>
 Package pdftex.def Info: figures/class-diagram-sprint3.png  used on input line 
@@ -2523,7 +2529,7 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-0.1595pt}.
 
-[73 <./figures/seq-diagram-sprint3.png>]
+[72 <./figures/seq-diagram-sprint3.png>]
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 14.1595pt, for example:
@@ -2532,7 +2538,16 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-0.1595pt}.
 
-[74 <./figures/class-diagram-sprint3.png>]
+[73 <./figures/class-diagram-sprint3.png>]
+
+Package fancyhdr Warning: \headheight is too small (14.0pt): 
+(fancyhdr)                Make it at least 14.1595pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.1595pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-0.1595pt}.
+
+[74]
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 14.1595pt, for example:
@@ -2559,7 +2574,7 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-0.1595pt}.
 
-[77]
+[77] (/usr/share/texmf/tex/latex/lm/ts1lmr.fd)
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 14.1595pt, for example:
@@ -2568,7 +2583,7 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-0.1595pt}.
 
-[78] (/usr/share/texmf/tex/latex/lm/ts1lmr.fd)
+[78])
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 14.1595pt, for example:
@@ -2577,16 +2592,7 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-0.1595pt}.
 
-[79])
-
-Package fancyhdr Warning: \headheight is too small (14.0pt): 
-(fancyhdr)                Make it at least 14.1595pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.1595pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-0.1595pt}.
-
-[80]
+[79]
 \openout2 = `chapters/chapter7.aux'.
 
  (./chapters/chapter7.tex
@@ -2640,18 +2646,13 @@ Underfull \hbox (badness 10000) in paragraph at lines 59--60
  []
 
 
-Underfull \hbox (badness 8132) in paragraph at lines 59--60
-\T1/lmr/m/n/12 (+20) dates), la mo-di-fi-ca-tion et
+Underfull \hbox (badness 5008) in paragraph at lines 59--60
+\T1/lmr/m/n/12 (+20) dates, chef de pro-jet), la
  []
 
 
-Underfull \hbox (badness 2158) in paragraph at lines 59--60
-\T1/lmr/m/n/12 (+20) l'ar-chi-vage. L'ar-chi-vage met
- []
-
-
-Underfull \hbox (badness 3826) in paragraph at lines 59--60
-\T1/lmr/m/n/12 (+20) est pa-gi-née avec re-cherche
+Underfull \hbox (badness 10000) in paragraph at lines 59--60
+\T1/lmr/m/n/12 (+20) mo-di-fi-ca-tion et l'ar-chi-vage.
  []
 
 
@@ -2711,13 +2712,38 @@ Overfull \vbox (26.26097pt too high) detected at line 101
  []
 
 
-Underfull \hbox (badness 1163) in paragraph at lines 107--108
-\T1/lmr/m/n/12 (+20) tions du pro-jet et liste les
+Underfull \hbox (badness 6001) in paragraph at lines 107--108
+[]|\T1/lmr/m/n/12 (+20) La page af-fiche les in-for-
  []
 
 
-Underfull \hbox (badness 2302) in paragraph at lines 107--108
-\T1/lmr/m/n/12 (+20) montre les com-pé-tences re-
+Underfull \hbox (badness 2698) in paragraph at lines 107--108
+\T1/lmr/m/n/12 (+20) ma-tions du pro-jet et liste
+ []
+
+
+Underfull \hbox (badness 1163) in paragraph at lines 107--108
+\T1/lmr/m/n/12 (+20) les rôles en cartes. Chaque
+ []
+
+
+Underfull \hbox (badness 2443) in paragraph at lines 107--108
+\T1/lmr/m/n/12 (+20) re-quises avec in-di-ca-teur vi-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 107--108
+\T1/lmr/m/n/12 (+20) suel (vert=correspondance
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 107--108
+\OMS/lmsy/m/n/12 ^^U$\T1/lmr/m/n/12 (+20) 50%, gris=correspondance
+ []
+
+
+Underfull \hbox (badness 2158) in paragraph at lines 107--108
+\T1/lmr/m/n/12 (+20) <50%). Un pour-cen-tage de
  []
 
 
@@ -2822,6 +2848,11 @@ Underfull \hbox (badness 5231) in paragraph at lines 202--203
  []
 
 
+Underfull \hbox (badness 1308) in paragraph at lines 206--207
+[]|\T1/lmr/m/n/12 (+20) La page af-fiche un ta-bleau
+ []
+
+
 Overfull \vbox (28.59428pt too high) detected at line 211
  []
 
@@ -2841,13 +2872,13 @@ Underfull \hbox (badness 1132) in paragraph at lines 216--217
  []
 
 
-Underfull \hbox (badness 1048) in paragraph at lines 217--218
-\T1/lmr/m/n/12 (+20) jauge cir-cu-laire de ca-pa-cité,
+Underfull \hbox (badness 1521) in paragraph at lines 217--218
+\T1/lmr/m/n/12 (+20) jauge cir-cu-laire de ca-pa-cité
  []
 
 
-Underfull \hbox (badness 1189) in paragraph at lines 217--218
-\T1/lmr/m/n/12 (+20) par sta-tut, en-ton-noir vi-suel
+Underfull \hbox (badness 10000) in paragraph at lines 217--218
+\T1/lmr/m/n/12 (+20) (Pro-gress-Ring), dis-tri-bu-tion
  []
 
 
@@ -2855,22 +2886,38 @@ Overfull \hbox (4.63036pt too wide) in alignment at lines 54--221
 [] [] [] []
  []
 
-[81
+[80
 
 
 
 
-] [82] [83] [84] [85] [86] [87]
-Overfull \hbox (7.61662pt too wide) in paragraph at lines 292--293
- [][] 
- []
+] [81] [82] [83] [84] [85] [86]
+<figures/uc-diagram-sprint4.png, id=1480, 1356.06625pt x 1984.41376pt>
+File: figures/uc-diagram-sprint4.png Graphic file (type png)
+<use figures/uc-diagram-sprint4.png>
+Package pdftex.def Info: figures/uc-diagram-sprint4.png  used on input line 232
+.
+(pdftex.def)             Requested size: 455.24411pt x 666.18317pt.
+ [87]
+Overfull \vbox (26.33801pt too high) has occurred while \output is active []
 
-[88]
-Overfull \hbox (14.09529pt too wide) in paragraph at lines 345--346
- [][] 
- []
 
-[89] [90] [91] [92] [93] [94] [95] [96]) [97]
+[88 <./figures/uc-diagram-sprint4.png>]
+<figures/seq-diagram-sprint4.png, id=1491, 7153.72626pt x 8222.72pt>
+File: figures/seq-diagram-sprint4.png Graphic file (type png)
+<use figures/seq-diagram-sprint4.png>
+Package pdftex.def Info: figures/seq-diagram-sprint4.png  used on input line 24
+1.
+(pdftex.def)             Requested size: 455.24411pt x 523.20341pt.
+<figures/class-diagram-sprint4.png, id=1492, 5680.22125pt x 8222.72pt>
+File: figures/class-diagram-sprint4.png Graphic file (type png)
+<use figures/class-diagram-sprint4.png>
+Package pdftex.def Info: figures/class-diagram-sprint4.png  used on input line 
+250.
+(pdftex.def)             Requested size: 386.96027pt x 560.09114pt.
+ [89 <./figures/seq-diagram-sprint4.png>] [90 <./figures/class-diagram-sprint4.
+png>] [91] [92] [93] [94] [95] [96])
+[97]
 \openout2 = `chapters/chapter8.aux'.
 
  (./chapters/chapter8.tex
@@ -3132,38 +3179,39 @@ Package minitoc(hints) Warning: W0024
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 20672FAFDFE2429E02EB3DA0F5407902;25347.
+(rerunfilecheck)             Checksum: 7C1AD17F2F82044F2CB3A3853244C9BA;25088.
  ) 
 Here is how much of TeX's memory you used:
- 35478 strings out of 480145
- 659384 string characters out of 5893301
- 1077560 words of memory out of 5000000
- 51732 multiletter control sequences out of 15000+600000
- 566117 words of font info for 236 fonts, out of 8000000 for 9000
+ 35432 strings out of 480145
+ 659133 string characters out of 5893301
+ 1075522 words of memory out of 5000000
+ 51680 multiletter control sequences out of 15000+600000
+ 566214 words of font info for 237 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  84i,16n,80p,1001b,1205s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}{/usr/share/texmf/fonts/enc/d
-vips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/shar
-e/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/enc/dvips/lm/l
-m-mathex.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}</usr/share/texmf/f
-onts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.
-pfb></usr/share/texmf/fonts/type1/public/lm/lmbx6.pfb></usr/share/texmf/fonts/t
-ype1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></
-usr/share/texmf/fonts/type1/public/lm/lmmi12.pfb></usr/share/texmf/fonts/type1/
-public/lm/lmmi6.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb></usr/sha
-re/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/l
-m/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr17.pfb></usr/share/texmf
-/fonts/type1/public/lm/lmr6.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pf
-b></usr/share/texmf/fonts/type1/public/lm/lmri12.pfb></usr/share/texmf/fonts/ty
-pe1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy6.pfb></us
-r/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/pub
-lic/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt12.pfb></usr/shar
-e/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on main.pdf (128 pages, 6139390 bytes).
+vips/lm/lm-ec.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/shar
+e/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/l
+m-rm.enc}</usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/f
+onts/type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx6.p
+fb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/t
+ype1/public/lm/lmmi12.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb></u
+sr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/pu
+blic/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr17.pfb></usr/share
+/texmf/fonts/type1/public/lm/lmr6.pfb></usr/share/texmf/fonts/type1/public/lm/l
+mr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmri12.pfb></usr/share/texmf/fo
+nts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy6.pf
+b></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/ty
+pe1/public/lm/lmtt12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsf
+onts/symbols/msam10.pfb>
+Output written on main.pdf (128 pages, 8525168 bytes).
 PDF statistics:
- 1949 PDF objects out of 2073 (max. 8388607)
- 1701 compressed objects within 18 object streams
+ 1937 PDF objects out of 2073 (max. 8388607)
+ 1689 compressed objects within 17 object streams
  503 named destinations out of 1000 (max. 500000)
- 57558 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 57578 words of extra memory for PDF output out of 61914 (max. 10000000)
 
