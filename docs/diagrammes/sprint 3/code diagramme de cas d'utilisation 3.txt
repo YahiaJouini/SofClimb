@@ -1,4 +1,4 @@
-@startuml Sprint2_UseCases
+@startuml Sprint3_UseCases
 
 skinparam dpi 150
 skinparam defaultFontName "Helvetica"
@@ -31,7 +31,7 @@ skinparam PackageBackgroundColor #fafafa
 skinparam PackageBorderColor #888
 
 left to right direction
-title Diagramme de cas d'utilisation — Sprint 2
+title Diagramme de cas d'utilisation — Sprint 3
 
 ' ═══════════════════════════════════════════════════════
 ' ACTEURS
@@ -39,82 +39,69 @@ title Diagramme de cas d'utilisation — Sprint 2
 actor "Collaborateur" as Collab
 actor "Talent Manager" as TM
 
-' Alignement vertical des acteurs
-
-
 ' ═══════════════════════════════════════════════════════
 ' CAS D'UTILISATION
 ' ═══════════════════════════════════════════════════════
-rectangle "SofClimb — Sprint 2" {
+rectangle "SofClimb — Sprint 3" {
 
-    ' ── Colonne 1 : Gestion du Profil ─────────────────
-    usecase "Modifier la biographie\net le statut de mobilité" as UC1
-    usecase "Gérer les informations\nde contact" as UC2
-    usecase "Télécharger un\ndocument CV" as UC3
-    usecase "Supprimer le\ndocument CV" as UC4
+    ' ── Colonne 1 : Gouvernance Taxonomie (TM) ────────
+    usecase "Gérer les catégories\nde compétences (CRUD)" as UC1
+    usecase "Gérer les compétences\n(CRUD)" as UC2
+    usecase "Générer des compétences\npar IA" as UC3
 
-    ' ── Colonne 2 : Sections de Carrière (CRUD) ───────
-    usecase "Gérer les formations\nacadémiques (CRUD)" as UC5
-    usecase "Gérer les expériences\nprofessionnelles (CRUD)" as UC6
-    usecase "Gérer les\ncertifications (CRUD)" as UC7
-    usecase "Gérer les formations\nsuivies (CRUD)" as UC8
-    usecase "Gérer les pièces\njointes" as UC9
+    ' ── Colonne 2 : Portefeuille Collaborateur ────────
+    usecase "Parcourir le catalogue\nde compétences" as UC4
+    usecase "Ajouter des compétences\nau profil" as UC5
+    usecase "Mettre à jour le\nniveau de maîtrise" as UC6
+    usecase "Retirer des compétences\ndu profil" as UC7
 
-    ' ── Colonne 3 : Mise à jour IA du Profil ──────────
-    usecase "Télécharger un nouveau CV\npour mise à jour IA" as UC10
-    usecase "Sélectionner les sections\nà mettre à jour" as UC11
-    usecase "Réviser les données\nextraites par l'IA" as UC12
-    usecase "Finaliser la mise\nà jour du profil" as UC13
+    ' ── Colonne 3 : Demandes de Compétences ───────────
+    usecase "Soumettre une demande\nde compétence" as UC8
+    usecase "Annuler une demande\nde compétence" as UC9
+    usecase "Approuver ou rejeter\nles demandes" as UC10
 
-    ' ── Colonne 4 : Profil Public ─────────────────────
-    usecase "Consulter le profil\npublic d'un collaborateur" as UC14
-    usecase "Consulter l'aperçu\nrapide d'un profil" as UC15
+    ' ── Colonne 4 : Vérification ──────────────────────
+    usecase "Vérifier une compétence\nd'un collaborateur" as UC11
 
-    ' ── Colonne 5 : Système IA ────────────────────────
-    usecase "Extraire les données du CV\n(parsing par sections)" as UC16
+    ' ── Colonne 5 : Tableau de Bord ───────────────────
+    usecase "Consulter le tableau\nde bord collaborateur" as UC12
 
-    ' ── Layout ────────────────────────────────────────
+    ' ── Colonne 6 : Système IA ────────────────────────
+    usecase "Générer un lot de\ncompétences pour une catégorie" as UC13
 
 }
 
 actor "Système IA" as AI
 
 ' ═══════════════════════════════════════════════════════
-' ASSOCIATIONS — Collaborateur (Profil)
+' ASSOCIATIONS — Talent Manager (Gouvernance)
 ' ═══════════════════════════════════════════════════════
-Collab --> UC1
-Collab --> UC2
-Collab --> UC3
+TM --> UC1
+TM --> UC2
+TM --> UC3
+TM --> UC10
+TM --> UC11
+
+' ═══════════════════════════════════════════════════════
+' ASSOCIATIONS — Collaborateur (Portefeuille)
+' ═══════════════════════════════════════════════════════
 Collab --> UC4
 Collab --> UC5
 Collab --> UC6
 Collab --> UC7
 Collab --> UC8
-Collab --> UC10
-Collab --> UC14
-
-' ═══════════════════════════════════════════════════════
-' ASSOCIATIONS — Talent Manager (Profil Public)
-' ═══════════════════════════════════════════════════════
-TM --> UC14
-TM --> UC15
+Collab --> UC9
+Collab --> UC12
 
 ' ═══════════════════════════════════════════════════════
 ' ASSOCIATIONS — Système IA
 ' ═══════════════════════════════════════════════════════
-UC16 <-- AI
+UC13 <-- AI
 
 ' ═══════════════════════════════════════════════════════
 ' RELATIONS ENTRE CAS (UML 2.5)
 ' ═══════════════════════════════════════════════════════
-UC10 ..> UC16 : <<include>>
-UC10 ..> UC11 : <<include>>
-UC10 ..> UC12 : <<include>>
-UC12 ..> UC13 : <<include>>
-UC5 <.. UC9 : <<extend>>
-UC6 <.. UC9 : <<extend>>
-UC7 <.. UC9 : <<extend>>
-UC15 <.. UC14 : <<extend>>
+UC3 ..> UC13 : <<include>>
 
 
 @enduml

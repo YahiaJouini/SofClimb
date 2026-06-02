@@ -251,9 +251,9 @@ gère exclusivement cette structure via une interface dédiée.
 
 \subsubsection{Interface de gestion des catégories}
 
-L'interface présente un tableau paginé des catégories avec~:
+L'interface présente une liste paginée de cartes de catégories avec~:
 \begin{itemize}
-  \item Nom de la catégorie et description
+  \item Nom de la catégorie
   \item Nombre de compétences associées (badge compteur)
   \item Actions~: éditer, supprimer (avec confirmation de cascade)
   \item Bouton « + Nouvelle catégorie » ouvrant une modale
@@ -270,14 +270,18 @@ L'interface présente un tableau paginé des catégories avec~:
 
 \subsubsection{Gestion des compétences}
 
-En cliquant sur une catégorie, le Talent Manager accède à la liste de ses
-compétences. Il peut~:
+Le Talent Manager accède à une page dédiée aux compétences avec une barre
+latérale de catégories en drill-down. En sélectionnant une catégorie, la
+liste des compétences associées est affichée. Il peut~:
 \begin{itemize}
-  \item Ajouter manuellement une compétence (nom + description)
+  \item Ajouter manuellement une compétence (nom + slug auto-généré)
   \item Modifier ou supprimer une compétence existante
-  \item \textbf{Générer par IA~:} un bouton « Générer par IA » invoque le LLM
-        DeepSeek qui propose N compétences pertinentes pour la catégorie donnée.
-        Le TM peut accepter ou rejeter chaque proposition.
+  \item Supprimer en masse via sélection multiple (checkboxes)
+  \item \textbf{Générer par IA~:} un bouton \guillemotleft~Générer par IA~\guillemotright
+        invoque le LLM DeepSeek qui propose N compétences pertinentes pour la
+        catégorie donnée. Les suggestions apparaissent dans un tableau
+        intermédiaire où le TM peut renommer ou supprimer des lignes avant de
+        confirmer l'ajout en masse.
 \end{itemize}
 
 \begin{figure}[H]
@@ -308,20 +312,23 @@ permettant~:
 \begin{itemize}
   \item \textbf{Recherche et filtrage~:} barre de recherche avec filtres par
         catégorie et par niveau de maîtrise
-  \item \textbf{Ajout~:} sélection d'une compétence du catalogue avec
-        définition du niveau (Débutant, Intermédiaire, Avancé, Expert)
-  \item \textbf{Modification~:} changement du niveau de maîtrise via un
-        sélecteur
-  \item \textbf{Retrait~:} suppression d'une compétence du portefeuille
-        (avec confirmation)
+  \item \textbf{Ajout~:} sélection de compétences du catalogue via la grille
+        de navigation avec barre latérale en drill-down
+  \item \textbf{Définition du niveau~:} un tiroir (drawer) s'ouvre depuis le
+        bas avec une liste de boutons représentant les 5 niveaux, chacun avec
+        une icône distincte
+  \item \textbf{Retrait~:} suppression d'une ou plusieurs compétences du
+        portefeuille (avec dialogue de confirmation affichant le nombre)
 \end{itemize}
 
-Les niveaux de maîtrise sont représentés visuellement par des badges colorés~:
+Les niveaux de maîtrise (1-5) sont représentés visuellement par des badges
+colorés~:
 \begin{itemize}
-  \item \textbf{Débutant}~: gris
-  \item \textbf{Intermédiaire}~: bleu
-  \item \textbf{Avancé}~: orange
-  \item \textbf{Expert}~: vert
+  \item \textbf{Beginner (1)}~: gris
+  \item \textbf{Elementary (2)}~: bleu
+  \item \textbf{Intermediate (3)}~: vert émeraude
+  \item \textbf{Advanced (4)}~: orange
+  \item \textbf{Expert (5)}~: violet
 \end{itemize}
 
 \begin{figure}[H]
@@ -340,14 +347,14 @@ Lorsqu'un collaborateur possède une compétence absente du catalogue canonique,
 il peut soumettre une \textbf{demande d'ajout}. Le flux est le suivant~:
 
 \begin{enumerate}
-  \item Le collaborateur soumet une demande (nom de compétence + justification)
+  \item Le collaborateur soumet une demande (nom de compétence uniquement)
   \item La demande est enregistrée avec le statut \texttt{PENDING}
-  \item Le Talent Manager est notifié via WebSocket
   \item Le TM examine la demande et peut~:
     \begin{itemize}
-      \item \textbf{Approuver}~: la compétence est créée dans le catalogue et
-            automatiquement ajoutée au portefeuille du demandeur
-      \item \textbf{Rejeter}~: la demande est clôturée avec un motif
+      \item \textbf{Approuver}~: le TM assigne une catégorie et confirme le
+            nom. La compétence est créée dans le catalogue et automatiquement
+            ajoutée au portefeuille du demandeur
+      \item \textbf{Rejeter}~: la demande est clôturée (refus en masse possible)
     \end{itemize}
   \item Le collaborateur est notifié du résultat
 \end{enumerate}
@@ -369,19 +376,22 @@ Le tableau de bord offre une vue synthétique et actionnable du profil~:
 \begin{itemize}
   \item \textbf{Score de complétion~:} jauge circulaire indiquant le
         pourcentage de remplissage du profil (pondéré par section)
-  \item \textbf{Distribution des compétences~:} graphique radar montrant la
-        répartition par catégorie et niveau
-  \item \textbf{Activité récente~:} timeline des dernières actions
-        (ajout de compétences, modifications du profil, formations complétées)
-  \item \textbf{Statistiques clés~:} nombre total de compétences,
-        certifications actives, années d'expérience cumulées
+  \item \textbf{Distribution des compétences~:} graphique à barres
+        horizontales montrant l'écart entre le niveau actuel et les exigences
+        du poste par catégorie
+  \item \textbf{Statistiques clés~:} nombre total de compétences, nombre de
+        candidatures (total + en attente), formations disponibles
+  \item \textbf{Affectation courante~:} carte du projet actif
+  \item \textbf{Candidatures~:} résumé des candidatures avec statuts
+  \item \textbf{Recommandations de formations~:} suggestions de formations
+        pertinentes
 \end{itemize}
 
 \begin{figure}[H]
   \centering
   \fbox{\parbox{0.85\textwidth}{\centering\vspace{2.5cm}
     \textit{[INSÉRER CAPTURE D'ÉCRAN : Tableau de bord collaborateur
-    avec jauge, radar et timeline]}
+    avec jauge de complétion et graphique d'écart de compétences]}
   \vspace{2.5cm}}}
   \caption{Tableau de bord d'aperçu du collaborateur}
   \label{fig:screen-dashboard-collab}
