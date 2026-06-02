@@ -5,10 +5,8 @@ import {
   TaskSquare,
   Briefcase,
   BookSaved,
-  Setting2,
   People,
   HierarchySquare2,
-  CpuCharge,
   DirectInbox,
   ShieldTick,
   FolderCross,
@@ -20,113 +18,99 @@ import {
 import type { IconProps } from "iconsax-react"
 
 export type SidebarSection =
-  | "Workspace"
-  | "Identity"
-  | "Mobility"
+  | "Dashboard"
+  | "Profile & Skills"
+  | "Projects"
   | "Growth"
-  | "People"
+  | "Staffing"
   | "Taxonomy"
-  | "System"
+  | "Training"
+  | "Administration"
 
 export type SidebarLink = {
   label: string
   href: any // LinkProps["to"]
   icon: React.ComponentType<IconProps>
   section: SidebarSection
-  disabled?: boolean
 }
 
 export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
   COLLABORATOR: [
+    // Dashboard
     {
       label: "Overview",
       href: "/collaborator/overview",
       icon: Chart21,
-      section: "Workspace",
+      section: "Dashboard",
     },
-    {
-      label: "My Projects",
-      href: "/collaborator/my-projects",
-      icon: Briefcase,
-      section: "Workspace",
-    },
+    // Profile & Skills
     {
       label: "My Profile",
       href: "/collaborator/profile",
       icon: ProfileCircle,
-      section: "Identity",
+      section: "Profile & Skills",
     },
     {
       label: "Skill Matrix",
       href: "/collaborator/skills",
       icon: TaskSquare,
-      section: "Identity",
+      section: "Profile & Skills",
+    },
+    // Projects
+    {
+      label: "My Projects",
+      href: "/collaborator/my-projects",
+      icon: Briefcase,
+      section: "Projects",
     },
     {
       label: "Published Projects",
       href: "/collaborator/projects",
       icon: Global,
-      section: "Mobility",
+      section: "Projects",
     },
     {
       label: "My Applications",
       href: "/collaborator/projects/applications",
       icon: DirectInbox,
-      section: "Mobility",
+      section: "Projects",
     },
+    // Growth
     {
       label: "Training Catalog",
       href: "/collaborator/training-catalog",
       icon: BookSaved,
       section: "Growth",
     },
-    {
-      label: "AI Insights",
-      href: "/under-construction",
-      icon: CpuCharge,
-      section: "Growth",
-      disabled: true,
-    },
-    {
-      label: "Settings",
-      href: "/under-construction",
-      icon: Setting2,
-      section: "System",
-      disabled: true,
-    },
   ],
   TALENT_MANAGER: [
+    // Dashboard
     {
       label: "Overview",
       href: "/talent-manager/overview",
       icon: Chart21,
-      section: "Workspace",
+      section: "Dashboard",
     },
+    // Staffing
     {
       label: "Talent Pool",
       href: "/talent-manager/users",
       icon: People,
-      section: "People",
+      section: "Staffing",
     },
     {
       label: "Project Missions",
       href: "/talent-manager/projects",
       icon: FolderCross,
-      section: "People",
+      section: "Staffing",
     },
     {
-      label: "Application Funnel",
+      label: "Applications",
       href: "/talent-manager/applications",
       icon: DirectInbox,
-      section: "People",
+      section: "Staffing",
     },
-    {
-      label: "AI Matching",
-      href: "/under-construction",
-      icon: CpuCharge,
-      section: "People",
-      disabled: true,
-    },
+    // Taxonomy
     {
       label: "Categories",
       href: "/talent-manager/categories",
@@ -140,62 +124,51 @@ export const DASHBOARD_LINKS: Record<SystemRole, SidebarLink[]> = {
       section: "Taxonomy",
     },
     {
-      label: "Skill requests",
+      label: "Skill Requests",
       href: "/talent-manager/skill-requests",
       icon: MessageQuestion,
       section: "Taxonomy",
     },
+    // Training
     {
-      label: "Training Registry",
+      label: "Training Catalog",
       href: "/talent-manager/training-catalog",
       icon: BookSaved,
-      section: "Taxonomy",
+      section: "Training",
     },
     {
       label: "Verify Completions",
       href: "/talent-manager/trainings/verification",
       icon: ShieldTick,
-      section: "Taxonomy",
-    },
-    {
-      label: "Settings",
-      href: "/under-construction",
-      icon: Setting2,
-      section: "System",
-      disabled: true,
+      section: "Training",
     },
   ],
   ADMIN: [
+    // Dashboard
     {
       label: "Dashboard",
       href: "/admin",
       icon: Chart21,
-      section: "Workspace",
+      section: "Dashboard",
     },
+    // Administration
     {
       label: "User Management",
       href: "/admin/users",
       icon: People,
-      section: "System",
+      section: "Administration",
     },
     {
       label: "Departments",
       href: "/admin/departments",
       icon: Building3,
-      section: "System",
+      section: "Administration",
     },
     {
       label: "Job Positions",
       href: "/admin/positions",
       icon: Briefcase,
-      section: "System",
-    },
-    {
-      label: "Settings",
-      href: "/under-construction",
-      icon: Setting2,
-      section: "System",
-      disabled: true,
+      section: "Administration",
     },
   ],
 }

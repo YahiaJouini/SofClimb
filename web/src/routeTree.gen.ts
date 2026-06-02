@@ -14,7 +14,6 @@ import { Route as ProtectedRouteImport } from './routes/_protected'
 import { Route as OnboardingRouteImport } from './routes/_onboarding'
 import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ProtectedUnderConstructionRouteImport } from './routes/_protected/under-construction'
 import { Route as ProtectedNotificationsRouteImport } from './routes/_protected/notifications'
 import { Route as ProtectedTalentManagerRouteImport } from './routes/_protected/_talent-manager'
 import { Route as ProtectedCollaboratorRouteImport } from './routes/_protected/_collaborator'
@@ -68,12 +67,6 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProtectedUnderConstructionRoute =
-  ProtectedUnderConstructionRouteImport.update({
-    id: '/under-construction',
-    path: '/under-construction',
-    getParentRoute: () => ProtectedRoute,
-  } as any)
 const ProtectedNotificationsRoute = ProtectedNotificationsRouteImport.update({
   id: '/notifications',
   path: '/notifications',
@@ -254,7 +247,6 @@ export interface FileRoutesByFullPath {
   '/sign-in': typeof AuthSignInRoute
   '/onboarding': typeof OnboardingOnboardingRoute
   '/notifications': typeof ProtectedNotificationsRoute
-  '/under-construction': typeof ProtectedUnderConstructionRoute
   '/admin/departments': typeof ProtectedAdminAdminDepartmentsRoute
   '/admin/positions': typeof ProtectedAdminAdminPositionsRoute
   '/admin/users': typeof ProtectedAdminAdminUsersRoute
@@ -286,7 +278,6 @@ export interface FileRoutesByTo {
   '/sign-in': typeof AuthSignInRoute
   '/onboarding': typeof OnboardingOnboardingRoute
   '/notifications': typeof ProtectedNotificationsRoute
-  '/under-construction': typeof ProtectedUnderConstructionRoute
   '/admin/departments': typeof ProtectedAdminAdminDepartmentsRoute
   '/admin/positions': typeof ProtectedAdminAdminPositionsRoute
   '/admin/users': typeof ProtectedAdminAdminUsersRoute
@@ -325,7 +316,6 @@ export interface FileRoutesById {
   '/_protected/_collaborator': typeof ProtectedCollaboratorRouteWithChildren
   '/_protected/_talent-manager': typeof ProtectedTalentManagerRouteWithChildren
   '/_protected/notifications': typeof ProtectedNotificationsRoute
-  '/_protected/under-construction': typeof ProtectedUnderConstructionRoute
   '/_protected/_admin/admin/departments': typeof ProtectedAdminAdminDepartmentsRoute
   '/_protected/_admin/admin/positions': typeof ProtectedAdminAdminPositionsRoute
   '/_protected/_admin/admin/users': typeof ProtectedAdminAdminUsersRoute
@@ -359,7 +349,6 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/onboarding'
     | '/notifications'
-    | '/under-construction'
     | '/admin/departments'
     | '/admin/positions'
     | '/admin/users'
@@ -391,7 +380,6 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/onboarding'
     | '/notifications'
-    | '/under-construction'
     | '/admin/departments'
     | '/admin/positions'
     | '/admin/users'
@@ -429,7 +417,6 @@ export interface FileRouteTypes {
     | '/_protected/_collaborator'
     | '/_protected/_talent-manager'
     | '/_protected/notifications'
-    | '/_protected/under-construction'
     | '/_protected/_admin/admin/departments'
     | '/_protected/_admin/admin/positions'
     | '/_protected/_admin/admin/users'
@@ -500,13 +487,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/_protected/under-construction': {
-      id: '/_protected/under-construction'
-      path: '/under-construction'
-      fullPath: '/under-construction'
-      preLoaderRoute: typeof ProtectedUnderConstructionRouteImport
-      parentRoute: typeof ProtectedRoute
     }
     '/_protected/notifications': {
       id: '/_protected/notifications'
@@ -873,7 +853,6 @@ interface ProtectedRouteChildren {
   ProtectedCollaboratorRoute: typeof ProtectedCollaboratorRouteWithChildren
   ProtectedTalentManagerRoute: typeof ProtectedTalentManagerRouteWithChildren
   ProtectedNotificationsRoute: typeof ProtectedNotificationsRoute
-  ProtectedUnderConstructionRoute: typeof ProtectedUnderConstructionRoute
 }
 
 const ProtectedRouteChildren: ProtectedRouteChildren = {
@@ -881,7 +860,6 @@ const ProtectedRouteChildren: ProtectedRouteChildren = {
   ProtectedCollaboratorRoute: ProtectedCollaboratorRouteWithChildren,
   ProtectedTalentManagerRoute: ProtectedTalentManagerRouteWithChildren,
   ProtectedNotificationsRoute: ProtectedNotificationsRoute,
-  ProtectedUnderConstructionRoute: ProtectedUnderConstructionRoute,
 }
 
 const ProtectedRouteWithChildren = ProtectedRoute._addFileChildren(
