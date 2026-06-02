@@ -1,18 +1,18 @@
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {7.1}Backlog du Sprint}{\reset@font\mtcSfont 80}{section.7.1}}
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {7.2}Conception}{\reset@font\mtcSfont 86}{section.7.2}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.2.1}Diagramme de cas d'utilisation}{\reset@font\mtcSSfont 87}{subsection.7.2.1}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.2.2}Diagramme de séquence~: Cycle de vie d'une candidature}{\reset@font\mtcSSfont 88}{subsection.7.2.2}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.2.3}Diagramme de classes~: Marketplace}{\reset@font\mtcSSfont 89}{subsection.7.2.3}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.2.4}Algorithme de ranking IA}{\reset@font\mtcSSfont 89}{subsection.7.2.4}}
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {7.3}Réalisation}{\reset@font\mtcSfont 89}{section.7.3}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.3.1}Endpoints implémentés}{\reset@font\mtcSSfont 90}{subsection.7.3.1}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.3.2}Gestion des projets par le Talent Manager}{\reset@font\mtcSSfont 90}{subsection.7.3.2}}
-{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Création et configuration}{\reset@font\mtcSSSfont 90}{subsubsection*.90}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.3.3}Marketplace (vue collaborateur)}{\reset@font\mtcSSfont 91}{subsection.7.3.3}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.3.4}Gestion des candidatures et staffing}{\reset@font\mtcSSfont 92}{subsection.7.3.4}}
-{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Vue des candidatures (TM)}{\reset@font\mtcSSSfont 92}{subsubsection*.94}}
-{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Assignment direct}{\reset@font\mtcSSSfont 92}{subsubsection*.95}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.3.5}Funnel de staffing}{\reset@font\mtcSSfont 93}{subsection.7.3.5}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.3.6}Dashboard Talent Manager}{\reset@font\mtcSSfont 93}{subsection.7.3.6}}
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {7.4}Tests}{\reset@font\mtcSfont 94}{section.7.4}}
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {7.5}Rétrospective}{\reset@font\mtcSfont 95}{section.7.5}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {7.1}Backlog du Sprint}{\reset@font\mtcSfont 82}{section.7.1}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {7.2}Conception}{\reset@font\mtcSfont 88}{section.7.2}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.2.1}Diagramme de cas d'utilisation}{\reset@font\mtcSSfont 89}{subsection.7.2.1}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.2.2}Diagramme de séquence~: Cycle de vie d'une candidature}{\reset@font\mtcSSfont 90}{subsection.7.2.2}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.2.3}Diagramme de classes~: Marketplace}{\reset@font\mtcSSfont 91}{subsection.7.2.3}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.2.4}Algorithme de ranking IA}{\reset@font\mtcSSfont 91}{subsection.7.2.4}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {7.3}Réalisation}{\reset@font\mtcSfont 91}{section.7.3}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.3.1}Endpoints implémentés}{\reset@font\mtcSSfont 92}{subsection.7.3.1}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.3.2}Gestion des projets par le Talent Manager}{\reset@font\mtcSSfont 92}{subsection.7.3.2}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Création et configuration}{\reset@font\mtcSSSfont 92}{subsubsection*.90}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.3.3}Marketplace (vue collaborateur)}{\reset@font\mtcSSfont 93}{subsection.7.3.3}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.3.4}Gestion des candidatures et staffing}{\reset@font\mtcSSfont 94}{subsection.7.3.4}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Vue des candidatures (TM)}{\reset@font\mtcSSSfont 94}{subsubsection*.94}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Assignment direct}{\reset@font\mtcSSSfont 94}{subsubsection*.95}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.3.5}Funnel de staffing}{\reset@font\mtcSSfont 95}{subsection.7.3.5}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.3.6}Dashboard Talent Manager}{\reset@font\mtcSSfont 95}{subsection.7.3.6}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {7.4}Tests}{\reset@font\mtcSfont 96}{section.7.4}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {7.5}Rétrospective}{\reset@font\mtcSfont 97}{section.7.5}}

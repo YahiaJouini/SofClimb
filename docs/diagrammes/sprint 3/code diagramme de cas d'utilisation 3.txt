@@ -1,0 +1,120 @@
+@startuml Sprint2_UseCases
+
+skinparam dpi 150
+skinparam defaultFontName "Helvetica"
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam roundCorner 6
+skinparam ArrowColor #333
+skinparam ArrowFontColor #333
+skinparam ActorBackgroundColor #fff5e6
+skinparam ActorBorderColor #d2541c
+skinparam UsecaseBackgroundColor #fdfbf7
+skinparam UsecaseBorderColor #555
+skinparam ClassBackgroundColor #f5f7fb
+skinparam ClassBorderColor #3344aa
+skinparam ParticipantBackgroundColor #fff5e6
+skinparam ParticipantBorderColor #d2541c
+skinparam DatabaseBackgroundColor #e6f0ff
+skinparam DatabaseBorderColor #3344aa
+skinparam ComponentBackgroundColor #fff5e6
+skinparam ComponentBorderColor #d2541c
+skinparam ActivityBackgroundColor #f5f7fb
+skinparam ActivityBorderColor #3344aa
+skinparam ActivityDiamondBackgroundColor #fff5e6
+skinparam ActivityDiamondBorderColor #d2541c
+skinparam NoteBackgroundColor #fffaf0
+skinparam NoteBorderColor #d2541c
+skinparam StateBackgroundColor #fdfbf7
+skinparam StateBorderColor #d2541c
+skinparam PackageBackgroundColor #fafafa
+skinparam PackageBorderColor #888
+
+left to right direction
+title Diagramme de cas d'utilisation — Sprint 2
+
+' ═══════════════════════════════════════════════════════
+' ACTEURS
+' ═══════════════════════════════════════════════════════
+actor "Collaborateur" as Collab
+actor "Talent Manager" as TM
+
+' Alignement vertical des acteurs
+
+
+' ═══════════════════════════════════════════════════════
+' CAS D'UTILISATION
+' ═══════════════════════════════════════════════════════
+rectangle "SofClimb — Sprint 2" {
+
+    ' ── Colonne 1 : Gestion du Profil ─────────────────
+    usecase "Modifier la biographie\net le statut de mobilité" as UC1
+    usecase "Gérer les informations\nde contact" as UC2
+    usecase "Télécharger un\ndocument CV" as UC3
+    usecase "Supprimer le\ndocument CV" as UC4
+
+    ' ── Colonne 2 : Sections de Carrière (CRUD) ───────
+    usecase "Gérer les formations\nacadémiques (CRUD)" as UC5
+    usecase "Gérer les expériences\nprofessionnelles (CRUD)" as UC6
+    usecase "Gérer les\ncertifications (CRUD)" as UC7
+    usecase "Gérer les formations\nsuivies (CRUD)" as UC8
+    usecase "Gérer les pièces\njointes" as UC9
+
+    ' ── Colonne 3 : Mise à jour IA du Profil ──────────
+    usecase "Télécharger un nouveau CV\npour mise à jour IA" as UC10
+    usecase "Sélectionner les sections\nà mettre à jour" as UC11
+    usecase "Réviser les données\nextraites par l'IA" as UC12
+    usecase "Finaliser la mise\nà jour du profil" as UC13
+
+    ' ── Colonne 4 : Profil Public ─────────────────────
+    usecase "Consulter le profil\npublic d'un collaborateur" as UC14
+    usecase "Consulter l'aperçu\nrapide d'un profil" as UC15
+
+    ' ── Colonne 5 : Système IA ────────────────────────
+    usecase "Extraire les données du CV\n(parsing par sections)" as UC16
+
+    ' ── Layout ────────────────────────────────────────
+
+}
+
+actor "Système IA" as AI
+
+' ═══════════════════════════════════════════════════════
+' ASSOCIATIONS — Collaborateur (Profil)
+' ═══════════════════════════════════════════════════════
+Collab --> UC1
+Collab --> UC2
+Collab --> UC3
+Collab --> UC4
+Collab --> UC5
+Collab --> UC6
+Collab --> UC7
+Collab --> UC8
+Collab --> UC10
+Collab --> UC14
+
+' ═══════════════════════════════════════════════════════
+' ASSOCIATIONS — Talent Manager (Profil Public)
+' ═══════════════════════════════════════════════════════
+TM --> UC14
+TM --> UC15
+
+' ═══════════════════════════════════════════════════════
+' ASSOCIATIONS — Système IA
+' ═══════════════════════════════════════════════════════
+UC16 <-- AI
+
+' ═══════════════════════════════════════════════════════
+' RELATIONS ENTRE CAS (UML 2.5)
+' ═══════════════════════════════════════════════════════
+UC10 ..> UC16 : <<include>>
+UC10 ..> UC11 : <<include>>
+UC10 ..> UC12 : <<include>>
+UC12 ..> UC13 : <<include>>
+UC5 <.. UC9 : <<extend>>
+UC6 <.. UC9 : <<extend>>
+UC7 <.. UC9 : <<extend>>
+UC15 <.. UC14 : <<extend>>
+
+
+@enduml
