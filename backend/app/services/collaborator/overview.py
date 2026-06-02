@@ -192,7 +192,12 @@ class CollaboratorOverviewService:
         required_skill_ids: set[int] = {row[0] for row in result.all()}
 
         if not required_skill_ids:
-            return None
+            return SkillGapDTO(
+                target_position=position.title,
+                matched_skills=0,
+                total_required=0,
+                gap_skills=[],
+            )
 
         # Get collaborator's current skills
         collab_skills_stmt = select(CollaboratorSkill.skill_id).where(

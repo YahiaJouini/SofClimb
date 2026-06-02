@@ -25,8 +25,9 @@ import { STATUS_VARIANT } from "@/config/constants"
 import type { Project } from "@/types/project"
 
 export const getProjectColumns = (
-  onEdit: (project: Project) => void,
-  onArchive: (id: string) => void,
+  onEdit?: (project: Project) => void,
+  onArchive?: (id: string) => void,
+  onDelete?: (id: string) => void,
 ): ColumnDef<Project>[] => [
   {
     accessorKey: "name",
@@ -180,21 +181,34 @@ export const getProjectColumns = (
                   <span className="text-sm font-medium">View Details</span>
                 </Link>
               </DropdownMenuItem>
-              <DropdownMenuItem
-                className="flex cursor-pointer items-center py-2"
-                onClick={() => onEdit(project)}
-              >
-                <Pencil className="text-muted-foreground mr-2.5 h-4 w-4" />
-                <span className="text-sm font-medium">Edit Settings</span>
-              </DropdownMenuItem>
+              {onEdit && (
+                <DropdownMenuItem
+                  className="flex cursor-pointer items-center py-2"
+                  onClick={() => onEdit(project)}
+                >
+                  <Pencil className="text-muted-foreground mr-2.5 h-4 w-4" />
+                  <span className="text-sm font-medium">Edit Settings</span>
+                </DropdownMenuItem>
+              )}
               <DropdownMenuSeparator />
-              <DropdownMenuItem
-                className="text-destructive focus:bg-destructive/10 focus:text-destructive flex cursor-pointer items-center py-2"
-                onClick={() => onArchive(project.id)}
-              >
-                <Trash className="mr-2.5 h-4 w-4" />
-                <span className="text-sm font-medium">Archive Project</span>
-              </DropdownMenuItem>
+              {onArchive && (
+                <DropdownMenuItem
+                  className="text-destructive focus:bg-destructive/10 focus:text-destructive flex cursor-pointer items-center py-2"
+                  onClick={() => onArchive(project.id)}
+                >
+                  <Trash className="mr-2.5 h-4 w-4" />
+                  <span className="text-sm font-medium">Archive Project</span>
+                </DropdownMenuItem>
+              )}
+              {onDelete && (
+                <DropdownMenuItem
+                  className="text-destructive focus:bg-destructive/10 focus:text-destructive flex cursor-pointer items-center py-2"
+                  onClick={() => onDelete(project.id)}
+                >
+                  <Trash className="mr-2.5 h-4 w-4" />
+                  <span className="text-sm font-medium">Delete Permanently</span>
+                </DropdownMenuItem>
+              )}
             </DropdownMenuContent>
           </DropdownMenu>
         </div>

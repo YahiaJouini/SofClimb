@@ -33,6 +33,10 @@ class CollaboratorMeOut(BaseModel):
     image_url: str | None
     system_role: SystemRole
 
+    # organizational context
+    job_position_title: str | None = None
+    department_name: str | None = None
+
     # collaborator fields
     bio: str | None
     years_of_experience: int | None

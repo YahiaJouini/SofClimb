@@ -22,10 +22,11 @@ import type { ProjectDetail } from "@/types/project"
 type Props = {
   project: ProjectDetail
   onArchive: () => void
+  onDelete: () => void
   onViewTeam: () => void
 }
 
-export function ProjectDetailHeader({ project, onArchive, onViewTeam }: Props) {
+export function ProjectDetailHeader({ project, onArchive, onDelete, onViewTeam }: Props) {
   const lead = project.lead
   const isArchived = project.status === "ARCHIVED"
 
@@ -100,6 +101,28 @@ export function ProjectDetailHeader({ project, onArchive, onViewTeam }: Props) {
                   className="text-destructive focus:text-destructive focus:bg-destructive/10"
                 >
                   Archive Project
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+
+          {isArchived && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="text-muted-foreground hover:text-foreground h-8 w-8"
+                >
+                  <MoreVertical className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem
+                  onClick={onDelete}
+                  className="text-destructive focus:text-destructive focus:bg-destructive/10"
+                >
+                  Delete Permanently
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>

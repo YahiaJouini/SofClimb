@@ -6,12 +6,14 @@ import { ConfirmDialog } from "@/components/global/ConfirmDialog"
 import { SearchInput } from "@/components/global/SearchInput"
 import { Button } from "@/components/ui/button"
 import { DataTable } from "@/components/ui/data-table"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { getProjectColumns } from "./columns"
 import { ProjectDialog } from "./ProjectDialog"
 
 import {
     useArchiveProject,
     useCreateProject,
+    useDeleteProject,
     useUpdateProject,
 } from "@/hooks/mutations/talent-manager/useProjectMutations"
 import { useProjects } from "@/hooks/query/talent-manager/useProjects"
@@ -24,18 +26,28 @@ type Props = {
 }
 
 export function ProjectsContent({ search, onSearchChange }: Props) {
+  const [activeTab, setActiveTab] = useState<"active" | "archived">("active")
   const [isCreating, setIsCreating] = useState(false)
   const [editingProject, setEditingProject] = useState<Project | null>(null)
   const [archiveId, setArchiveId] = useState<Project["id"] | null>(null)
+  const [deleteId, setDeleteId] = useState<Project["id"] | null>(null)
 
-  const { data, isFetching, isError } = useProjects(search)
+  const statusFilter = activeTab === "archived" ? "ARCHIVED" : null
+
+  const { data, isFetching, isError } = useProjects({ ...search, status: statusFilter })
   const { mutateAsync: createProject } = useCreateProject()
   const { mutateAsync: updateProject } = useUpdateProject()
   const { mutateAsync: archiveProject } = useArchiveProject()
+  const { mutateAsync: deleteProjectMut } = useDeleteProject()
 
   const columns = useMemo(
-    () => getProjectColumns(setEditingProject, setArchiveId),
-    [],
+    () =>
+      getProjectColumns(
+        activeTab === "active" ? setEditingProject : undefined,
+        activeTab === "active" ? setArchiveId : undefined,
+        activeTab === "archived" ? setDeleteId : undefined,
+      ),
+    [activeTab],
   )
 
   const projects = data?.items ?? []
@@ -47,7 +59,7 @@ export function ProjectsContent({ search, onSearchChange }: Props) {
         description="Design organizational structures, manage lifecycles, and architect precise roles for strategic initiatives."
         icon={Briefcase}
         actions={
-          (!isError) && (
+          (!isError && activeTab === "active") && (
             <Button
               onClick={() => setIsCreating(true)}
               className="shrink-0 gap-2"
@@ -59,6 +71,16 @@ export function ProjectsContent({ search, onSearchChange }: Props) {
           )
         }
       />
+
+      {/* Tab selector */}
+      <div className="mb-4 px-1">
+        <Tabs value={activeTab} onValueChange={(v) => { setActiveTab(v as "active" | "archived"); onSearchChange({ page: 1 }) }}>
+          <TabsList>
+            <TabsTrigger value="active">Active</TabsTrigger>
+            <TabsTrigger value="archived">Archived</TabsTrigger>
+          </TabsList>
+        </Tabs>
+      </div>
 
       {/* Main Content Area */}
       <>
@@ -93,7 +115,13 @@ export function ProjectsContent({ search, onSearchChange }: Props) {
                   placeholder="Search projects..."
                 />
               }
-              emptyState={<EmptyState onCreate={() => setIsCreating(true)} />}
+              emptyState={
+                activeTab === "active" ? (
+                  <EmptyState onCreate={() => setIsCreating(true)} />
+                ) : (
+                  <ArchivedEmptyState />
+                )
+              }
             />
           </div>
         )}
@@ -129,6 +157,17 @@ export function ProjectsContent({ search, onSearchChange }: Props) {
         successMessage="Project archived"
         onConfirm={() => archiveProject(archiveId!)}
       />
+
+      <ConfirmDialog
+        open={!!deleteId}
+        onOpenChange={(open) => !open && setDeleteId(null)}
+        resourceName="Project"
+        title="Delete Permanently"
+        description="This will permanently remove this project and all its associated data (roles, applications, assignments). This action cannot be undone."
+        confirmText="Delete"
+        successMessage="Project deleted permanently"
+        onConfirm={() => deleteProjectMut(deleteId!)}
+      />
     </div>
   )
 }
@@ -149,6 +188,22 @@ function EmptyState({ onCreate }: { onCreate: () => void }) {
         <Plus className="h-4 w-4" />
         Create Your First Project
       </Button>
+    </div>
+  )
+}
+
+function ArchivedEmptyState() {
+  return (
+    <div className="border-border bg-muted/10 flex h-full min-h-90 flex-col items-center justify-center rounded-xl border border-dashed px-6 text-center">
+      <div className="bg-muted mb-5 rounded-full p-4">
+        <Inbox className="text-muted-foreground h-8 w-8" />
+      </div>
+      <h3 className="text-foreground text-lg font-semibold tracking-tight">
+        No archived projects
+      </h3>
+      <p className="text-muted-foreground mt-1 max-w-sm text-sm leading-relaxed">
+        Projects that have been archived will appear here.
+      </p>
     </div>
   )
 }

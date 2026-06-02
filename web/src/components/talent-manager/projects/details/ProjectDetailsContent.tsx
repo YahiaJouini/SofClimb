@@ -1,5 +1,6 @@
 import { useNavigate } from "@tanstack/react-router"
 import { Briefcase } from "lucide-react"
+import { useState } from "react"
 import { PageHeader } from "@/components/global/PageHeader"
 import { toast } from "react-hot-toast"
 
@@ -16,6 +17,7 @@ import {
   useArchiveProject,
   useCancelRole,
   useCreateRole,
+  useDeleteProject,
   useDirectAssign,
   useTogglePublish,
   useUnassign,
@@ -34,6 +36,7 @@ type Props = {
 export function ProjectDetailsContent({ projectId }: Props) {
   const navigate = useNavigate()
   const ui = useProjectUIStore()
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
 
   const { data: project, isLoading } = useProject(projectId)
 
@@ -42,6 +45,7 @@ export function ProjectDetailsContent({ projectId }: Props) {
   const { mutateAsync: directAssign } = useDirectAssign(projectId)
   const { mutateAsync: cancelRole } = useCancelRole(projectId)
   const { mutateAsync: archiveProject } = useArchiveProject()
+  const { mutateAsync: deleteProjectMut } = useDeleteProject()
   const { mutateAsync: updateRole } = useUpdateRole(projectId)
   const { mutateAsync: unassign } = useUnassign(projectId)
   const { mutateAsync: unassignByCollaborator } =
@@ -98,6 +102,7 @@ export function ProjectDetailsContent({ projectId }: Props) {
         <ProjectDetailHeader
           project={project}
           onArchive={ui.openArchiveConfirm}
+          onDelete={() => setShowDeleteConfirm(true)}
           onViewTeam={ui.openTeamRoster}
         />
 
@@ -282,6 +287,24 @@ export function ProjectDetailsContent({ projectId }: Props) {
         onConfirm={async () => {
           await archiveProject(projectId)
           ui.closeAll()
+          navigate({
+            to: "/talent-manager/projects",
+            search: (prev: any) => ({ ...prev, page: 1 }),
+          })
+        }}
+      />
+
+      <ConfirmDialog
+        open={showDeleteConfirm}
+        onOpenChange={setShowDeleteConfirm}
+        resourceName="Project"
+        title="Delete permanently?"
+        description="This will permanently remove this project and all its associated data (roles, applications, assignments). This action cannot be undone."
+        confirmText="Delete Permanently"
+        successMessage="Project deleted permanently"
+        onConfirm={async () => {
+          await deleteProjectMut(projectId)
+          setShowDeleteConfirm(false)
           navigate({
             to: "/talent-manager/projects",
             search: (prev: any) => ({ ...prev, page: 1 }),

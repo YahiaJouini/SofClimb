@@ -44,10 +44,13 @@ async def create_project(
 async def list_projects(
     params: Params = Depends(),
     search: str | None = Query(None),
+    status: str | None = Query(None),
     service: TMProjectService = Depends(get_project_service),
 ):
-    # Returns double-wrapped ResponseSchema for frontend interceptor consistency
-    projects = await service.list_projects(params=params, search=search)
+    from app.database.models.enum import ProjectStatus as PS
+
+    status_filter = PS(status) if status and status in [e.value for e in PS] else None
+    projects = await service.list_projects(params=params, search=search, status_filter=status_filter)
     return ResponseSchema(data=projects, message="Projects retrieved successfully")
 
 
@@ -71,10 +74,14 @@ async def update_project(
 
 
 @router.delete("/{project_id}", response_model=ResponseSchema[None])
-async def archive_project(
+async def archive_or_delete_project(
     project_id: uuid.UUID,
+    hard: bool = Query(False),
     service: TMProjectService = Depends(get_project_service),
 ):
+    if hard:
+        await service.delete_project(project_id)
+        return ResponseSchema[None](data=None, message="Project deleted permanently")
     await service.archive_project(project_id)
     return ResponseSchema[None](data=None, message="Project archived successfully")
 

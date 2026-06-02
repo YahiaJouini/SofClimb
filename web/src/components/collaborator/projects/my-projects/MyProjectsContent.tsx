@@ -1,4 +1,4 @@
-import { Briefcase, Crown1, FolderOpen } from "iconsax-react"
+import { Briefcase, Crown1, FolderOpen, ArchiveBook } from "iconsax-react"
 import { PageHeader } from "@/components/global/PageHeader"
 import {
   CollaboratorPreviewDialog,
@@ -43,7 +43,10 @@ export function MyProjectsContent() {
 
   const hasAssigned = data.assigned_projects.length > 0
   const hasLed = data.led_projects.length > 0
-  const isEmpty = !hasAssigned && !hasLed
+  const hasPastAssigned = data.past_assigned_projects.length > 0
+  const hasPastLed = data.past_led_projects.length > 0
+  const hasPast = hasPastAssigned || hasPastLed
+  const isEmpty = !hasAssigned && !hasLed && !hasPast
 
   return (
     <div className="min-h-content-area flex flex-col gap-6">
@@ -115,6 +118,53 @@ export function MyProjectsContent() {
                 ))}
               </div>
             </section>
+          )}
+
+          {/* Past Projects */}
+          {hasPast && (
+            <>
+              <div className="border-border border-t pt-6">
+                <SectionHeading
+                  icon={ArchiveBook}
+                  iconColor="text-muted-foreground"
+                  title="Project History"
+                />
+              </div>
+
+              {hasPastAssigned && (
+                <section>
+                  <h4 className="text-muted-foreground mb-3 text-xs font-semibold uppercase tracking-wider">
+                    Past Assignments ({data.past_assigned_projects.length})
+                  </h4>
+                  <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                    {data.past_assigned_projects.map((project) => (
+                      <ProjectCard
+                        key={`past-${project.project_id}`}
+                        project={project}
+                        onMemberClick={openPreview}
+                      />
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {hasPastLed && (
+                <section>
+                  <h4 className="text-muted-foreground mb-3 text-xs font-semibold uppercase tracking-wider">
+                    Past Led Projects ({data.past_led_projects.length})
+                  </h4>
+                  <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                    {data.past_led_projects.map((project) => (
+                      <LedProjectCard
+                        key={`past-led-${project.project_id}`}
+                        project={project}
+                        onMemberClick={openPreview}
+                      />
+                    ))}
+                  </div>
+                </section>
+              )}
+            </>
           )}
         </div>
       )}

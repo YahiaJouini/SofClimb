@@ -51,6 +51,7 @@ export const getProjects = async (params: {
   page?: number
   size?: number
   search?: string | null
+  status?: string | null
 }): Promise<Paginated<Project>> => {
   const { data } = await apiClient.get<ApiResponse<Paginated<Project>>>(
     "/talent-manager/projects/",
@@ -89,6 +90,12 @@ export const updateProject = async (
 
 export const archiveProject = async (id: UUID): Promise<void> => {
   await apiClient.delete(`/talent-manager/projects/${id}`)
+}
+
+export const deleteProject = async (id: UUID): Promise<void> => {
+  await apiClient.delete(`/talent-manager/projects/${id}`, {
+    params: { hard: true },
+  })
 }
 
 // ---------------------------------------------------------------------------

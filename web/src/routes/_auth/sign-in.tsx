@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { createFileRoute } from "@tanstack/react-router"
-import { Mail } from "lucide-react"
+import { Sms, Lock1, ShieldTick } from "iconsax-react"
 import Header from "@/components/auth/Header"
 import InputField from "@/components/global/InputField"
 import SubmitButton from "@/components/global/SubmitButton"
@@ -52,8 +52,9 @@ function SignIn() {
             className="flex w-full flex-col gap-5"
           >
             <Header
-              title="Welcome to Sofclimb"
-              subtitle="Enter your corporate email to receive a secure verification code and access your talent mobility space."
+              title="Welcome Back"
+              subtitle="Sign in to your talent mobility space. We'll send a one-time verification code to your corporate email — no password needed."
+              icon={<Lock1 size={24} variant="Bold" color="currentColor" />}
             />
             <FormField
               control={requestForm.control}
@@ -61,22 +62,28 @@ function SignIn() {
               render={({ field, fieldState }) => (
                 <InputField
                   {...field}
-                  label="Email Address"
+                  label="Corporate Email"
                   placeholder="name@sofrecom.com"
                   type="email"
-                  icon={<Mail className="h-5 w-5" />}
+                  icon={<Sms size={20} variant="Bold" color="currentColor" />}
                   hasError={!!fieldState.error}
                 />
               )}
             />
             <SubmitButton
-              text="Send Code"
+              text="Send Verification Code"
               disabled={
                 !requestForm.formState.isValid ||
                 requestForm.formState.isSubmitting
               }
               loading={requestForm.formState.isSubmitting}
             />
+            <div className="mt-1 flex items-center gap-2 px-1">
+              <ShieldTick size={16} variant="Bold" color="currentColor" className="shrink-0 text-primary" />
+              <p className="text-muted-foreground text-xs">
+                Passwordless authentication — secure, fast, and enterprise-grade.
+              </p>
+            </div>
           </form>
         </Form>
       ) : (

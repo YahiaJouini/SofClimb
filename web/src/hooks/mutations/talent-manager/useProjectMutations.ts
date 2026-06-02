@@ -4,6 +4,7 @@ import {
   cancelRole,
   createRole,
   createProject,
+  deleteProject,
   directAssign,
   unassignFromRole,
   unassignByCollaborator,
@@ -60,6 +61,17 @@ export const useArchiveProject = () => {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: (id: UUID) => archiveProject(id),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: projectKeys.all })
+      qc.invalidateQueries({ queryKey: myProjectsKeys.all })
+    },
+  })
+}
+
+export const useDeleteProject = () => {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (id: UUID) => deleteProject(id),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: projectKeys.all })
       qc.invalidateQueries({ queryKey: myProjectsKeys.all })

@@ -1,23 +1,22 @@
 import {
-  Calendar,
-  Crown,
-  FolderKanban,
-  Users,
+    Calendar,
+    Crown,
+    FolderKanban,
+    Users,
 } from "lucide-react"
-import { toast } from "react-hot-toast"
 
-import { PageHeader } from "@/components/global/PageHeader"
-import { Badge } from "@/components/ui/badge"
-import { UserAvatar } from "@/components/global/UserAvatar"
-import { MarketplaceRoleCard } from "./MarketplaceRoleCard"
-import Loader from "@/components/svg/Loader"
-import { useMarketplaceProject } from "@/hooks/query/collaborator/useMarketplace"
-import { useApplyToRole } from "@/hooks/mutations/collaborator/useApplicationMutations"
-import type { UUID } from "@/types/global"
 import {
-  CollaboratorPreviewDialog,
-  useCollaboratorPreview,
+    CollaboratorPreviewDialog,
+    useCollaboratorPreview,
 } from "@/components/global/CollaboratorPreviewDialog"
+import { PageHeader } from "@/components/global/PageHeader"
+import { UserAvatar } from "@/components/global/UserAvatar"
+import Loader from "@/components/svg/Loader"
+import { Badge } from "@/components/ui/badge"
+import { useApplyToRole } from "@/hooks/mutations/collaborator/useApplicationMutations"
+import { useMarketplaceProject } from "@/hooks/query/collaborator/useMarketplace"
+import type { UUID } from "@/types/global"
+import { MarketplaceRoleCard } from "./MarketplaceRoleCard"
 
 type Props = {
   projectId: UUID
@@ -52,16 +51,7 @@ export function MarketplaceDetailContent({ projectId }: Props) {
   })()
 
   const handleApply = async (roleId: number) => {
-    const toastId = toast.loading("Submitting application…")
-    try {
-      await applyToRole(roleId)
-      toast.success("Application submitted!", { id: toastId })
-    } catch (err: unknown) {
-      const message =
-        (err as { response?: { data?: { message?: string } } })?.response?.data
-          ?.message ?? "Failed to apply"
-      toast.error(message, { id: toastId })
-    }
+      await applyToRole(roleId)   
   }
 
   return (
