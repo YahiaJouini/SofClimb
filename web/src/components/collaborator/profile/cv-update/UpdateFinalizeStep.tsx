@@ -101,7 +101,7 @@ export function UpdateFinalizeStep() {
             title: cert.title,
             issuer: cert.issuer,
             issue_date: cert.issue_date,
-            expiration_date: cert.expiration_date || undefined,
+            expiration_date: cert.expiration_date || null,
           }),
         )
       }

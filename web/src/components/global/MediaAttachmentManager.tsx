@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 import type { PendingAttachment } from "@/types/attachment"
 import { MediaAttachmentTile } from "@/components/global/MediaAttachmentTile"
 import { MediaViewer } from "@/components/global/MediaViewer"
+import { getFileUrl } from "@/lib/file-url"
 
 type Props = {
   value?: PendingAttachment[] | null
@@ -112,13 +113,13 @@ export default function MediaAttachmentManager({
                   key={attachment.data.id}
                   label={label}
                   kind={kind}
-                  previewUrl={kind === "image" ? attachment.data.url : null}
+                  previewUrl={kind === "image" ? getFileUrl(attachment.data.url) : null}
                   onClick={() => {
                     if (kind === "image" || kind === "pdf") {
                       setSelectedTitle(label)
                       setSelectedUrl(attachment.data.url)
                     } else {
-                      window.open(attachment.data.url, "_blank")
+                      window.open(getFileUrl(attachment.data.url), "_blank")
                     }
                   }}
                   onRemove={remove}

@@ -8,7 +8,7 @@ type CertificationRequired = {
 }
 
 type CertificationOptional = {
-  expiration_date?: ISODateString
+  expiration_date?: ISODateString | null
   attachments?: AttachmentOut[]
 }
 
