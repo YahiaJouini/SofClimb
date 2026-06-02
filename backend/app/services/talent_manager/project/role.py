@@ -7,7 +7,7 @@ from fastapi import HTTPException, status
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import joinedload, selectinload
 
-from app.database.models.application import ProjectApplication
+from app.database.models.application import ProjectApplication, ProjectApplicationHistory
 from app.database.models.collaborator import Collaborator, ProjectAssignment
 from app.database.models.user import User
 from app.database.models.enum import (
@@ -209,6 +209,21 @@ class TMProjectRoleService(TMProjectBaseService):
         )
         self.db.add(assignment)
 
+        # Create implicit application for audit trail
+        from datetime import datetime, timezone
+
+        now = datetime.now(timezone.utc)
+        implicit_app = ProjectApplication(
+            project_role_id=role_id,
+            collaborator_id=collaborator.id,
+            status=ApplicationStatus.ASSIGNED,
+            applied_at=now,
+            reviewed_at=now,
+            reviewed_by_id=requester.user_id,
+            internal_notes="Direct assignment by HR (no application submitted)",
+        )
+        self.db.add(implicit_app)
+
         # Check if role is now at headcount
         new_count = active_count + 1
         if new_count >= role.headcount:
@@ -257,6 +272,11 @@ class TMProjectRoleService(TMProjectBaseService):
 
         assignment.end_date = date.today()
 
+        # Transition matching application ASSIGNED -> WITHDRAWN
+        await self._transition_application_on_unassign(
+            assignment.collaborator_id, role_id
+        )
+
         # If role was fulfilled, reopen it since capacity was released
         if role.status == ProjectNeedStatus.FULFILLED:
             role.status = ProjectNeedStatus.OPEN
@@ -300,6 +320,11 @@ class TMProjectRoleService(TMProjectBaseService):
             )
 
         assignment.end_date = date.today()
+
+        # Transition matching application ASSIGNED -> WITHDRAWN
+        await self._transition_application_on_unassign(
+            collaborator_id, role_id
+        )
 
         if role.status == ProjectNeedStatus.FULFILLED:
             role.status = ProjectNeedStatus.OPEN
@@ -383,6 +408,31 @@ class TMProjectRoleService(TMProjectBaseService):
                 status_code=status.HTTP_409_CONFLICT,
                 detail="This collaborator is already assigned to this role",
             )
+
+    async def _transition_application_on_unassign(
+        self, collaborator_id: uuid.UUID, role_id: int
+    ) -> None:
+        """Transition the ASSIGNED application to WITHDRAWN when HR unassigns a collaborator."""
+        from datetime import datetime, timezone
+
+        app_stmt = select(ProjectApplication).where(
+            ProjectApplication.collaborator_id == collaborator_id,
+            ProjectApplication.project_role_id == role_id,
+            ProjectApplication.status == ApplicationStatus.ASSIGNED,
+        )
+        result = await self.db.execute(app_stmt)
+        application = result.scalar_one_or_none()
+        if application:
+            now = datetime.now(timezone.utc)
+            history_record = ProjectApplicationHistory(
+                application_id=application.id,
+                changed_at=now,
+                old_status=ApplicationStatus.ASSIGNED,
+                new_status=ApplicationStatus.WITHDRAWN,
+            )
+            self.db.add(history_record)
+            application.status = ApplicationStatus.WITHDRAWN
+            application.reviewed_at = now
 
     async def _load_single_role_out(self, role_id: int) -> ProjectRoleOut:
         stmt = (
