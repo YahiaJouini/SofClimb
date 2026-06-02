@@ -24,4 +24,4 @@ async def seed_onboarding_collaborator(session: AsyncSession, dept_map: dict[str
     session.add(profile)
     await session.flush()
 
-    print("[SEEDER] [6/6] SUCCESS: Created 1 onboarding collaborator.")
+    print("[SEEDER] [7/7] SUCCESS: Created 1 onboarding collaborator.")

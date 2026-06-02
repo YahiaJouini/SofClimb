@@ -60,5 +60,5 @@ async def seed_categories(session: AsyncSession) -> int:
 
         await session.flush()
 
-    print(f"[SEEDER] [2/6] SUCCESS: Populated {total} nested technical domain categories.")
+    print(f"[SEEDER] [2/7] SUCCESS: Populated {total} nested technical domain categories.")
     return total

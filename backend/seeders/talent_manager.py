@@ -26,4 +26,4 @@ async def seed_talent_manager(session: AsyncSession, dept_map: dict[str, int], p
     session.add(tm_profile)
     await session.flush()
 
-    print("[SEEDER] [4/6] SUCCESS: Created 1 Talent Manager user.")
+    print("[SEEDER] [4/7] SUCCESS: Created 1 Talent Manager user.")

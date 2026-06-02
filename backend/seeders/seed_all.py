@@ -6,6 +6,7 @@ Seeds the development database with:
   • 20 Nested Technical Categories
   • 1 Admin User
   • 1 Talent Manager User
+  • ~130 Skills across all categories (created by Talent Manager)
   • 2 Active Collaborators (Yahia, Anas)
   • 1 Onboarding Collaborator (invited state)
 
@@ -29,6 +30,7 @@ from seeders.departments import seed_departments_and_positions  # noqa: E402
 from seeders.categories import seed_categories  # noqa: E402
 from seeders.admin import seed_admin  # noqa: E402
 from seeders.talent_manager import seed_talent_manager  # noqa: E402
+from seeders.skills import seed_skills  # noqa: E402
 from seeders.collaborators import seed_active_collaborators  # noqa: E402
 from seeders.onboarding import seed_onboarding_collaborator  # noqa: E402
 
@@ -86,32 +88,38 @@ async def seed_all() -> None:
             await clear_database(session)
 
             # ── 1. Departments & Positions (Independent) ──────────────────
-            print("[SEEDER] [1/6] Starting Departments & Positions seeding...")
+            print("[SEEDER] [1/7] Starting Departments & Positions seeding...")
             dept_map, pos_map = await seed_departments_and_positions(session)
             await session.commit()
 
             # ── 2. Categories (Self-referencing tree) ─────────────────────
-            print("[SEEDER] [2/6] Starting Categories tree seeding...")
+            print("[SEEDER] [2/7] Starting Categories tree seeding...")
             await seed_categories(session)
             await session.commit()
 
             # ── 3. Admin User ─────────────────────────────────────────────
-            print("[SEEDER] [3/6] Starting Admin user seeding...")
+            print("[SEEDER] [3/7] Starting Admin user seeding...")
             await seed_admin(session, dept_map, pos_map)
             await session.commit()
 
             # ── 4. Talent Manager User ────────────────────────────────────
-            print("[SEEDER] [4/6] Starting Talent Manager seeding...")
+            print("[SEEDER] [4/7] Starting Talent Manager seeding...")
             await seed_talent_manager(session, dept_map, pos_map)
             await session.commit()
 
-            # ── 5. Active Collaborators ───────────────────────────────────
-            print("[SEEDER] [5/6] Starting Active Collaborators seeding...")
+            # ── 5. Skills (Depends on Categories + Talent Manager) ────────
+            print("[SEEDER] [5/7] Starting Skills seeding...")
+            skill_count = await seed_skills(session)
+            await session.commit()
+            print(f"[SEEDER] [5/7] SUCCESS: Created {skill_count} skills across all categories.")
+
+            # ── 6. Active Collaborators ───────────────────────────────────
+            print("[SEEDER] [6/7] Starting Active Collaborators seeding...")
             await seed_active_collaborators(session, dept_map, pos_map)
             await session.commit()
 
-            # ── 6. Onboarding Collaborator ────────────────────────────────
-            print("[SEEDER] [6/6] Starting Onboarding Collaborator seeding...")
+            # ── 7. Onboarding Collaborator ────────────────────────────────
+            print("[SEEDER] [7/7] Starting Onboarding Collaborator seeding...")
             await seed_onboarding_collaborator(session, dept_map, pos_map)
             await session.commit()
 
