@@ -64,18 +64,18 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   % ── US-19 ──
   \multirow{2}{*}{\parbox{4cm}{En tant que Talent Manager, je veux créer, modifier et supprimer des compétences dans les catégories.}}
   & Implémenter les endpoints CRUD des compétences avec suppression en masse
-  & Les endpoints acceptent nom et catégorie\_id. La liste est paginée avec filtres par catégorie et recherche textuelle. L'endpoint de suppression en masse accepte un tableau d'IDs.
+  & Les endpoints acceptent nom et category\_id. La liste est paginée avec filtres par catégorie et recherche textuelle. L'endpoint de suppression en masse accepte un tableau d'IDs.
   & 2 \\
   \cline{2-4}
   & Développer le tableau de compétences avec formulaire et sélection multiple
-  & Le tableau affiche les compétences avec colonnes triables. La sélection multiple via checkboxes permet la suppression en masse. Le formulaire d'ajout/édition valide l'unicité du nom dans la catégorie.
+  & Le tableau affiche les compétences avec pagination et recherche. La sélection multiple via checkboxes permet la suppression en masse. Le formulaire d'ajout/édition valide l'unicité du nom dans la catégorie.
   & 3 \\
   \hline
 
   % ── US-20 ──
   \multirow{2}{*}{\parbox{4cm}{En tant que Talent Manager, je veux générer par IA un lot de compétences pour une catégorie donnée.}}
   & Implémenter l'endpoint de génération IA qui propose des compétences à partir du contexte de la catégorie
-  & L'endpoint accepte un category\_id et retourne une liste de suggestions IA. Les compétences déjà existantes dans la catégorie sont exclues des suggestions. Le temps de réponse est inférieur à 10 secondes.
+  & L'endpoint accepte un category\_id et retourne une liste de suggestions IA. Les compétences déjà existantes dans la catégorie sont exclues des suggestions. Le timeout de l'appel IA est de 60 secondes.
   & 3 \\
   \cline{2-4}
   & Développer le dialogue de génération IA avec tableau de staging pour révision
@@ -90,7 +90,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   & 1 \\
   \cline{2-4}
   & Développer la grille de navigation avec barre latérale de catégories
-  & La barre latérale affiche l'arbre de catégories avec expansion/collapse. La sélection d'une catégorie met à jour la grille de compétences. Les compétences déjà dans le profil sont visuellement distinguées.
+  & La barre latérale affiche les catégories en drill-down (navigation par pile avec bouton retour). La sélection d'une catégorie met à jour la grille de compétences. Les compétences déjà dans le profil sont visuellement distinguées.
   & 2 \\
   \hline
 
@@ -101,7 +101,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   & 2 \\
   \cline{2-4}
   & Développer les composants de sélection de compétences et le tiroir de niveau de maîtrise
-  & La sélection multiple permet d'ajouter plusieurs compétences en une action. Un tiroir latéral permet de définir le niveau via un slider ou des étoiles (1-5). La modification du niveau est sauvegardée immédiatement.
+  & La sélection multiple permet d'ajouter plusieurs compétences en une action. Un tiroir latéral permet de définir le niveau via une liste de boutons avec icônes distinctes (1-5). La modification du niveau est sauvegardée immédiatement.
   & 3 \\
   \hline
 
@@ -112,14 +112,14 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   & 1 \\
   \cline{2-4}
   & Intégrer la suppression dans l'interface existante
-  & Un bouton de suppression est accessible depuis chaque compétence du profil. La sélection multiple active un bouton « Retirer la sélection ». Un dialogue de confirmation liste les compétences à retirer.
+  & Un bouton de suppression est accessible depuis chaque compétence du profil. La sélection multiple active un bouton « Retirer la sélection ». Un dialogue de confirmation affiche le nombre de compétences sélectionnées.
   & 1 \\
   \hline
 
   % ── US-24 ──
   \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux soumettre une demande d'ajout d'une compétence au référentiel.}}
   & Implémenter les endpoints de soumission et d'annulation de demande
-  & L'endpoint de soumission accepte un nom de compétence et une catégorie suggérée. L'annulation n'est possible que si le statut est « en attente ». Les doublons (même nom) sont rejetés avec erreur 409.
+  & L'endpoint de soumission accepte uniquement un nom de compétence (skill\_name). L'annulation n'est possible que si le statut est « en attente ». Les doublons (même nom) sont rejetés avec erreur 409.
   & 1 \\
   \cline{2-4}
   & Développer l'onglet des demandes de compétences avec formulaire de soumission
@@ -129,19 +129,19 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
 
   % ── US-25 ──
   \multirow{2}{*}{\parbox{4cm}{En tant que Talent Manager, je veux approuver ou rejeter les demandes de compétences des collaborateurs.}}
-  & Implémenter les endpoints d'approbation et de refus en masse
-  & L'approbation crée la compétence dans le référentiel et l'ajoute au profil du demandeur. Le refus en masse accepte un tableau d'IDs. L'approbation vérifie l'absence de doublon avant création.
+  & Implémenter les endpoints d'approbation individuelle et de refus en masse
+  & L'approbation est individuelle (le TM assigne une catégorie et confirme le nom) et crée la compétence dans le référentiel. Le refus en masse accepte un tableau d'IDs. L'approbation vérifie l'absence de doublon avant création.
   & 2 \\
   \cline{2-4}
   & Développer l'interface de file de demandes avec dialogue d'approbation
-  & La file affiche les demandes en attente avec nom du demandeur et date. La sélection multiple permet l'approbation/refus en masse. Un dialogue de confirmation récapitule l'action avant exécution.
+  & La file affiche les demandes en attente avec nom du demandeur et date. La sélection multiple permet le refus en masse. L'approbation individuelle ouvre un dialogue de confirmation.
   & 1 \\
   \hline
 
   % ── US-26 ──
   \multirow{2}{*}{\parbox{4cm}{En tant que Talent Manager, je veux vérifier ou invalider une compétence d'un collaborateur.}}
   & Implémenter l'endpoint de basculement de l'état de vérification d'une compétence
-  & L'endpoint bascule le champ is\_verified (toggle). Seul le Talent Manager peut appeler cet endpoint (vérification du rôle). L'historique de vérification est tracé (date, vérificateur).
+  & L'endpoint bascule le champ is\_verified (simple toggle booléen). Seul le Talent Manager peut appeler cet endpoint (vérification du rôle).
   & 2 \\
   \cline{2-4}
   & Développer le dialogue de vérification des compétences dans la liste des collaborateurs
@@ -171,176 +171,26 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[
-    actor/.style={circle, draw, minimum size=0.8cm, font=\small},
-    usecase/.style={ellipse, draw, align=center, minimum width=3.2cm,
-      minimum height=1.1cm, font=\small},
-    >=Stealth
-  ]
-    % Acteurs
-    \node[actor] (tm) at (-5, -1.5) {TM};
-    \node[below=0.1cm of tm, font=\small] {Talent Manager};
-
-    \node[actor] (collab) at (7, -3) {C};
-    \node[below=0.1cm of collab, font=\small] {Collaborateur};
-
-    \node[actor] (ia) at (-5, -5) {IA};
-    \node[below=0.1cm of ia, font=\small] {IA DeepSeek};
-
-    % Cas d'utilisation — TM
-    \node[usecase] (uc1) at (1, 0) {Gérer\\catégories};
-    \node[usecase] (uc2) at (1, -1.5) {Gérer\\compétences};
-    \node[usecase] (uc3) at (1, -3) {Générer compétences\\par IA};
-    \node[usecase] (uc4) at (1, -4.5) {Approuver/rejeter\\demandes};
-
-    % Cas d'utilisation — Collaborateur
-    \node[usecase] (uc5) at (4.5, 0) {Consulter\\portefeuille};
-    \node[usecase] (uc6) at (4.5, -1.5) {Ajouter/modifier\\compétence};
-    \node[usecase] (uc7) at (4.5, -3) {Retirer\\compétence};
-    \node[usecase] (uc8) at (4.5, -4.5) {Demander\\compétence};
-    \node[usecase] (uc9) at (4.5, -6) {Voir\\dashboard};
-
-    % Relations TM
-    \draw[->] (tm) -- (uc1);
-    \draw[->] (tm) -- (uc2);
-    \draw[->] (tm) -- (uc3);
-    \draw[->] (tm) -- (uc4);
-
-    % Relations Collaborateur
-    \draw[->] (collab) -- (uc5);
-    \draw[->] (collab) -- (uc6);
-    \draw[->] (collab) -- (uc7);
-    \draw[->] (collab) -- (uc8);
-    \draw[->] (collab) -- (uc9);
-
-    % Include IA
-    \draw[dashed, ->] (uc3) -- node[left, font=\tiny] {$\ll$include$\gg$} (ia);
-
-    % Cadre
-    \node[draw, dashed, fit=(uc1)(uc2)(uc3)(uc4)(uc5)(uc6)(uc7)(uc8)(uc9),
-      inner sep=0.5cm, label={[font=\small]above:SofClimb — Sprint 3}] {};
-  \end{tikzpicture}
-  \caption{Diagramme de cas d'utilisation — Sprint 3}
+  \includegraphics[width=\textwidth]{figures/uc-diagram-sprint3.png}
+  \caption{Diagramme de cas d'utilisation du sprint 3}
   \label{fig:uc-sprint3}
 \end{figure}
 
-\subsection{Diagramme de séquence~: Demande et approbation de compétence}
+\subsection{Diagramme de séquence}
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[
-    participant/.style={rectangle, draw, minimum width=2cm,
-      minimum height=0.6cm, font=\small\bfseries},
-    msg/.style={->, >=Stealth, font=\tiny},
-  ]
-    % Participants
-    \node[participant] (collab) at (0, 0) {Collaborateur};
-    \node[participant] (api) at (4, 0) {FastAPI};
-    \node[participant] (db) at (8, 0) {PostgreSQL};
-    \node[participant] (tmui) at (12, 0) {TM Frontend};
-
-    % Lifelines
-    \draw[dashed] (collab.south) -- ++(0, -9.5);
-    \draw[dashed] (api.south) -- ++(0, -9.5);
-    \draw[dashed] (db.south) -- ++(0, -9.5);
-    \draw[dashed] (tmui.south) -- ++(0, -9.5);
-
-    % Étape 1 : Demande
-    \draw[msg] (0, -1) -- node[above] {POST /skills/request \{nom, justification\}} (4, -1);
-    \draw[msg] (4, -1.5) -- node[above] {Créer SkillRequest (PENDING)} (8, -1.5);
-    \draw[msg] (4, -2) -- node[above] {201 Created} (0, -2);
-
-    % Notification
-    \draw[msg] (4, -2.8) -- node[above] {Notification WebSocket} (12, -2.8);
-
-    % Étape 2 : TM consulte
-    \draw[msg] (12, -4) -- node[above] {GET /tm/skill-requests} (4, -4);
-    \draw[msg] (4, -4.5) -- node[above] {Liste des demandes pendantes} (12, -4.5);
-
-    % Étape 3 : Approbation
-    \draw[msg] (12, -5.5) -- node[above] {PATCH /tm/skill-requests/\{id\} \{APPROVED\}} (4, -5.5);
-    \draw[msg] (4, -6) -- node[above] {Créer Skill dans catalogue} (8, -6);
-    \draw[msg] (4, -6.5) -- node[above] {Update status = APPROVED} (8, -6.5);
-    \draw[msg] (4, -7) -- node[above] {200 OK} (12, -7);
-
-    % Notification retour
-    \draw[msg] (4, -8) -- node[above] {Notification au Collaborateur} (0, -8);
-    \draw[msg] (0, -8.5) -- node[above] {Compétence disponible} (0, -8.5);
-  \end{tikzpicture}
-  \caption{Diagramme de séquence — Cycle de demande de compétence}
+  \includegraphics[width=\textwidth]{figures/seq-diagram-sprint3.png}
+  \caption{Diagramme de séquence du sprint 3}
   \label{fig:seq-skill-request}
 \end{figure}
 
-\subsection{Diagramme de classes~: Écosystème des compétences}
+\subsection{Diagramme de classes}
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[
-    class/.style={rectangle, draw, minimum width=3.5cm, font=\small},
-    >=Stealth
-  ]
-    % Category
-    \node[class] (cat) at (0, 0) {
-      \begin{tabular}{c}
-        \textbf{Category} \\ \hline
-        id: UUID \\
-        name: String \\
-        description: String? \\
-        icon: String? \\
-      \end{tabular}
-    };
-
-    % Skill
-    \node[class] (skill) at (5.5, 0) {
-      \begin{tabular}{c}
-        \textbf{Skill} \\ \hline
-        id: UUID \\
-        name: String \\
-        description: String? \\
-        category\_id: FK \\
-      \end{tabular}
-    };
-
-    % CollaboratorSkill (M:N)
-    \node[class] (cs) at (5.5, -4) {
-      \begin{tabular}{c}
-        \textbf{CollaboratorSkill} \\ \hline
-        collaborator\_id: FK \\
-        skill\_id: FK \\
-        proficiency\_level: Enum \\
-        is\_verified: Boolean \\
-      \end{tabular}
-    };
-
-    % SkillRequest
-    \node[class] (sr) at (0, -4) {
-      \begin{tabular}{c}
-        \textbf{SkillRequest} \\ \hline
-        id: UUID \\
-        requested\_by: FK(User) \\
-        skill\_name: String \\
-        justification: String \\
-        status: Enum \\
-      \end{tabular}
-    };
-
-    % Collaborator
-    \node[class] (collab) at (10, -4) {
-      \begin{tabular}{c}
-        \textbf{Collaborator} \\ \hline
-        user\_id: FK \\
-        bio: Text? \\
-        \ldots \\
-      \end{tabular}
-    };
-
-    % Relations
-    \draw[->] (skill) -- node[above, font=\tiny] {N:1} (cat);
-    \draw[->] (cs) -- node[left, font=\tiny] {N:1} (skill);
-    \draw[->] (cs) -- node[above, font=\tiny] {N:1} (collab);
-    \draw[dashed, ->] (sr) -- node[above, font=\tiny] {crée Skill} (skill);
-  \end{tikzpicture}
-  \caption{Diagramme de classes — Écosystème des compétences}
+  \includegraphics[width=0.70\textwidth]{figures/class-diagram-sprint3.png}
+  \caption{Diagramme de classes du sprint 3}
   \label{fig:class-sprint3}
 \end{figure}
 
