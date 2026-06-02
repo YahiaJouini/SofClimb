@@ -45,7 +45,8 @@ export function MyProjectsContent() {
   const hasLed = data.led_projects.length > 0
   const hasPastAssigned = data.past_assigned_projects.length > 0
   const hasPastLed = data.past_led_projects.length > 0
-  const isEmpty = !hasAssigned && !hasLed
+  const hasPast = hasPastAssigned || hasPastLed
+  const isEmpty = !hasAssigned && !hasLed && !hasPast
 
   return (
     <div className="min-h-content-area flex flex-col gap-6">
@@ -120,7 +121,7 @@ export function MyProjectsContent() {
           )}
 
           {/* Past Projects */}
-          {(hasPastAssigned || hasPastLed) && (
+          {hasPast && (
             <>
               <div className="border-border border-t pt-6">
                 <SectionHeading
