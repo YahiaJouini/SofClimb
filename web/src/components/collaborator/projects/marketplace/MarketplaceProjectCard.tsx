@@ -133,8 +133,9 @@ export function MarketplaceProjectCard({ project, onClick }: Props) {
         <div className="flex items-center gap-2.5">
           {project.lead && (
             <>
-              <div className="ring-border h-6 w-6 shrink-0 overflow-hidden rounded-full ring-1">
+              <div className="ring-border h-6 w-6 shrink-0 overflow-hidden rounded-full text-xs ring-1">
                 <UserAvatar
+                  className=""
                   imageUrl={project.lead.image_url}
                   firstName={project.lead.first_name}
                   lastName={project.lead.last_name}

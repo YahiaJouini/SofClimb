@@ -21,19 +21,6 @@ export type SkillsSummary = {
   recent_additions: RecentSkill[]
 }
 
-export type GapSkillItem = {
-  skill_name: string
-  required: boolean
-  has_skill: boolean
-}
-
-export type SkillGap = {
-  target_position: string
-  matched_skills: number
-  total_required: number
-  gap_skills: GapSkillItem[]
-}
-
 export type ApplicationsSummary = {
   pending: number
   under_review: number
@@ -52,7 +39,6 @@ export type CurrentAssignment = {
 export type CollaboratorOverview = {
   profile_completion: ProfileCompletion
   skills_summary: SkillsSummary
-  skill_gap: SkillGap | null
   applications: ApplicationsSummary
   current_assignment: CurrentAssignment | null
   training_recommendations_count: number
