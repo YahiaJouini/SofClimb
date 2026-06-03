@@ -350,69 +350,7 @@ avec les composants suivants~:
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[
-    class/.style={rectangle, draw, minimum width=3.5cm, font=\small},
-    >=Stealth
-  ]
-    % Training
-    \node[class] (training) at (0, 0) {
-      \begin{tabular}{c}
-        \textbf{Training} \\ \hline
-        id: UUID \\
-        title: String \\
-        description: Text \\
-        provider: String \\
-        duration\_hours: Integer \\
-        max\_participants: Integer? \\
-        skills: M:N(Skill) \\
-        created\_by: FK(User) \\
-      \end{tabular}
-    };
-
-    % Enrollment
-    \node[class] (enrollment) at (6.5, 0) {
-      \begin{tabular}{c}
-        \textbf{Enrollment} \\ \hline
-        id: UUID \\
-        training\_id: FK \\
-        collaborator\_id: FK \\
-        status: Enum \\
-        enrolled\_at: DateTime \\
-        completed\_at: DateTime? \\
-        proof\_url: String? \\
-      \end{tabular}
-    };
-
-    % Notification
-    \node[class] (notif) at (0, -5.5) {
-      \begin{tabular}{c}
-        \textbf{Notification} \\ \hline
-        id: UUID \\
-        user\_id: FK \\
-        type: Enum \\
-        title: String \\
-        message: Text \\
-        is\_read: Boolean \\
-        created\_at: DateTime \\
-      \end{tabular}
-    };
-
-    % Recommendation (conceptual)
-    \node[class] (reco) at (6.5, -5.5) {
-      \begin{tabular}{c}
-        \textbf{SkillRecommendation} \\ \hline
-        collaborator\_id: FK \\
-        skill\_id: FK \\
-        reason: String \\
-        priority: Enum \\
-        source: String \\
-      \end{tabular}
-    };
-
-    % Relations
-    \draw[->] (enrollment) -- node[above, font=\tiny] {N:1} (training);
-    \draw[->] (notif) -- node[left, font=\tiny] {N:1 User} ++(0, 1.5);
-  \end{tikzpicture}
+  \includegraphics[width=0.85\textwidth]{figures/class-diagram-sprint5.png}
   \caption{Diagramme de classes — Formations \& Notifications}
   \label{fig:class-sprint5}
 \end{figure}

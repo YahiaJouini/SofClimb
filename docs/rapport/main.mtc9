@@ -1,18 +1,18 @@
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {5.1}Backlog du Sprint}{\reset@font\mtcSfont 53}{section.5.1}}
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {5.2}Conception}{\reset@font\mtcSfont 56}{section.5.2}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {5.2.1}Diagramme de cas d'utilisation}{\reset@font\mtcSSfont 57}{subsection.5.2.1}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {5.2.2}Diagramme de séquence~: Modification du profil}{\reset@font\mtcSSfont 57}{subsection.5.2.2}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {5.2.3}Diagramme de classes~: Profil Collaborateur}{\reset@font\mtcSSfont 59}{subsection.5.2.3}}
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {5.3}Réalisation}{\reset@font\mtcSfont 59}{section.5.3}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {5.3.1}Endpoints implémentés}{\reset@font\mtcSSfont 60}{subsection.5.3.1}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {5.3.2}Page de profil collaborateur}{\reset@font\mtcSSfont 60}{subsection.5.3.2}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {5.3.3}Sections CRUD du profil}{\reset@font\mtcSSfont 61}{subsection.5.3.3}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {5.3.4}Mise à jour du profil par CV (Assistant IA)}{\reset@font\mtcSSfont 62}{subsection.5.3.4}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {5.3.5}Profil public}{\reset@font\mtcSSfont 63}{subsection.5.3.5}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {5.3.6}Détail technique du pipeline d'extraction}{\reset@font\mtcSSfont 63}{subsection.5.3.6}}
-{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Extraction duale du texte}{\reset@font\mtcSSSfont 63}{subsubsection*.64}}
-{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Segmentation intelligente}{\reset@font\mtcSSSfont 63}{subsubsection*.65}}
-{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Analyse LLM concurrente}{\reset@font\mtcSSSfont 63}{subsubsection*.66}}
-{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Filtre de pollution}{\reset@font\mtcSSSfont 64}{subsubsection*.67}}
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {5.4}Tests}{\reset@font\mtcSfont 64}{section.5.4}}
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {5.5}Rétrospective}{\reset@font\mtcSfont 65}{section.5.5}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {5.1}Backlog du Sprint}{\reset@font\mtcSfont 52}{section.5.1}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {5.2}Conception}{\reset@font\mtcSfont 55}{section.5.2}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {5.2.1}Diagramme de cas d'utilisation}{\reset@font\mtcSSfont 56}{subsection.5.2.1}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {5.2.2}Diagramme de séquence~: Modification du profil}{\reset@font\mtcSSfont 56}{subsection.5.2.2}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {5.2.3}Diagramme de classes~: Profil Collaborateur}{\reset@font\mtcSSfont 58}{subsection.5.2.3}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {5.3}Réalisation}{\reset@font\mtcSfont 58}{section.5.3}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {5.3.1}Endpoints implémentés}{\reset@font\mtcSSfont 59}{subsection.5.3.1}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {5.3.2}Page de profil collaborateur}{\reset@font\mtcSSfont 59}{subsection.5.3.2}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {5.3.3}Sections CRUD du profil}{\reset@font\mtcSSfont 60}{subsection.5.3.3}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {5.3.4}Mise à jour du profil par CV (Assistant IA)}{\reset@font\mtcSSfont 61}{subsection.5.3.4}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {5.3.5}Profil public}{\reset@font\mtcSSfont 62}{subsection.5.3.5}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {5.3.6}Détail technique du pipeline d'extraction}{\reset@font\mtcSSfont 62}{subsection.5.3.6}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Extraction duale du texte}{\reset@font\mtcSSSfont 62}{subsubsection*.64}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Segmentation intelligente}{\reset@font\mtcSSSfont 62}{subsubsection*.65}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Analyse LLM concurrente}{\reset@font\mtcSSSfont 62}{subsubsection*.66}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Filtre de pollution}{\reset@font\mtcSSSfont 63}{subsubsection*.67}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {5.4}Tests}{\reset@font\mtcSfont 63}{section.5.4}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {5.5}Rétrospective}{\reset@font\mtcSfont 64}{section.5.5}}

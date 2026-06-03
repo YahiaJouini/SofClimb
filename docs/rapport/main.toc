@@ -136,15 +136,15 @@
 \contentsline {subsection}{\numberline {7.2.3}Diagramme de classes}{90}{subsection.7.2.3}%
 \contentsline {subsection}{\numberline {7.2.4}Algorithme de ranking IA}{90}{subsection.7.2.4}%
 \contentsline {section}{\numberline {7.3}Réalisation}{91}{section.7.3}%
-\contentsline {subsection}{\numberline {7.3.1}Endpoints implémentés}{92}{subsection.7.3.1}%
+\contentsline {subsection}{\numberline {7.3.1}Endpoints implémentés}{91}{subsection.7.3.1}%
 \contentsline {subsection}{\numberline {7.3.2}Gestion des projets par le Talent Manager}{92}{subsection.7.3.2}%
 \contentsline {subsubsection}{Création et configuration}{92}{subsubsection*.90}%
-\contentsline {subsection}{\numberline {7.3.3}Marketplace (vue collaborateur)}{93}{subsection.7.3.3}%
-\contentsline {subsection}{\numberline {7.3.4}Gestion des candidatures et staffing}{94}{subsection.7.3.4}%
-\contentsline {subsubsection}{Vue des candidatures (TM)}{94}{subsubsection*.94}%
-\contentsline {subsubsection}{Assignment direct}{94}{subsubsection*.95}%
-\contentsline {subsection}{\numberline {7.3.5}Funnel de staffing}{95}{subsection.7.3.5}%
-\contentsline {subsection}{\numberline {7.3.6}Dashboard Talent Manager}{95}{subsection.7.3.6}%
+\contentsline {subsection}{\numberline {7.3.3}Marketplace (vue collaborateur)}{92}{subsection.7.3.3}%
+\contentsline {subsection}{\numberline {7.3.4}Gestion des candidatures et staffing}{93}{subsection.7.3.4}%
+\contentsline {subsubsection}{Vue des candidatures (TM)}{93}{subsubsection*.94}%
+\contentsline {subsubsection}{Assignment direct}{93}{subsubsection*.95}%
+\contentsline {subsection}{\numberline {7.3.5}Funnel de staffing}{94}{subsection.7.3.5}%
+\contentsline {subsection}{\numberline {7.3.6}Dashboard Talent Manager}{94}{subsection.7.3.6}%
 \contentsline {section}{\numberline {7.4}Tests}{96}{section.7.4}%
 \contentsline {section}{\numberline {7.5}Rétrospective}{97}{section.7.5}%
 \contentsline {chapter}{\numberline {8}Sprint 5 — Catalogue de Formations, Notifications \& Recommandations IA}{98}{chapter.8}%
@@ -153,20 +153,20 @@
 \contentsline {subsection}{\numberline {8.2.1}Diagramme de cas d'utilisation}{104}{subsection.8.2.1}%
 \contentsline {subsection}{\numberline {8.2.2}Diagramme de séquence~: Cycle d'inscription et validation}{105}{subsection.8.2.2}%
 \contentsline {subsection}{\numberline {8.2.3}Architecture WebSocket}{105}{subsection.8.2.3}%
-\contentsline {subsection}{\numberline {8.2.4}Diagramme de classes~: Formations \& Notifications}{106}{subsection.8.2.4}%
-\contentsline {section}{\numberline {8.3}Réalisation}{106}{section.8.3}%
-\contentsline {subsection}{\numberline {8.3.1}Endpoints implémentés}{107}{subsection.8.3.1}%
-\contentsline {subsection}{\numberline {8.3.2}Catalogue de formations}{107}{subsection.8.3.2}%
-\contentsline {subsection}{\numberline {8.3.3}Cycle d'inscription}{108}{subsection.8.3.3}%
-\contentsline {subsection}{\numberline {8.3.4}Notifications temps réel}{108}{subsection.8.3.4}%
-\contentsline {subsubsection}{Backend (FastAPI)}{109}{subsubsection*.109}%
-\contentsline {subsubsection}{Frontend (React)}{109}{subsubsection*.110}%
-\contentsline {subsection}{\numberline {8.3.5}Recommandations IA}{109}{subsection.8.3.5}%
-\contentsline {subsubsection}{Recommandations de compétences}{109}{subsubsection*.112}%
-\contentsline {subsubsection}{Recommandations de formations}{110}{subsubsection*.113}%
-\contentsline {subsection}{\numberline {8.3.6}Talent pool intelligent}{110}{subsection.8.3.6}%
-\contentsline {section}{\numberline {8.4}Tests}{111}{section.8.4}%
-\contentsline {section}{\numberline {8.5}Rétrospective}{112}{section.8.5}%
-\contentsline {chapter}{Conclusion Générale}{113}{chapter*.118}%
-\contentsline {chapter}{Références Bibliographiques}{115}{chapter*.119}%
-\contentsline {chapter}{Webographie}{118}{chapter*.121}%
+\contentsline {subsection}{\numberline {8.2.4}Diagramme de classes~: Formations \& Notifications}{107}{subsection.8.2.4}%
+\contentsline {section}{\numberline {8.3}Réalisation}{107}{section.8.3}%
+\contentsline {subsection}{\numberline {8.3.1}Endpoints implémentés}{108}{subsection.8.3.1}%
+\contentsline {subsection}{\numberline {8.3.2}Catalogue de formations}{108}{subsection.8.3.2}%
+\contentsline {subsection}{\numberline {8.3.3}Cycle d'inscription}{109}{subsection.8.3.3}%
+\contentsline {subsection}{\numberline {8.3.4}Notifications temps réel}{109}{subsection.8.3.4}%
+\contentsline {subsubsection}{Backend (FastAPI)}{110}{subsubsection*.109}%
+\contentsline {subsubsection}{Frontend (React)}{110}{subsubsection*.110}%
+\contentsline {subsection}{\numberline {8.3.5}Recommandations IA}{110}{subsection.8.3.5}%
+\contentsline {subsubsection}{Recommandations de compétences}{110}{subsubsection*.112}%
+\contentsline {subsubsection}{Recommandations de formations}{111}{subsubsection*.113}%
+\contentsline {subsection}{\numberline {8.3.6}Talent pool intelligent}{111}{subsection.8.3.6}%
+\contentsline {section}{\numberline {8.4}Tests}{112}{section.8.4}%
+\contentsline {section}{\numberline {8.5}Rétrospective}{113}{section.8.5}%
+\contentsline {chapter}{Conclusion Générale}{114}{chapter*.118}%
+\contentsline {chapter}{Références Bibliographiques}{116}{chapter*.119}%
+\contentsline {chapter}{Webographie}{119}{chapter*.121}%

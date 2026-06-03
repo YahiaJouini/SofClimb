@@ -10,6 +10,6 @@
 {\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {3.3}Tests logiciels}{\reset@font\mtcSfont 30}{section.3.3}}
 {\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {3.4}Environnement de travail}{\reset@font\mtcSfont 31}{section.3.4}}
 {\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {3.5}Architecture logicielle}{\reset@font\mtcSfont 34}{section.3.5}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {3.5.1}Architecture API REST}{\reset@font\mtcSSfont 35}{subsection.3.5.1}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {3.5.1}Architecture API REST}{\reset@font\mtcSSfont 34}{subsection.3.5.1}}
 {\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {3.5.2}Architecture client-serveur découplée}{\reset@font\mtcSSfont 35}{subsection.3.5.2}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {3.5.3}Organisation du backend (Domain-Driven Design)}{\reset@font\mtcSSfont 36}{subsection.3.5.3}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {3.5.3}Organisation du backend (Domain-Driven Design)}{\reset@font\mtcSSfont 35}{subsection.3.5.3}}
