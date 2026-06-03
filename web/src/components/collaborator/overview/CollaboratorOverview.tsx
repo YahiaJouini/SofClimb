@@ -3,7 +3,6 @@ import { useCollaboratorOverview } from "@/hooks/query/collaborator/useCollabora
 import { StatCard } from "@/components/global/dashboard"
 import { ProfileCompletionCard } from "./ProfileCompletionCard"
 import { SkillsSummaryCard } from "./SkillsSummaryCard"
-import { SkillGapRadar } from "./SkillGapRadar"
 import { ApplicationsStatusCard } from "./ApplicationsStatusCard"
 import { CurrentAssignmentCard } from "./CurrentAssignmentCard"
 import { TrainingRecommendationsCard } from "./TrainingRecommendationsCard"
@@ -42,7 +41,7 @@ export function CollaboratorOverview() {
           title="Training Available"
           value={data.training_recommendations_count}
           icon={Book1}
-          description="Skill-gap courses"
+          description="Recommended courses"
         />
       </div>
 
@@ -55,14 +54,11 @@ export function CollaboratorOverview() {
         />
       </div>
 
-      {/* Row 3: Skills summary + Skill gap radar */}
+      {/* Row 3: Skills summary + Applications breakdown */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <SkillsSummaryCard data={data.skills_summary} />
-        <SkillGapRadar data={data.skill_gap} />
+        <ApplicationsStatusCard data={data.applications} />
       </div>
-
-      {/* Row 4: Applications breakdown */}
-      <ApplicationsStatusCard data={data.applications} />
     </div>
   )
 }

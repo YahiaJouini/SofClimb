@@ -32,21 +32,6 @@ class SkillsSummaryDTO(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
-class GapSkillItemDTO(BaseModel):
-    skill_name: str
-    required: bool
-    has_skill: bool
-    model_config = ConfigDict(from_attributes=True)
-
-
-class SkillGapDTO(BaseModel):
-    target_position: str
-    matched_skills: int
-    total_required: int
-    gap_skills: list[GapSkillItemDTO]
-    model_config = ConfigDict(from_attributes=True)
-
-
 class ApplicationsSummaryDTO(BaseModel):
     pending: int
     under_review: int
@@ -70,7 +55,6 @@ class CurrentAssignmentDTO(BaseModel):
 class CollaboratorOverviewSchema(BaseModel):
     profile_completion: ProfileCompletionDTO
     skills_summary: SkillsSummaryDTO
-    skill_gap: SkillGapDTO | None
     applications: ApplicationsSummaryDTO
     current_assignment: CurrentAssignmentDTO | None
     training_recommendations_count: int

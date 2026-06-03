@@ -47,16 +47,6 @@ export function CollaboratorOverviewSkeleton() {
           </Card>
         ))}
       </div>
-
-      {/* Bottom full width */}
-      <Card className="h-full">
-        <CardHeader className="border-b pb-3">
-          <Skeleton className="h-4 w-36" />
-        </CardHeader>
-        <CardContent className="px-4 pt-4">
-          <Skeleton className="h-20 w-full rounded-lg" />
-        </CardContent>
-      </Card>
     </div>
   )
 }
