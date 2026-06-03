@@ -129,9 +129,17 @@ class AdminOverviewService:
             .order_by(cast(User.created_at, Date))
         )
         result = await self.db.execute(stmt)
+        counts_by_date = {row.reg_date: row.reg_count for row in result.all()}
+
+        # Fill all 30 days so the chart renders a continuous line
+        today = date.today()
         return [
-            RegistrationTrendDTO(date=row.reg_date, count=row.reg_count)
-            for row in result.all()
+            RegistrationTrendDTO(
+                date=thirty_days_ago + timedelta(days=i),
+                count=counts_by_date.get(thirty_days_ago + timedelta(days=i), 0),
+            )
+            for i in range(31)
+            if (thirty_days_ago + timedelta(days=i)) <= today
         ]
 
     async def _taxonomy_stats(self) -> TaxonomyStatsDTO:

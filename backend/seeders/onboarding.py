@@ -1,3 +1,5 @@
+from datetime import datetime, timedelta, timezone
+
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.models.user import User
@@ -16,6 +18,7 @@ async def seed_onboarding_collaborator(session: AsyncSession, dept_map: dict[str
         is_onboarded=False,
         department_id=dept_map["Digital & Software Engineering (DSE)"],
         job_position_id=pos_map["Junior Software Engineer"],
+        created_at=datetime.now(timezone.utc) - timedelta(days=1, hours=5),
     )
     session.add(user)
     await session.flush()
