@@ -4,6 +4,7 @@ import { Sms, Call, Location, Link, Code, Edit2 } from "iconsax-react"
 import { Button } from "@/components/ui/button"
 import { EditContactDialog } from "./EditContactDialog"
 import ProfileSectionCard from "./ProfileSectionCard"
+import { useUpdateContactInfo } from "@/hooks/query/collaborator/useCollaborator"
 
 import type { Collaborator } from "@/types/collaborator"
 
@@ -13,6 +14,7 @@ type ContactCardProps = {
 
 export function ContactCard({ collaborator }: ContactCardProps) {
   const [contactOpen, setContactOpen] = useState(false)
+  const updateContactInfo = useUpdateContactInfo()
 
   const location = [
     collaborator.street,
@@ -77,12 +79,7 @@ export function ContactCard({ collaborator }: ContactCardProps) {
         open={contactOpen}
         onOpenChange={setContactOpen}
         defaultValues={collaborator}
-        onUpdate={async (data) => {
-          // Assuming useUpdateContactInfo is handled at a higher level
-          // or properly imported if you retain the mutation hook here.
-          // If you need the hook here, ensure you import it and call mutateAsync.
-          console.log("Update triggered:", data)
-        }}
+        onUpdate={(data) => updateContactInfo.mutateAsync(data)}
       />
     </ProfileSectionCard>
   )

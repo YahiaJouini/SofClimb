@@ -1,5 +1,5 @@
 from uuid import UUID
-from sqlalchemy import select
+from sqlalchemy import select, desc, nulls_first
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.exceptions import ResourceNotFoundException
 from app.database.models.enum import NotificationType
@@ -18,7 +18,12 @@ class CertificationService:
 
     async def get_all(self, user_id: UUID) -> list[Certification]:
         result = await self.db.execute(
-            select(Certification).where(Certification.collaborator_id == user_id)
+            select(Certification)
+            .where(Certification.collaborator_id == user_id)
+            .order_by(
+                nulls_first(desc(Certification.expiration_date)),
+                desc(Certification.issue_date),
+            )
         )
         return list(result.scalars().all())
 

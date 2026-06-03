@@ -72,16 +72,20 @@ class Collaborator(Base):
         back_populates="collaborator", uselist=False, lazy="raise"
     )
     work_experiences: Mapped[List["WorkExperience"]] = relationship(
-        back_populates="collaborator", lazy="raise"
+        back_populates="collaborator", lazy="raise",
+        order_by="desc(WorkExperience.end_date).nulls_first(), desc(WorkExperience.start_date)",
     )
     educations: Mapped[List["Education"]] = relationship(
-        back_populates="collaborator", lazy="raise"
+        back_populates="collaborator", lazy="raise",
+        order_by="desc(Education.end_date).nulls_first(), desc(Education.start_date)",
     )
     trainings: Mapped[List["Training"]] = relationship(
-        back_populates="collaborator", lazy="raise"
+        back_populates="collaborator", lazy="raise",
+        order_by="desc(Training.end_date).nulls_first(), desc(Training.start_date)",
     )
     certifications: Mapped[List["Certification"]] = relationship(
-        back_populates="collaborator", lazy="raise"
+        back_populates="collaborator", lazy="raise",
+        order_by="desc(Certification.expiration_date).nulls_first(), desc(Certification.issue_date)",
     )
 
 
