@@ -1,5 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router"
-import { useState } from "react"
+import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { format } from "date-fns"
 import {
   Notification as NotificationIcon,
@@ -18,10 +17,13 @@ import {
   useMarkAllNotificationsRead,
 } from "@/hooks/mutations/useNotificationMutations"
 import Pagination from "@/components/global/Pagination"
+import { notificationFiltersSchema } from "@/schema/filters"
+import type { NotificationFiltersType } from "@/schema/filters"
 import type { NotificationType } from "@/types/notification"
 
 export const Route = createFileRoute("/_protected/notifications")({
   staticData: { title: "Notifications" },
+  validateSearch: (search) => notificationFiltersSchema.parse(search),
   component: NotificationsPage,
 })
 
@@ -56,19 +58,22 @@ const getIconForType = (type: NotificationType) => {
 }
 
 function NotificationsPage() {
-  const [activeTab, setActiveTab] = useState<"all" | "unread">("all")
-  const [page, setPage] = useState({ pageIndex: 0, pageSize: 20 })
+  const search = Route.useSearch()
+  const navigate = useNavigate()
 
-  const { data, isLoading } = useNotifications(page)
+  const updateSearch = (patch: Partial<NotificationFiltersType>) => {
+    navigate({ to: ".", search: (prev) => ({ ...prev, ...patch }) })
+  }
+
+  const { data, isLoading } = useNotifications({
+    page: search.page,
+    size: search.size,
+    tab: search.tab,
+  })
   const markAsReadMutation = useMarkNotificationRead()
   const markAllAsReadMutation = useMarkAllNotificationsRead()
 
-  // For frontend filtering of unread if the backend doesn't support an unread filter yet
-  // We'll just filter what we get back from the page. In a real app, the API should take a filter param.
-  // Assuming the API gives everything paginated.
-  const filteredNotifications = (data?.items ?? []).filter((n) =>
-    activeTab === "unread" ? !n.is_read : true,
-  )
+  const notifications = data?.items ?? []
 
   return (
     <div className="flex flex-col space-y-6">
@@ -94,10 +99,9 @@ function NotificationsPage() {
       </div>
 
       <Tabs
-        value={activeTab}
+        value={search.tab}
         onValueChange={(val) => {
-          setActiveTab(val as "all" | "unread")
-          setPage({ pageIndex: 0, pageSize: 20 }) // Reset page on tab change
+          updateSearch({ tab: val as "all" | "unread", page: 1 })
         }}
         className="w-full space-y-4"
       >
@@ -113,7 +117,7 @@ function NotificationsPage() {
                 Loading notifications...
               </span>
             </div>
-          ) : filteredNotifications.length === 0 ? (
+          ) : notifications.length === 0 ? (
             <div className="flex flex-1 flex-col items-center justify-center p-16 text-center">
               <NotificationIcon
                 size="48"
@@ -122,13 +126,13 @@ function NotificationsPage() {
               <h3 className="text-lg font-medium">No notifications</h3>
               <p className="text-muted-foreground mt-1 text-sm">
                 You're all caught up! There are no{" "}
-                {activeTab === "unread" ? "unread " : ""}notifications to show.
+                {search.tab === "unread" ? "unread " : ""}notifications to show.
               </p>
             </div>
           ) : (
             <>
               <div className="divide-border flex flex-col divide-y">
-                {filteredNotifications.map((notification) => (
+                {notifications.map((notification) => (
                   <div
                     key={notification.id}
                     className={`hover:bg-muted/30 flex items-start gap-4 p-4 transition-colors ${
@@ -191,16 +195,14 @@ function NotificationsPage() {
                 ))}
               </div>
 
-              {data && data.pages > 1 && activeTab === "all" && (
+              {data && data.pages > 1 && (
                 <div className="mt-auto border-t p-4">
                   <Pagination
                     pages={data.pages}
-                    page={page.pageIndex + 1}
-                    hasNextPage={page.pageIndex + 1 < data.pages}
-                    hasPrevPage={page.pageIndex > 0}
-                    onPageChange={(newPage) =>
-                      setPage((prev) => ({ ...prev, pageIndex: newPage - 1 }))
-                    }
+                    page={search.page}
+                    hasNextPage={search.page < data.pages}
+                    hasPrevPage={search.page > 1}
+                    onPageChange={(newPage) => updateSearch({ page: newPage })}
                   />
                 </div>
               )}

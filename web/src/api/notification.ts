@@ -1,6 +1,5 @@
 import { apiClient } from "@/lib/axios"
-import type { Paginated } from "@/types/global"
-import type { PaginationState } from "@tanstack/react-table"
+import type { Paginated, PaginationParams } from "@/types/global"
 import type { NotificationResponse } from "@/types/notification"
 
 export interface NotificationDropdownResponse {
@@ -12,19 +11,24 @@ export interface NotificationDropdownResponse {
   }
 }
 
+export type NotificationParams = PaginationParams & {
+  tab?: "all" | "unread"
+}
+
 export const notificationKeys = {
   all: ["notifications"] as const,
-  list: (params: PaginationState) => [...notificationKeys.all, "list", params] as const,
+  list: (params?: unknown) => [...notificationKeys.all, "list", params] as const,
   dropdown: () => [...notificationKeys.all, "dropdown"] as const,
 }
 
 export const getNotifications = async (
-  params: PaginationState
+  params: NotificationParams,
 ): Promise<Paginated<NotificationResponse>> => {
   const { data } = await apiClient.get("/notifications", {
     params: {
-      page: params.pageIndex + 1,
-      size: params.pageSize,
+      page: params.page,
+      size: params.size,
+      is_read: params.tab === "unread" ? false : undefined,
     },
   })
   return data.data
