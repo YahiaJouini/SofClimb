@@ -57,6 +57,14 @@ export const getProjectColumns = (
     header: "Project Lead",
     cell: ({ row }) => {
       const lead = row.original.lead
+      if (!lead)
+        return (
+          <TableCell>
+            <span className="text-muted-foreground text-xs italic">
+              No lead
+            </span>
+          </TableCell>
+        )
       return (
         <TableCell>
           <div className="flex items-center gap-3">
@@ -206,7 +214,9 @@ export const getProjectColumns = (
                   onClick={() => onDelete(project.id)}
                 >
                   <Trash className="mr-2.5 h-4 w-4" />
-                  <span className="text-sm font-medium">Delete Permanently</span>
+                  <span className="text-sm font-medium">
+                    Delete Permanently
+                  </span>
                 </DropdownMenuItem>
               )}
             </DropdownMenuContent>

@@ -8,11 +8,11 @@ import type { BaseDialogProps } from "@/types/dialog"
 import type { UUID } from "@/types/global"
 import { Link } from "@tanstack/react-router"
 import {
-    Briefcase,
-    Calendar,
-    ExportSquare,
-    Profile2User,
-    ShieldTick,
+  Briefcase,
+  Calendar,
+  ExportSquare,
+  Profile2User,
+  ShieldTick,
 } from "iconsax-react"
 import { useRef } from "react"
 import { RoleSummaryList } from "./RoleSummaryList"
@@ -40,11 +40,12 @@ export function MarketplaceQuickViewDialog({
   const renderProject = project || cachedProject.current
 
   // 3. Count roles that match the user's profile (>= MATCH_GATE)
-  const rolesMatchingProfile = renderProject?.roles.filter(
-    (role) =>
-      role.skills.length > 0 &&
-      Math.round((role.match_count / role.skills.length) * 100) >= MATCH_GATE,
-  ).length ?? 0
+  const rolesMatchingProfile =
+    renderProject?.roles.filter(
+      (role) =>
+        role.skills.length > 0 &&
+        Math.round((role.match_count / role.skills.length) * 100) >= MATCH_GATE,
+    ).length ?? 0
 
   return (
     <BaseDialog
@@ -69,7 +70,8 @@ export function MarketplaceQuickViewDialog({
                 View Roles &amp; Apply{" "}
                 <ExportSquare
                   size="16"
-                  variant="Bold" color="currentColor"
+                  variant="Bold"
+                  color="currentColor"
                   className="ml-2"
                 />
               </Link>
@@ -119,7 +121,8 @@ export function MarketplaceQuickViewDialog({
                 <div className="flex items-center gap-1.5">
                   <Profile2User
                     size="16"
-                    variant="Outline" color="currentColor"
+                    variant="Outline"
+                    color="currentColor"
                   />
                   <span>{renderProject.roles.length} Open Roles</span>
                 </div>
@@ -127,7 +130,8 @@ export function MarketplaceQuickViewDialog({
                   <div className="flex items-center gap-1.5">
                     <ShieldTick
                       size="16"
-                      variant="Outline" color="currentColor"
+                      variant="Outline"
+                      color="currentColor"
                     />
                     <span className="text-primary font-semibold">
                       {rolesMatchingProfile} Role
@@ -139,22 +143,25 @@ export function MarketplaceQuickViewDialog({
             </div>
 
             {/* Project Lead Card */}
-            <div className="bg-background flex shrink-0 items-center gap-3 rounded-xl border p-3 px-4 shadow-sm">
-              <UserAvatar
-                imageUrl={renderProject.lead.image_url}
-                firstName={renderProject.lead.first_name}
-                lastName={renderProject.lead.last_name}
-                className="border-primary/10 h-10 w-10 border-2"
-              />
-              <div className="flex flex-col">
-                <span className="text-muted-foreground mb-1 text-[10px] leading-none font-bold tracking-widest uppercase">
-                  Lead
-                </span>
-                <span className="text-sm font-semibold">
-                  {renderProject.lead.first_name} {renderProject.lead.last_name}
-                </span>
+            {renderProject.lead && (
+              <div className="bg-background flex shrink-0 items-center gap-3 rounded-xl border p-3 px-4 shadow-sm">
+                <UserAvatar
+                  imageUrl={renderProject.lead.image_url}
+                  firstName={renderProject.lead.first_name}
+                  lastName={renderProject.lead.last_name}
+                  className="border-primary/10 h-10 w-10 border-2"
+                />
+                <div className="flex flex-col">
+                  <span className="text-muted-foreground mb-1 text-[10px] leading-none font-bold tracking-widest uppercase">
+                    Lead
+                  </span>
+                  <span className="text-sm font-semibold">
+                    {renderProject.lead.first_name}{" "}
+                    {renderProject.lead.last_name}
+                  </span>
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           {/* Content Area */}
@@ -186,7 +193,8 @@ export function MarketplaceQuickViewDialog({
                 <h4 className="text-muted-foreground flex items-center gap-2 text-xs font-bold tracking-widest uppercase">
                   <ShieldTick
                     size="12"
-                    variant="Outline" color="currentColor"
+                    variant="Outline"
+                    color="currentColor"
                   />{" "}
                   Available Positions
                 </h4>
@@ -204,7 +212,8 @@ export function MarketplaceQuickViewDialog({
           <div className="bg-muted flex h-12 w-12 items-center justify-center rounded-full">
             <Profile2User
               size="24"
-              variant="Outline" color="currentColor"
+              variant="Outline"
+              color="currentColor"
               className="text-muted-foreground"
             />
           </div>

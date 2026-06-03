@@ -28,8 +28,10 @@ class CollaboratorProjectBaseService:
         return role
 
     @staticmethod
-    def _collaborator_tiny(collaborator: Collaborator) -> CollaboratorTinyOut:
+    def _collaborator_tiny(collaborator: Collaborator | None) -> CollaboratorTinyOut | None:
         """Transforms a loaded Collaborator ORM model into a TinyOut schema."""
+        if collaborator is None:
+            return None
         user = collaborator.user
         position_title = user.job_position.title if user.job_position else None
 

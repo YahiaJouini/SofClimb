@@ -3,7 +3,18 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database.models.user import User
 from app.database.models.collaborator import Collaborator
 from app.database.models.enum import SystemRole, MobilityStatus
-from seeders.constants import COLLAB_YAHIA_ID, COLLAB_ANAS_ID
+from seeders.constants import (
+    COLLAB_YAHIA_ID,
+    COLLAB_ANAS_ID,
+    COLLAB_SARAH_ID,
+    COLLAB_KARIM_ID,
+    COLLAB_NOUR_ID,
+    COLLAB_OMAR_ID,
+    COLLAB_LINA_ID,
+    COLLAB_MEHDI_ID,
+    COLLAB_AMIRA_ID,
+    COLLAB_YOUSSEF_ID,
+)
 
 
 async def seed_active_collaborators(session: AsyncSession, dept_map: dict[str, int], pos_map: dict[str, int]) -> None:
@@ -25,6 +36,70 @@ async def seed_active_collaborators(session: AsyncSession, dept_map: dict[str, i
             "email": "anaskamel.farah@gmail.com",
             "department_id": dept_map["Digital & Software Engineering (DSE)"],
             "job_position_id": pos_map["Junior Software Engineer"],
+        },
+        {
+            "id": COLLAB_SARAH_ID,
+            "first_name": "Sarah",
+            "last_name": "Ben Amor",
+            "email": "sarah.benamor@sofrecom.com",
+            "department_id": dept_map["Digital & Software Engineering (DSE)"],
+            "job_position_id": pos_map["Senior Software Engineer"],
+        },
+        {
+            "id": COLLAB_KARIM_ID,
+            "first_name": "Karim",
+            "last_name": "Trabelsi",
+            "email": "karim.trabelsi@sofrecom.com",
+            "department_id": dept_map["Cloud & DevOps Architecture (CDA)"],
+            "job_position_id": pos_map["DevOps Engineer"],
+        },
+        {
+            "id": COLLAB_NOUR_ID,
+            "first_name": "Nour",
+            "last_name": "Gharbi",
+            "email": "nour.gharbi@sofrecom.com",
+            "department_id": dept_map["Data & Artificial Intelligence (DAI)"],
+            "job_position_id": pos_map["Data Scientist"],
+        },
+        {
+            "id": COLLAB_OMAR_ID,
+            "first_name": "Omar",
+            "last_name": "Khemiri",
+            "email": "omar.khemiri@sofrecom.com",
+            "department_id": dept_map["Digital & Software Engineering (DSE)"],
+            "job_position_id": pos_map["Tech Lead"],
+        },
+        {
+            "id": COLLAB_LINA_ID,
+            "first_name": "Lina",
+            "last_name": "Mansouri",
+            "email": "lina.mansouri@sofrecom.com",
+            "department_id": dept_map["Agile Delivery & Management (ADM)"],
+            "job_position_id": pos_map["Product Owner"],
+        },
+        {
+            "id": COLLAB_MEHDI_ID,
+            "first_name": "Mehdi",
+            "last_name": "Bouazizi",
+            "email": "mehdi.bouazizi@sofrecom.com",
+            "department_id": dept_map["Cloud & DevOps Architecture (CDA)"],
+            "job_position_id": pos_map["Cloud Infrastructure Architect"],
+        },
+        {
+            "id": COLLAB_AMIRA_ID,
+            "first_name": "Amira",
+            "last_name": "Jebali",
+            "email": "amira.jebali@sofrecom.com",
+            "department_id": dept_map["Data & Artificial Intelligence (DAI)"],
+            "job_position_id": pos_map["AI Engineer"],
+        },
+        {
+            "id": COLLAB_YOUSSEF_ID,
+            "first_name": "Youssef",
+            "last_name": "Hammami",
+            "email": "youssef.hammami@sofrecom.com",
+            "department_id": dept_map["Digital & Software Engineering (DSE)"],
+            "job_position_id": pos_map["Solutions Architect"],
         },
     ]
 

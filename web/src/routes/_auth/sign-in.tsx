@@ -78,7 +78,7 @@ function SignIn() {
               }
               loading={requestForm.formState.isSubmitting}
             />
-            <div className="mt-1 flex items-center gap-2 px-1">
+            <div className="mt-1 flex items-center justify-center  gap-2 px-1">
               <ShieldTick size={16} variant="Bold" color="currentColor" className="shrink-0 text-primary" />
               <p className="text-muted-foreground text-xs">
                 Passwordless authentication — secure, fast, and enterprise-grade.

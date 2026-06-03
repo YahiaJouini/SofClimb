@@ -26,7 +26,12 @@ type Props = {
   onViewTeam: () => void
 }
 
-export function ProjectDetailHeader({ project, onArchive, onDelete, onViewTeam }: Props) {
+export function ProjectDetailHeader({
+  project,
+  onArchive,
+  onDelete,
+  onViewTeam,
+}: Props) {
   const lead = project.lead
   const isArchived = project.status === "ARCHIVED"
 
@@ -50,10 +55,15 @@ export function ProjectDetailHeader({ project, onArchive, onDelete, onViewTeam }
       <div className="flex items-start justify-between gap-4 p-6 pb-0">
         <div className="flex min-w-0 flex-1 items-center gap-3">
           <div className="bg-primary/10 border-primary/20 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border">
-            <Briefcase size="20" variant="Bold" color="currentColor" className="text-primary" />
+            <Briefcase
+              size="20"
+              variant="Bold"
+              color="currentColor"
+              className="text-primary"
+            />
           </div>
           <div className="min-w-0 flex-1">
-            <h1 className="text-foreground text-xl font-bold tracking-tight sm:text-2xl truncate">
+            <h1 className="text-foreground truncate text-xl font-bold tracking-tight sm:text-2xl">
               {project.name}
             </h1>
           </div>
@@ -132,7 +142,7 @@ export function ProjectDetailHeader({ project, onArchive, onDelete, onViewTeam }
 
       {/* Description */}
       {project.description && (
-        <p className="text-muted-foreground px-6 pt-2 text-sm leading-relaxed line-clamp-2">
+        <p className="text-muted-foreground line-clamp-2 px-6 pt-2 text-sm leading-relaxed">
           {project.description}
         </p>
       )}
@@ -140,21 +150,23 @@ export function ProjectDetailHeader({ project, onArchive, onDelete, onViewTeam }
       {/* Inline metadata row */}
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 px-6 py-4">
         {/* Project Lead — inline */}
-        <div className="flex items-center gap-2">
-          <div className="ring-primary/20 h-7 w-7 shrink-0 overflow-hidden rounded-full ring-1">
-            <UserAvatar
-              imageUrl={lead.image_url}
-              firstName={lead.first_name}
-              lastName={lead.last_name}
-            />
+        {lead && (
+          <div className="flex items-center gap-2">
+            <div className="ring-primary/20 h-7 w-7 shrink-0 overflow-hidden rounded-full ring-1">
+              <UserAvatar
+                imageUrl={lead.image_url}
+                firstName={lead.first_name}
+                lastName={lead.last_name}
+              />
+            </div>
+            <div className="flex items-center gap-1 text-sm">
+              <span className="text-muted-foreground">Led by</span>
+              <span className="text-foreground font-semibold">
+                {lead.first_name} {lead.last_name}
+              </span>
+            </div>
           </div>
-          <div className="flex items-center gap-1 text-sm">
-            <span className="text-muted-foreground">Led by</span>
-            <span className="text-foreground font-semibold">
-              {lead.first_name} {lead.last_name}
-            </span>
-          </div>
-        </div>
+        )}
 
         <Separator />
 

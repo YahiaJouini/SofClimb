@@ -1,13 +1,8 @@
-import {
-    Calendar,
-    Crown,
-    FolderKanban,
-    Users,
-} from "lucide-react"
+import { Calendar, Crown, FolderKanban, Users } from "lucide-react"
 
 import {
-    CollaboratorPreviewDialog,
-    useCollaboratorPreview,
+  CollaboratorPreviewDialog,
+  useCollaboratorPreview,
 } from "@/components/global/CollaboratorPreviewDialog"
 import { PageHeader } from "@/components/global/PageHeader"
 import { UserAvatar } from "@/components/global/UserAvatar"
@@ -51,7 +46,7 @@ export function MarketplaceDetailContent({ projectId }: Props) {
   })()
 
   const handleApply = async (roleId: number) => {
-      await applyToRole(roleId)   
+    await applyToRole(roleId)
   }
 
   return (
@@ -94,28 +89,30 @@ export function MarketplaceDetailContent({ projectId }: Props) {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation()
-              openPreview(project.lead.id)
-            }}
-            className="flex items-center gap-3 rounded-lg p-1.5 transition-colors hover:bg-muted/40 cursor-pointer"
-          >
-            <div className="ring-border h-10 w-10 shrink-0 overflow-hidden rounded-full ring-2">
-              <UserAvatar
-                imageUrl={project.lead.image_url}
-                firstName={project.lead.first_name}
-                lastName={project.lead.last_name}
-              />
-            </div>
-            <div className="text-left">
-              <p className="text-foreground text-sm font-semibold">
-                {project.lead.first_name} {project.lead.last_name}
-              </p>
-              <p className="text-muted-foreground text-xs">Project Lead</p>
-            </div>
-          </button>
+          {project.lead && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation()
+                openPreview(project.lead!.id)
+              }}
+              className="hover:bg-muted/40 flex cursor-pointer items-center gap-3 rounded-lg p-1.5 transition-colors"
+            >
+              <div className="ring-border h-10 w-10 shrink-0 overflow-hidden rounded-full ring-2">
+                <UserAvatar
+                  imageUrl={project.lead.image_url}
+                  firstName={project.lead.first_name}
+                  lastName={project.lead.last_name}
+                />
+              </div>
+              <div className="text-left">
+                <p className="text-foreground text-sm font-semibold">
+                  {project.lead.first_name} {project.lead.last_name}
+                </p>
+                <p className="text-muted-foreground text-xs">Project Lead</p>
+              </div>
+            </button>
+          )}
         </div>
       </div>
 
@@ -160,7 +157,7 @@ export function MarketplaceDetailContent({ projectId }: Props) {
                 key={member.id}
                 type="button"
                 onClick={() => openPreview(member.id)}
-                className="hover:bg-muted/30 flex items-center gap-3 rounded-lg p-2 transition-colors cursor-pointer w-full"
+                className="hover:bg-muted/30 flex w-full cursor-pointer items-center gap-3 rounded-lg p-2 transition-colors"
               >
                 <div className="h-8 w-8 shrink-0 overflow-hidden rounded-full">
                   <UserAvatar
@@ -170,10 +167,10 @@ export function MarketplaceDetailContent({ projectId }: Props) {
                   />
                 </div>
                 <div className="min-w-0 flex-1 text-left">
-                  <p className="text-foreground text-sm font-medium truncate">
+                  <p className="text-foreground truncate text-sm font-medium">
                     {member.first_name} {member.last_name}
                   </p>
-                  <p className="text-muted-foreground text-xs truncate">
+                  <p className="text-muted-foreground truncate text-xs">
                     {member.role_title}
                   </p>
                 </div>
