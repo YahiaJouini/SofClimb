@@ -51,7 +51,8 @@ export function OpenRolesChart({ data }: OpenRolesChartProps) {
   }
 
   const chartData = data.map((role) => ({
-    label: `${role.role_title} (${role.project_name})`,
+    label: role.role_title,
+    project: role.project_name,
     gap: role.headcount - role.filled,
   }))
 
@@ -61,15 +62,25 @@ export function OpenRolesChart({ data }: OpenRolesChartProps) {
       icon={Briefcase}
       description="Biggest staffing gaps by unfilled headcount"
     >
-      <ChartContainer config={chartConfig} className="min-h-[200px] max-h-56 w-full">
-        <BarChart data={chartData} layout="vertical" margin={{ left: 8 }}>
+      <ChartContainer
+        config={chartConfig}
+        className="max-h-64 min-h-[200px] w-full"
+      >
+        <BarChart
+          data={chartData}
+          layout="vertical"
+          margin={{ left: 8, right: 16 }}
+        >
           <YAxis
             dataKey="label"
             type="category"
             tickLine={false}
             axisLine={false}
-            width={140}
-            tick={{ fontSize: 10 }}
+            width={170}
+            tick={{ fontSize: 11 }}
+            tickFormatter={(value: string) =>
+              value.length > 24 ? `${value.slice(0, 22)}…` : value
+            }
           />
           <XAxis type="number" hide />
           <ChartTooltip content={<ChartTooltipContent />} />
