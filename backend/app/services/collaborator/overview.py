@@ -15,8 +15,7 @@ from app.database.models.collaborator import (
 )
 from app.database.models.contact_info import ContactInformation
 from app.database.models.education import Education
-from app.database.models.enum import ProjectNeedStatus
-from app.database.models.project import Project, ProjectNeedSkill, ProjectRole
+from app.database.models.project import Project, ProjectRole
 from app.database.models.skill import Skill
 from app.database.models.user import User
 from app.database.models.work_experience import WorkExperience
@@ -24,10 +23,8 @@ from app.schemas.collaborator.overview import (
     ApplicationsSummaryDTO,
     CollaboratorOverviewSchema,
     CurrentAssignmentDTO,
-    GapSkillItemDTO,
     ProfileCompletionDTO,
     RecentSkillDTO,
-    SkillGapDTO,
     SkillsSummaryDTO,
 )
 
@@ -40,7 +37,6 @@ class CollaboratorOverviewService:
     async def get_overview(self) -> CollaboratorOverviewSchema:
         profile_completion = await self._profile_completion()
         skills_summary = await self._skills_summary()
-        skill_gap = await self._skill_gap()
         applications = await self._applications_summary()
         current_assignment = await self._current_assignment()
         training_recs_count = await self._training_recommendations_count()
@@ -48,7 +44,6 @@ class CollaboratorOverviewService:
         return CollaboratorOverviewSchema(
             profile_completion=profile_completion,
             skills_summary=skills_summary,
-            skill_gap=skill_gap,
             applications=applications,
             current_assignment=current_assignment,
             training_recommendations_count=training_recs_count,
@@ -156,79 +151,6 @@ class CollaboratorOverviewService:
             total_skills=total_skills,
             by_proficiency=by_proficiency,
             recent_additions=recent_additions,
-        )
-
-    # ── Skill Gap Analysis ────────────────────────────────────────────────
-
-    async def _skill_gap(self) -> SkillGapDTO | None:
-        # Get user's job position
-        user = await self.db.get(User, self.user_id)
-        if not user or not user.job_position_id:
-            return None
-
-        # Find open project roles matching the user's job position title
-        position_stmt = select(User.job_position_id).where(User.id == self.user_id)
-        position_id = await self.db.scalar(position_stmt)
-        if not position_id:
-            return None
-
-        # Get position title for display
-        from app.database.models.position import Position
-
-        position = await self.db.get(Position, position_id)
-        if not position:
-            return None
-
-        # Find required skills from OPEN project roles that match position title
-        required_skills_stmt = (
-            select(func.distinct(ProjectNeedSkill.skill_id))
-            .join(ProjectRole, ProjectNeedSkill.project_role_id == ProjectRole.id)
-            .where(
-                ProjectRole.status == ProjectNeedStatus.OPEN,
-                func.lower(ProjectRole.title).contains(func.lower(position.title)),
-            )
-        )
-        result = await self.db.execute(required_skills_stmt)
-        required_skill_ids: set[int] = {row[0] for row in result.all()}
-
-        if not required_skill_ids:
-            return SkillGapDTO(
-                target_position=position.title,
-                matched_skills=0,
-                total_required=0,
-                gap_skills=[],
-            )
-
-        # Get collaborator's current skills
-        collab_skills_stmt = select(CollaboratorSkill.skill_id).where(
-            CollaboratorSkill.collaborator_id == self.user_id
-        )
-        collab_result = await self.db.execute(collab_skills_stmt)
-        collab_skill_ids: set[int] = {row[0] for row in collab_result.all()}
-
-        # Build gap analysis
-        matched = required_skill_ids & collab_skill_ids
-
-        # Get skill names for gap display
-        all_relevant_ids = list(required_skill_ids)
-        skills_stmt = select(Skill.id, Skill.name).where(Skill.id.in_(all_relevant_ids))
-        skills_result = await self.db.execute(skills_stmt)
-        skill_names = {row.id: row.name for row in skills_result.all()}
-
-        gap_skills = [
-            GapSkillItemDTO(
-                skill_name=skill_names.get(sid, "Unknown"),
-                required=True,
-                has_skill=sid in collab_skill_ids,
-            )
-            for sid in required_skill_ids
-        ]
-
-        return SkillGapDTO(
-            target_position=position.title,
-            matched_skills=len(matched),
-            total_required=len(required_skill_ids),
-            gap_skills=gap_skills,
         )
 
     # ── Applications Summary ──────────────────────────────────────────────

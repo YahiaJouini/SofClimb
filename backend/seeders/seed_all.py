@@ -33,6 +33,7 @@ from seeders.talent_manager import seed_talent_manager  # noqa: E402
 from seeders.skills import seed_skills  # noqa: E402
 from seeders.collaborators import seed_active_collaborators  # noqa: E402
 from seeders.onboarding import seed_onboarding_collaborator  # noqa: E402
+from seeders.demo_data import seed_demo_data  # noqa: E402
 
 
 TABLES_TO_TRUNCATE = [
@@ -119,8 +120,13 @@ async def seed_all() -> None:
             await session.commit()
 
             # ── 7. Onboarding Collaborator ────────────────────────────────
-            print("[SEEDER] [7/7] Starting Onboarding Collaborator seeding...")
+            print("[SEEDER] [7/8] Starting Onboarding Collaborator seeding...")
             await seed_onboarding_collaborator(session, dept_map, pos_map)
+            await session.commit()
+
+            # ── 8. Demo Data (Projects, Skills, Applications, Trainings) ──
+            print("[SEEDER] [8/8] Starting Demo Data seeding...")
+            await seed_demo_data(session)
             await session.commit()
 
             # ── Done ──────────────────────────────────────────────────────

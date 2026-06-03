@@ -54,22 +54,22 @@ export function ApplicationsStatusCard({ data }: ApplicationsStatusCardProps) {
       icon={Task}
       description={`${data.total} total applications`}
     >
-      <div className="grid grid-cols-2 gap-3 py-2 sm:grid-cols-4">
+      <div className="flex flex-col gap-3 py-2">
         {STATUS_CONFIG.map((status) => (
           <div
             key={status.key}
-            className="flex flex-col items-center gap-1 rounded-lg border p-3"
+            className="flex items-center justify-between rounded-lg border p-3"
           >
-            <span className="text-foreground text-xl font-semibold">
-              {data[status.key]}
-            </span>
             <span
               className={cn(
-                "rounded-full px-2 py-0.5 text-xs font-medium",
+                "rounded-full px-2.5 py-0.5 text-xs font-medium",
                 status.className,
               )}
             >
               {status.label}
+            </span>
+            <span className="text-foreground text-lg font-semibold">
+              {data[status.key]}
             </span>
           </div>
         ))}
