@@ -66,7 +66,7 @@ profil assistée par IA via un nouveau CV.
   % ── US-10 ──
   \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux gérer mes informations de contact.}}
   & Implémenter l'endpoint de mise à jour des contacts (téléphone, LinkedIn, GitHub)
-  & L'endpoint valide le format du numéro de téléphone et des URLs (LinkedIn, GitHub). Les champs invalides retournent une erreur 422 avec le détail du champ en erreur.
+  & L'endpoint accepte les champs téléphone, LinkedIn et GitHub en texte libre (\texttt{str | None}). Les champs non fournis ne sont pas modifiés. Aucune validation de format spécifique n'est appliquée côté serveur.
   & 1 \\
   \cline{2-4}
   & Développer le dialogue d'édition des contacts
@@ -77,7 +77,7 @@ profil assistée par IA via un nouveau CV.
   % ── US-11 ──
   \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux ajouter, modifier et supprimer mes entrées de formation académique.}}
   & Implémenter les endpoints CRUD pour les formations académiques
-  & Les endpoints permettent la création (diplôme, établissement, dates), la modification et la suppression. Les entrées sont retournées triées par date de début décroissante.
+  & Les endpoints permettent la création (diplôme, établissement, dates), la modification et la suppression. Les entrées sont retournées triées par date de fin décroissante.
   & 1 \\
   \cline{2-4}
   & Développer le composant de liste et le dialogue de formulaire des formations
@@ -135,8 +135,8 @@ profil assistée par IA via un nouveau CV.
   & L'endpoint accepte un PDF et un paramètre de sections à extraire. Le pipeline IA n'extrait que les sections demandées. Les compétences sont mappées au référentiel canonique. Les données existantes ne sont pas écrasées sans appel explicite de mise à jour.
   & 5 \\
   \cline{2-4}
-  & Développer l'assistant de mise à jour multi-étapes (upload, sélection de sections, révision, finalisation)
-  & L'assistant affiche quatre étapes~: upload du PDF, sélection des sections à mettre à jour, révision des données extraites (éditables), et finalisation avec récapitulatif. L'utilisateur peut revenir en arrière à chaque étape.
+  & Développer l'assistant de mise à jour multi-étapes (sélection de sections, upload, informations de base, révision, cartographie des compétences, finalisation)
+  & L'assistant affiche six étapes~: sélection des sections à mettre à jour, upload du PDF, révision des informations de base, révision des données extraites, cartographie des compétences vers le référentiel, et finalisation avec récapitulatif. L'utilisateur peut revenir en arrière à chaque étape.
   & 8 \\
   \hline
 
@@ -147,7 +147,7 @@ profil assistée par IA via un nouveau CV.
   & 2 \\
   \cline{2-4}
   & Développer la page de profil public et le dialogue d'aperçu rapide
-  & La page affiche le profil complet avec toutes les sections organisées en cartes. Le dialogue d'aperçu rapide affiche un résumé compact (photo, nom, poste, top 5 compétences) depuis les listes.
+  & La page affiche le profil complet avec toutes les sections organisées en cartes. Le dialogue d'aperçu rapide affiche un résumé compact (photo, nom, poste, nombre de compétences) depuis les listes.
   & 3 \\
   \hline
 
@@ -192,51 +192,6 @@ React jusqu'à la persistance en base de données et l'invalidation du cache~:
 % ────────────────────────────────────────────────────────────
 \section{Réalisation}
 % ────────────────────────────────────────────────────────────
-
-\subsection{Endpoints implémentés}
-
-\begin{table}[H]
-  \centering
-  \caption{Endpoints REST — Sprint 2}
-  \label{tab:endpoints-sprint2}
-  \small
-  \begin{tabularx}{\textwidth}{l l X}
-    \toprule
-    \rowcolor{headerbg}
-    \textbf{Méthode} & \textbf{Endpoint} & \textbf{Description} \\
-    \midrule
-    GET & /collaborator/profile/me & Récupérer le profil complet \\
-    PATCH & /collaborator/profile/me & Modifier bio + mobilité \\
-    PATCH & /collaborator/profile/contact & Modifier les contacts \\
-    POST & /collaborator/profile/cv & Télécharger le CV \\
-    DELETE & /collaborator/profile/cv & Supprimer le CV \\
-    POST & /collaborator/cv/parse & Extraction IA du CV \\
-    \addlinespace
-    GET & /collaborator/education & Lister les formations \\
-    POST & /collaborator/education & Ajouter une formation \\
-    PATCH & /collaborator/education/\{id\} & Modifier \\
-    DELETE & /collaborator/education/\{id\} & Supprimer \\
-    \addlinespace
-    GET & /collaborator/work-experience & Lister les expériences \\
-    POST & /collaborator/work-experience & Ajouter \\
-    PATCH & /collaborator/work-experience/\{id\} & Modifier \\
-    DELETE & /collaborator/work-experience/\{id\} & Supprimer \\
-    \addlinespace
-    GET & /collaborator/certification & Lister \\
-    POST & /collaborator/certification & Ajouter \\
-    PATCH & /collaborator/certification/\{id\} & Modifier \\
-    DELETE & /collaborator/certification/\{id\} & Supprimer \\
-    \addlinespace
-    GET & /collaborator/training & Lister \\
-    POST & /collaborator/training & Ajouter \\
-    PATCH & /collaborator/training/\{id\} & Modifier \\
-    DELETE & /collaborator/training/\{id\} & Supprimer \\
-    \addlinespace
-    GET & /profiles/\{id\} & Profil public complet \\
-    GET & /profiles/\{id\}/tiny & Profil allégé (aperçu) \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
 
 \subsection{Page de profil collaborateur}
 
@@ -295,17 +250,17 @@ de le mettre à jour en téléchargeant un nouveau CV. L'assistant procède en
 six étapes~:
 
 \begin{enumerate}
-  \item \textbf{Téléchargement~:} glisser-déposer du nouveau fichier PDF.
   \item \textbf{Sélection des sections~:} le collaborateur choisit quelles
         sections du CV doivent être analysées (informations personnelles,
         compétences, expériences, formations, certifications).
+  \item \textbf{Téléchargement~:} glisser-déposer du nouveau fichier PDF.
   \item \textbf{Informations de base~:} révision des données personnelles
         extraites avec possibilité de correction.
+  \item \textbf{Révision globale~:} aperçu complet de toutes les données
+        extraites avant application.
   \item \textbf{Cartographie des compétences~:} les compétences extraites sont
         présentées avec leur correspondance dans le référentiel canonique.
         Le collaborateur peut accepter, rejeter ou ajuster chaque mapping.
-  \item \textbf{Révision globale~:} aperçu complet de toutes les modifications
-        proposées avant application.
   \item \textbf{Finalisation~:} application des modifications au profil avec
         confirmation de succès.
 \end{enumerate}
@@ -356,18 +311,20 @@ d'implémentation clés~:
 
 \subsubsection{Extraction duale du texte}
 
-Deux bibliothèques sont utilisées en parallèle pour l'extraction du texte
-brut~:
+Deux bibliothèques sont utilisées selon une stratégie de \textit{fallback}
+séquentiel~:
 \begin{itemize}
-  \item \textbf{pdfplumber~:} préserve l'ordre de lecture et extrait les
-        tableaux de compétences.
-  \item \textbf{PyMuPDF (fitz)~:} plus robuste sur les PDF numérisés ou
-        mal formatés.
+  \item \textbf{pdfplumber~:} extraction primaire, préserve l'ordre de lecture
+        et extrait les tableaux de compétences.
+  \item \textbf{PyMuPDF (fitz)~:} extraction de secours, plus robuste sur les
+        PDF numérisés ou mal formatés.
 \end{itemize}
 
 Un \textbf{score de qualité} est calculé pour chaque extraction selon trois
-critères pondérés~: longueur du texte, ratio de caractères alphabétiques, et
-densité de lignes. L'extraction avec le meilleur score est retenue.
+critères pondérés~: longueur du texte (40\,\%), ratio de caractères
+alphabétiques (40\,\%), et densité de lignes (20\,\%). Si le score de
+l'extraction primaire est inférieur au seuil de 0.60, PyMuPDF est exécuté
+et l'extraction avec le meilleur score est retenue.
 
 \subsubsection{Segmentation intelligente}
 
@@ -382,7 +339,7 @@ Chaque fragment est envoyé au modèle DeepSeek V4 Flash via \texttt{Pydantic AI
   \item Un prompt strict imposant une sortie structurée (\textit{NativeOutput} Pydantic)
   \item Une température de 0.0 (déterministe)
   \item Un sémaphore limitant la concurrence à 5 appels simultanés
-  \item Une stratégie de réessai exponentiel (2 tentatives max, délai 2s/4s)
+  \item Une stratégie de réessai exponentiel (2 réessais max, délais 2s/4s)
 \end{itemize}
 
 \subsubsection{Filtre de pollution}
@@ -410,7 +367,7 @@ référentiel technique canonique.
          \textcolor{green!60!black}{\checkmark} \\
     T2 & Ajout d'une expérience professionnelle & Entrée créée avec tous les champs &
          \textcolor{green!60!black}{\checkmark} \\
-    T3 & Suppression d'une certification & Entrée supprimée, 204 No Content &
+    T3 & Suppression d'une certification & Entrée supprimée, réponse 200 &
          \textcolor{green!60!black}{\checkmark} \\
     T4 & Upload CV (PDF valide, $<$ 10 Mo) & Fichier stocké, URL retournée &
          \textcolor{green!60!black}{\checkmark} \\

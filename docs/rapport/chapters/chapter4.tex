@@ -54,7 +54,7 @@ utilisateurs, départements et postes.
   % ── US-01 ──
   \multirow{2}{*}{\parbox{4.5cm}{En tant qu'utilisateur, je veux recevoir un code OTP par e-mail pour me connecter de manière sécurisée.}}
   & Implémenter l'endpoint de demande d'OTP avec envoi d'e-mail
-  & L'endpoint génère un code OTP à 6 chiffres, le persiste avec une durée d'expiration définie, et déclenche l'envoi d'un e-mail. La réponse HTTP est identique que l'adresse existe ou non (anti-énumération).
+  & L'endpoint génère un code OTP à 6 chiffres, le persiste avec une durée d'expiration définie, et déclenche l'envoi d'un e-mail. Si l'adresse n'existe pas dans le système, une erreur 404 est retournée.
   & 2 \\
   \cline{2-4}
   & Développer le formulaire de connexion (saisie e-mail)
@@ -87,7 +87,7 @@ utilisateurs, départements et postes.
   % ── US-04 ──
   En tant qu'utilisateur, je veux me déconnecter pour mettre fin à ma session.
   & Implémenter l'endpoint de déconnexion avec suppression du cookie
-  & Le bouton de déconnexion dans le menu utilisateur appelle l'endpoint qui invalide le refresh token côté serveur et supprime le cookie. L'utilisateur est redirigé vers la page de connexion.
+  & Le bouton de déconnexion dans le menu utilisateur appelle l'endpoint qui supprime le cookie httpOnly contenant le refresh token. L'utilisateur est redirigé vers la page de connexion.
   & 1 \\
   \hline
 
@@ -97,8 +97,8 @@ utilisateurs, départements et postes.
   & L'endpoint reçoit l'ensemble des données du profil (infos de base, compétences, formations, expériences) et crée le profil complet en une seule transaction. En cas d'erreur de validation, aucune donnée n'est persistée.
   & 3 \\
   \cline{2-4}
-  & Développer l'assistant multi-étapes (BasicInfoStep, SkillMappingStep, ProfileReviewStep, FinalizationStep)
-  & L'assistant affiche quatre étapes séquentielles. L'utilisateur peut naviguer librement entre les étapes complétées. Les données sont conservées entre les étapes. La soumission finale n'est possible qu'après validation de toutes les étapes.
+  & Développer l'assistant multi-étapes (SetupChoiceStep, CvUploadStep, BasicInfoStep, SkillMappingStep, ProfileReviewStep, FinalizationStep)
+  & L'assistant affiche six étapes séquentielles (choix du mode, téléchargement CV, informations de base, cartographie des compétences, révision, finalisation). L'utilisateur peut naviguer librement entre les étapes complétées. Les données sont conservées entre les étapes via un store Zustand. La soumission finale n'est possible qu'après validation de toutes les étapes.
   & 3 \\
   \cline{2-4}
   & Créer le composant de barre latérale de progression de l'onboarding
@@ -120,7 +120,7 @@ utilisateurs, départements et postes.
   % ── US-07 ──
   \multirow{3}{*}{\parbox{4.5cm}{En tant qu'administrateur, je veux créer, modifier, supprimer et importer des utilisateurs en masse via CSV.}}
   & Implémenter les endpoints CRUD utilisateurs et l'import CSV en lot
-  & Les endpoints permettent la création (e-mail, rôle, département, poste), la modification, la suppression et l'import CSV en lot. L'import retourne un rapport détaillant les succès et les erreurs ligne par ligne.
+  & Les endpoints permettent la création (e-mail, rôle, département, poste), la modification, la suppression et l'import CSV en lot. L'import effectue une validation atomique~: si une seule ligne est invalide, l'intégralité du lot est rejetée avec la liste des erreurs.
   & 2 \\
   \cline{2-4}
   & Développer le tableau des utilisateurs avec filtres et pagination
@@ -135,7 +135,7 @@ utilisateurs, départements et postes.
   % ── US-08 ──
   \multirow{2}{*}{\parbox{4.5cm}{En tant qu'administrateur, je veux gérer les départements et les postes de travail.}}
   & Implémenter les endpoints CRUD pour départements et postes
-  & Les endpoints permettent la création, la modification et la suppression. La suppression est refusée avec un message d'erreur si le département ou le poste est assigné à un utilisateur actif.
+  & Les endpoints permettent la création, la modification et la suppression. La suppression applique un \texttt{SET NULL} en cascade~: les utilisateurs rattachés voient leur référence mise à \texttt{NULL} sans blocage.
   & 1 \\
   \cline{2-4}
   & Développer les interfaces de gestion des départements et des postes
@@ -189,50 +189,6 @@ système~:
 \section{Réalisation}
 % ────────────────────────────────────────────────────────────
 
-\subsection{Endpoints implémentés}
-
-\begin{table}[H]
-  \centering
-  \caption{Endpoints REST — Sprint 1}
-  \label{tab:endpoints-sprint1}
-  \small
-  \begin{tabularx}{\textwidth}{l l X}
-    \toprule
-    \rowcolor{headerbg}
-    \textbf{Méthode} & \textbf{Endpoint} & \textbf{Description} \\
-    \midrule
-    POST & /auth/otp/request & Demander un OTP par e-mail \\
-    POST & /auth/otp/verify & Vérifier l'OTP, recevoir le JWT \\
-    POST & /auth/token & Rafraîchir le token d'accès \\
-    POST & /auth/logout & Déconnexion, invalidation de session \\
-    \addlinespace
-    POST & /upload/ & Télécharger un fichier (images, CV) \\
-    GET & /users/me & Récupérer l'utilisateur courant \\
-    PATCH & /users/me & Mettre à jour les infos utilisateur \\
-    DELETE & /users/me & Supprimer le compte \\
-    PATCH & /users/me/onboard & Compléter l'onboarding \\
-    \addlinespace
-    POST & /collaborator/cv/parse & Analyse IA du CV téléchargé \\
-    \addlinespace
-    GET & /admin/users & Lister les utilisateurs \\
-    POST & /admin/users & Créer un utilisateur \\
-    POST & /admin/users/batch & Création en masse (CSV) \\
-    PATCH & /admin/users/\{id\} & Modifier un utilisateur \\
-    DELETE & /admin/users/\{id\} & Supprimer un utilisateur \\
-    \addlinespace
-    GET & /admin/departments & Lister les départements \\
-    POST & /admin/departments & Créer un département \\
-    PATCH & /admin/departments/\{id\} & Modifier un département \\
-    DELETE & /admin/departments/\{id\} & Supprimer un département \\
-    \addlinespace
-    GET & /admin/positions & Lister les postes \\
-    POST & /admin/positions & Créer un poste \\
-    PATCH & /admin/positions/\{id\} & Modifier un poste \\
-    DELETE & /admin/positions/\{id\} & Supprimer un poste \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
-
 \subsection{Authentification par OTP}
 
 Le processus d'authentification de SofClimb repose sur un mécanisme
@@ -255,8 +211,8 @@ expérience utilisateur simplifiée. Le processus se déroule en quatre étapes~
           \item \textbf{Refresh Token} (durée~: 30 jours)~: utilisé pour
                 renouveler l'access token de manière transparente.
         \end{itemize}
-  \item \textbf{Déconnexion~:} l'invalidation de la session côté serveur
-        empêche toute réutilisation des tokens.
+  \item \textbf{Déconnexion~:} la suppression du cookie httpOnly contenant
+        le refresh token empêche le renouvellement de la session.
 \end{enumerate}
 
 \begin{figure}[H]
@@ -280,8 +236,7 @@ expérience utilisateur simplifiée. Le processus se déroule en quatre étapes~
 \textbf{Sécurité JWT~:} les tokens sont signés avec l'algorithme HS256 en
 utilisant des secrets distincts pour l'access token et le refresh token. Les
 claims contiennent l'identifiant utilisateur, l'e-mail, le rôle système et les
-timestamps d'émission et d'expiration. Le hachage des tokens en base utilise
-Argon2 (vainqueur du Password Hashing Competition 2015).
+timestamps d'émission et d'expiration.
 
 \subsection{Assistant d'onboarding}
 
@@ -366,9 +321,10 @@ L'administrateur peut~:
 
 Pour le provisionnement de grands volumes d'utilisateurs, un mécanisme
 d'import CSV est disponible. Le fichier doit respecter le format suivant~:
-\texttt{email, first\_name, last\_name, role, department, position}. Le système
-valide chaque ligne, signale les erreurs (e-mails dupliqués, rôles invalides)
-et crée uniquement les entrées valides.
+\texttt{email, role, department, job\_position}. Le système
+effectue une validation atomique~: si une seule ligne est invalide
+(e-mail dupliqué, rôle inconnu, département inexistant), l'intégralité
+du lot est rejetée.
 
 \begin{figure}[H]
   \centering

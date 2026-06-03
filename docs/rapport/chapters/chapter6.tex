@@ -108,7 +108,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   % ── US-23 ──
   \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux retirer des compétences de mon profil.}}
   & Implémenter l'endpoint de suppression de compétences en lot
-  & L'endpoint accepte un tableau de skill\_ids à dissocier du profil. La suppression est idempotente (pas d'erreur si déjà absent). La réponse confirme le nombre de compétences retirées.
+  & L'endpoint accepte un tableau de skill\_ids à dissocier du profil. Si aucune des compétences spécifiées n'est trouvée dans le profil, une erreur 404 est retournée.
   & 1 \\
   \cline{2-4}
   & Intégrer la suppression dans l'interface existante
@@ -119,7 +119,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   % ── US-24 ──
   \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux soumettre une demande d'ajout d'une compétence au référentiel.}}
   & Implémenter les endpoints de soumission et d'annulation de demande
-  & L'endpoint de soumission accepte uniquement un nom de compétence (skill\_name). L'annulation n'est possible que si le statut est « en attente ». Les doublons (même nom) sont rejetés avec erreur 409.
+  & L'endpoint de soumission accepte uniquement un nom de compétence (skill\_name). L'annulation n'est possible que si le statut est « en attente ». Les doublons (même nom) sont rejetés avec erreur 400.
   & 1 \\
   \cline{2-4}
   & Développer l'onglet des demandes de compétences avec formulaire de soumission
@@ -152,7 +152,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   % ── US-27 ──
   \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux un tableau de bord affichant mon radar de compétences, la complétion de mon profil et mes candidatures.}}
   & Implémenter l'endpoint d'overview collaborateur (agrégation des statistiques)
-  & L'endpoint retourne~: pourcentage de complétion du profil, compétences groupées par catégorie avec niveaux, statut des candidatures actives, projet affecté, et indicateurs de gap par rapport au poste.
+  & L'endpoint retourne~: pourcentage de complétion du profil, compétences regroupées par niveau de maîtrise, statut des candidatures actives, projet affecté, et indicateurs de gap par rapport au poste.
   & 3 \\
   \cline{2-4}
   & Développer les composants du tableau de bord (radar, complétion, résumé, candidatures, affectation)
@@ -197,50 +197,6 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
 % ────────────────────────────────────────────────────────────
 \section{Réalisation}
 % ────────────────────────────────────────────────────────────
-
-\subsection{Endpoints implémentés}
-
-\begin{table}[H]
-  \centering
-  \caption{Endpoints REST — Sprint 3}
-  \label{tab:endpoints-sprint3}
-  \small
-  \begin{tabularx}{\textwidth}{l l X}
-    \toprule
-    \rowcolor{headerbg}
-    \textbf{Méthode} & \textbf{Endpoint} & \textbf{Description} \\
-    \midrule
-    GET & /categories & Lister les catégories \\
-    POST & /categories & Créer une catégorie \\
-    PATCH & /categories/\{id\} & Modifier \\
-    DELETE & /categories/\{id\} & Supprimer \\
-    \addlinespace
-    GET & /categories/\{id\}/skills & Compétences d'une catégorie \\
-    POST & /categories/\{id\}/skills & Ajouter une compétence \\
-    POST & /categories/\{id\}/skills/generate & Générer par IA \\
-    \addlinespace
-    GET & /skills & Toutes les compétences (paginées) \\
-    PATCH & /skills/\{id\} & Modifier une compétence \\
-    DELETE & /skills/\{id\} & Supprimer \\
-    \addlinespace
-    GET & /collaborator/skills & Portefeuille du collaborateur \\
-    POST & /collaborator/skills & Ajouter au portefeuille \\
-    PATCH & /collaborator/skills/\{id\} & Modifier le niveau \\
-    DELETE & /collaborator/skills/\{id\} & Retirer \\
-    \addlinespace
-    GET & /collaborator/skills/requests & Mes demandes \\
-    POST & /collaborator/skills/requests & Soumettre une demande \\
-    \addlinespace
-    GET & /tm/skill-requests & Lister les demandes (TM) \\
-    PATCH & /tm/skill-requests/\{id\} & Approuver/Rejeter \\
-    \addlinespace
-    GET & /collaborator/dashboard/overview & Stats d'aperçu \\
-    GET & /collaborator/dashboard/skills-distribution & Répartition \\
-    GET & /collaborator/dashboard/profile-completion & Complétion \\
-    GET & /collaborator/dashboard/recent-activity & Activité récente \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
 
 \subsection{Gestion de la taxonomie par le Talent Manager}
 
@@ -377,8 +333,8 @@ Le tableau de bord offre une vue synthétique et actionnable du profil~:
   \item \textbf{Score de complétion~:} jauge circulaire indiquant le
         pourcentage de remplissage du profil (pondéré par section)
   \item \textbf{Distribution des compétences~:} graphique à barres
-        horizontales montrant l'écart entre le niveau actuel et les exigences
-        du poste par catégorie
+        horizontales montrant, pour chaque compétence exigée par le poste,
+        si le collaborateur la possède ou non (skill gap individuel)
   \item \textbf{Statistiques clés~:} nombre total de compétences, nombre de
         candidatures (total + en attente), formations disponibles
   \item \textbf{Affectation courante~:} carte du projet actif
@@ -419,7 +375,7 @@ Le tableau de bord offre une vue synthétique et actionnable du profil~:
          \textcolor{green!60!black}{\checkmark} \\
     T4 & Ajout compétence au portefeuille & Relation créée avec niveau &
          \textcolor{green!60!black}{\checkmark} \\
-    T5 & Doublon compétence portefeuille & Erreur 409 Conflict &
+    T5 & Doublon compétence portefeuille & Erreur 400 Bad Request &
          \textcolor{green!60!black}{\checkmark} \\
     T6 & Modification niveau compétence & Niveau mis à jour &
          \textcolor{green!60!black}{\checkmark} \\

@@ -122,7 +122,7 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   % ── US-34 ──
   \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux retirer ma candidature.}}
   & Implémenter l'endpoint de retrait de candidature
-  & L'endpoint supprime la candidature uniquement si le statut est « pending » ou « under\_review ». Les candidatures en statut terminal (acceptées, rejetées, affectées) ne peuvent pas être retirées. La réponse retourne 204 No Content.
+  & L'endpoint supprime la candidature uniquement si le statut est «~pending~» ou «~under\_review~». Les candidatures en statut terminal (acceptées, rejetées, affectées) ne peuvent pas être retirées.
   & 1 \\
   \cline{2-4}
   & Intégrer l'action de retrait dans l'interface des candidatures
@@ -199,7 +199,7 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   % ── US-41 ──
   \multirow{2}{*}{\parbox{4cm}{En tant que Talent Manager, je veux visualiser l'entonnoir de staffing global.}}
   & Implémenter l'endpoint de listing de toutes les candidatures avec filtres (statut, projet, rôle)
-  & L'endpoint retourne toutes les candidatures avec filtres combinables (statut, projet\_id, role\_id). La pagination et la recherche par nom de candidat sont supportées. Les compteurs par statut sont inclus dans la réponse.
+  & L'endpoint retourne toutes les candidatures avec filtres combinables (statut, projet\_id, role\_id) et recherche par nom de candidat. Les résultats sont retournés en liste complète (pagination gérée côté client).
   & 2 \\
   \cline{2-4}
   & Développer la page d'entonnoir de staffing avec tableau filtrable
@@ -289,47 +289,6 @@ classement objectif et reproductible.
 \section{Réalisation}
 % ────────────────────────────────────────────────────────────
 
-\subsection{Endpoints implémentés}
-
-\begin{table}[H]
-  \centering
-  \caption{Endpoints REST — Sprint 4}
-  \label{tab:endpoints-sprint4}
-  \small
-  \begin{tabularx}{\textwidth}{l l X}
-    \toprule
-    \rowcolor{headerbg}
-    \textbf{Méthode} & \textbf{Endpoint} & \textbf{Description} \\
-    \midrule
-    GET & /tm/projects & Lister les projets (TM) \\
-    POST & /tm/projects & Créer un projet \\
-    GET & /tm/projects/\{id\} & Détail d'un projet \\
-    PATCH & /tm/projects/\{id\} & Modifier \\
-    DELETE & /tm/projects/\{id\} & Supprimer \\
-    PATCH & /tm/projects/\{id\}/publish & Publier \\
-    \addlinespace
-    POST & /tm/projects/\{id\}/roles & Ajouter un rôle \\
-    PATCH & /tm/roles/\{id\} & Modifier un rôle \\
-    DELETE & /tm/roles/\{id\} & Supprimer un rôle \\
-    \addlinespace
-    GET & /tm/projects/\{id\}/applications & Candidatures reçues \\
-    GET & /tm/projects/\{id\}/ranking & Classement IA \\
-    PATCH & /tm/applications/\{id\} & Accepter/Rejeter \\
-    POST & /tm/roles/\{id\}/assign & Assignment direct \\
-    \addlinespace
-    GET & /marketplace & Explorer les projets publiés \\
-    GET & /marketplace/\{id\} & Détail d'un projet \\
-    POST & /collaborator/applications & Candidater \\
-    GET & /collaborator/applications & Mes candidatures \\
-    DELETE & /collaborator/applications/\{id\} & Annuler \\
-    \addlinespace
-    GET & /tm/dashboard & Dashboard TM \\
-    GET & /tm/talent-pool & Talent pool global \\
-    GET & /tm/projects/\{id\}/funnel & Funnel de staffing \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
-
 \subsection{Gestion des projets par le Talent Manager}
 
 Le Talent Manager gère le cycle de vie complet des projets~:
@@ -338,7 +297,7 @@ Le Talent Manager gère le cycle de vie complet des projets~:
 
 \begin{enumerate}
   \item \textbf{Informations générales~:} nom, description, chef de projet (lead),
-        dates de début et fin prévisionnelles, statut initial (brouillon).
+        dates de début et fin prévisionnelles, statut initial (actif).
   \item \textbf{Définition des rôles~:} pour chaque rôle, le TM spécifie~:
         \begin{itemize}
           \item Intitulé du poste
@@ -369,10 +328,10 @@ de mobilité interne. Elle propose~:
 \begin{itemize}
   \item \textbf{Liste des projets publiés~:} cartes avec nom, description
         courte, dates, nombre de rôles ouverts
-  \item \textbf{Filtres~:} par compétences requises, par date, par statut
+  \item \textbf{Recherche~:} par nom de projet (recherche textuelle)
   \item \textbf{Page de détail~:} description complète, liste des rôles avec
         compétences requises, indicateur de compatibilité personnel
-        (pourcentage de match basé sur le portefeuille du collaborateur)
+        (nombre de compétences en commun avec le portefeuille du collaborateur)
   \item \textbf{Bouton « Candidater »~:} soumission en un clic avec
         confirmation
 \end{itemize}
@@ -507,7 +466,7 @@ Le tableau de bord du TM agrège les métriques clés~:
          \textcolor{green!60!black}{\checkmark} \\
     T4 & Candidature doublon & Erreur 409 Conflict &
          \textcolor{green!60!black}{\checkmark} \\
-    T5 & Annulation candidature & Statut → CANCELLED &
+    T5 & Annulation candidature & Statut → WITHDRAWN &
          \textcolor{green!60!black}{\checkmark} \\
     T6 & Classement IA (3 candidats) & Ordre correct par score &
          \textcolor{green!60!black}{\checkmark} \\
@@ -549,7 +508,7 @@ Le tableau de bord du TM agrège les métriques clés~:
     \addlinespace
     \textcolor{orange}{Difficultés rencontrées} &
       La gestion des transitions d'état des candidatures (PENDING → ACCEPTED /
-      REJECTED / CANCELLED) a nécessité une machine à états rigoureuse~; les
+      REJECTED / WITHDRAWN) a nécessité une machine à états rigoureuse~; les
       requêtes de ranking avec jointures multiples (rôle → skills → collaborateur
       → portfolio) ont requis une optimisation SQL~; le headcount tracking
       nécessite des vérifications de concurrence. \\
