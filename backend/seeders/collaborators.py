@@ -1,3 +1,5 @@
+from datetime import datetime, timedelta, timezone
+
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.models.user import User
@@ -16,6 +18,8 @@ from seeders.constants import (
     COLLAB_YOUSSEF_ID,
 )
 
+_now = datetime.now(timezone.utc)
+
 
 async def seed_active_collaborators(session: AsyncSession, dept_map: dict[str, int], pos_map: dict[str, int]) -> None:
     """Seed active collaborator users with profiles."""
@@ -28,6 +32,7 @@ async def seed_active_collaborators(session: AsyncSession, dept_map: dict[str, i
             "email": "jouiniyahya117@gmail.com",
             "department_id": dept_map["Digital & Software Engineering (DSE)"],
             "job_position_id": pos_map["Junior Software Engineer"],
+            "created_at": _now - timedelta(days=5, hours=2),
         },
         {
             "id": COLLAB_ANAS_ID,
@@ -36,6 +41,7 @@ async def seed_active_collaborators(session: AsyncSession, dept_map: dict[str, i
             "email": "anaskamel.farah@gmail.com",
             "department_id": dept_map["Digital & Software Engineering (DSE)"],
             "job_position_id": pos_map["Junior Software Engineer"],
+            "created_at": _now - timedelta(days=3, hours=10),
         },
         {
             "id": COLLAB_SARAH_ID,
@@ -44,6 +50,7 @@ async def seed_active_collaborators(session: AsyncSession, dept_map: dict[str, i
             "email": "sarah.benamor@sofrecom.com",
             "department_id": dept_map["Digital & Software Engineering (DSE)"],
             "job_position_id": pos_map["Senior Software Engineer"],
+            "created_at": _now - timedelta(days=22, hours=14),
         },
         {
             "id": COLLAB_KARIM_ID,
@@ -52,6 +59,7 @@ async def seed_active_collaborators(session: AsyncSession, dept_map: dict[str, i
             "email": "karim.trabelsi@sofrecom.com",
             "department_id": dept_map["Cloud & DevOps Architecture (CDA)"],
             "job_position_id": pos_map["DevOps Engineer"],
+            "created_at": _now - timedelta(days=19, hours=6),
         },
         {
             "id": COLLAB_NOUR_ID,
@@ -60,6 +68,7 @@ async def seed_active_collaborators(session: AsyncSession, dept_map: dict[str, i
             "email": "nour.gharbi@sofrecom.com",
             "department_id": dept_map["Data & Artificial Intelligence (DAI)"],
             "job_position_id": pos_map["Data Scientist"],
+            "created_at": _now - timedelta(days=15, hours=9),
         },
         {
             "id": COLLAB_OMAR_ID,
@@ -68,6 +77,7 @@ async def seed_active_collaborators(session: AsyncSession, dept_map: dict[str, i
             "email": "omar.khemiri@sofrecom.com",
             "department_id": dept_map["Digital & Software Engineering (DSE)"],
             "job_position_id": pos_map["Tech Lead"],
+            "created_at": _now - timedelta(days=19, hours=17),
         },
         {
             "id": COLLAB_LINA_ID,
@@ -76,6 +86,7 @@ async def seed_active_collaborators(session: AsyncSession, dept_map: dict[str, i
             "email": "lina.mansouri@sofrecom.com",
             "department_id": dept_map["Agile Delivery & Management (ADM)"],
             "job_position_id": pos_map["Product Owner"],
+            "created_at": _now - timedelta(days=12, hours=4),
         },
         {
             "id": COLLAB_MEHDI_ID,
@@ -84,6 +95,7 @@ async def seed_active_collaborators(session: AsyncSession, dept_map: dict[str, i
             "email": "mehdi.bouazizi@sofrecom.com",
             "department_id": dept_map["Cloud & DevOps Architecture (CDA)"],
             "job_position_id": pos_map["Cloud Infrastructure Architect"],
+            "created_at": _now - timedelta(days=12, hours=11),
         },
         {
             "id": COLLAB_AMIRA_ID,
@@ -92,6 +104,7 @@ async def seed_active_collaborators(session: AsyncSession, dept_map: dict[str, i
             "email": "amira.jebali@sofrecom.com",
             "department_id": dept_map["Data & Artificial Intelligence (DAI)"],
             "job_position_id": pos_map["AI Engineer"],
+            "created_at": _now - timedelta(days=8, hours=15),
         },
         {
             "id": COLLAB_YOUSSEF_ID,
@@ -100,6 +113,7 @@ async def seed_active_collaborators(session: AsyncSession, dept_map: dict[str, i
             "email": "youssef.hammami@sofrecom.com",
             "department_id": dept_map["Digital & Software Engineering (DSE)"],
             "job_position_id": pos_map["Solutions Architect"],
+            "created_at": _now - timedelta(days=5, hours=20),
         },
     ]
 
@@ -113,6 +127,7 @@ async def seed_active_collaborators(session: AsyncSession, dept_map: dict[str, i
             is_onboarded=True,
             department_id=collab_data["department_id"],
             job_position_id=collab_data["job_position_id"],
+            created_at=collab_data["created_at"],
         )
         session.add(user)
 

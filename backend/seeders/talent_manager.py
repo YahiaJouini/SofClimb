@@ -1,3 +1,5 @@
+from datetime import datetime, timedelta, timezone
+
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.models.user import User
@@ -18,6 +20,7 @@ async def seed_talent_manager(session: AsyncSession, dept_map: dict[str, int], p
         is_onboarded=True,
         department_id=dept_map["Agile Delivery & Management (ADM)"],
         job_position_id=pos_map["Talent Manager"],
+        created_at=datetime.now(timezone.utc) - timedelta(days=25, hours=7),
     )
     session.add(tm_user)
     await session.flush()

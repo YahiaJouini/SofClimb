@@ -1,3 +1,5 @@
+from datetime import datetime, timedelta, timezone
+
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.models.user import User
@@ -17,6 +19,7 @@ async def seed_admin(session: AsyncSession, dept_map: dict[str, int], pos_map: d
         is_onboarded=True,
         department_id=dept_map["Cloud & DevOps Architecture (CDA)"],
         job_position_id=pos_map["Cloud Infrastructure Architect"],
+        created_at=datetime.now(timezone.utc) - timedelta(days=28, hours=3),
     )
     session.add(admin)
     await session.flush()
