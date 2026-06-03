@@ -55,19 +55,19 @@ d'aide à la décision.
 
   % ── US-43 ──
   \multirow{2}{*}{\parbox{4cm}{En tant que Talent Manager, je veux créer et gérer des programmes de formation liés à des compétences.}}
-  & Implémenter les endpoints CRUD du catalogue de formations (avec type, durée, catégorie)
-  & Les endpoints acceptent titre, description, type (enum~: en ligne, présentiel, atelier, certification, bootcamp), durée, dates et catégorie\_id. La liste est paginée avec recherche textuelle et filtres combinables (catégorie, type).
+  & Implémenter les endpoints CRUD du catalogue de formations (avec type, catégorie)
+  & Les endpoints acceptent titre, description, type (enum~: INTERNAL, EXTERNAL), URL optionnelle et category\_id. La liste est paginée avec recherche textuelle et filtres combinables (catégorie, type, compétence).
   & 2 \\
   \cline{2-4}
   & Développer le tableau du catalogue avec formulaire de création/édition
-  & Le tableau affiche les formations avec colonnes triables (titre, type, durée, catégorie). Le formulaire modal valide les champs obligatoires et propose un sélecteur de type et de catégorie. L'édition pré-remplit les valeurs existantes.
+  & Le tableau affiche les formations avec colonnes triables (titre, type, catégorie). Le formulaire modal valide les champs obligatoires et propose un sélecteur de type et de catégorie. L'édition pré-remplit les valeurs existantes.
   & 3 \\
   \hline
 
   % ── US-44 ──
   \multirow{2}{*}{\parbox{4cm}{En tant que Talent Manager, je veux gérer les demandes de vérification d'inscriptions.}}
   & Implémenter les endpoints de listing et de revue des vérifications en attente
-  & L'endpoint retourne les inscriptions au statut « pending\_verification » avec le fichier de preuve associé. L'approbation passe le statut à « completed ». Le rejet repasse le statut à « active » avec motif optionnel.
+  & L'endpoint retourne les inscriptions au statut « pending\_verification » avec le fichier de preuve associé. L'approbation passe le statut à « approved ». Le rejet passe le statut à « rejected » avec motif optionnel.
   & 3 \\
   \cline{2-4}
   & Développer l'interface de vérification avec dialogue de revue et visualiseur de pièces jointes
@@ -82,7 +82,7 @@ d'aide à la décision.
   & 1 \\
   \cline{2-4}
   & Développer la grille du catalogue avec cartes de formation et filtres
-  & La grille affiche des cartes de formation avec titre, type (badge), durée et catégorie. La barre latérale permet le filtrage par catégorie. Un toggle « ouvert maintenant » et un champ de recherche sont disponibles en haut.
+  & La grille affiche des cartes de formation avec titre, type (badge), catégorie et compétences associées. La barre latérale permet le filtrage par catégorie. Un toggle « ouvert maintenant » et un champ de recherche sont disponibles en haut.
   & 2 \\
   \hline
 
@@ -100,7 +100,7 @@ d'aide à la décision.
   % ── US-47 ──
   \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux soumettre une preuve de complétion de formation.}}
   & Implémenter l'endpoint de soumission avec pièce jointe
-  & L'endpoint accepte un fichier (PDF/image) et met à jour le statut de l'inscription à « pending\_verification ». Le fichier est stocké avec référence dans l'inscription. Seules les inscriptions au statut « active » peuvent soumettre.
+  & L'endpoint accepte des pièces jointes (fichier ou lien) et met à jour le statut de l'inscription à « pending\_verification ». Les pièces sont stockées avec référence dans l'inscription. Seules les inscriptions au statut « enrolled » peuvent soumettre.
   & 2 \\
   \cline{2-4}
   & Développer le dialogue de soumission avec upload de pièce jointe
@@ -111,11 +111,11 @@ d'aide à la décision.
   % ── US-48 ──
   \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux annuler mon inscription à une formation.}}
   & Implémenter l'endpoint d'annulation d'inscription
-  & L'endpoint supprime l'inscription uniquement si le statut est « active ». Les inscriptions en vérification ou complétées ne peuvent pas être annulées. La réponse retourne 204 No Content.
+  & L'endpoint supprime l'inscription si le statut est « enrolled », « pending\_verification » ou « rejected ». Seules les inscriptions approuvées ne peuvent pas être annulées. La réponse retourne 204 No Content.
   & 1 \\
   \cline{2-4}
   & Intégrer l'action d'annulation dans le tableau des inscriptions
-  & Un bouton « Annuler » est visible uniquement sur les inscriptions actives. Un dialogue de confirmation précède la suppression. L'inscription disparaît de la liste après annulation.
+  & Un bouton « Annuler » est visible sur les inscriptions non approuvées. Un dialogue de confirmation précède la suppression. L'inscription disparaît de la liste après annulation.
   & 1 \\
   \hline
 
@@ -170,7 +170,7 @@ d'aide à la décision.
   & 2 \\
   \cline{2-4}
   & Développer l'interface du vivier de talents avec tableau filtrable et accès au profil
-  & Le tableau affiche les collaborateurs avec colonnes~: nom, poste, département, date de création. Les filtres sont en en-tête (dropdowns + recherche). Un clic ouvre le profil complet dans un dialogue ou une nouvelle page.
+  & Le tableau affiche les collaborateurs avec colonnes~: collaborateur (avatar + nom + e-mail), poste, département, mobilité, nombre de compétences, statut (Active/Pending). Les filtres sont en en-tête (dropdowns + recherche). Les actions incluent « Voir profil » et « Vérifier compétences ».
   & 3 \\
   \hline
 
