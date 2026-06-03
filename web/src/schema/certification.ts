@@ -4,7 +4,7 @@ export const CertificationSchema = z.object({
   title: z.string().nonempty({ message: "Title is required" }),
   issuer: z.string().nonempty({ message: "Issuer is required" }),
   issue_date: z.string().nonempty({ message: "Issue date is required" }),
-  expiration_date: z.string().optional(),
+  expiration_date: z.string().optional().nullable(),
 })
 
 export type CertificationType = z.infer<typeof CertificationSchema>

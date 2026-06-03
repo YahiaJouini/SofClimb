@@ -70,27 +70,9 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({
             // 1. Increment tick so the bell icon can react with a shake animation
             setNewNotifTick((prev) => prev + 1)
 
-            // 2. Invalidate TanStack Query cache to refresh lists/dropdowns
-            queryClient.setQueryData(
-              notificationKeys.dropdown(),
-              (oldData: any) => {
-                if (!oldData) return oldData
-                const newGroups = { ...oldData.groups }
-                newGroups.Today = [notification, ...(newGroups.Today || [])]
-                // Ensure we don't exceed 7 items total in the dropdown UI manually
-                return {
-                  ...oldData,
-                  unread_count: (oldData.unread_count || 0) + 1,
-                  groups: newGroups,
-                }
-              },
-            )
-
-            // Invalidate the list queries to ensure the dedicated page is fresh
+            // 2. Invalidate all notification queries (dropdown + list) so counts stay in sync with backend
             queryClient.invalidateQueries({
-              predicate: (query) =>
-                query.queryKey.includes("notifications") &&
-                query.queryKey.includes("list"),
+              queryKey: notificationKeys.all,
             })
 
             // Targeted Invalidation: Example of domain-specific invalidation
