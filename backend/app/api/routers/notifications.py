@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, Depends, WebSocket, WebSocketDisconnect, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.database import get_session as get_db
@@ -45,11 +45,12 @@ async def get_dropdown_notifications(
 @router.get("", response_model=ResponseSchema[PaginatedResponse[NotificationResponse]])
 async def get_notifications(
     params: Params = Depends(),
+    is_read: bool | None = Query(None),
     db: AsyncSession = Depends(get_db),
     claims: Claims = Depends(require_auth()),
 ):
     paginated_notifications = await NotificationService.get_user_notifications(
-        db, claims.user_id, params
+        db, claims.user_id, params, is_read=is_read
     )
     return ResponseSchema(
         success=True,

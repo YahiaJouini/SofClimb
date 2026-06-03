@@ -80,13 +80,17 @@ class NotificationService:
 
     @staticmethod
     async def get_user_notifications(
-        db: AsyncSession, user_id: UUID, params: Params
+        db: AsyncSession, user_id: UUID, params: Params, *, is_read: bool | None = None
     ) -> PaginatedResponse[NotificationResponse]:
         query = (
             select(Notification)
             .where(Notification.user_id == user_id)
             .order_by(Notification.created_at.desc())
         )
+
+        if is_read is not None:
+            query = query.where(Notification.is_read == is_read)
+
         paginated = await paginate(db, query, params=params)
         
         items = [NotificationResponse.model_validate(n) for n in paginated.items]
