@@ -179,13 +179,24 @@ class CollaboratorOverviewService:
         if not position:
             return None
 
-        # Find required skills from OPEN project roles that match position title
+        # Strip seniority prefixes to match on core role (e.g. "Software Engineer")
+        _SENIORITY_PREFIXES = (
+            "junior ", "senior ", "lead ", "staff ", "principal ",
+            "associate ", "entry-level ",
+        )
+        base_title = position.title.lower()
+        for prefix in _SENIORITY_PREFIXES:
+            if base_title.startswith(prefix):
+                base_title = base_title[len(prefix):]
+                break
+
+        # Find required skills from OPEN project roles that match base role title
         required_skills_stmt = (
             select(func.distinct(ProjectNeedSkill.skill_id))
             .join(ProjectRole, ProjectNeedSkill.project_role_id == ProjectRole.id)
             .where(
                 ProjectRole.status == ProjectNeedStatus.OPEN,
-                func.lower(ProjectRole.title).contains(func.lower(position.title)),
+                func.lower(ProjectRole.title).contains(base_title),
             )
         )
         result = await self.db.execute(required_skills_stmt)

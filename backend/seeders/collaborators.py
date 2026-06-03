@@ -133,10 +133,37 @@ async def seed_active_collaborators(session: AsyncSession, dept_map: dict[str, i
 
     await session.flush()
 
-    # Create collaborator profiles
+    # Create collaborator profiles with bio/experience for key users
+    _bios: dict[str, tuple[str, int]] = {
+        str(COLLAB_YAHIA_ID): (
+            "Full-stack software engineer passionate about building scalable web applications. "
+            "Experienced in React/TypeScript frontends and Python/FastAPI backends. "
+            "Currently focused on cloud-native architectures and DevOps practices at Sofrecom Tunisia.",
+            2,
+        ),
+        str(COLLAB_ANAS_ID): (
+            "Software engineer with strong backend focus. Experienced in Python ecosystem and database design. "
+            "Contributing to 5G network monitoring solutions at Sofrecom Tunisia.",
+            2,
+        ),
+        str(COLLAB_SARAH_ID): (
+            "Senior software engineer specializing in distributed systems and microservices architecture. "
+            "8+ years building enterprise-grade platforms for telecom operators.",
+            8,
+        ),
+        str(COLLAB_OMAR_ID): (
+            "Tech lead with deep expertise in Java/Python enterprise systems. "
+            "Driving architecture decisions for Orange Group's internal platforms.",
+            10,
+        ),
+    }
+
     for collab_data in collaborators:
+        bio_data = _bios.get(str(collab_data["id"]))
         profile = Collaborator(
             id=collab_data["id"],
+            bio=bio_data[0] if bio_data else None,
+            years_of_experience=bio_data[1] if bio_data else None,
             mobility_status=MobilityStatus.OPEN,
             weekly_capacity_hours=40,
         )
@@ -144,4 +171,4 @@ async def seed_active_collaborators(session: AsyncSession, dept_map: dict[str, i
 
     await session.flush()
 
-    print(f"[SEEDER] [6/7] SUCCESS: Created {len(collaborators)} active collaborators.")
+    print(f"[SEEDER] [6/8] SUCCESS: Created {len(collaborators)} active collaborators.")
