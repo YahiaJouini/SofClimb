@@ -1,5 +1,5 @@
 from uuid import UUID
-from sqlalchemy import select
+from sqlalchemy import select, desc, nulls_first
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.exceptions import ResourceNotFoundException
 from app.database.models.enum import NotificationType
@@ -18,7 +18,12 @@ class WorkExperienceService:
 
     async def get_all(self, user_id: UUID) -> list[WorkExperience]:
         result = await self.db.execute(
-            select(WorkExperience).where(WorkExperience.collaborator_id == user_id)
+            select(WorkExperience)
+            .where(WorkExperience.collaborator_id == user_id)
+            .order_by(
+                nulls_first(desc(WorkExperience.end_date)),
+                desc(WorkExperience.start_date),
+            )
         )
         return list(result.scalars().all())
 
