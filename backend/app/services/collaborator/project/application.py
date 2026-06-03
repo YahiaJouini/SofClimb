@@ -62,10 +62,11 @@ class CollaboratorApplicationService(CollaboratorProjectBaseService):
                 detail="You have already applied to this role",
             )
 
-        # 4. Check if already assigned to this role
+        # 4. Check if already assigned to this role (only active assignments)
         assigned_stmt = select(ProjectAssignment.id).where(
             ProjectAssignment.project_role_id == role_id,
             ProjectAssignment.collaborator_id == claims.user_id,
+            ProjectAssignment.end_date.is_(None),
         )
         if (await self.db.execute(assigned_stmt)).scalar_one_or_none():
             raise HTTPException(

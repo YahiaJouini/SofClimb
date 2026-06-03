@@ -43,7 +43,7 @@ class MarketplaceProjectOut(BaseModel):
     start_date: date
     end_date: date | None
     status: ProjectStatus
-    lead: CollaboratorTinyOut
+    lead: CollaboratorTinyOut | None
     open_roles_count: int
     is_lead: bool  # whether the current collaborator is the project lead
     total_skills_count: int
@@ -75,7 +75,7 @@ class MarketplaceProjectDetailOut(BaseModel):
     start_date: date
     end_date: date | None
     status: ProjectStatus
-    lead: CollaboratorTinyOut
+    lead: CollaboratorTinyOut | None
     roles: list[MarketplaceRoleOut]
     is_lead: bool
     remaining_capacity: int  # hours/week the collaborator still has available

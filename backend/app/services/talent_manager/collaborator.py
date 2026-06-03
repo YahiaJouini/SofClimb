@@ -361,6 +361,10 @@ class CollaboratorManagementService:
                     job_position=user.job_position.title if user.job_position else None,
                     mobility_status=collab.mobility_status.value if collab.mobility_status else None,
                     skills_count=len(collab.skills) if collab.skills else 0,
+                    unverified_skills_count=(
+                        sum(1 for s in collab.skills if not s.is_verified)
+                        if collab.skills else 0
+                    ),
                     is_onboarded=user.is_onboarded,
                     created_at=user.created_at,
                 )

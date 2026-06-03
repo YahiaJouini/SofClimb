@@ -72,16 +72,20 @@ class Collaborator(Base):
         back_populates="collaborator", uselist=False, lazy="raise"
     )
     work_experiences: Mapped[List["WorkExperience"]] = relationship(
-        back_populates="collaborator", lazy="raise"
+        back_populates="collaborator", lazy="raise",
+        order_by="desc(WorkExperience.end_date).nulls_first(), desc(WorkExperience.start_date)",
     )
     educations: Mapped[List["Education"]] = relationship(
-        back_populates="collaborator", lazy="raise"
+        back_populates="collaborator", lazy="raise",
+        order_by="desc(Education.end_date).nulls_first(), desc(Education.start_date)",
     )
     trainings: Mapped[List["Training"]] = relationship(
-        back_populates="collaborator", lazy="raise"
+        back_populates="collaborator", lazy="raise",
+        order_by="desc(Training.end_date).nulls_first(), desc(Training.start_date)",
     )
     certifications: Mapped[List["Certification"]] = relationship(
-        back_populates="collaborator", lazy="raise"
+        back_populates="collaborator", lazy="raise",
+        order_by="desc(Certification.expiration_date).nulls_first(), desc(Certification.issue_date)",
     )
 
 
@@ -96,7 +100,7 @@ class CollaboratorSkill(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     collaborator_id: Mapped[uuid.UUID] = mapped_column(
-        ForeignKey("collaborators.id"), nullable=False
+        ForeignKey("collaborators.id", ondelete="CASCADE"), nullable=False
     )
     skill_id: Mapped[int] = mapped_column(
         Integer, ForeignKey("skills.id", ondelete="CASCADE"), nullable=False
@@ -129,7 +133,7 @@ class CollaboratorPosition(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     collaborator_id: Mapped[uuid.UUID] = mapped_column(
-        ForeignKey("collaborators.id"), nullable=False
+        ForeignKey("collaborators.id", ondelete="CASCADE"), nullable=False
     )
     position_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("positions.id"), nullable=False
@@ -150,7 +154,7 @@ class ProjectAssignment(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     collaborator_id: Mapped[uuid.UUID] = mapped_column(
-        ForeignKey("collaborators.id"), nullable=False
+        ForeignKey("collaborators.id", ondelete="CASCADE"), nullable=False
     )
     project_role_id: Mapped[int] = mapped_column(
         ForeignKey("project_roles.id"), nullable=False
@@ -160,7 +164,7 @@ class ProjectAssignment(Base):
     )
     end_date: Mapped[date] = mapped_column(Date, nullable=True)
     assigned_by_id: Mapped[Optional[uuid.UUID]] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("users.id"), nullable=True
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True
     )
 
     collaborator: Mapped["Collaborator"] = relationship(

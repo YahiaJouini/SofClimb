@@ -1,11 +1,12 @@
-import { useQuery } from "@tanstack/react-query"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { notificationKeys, getNotifications, getDropdownNotifications } from "@/api/notification"
-import type { PaginationState } from "@tanstack/react-table"
+import type { NotificationParams } from "@/api/notification"
 
-export const useNotifications = (params: PaginationState) => {
+export const useNotifications = (params: NotificationParams) => {
   return useQuery({
     queryKey: notificationKeys.list(params),
     queryFn: () => getNotifications(params),
+    placeholderData: keepPreviousData,
   })
 }
 

@@ -10,8 +10,10 @@ import Header from "@/components/auth/Header"
 
 import {
   updateCollaboratorProfile,
+  updateContactInfo,
   collaboratorKeys,
 } from "@/api/collaborator/profile"
+import { updateUser } from "@/api/user"
 import { createEducation, educationKeys } from "@/api/collaborator/education"
 import {
   createExperience,
@@ -46,22 +48,40 @@ export function UpdateFinalizeStep() {
       const profileUpdates: Record<string, string> = {}
       if (store.cvUrl) profileUpdates.cv_url = store.cvUrl
       if (store.selectedSections["basic-info"]) {
-        if (store.extractedInfo.first_name)
-          profileUpdates.first_name = store.extractedInfo.first_name
-        if (store.extractedInfo.last_name)
-          profileUpdates.last_name = store.extractedInfo.last_name
         if (store.extractedInfo.bio)
           profileUpdates.bio = store.extractedInfo.bio
-        if (store.extractedInfo.phone)
-          profileUpdates.phone = store.extractedInfo.phone
-        if (store.extractedInfo.linkedin_url)
-          profileUpdates.linkedin_url = store.extractedInfo.linkedin_url
-        if (store.extractedInfo.github_url)
-          profileUpdates.github_url = store.extractedInfo.github_url
       }
 
       if (Object.keys(profileUpdates).length > 0) {
         promises.push(updateCollaboratorProfile(profileUpdates))
+      }
+
+      // 1a. Update user name (separate endpoint)
+      if (store.selectedSections["basic-info"]) {
+        const nameUpdates: Record<string, string> = {}
+        if (store.extractedInfo.first_name)
+          nameUpdates.first_name = store.extractedInfo.first_name
+        if (store.extractedInfo.last_name)
+          nameUpdates.last_name = store.extractedInfo.last_name
+
+        if (Object.keys(nameUpdates).length > 0) {
+          promises.push(updateUser(nameUpdates))
+        }
+      }
+
+      // 1b. Update contact info (separate endpoint)
+      if (store.selectedSections["basic-info"]) {
+        const contactUpdates: Record<string, string> = {}
+        if (store.extractedInfo.phone)
+          contactUpdates.phone_number = store.extractedInfo.phone
+        if (store.extractedInfo.linkedin_url)
+          contactUpdates.linkedin_url = store.extractedInfo.linkedin_url
+        if (store.extractedInfo.github_url)
+          contactUpdates.github_url = store.extractedInfo.github_url
+
+        if (Object.keys(contactUpdates).length > 0) {
+          promises.push(updateContactInfo(contactUpdates))
+        }
       }
 
       // 2. Educations

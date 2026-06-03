@@ -44,7 +44,7 @@ export type MyProject = {
   assigned_at: ISODateTimeString
   total_allocated_hours: number
   total_team_members: number
-  lead: MyProjectLead
+  lead: MyProjectLead | null
   team_members: MyProjectTeamMember[]
 }
 

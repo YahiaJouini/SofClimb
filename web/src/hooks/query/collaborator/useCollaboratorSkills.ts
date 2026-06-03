@@ -7,6 +7,7 @@ import {
   removeSkills,
 } from "@/api/collaborator/skill"
 import { skillKeys } from "@/api/skill"
+import { recommendationKeys } from "@/api/collaborator/recommendation"
 import type { AddSkillsPayload } from "@/types/collaborator/collaborator-skill"
 import type { MySkillsParams } from "@/api/collaborator/skill"
 
@@ -28,6 +29,9 @@ export const useAddSkills = () => {
       })
       queryClient.invalidateQueries({
         queryKey: skillKeys.all,
+      })
+      queryClient.invalidateQueries({
+        queryKey: recommendationKeys.all,
       })
     },
   })
@@ -57,6 +61,9 @@ export const useRemoveSkills = () => {
       })
       queryClient.invalidateQueries({
         queryKey: skillKeys.all,
+      })
+      queryClient.invalidateQueries({
+        queryKey: recommendationKeys.all,
       })
     },
   })

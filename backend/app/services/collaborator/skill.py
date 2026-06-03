@@ -114,10 +114,13 @@ class CollaboratorSkillsService:
         )
         existing = {cs.skill_id for cs in result.scalars().all()}
 
-        duplicates = set(skill_ids) & existing
-        if duplicates:
+        # Filter out already-assigned skills instead of raising an error
+        # (handles race conditions from stale recommendation caches gracefully)
+        skills_payload = [s for s in skills_payload if s.skill_id not in existing]
+
+        if not skills_payload:
             raise SkillAlreadyAssignedException(
-                detail=f"Skills already assigned: {', '.join(str(i) for i in duplicates)}"
+                detail=f"Skills already assigned: {', '.join(str(i) for i in existing & set(skill_ids))}"
             )
 
         new_entries = [
@@ -143,12 +146,13 @@ class CollaboratorSkillsService:
         )
         await self.db.commit()
 
+        added_skill_ids = [s.skill_id for s in skills_payload]
         stmt = (
             select(CollaboratorSkill)
             .options(joinedload(CollaboratorSkill.skill).joinedload(Skill.category))
             .where(
                 CollaboratorSkill.collaborator_id == user_id,
-                CollaboratorSkill.skill_id.in_(skill_ids),
+                CollaboratorSkill.skill_id.in_(added_skill_ids),
             )
         )
         result = await self.db.execute(stmt)

@@ -31,6 +31,7 @@ class TalentPoolItemOut(BaseModel):
     job_position: str | None = None
     mobility_status: str | None = None
     skills_count: int = 0
+    unverified_skills_count: int = 0
     is_onboarded: bool = True
     created_at: datetime | None = None
 

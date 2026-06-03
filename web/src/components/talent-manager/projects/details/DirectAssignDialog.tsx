@@ -10,6 +10,7 @@ import {
   Refresh,
   Profile2User,
   Cpu,
+  Eye,
 } from "iconsax-react"
 import { BaseDialog } from "@/components/global/BaseDialog"
 import { DialogFormActions } from "@/components/global/DialogFormActions"
@@ -29,7 +30,10 @@ import {
   useAiStaffingRecommendations,
 } from "@/hooks/query/talent-manager/useRoleCandidates"
 import type { ProjectRole } from "@/types/project"
-import type { RoleCandidate, AIStaffingCandidate } from "@/types/talent-manager/staffing"
+import type {
+  RoleCandidate,
+  AIStaffingCandidate,
+} from "@/types/talent-manager/staffing"
 
 type DirectAssignDialogProps = {
   open: boolean
@@ -86,7 +90,10 @@ function CandidateRow({
             {candidate.first_name} {candidate.last_name}
           </span>
           {isSelected && (
-            <TickCircle color="currentColor" className="text-primary h-3.5 w-3.5 shrink-0" />
+            <TickCircle
+              color="currentColor"
+              className="text-primary h-3.5 w-3.5 shrink-0"
+            />
           )}
         </div>
 
@@ -129,6 +136,23 @@ function CandidateRow({
           </Tooltip>
         )}
       </div>
+
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <a
+            href={`/talent-manager/profiles/${candidate.id}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="text-muted-foreground hover:text-foreground hover:bg-muted mt-0.5 shrink-0 rounded p-1 transition-colors"
+          >
+            <Eye size="14" variant="Outline" color="currentColor" />
+          </a>
+        </TooltipTrigger>
+        <TooltipContent side="top">
+          <p>View Profile</p>
+        </TooltipContent>
+      </Tooltip>
     </button>
   )
 }
@@ -235,7 +259,10 @@ export function DirectAssignDialog({
                 {selected.current_position_title ?? selected.email}
               </p>
             </div>
-            <TickCircle color="currentColor" className="text-primary h-4 w-4 shrink-0" />
+            <TickCircle
+              color="currentColor"
+              className="text-primary h-4 w-4 shrink-0"
+            />
           </div>
         )}
 
@@ -272,7 +299,10 @@ export function DirectAssignDialog({
             ) : isError ? (
               <div className="border-destructive/30 flex flex-col items-center gap-3 rounded-lg border-2 border-dashed px-4 py-8 text-center">
                 <div className="bg-destructive/10 flex h-10 w-10 items-center justify-center rounded-full">
-                  <Warning2 color="currentColor" className="text-destructive h-5 w-5" />
+                  <Warning2
+                    color="currentColor"
+                    className="text-destructive h-5 w-5"
+                  />
                 </div>
                 <div>
                   <p className="text-destructive text-sm font-semibold">
@@ -297,7 +327,10 @@ export function DirectAssignDialog({
             ) : candidates.length === 0 ? (
               <div className="border-border flex flex-col items-center gap-3 rounded-lg border-2 border-dashed px-4 py-8 text-center">
                 <div className="bg-muted flex h-10 w-10 items-center justify-center rounded-full">
-                  <FolderOpen color="currentColor" className="text-muted-foreground h-5 w-5" />
+                  <FolderOpen
+                    color="currentColor"
+                    className="text-muted-foreground h-5 w-5"
+                  />
                 </div>
                 <div>
                   <p className="text-foreground text-sm font-semibold">
@@ -316,7 +349,10 @@ export function DirectAssignDialog({
               <div className="relative max-h-72 space-y-2 overflow-y-auto pr-1">
                 {isFetching && (
                   <div className="bg-background/80 pointer-events-none absolute inset-0 z-10 flex items-start justify-center rounded-lg pt-3">
-                    <Refresh color="currentColor" className="text-primary h-4 w-4 animate-spin" />
+                    <Refresh
+                      color="currentColor"
+                      className="text-primary h-4 w-4 animate-spin"
+                    />
                   </div>
                 )}
                 {candidates.map((c) => (
@@ -336,7 +372,10 @@ export function DirectAssignDialog({
             {!aiFetching && !aiData ? (
               <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed px-4 py-8 text-center">
                 <div className="bg-primary/10 flex h-12 w-12 items-center justify-center rounded-full">
-                  <Magicpen color="currentColor" className="text-primary h-6 w-6" />
+                  <Magicpen
+                    color="currentColor"
+                    className="text-primary h-6 w-6"
+                  />
                 </div>
                 <div>
                   <p className="text-foreground text-sm font-semibold">
@@ -363,7 +402,10 @@ export function DirectAssignDialog({
               <div className="space-y-3">
                 <div className="text-muted-foreground flex items-center justify-center gap-2.5 py-4 text-sm">
                   <div className="relative flex h-5 w-5 items-center justify-center">
-                    <Magicpen color="currentColor" className="h-5 w-5 animate-pulse" />
+                    <Magicpen
+                      color="currentColor"
+                      className="h-5 w-5 animate-pulse"
+                    />
                     <span className="bg-primary absolute -top-0.5 -right-0.5 h-2 w-2 animate-ping rounded-full opacity-75" />
                   </div>
                   <span className="font-medium">Analyzing candidates…</span>
@@ -386,7 +428,10 @@ export function DirectAssignDialog({
             ) : aiCandidates.length === 0 ? (
               <div className="flex flex-col items-center gap-3 rounded-lg border-2 border-dashed px-4 py-8 text-center">
                 <div className="bg-muted flex h-10 w-10 items-center justify-center rounded-full">
-                  <InfoCircle color="currentColor" className="text-muted-foreground h-5 w-5" />
+                  <InfoCircle
+                    color="currentColor"
+                    className="text-muted-foreground h-5 w-5"
+                  />
                 </div>
                 <div>
                   <p className="text-foreground text-sm font-semibold">
@@ -404,10 +449,7 @@ export function DirectAssignDialog({
                   <p className="text-muted-foreground text-xs">
                     Top {aiCandidates.length} candidates ranked by skill match
                   </p>
-                  <Button
-                    type="button"
-                    onClick={() => aiRefetch()}
-                  >
+                  <Button type="button" onClick={() => aiRefetch()}>
                     <Refresh color="currentColor" className="h-4 w-4" />
                     Re-run
                   </Button>
@@ -415,7 +457,10 @@ export function DirectAssignDialog({
                 <div className="relative max-h-80 space-y-2 overflow-y-auto pr-1">
                   {aiFetching && (
                     <div className="bg-background/80 pointer-events-none absolute inset-0 z-10 flex items-start justify-center rounded-lg pt-3">
-                      <Refresh color="currentColor" className="text-primary h-4 w-4 animate-spin" />
+                      <Refresh
+                        color="currentColor"
+                        className="text-primary h-4 w-4 animate-spin"
+                      />
                     </div>
                   )}
                   {aiCandidates.map((c: AIStaffingCandidate) => (

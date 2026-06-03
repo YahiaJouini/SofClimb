@@ -34,23 +34,30 @@ export function ProfileCard({ collaborator }: ProfileCardProps) {
         />
       </div>
 
-      <div className="space-y-1.5 text-center">
+      <div className="space-y-3 text-center">
         <h3 className="text-xl font-bold tracking-tight">
           {collaborator.first_name} {collaborator.last_name}
         </h3>
-        <div className="text-muted-foreground flex items-center justify-center gap-3 text-sm">
+        <div className="text-muted-foreground flex flex-col items-center gap-2 text-sm">
           {collaborator.job_position_title && (
-            <span className="flex items-center gap-1">
-              <Briefcase size="14" variant="Bold" color="currentColor" />
+            <span className="flex items-center gap-2">
+              <Briefcase
+                size="18"
+                variant="Bold"
+                color="currentColor"
+                className="shrink-0"
+              />
               {collaborator.job_position_title}
             </span>
           )}
-          {collaborator.job_position_title && collaborator.department_name && (
-            <span className="text-border">•</span>
-          )}
           {collaborator.department_name && (
-            <span className="flex items-center gap-1">
-              <Building size="14" variant="Bold" color="currentColor" />
+            <span className="flex items-center gap-2">
+              <Building
+                size="18"
+                variant="Bold"
+                color="currentColor"
+                className="shrink-0"
+              />
               {collaborator.department_name}
             </span>
           )}

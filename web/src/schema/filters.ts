@@ -56,6 +56,12 @@ export type CollaboratorSkillsFiltersType = z.infer<
   typeof collaboratorSkillsFiltersSchema
 >
 
+export const notificationFiltersSchema = paginationSchema.extend({
+  tab: z.enum(["all", "unread"]).catch("all").default("all"),
+})
+
+export type NotificationFiltersType = z.infer<typeof notificationFiltersSchema>
+
 export const trainingCatalogFiltersSchema = filtersSchema.extend({
   categoryId: z.coerce.number().min(1).nullable().default(null),
   training_type: z.string().nullable().default(null),

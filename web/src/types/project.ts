@@ -19,10 +19,7 @@ export type RejectionCategory =
   | "POSITION_FILLED"
   | "OTHER"
 
-export type ApplicationReviewStatus =
-  | "UNDER_REVIEW"
-  | "APPROVED"
-  | "REJECTED"
+export type ApplicationReviewStatus = "UNDER_REVIEW" | "APPROVED" | "REJECTED"
 
 type ProjectBase = {
   id: string
@@ -31,7 +28,7 @@ type ProjectBase = {
   start_date: ISODateString
   end_date: ISODateString | null
   status: ProjectStatus
-  lead: CollaboratorTiny
+  lead: CollaboratorTiny | null
   created_at: ISODateTimeString
 }
 

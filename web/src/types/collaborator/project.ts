@@ -41,7 +41,7 @@ export type MarketplaceProject = {
   start_date: ISODateString
   end_date: ISODateString | null
   status: ProjectStatus
-  lead: CollaboratorTiny
+  lead: CollaboratorTiny | null
   open_roles_count: number
   is_lead: boolean
   total_skills_count: number

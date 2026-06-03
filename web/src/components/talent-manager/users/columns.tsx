@@ -1,5 +1,11 @@
 import type { ColumnDef } from "@tanstack/react-table"
-import { Profile2User, TickCircle, CloseCircle, More } from "iconsax-react"
+import {
+  Profile2User,
+  TickCircle,
+  CloseCircle,
+  More,
+  Warning2,
+} from "iconsax-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -79,10 +85,13 @@ export function getTalentPoolColumns(
       header: "Mobility",
       cell: ({ row }) => {
         const status = row.original.mobility_status
-        if (!status) return <span className="text-muted-foreground text-sm italic">—</span>
+        if (!status)
+          return <span className="text-muted-foreground text-sm italic">—</span>
         return (
           <span className="text-muted-foreground text-sm">
-            {MOBILITY_STATUS_LABELS[status as keyof typeof MOBILITY_STATUS_LABELS] ?? status}
+            {MOBILITY_STATUS_LABELS[
+              status as keyof typeof MOBILITY_STATUS_LABELS
+            ] ?? status}
           </span>
         )
       },
@@ -90,11 +99,22 @@ export function getTalentPoolColumns(
     {
       accessorKey: "skills_count",
       header: "Skills",
-      cell: ({ row }) => (
-        <span className="text-muted-foreground tabular-nums text-sm">
-          {row.original.skills_count}
-        </span>
-      ),
+      cell: ({ row }) => {
+        const { skills_count, unverified_skills_count } = row.original
+        return (
+          <div className="flex items-center gap-1.5">
+            <span className="text-muted-foreground text-sm tabular-nums">
+              {skills_count}
+            </span>
+            {unverified_skills_count > 0 && (
+              <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-amber-900/30 dark:text-amber-400">
+                <Warning2 size="10" variant="Bold" color="currentColor" />
+                {unverified_skills_count}
+              </span>
+            )}
+          </div>
+        )
+      },
     },
     {
       accessorKey: "is_onboarded",
@@ -104,11 +124,24 @@ export function getTalentPoolColumns(
         return (
           <div className="flex items-center gap-1.5">
             {onboarded ? (
-              <TickCircle size="14" variant="Bold" color="currentColor" className="text-success" />
+              <TickCircle
+                size="14"
+                variant="Bold"
+                color="currentColor"
+                className="text-success"
+              />
             ) : (
-              <CloseCircle size="14" variant="Bold" color="currentColor" className="text-muted-foreground" />
+              <CloseCircle
+                size="14"
+                variant="Bold"
+                color="currentColor"
+                className="text-muted-foreground"
+              />
             )}
-            <Badge variant={onboarded ? "default" : "outline"} className="text-xs">
+            <Badge
+              variant={onboarded ? "default" : "outline"}
+              className="text-xs"
+            >
               {onboarded ? "Active" : "Pending"}
             </Badge>
           </div>
@@ -145,7 +178,12 @@ export function getTalentPoolColumns(
                   disabled={isTMUser}
                   className={`flex cursor-pointer items-center py-2 ${isTMUser ? "opacity-50" : ""}`}
                 >
-                  <Profile2User size="16" variant="Outline" color="currentColor" className="mr-2.5" />
+                  <Profile2User
+                    size="16"
+                    variant="Outline"
+                    color="currentColor"
+                    className="mr-2.5"
+                  />
                   <span className="text-sm font-medium">
                     {isTMUser ? "HR Account (no profile)" : "Visit Profile"}
                   </span>
@@ -155,7 +193,12 @@ export function getTalentPoolColumns(
                   disabled={isTMUser}
                   className={`flex cursor-pointer items-center py-2 ${isTMUser ? "opacity-50" : ""}`}
                 >
-                  <TickCircle size="16" variant="Outline" color="currentColor" className="mr-2.5" />
+                  <TickCircle
+                    size="16"
+                    variant="Outline"
+                    color="currentColor"
+                    className="mr-2.5"
+                  />
                   <span className="text-sm font-medium">Verify Skills</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>

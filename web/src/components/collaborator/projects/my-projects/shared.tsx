@@ -1,9 +1,10 @@
 import type { Icon } from "iconsax-react"
-import {
-  ExportSquare,
-} from "iconsax-react"
+import { ExportSquare } from "iconsax-react"
 import { UserAvatar } from "@/components/global/UserAvatar"
-import type { MyProjectTeamMember, MyProjectLead } from "@/types/collaborator/my-projects"
+import type {
+  MyProjectTeamMember,
+  MyProjectLead,
+} from "@/types/collaborator/my-projects"
 
 // ---------------------------------------------------------------------------
 // Clickable Team Member Row
@@ -20,7 +21,7 @@ export function TeamMemberRow({
     <button
       type="button"
       onClick={() => onClick(member.id)}
-      className="hover:bg-muted/40 flex items-center gap-2.5 rounded-lg p-1.5 transition-colors cursor-pointer"
+      className="hover:bg-muted/40 flex cursor-pointer items-center gap-2.5 rounded-lg p-1.5 transition-colors"
     >
       <UserAvatar
         imageUrl={member.image_url}
@@ -29,10 +30,10 @@ export function TeamMemberRow({
         className="h-7 w-7"
       />
       <div className="min-w-0 text-left">
-        <p className="text-foreground text-xs font-medium truncate">
+        <p className="text-foreground truncate text-xs font-medium">
           {member.first_name} {member.last_name}
         </p>
-        <p className="text-muted-foreground text-[10px] truncate">
+        <p className="text-muted-foreground truncate text-[10px]">
           {member.role_title} · {member.hours_per_week}h/w
         </p>
       </div>
@@ -48,14 +49,15 @@ export function LeadRow({
   lead,
   onClick,
 }: {
-  lead: MyProjectLead
+  lead: MyProjectLead | null
   onClick: (id: string) => void
 }) {
+  if (!lead) return null
   return (
     <button
       type="button"
       onClick={() => onClick(lead.id)}
-      className="hover:bg-muted/40 flex items-center gap-2 rounded-lg p-1.5 transition-colors cursor-pointer"
+      className="hover:bg-muted/40 flex cursor-pointer items-center gap-2 rounded-lg p-1.5 transition-colors"
     >
       <UserAvatar
         imageUrl={lead.image_url}
@@ -64,7 +66,7 @@ export function LeadRow({
         className="h-6 w-6"
       />
       <div className="min-w-0 text-left">
-        <p className="text-foreground text-xs font-medium truncate">
+        <p className="text-foreground truncate text-xs font-medium">
           {lead.first_name} {lead.last_name}
         </p>
       </div>

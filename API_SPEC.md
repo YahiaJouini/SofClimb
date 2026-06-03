@@ -1170,6 +1170,7 @@
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | search | query | any | False |
+| status | query | any | False |
 | page | query | integer | False |
 | size | query | integer | False |
 | Authorization | header | any | False |
@@ -1211,11 +1212,12 @@
 ---
 
 ## DELETE `/api/v1/talent-manager/projects/{project_id}`
-**Summary:** Archive Project
+**Summary:** Archive Or Delete Project
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | project_id | path | string | True |
+| hard | query | boolean | False |
 | Authorization | header | any | False |
 
 **Responses:**
@@ -1408,7 +1410,7 @@
 ---
 
 ## GET `/api/v1/talent-manager/collaborators/talent-pool`
-**Summary:** List Talent Pool (Talent Manager Users Dashboard)
+**Summary:** List Talent Pool (HR Users Dashboard)
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |

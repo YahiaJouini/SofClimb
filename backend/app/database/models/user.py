@@ -60,8 +60,15 @@ class User(Base):
         uselist=False,
         foreign_keys="[Collaborator.id]",
         lazy="raise",
+        passive_deletes=True,
+        cascade="all, delete-orphan",
     )
     talent_manager: Mapped[TalentManager | None] = relationship(
-        back_populates="user", uselist=False, foreign_keys="[TalentManager.id]", lazy="raise"
+        back_populates="user",
+        uselist=False,
+        foreign_keys="[TalentManager.id]",
+        lazy="raise",
+        passive_deletes=True,
+        cascade="all, delete-orphan",
     )
 
