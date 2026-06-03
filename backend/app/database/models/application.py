@@ -32,7 +32,7 @@ class ProjectApplication(Base):
         ForeignKey("project_roles.id", ondelete="CASCADE"), nullable=False
     )
     collaborator_id: Mapped[uuid.UUID] = mapped_column(
-        ForeignKey("collaborators.id"), nullable=False
+        ForeignKey("collaborators.id", ondelete="CASCADE"), nullable=False
     )
     status: Mapped[ApplicationStatus] = mapped_column(
         Enum(ApplicationStatus),
@@ -46,7 +46,7 @@ class ProjectApplication(Base):
         TIMESTAMP(timezone=True), nullable=True
     )
     reviewed_by_id: Mapped[Optional[uuid.UUID]] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("users.id"), nullable=True
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True
     )
     # Populated by Talent Manager when rejecting an application
     rejection_reason: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
@@ -79,7 +79,7 @@ class ProjectApplicationHistory(Base):
         ForeignKey("project_applications.id", ondelete="CASCADE"), nullable=False
     )
     changed_by_id: Mapped[Optional[uuid.UUID]] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("users.id"), nullable=True
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True
     )
     changed_at: Mapped[datetime] = mapped_column(
         TIMESTAMP(timezone=True), server_default=func.now()

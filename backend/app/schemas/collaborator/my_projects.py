@@ -54,7 +54,7 @@ class MyProjectOut(BaseModel):
     total_allocated_hours: int
     total_team_members: int
     # Lead info
-    lead: MyProjectLeadOut
+    lead: MyProjectLeadOut | None
     # Team roster
     team_members: list[MyProjectTeamMemberOut]
 

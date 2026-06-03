@@ -126,16 +126,7 @@ class CollaboratorMyProjectsService:
                     assigned_at=assignment.assigned_at,
                     total_allocated_hours=hours_map.get(project.id, 0),
                     total_team_members=len(members),
-                    lead=lead_map.get(
-                        project.id,
-                        MyProjectLeadOut(
-                            id=uuid.UUID(int=0),
-                            first_name=None,
-                            last_name=None,
-                            image_url=None,
-                            email="",
-                        ),
-                    ),
+                    lead=lead_map.get(project.id),
                     team_members=members,
                 )
             )
@@ -215,16 +206,7 @@ class CollaboratorMyProjectsService:
                         assigned_at=assignment.assigned_at,
                         total_allocated_hours=0,
                         total_team_members=0,
-                        lead=past_lead_map.get(
-                            project.id,
-                            MyProjectLeadOut(
-                                id=uuid.UUID(int=0),
-                                first_name=None,
-                                last_name=None,
-                                image_url=None,
-                                email="",
-                            ),
-                        ),
+                        lead=past_lead_map.get(project.id),
                         team_members=[],
                     )
                 )

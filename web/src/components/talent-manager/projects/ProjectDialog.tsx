@@ -23,7 +23,10 @@ import {
   PROJECT_INITIAL_VALUES,
 } from "@/schema/talent-manager/project"
 import type { ActionDialogProps } from "@/types/dialog"
-import type { ProjectCreate, ProjectUpdate } from "@/types/talent-manager/project"
+import type {
+  ProjectCreate,
+  ProjectUpdate,
+} from "@/types/talent-manager/project"
 import type { CollaboratorTiny } from "@/types/collaborator"
 import type { Project } from "@/types/project"
 import { CollaboratorSelect } from "./CollaboratorSelect"
@@ -50,7 +53,7 @@ export function ProjectDialog(
             description: defaultValues.description ?? "",
             start_date: defaultValues.start_date ?? "",
             end_date: defaultValues.end_date ?? "",
-            lead_id: defaultValues.lead.id,
+            lead_id: defaultValues.lead?.id ?? "",
           }
         : PROJECT_INITIAL_VALUES,
   })
@@ -88,7 +91,7 @@ export function ProjectDialog(
         description: defaultValues.description ?? "",
         start_date: defaultValues.start_date ?? "",
         end_date: defaultValues.end_date ?? "",
-        lead_id: defaultValues.lead.id,
+        lead_id: defaultValues.lead?.id ?? "",
       })
       setSelectedLead(defaultValues.lead)
       return
@@ -126,7 +129,7 @@ export function ProjectDialog(
           })}
           className="flex flex-col gap-6"
         >
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 ">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <FormField
               control={form.control}
               name="name"
@@ -135,30 +138,36 @@ export function ProjectDialog(
                   {...field}
                   label="Project Name"
                   placeholder="e.g. Billing System Migration"
-                  icon={<Briefcase size="18" variant="Outline" color="currentColor" />}
+                  icon={
+                    <Briefcase
+                      size="18"
+                      variant="Outline"
+                      color="currentColor"
+                    />
+                  }
                   hasError={!!fieldState.error}
                 />
               )}
             />
 
             <FormField
-                control={form.control}
-                name="lead_id"
-                render={({ field }) => (        
-                    <FormItem className="flex flex-col gap-1.5 space-y-0">
-                    <FormLabel>Project Lead *</FormLabel>
-                    <FormControl>
-                        <CollaboratorSelect
-                        value={selectedLead}
-                        onChange={(collab) => {
-                            setSelectedLead(collab)
-                            field.onChange(collab?.id ?? "")    
-                        }}
+              control={form.control}
+              name="lead_id"
+              render={({ field }) => (
+                <FormItem className="flex flex-col gap-1.5 space-y-0">
+                  <FormLabel>Project Lead *</FormLabel>
+                  <FormControl>
+                    <CollaboratorSelect
+                      value={selectedLead}
+                      onChange={(collab) => {
+                        setSelectedLead(collab)
+                        field.onChange(collab?.id ?? "")
+                      }}
                     />
-                </FormControl>
-                <FormMessage />
+                  </FormControl>
+                  <FormMessage />
                 </FormItem>
-            )}
+              )}
             />
           </div>
 

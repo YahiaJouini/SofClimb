@@ -39,20 +39,20 @@ class Project(Base):
     status: Mapped[ProjectStatus] = mapped_column(
         Enum(ProjectStatus), nullable=False, default=ProjectStatus.ACTIVE
     )
-    lead_id: Mapped[uuid.UUID] = mapped_column(
-        ForeignKey("collaborators.id"), nullable=False
+    lead_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("collaborators.id", ondelete="SET NULL"), nullable=True
     )
-    created_by_id: Mapped[uuid.UUID] = mapped_column(
-        ForeignKey("users.id"), nullable=False
+    created_by_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
     )
     created_at: Mapped[datetime] = mapped_column(
         TIMESTAMP(timezone=True), server_default=func.now()
     )
 
-    lead: Mapped["Collaborator"] = relationship(
+    lead: Mapped["Collaborator | None"] = relationship(
         foreign_keys=[lead_id], lazy="raise"
     )
-    created_by: Mapped["User"] = relationship(
+    created_by: Mapped["User | None"] = relationship(
         foreign_keys=[created_by_id], lazy="raise"
     )
     needs: Mapped[list["ProjectRole"]] = relationship(

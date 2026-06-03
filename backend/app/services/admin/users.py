@@ -6,13 +6,14 @@ import math
 import uuid
 
 from fastapi import HTTPException, status
-from sqlalchemy import func, or_, select
+from sqlalchemy import delete, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 
 from app.database.models.department import Department
 from app.database.models.enum import NotificationType, SystemRole
+from app.database.models.notification import Notification
 from app.database.models.talent_manager import TalentManager
 from app.database.models.position import Position
 from app.database.models.user import User
@@ -121,6 +122,7 @@ class AdminUserService:
         )
         self.db.add(user)
         self._create_role_record(user)
+        await self.db.flush()  # persist user + role record before notification FK
 
         ref = (
             NotificationPaths.OVERVIEW
@@ -208,6 +210,10 @@ class AdminUserService:
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="User not found.",
             )
+        # Delete notifications first (no ORM cascade relationship on User)
+        await self.db.execute(
+            delete(Notification).where(Notification.user_id == user_id)
+        )
         await self.db.delete(user)
         await self.db.commit()
 

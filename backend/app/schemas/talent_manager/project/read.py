@@ -14,7 +14,7 @@ class ProjectOut(BaseModel):
     start_date: date
     end_date: date | None
     status: ProjectStatus
-    lead: CollaboratorTinyOut
+    lead: CollaboratorTinyOut | None
     roles_count: int
     fulfilled_count: int
     created_at: datetime
@@ -29,7 +29,7 @@ class ProjectDetailOut(BaseModel):
     start_date: date
     end_date: date | None
     status: ProjectStatus
-    lead: CollaboratorTinyOut
+    lead: CollaboratorTinyOut | None
     roles: list[ProjectRoleOut]
     created_at: datetime
 
