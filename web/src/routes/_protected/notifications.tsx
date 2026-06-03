@@ -110,7 +110,7 @@ function NotificationsPage() {
           <TabsTrigger value="unread">Unread Only</TabsTrigger>
         </TabsList>
 
-        <div className="bg-card min-h-content-area flex flex-col rounded-lg border">
+        <div className="bg-card flex flex-col rounded-lg border">
           {isLoading ? (
             <div className="flex flex-1 items-center justify-center p-8">
               <span className="text-muted-foreground">

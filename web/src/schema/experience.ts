@@ -4,14 +4,15 @@ export const ExperienceSchema = z.object({
   role: z.string().nonempty({ message: "Role is required" }),
   company: z.string().nonempty({ message: "Company is required" }),
   start_date: z.string().nonempty({ message: "Start date is required" }),
-  end_date: z.string().optional(),
-  is_current: z.boolean().optional(),
-  description: z.string().optional(),
-  company_address: z.string().optional(),
+  end_date: z.string().optional().nullable(),
+  is_current: z.boolean().optional().nullable(),
+  description: z.string().optional().nullable(),
+  company_address: z.string().optional().nullable(),
   company_website: z
     .url({ message: "Enter a valid URL" })
     .optional()
-    .or(z.literal("")),
+    .or(z.literal(""))
+    .nullable(),
 })
 
 export type ExperienceType = z.infer<typeof ExperienceSchema>
