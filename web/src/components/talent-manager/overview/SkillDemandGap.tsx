@@ -67,19 +67,26 @@ export function SkillDemandGap({ data }: SkillDemandGapProps) {
       icon={StatusUp}
       description="Top 10 most demanded skills across open roles — sorted by gap"
     >
-      <ChartContainer config={chartConfig} className="min-h-[200px] max-h-72 w-full">
+      <ChartContainer
+        config={chartConfig}
+        className="max-h-[360px] min-h-[280px] w-full"
+      >
         <BarChart
           data={chartData}
           layout="vertical"
           margin={{ left: 8, right: 16 }}
+          barGap={4}
         >
           <YAxis
             dataKey="skill"
             type="category"
             tickLine={false}
             axisLine={false}
-            width={120}
+            width={180}
             tick={{ fontSize: 11 }}
+            tickFormatter={(value: string) =>
+              value.length > 28 ? `${value.slice(0, 26)}…` : value
+            }
           />
           <XAxis type="number" tickLine={false} axisLine={false} />
           <ChartTooltip content={<ChartTooltipContent />} />
