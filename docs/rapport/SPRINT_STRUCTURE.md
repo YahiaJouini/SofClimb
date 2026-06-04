@@ -384,8 +384,8 @@ Une User Story est considérée comme **Terminée** lorsque toutes les condition
 | | Développer l’interface de file de demandes avec dialogue d’approbation | | 1 |
 | En tant que Talent Manager, je veux vérifier ou invalider une compétence d'un collaborateur. | Implémenter l'endpoint de basculement de l'état de vérification d'une compétence | Le Talent Manager peut consulter la liste des collaborateurs et accéder à leurs compétences. Il peut basculer l'état is\_verified d'une compétence (simple toggle booléen). L'état vérifié est visible sur le profil du collaborateur. | 2 |
 | | Développer le dialogue de vérification des compétences dans la liste des collaborateurs | | 3 |
-| En tant que collaborateur, je veux un tableau de bord affichant mon radar de compétences, la complétion de mon profil et mes candidatures. | Implémenter l'endpoint d'overview collaborateur (agrégation des statistiques) | Le tableau de bord affiche : le pourcentage de complétion du profil, un résumé des compétences par niveau de maîtrise, un graphique des compétences par rapport aux exigences du poste, le statut des candidatures en cours, l'affectation de projet active et les recommandations de formations. | 3 |
-| | Développer les composants du tableau de bord (radar, complétion, résumé, candidatures, affectation) | | 5 |
+| En tant que collaborateur, je veux un tableau de bord affichant mon résumé de compétences, la complétion de mon profil et mes candidatures. | Implémenter l'endpoint d'overview collaborateur (agrégation des statistiques) | Le tableau de bord affiche : le pourcentage de complétion du profil, un résumé des compétences par niveau de maîtrise, le statut des candidatures en cours, l'affectation de projet active et le nombre de formations recommandées. | 3 |
+| | Développer les composants du tableau de bord (complétion, résumé compétences, candidatures, affectation) | | 5 |
 
 
 #### Endpoints Backend
@@ -485,7 +485,7 @@ Une User Story est considérée comme **Terminée** lorsque toutes les condition
 - `web/src/components/collaborator/overview/CollaboratorOverviewSkeleton.tsx`
 - `web/src/components/collaborator/overview/ProfileCompletionCard.tsx`
 - `web/src/components/collaborator/overview/SkillsSummaryCard.tsx`
-- `web/src/components/collaborator/overview/SkillGapRadar.tsx`
+- `web/src/components/collaborator/overview/SkillsSummaryCard.tsx`
 - `web/src/components/collaborator/overview/ApplicationsStatusCard.tsx`
 - `web/src/components/collaborator/overview/CurrentAssignmentCard.tsx`
 - `web/src/components/collaborator/overview/TrainingRecommendationsCard.tsx`

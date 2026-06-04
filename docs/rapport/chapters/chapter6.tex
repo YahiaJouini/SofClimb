@@ -150,13 +150,13 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   \hline
 
   % ── US-27 ──
-  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux un tableau de bord affichant mon radar de compétences, la complétion de mon profil et mes candidatures.}}
+  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux un tableau de bord affichant mon résumé de compétences, la complétion de mon profil et mes candidatures.}}
   & Implémenter l'endpoint d'overview collaborateur (agrégation des statistiques)
-  & L'endpoint retourne~: pourcentage de complétion du profil, compétences regroupées par niveau de maîtrise, statut des candidatures actives, projet affecté, et indicateurs de gap par rapport au poste.
+  & L'endpoint retourne~: pourcentage de complétion du profil, compétences regroupées par niveau de maîtrise, statut des candidatures actives, projet affecté, et nombre de formations recommandées.
   & 3 \\
   \cline{2-4}
-  & Développer les composants du tableau de bord (radar, complétion, résumé, candidatures, affectation)
-  & Le tableau de bord affiche un graphique radar (compétences vs exigences du poste), une barre de complétion du profil, un résumé des candidatures avec statuts, et la carte du projet actif.
+  & Développer les composants du tableau de bord (complétion, résumé compétences, candidatures, affectation)
+  & Le tableau de bord affiche une jauge de complétion du profil, un résumé des compétences par niveau de maîtrise, un résumé des candidatures avec statuts, et la carte du projet actif.
   & 5 \\
   \hline
 
@@ -332,9 +332,9 @@ Le tableau de bord offre une vue synthétique et actionnable du profil~:
 \begin{itemize}
   \item \textbf{Score de complétion~:} jauge circulaire indiquant le
         pourcentage de remplissage du profil (pondéré par section)
-  \item \textbf{Distribution des compétences~:} graphique à barres
-        horizontales montrant, pour chaque compétence exigée par le poste,
-        si le collaborateur la possède ou non (skill gap individuel)
+  \item \textbf{Résumé des compétences~:} répartition des compétences
+        du collaborateur par niveau de maîtrise (débutant, intermédiaire,
+        avancé, expert)
   \item \textbf{Statistiques clés~:} nombre total de compétences, nombre de
         candidatures (total + en attente), formations disponibles
   \item \textbf{Affectation courante~:} carte du projet actif
@@ -347,7 +347,7 @@ Le tableau de bord offre une vue synthétique et actionnable du profil~:
   \centering
   \fbox{\parbox{0.85\textwidth}{\centering\vspace{2.5cm}
     \textit{[INSÉRER CAPTURE D'ÉCRAN : Tableau de bord collaborateur
-    avec jauge de complétion et graphique d'écart de compétences]}
+    avec jauge de complétion et résumé des compétences]}
   \vspace{2.5cm}}}
   \caption{Tableau de bord d'aperçu du collaborateur}
   \label{fig:screen-dashboard-collab}

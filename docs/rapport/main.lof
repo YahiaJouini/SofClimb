@@ -18,54 +18,52 @@
 \contentsline {figure}{\numberline {4.1}{\ignorespaces Diagramme de cas d'utilisation — Sprint 1\relax }}{43}{figure.caption.37}%
 \contentsline {figure}{\numberline {4.2}{\ignorespaces Diagramme de séquence — Flux d'authentification OTP\relax }}{44}{figure.caption.38}%
 \contentsline {figure}{\numberline {4.3}{\ignorespaces Diagramme de classes — Sprint 1 (entités fondamentales)\relax }}{45}{figure.caption.39}%
-\contentsline {figure}{\numberline {4.4}{\ignorespaces Interface de connexion — Saisie de l'adresse e-mail\relax }}{46}{figure.caption.40}%
-\contentsline {figure}{\numberline {4.5}{\ignorespaces Interface de vérification — Saisie du code OTP\relax }}{47}{figure.caption.41}%
-\contentsline {figure}{\numberline {4.6}{\ignorespaces Onboarding — Choix du mode de configuration\relax }}{48}{figure.caption.44}%
-\contentsline {figure}{\numberline {4.7}{\ignorespaces Onboarding — Téléchargement du CV\relax }}{48}{figure.caption.45}%
-\contentsline {figure}{\numberline {4.8}{\ignorespaces Onboarding — Cartographie des compétences extraites\relax }}{48}{figure.caption.46}%
-\contentsline {figure}{\numberline {4.9}{\ignorespaces Administration — Gestion des utilisateurs\relax }}{49}{figure.caption.49}%
-\contentsline {figure}{\numberline {4.10}{\ignorespaces Administration — Import CSV d'utilisateurs\relax }}{49}{figure.caption.50}%
-\contentsline {figure}{\numberline {4.11}{\ignorespaces Tableau de bord de l'administrateur\relax }}{50}{figure.caption.51}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Flux d'authentification — Saisie de l'e-mail et vérification OTP\relax }}{46}{figure.caption.40}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Onboarding — Choix du mode de configuration\relax }}{48}{figure.caption.43}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Onboarding — Téléchargement du CV\relax }}{48}{figure.caption.44}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Onboarding — Cartographie des compétences extraites\relax }}{49}{figure.caption.45}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Administration — Gestion des utilisateurs\relax }}{50}{figure.caption.48}%
+\contentsline {figure}{\numberline {4.9}{\ignorespaces Administration — Import CSV d'utilisateurs\relax }}{50}{figure.caption.49}%
+\contentsline {figure}{\numberline {4.10}{\ignorespaces Tableau de bord de l'administrateur\relax }}{51}{figure.caption.50}%
 \addvspace {10\p@ }
-\contentsline {xchapter}{Sprint 2 — Construction du Profil Collaborateur}{52}{chapter.5}%
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Diagramme de cas d'utilisation — Sprint 2\relax }}{57}{figure.caption.55}%
-\contentsline {figure}{\numberline {5.2}{\ignorespaces Diagramme de séquence — Modification de la biographie et du statut de mobilité\relax }}{58}{figure.caption.56}%
-\contentsline {figure}{\numberline {5.3}{\ignorespaces Diagramme de classes — Profil Collaborateur\relax }}{59}{figure.caption.57}%
-\contentsline {figure}{\numberline {5.4}{\ignorespaces Page de profil du collaborateur\relax }}{60}{figure.caption.58}%
-\contentsline {figure}{\numberline {5.5}{\ignorespaces Section expériences — Ajout d'une entrée\relax }}{60}{figure.caption.59}%
-\contentsline {figure}{\numberline {5.6}{\ignorespaces Assistant CV — Sélection des sections\relax }}{61}{figure.caption.60}%
-\contentsline {figure}{\numberline {5.7}{\ignorespaces Assistant CV — Cartographie des compétences\relax }}{61}{figure.caption.61}%
-\contentsline {figure}{\numberline {5.8}{\ignorespaces Profil public d'un collaborateur\relax }}{62}{figure.caption.62}%
+\contentsline {xchapter}{Sprint 2 — Construction du Profil Collaborateur}{54}{chapter.5}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Diagramme de cas d'utilisation — Sprint 2\relax }}{59}{figure.caption.54}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Diagramme de séquence — Modification de la biographie et du statut de mobilité\relax }}{60}{figure.caption.55}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Diagramme de classes — Profil Collaborateur\relax }}{61}{figure.caption.56}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Page de profil du collaborateur\relax }}{62}{figure.caption.57}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Section expériences — Ajout d'une entrée\relax }}{63}{figure.caption.58}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces Assistant CV — Sélection des sections et cartographie des compétences\relax }}{64}{figure.caption.59}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces Profil public d'un collaborateur\relax }}{64}{figure.caption.60}%
 \addvspace {10\p@ }
-\contentsline {xchapter}{Sprint 3 — Écosystème des Compétences \& Tableau de Bord Collaborateur}{65}{chapter.6}%
-\contentsline {figure}{\numberline {6.1}{\ignorespaces Diagramme de cas d'utilisation du sprint 3\relax }}{71}{figure.caption.70}%
-\contentsline {figure}{\numberline {6.2}{\ignorespaces Diagramme de séquence du sprint 3\relax }}{72}{figure.caption.71}%
-\contentsline {figure}{\numberline {6.3}{\ignorespaces Diagramme de classes du sprint 3\relax }}{73}{figure.caption.72}%
-\contentsline {figure}{\numberline {6.4}{\ignorespaces Talent Manager — Gestion des catégories\relax }}{74}{figure.caption.74}%
-\contentsline {figure}{\numberline {6.5}{\ignorespaces Talent Manager — Compétences d'une catégorie\relax }}{75}{figure.caption.76}%
-\contentsline {figure}{\numberline {6.6}{\ignorespaces Génération de compétences par IA — Propositions\relax }}{75}{figure.caption.77}%
-\contentsline {figure}{\numberline {6.7}{\ignorespaces Portefeuille de compétences du collaborateur\relax }}{76}{figure.caption.78}%
-\contentsline {figure}{\numberline {6.8}{\ignorespaces Talent Manager — Gestion des demandes de compétences\relax }}{76}{figure.caption.79}%
-\contentsline {figure}{\numberline {6.9}{\ignorespaces Tableau de bord d'aperçu du collaborateur\relax }}{77}{figure.caption.80}%
+\contentsline {xchapter}{Sprint 3 — Écosystème des Compétences \& Tableau de Bord Collaborateur}{68}{chapter.6}%
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Diagramme de cas d'utilisation du sprint 3\relax }}{74}{figure.caption.68}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces Diagramme de séquence du sprint 3\relax }}{75}{figure.caption.69}%
+\contentsline {figure}{\numberline {6.3}{\ignorespaces Diagramme de classes du sprint 3\relax }}{76}{figure.caption.70}%
+\contentsline {figure}{\numberline {6.4}{\ignorespaces Talent Manager — Gestion des catégories\relax }}{77}{figure.caption.72}%
+\contentsline {figure}{\numberline {6.5}{\ignorespaces Talent Manager — Compétences d'une catégorie\relax }}{78}{figure.caption.74}%
+\contentsline {figure}{\numberline {6.6}{\ignorespaces Génération de compétences par IA — Propositions\relax }}{78}{figure.caption.75}%
+\contentsline {figure}{\numberline {6.7}{\ignorespaces Portefeuille de compétences du collaborateur\relax }}{79}{figure.caption.76}%
+\contentsline {figure}{\numberline {6.8}{\ignorespaces Talent Manager — Gestion des demandes de compétences\relax }}{79}{figure.caption.77}%
+\contentsline {figure}{\numberline {6.9}{\ignorespaces Tableau de bord d'aperçu du collaborateur\relax }}{80}{figure.caption.78}%
 \addvspace {10\p@ }
-\contentsline {xchapter}{Sprint 4 — Marketplace de Projets \& Staffing Automatisé}{79}{chapter.7}%
-\contentsline {figure}{\numberline {7.1}{\ignorespaces Diagramme de cas d'utilisation du sprint 4\relax }}{87}{figure.caption.84}%
-\contentsline {figure}{\numberline {7.2}{\ignorespaces Diagramme de séquence du sprint 4\relax }}{88}{figure.caption.85}%
-\contentsline {figure}{\numberline {7.3}{\ignorespaces Diagramme de classes du sprint 4\relax }}{89}{figure.caption.86}%
-\contentsline {figure}{\numberline {7.4}{\ignorespaces Talent Manager — Création d'un projet\relax }}{90}{figure.caption.88}%
-\contentsline {figure}{\numberline {7.5}{\ignorespaces Marketplace — Exploration des projets\relax }}{91}{figure.caption.89}%
-\contentsline {figure}{\numberline {7.6}{\ignorespaces Marketplace — Détail d'un projet\relax }}{91}{figure.caption.90}%
-\contentsline {figure}{\numberline {7.7}{\ignorespaces Talent Manager — Candidatures avec classement IA\relax }}{92}{figure.caption.93}%
-\contentsline {figure}{\numberline {7.8}{\ignorespaces Funnel de staffing — Progression du recrutement\relax }}{93}{figure.caption.94}%
-\contentsline {figure}{\numberline {7.9}{\ignorespaces Dashboard du Talent Manager\relax }}{93}{figure.caption.95}%
+\contentsline {xchapter}{Sprint 4 — Marketplace de Projets \& Staffing Automatisé}{82}{chapter.7}%
+\contentsline {figure}{\numberline {7.1}{\ignorespaces Diagramme de cas d'utilisation du sprint 4\relax }}{90}{figure.caption.82}%
+\contentsline {figure}{\numberline {7.2}{\ignorespaces Diagramme de séquence du sprint 4\relax }}{91}{figure.caption.83}%
+\contentsline {figure}{\numberline {7.3}{\ignorespaces Diagramme de classes du sprint 4\relax }}{92}{figure.caption.84}%
+\contentsline {figure}{\numberline {7.4}{\ignorespaces Talent Manager — Création d'un projet\relax }}{93}{figure.caption.86}%
+\contentsline {figure}{\numberline {7.5}{\ignorespaces Marketplace — Exploration des projets\relax }}{94}{figure.caption.87}%
+\contentsline {figure}{\numberline {7.6}{\ignorespaces Marketplace — Détail d'un projet\relax }}{94}{figure.caption.88}%
+\contentsline {figure}{\numberline {7.7}{\ignorespaces Talent Manager — Candidatures avec classement IA\relax }}{95}{figure.caption.91}%
+\contentsline {figure}{\numberline {7.8}{\ignorespaces Funnel de staffing — Progression du recrutement\relax }}{96}{figure.caption.92}%
+\contentsline {figure}{\numberline {7.9}{\ignorespaces Dashboard du Talent Manager\relax }}{96}{figure.caption.93}%
 \addvspace {10\p@ }
-\contentsline {xchapter}{Sprint 5 — Catalogue de Formations, Notifications \& Recommandations IA}{96}{chapter.8}%
-\contentsline {figure}{\numberline {8.1}{\ignorespaces Diagramme de cas d'utilisation — Sprint 5\relax }}{103}{figure.caption.99}%
-\contentsline {figure}{\numberline {8.2}{\ignorespaces Diagramme de séquence — Cycle d'inscription à une formation\relax }}{104}{figure.caption.100}%
-\contentsline {figure}{\numberline {8.3}{\ignorespaces Architecture du système de notifications WebSocket\relax }}{105}{figure.caption.101}%
-\contentsline {figure}{\numberline {8.4}{\ignorespaces Diagramme de classes — Formations \& Notifications\relax }}{106}{figure.caption.102}%
-\contentsline {figure}{\numberline {8.5}{\ignorespaces Catalogue de formations — Vue collaborateur\relax }}{107}{figure.caption.103}%
-\contentsline {figure}{\numberline {8.6}{\ignorespaces Talent Manager — Validation des preuves de formation\relax }}{108}{figure.caption.104}%
-\contentsline {figure}{\numberline {8.7}{\ignorespaces Panel de notifications temps réel\relax }}{109}{figure.caption.107}%
-\contentsline {figure}{\numberline {8.8}{\ignorespaces Recommandations IA — Compétences et formations\relax }}{110}{figure.caption.110}%
-\contentsline {figure}{\numberline {8.9}{\ignorespaces Talent Manager — Talent pool\relax }}{110}{figure.caption.111}%
+\contentsline {xchapter}{Sprint 5 — Catalogue de Formations, Notifications \& Recommandations IA}{99}{chapter.8}%
+\contentsline {figure}{\numberline {8.1}{\ignorespaces Diagramme de cas d'utilisation — Sprint 5\relax }}{106}{figure.caption.97}%
+\contentsline {figure}{\numberline {8.2}{\ignorespaces Diagramme de séquence — Cycle d'inscription à une formation\relax }}{107}{figure.caption.98}%
+\contentsline {figure}{\numberline {8.3}{\ignorespaces Architecture du système de notifications WebSocket\relax }}{108}{figure.caption.99}%
+\contentsline {figure}{\numberline {8.4}{\ignorespaces Diagramme de classes — Formations \& Notifications\relax }}{109}{figure.caption.100}%
+\contentsline {figure}{\numberline {8.5}{\ignorespaces Catalogue de formations — Vue collaborateur\relax }}{110}{figure.caption.101}%
+\contentsline {figure}{\numberline {8.6}{\ignorespaces Talent Manager — Validation des preuves de formation\relax }}{111}{figure.caption.102}%
+\contentsline {figure}{\numberline {8.7}{\ignorespaces Panel de notifications temps réel\relax }}{112}{figure.caption.105}%
+\contentsline {figure}{\numberline {8.8}{\ignorespaces Recommandations IA — Compétences et formations\relax }}{113}{figure.caption.108}%
+\contentsline {figure}{\numberline {8.9}{\ignorespaces Talent Manager — Talent pool\relax }}{113}{figure.caption.109}%
