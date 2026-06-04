@@ -698,6 +698,57 @@ async def seed_yahia_applications(session: AsyncSession, role_id_map: dict[str, 
     print(f"  [DEMO] Seeded {len(applications)} applications for Yahia.")
 
 
+async def seed_aiml_role_applications(
+    session: AsyncSession, role_id_map: dict[str, list[int]]
+) -> None:
+    """
+    Seed 3 applications to the AI/ML Engineer role on Orange Digital CX Portal.
+    Provides realistic data for testing the recommendation/ranking system:
+      - Amira: BEST match (4/4 required skills, high proficiency)
+      - Nour: GOOD match (3/4 required skills, strong ML background)
+      - Anas: WEAK match (1/4 required skills, Python only)
+    """
+    cx_role_ids = role_id_map.get("Orange Digital CX Portal", [])
+    if len(cx_role_ids) < 3:
+        print("  [WARN] AI/ML Engineer role not found, skipping AI/ML applications.")
+        return
+
+    aiml_role_id = cx_role_ids[2]  # 3rd role = AI/ML Engineer
+
+    applications = [
+        # Amira: Perfect candidate — has all 4 required skills at high level
+        {
+            "collaborator_id": COLLAB_AMIRA_ID,
+            "status": ApplicationStatus.PENDING,
+            "days_ago": 4,
+        },
+        # Nour: Strong ML background — has NLP, LLMs, Python (3/4 required)
+        {
+            "collaborator_id": COLLAB_NOUR_ID,
+            "status": ApplicationStatus.PENDING,
+            "days_ago": 6,
+        },
+        # Anas: Weak match — only has Python (1/4 required), general SWE profile
+        {
+            "collaborator_id": COLLAB_ANAS_ID,
+            "status": ApplicationStatus.PENDING,
+            "days_ago": 2,
+        },
+    ]
+
+    for app_data in applications:
+        application = ProjectApplication(
+            project_role_id=aiml_role_id,
+            collaborator_id=app_data["collaborator_id"],
+            status=app_data["status"],
+            applied_at=_now - timedelta(days=app_data["days_ago"]),
+        )
+        session.add(application)
+
+    await session.flush()
+    print(f"  [DEMO] Seeded {len(applications)} applications for AI/ML Engineer role (CX Portal).")
+
+
 async def seed_training_catalog(
     session: AsyncSession,
     skill_map: dict[str, int],
@@ -886,6 +937,7 @@ async def seed_other_collaborator_skills(session: AsyncSession, skill_map: dict[
             ("Feature Engineering & Selection", 4, True),
             ("Python (FastAPI/Django)", 4, True),
             ("Natural Language Processing (NLP)", 4, True),
+            ("Large Language Models (GPT/Claude/Llama)", 3, True),
             ("MLflow & Experiment Tracking", 3, True),
             ("Data Modeling & Warehousing", 3, False),
             ("SQL & Relational Databases (PostgreSQL)", 3, False),
@@ -1060,7 +1112,10 @@ async def seed_demo_data(session: AsyncSession) -> None:
     # 5. Yahia's applications (various statuses)
     await seed_yahia_applications(session, role_id_map)
 
-    # 6. Training catalog (for training recommendations)
+    # 6. Applications to AI/ML Engineer role (for recommendation testing)
+    await seed_aiml_role_applications(session, role_id_map)
+
+    # 7. Training catalog (for training recommendations)
     await seed_training_catalog(session, skill_map, category_map)
 
     print()
