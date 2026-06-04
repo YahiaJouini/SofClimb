@@ -320,11 +320,60 @@ pour combler cet écart~: formation ciblée, affectation directe ou candidature
 
 \begin{figure}[H]
   \centering
-  \fbox{\parbox{0.85\textwidth}{\centering\vspace{3cm}
-    \textit{[INSÉRER SCHÉMA : Architecture fonctionnelle globale de SofClimb —
-    Boucle fermée : Profil $\rightarrow$ Écart $\rightarrow$ Action
-    $\rightarrow$ Amélioration $\rightarrow$ Profil]}
-  \vspace{3cm}}}
+  \begin{tikzpicture}[
+    % ── Style global ──
+    every node/.style={font=\sffamily},
+    % ── Blocs principaux ──
+    block/.style={
+      rectangle, rounded corners=8pt,
+      minimum width=3.4cm, minimum height=1.8cm,
+      draw=orange!80!black, line width=1.2pt,
+      fill=orange!6, text=black,
+      align=center, font=\sffamily\small\bfseries,
+      drop shadow={shadow xshift=0.8pt, shadow yshift=-0.8pt,
+                   fill=black!15}
+    },
+    % ── Flèches ──
+    fleche/.style={
+      ->={stealth},
+      line width=1.4pt, draw=orange!80!black,
+      shorten >=4pt, shorten <=4pt
+    },
+    % ── Labels sur flèches ──
+    etiq/.style={
+      font=\sffamily\scriptsize\itshape, text=gray!70!black,
+      fill=white, inner sep=2pt, rounded corners=2pt
+    }
+  ]
+
+    % ── Placement en pentagone (72° entre chaque nœud) ──
+    \def\radius{3.8cm}
+    \node[block] (profil) at (90:\radius)
+      {Profil\\Collaborateur\\[2pt]{\fontsize{7}{8}\selectfont\normalfont Compétences actuelles}};
+    \node[block] (delta) at (18:\radius)
+      {Calcul du\\Delta\\[2pt]{\fontsize{7}{8}\selectfont\normalfont Écart vs rôle cible}};
+    \node[block] (action) at (-54:\radius)
+      {Action\\Corrective\\[2pt]{\fontsize{7}{8}\selectfont\normalfont Formation\,/\,Staffing}};
+    \node[block] (amelioration) at (-126:\radius)
+      {Amélioration\\[2pt]{\fontsize{7}{8}\selectfont\normalfont Acquisition compétences}};
+    \node[block] (maj) at (162:\radius)
+      {Mise à jour\\Profil\\[2pt]{\fontsize{7}{8}\selectfont\normalfont Validation TM}};
+
+    % ── Flèches entre les nœuds ──
+    \draw[fleche] (profil) -- node[etiq, above right=-1pt] {vs.\ Rôle cible} (delta);
+    \draw[fleche] (delta) -- node[etiq, right=1pt] {Recommandation IA} (action);
+    \draw[fleche] (action) -- node[etiq, below=1pt] {Exécution} (amelioration);
+    \draw[fleche] (amelioration) -- node[etiq, left=1pt] {Nouvelles skills} (maj);
+    \draw[fleche] (maj) -- node[etiq, above left=-1pt] {Boucle fermée} (profil);
+
+    % ── Label central ──
+    \node[font=\sffamily\large\bfseries, text=orange!80!black] at (0,0) {SofClimb};
+    \node[font=\sffamily\tiny, text=gray!60!black] at (0,-0.45) {Closed-Loop Architecture};
+
+    % ── Cercle décoratif central ──
+    \draw[orange!30, line width=0.6pt, dashed] (0,0) circle (1.8cm);
+
+  \end{tikzpicture}
   \caption{Architecture fonctionnelle en boucle fermée de SofClimb}
   \label{fig:boucle-fermee}
 \end{figure}
@@ -437,9 +486,9 @@ stricte des responsabilités~:
 \end{table}
 
 \textbf{Contrainte métier fondamentale~:} un collaborateur est strictement lié
-à \textbf{un seul poste officiel} et ne peut être affecté qu'à \textbf{un
-maximum d'un projet actif} à la fois (pas de fractionnement ni d'affectations
-multiples).
+à \textbf{un seul poste officiel} et peut être affecté à \textbf{plusieurs
+projets simultanément} dans la limite de sa capacité horaire hebdomadaire
+(40\,h par défaut).
 
 % ────────────────────────────────────────────────────────────
 \section*{Conclusion}

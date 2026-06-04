@@ -58,10 +58,131 @@ caractéristiques intrinsèques du projet~:
 
 \begin{figure}[H]
   \centering
-  \fbox{\parbox{0.85\textwidth}{\centering\vspace{2.5cm}
-    \textit{[INSÉRER SCHÉMA : Comparaison Cycle en V vs. Agile —
-    diagramme illustrant la livraison séquentielle vs. incrémentale]}
-  \vspace{2.5cm}}}
+  \begin{tikzpicture}[
+    every node/.style={font=\sffamily\small},
+    phase/.style={
+      rectangle, rounded corners=4pt, minimum width=2.6cm, minimum height=0.9cm,
+      draw=orange!80!black, line width=0.8pt, fill=orange!8,
+      align=center, font=\sffamily\scriptsize\bfseries
+    },
+    sprint/.style={
+      rectangle, rounded corners=6pt, minimum width=5.2cm, minimum height=1.4cm,
+      draw=orange!80!black, line width=0.9pt, fill=orange!5,
+      align=center, font=\sffamily\small\bfseries
+    },
+    mini/.style={
+      rectangle, rounded corners=2pt, minimum width=1.0cm, minimum height=0.45cm,
+      draw=gray!50, line width=0.5pt, fill=white,
+      align=center, font=\sffamily\tiny
+    },
+    arr/.style={-stealth, line width=0.8pt, draw=orange!70!black},
+    title/.style={font=\sffamily\normalsize\bfseries, text=orange!80!black}
+  ]
+
+    % ── CYCLE EN V (gauche) ──
+    \node[title] at (-4.5, 5.2) {Cycle en V};
+    \node[font=\sffamily\tiny\itshape, text=gray!60] at (-4.5, 4.7) {Livraison unique en fin de cycle};
+
+    % Branche descendante (gauche du V)
+    \node[phase] (req) at (-8.0, 3.6) {Exigences};
+    \node[phase] (conc) at (-7.0, 2.2) {Conception\\générale};
+    \node[phase] (det) at (-6.0, 0.8) {Conception\\détaillée};
+    \node[phase] (code) at (-4.5, -0.7) {Codage};
+
+    % Branche montante (droite du V)
+    \node[phase] (tu) at (-3.0, 0.8) {Tests\\unitaires};
+    \node[phase] (ti) at (-2.0, 2.2) {Tests\\d'intégration};
+    \node[phase] (val) at (-1.0, 3.6) {Validation};
+
+    % Flèches du V
+    \draw[arr] (req) -- (conc);
+    \draw[arr] (conc) -- (det);
+    \draw[arr] (det) -- (code);
+    \draw[arr] (code) -- (tu);
+    \draw[arr] (tu) -- (ti);
+    \draw[arr] (ti) -- (val);
+
+    % Lignes de traçabilité horizontales (pointillés)
+    \draw[dashed, gray!35, line width=0.5pt] (req.east) -- (val.west);
+    \draw[dashed, gray!35, line width=0.5pt] (conc.east) -- (ti.west);
+    \draw[dashed, gray!35, line width=0.5pt] (det.east) -- (tu.west);
+
+    % Livraison unique en bas
+    \node[phase, fill=red!6, draw=red!50,
+          font=\sffamily\scriptsize\bfseries] (liv) at (-4.5, -2.2)
+      {\color{red!60!black}Livraison unique};
+    \draw[-stealth, line width=0.7pt, draw=red!50] (code) -- (liv);
+
+    % ── Séparateur vertical ──
+    \draw[gray!25, line width=0.5pt, dashed] (0, 5.5) -- (0, -2.8);
+
+    % ── APPROCHE AGILE (droite) ──
+    \node[title] at (4.8, 5.2) {Approche Agile};
+    \node[font=\sffamily\tiny\itshape, text=gray!60] at (4.8, 4.7)
+      {Livraisons incrémentales à chaque sprint};
+
+    % Sprint 1
+    \node[sprint] (s1) at (4.8, 3.5) {};
+    \node[font=\sffamily\small\bfseries, text=orange!80!black]
+      at (4.8, 3.9) {Sprint 1};
+    \node[mini] at (3.2, 3.2) {Plan};
+    \node[mini] at (4.2, 3.2) {Dev};
+    \node[mini] at (5.2, 3.2) {Test};
+    \node[mini, draw=green!50, fill=green!5] at (6.3, 3.2)
+      {\color{green!50!black}Livr.};
+
+    % Sprint 2
+    \node[sprint] (s2) at (4.8, 1.7) {};
+    \node[font=\sffamily\small\bfseries, text=orange!80!black]
+      at (4.8, 2.1) {Sprint 2};
+    \node[mini] at (3.2, 1.4) {Plan};
+    \node[mini] at (4.2, 1.4) {Dev};
+    \node[mini] at (5.2, 1.4) {Test};
+    \node[mini, draw=green!50, fill=green!5] at (6.3, 1.4)
+      {\color{green!50!black}Livr.};
+
+    % Sprint 3
+    \node[sprint] (s3) at (4.8, -0.1) {};
+    \node[font=\sffamily\small\bfseries, text=orange!80!black]
+      at (4.8, 0.3) {Sprint 3};
+    \node[mini] at (3.2, -0.4) {Plan};
+    \node[mini] at (4.2, -0.4) {Dev};
+    \node[mini] at (5.2, -0.4) {Test};
+    \node[mini, draw=green!50, fill=green!5] at (6.3, -0.4)
+      {\color{green!50!black}Livr.};
+
+    % Sprint N
+    \node[sprint] (s4) at (4.8, -1.9) {};
+    \node[font=\sffamily\small\bfseries, text=orange!80!black]
+      at (4.8, -1.5) {Sprint N};
+    \node[mini] at (3.2, -2.2) {Plan};
+    \node[mini] at (4.2, -2.2) {Dev};
+    \node[mini] at (5.2, -2.2) {Test};
+    \node[mini, draw=green!50, fill=green!5] at (6.3, -2.2)
+      {\color{green!50!black}Livr.};
+
+    % Flèches entre sprints
+    \draw[arr] (s1) -- (s2);
+    \draw[arr] (s2) -- (s3);
+    \draw[arr, dashed] (s3) -- (s4);
+
+    % Feedback arrows (côté gauche des sprints)
+    \draw[-stealth, line width=0.6pt, draw=green!60!black, bend right=35]
+      (s1.west) to node[left, font=\sffamily\tiny, text=green!50!black]
+      {Feedback} (s2.west);
+    \draw[-stealth, line width=0.6pt, draw=green!60!black, bend right=35]
+      (s2.west) to node[left, font=\sffamily\tiny, text=green!50!black]
+      {Feedback} (s3.west);
+
+    % Checkmarks côté droit
+    \node[font=\small, text=green!50!black] at (7.4, 3.2) {\checkmark};
+    \node[font=\small, text=green!50!black] at (7.4, 1.4) {\checkmark};
+    \node[font=\small, text=green!50!black] at (7.4, -0.4) {\checkmark};
+    \node[font=\small, text=green!50!black] at (7.4, -2.2) {\checkmark};
+    \node[font=\sffamily\tiny\itshape, text=green!50!black, rotate=90]
+      at (7.9, 0.5) {Incréments livrables};
+
+  \end{tikzpicture}
   \caption{Comparaison entre l'approche prédictive et l'approche agile}
   \label{fig:agile-vs-cascade}
 \end{figure}
@@ -109,11 +230,7 @@ Les trois piliers empiriques de Scrum sont~:
 
 \begin{figure}[H]
   \centering
-  \fbox{\parbox{0.85\textwidth}{\centering\vspace{3cm}
-    \textit{[INSÉRER SCHÉMA : Cycle Scrum — Sprint Planning $\rightarrow$
-    Sprint (Daily) $\rightarrow$ Sprint Review $\rightarrow$ Rétrospective
-    $\rightarrow$ nouveau Sprint]}
-  \vspace{3cm}}}
+  \includegraphics[width=0.95\textwidth]{figures/cycle-scrum.png}
   \caption{Le cycle Scrum}
   \label{fig:cycle-scrum}
 \end{figure}
@@ -554,7 +671,7 @@ présente l'inventaire complet, organisé par domaine fonctionnel.
         \vspace*{4pt}
     \end{minipage}
     &
-    \textbf{Zustand~:} Bibliothèque de gestion d'état global pour React, légère et sans boilerplate, fondée sur un modèle de stores immuables. Utilisé pour partager l'état de l'utilisateur authentifié entre composants.
+    \textbf{Zustand~:} Bibliothèque de gestion d'état global pour React, légère et sans boilerplate, fondée sur un modèle de stores immuables. Utilisé pour gérer l'état de l'utilisateur authentifié, le flux d'onboarding multi-étapes, la mise à jour de profil par CV, la sélection de compétences et l'état des interfaces projet.
     \\ \hline
 
     \begin{minipage}[t]{4cm}
@@ -578,7 +695,7 @@ présente l'inventaire complet, organisé par domaine fonctionnel.
         \vspace*{4pt}
     \end{minipage}
     &
-    \textbf{Python 3.12+~:} Langage interprété de haut niveau privilégié pour sa lisibilité et la richesse de son écosystème. Constitue la base d'exécution du backend et du pipeline IA de SofClimb.
+    \textbf{Python 3.14+~:} Langage interprété de haut niveau privilégié pour sa lisibilité et la richesse de son écosystème. Constitue la base d'exécution du backend et du pipeline IA de SofClimb.
     \\ \hline
 
     \begin{minipage}[t]{4cm}
@@ -628,21 +745,11 @@ présente l'inventaire complet, organisé par domaine fonctionnel.
     \begin{minipage}[t]{4cm}
       \vspace*{4pt}
         \centering
-        \includegraphics[width=0.5\linewidth,keepaspectratio]{figures/technologies/groq.png}
-        \vspace*{4pt}
-    \end{minipage}
-    &
-    \textbf{Groq~:} Service d'inférence LLM exploitant une architecture matérielle LPU propriétaire pour des vitesses d'inférence supérieures aux solutions GPU classiques. Utilisé pour la classification sémantique des compétences extraites.
-    \\ \hline
-
-    \begin{minipage}[t]{4cm}
-      \vspace*{4pt}
-        \centering
         \includegraphics[width=0.5\linewidth,keepaspectratio]{figures/technologies/openrouter.png}
         \vspace*{4pt}
     \end{minipage}
     &
-    \textbf{OpenRouter~:} Passerelle unifiée d'accès aux modèles de langage de grande taille (LLM), offrant une API compatible OpenAI avec routage intelligent vers les fournisseurs les plus performants. SofClimb l'utilise comme point d'accès unique au modèle DeepSeek V4 Flash pour l'extraction structurée de CV et la génération de compétences.
+    \textbf{OpenRouter~:} Passerelle unifiée d'accès aux modèles de langage de grande taille (LLM), offrant une API compatible OpenAI avec routage intelligent vers les fournisseurs les plus performants. SofClimb l'utilise comme point d'accès unique au modèle DeepSeek V4 Flash pour l'extraction structurée de CV, la génération de compétences et la classification sémantique.
     \\ \hline
 
     \rowcolor{headerbg}
@@ -731,7 +838,8 @@ fondamentaux respectés sont~:
   \item \textbf{Représentations~:} les données sont échangées exclusivement
         en JSON, avec des schémas Pydantic garantissant la conformité.
   \item \textbf{Code de statut HTTP~:} utilisation rigoureuse des codes
-        standards (200, 201, 400, 401, 403, 404, 409, 422, 500).
+        standards (200, 201, 400, 401, 403, 404, 409, 413, 415, 422, 500,
+        503, 504).
 \end{itemize}
 
 \subsection{Architecture client-serveur découplée}
@@ -741,12 +849,149 @@ découplée}~:
 
 \begin{figure}[H]
   \centering
-  \fbox{\parbox{0.85\textwidth}{\centering\vspace{3cm}
-    \textit{[INSÉRER SCHÉMA : Architecture client-serveur —\\
-    Client (React SPA) $\leftrightarrow$ API REST (FastAPI)
-    $\leftrightarrow$ PostgreSQL\\
-    + Pipeline IA (OpenRouter / DeepSeek) + WebSocket (Notifications)]}
-  \vspace{3cm}}}
+  \begin{tikzpicture}[
+    every node/.style={font=\sffamily},
+    % ── Styles des couches ──
+    layer/.style={
+      rectangle, rounded corners=8pt, minimum height=1.6cm,
+      draw=#1, line width=1pt, fill=#1!5,
+      align=center
+    },
+    block/.style={
+      rectangle, rounded corners=4pt, minimum height=0.8cm,
+      minimum width=2.2cm, draw=#1, line width=0.7pt,
+      fill=white, align=center, font=\sffamily\tiny\bfseries
+    },
+    service/.style={
+      rectangle, rounded corners=6pt, minimum height=1.2cm,
+      minimum width=2.8cm, draw=#1, line width=0.9pt,
+      fill=#1!8, align=center, font=\sffamily\scriptsize\bfseries
+    },
+    conn/.style={-stealth, line width=1pt, draw=#1},
+    connlabel/.style={font=\sffamily\tiny, fill=white, inner sep=1.5pt,
+                      rounded corners=1pt}
+  ]
+
+    % ══════════════════════════════════════════════════════════
+    % COUCHE 1 — FRONTEND
+    % ══════════════════════════════════════════════════════════
+    \fill[orange!4, rounded corners=10pt]
+      (-6.5, 5.8) rectangle (6.5, 3.6);
+    \draw[orange!80!black, line width=1.2pt, rounded corners=10pt]
+      (-6.5, 5.8) rectangle (6.5, 3.6);
+    \node[font=\sffamily\small\bfseries, text=orange!80!black]
+      at (0, 5.5) {Couche Présentation};
+
+    % Blocs frontend
+    \node[block=orange!70!black] at (-4.5, 4.5) {React 19\\SPA};
+    \node[block=orange!70!black] at (-2.2, 4.5) {TanStack\\Router \& Query};
+    \node[block=orange!70!black] at (0.2, 4.5) {Zustand\\(5 stores)};
+    \node[block=orange!70!black] at (2.5, 4.5) {Axios\\(HTTP client)};
+    \node[block=orange!70!black] at (4.8, 4.5) {WebSocket\\(natif)};
+
+    % Sous-label
+    \node[font=\sffamily\tiny\itshape, text=gray!60]
+      at (0, 3.85) {Vite + Bun + TypeScript strict + Tailwind CSS v4 + shadcn/ui};
+
+    % ══════════════════════════════════════════════════════════
+    % CONNEXIONS CLIENT → SERVEUR
+    % ══════════════════════════════════════════════════════════
+    \draw[conn=orange!70!black, line width=1.2pt]
+      (-1.5, 3.6) -- node[connlabel, text=orange!70!black]
+      {HTTP REST / JSON} (-1.5, 2.6);
+    \draw[conn=blue!60!black, line width=1.2pt]
+      (3.5, 3.6) -- node[connlabel, text=blue!60!black]
+      {WebSocket} (3.5, 2.6);
+
+    % ══════════════════════════════════════════════════════════
+    % COUCHE 2 — BACKEND
+    % ══════════════════════════════════════════════════════════
+    \fill[blue!3, rounded corners=10pt]
+      (-6.5, 2.6) rectangle (6.5, -1.8);
+    \draw[blue!60!black, line width=1.2pt, rounded corners=10pt]
+      (-6.5, 2.6) rectangle (6.5, -1.8);
+    \node[font=\sffamily\small\bfseries, text=blue!60!black]
+      at (0, 2.3) {Couche Métier — FastAPI + Uvicorn};
+
+    % Middleware bar
+    \fill[gray!8, rounded corners=3pt]
+      (-6.0, 2.0) rectangle (6.0, 1.5);
+    \draw[gray!40, line width=0.5pt, rounded corners=3pt]
+      (-6.0, 2.0) rectangle (6.0, 1.5);
+    \node[font=\sffamily\tiny, text=gray!60]
+      at (0, 1.75) {CORS \textbullet{} Security Headers \textbullet{}
+      JWT Auth (access + refresh HTTP-only) \textbullet{} Exception Handlers};
+
+    % Domain routers
+    \node[block=blue!60!black, minimum width=1.6cm] at (-4.8, 0.8) {Auth};
+    \node[block=blue!60!black, minimum width=2.4cm] at (-2.5, 0.8) {Collaborator};
+    \node[block=blue!60!black, minimum width=2.6cm] at (0.5, 0.8) {Talent Manager};
+    \node[block=blue!60!black, minimum width=1.6cm] at (2.9, 0.8) {Admin};
+    \node[block=blue!60!black, minimum width=2.2cm] at (5.0, 0.8) {Shared\\(7 routers)};
+
+    % Services layer
+    \fill[blue!5, rounded corners=4pt]
+      (-6.0, 0.1) rectangle (6.0, -0.5);
+    \draw[blue!40, line width=0.6pt, rounded corners=4pt]
+      (-6.0, 0.1) rectangle (6.0, -0.5);
+    \node[font=\sffamily\scriptsize\bfseries, text=blue!50!black]
+      at (0, -0.2) {Services Layer — Logique métier par domaine (DDD)};
+
+    % CV Pipeline
+    \fill[purple!5, rounded corners=4pt]
+      (-6.0, -0.7) rectangle (6.0, -1.5);
+    \draw[purple!50, line width=0.6pt, rounded corners=4pt]
+      (-6.0, -0.7) rectangle (6.0, -1.5);
+    \node[font=\sffamily\scriptsize\bfseries, text=purple!60!black]
+      at (0, -0.9)
+      {CV Pipeline — PydanticAI + Chunking (16K/200) + Skill Mapping};
+    \node[font=\sffamily\tiny\itshape, text=purple!40]
+      at (0, -1.25)
+      {5 agents IA : extraction CV, mapping skills, recommandations,
+       génération, formations};
+
+    % ══════════════════════════════════════════════════════════
+    % COUCHE 3 — SERVICES EXTERNES
+    % ══════════════════════════════════════════════════════════
+
+    % PostgreSQL
+    \node[service=green!60!black] (pg) at (-4.0, -3.2)
+      {PostgreSQL\\[1pt]{\fontsize{6}{7}\selectfont\normalfont
+       asyncpg + pg\_trgm}};
+
+    % OpenRouter
+    \node[service=purple!60!black] (ai) at (0, -3.2)
+      {OpenRouter\\[1pt]{\fontsize{6}{7}\selectfont\normalfont
+       DeepSeek V4 Flash}};
+
+    % Gmail SMTP
+    \node[service=red!60!black] (mail) at (4.0, -3.2)
+      {Gmail SMTP\\[1pt]{\fontsize{6}{7}\selectfont\normalfont
+       OTP par e-mail}};
+
+    % Connexions vers services externes
+    \draw[conn=green!60!black] (-4.0, -1.8) --
+      node[connlabel, text=green!50!black] {SQLAlchemy async} (pg.north);
+    \draw[conn=purple!60!black] (0, -1.8) --
+      node[connlabel, text=purple!50!black] {API OpenAI-compat.} (ai.north);
+    \draw[conn=red!60!black] (4.0, -1.8) --
+      node[connlabel, text=red!50!black] {STARTTLS:587} (mail.north);
+
+    % ── File Storage (petit bloc) ──
+    \node[block=gray!60, minimum width=2.4cm] (fs) at (-4.0, -4.6)
+      {Fichiers locaux\\(\texttt{/uploads/})};
+    \draw[-stealth, line width=0.5pt, draw=gray!50, dashed]
+      (pg.south) -- node[connlabel, text=gray!50] {\tiny refs} (fs.north);
+
+    % ── Labels de catégories ──
+    \node[font=\sffamily\tiny\bfseries, text=green!50!black]
+      at (-4.0, -4.95) {Persistance};
+    \node[font=\sffamily\tiny\bfseries, text=purple!50!black]
+      at (0, -3.95) {Intelligence Artificielle};
+    \node[font=\sffamily\tiny\bfseries, text=red!50!black]
+      at (4.0, -3.95) {Notification};
+
+  \end{tikzpicture}
   \caption{Architecture globale de SofClimb}
   \label{fig:architecture-globale}
 \end{figure}
