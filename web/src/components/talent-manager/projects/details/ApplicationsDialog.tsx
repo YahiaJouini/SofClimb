@@ -341,18 +341,6 @@ export function ApplicationsDialog({
                             </Button>
                           )}
 
-                          <Button
-                            variant="outline"
-                            className="h-9"
-                            onClick={() =>
-                              navigate({
-                                to: `/talent-manager/profiles/${app.collaborator.id}`,
-                              })
-                            }
-                          >
-                            View profile
-                          </Button>
-
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                               <Button variant="ghost" className="h-9 w-9 p-0">

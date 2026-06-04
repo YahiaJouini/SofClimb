@@ -1,18 +1,18 @@
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {8.1}Backlog du Sprint}{\reset@font\mtcSfont 99}{section.8.1}}
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {8.2}Conception}{\reset@font\mtcSfont 104}{section.8.2}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {8.2.1}Diagramme de cas d'utilisation}{\reset@font\mtcSSfont 105}{subsection.8.2.1}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {8.2.2}Diagramme de séquence~: Cycle d'inscription et validation}{\reset@font\mtcSSfont 106}{subsection.8.2.2}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {8.2.3}Architecture WebSocket}{\reset@font\mtcSSfont 106}{subsection.8.2.3}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {8.2.4}Diagramme de classes~: Formations \& Notifications}{\reset@font\mtcSSfont 108}{subsection.8.2.4}}
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {8.3}Réalisation}{\reset@font\mtcSfont 108}{section.8.3}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {8.3.1}Catalogue de formations}{\reset@font\mtcSSfont 108}{subsection.8.3.1}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {8.3.2}Cycle d'inscription}{\reset@font\mtcSSfont 109}{subsection.8.3.2}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {8.3.3}Notifications temps réel}{\reset@font\mtcSSfont 110}{subsection.8.3.3}}
-{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Backend (FastAPI)}{\reset@font\mtcSSSfont 110}{subsubsection*.104}}
-{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Frontend (React)}{\reset@font\mtcSSSfont 110}{subsubsection*.105}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {8.3.4}Recommandations IA}{\reset@font\mtcSSfont 111}{subsection.8.3.4}}
-{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Recommandations de compétences}{\reset@font\mtcSSSfont 111}{subsubsection*.107}}
-{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Recommandations de formations}{\reset@font\mtcSSSfont 111}{subsubsection*.108}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {8.3.5}Talent pool}{\reset@font\mtcSSfont 112}{subsection.8.3.5}}
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {8.4}Tests}{\reset@font\mtcSfont 113}{section.8.4}}
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {8.5}Rétrospective}{\reset@font\mtcSfont 114}{section.8.5}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {8.1}Backlog du Sprint}{\reset@font\mtcSfont 100}{section.8.1}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {8.2}Conception}{\reset@font\mtcSfont 105}{section.8.2}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {8.2.1}Diagramme de cas d'utilisation}{\reset@font\mtcSSfont 106}{subsection.8.2.1}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {8.2.2}Diagramme de séquence~: Cycle d'inscription et validation}{\reset@font\mtcSSfont 107}{subsection.8.2.2}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {8.2.3}Architecture WebSocket}{\reset@font\mtcSSfont 107}{subsection.8.2.3}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {8.2.4}Diagramme de classes~: Formations \& Notifications}{\reset@font\mtcSSfont 109}{subsection.8.2.4}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {8.3}Réalisation}{\reset@font\mtcSfont 109}{section.8.3}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {8.3.1}Catalogue de formations}{\reset@font\mtcSSfont 109}{subsection.8.3.1}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {8.3.2}Cycle d'inscription}{\reset@font\mtcSSfont 110}{subsection.8.3.2}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {8.3.3}Notifications temps réel}{\reset@font\mtcSSfont 111}{subsection.8.3.3}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Backend (FastAPI)}{\reset@font\mtcSSSfont 111}{subsubsection*.103}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Frontend (React)}{\reset@font\mtcSSSfont 111}{subsubsection*.104}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {8.3.4}Recommandations IA}{\reset@font\mtcSSfont 112}{subsection.8.3.4}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Recommandations de compétences}{\reset@font\mtcSSSfont 112}{subsubsection*.106}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Recommandations de formations}{\reset@font\mtcSSSfont 112}{subsubsection*.107}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {8.3.5}Talent pool}{\reset@font\mtcSSfont 113}{subsection.8.3.5}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {8.4}Tests}{\reset@font\mtcSfont 114}{section.8.4}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {8.5}Rétrospective}{\reset@font\mtcSfont 115}{section.8.5}}
