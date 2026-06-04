@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from fastapi import APIRouter, Depends, Query
 from fastapi_pagination import Params
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -57,7 +59,7 @@ async def create_catalog(
 
 @router.patch("/{catalog_id}", response_model=ResponseSchema[TrainingCatalogOut])
 async def update_catalog(
-    catalog_id: str,
+    catalog_id: UUID,
     payload: TrainingCatalogUpdate,
     claims: Claims = Depends(require_auth()),
     service: TrainingCatalogManagementService = Depends(get_service),
@@ -68,7 +70,7 @@ async def update_catalog(
 
 @router.delete("/{catalog_id}", response_model=ResponseSchema[None])
 async def delete_catalog(
-    catalog_id: str,
+    catalog_id: UUID,
     service: TrainingCatalogManagementService = Depends(get_service),
 ):
     await service.delete_catalog(catalog_id)
@@ -83,7 +85,7 @@ async def delete_catalog(
     response_model=ResponseSchema[PaginatedResponse[EnrollmentOut]],
 )
 async def list_catalog_enrollments(
-    catalog_id: str,
+    catalog_id: UUID,
     params: Params = Depends(),
     service: TrainingCatalogManagementService = Depends(get_service),
 ):
@@ -115,7 +117,7 @@ async def list_verifications(
     response_model=ResponseSchema[EnrollmentOut],
 )
 async def review_enrollment(
-    enrollment_id: str,
+    enrollment_id: UUID,
     payload: EnrollmentReviewRequest,
     claims: Claims = Depends(require_auth()),
     service: TrainingCatalogManagementService = Depends(get_service),
