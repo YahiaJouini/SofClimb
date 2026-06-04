@@ -97,11 +97,43 @@
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{longtable}
+\usepackage{xltabular}     % longtable + tabularx: full-width X columns in page-breaking tables
 \usepackage{multirow}
+\usepackage{ragged2e}      % \RaggedRight: line-breaking without cell overflow
+\usepackage{etoolbox}      % Environment hooks for global table behavior
 \setlength{\arrayrulewidth}{0.5pt}
-\newcolumntype{L}{>{\raggedright\arraybackslash}}
-\newcolumntype{R}{>{\raggedleft\arraybackslash}}
-\newcolumntype{C}{>{\centering\arraybackslash}}
+
+% ── Table expansion geometry ─────────────────────────────────
+% Hard constraint: tables with heavy content may expand up to 40% beyond
+% standard text margins. Content must NEVER overflow column boundaries.
+\newlength{\tablemaxwidth}
+\setlength{\tablemaxwidth}{1.4\textwidth}
+\newlength{\tableovershoot}
+\setlength{\tableovershoot}{0.2\textwidth}
+
+% Longtable/xltabular: allow expansion into margins (up to +40%).
+% Overrides any local \LTleft/\LTright set before the environment.
+\AtBeginEnvironment{longtable}{%
+  \LTleft=0pt plus 1fill minus \tableovershoot
+  \LTright=0pt plus 1fill minus \tableovershoot
+}
+\AtBeginEnvironment{xltabular}{%
+  \LTleft=0pt plus 1fill minus \tableovershoot
+  \LTright=0pt plus 1fill minus \tableovershoot
+}
+
+% ── Cell alignment hard constraints ─────────────────────────
+% Vertical: all content vertically centered (m-type columns).
+% Horizontal: text strictly left-aligned; overflow prevented via RaggedRight.
+\renewcommand{\tabularxcolumn}[1]{>{\RaggedRight\arraybackslash}m{#1}}
+
+% Uniform vertical spacing across all table rows
+\renewcommand{\arraystretch}{1.3}
+
+% Column type modifiers (use with m{}, p{}, etc.)
+\newcolumntype{L}{>{\RaggedRight\arraybackslash}}
+\newcolumntype{R}{>{\RaggedLeft\arraybackslash}}
+\newcolumntype{C}{>{\Centering\arraybackslash}}
 
 % ── Listes ───────────────────────────────────────────────────
 \usepackage{enumitem}
