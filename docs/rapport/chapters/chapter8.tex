@@ -207,25 +207,76 @@ avec les composants suivants~:
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}[
-    box/.style={rectangle, draw, minimum width=2.5cm, minimum height=1.2cm,
-      align=center, font=\small},
-    >=Stealth
+    every node/.style={font=\sffamily\small},
+    comp/.style={
+      rectangle, rounded corners=6pt, line width=1pt,
+      minimum width=3.2cm, minimum height=1cm,
+      align=center, font=\sffamily\footnotesize\bfseries
+    },
+    lbl/.style={font=\sffamily\tiny, fill=white, inner sep=2pt},
+    -stealth
   ]
-    \node[box, fill=blue!10] (client) at (0, 0) {Frontend\\React};
-    \node[box, fill=green!10] (ws) at (4.5, 0) {WebSocket\\Endpoint};
-    \node[box, fill=orange!10] (manager) at (9, 0) {Connection\\Manager};
-    \node[box, fill=purple!10] (service) at (9, -3) {Notification\\Service};
-    \node[box, fill=gray!10] (db) at (4.5, -3) {PostgreSQL};
 
-    \draw[->] (client) -- node[above, font=\tiny] {ws:// + first-frame auth} (ws);
-    \draw[->] (ws) -- node[above, font=\tiny] {register/unregister} (manager);
-    \draw[->] (service) -- node[right, font=\tiny] {broadcast(user\_id)} (manager);
-    \draw[->] (service) -- node[above, font=\tiny] {persist} (db);
-    \draw[->] (manager) -- node[left, font=\tiny] {send JSON} (ws);
+    % ── Layout vertical : Client en haut, DB en bas ──
+
+    \node[comp, draw=orange!80!black, fill=orange!10] (client)
+      at (0, 4) {Client React};
+
+    \node[comp, draw=blue!70!black, fill=blue!8] (endpoint)
+      at (0, 2) {WebSocket Endpoint};
+
+    \node[comp, draw=orange!70!black, fill=orange!6] (manager)
+      at (0, 0) {ConnectionManager};
+
+    \node[comp, draw=purple!60!black, fill=purple!8] (service)
+      at (0, -2) {NotificationService};
+
+    \node[comp, draw=gray!70, fill=gray!8] (db)
+      at (0, -4) {PostgreSQL};
+
+    % ── Flèches descendantes (connexion) ──
+    \draw[line width=0.8pt, draw=orange!70!black]
+      (client) -- node[lbl, right] {ws:// + first-frame auth (3s)} (endpoint);
+    \draw[line width=0.8pt, draw=blue!60!black]
+      (endpoint) -- node[lbl, right] {register(user\_id)} (manager);
+
+    % ── Flèche montante (push temps réel) ──
+    \draw[line width=1.2pt, draw=green!60!black]
+      ([xshift=-12pt]manager.north) -- node[lbl, left]
+      {\color{green!50!black}send\_json()} ([xshift=-12pt]endpoint.south);
+
+    % ── Service → Manager (broadcast) ──
+    \draw[line width=0.8pt, draw=purple!60!black]
+      (service) -- node[lbl, right] {broadcast(user\_id)} (manager);
+
+    % ── Service → DB (persist) ──
+    \draw[line width=0.8pt, draw=gray!60]
+      (service) -- node[lbl, right] {INSERT notification} (db);
+
+    % ── Source des événements (côté gauche) ──
+    \node[comp, draw=red!50!black, fill=red!6,
+          minimum width=2.6cm, font=\sffamily\tiny\bfseries]
+      (events) at (-4.5, -2) {Événements\\métier};
+    \draw[line width=0.8pt, draw=red!50!black]
+      (events.east) -- node[lbl, above] {notify()} (service.west);
+
+    % ── Annotations ──
+    \node[font=\sffamily\tiny\itshape, text=gray!70, anchor=west]
+      at (2.2, 4) {NotificationContext + backoff exponentiel};
+    \node[font=\sffamily\tiny\itshape, text=gray!70, anchor=west]
+      at (2.2, 0) {dict[user\_id] \textrightarrow{} list[WebSocket]};
+
   \end{tikzpicture}
   \caption{Architecture du système de notifications WebSocket}
   \label{fig:arch-websocket}
 \end{figure}
+
+Le flux se lit de haut en bas pour la phase de connexion, et de bas en haut
+pour la diffusion~: le client ouvre une connexion WebSocket et s'authentifie
+via une première trame JSON~; le \texttt{ConnectionManager} mémorise la
+référence. Lorsqu'un événement métier survient (ex.~: candidature approuvée),
+le \texttt{NotificationService} persiste la notification en base puis demande
+au manager de la pousser en temps réel vers le client concerné.
 
 \textbf{Caractéristiques techniques~:}
 \begin{itemize}
@@ -445,7 +496,7 @@ collaborateurs avec~:
          \textcolor{green!60!black}{\checkmark} \\
     T8 & Notification temps réel & Message reçu en $<$ 500ms &
          \textcolor{green!60!black}{\checkmark} \\
-    T9 & Reconnexion après coupure & Reconnexion en $<$ 5s &
+    T9 & Reconnexion après coupure & Reconnexion en $<$ 2s (1\textsuperscript{re} tentative) &
          \textcolor{green!60!black}{\checkmark} \\
     T10 & Recommandations IA compétences & Liste avec justifications retournée &
          \textcolor{green!60!black}{\checkmark} \\
@@ -456,6 +507,25 @@ collaborateurs avec~:
     \bottomrule
   \end{tabularx}
 \end{table}
+
+\subsection{Validation API (Postman)}
+
+Les figures suivantes illustrent deux cas de test exécutés via Postman~: un
+scénario nominal (succès) et un scénario d'erreur (rejet).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/captures-sprint5/test-sprint5-ai-recommendations.png}
+  \caption{Test API — Recommandations IA de compétences réussies (200 OK, 20.6s)}
+  \label{fig:test-s5-success}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/captures-sprint5/test-sprint5-enrollment-duplicate.png}
+  \caption{Test API — Inscription formation en doublon rejetée (409 Conflict)}
+  \label{fig:test-s5-error}
+\end{figure}
 
 % ────────────────────────────────────────────────────────────
 \section{Rétrospective}
@@ -504,7 +574,7 @@ temps réel par WebSocket avec reconnexion résiliente, et un module de
 recommandations IA qui exploite le profil holistique du collaborateur pour
 guider les collaborateurs dans leur évolution de carrière.
 
-Les 46 points de story ont été livrés, portant le total du projet à 245
+Les 53 points de story ont été livrés, portant le total du projet à 251
 points répartis sur 17 semaines de développement. SofClimb est désormais
 une plateforme complète et opérationnelle de mobilité interne et d'évolution
 de carrière, alignant automatiquement les aspirations individuelles avec les

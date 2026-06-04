@@ -374,6 +374,25 @@ Le tableau de bord offre une vue synthétique et actionnable du profil~:
   \end{tabularx}
 \end{table}
 
+\subsection{Validation API (Postman)}
+
+Les figures suivantes illustrent deux cas de test exécutés via Postman~: un
+scénario nominal (succès) et un scénario d'erreur (rejet).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/captures-sprint3/test-sprint3-ai-generate.png}
+  \caption{Test API — Génération IA de compétences réussie (200 OK, 17.9s)}
+  \label{fig:test-s3-success}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/captures-sprint3/test-sprint3-skill-duplicate.png}
+  \caption{Test API — Ajout de compétence en doublon rejeté (400 Bad Request)}
+  \label{fig:test-s3-error}
+\end{figure}
+
 % ────────────────────────────────────────────────────────────
 \section{Rétrospective}
 % ────────────────────────────────────────────────────────────
@@ -415,7 +434,7 @@ Le Sprint 3 a livré l'écosystème complet des compétences de SofClimb~: la
 taxonomie hiérarchique gérée par le Talent Manager (avec assistance IA pour
 la génération), le portefeuille de compétences du collaborateur avec gestion
 du niveau de maîtrise, le système de demande et d'approbation de nouvelles
-compétences, et le tableau de bord d'aperçu. Les 55 points de story ont été
+compétences, et le tableau de bord d'aperçu. Les 47 points de story ont été
 complétés, consolidant le référentiel de compétences qui servira de fondation
 aux fonctionnalités de matching et de staffing du prochain sprint.
 

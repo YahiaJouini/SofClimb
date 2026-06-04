@@ -78,7 +78,7 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   % ── US-30 ──
   \multirow{2}{*}{\parbox{4cm}{En tant que Talent Manager, je veux publier ou dépublier des rôles de projet.}}
   & Implémenter l'endpoint de basculement de l'état de publication (brouillon/publié)
-  & L'endpoint bascule le statut entre draft et published. La publication rend le rôle visible dans la marketplace. La dépublication conserve les candidatures existantes mais empêche les nouvelles.
+  & L'endpoint bascule le statut du rôle entre \texttt{DRAFT} et \texttt{OPEN} via le booléen \texttt{is\_published}. La publication rend le rôle visible dans la marketplace. La dépublication conserve les candidatures existantes mais empêche les nouvelles.
   & 1 \\
   \cline{2-4}
   & Intégrer le bouton de publication dans la carte de rôle
@@ -278,9 +278,11 @@ possède. Il est naturellement borné entre 0 et 100\%.
 \textbf{Étape 2 — Justification par LLM~:}
 
 Pour les candidats les mieux classés, un appel au LLM (DeepSeek via
-OpenRouter) génère une justification textuelle (1-2 phrases) expliquant
-l'adéquation du candidat au rôle. Le LLM ne modifie pas le score calculé
-mathématiquement.
+OpenRouter) génère un score final (0--100) et une justification textuelle
+(1-2 phrases) expliquant l'adéquation du candidat au rôle. Le LLM reçoit
+le pré-score mathématique comme contexte, mais produit son propre score
+autoritatif qui tient compte des compétences critiques manquantes.
+En cas d'échec du LLM, le score mathématique est utilisé en fallback.
 
 Les candidatures sont triées par score décroissant pour présenter au TM un
 classement objectif et reproductible.
@@ -444,7 +446,7 @@ Le tableau de bord du TM agrège les métriques clés~:
     \midrule
     T1 & Création projet avec 3 rôles & Projet + rôles créés &
          \textcolor{green!60!black}{\checkmark} \\
-    T2 & Publication projet & Statut → PUBLISHED, visible marketplace &
+    T2 & Publication rôle & Statut → OPEN, visible marketplace &
          \textcolor{green!60!black}{\checkmark} \\
     T3 & Candidature à un rôle & Application PENDING créée &
          \textcolor{green!60!black}{\checkmark} \\
@@ -454,7 +456,7 @@ Le tableau de bord du TM agrège les métriques clés~:
          \textcolor{green!60!black}{\checkmark} \\
     T6 & Classement IA (3 candidats) & Ordre correct par score &
          \textcolor{green!60!black}{\checkmark} \\
-    T7 & Acceptation candidature & Statut → ACCEPTED, assignment créé &
+    T7 & Acceptation candidature & Statut → ASSIGNED, assignment créé &
          \textcolor{green!60!black}{\checkmark} \\
     T8 & Rejet candidature & Statut → REJECTED, notif envoyée &
          \textcolor{green!60!black}{\checkmark} \\
@@ -469,6 +471,25 @@ Le tableau de bord du TM agrège les métriques clés~:
     \bottomrule
   \end{tabularx}
 \end{table}
+
+\subsection{Validation API (Postman)}
+
+Les figures suivantes illustrent deux cas de test exécutés via Postman~: un
+scénario nominal (succès) et un scénario d'erreur (rejet).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/captures-sprint4/test-sprint4-ai-ranking.png}
+  \caption{Test API — Classement IA des candidatures réussi (200 OK, 9s)}
+  \label{fig:test-s4-success}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/captures-sprint4/test-sprint4-application-duplicate.png}
+  \caption{Test API — Candidature en doublon rejetée (409 Conflict)}
+  \label{fig:test-s4-error}
+\end{figure}
 
 % ────────────────────────────────────────────────────────────
 \section{Rétrospective}
@@ -491,8 +512,8 @@ Le tableau de bord du TM agrège les métriques clés~:
       des affectations multiples. \\
     \addlinespace
     \textcolor{orange}{Difficultés rencontrées} &
-      La gestion des transitions d'état des candidatures (PENDING → ACCEPTED /
-      REJECTED / WITHDRAWN) a nécessité une machine à états rigoureuse~; les
+      La gestion des transitions d'état des candidatures (PENDING → UNDER\_REVIEW
+      → ASSIGNED / REJECTED / WITHDRAWN) a nécessité une machine à états rigoureuse~; les
       requêtes de ranking avec jointures multiples (rôle → skills → collaborateur
       → portfolio) ont requis une optimisation SQL~; le headcount tracking
       nécessite des vérifications de concurrence. \\
@@ -513,7 +534,7 @@ Le tableau de bord du TM agrège les métriques clés~:
 Le Sprint 4 a livré le cœur métier de SofClimb~: la marketplace de projets
 avec son cycle de vie complet (création → publication → candidature →
 évaluation IA → staffing), le mécanisme de ranking automatisé basé sur le
-skill gap, l'assignment direct, et le funnel de staffing. Les 73 points de
+skill gap, l'assignment direct, et le funnel de staffing. Les 76 points de
 story représentent le sprint le plus ambitieux du projet, et les fonctionnalités
 livrées concrétisent la proposition de valeur principale de la plateforme~:
 l'alignement automatisé entre talents et besoins organisationnels.

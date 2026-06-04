@@ -369,7 +369,7 @@ SofClimb est conçu pour trois catégories principales d'utilisateurs~:
         exclusivement par le Talent Manager.
   \item \textbf{Portefeuille collaborateur~:} permettre au collaborateur
         d'ajouter des compétences du catalogue à son profil, avec spécification
-        du niveau de maîtrise (Débutant, Intermédiaire, Avancé, Expert).
+        du niveau de maîtrise sur une échelle de 1 (Débutant) à 5 (Expert).
   \item \textbf{Demandes de compétences~:} permettre au collaborateur de
         soumettre une demande d'ajout d'une compétence inexistante au
         catalogue, avec justification. Le Talent Manager peut approuver
@@ -392,7 +392,7 @@ SofClimb est conçu pour trois catégories principales d'utilisateurs~:
         gap).
   \item \textbf{Candidature~:} permettre au collaborateur de postuler à un
         rôle en un clic, avec suivi de l'état de sa candidature (PENDING,
-        ACCEPTED, REJECTED, CANCELLED).
+        UNDER\_REVIEW, APPROVED, ASSIGNED, REJECTED, WITHDRAWN).
   \item \textbf{Évaluation IA~:} calculer automatiquement un score de matching
         entre le profil du candidat et le rôle, basé sur l'écart de
         compétences obligatoires vs. souhaitables.
@@ -409,8 +409,8 @@ SofClimb est conçu pour trois catégories principales d'utilisateurs~:
 
 \begin{itemize}
   \item Permettre au Talent Manager de créer et gérer un catalogue de
-        formations (internes ou externes) avec titre, description, fournisseur,
-        durée, nombre max de participants, et compétences liées.
+        formations (internes ou externes) avec titre, description, URL,
+        type (interne/externe), catégorie, et compétences liées.
   \item Permettre au collaborateur de s'inscrire à une formation, d'annuler
         son inscription, et de soumettre une preuve de complétion (certificat,
         attestation).
@@ -479,7 +479,7 @@ Les données des collaborateurs et des projets doivent être protégées par des
 mécanismes robustes~:
 \begin{itemize}
   \item Authentification par OTP (passwordless) sécurisée par token JWT.
-  \item Hachage des mots de passe (Argon2) et tokens (HS256).
+  \item Hachage des OTP (Argon2) et signature des tokens JWT (HS256).
   \item Chiffrement des données sensibles en transit (TLS).
   \item Gestion fine des rôles et permissions (RBAC).
   \item Audit logging de toutes les actions critiques.

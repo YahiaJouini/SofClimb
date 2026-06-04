@@ -330,12 +330,12 @@ L'administrateur gère la structure organisationnelle via deux modules CRUD~:
 \begin{itemize}
   \item \textbf{Départements~:} unités organisationnelles de l'entreprise
         (ex.~: Développement, Infrastructure, Conseil).
-  \item \textbf{Postes~:} intitulés de fonction rattachés à un département
+  \item \textbf{Postes~:} intitulés de fonction indépendants
         (ex.~: Développeur Full-Stack, Architecte SI, Consultant Senior).
 \end{itemize}
 
-Chaque utilisateur est obligatoirement rattaché à un département et à un poste,
-ce qui structure la hiérarchie organisationnelle de la plateforme.
+Un utilisateur peut être associé à un département et/ou un poste (champs
+optionnels), ce qui structure la hiérarchie organisationnelle de la plateforme.
 
 \subsection{Tableau de bord administrateur}
 
@@ -386,13 +386,32 @@ Un tableau de bord offre une vue synthétique de l'état du système~:
          \textcolor{green!60!black}{\checkmark} \\
     T8 & Onboarding par CV (PDF valide) & Données extraites et profil pré-rempli &
          \textcolor{green!60!black}{\checkmark} \\
-    T9 & Import CSV avec lignes invalides & Lignes valides créées, erreurs signalées &
+    T9 & Import CSV avec lignes invalides & Batch rejeté intégralement, erreurs détaillées retournées &
          \textcolor{green!60!black}{\checkmark} \\
-    T10 & Suppression utilisateur & Compte supprimé, accès révoqué &
+    T10 & Suppression utilisateur & Compte supprimé, refresh token invalidé &
          \textcolor{green!60!black}{\checkmark} \\
     \bottomrule
   \end{tabularx}
 \end{table}
+
+\subsection{Validation API (Postman)}
+
+Les figures suivantes illustrent deux cas de test exécutés via Postman~: un
+scénario nominal (succès) et un scénario d'erreur (rejet).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/captures-sprint1/test-sprint1-otp-valid.png}
+  \caption{Test API — Demande OTP avec e-mail valide (200 OK)}
+  \label{fig:test-s1-success}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/captures-sprint1/test-sprint1-otp-not-found.png}
+  \caption{Test API — Demande OTP avec e-mail inexistant (404 Not Found)}
+  \label{fig:test-s1-error}
+\end{figure}
 
 % ────────────────────────────────────────────────────────────
 \section{Rétrospective}
@@ -418,9 +437,9 @@ Un tableau de bord offre une vue synthétique de l'état du système~:
       (rotation, invalidation) a demandé une conception rigoureuse. \\
     \addlinespace
     \textcolor{blue}{Améliorations pour le prochain sprint} &
-      Standardiser les réponses d'erreur dès le départ (ResponseSchema unifié)~;
-      automatiser les tests de non-régression~; documenter les conventions
-      de nommage des endpoints. \\
+      Enrichir le ResponseSchema unifié avec des codes d'erreur métier~;
+      documenter les conventions de nommage des endpoints~;
+      préparer la structure des modules profil pour le Sprint~2. \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -432,7 +451,7 @@ Un tableau de bord offre une vue synthétique de l'état du système~:
 Le Sprint 1 a posé les fondations solides de SofClimb~: un système
 d'authentification sécurisé par OTP, un processus d'onboarding dual
 (manuel et assisté par IA), et une infrastructure d'administration complète.
-Les 33 points de story ont été livrés conformément au planning, et l'incrément
+Les 38 points de story ont été livrés conformément au planning, et l'incrément
 produit permet à tout utilisateur de se connecter, configurer son profil et
 accéder à la plateforme selon son rôle.
 

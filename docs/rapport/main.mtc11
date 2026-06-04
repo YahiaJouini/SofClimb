@@ -1,0 +1,18 @@
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {7.1}Backlog du Sprint}{\reset@font\mtcSfont 87}{section.7.1}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {7.2}Conception}{\reset@font\mtcSfont 93}{section.7.2}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.2.1}Diagramme de cas d'utilisation}{\reset@font\mtcSSfont 94}{subsection.7.2.1}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.2.2}Diagramme de séquence}{\reset@font\mtcSSfont 95}{subsection.7.2.2}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.2.3}Diagramme de classes}{\reset@font\mtcSSfont 96}{subsection.7.2.3}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.2.4}Algorithme de ranking IA}{\reset@font\mtcSSfont 96}{subsection.7.2.4}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {7.3}Réalisation}{\reset@font\mtcSfont 97}{section.7.3}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.3.1}Gestion des projets par le Talent Manager}{\reset@font\mtcSSfont 97}{subsection.7.3.1}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Création et configuration}{\reset@font\mtcSSSfont 97}{subsubsection*.91}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.3.2}Marketplace (vue collaborateur)}{\reset@font\mtcSSfont 98}{subsection.7.3.2}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.3.3}Gestion des candidatures et staffing}{\reset@font\mtcSSfont 100}{subsection.7.3.3}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Vue des candidatures (TM)}{\reset@font\mtcSSSfont 100}{subsubsection*.95}}
+{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode Assignment direct}{\reset@font\mtcSSSfont 100}{subsubsection*.96}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.3.4}Funnel de staffing}{\reset@font\mtcSSfont 100}{subsection.7.3.4}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.3.5}Dashboard Talent Manager}{\reset@font\mtcSSfont 101}{subsection.7.3.5}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {7.4}Tests}{\reset@font\mtcSfont 103}{section.7.4}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {7.4.1}Validation API (Postman)}{\reset@font\mtcSSfont 103}{subsection.7.4.1}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {7.5}Rétrospective}{\reset@font\mtcSfont 105}{section.7.5}}

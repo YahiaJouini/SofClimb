@@ -349,7 +349,7 @@ référentiel technique canonique.
          \textcolor{green!60!black}{\checkmark} \\
     T4 & Upload CV (PDF valide, $<$ 10 Mo) & Fichier stocké, URL retournée &
          \textcolor{green!60!black}{\checkmark} \\
-    T5 & Upload CV (fichier non-PDF) & Erreur 422 « format invalide » &
+    T5 & Upload CV (fichier non-PDF) & Erreur 415 « format non supporté » &
          \textcolor{green!60!black}{\checkmark} \\
     T6 & Extraction IA (CV technique) & Compétences, expériences extraites &
          \textcolor{green!60!black}{\checkmark} \\
@@ -364,6 +364,25 @@ référentiel technique canonique.
     \bottomrule
   \end{tabularx}
 \end{table}
+
+\subsection{Validation API (Postman)}
+
+Les figures suivantes illustrent deux cas de test exécutés via Postman~: un
+scénario nominal (succès) et un scénario d'erreur (rejet).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/captures-sprint2/test-sprint2-cv-extraction_38_seconds_3_sections.png}
+  \caption{Test API — Extraction IA de CV réussie (200 OK, 38s, 3 sections)}
+  \label{fig:test-s2-success}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/captures-sprint2/test-sprint2-cv-format-invalid_415_unsupported_media_type.png}
+  \caption{Test API — Fichier non-PDF rejeté (415 Unsupported Media Type)}
+  \label{fig:test-s2-error}
+\end{figure}
 
 % ────────────────────────────────────────────────────────────
 \section{Rétrospective}
@@ -393,8 +412,7 @@ référentiel technique canonique.
     \textcolor{blue}{Améliorations} &
       Ajouter un filtre de pollution plus exhaustif pour les soft skills~;
       implémenter un cache des mappings de compétences fréquents~;
-      améliorer le feedback utilisateur pendant l'extraction (indicateur de
-      progression). \\
+      optimiser le chunking pour les CV de grande taille. \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -407,7 +425,7 @@ Le Sprint 2 a livré l'ensemble des fonctionnalités de gestion du profil
 collaborateur~: les cinq sections CRUD (biographie, contact, formations,
 expériences, certifications), le module de gestion de CV, et le pipeline
 d'extraction IA en quatre étapes. Le profil public complète le dispositif
-en offrant une visibilité inter-utilisateurs. Les 38 points de story ont été
+en offrant une visibilité inter-utilisateurs. Les 37 points de story ont été
 livrés conformément au planning.
 
 Le prochain sprint sera consacré à l'écosystème des compétences~: gestion de
