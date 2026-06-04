@@ -3,9 +3,7 @@
 %  Projet : SofClimb
 % ============================================================
 
-\chapter{Sprint 4 — Marketplace de Projets \& Staffing Automatisé}
-\minitoc
-\vspace{1cm}
+\chaptertitlepage{Sprint 4 — Marketplace de Projets \& Staffing Automatisé}
 
 \section*{Introduction}
 Ce chapitre couvre le quatrième sprint, dédié au cœur métier de SofClimb~:
@@ -445,29 +443,29 @@ Le tableau de bord du TM agrège les métriques clés~:
     \textbf{\#} & \textbf{Scénario} & \textbf{Résultat attendu} & \textbf{Statut} \\
     \midrule
     T1 & Création projet avec 3 rôles & Projet + rôles créés &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T2 & Publication rôle & Statut → OPEN, visible marketplace &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T3 & Candidature à un rôle & Application PENDING créée &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T4 & Candidature doublon & Erreur 409 Conflict &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T5 & Annulation candidature & Statut → WITHDRAWN &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T6 & Classement IA (3 candidats) & Ordre correct par score &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T7 & Acceptation candidature & Statut → ASSIGNED, assignment créé &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T8 & Rejet candidature & Statut → REJECTED, notif envoyée &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T9 & Assignment direct & Collaborateur assigné sans candidature &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T10 & Headcount atteint & Plus de candidatures acceptables &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T11 & Funnel stats & Compteurs cohérents par étape &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T12 & Marketplace filtrage & Résultats filtrés correctement &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -504,21 +502,21 @@ scénario nominal (succès) et un scénario d'erreur (rejet).
     \rowcolor{headerbg}
     \textbf{Catégorie} & \textbf{Observations} \\
     \midrule
-    \textcolor{green!60!black}{Ce qui a bien fonctionné} &
+    \textbf{Ce qui a bien fonctionné} &
       L'algorithme de matching produit des classements cohérents et
       explicables~; la marketplace offre une UX fluide~; le tableau Talent
       Pipeline donne une excellente visibilité au TM sur l'avancement du
       recrutement~; la contrainte de capacité horaire simplifie la gestion
       des affectations multiples. \\
     \addlinespace
-    \textcolor{orange}{Difficultés rencontrées} &
+    \textbf{Difficultés rencontrées} &
       La gestion des transitions d'état des candidatures (PENDING → UNDER\_REVIEW
       → ASSIGNED / REJECTED / WITHDRAWN) a nécessité une machine à états rigoureuse~; les
       requêtes de ranking avec jointures multiples (rôle → skills → collaborateur
       → portfolio) ont requis une optimisation SQL~; le headcount tracking
       nécessite des vérifications de concurrence. \\
     \addlinespace
-    \textcolor{blue}{Améliorations} &
+    \textbf{Améliorations} &
       Ajouter des pondérations configurables par le TM pour le scoring~;
       implémenter un système de recommandation proactif (suggérer des projets
       aux collaborateurs)~; ajouter des notifications batch pour les nouvelles

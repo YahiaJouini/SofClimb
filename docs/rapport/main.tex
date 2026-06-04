@@ -11,7 +11,9 @@
 \usepackage[french]{babel}
 
 % ── Mise en page ─────────────────────────────────────────────
-\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm, headheight=14pt, headsep=12mm]{geometry}
+% Derived from content analysis: widest longtable needs ~16cm textwidth.
+% bindingoffset provides gutter for spine without breaking visual centering.
+\usepackage[a4paper, top=2cm, bottom=2cm, left=2cm, right=2cm, bindingoffset=5mm, headheight=15pt, headsep=8mm]{geometry}
 \usepackage{setspace}
 \onehalfspacing
 
@@ -32,14 +34,13 @@
 
 % ── En-têtes & pieds de page ─────────────────────────────────
 \usepackage{fancyhdr}
-\usepackage{truncate}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\textcolor{darkGray}{SofClimb — PFE}}
-\fancyhead[R]{\small\textcolor{darkGray}{\leftmark}}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{}}
+\fancyhead[L]{\small\itshape SofClimb}
+\fancyhead[R]{\small\itshape\nouppercase{\leftmark}}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\chaptermark}[1]{\markboth{\MakeUppercase{\chaptername}\ \thechapter\ --\ \truncate{0.45\textwidth}{#1}}{}}
 
 % ── Style des pages d'ouverture de chapitre ──────────────────
 \fancypagestyle{plain}{%
@@ -50,22 +51,46 @@
 
 % ── Style des titres de chapitres ────────────────────────────
 \usepackage{titlesec}
-\titleformat{\chapter}[display]
-  {\normalfont\huge\bfseries\color{orangeColor}}
-  {\chaptertitlename\ \thechapter}{20pt}{\Huge}
-\titlespacing*{\chapter}{0pt}{-20pt}{30pt}
+% Numbered chapters: title completely hidden (rendered by \chaptertitlepage)
+\titleformat{\chapter}[block]
+  {\normalfont\fontsize{1}{0}\selectfont\color{white}}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{0pt}
+% Unnumbered chapters (Introduction, Conclusion, etc.): clean professional title
+\titleformat{name=\chapter,numberless}[block]
+  {\normalfont\Large\bfseries}{}{0pt}{}
+\titlespacing*{name=\chapter,numberless}{0pt}{30pt}{20pt}
 \titleformat{\section}
-  {\normalfont\Large\bfseries\color{darkGray}}
+  {\normalfont\Large\bfseries}
   {\thesection}{1em}{}
 \titlespacing*{\section}{0pt}{20pt}{10pt}
 \titleformat{\subsection}
-  {\normalfont\large\bfseries\color{darkGray}}
+  {\normalfont\large\bfseries}
   {\thesubsection}{1em}{}
 \titlespacing*{\subsection}{0pt}{16pt}{8pt}
 \titleformat{\subsubsection}
   {\normalfont\normalsize\bfseries}
   {\thesubsubsection}{1em}{}
 \titlespacing*{\subsubsection}{0pt}{12pt}{6pt}
+
+% ── Commande : page de titre de chapitre isolée ──────────────
+% Usage : \chaptertitlepage{Titre du chapitre}
+% Crée une page dédiée avec numéro, titre professionnel et mini-TOC locale.
+\newcommand{\chaptertitlepage}[1]{%
+  \chapter{#1}%
+  \thispagestyle{plain}%
+  \vspace*{\fill}%
+  \begin{center}%
+    {\color{orangeColor}\rule{0.6\linewidth}{1pt}}\\[18pt]%
+    {\fontsize{14}{17}\selectfont\color{darkGray}\textsc{Chapitre \thechapter}}\\[12pt]%
+    {\fontsize{18}{22}\selectfont\bfseries #1\par}%
+    \vspace{8pt}%
+    {\color{orangeColor}\rule{0.6\linewidth}{1pt}}%
+  \end{center}%
+  \vspace{24pt}%
+  \minitoc%
+  \vspace*{\fill}%
+  \clearpage%
+}
 
 % ── Tableaux ─────────────────────────────────────────────────
 \usepackage{booktabs}
@@ -88,8 +113,8 @@
 
 % ── Table des matières ───────────────────────────────────────
 \usepackage{tocloft}
-\renewcommand{\cftchapfont}{\bfseries\color{orangeColor}}
-\renewcommand{\cftsecfont}{\color{darkGray}}
+\renewcommand{\cftchapfont}{\bfseries}
+\renewcommand{\cftsecfont}{}
 
 % ── Mini tables des matières par chapitre ────────────────────
 \usepackage{minitoc}
@@ -158,13 +183,13 @@
   \centering
   \vspace*{1cm}
 
-  {\Large\textbf{Université / École d'ingénieurs}\par}
+  {\Large\textbf{Université de Carthage}\par}
   \vspace{0.3cm}
-  {\large Département Informatique\par}
+  {\large École Supérieure Privée d'Ingénierie et de Technologies\par}
 
   \vspace{2cm}
   \rule{\linewidth}{0.5mm}\\[0.4cm]
-  {\huge\bfseries\color{orangeColor} SofClimb\par}
+  {\huge\bfseries SofClimb\par}
   \vspace{0.2cm}
   {\Large Plateforme de mobilité interne et de staffing\\automatisé par intelligence artificielle\par}
   \rule{\linewidth}{0.5mm}
@@ -176,9 +201,9 @@
 
   \vspace{2cm}
   \begin{tabular}{ll}
-    \textbf{Étudiant~:}     & [Votre Nom Complet] \\[4pt]
-    \textbf{Encadrant entreprise~:} & [Nom de l'encadrant] \\[4pt]
-    \textbf{Encadrant académique~:} & [Nom du professeur] \\[4pt]
+    \textbf{Étudiant~:}     & ~ \\[4pt]
+    \textbf{Encadrant entreprise~:} & ~ \\[4pt]
+    \textbf{Encadrant académique~:} & ~ \\[4pt]
     \textbf{Année universitaire~:}  & 2024--2025 \\
   \end{tabular}
 
@@ -192,12 +217,12 @@
 \chapter*{Dédicace}
 \addcontentsline{toc}{chapter}{Dédicace}
 \begin{center}
-  \textit{[Vos dédicaces ici]}
+  ~
 \end{center}
 
 \chapter*{Remerciements}
 \addcontentsline{toc}{chapter}{Remerciements}
-[Vos remerciements ici]
+~
 
 \dominitoc
 \tableofcontents

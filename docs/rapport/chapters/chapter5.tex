@@ -3,9 +3,7 @@
 %  Projet : SofClimb
 % ============================================================
 
-\chapter{Sprint 2 — Construction du Profil Collaborateur}
-\minitoc
-\vspace{1cm}
+\chaptertitlepage{Sprint 2 — Construction du Profil Collaborateur}
 
 \section*{Introduction}
 Ce chapitre couvre la réalisation du deuxième sprint, dédié à la construction
@@ -342,25 +340,25 @@ référentiel technique canonique.
     \textbf{\#} & \textbf{Scénario} & \textbf{Résultat attendu} & \textbf{Statut} \\
     \midrule
     T1 & Modification de la biographie & Bio mise à jour, réponse 200 &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T2 & Ajout d'une expérience professionnelle & Entrée créée avec tous les champs &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T3 & Suppression d'une certification & Entrée supprimée, réponse 200 &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T4 & Upload CV (PDF valide, $<$ 10 Mo) & Fichier stocké, URL retournée &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T5 & Upload CV (fichier non-PDF) & Erreur 415 « format non supporté » &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T6 & Extraction IA (CV technique) & Compétences, expériences extraites &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T7 & Extraction IA (CV mal formaté) & Extraction partielle avec fallback &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T8 & Mise à jour profil par CV (toutes sections) & Profil mis à jour correctement &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T9 & Consultation profil public & Profil affiché en lecture seule &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T10 & Profil public inexistant & Erreur 404 &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -397,19 +395,19 @@ scénario nominal (succès) et un scénario d'erreur (rejet).
     \rowcolor{headerbg}
     \textbf{Catégorie} & \textbf{Observations} \\
     \midrule
-    \textcolor{green!60!black}{Ce qui a bien fonctionné} &
+    \textbf{Ce qui a bien fonctionné} &
       L'architecture modulaire du profil (sections isolées) a permis un
       développement parallèle efficace~; le pipeline IA produit des résultats
       exploitables dès la première itération~; la stratégie d'extraction
       duale (pdfplumber + PyMuPDF) couvre la majorité des formats de CV. \\
     \addlinespace
-    \textcolor{orange}{Difficultés rencontrées} &
+    \textbf{Difficultés rencontrées} &
       L'ingénierie des prompts LLM a nécessité de nombreuses itérations pour
       obtenir des réponses JSON cohérentes~; la gestion de la concurrence
       (sémaphore) a dû être ajustée pour éviter les rate limits de l'API OpenRouter~;
       la déduplication des compétences extraites est un problème non trivial. \\
     \addlinespace
-    \textcolor{blue}{Améliorations} &
+    \textbf{Améliorations} &
       Ajouter un filtre de pollution plus exhaustif pour les soft skills~;
       implémenter un cache des mappings de compétences fréquents~;
       optimiser le chunking pour les CV de grande taille. \\

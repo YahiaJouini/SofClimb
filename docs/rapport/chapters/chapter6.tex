@@ -3,9 +3,7 @@
 %  Projet : SofClimb
 % ============================================================
 
-\chapter{Sprint 3 — Écosystème des Compétences \& Tableau de Bord Collaborateur}
-\minitoc
-\vspace{1cm}
+\chaptertitlepage{Sprint 3 — Écosystème des Compétences \& Tableau de Bord Collaborateur}
 
 \section*{Introduction}
 Ce chapitre couvre le troisième sprint, dédié à l'écosystème des compétences~:
@@ -351,25 +349,25 @@ Le tableau de bord offre une vue synthétique et actionnable du profil~:
     \textbf{\#} & \textbf{Scénario} & \textbf{Résultat attendu} & \textbf{Statut} \\
     \midrule
     T1 & Création d'une catégorie & Catégorie créée, 201 &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T2 & Suppression catégorie avec compétences & Cascade supprimée &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T3 & Génération IA de compétences & N compétences proposées &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T4 & Ajout compétence au portefeuille & Relation créée avec niveau &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T5 & Doublon compétence portefeuille & Erreur 400 Bad Request &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T6 & Modification niveau compétence & Niveau mis à jour &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T7 & Soumission demande compétence & Demande PENDING créée &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T8 & Approbation demande (TM) & Compétence créée + ajoutée &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T9 & Rejet demande (TM) & Statut REJECTED, notif envoyée &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     T10 & Dashboard overview & Stats correctes retournées &
-         \textcolor{green!60!black}{\checkmark} \\
+         $\checkmark$ \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -406,19 +404,19 @@ scénario nominal (succès) et un scénario d'erreur (rejet).
     \rowcolor{headerbg}
     \textbf{Catégorie} & \textbf{Observations} \\
     \midrule
-    \textcolor{green!60!black}{Ce qui a bien fonctionné} &
+    \textbf{Ce qui a bien fonctionné} &
       La séparation claire des responsabilités (TM = taxonomie, Collab =
       portefeuille) simplifie la logique métier~; la génération IA de
       compétences est un accélérateur précieux pour le TM~; le système
       de demande crée un pont entre les besoins terrain et le référentiel. \\
     \addlinespace
-    \textcolor{orange}{Difficultés rencontrées} &
+    \textbf{Difficultés rencontrées} &
       La gestion des cascades de suppression (catégorie → compétences →
       relations portefeuille) a nécessité une attention particulière aux
       contraintes FK~; la conception du dashboard a demandé plusieurs
       itérations UX~; la vérification des compétences reste manuelle. \\
     \addlinespace
-    \textcolor{blue}{Améliorations} &
+    \textbf{Améliorations} &
       Implémenter une vérification automatique des compétences par preuve
       (certifications liées)~; ajouter un historique d'évolution des niveaux~;
       enrichir le dashboard avec des recommandations IA. \\
