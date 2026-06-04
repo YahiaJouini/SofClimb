@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from fastapi import APIRouter, Depends, Query
 from fastapi_pagination import Params
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -60,7 +62,7 @@ async def browse_catalog(
     status_code=201,
 )
 async def enroll(
-    catalog_id: str,
+    catalog_id: UUID,
     claims: Claims = Depends(require_auth()),
     service: CollaboratorTrainingCatalogService = Depends(get_service),
 ):
@@ -76,7 +78,7 @@ async def enroll(
     response_model=ResponseSchema[MyEnrollmentOut],
 )
 async def submit_completion(
-    enrollment_id: str,
+    enrollment_id: UUID,
     payload: EnrollmentSubmitRequest,
     claims: Claims = Depends(require_auth()),
     service: CollaboratorTrainingCatalogService = Depends(get_service),
@@ -113,7 +115,7 @@ async def list_my_enrollments(
     response_model=ResponseSchema[None],
 )
 async def cancel_enrollment(
-    enrollment_id: str,
+    enrollment_id: UUID,
     claims: Claims = Depends(require_auth()),
     service: CollaboratorTrainingCatalogService = Depends(get_service),
 ):

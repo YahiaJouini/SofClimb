@@ -1,0 +1,362 @@
+{
+  "info": {
+    "name": "SofClimb — Tests PFE (10 Scénarios)",
+    "_postman_id": "sofclimb-pfe-tests-2026",
+    "description": "Collection de tests pour le rapport PFE SofClimb.\n\n## Setup rapide\n1. Importer cette collection dans Postman\n2. Configurer la variable `base_url` (par défaut: http://localhost:8000/api/v1)\n3. Lancer le backend: `cd backend && python main.py`\n4. Exécuter 'S0 — Get Tokens' d'abord pour obtenir les tokens\n5. Copier les tokens dans les variables de collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api/v1"
+    },
+    {
+      "key": "admin_token",
+      "value": ""
+    },
+    {
+      "key": "collaborator_token",
+      "value": ""
+    },
+    {
+      "key": "talent_manager_token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "S0 — Setup Tokens",
+      "description": "Exécuter ces requêtes EN PREMIER pour obtenir les tokens JWT.\nRegardez la console du backend pour les codes OTP.",
+      "item": [
+        {
+          "name": "1. Request OTP (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@sofrecom.tn\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/otp/request",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "otp", "request"]
+            }
+          }
+        },
+        {
+          "name": "2. Verify OTP (Admin) → copier access_token",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@sofrecom.tn\",\n  \"code\": \"COLLER_CODE_ICI\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/otp/verify",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "otp", "verify"]
+            }
+          }
+        },
+        {
+          "name": "3. Request OTP (Collaborator)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"collaborator@sofrecom.tn\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/otp/request",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "otp", "request"]
+            }
+          }
+        },
+        {
+          "name": "4. Verify OTP (Collaborator) → copier access_token",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"collaborator@sofrecom.tn\",\n  \"code\": \"COLLER_CODE_ICI\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/otp/verify",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "otp", "verify"]
+            }
+          }
+        },
+        {
+          "name": "5. Request OTP (Talent Manager)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"tm@sofrecom.tn\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/otp/request",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "otp", "request"]
+            }
+          }
+        },
+        {
+          "name": "6. Verify OTP (TM) → copier access_token",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"tm@sofrecom.tn\",\n  \"code\": \"COLLER_CODE_ICI\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/otp/verify",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "otp", "verify"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sprint 1 — Authentification & Admin",
+      "item": [
+        {
+          "name": "T1 — OTP Request (email valide)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@sofrecom.tn\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/otp/request",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "otp", "request"]
+            },
+            "description": "SCREENSHOT: Réponse 200 avec message 'OTP sent successfully'\nFICHIER: test-sprint1-otp-valid.png"
+          }
+        },
+        {
+          "name": "T2 — OTP Request (email inexistant)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"inexistant@sofrecom.tn\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/otp/request",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "otp", "request"]
+            },
+            "description": "SCREENSHOT: Réponse 404 avec message 'User not found'\nFICHIER: test-sprint1-otp-not-found.png"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sprint 2 — Profil Collaborateur",
+      "item": [
+        {
+          "name": "T6 — Extraction IA du CV (PDF technique)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{collaborator_token}}" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "",
+                  "description": "Sélectionner un fichier CV PDF technique"
+                },
+                {
+                  "key": "sections",
+                  "value": "[\"basic-info\", \"experience\", \"skills\"]",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/collaborator/cv/parse",
+              "host": ["{{base_url}}"],
+              "path": ["collaborator", "cv", "parse"]
+            },
+            "description": "SCREENSHOT: Réponse 200 avec JSON contenant mapped_skills, experiences extraites\nFICHIER: test-sprint2-cv-extraction.png"
+          }
+        },
+        {
+          "name": "T5 — Upload CV (fichier non-PDF rejeté)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{collaborator_token}}" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "",
+                  "description": "Sélectionner un fichier .docx ou .txt (PAS un PDF)"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/collaborator/profile/cv",
+              "host": ["{{base_url}}"],
+              "path": ["collaborator", "profile", "cv"]
+            },
+            "description": "SCREENSHOT: Réponse 422 avec erreur de validation format\nFICHIER: test-sprint2-cv-format-invalid.png"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sprint 3 — Écosystème Compétences",
+      "item": [
+        {
+          "name": "T3 — Génération IA de compétences",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{talent_manager_token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category_id\": 1,\n  \"count\": 8,\n  \"description\": null\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/talent-manager/skills/ai-generate",
+              "host": ["{{base_url}}"],
+              "path": ["talent-manager", "skills", "ai-generate"]
+            },
+            "description": "SCREENSHOT: Réponse 200 avec liste de compétences générées (noms + justifications)\nFICHIER: test-sprint3-ai-generate.png\nNOTE: Adapter category_id à une catégorie existante dans votre DB"
+          }
+        },
+        {
+          "name": "T5 — Ajout compétence doublon (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{collaborator_token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"skills\": [\n    {\n      \"skill_id\": 1,\n      \"proficiency_level\": 3\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/collaborator/skills",
+              "host": ["{{base_url}}"],
+              "path": ["collaborator", "skills"]
+            },
+            "description": "SCREENSHOT: Réponse 400/409 indiquant que la compétence existe déjà dans le portefeuille\nFICHIER: test-sprint3-skill-duplicate.png\nNOTE: Exécuter 2 FOIS — la 1ère ajoute la skill, la 2ème provoque l'erreur. Screenshoter la 2ème."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sprint 4 — Marketplace & Staffing",
+      "item": [
+        {
+          "name": "T6 — Classement IA des candidatures",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{talent_manager_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/talent-manager/projects/roles/1/rank-applications",
+              "host": ["{{base_url}}"],
+              "path": ["talent-manager", "projects", "roles", "1", "rank-applications"]
+            },
+            "description": "SCREENSHOT: Réponse 200 avec classement des candidats (scores, justifications, missing_skills)\nFICHIER: test-sprint4-ai-ranking.png\nNOTE: Adapter role_id à un rôle ayant des candidatures PENDING dans votre DB"
+          }
+        },
+        {
+          "name": "T4 — Candidature doublon (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{collaborator_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/collaborator/projects/roles/1/apply",
+              "host": ["{{base_url}}"],
+              "path": ["collaborator", "projects", "roles", "1", "apply"]
+            },
+            "description": "SCREENSHOT: Réponse 409 Conflict 'You have already applied to this role'\nFICHIER: test-sprint4-application-duplicate.png\nNOTE: Exécuter 2 FOIS sur le même role_id — screenshoter la 2ème réponse"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sprint 5 — Formations & Recommandations IA",
+      "item": [
+        {
+          "name": "T10 — Recommandations IA de compétences",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{collaborator_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/collaborator/recommendations/skills",
+              "host": ["{{base_url}}"],
+              "path": ["collaborator", "recommendations", "skills"]
+            },
+            "description": "SCREENSHOT: Réponse 200 avec liste de recommandations (skill_name, reason, category)\nFICHIER: test-sprint5-ai-recommendations.png\nNOTE: Le collaborateur doit avoir un profil suffisant (≥2 sections renseignées)"
+          }
+        },
+        {
+          "name": "T3 — Inscription doublon formation (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{collaborator_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/collaborator/training-catalog/1/enroll",
+              "host": ["{{base_url}}"],
+              "path": ["collaborator", "training-catalog", "1", "enroll"]
+            },
+            "description": "SCREENSHOT: Réponse 409 'Already enrolled'\nFICHIER: test-sprint5-enrollment-duplicate.png\nNOTE: Exécuter 2 FOIS sur le même catalog_id — screenshoter la 2ème réponse. Adapter l'ID à un catalog existant."
+          }
+        }
+      ]
+    }
+  ]
+}
