@@ -43,27 +43,27 @@
 \contentsline {figure}{\numberline {6.5}{\ignorespaces Talent Manager — Compétences d'une catégorie\relax }}{78}{figure.caption.74}%
 \contentsline {figure}{\numberline {6.6}{\ignorespaces Génération de compétences par IA — Propositions\relax }}{78}{figure.caption.75}%
 \contentsline {figure}{\numberline {6.7}{\ignorespaces Portefeuille de compétences du collaborateur\relax }}{79}{figure.caption.76}%
-\contentsline {figure}{\numberline {6.8}{\ignorespaces Talent Manager — Gestion des demandes de compétences\relax }}{79}{figure.caption.77}%
-\contentsline {figure}{\numberline {6.9}{\ignorespaces Tableau de bord d'aperçu du collaborateur\relax }}{80}{figure.caption.78}%
+\contentsline {figure}{\numberline {6.8}{\ignorespaces Talent Manager — Gestion des demandes de compétences\relax }}{80}{figure.caption.77}%
+\contentsline {figure}{\numberline {6.9}{\ignorespaces Tableau de bord d'aperçu du collaborateur\relax }}{81}{figure.caption.78}%
 \addvspace {10\p@ }
-\contentsline {xchapter}{Sprint 4 — Marketplace de Projets \& Staffing Automatisé}{82}{chapter.7}%
-\contentsline {figure}{\numberline {7.1}{\ignorespaces Diagramme de cas d'utilisation du sprint 4\relax }}{90}{figure.caption.82}%
-\contentsline {figure}{\numberline {7.2}{\ignorespaces Diagramme de séquence du sprint 4\relax }}{91}{figure.caption.83}%
-\contentsline {figure}{\numberline {7.3}{\ignorespaces Diagramme de classes du sprint 4\relax }}{92}{figure.caption.84}%
-\contentsline {figure}{\numberline {7.4}{\ignorespaces Talent Manager — Création d'un projet\relax }}{93}{figure.caption.86}%
-\contentsline {figure}{\numberline {7.5}{\ignorespaces Marketplace — Exploration des projets\relax }}{94}{figure.caption.87}%
-\contentsline {figure}{\numberline {7.6}{\ignorespaces Marketplace — Détail d'un projet\relax }}{94}{figure.caption.88}%
-\contentsline {figure}{\numberline {7.7}{\ignorespaces Talent Manager — Candidatures avec classement IA\relax }}{95}{figure.caption.91}%
-\contentsline {figure}{\numberline {7.8}{\ignorespaces Funnel de staffing — Progression du recrutement\relax }}{96}{figure.caption.92}%
-\contentsline {figure}{\numberline {7.9}{\ignorespaces Dashboard du Talent Manager\relax }}{96}{figure.caption.93}%
+\contentsline {xchapter}{Sprint 4 — Marketplace de Projets \& Staffing Automatisé}{83}{chapter.7}%
+\contentsline {figure}{\numberline {7.1}{\ignorespaces Diagramme de cas d'utilisation du sprint 4\relax }}{91}{figure.caption.82}%
+\contentsline {figure}{\numberline {7.2}{\ignorespaces Diagramme de séquence du sprint 4\relax }}{92}{figure.caption.83}%
+\contentsline {figure}{\numberline {7.3}{\ignorespaces Diagramme de classes du sprint 4\relax }}{93}{figure.caption.84}%
+\contentsline {figure}{\numberline {7.4}{\ignorespaces Talent Manager — Création d'un projet\relax }}{94}{figure.caption.86}%
+\contentsline {figure}{\numberline {7.5}{\ignorespaces Marketplace — Exploration des projets\relax }}{95}{figure.caption.87}%
+\contentsline {figure}{\numberline {7.6}{\ignorespaces Marketplace — Détail d'un projet\relax }}{96}{figure.caption.88}%
+\contentsline {figure}{\numberline {7.7}{\ignorespaces Talent Manager — Candidatures avec classement IA\relax }}{97}{figure.caption.91}%
+\contentsline {figure}{\numberline {7.8}{\ignorespaces Funnel de staffing — Progression du recrutement\relax }}{98}{figure.caption.92}%
+\contentsline {figure}{\numberline {7.9}{\ignorespaces Dashboard du Talent Manager\relax }}{99}{figure.caption.93}%
 \addvspace {10\p@ }
-\contentsline {xchapter}{Sprint 5 — Catalogue de Formations, Notifications \& Recommandations IA}{99}{chapter.8}%
-\contentsline {figure}{\numberline {8.1}{\ignorespaces Diagramme de cas d'utilisation — Sprint 5\relax }}{106}{figure.caption.97}%
-\contentsline {figure}{\numberline {8.2}{\ignorespaces Diagramme de séquence — Cycle d'inscription à une formation\relax }}{107}{figure.caption.98}%
-\contentsline {figure}{\numberline {8.3}{\ignorespaces Architecture du système de notifications WebSocket\relax }}{108}{figure.caption.99}%
-\contentsline {figure}{\numberline {8.4}{\ignorespaces Diagramme de classes — Formations \& Notifications\relax }}{109}{figure.caption.100}%
-\contentsline {figure}{\numberline {8.5}{\ignorespaces Catalogue de formations — Vue collaborateur\relax }}{110}{figure.caption.101}%
-\contentsline {figure}{\numberline {8.6}{\ignorespaces Talent Manager — Validation des preuves de formation\relax }}{111}{figure.caption.102}%
-\contentsline {figure}{\numberline {8.7}{\ignorespaces Panel de notifications temps réel\relax }}{112}{figure.caption.105}%
-\contentsline {figure}{\numberline {8.8}{\ignorespaces Recommandations IA — Compétences et formations\relax }}{113}{figure.caption.108}%
-\contentsline {figure}{\numberline {8.9}{\ignorespaces Talent Manager — Talent pool\relax }}{113}{figure.caption.109}%
+\contentsline {xchapter}{Sprint 5 — Catalogue de Formations, Notifications \& Recommandations IA}{102}{chapter.8}%
+\contentsline {figure}{\numberline {8.1}{\ignorespaces Diagramme de cas d'utilisation — Sprint 5\relax }}{109}{figure.caption.97}%
+\contentsline {figure}{\numberline {8.2}{\ignorespaces Diagramme de séquence — Cycle d'inscription à une formation\relax }}{110}{figure.caption.98}%
+\contentsline {figure}{\numberline {8.3}{\ignorespaces Architecture du système de notifications WebSocket\relax }}{111}{figure.caption.99}%
+\contentsline {figure}{\numberline {8.4}{\ignorespaces Diagramme de classes — Formations \& Notifications\relax }}{112}{figure.caption.100}%
+\contentsline {figure}{\numberline {8.5}{\ignorespaces Catalogue de formations — Vue collaborateur\relax }}{113}{figure.caption.101}%
+\contentsline {figure}{\numberline {8.6}{\ignorespaces Talent Manager — Validation des preuves de formation\relax }}{114}{figure.caption.102}%
+\contentsline {figure}{\numberline {8.7}{\ignorespaces Panel de notifications temps réel\relax }}{115}{figure.caption.105}%
+\contentsline {figure}{\numberline {8.8}{\ignorespaces Recommandations IA — Compétences et formations\relax }}{116}{figure.caption.108}%
+\contentsline {figure}{\numberline {8.9}{\ignorespaces Talent Manager — Talent pool\relax }}{116}{figure.caption.109}%
