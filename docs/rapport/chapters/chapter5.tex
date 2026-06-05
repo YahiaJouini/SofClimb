@@ -47,7 +47,7 @@ profil assistée par IA via un nouveau CV.
   User Story & Tâche & Critères d'acceptation & SP \\
 
   % ── US-09 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux modifier ma biographie et mon statut de mobilité.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux modifier ma biographie et mon statut de mobilité.}
   & Implémenter l'endpoint de mise à jour du profil (bio, statut de mobilité)
   & L'endpoint PATCH accepte les champs bio (texte libre) et mobility\_status (enum). Les champs non fournis ne sont pas modifiés. La réponse retourne le profil mis à jour.
   & 1 \\
@@ -56,7 +56,7 @@ profil assistée par IA via un nouveau CV.
   & 2 \\
 
   % ── US-10 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux gérer mes informations de contact.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux gérer mes informations de contact.}
   & Implémenter l'endpoint de mise à jour des contacts (téléphone, LinkedIn, GitHub)
   & L'endpoint accepte les champs téléphone, LinkedIn et GitHub en texte libre (\texttt{str | None}). Les champs non fournis ne sont pas modifiés. Aucune validation de format spécifique n'est appliquée côté serveur.
   & 1 \\
@@ -65,7 +65,7 @@ profil assistée par IA via un nouveau CV.
   & 1 \\
 
   % ── US-11 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux ajouter, modifier et supprimer mes entrées de formation académique.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux ajouter, modifier et supprimer mes entrées de formation académique.}
   & Implémenter les endpoints CRUD pour les formations académiques
   & Les endpoints permettent la création (diplôme, établissement, dates), la modification et la suppression. Les entrées sont retournées triées par date de fin décroissante.
   & 1 \\
@@ -74,7 +74,7 @@ profil assistée par IA via un nouveau CV.
   & 2 \\
 
   % ── US-12 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux ajouter, modifier et supprimer mes expériences professionnelles.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux ajouter, modifier et supprimer mes expériences professionnelles.}
   & Implémenter les endpoints CRUD pour les expériences professionnelles
   & Les endpoints acceptent poste, entreprise, description et dates. La date de fin est optionnelle (expérience en cours). La validation rejette une date de fin antérieure à la date de début.
   & 1 \\
@@ -83,7 +83,7 @@ profil assistée par IA via un nouveau CV.
   & 2 \\
 
   % ── US-13 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux ajouter, modifier et supprimer mes certifications.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux ajouter, modifier et supprimer mes certifications.}
   & Implémenter les endpoints CRUD pour les certifications
   & Les endpoints acceptent titre, organisme émetteur, date d'obtention et date d'expiration optionnelle. La validation vérifie la cohérence des dates.
   & 1 \\
@@ -92,7 +92,7 @@ profil assistée par IA via un nouveau CV.
   & 2 \\
 
   % ── US-14 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux ajouter, modifier et supprimer mon historique de formations suivies.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux ajouter, modifier et supprimer mon historique de formations suivies.}
   & Implémenter les endpoints CRUD pour les formations personnelles
   & Les endpoints acceptent titre, organisme et dates. Les entrées sont retournées triées par date décroissante. La suppression est immédiate sans cascade.
   & 1 \\
@@ -101,7 +101,7 @@ profil assistée par IA via un nouveau CV.
   & 2 \\
 
   % ── US-15 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux télécharger et supprimer mon document CV.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux télécharger et supprimer mon document CV.}
   & Implémenter les endpoints de téléchargement et suppression du CV (PDF uniquement)
   & L'endpoint d'upload accepte uniquement les fichiers PDF (validation MIME type). Le fichier précédent est automatiquement remplacé. L'endpoint de suppression retire le fichier et met à jour le champ cv\_url à null.
   & 1 \\
@@ -110,7 +110,7 @@ profil assistée par IA via un nouveau CV.
   & 1 \\
 
   % ── US-16 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux mettre à jour mon profil via un nouveau CV avec sélection de sections et révision IA.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux mettre à jour mon profil via un nouveau CV avec sélection de sections et révision IA.}
   & Implémenter le parsing CV avec paramètre de sections sélectives
   & L'endpoint accepte un PDF et un paramètre de sections à extraire. Le pipeline IA n'extrait que les sections demandées. Les compétences sont mappées au référentiel canonique. Les données existantes ne sont pas écrasées sans appel explicite de mise à jour.
   & 5 \\
@@ -119,7 +119,7 @@ profil assistée par IA via un nouveau CV.
   & 8 \\
 
   % ── US-17 ──
-  \SetCell[r=2]{} En tant que Talent Manager ou collaborateur, je veux consulter la page de profil public d'un collaborateur.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager ou collaborateur, je veux consulter la page de profil public d'un collaborateur.}
   & Implémenter les endpoints de récupération du profil public (complet et allégé)
   & L'endpoint complet retourne toutes les sections (infos, compétences, formations, expériences, certifications). L'endpoint allégé (tiny) retourne uniquement nom, poste, département et avatar pour les aperçus en liste.
   & 2 \\

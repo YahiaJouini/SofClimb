@@ -45,7 +45,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   User Story & Tâche & Critères d'acceptation & SP \\
 
   % ── US-18 ──
-  \SetCell[r=2]{} En tant que Talent Manager, je veux créer et gérer les catégories de compétences selon une structure hiérarchique.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux créer et gérer les catégories de compétences selon une structure hiérarchique.}
   & Implémenter les endpoints CRUD des catégories avec support parent-enfant
   & Les endpoints permettent la création de catégories racines et de sous-catégories (parent\_id). L'arbre est retourné paginé avec recherche textuelle. La suppression en cascade supprime les enfants associés.
   & 2 \\
@@ -54,7 +54,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   & 3 \\
 
   % ── US-19 ──
-  \SetCell[r=2]{} En tant que Talent Manager, je veux créer, modifier et supprimer des compétences dans les catégories.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux créer, modifier et supprimer des compétences dans les catégories.}
   & Implémenter les endpoints CRUD des compétences avec suppression en masse
   & Les endpoints acceptent nom et category\_id. La liste est paginée avec filtres par catégorie et recherche textuelle. L'endpoint de suppression en masse accepte un tableau d'IDs.
   & 2 \\
@@ -63,7 +63,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   & 3 \\
 
   % ── US-20 ──
-  \SetCell[r=2]{} En tant que Talent Manager, je veux générer par IA un lot de compétences pour une catégorie donnée.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux générer par IA un lot de compétences pour une catégorie donnée.}
   & Implémenter l'endpoint de génération IA qui propose des compétences à partir du contexte de la catégorie
   & L'endpoint accepte un category\_id et retourne une liste de suggestions IA. Les compétences déjà existantes dans la catégorie sont exclues des suggestions. Le timeout de l'appel IA est de 60 secondes.
   & 3 \\
@@ -72,7 +72,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   & 5 \\
 
   % ── US-21 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux parcourir le catalogue de compétences filtré par catégorie.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux parcourir le catalogue de compétences filtré par catégorie.}
   & Implémenter l'endpoint de navigation des compétences avec filtre catégorie en cascade
   & L'endpoint retourne les compétences filtrées par catégorie (incluant les sous-catégories). Les compétences déjà présentes dans le profil de l'utilisateur sont marquées ou exclues via un paramètre query.
   & 1 \\
@@ -81,7 +81,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   & 2 \\
 
   % ── US-22 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux ajouter des compétences à mon profil et définir mes niveaux de maîtrise.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux ajouter des compétences à mon profil et définir mes niveaux de maîtrise.}
   & Implémenter les endpoints d'ajout en lot et de mise à jour du niveau de maîtrise (échelle 1-5)
   & L'endpoint d'ajout accepte un tableau de skill\_ids et les associe au profil. L'endpoint de mise à jour du niveau accepte une valeur entre 1 et 5. Les valeurs hors plage retournent une erreur 422.
   & 2 \\
@@ -90,7 +90,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   & 3 \\
 
   % ── US-23 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux retirer des compétences de mon profil.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux retirer des compétences de mon profil.}
   & Implémenter l'endpoint de suppression de compétences en lot
   & L'endpoint accepte un tableau de skill\_ids à dissocier du profil. Si aucune des compétences spécifiées n'est trouvée dans le profil, une erreur 404 est retournée.
   & 1 \\
@@ -99,7 +99,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   & 1 \\
 
   % ── US-24 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux soumettre une demande d'ajout d'une compétence au référentiel.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux soumettre une demande d'ajout d'une compétence au référentiel.}
   & Implémenter les endpoints de soumission et d'annulation de demande
   & L'endpoint de soumission accepte uniquement un nom de compétence (skill\_name). L'annulation n'est possible que si le statut est « en attente ». Les doublons (même nom) sont rejetés avec erreur 400.
   & 1 \\
@@ -108,7 +108,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   & 2 \\
 
   % ── US-25 ──
-  \SetCell[r=2]{} En tant que Talent Manager, je veux approuver ou rejeter les demandes de compétences des collaborateurs.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux approuver ou rejeter les demandes de compétences des collaborateurs.}
   & Implémenter les endpoints d'approbation individuelle et de refus en masse
   & L'approbation est individuelle (le TM assigne une catégorie et confirme le nom) et crée la compétence dans le référentiel. Le refus en masse accepte un tableau d'IDs. L'approbation vérifie l'absence de doublon avant création.
   & 2 \\
@@ -117,7 +117,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   & 1 \\
 
   % ── US-26 ──
-  \SetCell[r=2]{} En tant que Talent Manager, je veux vérifier ou invalider une compétence d'un collaborateur.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux vérifier ou invalider une compétence d'un collaborateur.}
   & Implémenter l'endpoint de basculement de l'état de vérification d'une compétence
   & L'endpoint bascule le champ is\_verified (simple toggle booléen). Seul le Talent Manager peut appeler cet endpoint (vérification du rôle).
   & 2 \\
@@ -126,7 +126,7 @@ et validation de compétences, et le tableau de bord d'aperçu collaborateur.
   & 3 \\
 
   % ── US-27 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux un tableau de bord affichant mon résumé de compétences, la complétion de mon profil et mes candidatures.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux un tableau de bord affichant mon résumé de compétences, la complétion de mon profil et mes candidatures.}
   & Implémenter l'endpoint d'overview collaborateur (agrégation des statistiques)
   & L'endpoint retourne~: pourcentage de complétion du profil, compétences regroupées par niveau de maîtrise, statut des candidatures actives, projet affecté, et nombre de formations recommandées.
   & 3 \\

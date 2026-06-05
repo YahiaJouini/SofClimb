@@ -48,7 +48,7 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   User Story & Tâche & Critères d'acceptation & SP \\
 
   % ── US-28 ──
-  \SetCell[r=2]{} En tant que Talent Manager, je veux créer, modifier et archiver des projets.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux créer, modifier et archiver des projets.}
   & Implémenter les endpoints CRUD projets avec archivage
   & Les endpoints permettent la création (nom, description, dates, chef de projet), la modification et l'archivage. L'archivage met le statut à « archived » sans suppression physique. La liste est paginée avec recherche textuelle.
   & 2 \\
@@ -57,7 +57,7 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   & 3 \\
 
   % ── US-29 ──
-  \SetCell[r=2]{} En tant que Talent Manager, je veux définir des rôles au sein d'un projet avec les compétences requises et l'effectif.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux définir des rôles au sein d'un projet avec les compétences requises et l'effectif.}
   & Implémenter les endpoints CRUD des rôles de projet avec liaison de compétences
   & Les endpoints acceptent titre, description, skill\_ids (depuis le référentiel), effectif cible et capacité horaire. La suppression d'un rôle n'est possible que s'il n'a aucune affectation active.
   & 3 \\
@@ -66,7 +66,7 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   & 5 \\
 
   % ── US-30 ──
-  \SetCell[r=2]{} En tant que Talent Manager, je veux publier ou dépublier des rôles de projet.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux publier ou dépublier des rôles de projet.}
   & Implémenter l'endpoint de basculement de l'état de publication (brouillon/publié)
   & L'endpoint bascule le statut du rôle entre \texttt{DRAFT} et \texttt{OPEN} via le booléen \texttt{is\_published}. La publication rend le rôle visible dans la marketplace. La dépublication conserve les candidatures existantes mais empêche les nouvelles.
   & 1 \\
@@ -75,7 +75,7 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   & 1 \\
 
   % ── US-31 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux parcourir les rôles de projets ouverts dans une marketplace.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux parcourir les rôles de projets ouverts dans une marketplace.}
   & Implémenter l'endpoint de la marketplace avec pagination et recherche
   & L'endpoint retourne les projets ayant au moins un rôle publié. Les résultats sont paginés avec recherche textuelle (nom projet/rôle). Chaque projet inclut le nombre de rôles ouverts et les compétences demandées agrégées.
   & 2 \\
@@ -84,7 +84,7 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   & 3 \\
 
   % ── US-32 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux consulter le détail d'un projet et de ses rôles.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux consulter le détail d'un projet et de ses rôles.}
   & Implémenter l'endpoint de détail projet avec calcul de l'écart de compétences
   & L'endpoint retourne le projet complet avec ses rôles et pour chaque rôle le skill-gap calculé par rapport au profil de l'utilisateur connecté. Le gap indique les compétences manquantes et celles en dessous du niveau requis.
   & 2 \\
@@ -93,7 +93,7 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   & 3 \\
 
   % ── US-33 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux postuler à un rôle de projet.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux postuler à un rôle de projet.}
   & Implémenter l'endpoint de candidature
   & L'endpoint crée une candidature avec statut « pending ». Une seule candidature par utilisateur par rôle est autorisée (unicité vérifiée, erreur 409 si doublon). Le collaborateur ne peut pas postuler si sa capacité horaire hebdomadaire est insuffisante.
   & 1 \\
@@ -102,7 +102,7 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   & 1 \\
 
   % ── US-34 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux retirer ma candidature.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux retirer ma candidature.}
   & Implémenter l'endpoint de retrait de candidature
   & L'endpoint supprime la candidature uniquement si le statut est «~pending~» ou «~under\_review~». Les candidatures en statut terminal (acceptées, rejetées, affectées) ne peuvent pas être retirées.
   & 1 \\
@@ -111,7 +111,7 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   & 1 \\
 
   % ── US-35 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux voir toutes mes candidatures et leurs statuts.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux voir toutes mes candidatures et leurs statuts.}
   & Implémenter l'endpoint de listing des candidatures personnelles
   & L'endpoint retourne les candidatures de l'utilisateur connecté avec projet, rôle, date et statut. Les résultats sont triés par date décroissante et paginés.
   & 1 \\
@@ -120,7 +120,7 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   & 2 \\
 
   % ── US-36 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux voir mes affectations de projets actives et passées.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux voir mes affectations de projets actives et passées.}
   & Implémenter l'endpoint de récupération des projets affectés
   & L'endpoint retourne les affectations groupées en actives et terminées. Chaque affectation inclut le projet, le rôle, les dates de début/fin et le statut.
   & 1 \\
@@ -129,7 +129,7 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   & 2 \\
 
   % ── US-37 ──
-  \SetCell[r=2]{} En tant que Talent Manager, je veux examiner les candidatures et les approuver ou rejeter avec motif.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux examiner les candidatures et les approuver ou rejeter avec motif.}
   & Implémenter l'endpoint de revue de candidature (acceptation/rejet avec motif)
   & L'acceptation crée une affectation et met à jour le statut. Le motif est obligatoire pour le rejet. Si l'effectif cible est atteint après acceptation, le rôle passe automatiquement en statut « filled ».
   & 5 \\
@@ -138,7 +138,7 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   & 3 \\
 
   % ── US-38 ──
-  \SetCell[r=2]{} En tant que Talent Manager, je veux utiliser l'IA pour classer les candidatures en attente pour un rôle.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux utiliser l'IA pour classer les candidatures en attente pour un rôle.}
   & Implémenter l'endpoint de classement IA (score 0-100 par candidat avec justification)
   & L'endpoint calcule un score de correspondance (0-100) pour chaque candidature pending d'un rôle. La justification (1-2 phrases) est générée par l'IA. Les résultats sont retournés triés par score décroissant.
   & 5 \\
@@ -147,7 +147,7 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   & 3 \\
 
   % ── US-39 ──
-  \SetCell[r=2]{} En tant que Talent Manager, je veux affecter directement un collaborateur à un rôle.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux affecter directement un collaborateur à un rôle.}
   & Implémenter l'endpoint d'affectation directe (sans candidature)
   & L'endpoint accepte un user\_id et un role\_id. La validation vérifie que la capacité horaire hebdomadaire du collaborateur est suffisante. L'affectation est créée directement sans passer par une candidature. L'effectif du rôle est mis à jour.
   & 3 \\
@@ -156,7 +156,7 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   & 2 \\
 
   % ── US-40 ──
-  \SetCell[r=2]{} En tant que Talent Manager, je veux désaffecter un collaborateur d'un rôle.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux désaffecter un collaborateur d'un rôle.}
   & Implémenter l'endpoint de désaffectation
   & L'endpoint met fin à l'affectation (date de fin = maintenant). La capacité du rôle est libérée. Le collaborateur redevient disponible pour un nouveau projet.
   & 1 \\
@@ -165,7 +165,7 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   & 1 \\
 
   % ── US-41 ──
-  \SetCell[r=2]{} En tant que Talent Manager, je veux visualiser l'entonnoir de staffing global.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux visualiser l'entonnoir de staffing global.}
   & Implémenter l'endpoint de listing de toutes les candidatures avec filtres (statut, projet, rôle)
   & L'endpoint retourne toutes les candidatures avec filtres combinables (statut, projet\_id, role\_id) et recherche par nom de candidat. Les résultats sont retournés en liste complète (pagination gérée côté client).
   & 2 \\
@@ -174,7 +174,7 @@ automatisé entre les aspirations des talents et les besoins de l'organisation}.
   & 3 \\
 
   % ── US-42 ──
-  \SetCell[r=2]{} En tant que Talent Manager, je veux un tableau de bord avec des indicateurs de staffing.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux un tableau de bord avec des indicateurs de staffing.}
   & Implémenter l'endpoint d'overview TM (statistiques agrégées~: capacité, rôles, candidatures, compétences)
   & L'endpoint retourne les KPIs agrégés~: jauge de capacité, rôles ouverts par statut, distribution projets actifs/terminés, entonnoir candidatures, top compétences demandées vs disponibles, actions en attente, et statistiques du vivier.
   & 5 \\

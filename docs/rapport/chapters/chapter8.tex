@@ -48,7 +48,7 @@ d'aide à la décision.
   User Story & Tâche & Critères d'acceptation & SP \\
 
   % ── US-43 ──
-  \SetCell[r=2]{} En tant que Talent Manager, je veux créer et gérer des programmes de formation liés à des compétences.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux créer et gérer des programmes de formation liés à des compétences.}
   & Implémenter les endpoints CRUD du catalogue de formations (avec type, catégorie)
   & Les endpoints acceptent titre, description, type (enum~: INTERNAL, EXTERNAL), URL optionnelle et category\_id. La liste est paginée avec recherche textuelle et filtres combinables (catégorie, type).
   & 2 \\
@@ -57,7 +57,7 @@ d'aide à la décision.
   & 3 \\
 
   % ── US-44 ──
-  \SetCell[r=2]{} En tant que Talent Manager, je veux gérer les demandes de vérification d'inscriptions.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux gérer les demandes de vérification d'inscriptions.}
   & Implémenter les endpoints de listing et de revue des vérifications en attente
   & L'endpoint retourne les inscriptions au statut « pending\_verification » avec le fichier de preuve associé. L'approbation passe le statut à « approved ». Le rejet passe le statut à « rejected » avec motif obligatoire.
   & 3 \\
@@ -66,7 +66,7 @@ d'aide à la décision.
   & 5 \\
 
   % ── US-45 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux parcourir le catalogue de formations filtré par catégorie et type.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux parcourir le catalogue de formations filtré par catégorie et type.}
   & Implémenter l'endpoint de navigation du catalogue (filtres~: catégorie, recherche, type, disponibilité)
   & L'endpoint retourne les formations filtrées par catégorie, type et recherche textuelle. Le toggle « ouvert maintenant » exclut les formations auxquelles l'utilisateur est déjà inscrit.
   & 1 \\
@@ -75,7 +75,7 @@ d'aide à la décision.
   & 2 \\
 
   % ── US-46 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux m'inscrire à un programme de formation.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux m'inscrire à un programme de formation.}
   & Implémenter l'endpoint d'inscription à une formation
   & L'endpoint crée une inscription avec statut « enrolled ». Une seule inscription par formation par utilisateur est autorisée (erreur 409 si doublon). La réponse retourne l'inscription créée.
   & 1 \\
@@ -84,7 +84,7 @@ d'aide à la décision.
   & 1 \\
 
   % ── US-47 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux soumettre une preuve de complétion de formation.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux soumettre une preuve de complétion de formation.}
   & Implémenter l'endpoint de soumission avec pièce jointe
   & L'endpoint accepte des pièces jointes (fichier ou lien) et met à jour le statut de l'inscription à « pending\_verification ». Les pièces sont stockées avec référence dans l'inscription. Les inscriptions au statut « enrolled », « pending\_verification » ou « rejected » peuvent soumettre (re-soumission autorisée).
   & 2 \\
@@ -93,7 +93,7 @@ d'aide à la décision.
   & 3 \\
 
   % ── US-48 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux annuler mon inscription à une formation.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux annuler mon inscription à une formation.}
   & Implémenter l'endpoint d'annulation d'inscription
   & L'endpoint supprime l'inscription si le statut est « enrolled », « pending\_verification » ou « rejected ». Seules les inscriptions approuvées ne peuvent pas être annulées.
   & 1 \\
@@ -102,7 +102,7 @@ d'aide à la décision.
   & 1 \\
 
   % ── US-49 ──
-  \SetCell[r=2]{} En tant qu'utilisateur, je veux recevoir des notifications en temps réel pour les événements de la plateforme.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant qu'utilisateur, je veux recevoir des notifications en temps réel pour les événements de la plateforme.}
   & Implémenter les endpoints REST des notifications et le canal WebSocket
   & Les endpoints REST gèrent le listing paginé et le marquage. Le canal WebSocket pousse les notifications en temps réel (candidature, compétence, formation, affectation). La reconnexion automatique est gérée côté client (backoff exponentiel).
   & 5 \\
@@ -111,7 +111,7 @@ d'aide à la décision.
   & 3 \\
 
   % ── US-50 ──
-  \SetCell[r=2]{} En tant qu'utilisateur, je veux marquer les notifications comme lues.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant qu'utilisateur, je veux marquer les notifications comme lues.}
   & Implémenter les endpoints de marquage individuel et en masse
   & L'endpoint individuel accepte un notification\_id. L'endpoint en masse marque toutes les notifications non lues de l'utilisateur. Le compteur est recalculé après chaque opération.
   & 1 \\
@@ -120,7 +120,7 @@ d'aide à la décision.
   & 1 \\
 
   % ── US-51 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux des recommandations de compétences générées par IA.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux des recommandations de compétences générées par IA.}
   & Implémenter l'endpoint de recommandations IA (avec validation trigram anti-hallucination)
   & L'endpoint analyse le profil (poste, formations, expériences, certifications) et retourne 5 à 12 compétences recommandées. Chaque recommandation inclut une justification. La validation trigram garantit que seules les compétences du référentiel sont proposées. Si le profil a moins de 2 sections renseignées, l'endpoint retourne une liste vide avec l'indicateur profile\_sufficient à false.
   & 5 \\
@@ -129,7 +129,7 @@ d'aide à la décision.
   & 3 \\
 
   % ── US-52 ──
-  \SetCell[r=2]{} En tant que collaborateur, je veux des recommandations de formations lors de la consultation d'un rôle.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux des recommandations de formations lors de la consultation d'un rôle.}
   & Implémenter l'endpoint de recommandations de formations par écart de compétences
   & L'endpoint accepte un role\_id et retourne jusqu'à 3 formations correspondant aux compétences manquantes du collaborateur pour ce rôle. Les formations sont triées par pertinence (nombre de compétences couvertes).
   & 3 \\
@@ -138,7 +138,7 @@ d'aide à la décision.
   & 2 \\
 
   % ── US-53 ──
-  \SetCell[r=2]{} En tant que Talent Manager, je veux parcourir et gérer le vivier de talents.
+  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux parcourir et gérer le vivier de talents.}
   & Implémenter l'endpoint du vivier de talents avec filtres et tri avancés
   & L'endpoint retourne les collaborateurs avec filtres (département, poste, recherche textuelle). Le tri est disponible par nom, e-mail et date de création. La pagination est obligatoire.
   & 2 \\
