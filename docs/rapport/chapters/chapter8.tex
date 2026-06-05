@@ -14,139 +14,173 @@ Ce sprint clôture le développement en apportant la couche d'intelligence et
 de réactivité qui transforme SofClimb en un véritable système autonome
 d'aide à la décision.
 
-\begin{table}[H]
-  \centering
-  \begin{tblr}{
-    colspec = {l X[l]},
-    hlines,
-    vlines,
-    rows = {m},
-    rowsep = 4pt,
-  }
-    \textbf{Durée} & 4 semaines \\
-    \textbf{Points de story} & 53 \\
-    \textbf{User Stories} & US-43 à US-53 \\
-  \end{tblr}
-\end{table}
+\begin{center}
+\begin{tikzpicture}
+  \node[
+    rounded corners=6pt,
+    fill=sprintbg,
+    draw=orangeColor,
+    line width=0.8pt,
+    inner sep=12pt,
+    drop shadow={shadow xshift=0.5pt, shadow yshift=-0.5pt, opacity=0.15},
+  ] {%
+    \begin{tabular}{@{}c@{\hspace{20pt}}c@{\hspace{20pt}}c@{}}
+      {\small\textcolor{orangeColor}{$\vartriangleright$}}~\textbf{4 semaines}
+      &
+      {\small\textcolor{orangeColor}{$\blacklozenge$}}~\textbf{53 story points}
+      &
+      {\small\textcolor{orangeColor}{$\equiv$}}~\textbf{US-43 \`a US-53}
+    \end{tabular}%
+  };
+\end{tikzpicture}
+\end{center}
 
 % ────────────────────────────────────────────────────────────
 \section{Backlog du Sprint}
 % ────────────────────────────────────────────────────────────
 
-\begin{longtblr}[
-  caption = {Backlog détaillé du Sprint 5},
-  label = {tab:backlog-sprint5},
-]{
-  colspec = {Q[3.8cm,l,m] Q[3.8cm,l,m] X[l,m] Q[0.6cm,c,m]},
-  width = \textwidth,
-  rowhead = 1,
-  row{1} = {bg=headerbg, font=\bfseries},
-  hlines,
-  vlines,
-  rowsep = 3pt,
-}
-  User Story & Tâche & Critères d'acceptation & SP \\
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{4.5cm}|>{\raggedright\arraybackslash}p{7cm}|>{\centering\arraybackslash}p{0.8cm}|}
+\caption{Backlog détaillé du Sprint 5} \label{tab:backlog-sprint5} \\
+\hline
+\rowcolor{headerbg}
+\textbf{User Story} & \textbf{Tâche} & \textbf{Critères d'acceptation} & \textbf{SP} \\
+\hline
+\endfirsthead
 
-  % ── US-43 ──
-  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux créer et gérer des programmes de formation liés à des compétences.}
-  & Implémenter les endpoints CRUD du catalogue de formations (avec type, catégorie)
-  & Les endpoints acceptent titre, description, type (enum~: INTERNAL, EXTERNAL), URL optionnelle et category\_id. La liste est paginée avec recherche textuelle et filtres combinables (catégorie, type).
-  & 2 \\
-  & Développer le tableau du catalogue avec formulaire de création/édition
-  & Le tableau affiche les formations avec colonnes triables (titre, type, catégorie). Le formulaire modal valide les champs obligatoires et propose un sélecteur de type et de catégorie. L'édition pré-remplit les valeurs existantes.
-  & 3 \\
+\hline
+\rowcolor{headerbg}
+\textbf{User Story} & \textbf{Tâche} & \textbf{Critères d'acceptation} & \textbf{SP} \\
+\hline
+\endhead
 
-  % ── US-44 ──
-  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux gérer les demandes de vérification d'inscriptions.}
-  & Implémenter les endpoints de listing et de revue des vérifications en attente
-  & L'endpoint retourne les inscriptions au statut « pending\_verification » avec le fichier de preuve associé. L'approbation passe le statut à « approved ». Le rejet passe le statut à « rejected » avec motif obligatoire.
-  & 3 \\
-  & Développer l'interface de vérification avec dialogue de revue et visualiseur de pièces jointes
-  & L'interface liste les demandes en attente avec nom du collaborateur et formation. Le dialogue de revue affiche la pièce jointe (PDF/image) dans un visualiseur intégré. Les boutons Approuver/Rejeter sont accessibles directement.
-  & 5 \\
+\hline
+\multicolumn{4}{r}{\textit{Suite page suivante}} \\
+\endfoot
 
-  % ── US-45 ──
-  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux parcourir le catalogue de formations filtré par catégorie et type.}
-  & Implémenter l'endpoint de navigation du catalogue (filtres~: catégorie, recherche, type, disponibilité)
-  & L'endpoint retourne les formations filtrées par catégorie, type et recherche textuelle. Le toggle « ouvert maintenant » exclut les formations auxquelles l'utilisateur est déjà inscrit.
-  & 1 \\
-  & Développer la grille du catalogue avec cartes de formation et filtres
-  & La grille affiche des cartes de formation avec titre, type (badge), catégorie et compétences associées. La barre latérale permet le filtrage par catégorie. Un toggle « ouvert maintenant » et un champ de recherche sont disponibles en haut.
-  & 2 \\
+\hline
+\endlastfoot
 
-  % ── US-46 ──
-  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux m'inscrire à un programme de formation.}
-  & Implémenter l'endpoint d'inscription à une formation
-  & L'endpoint crée une inscription avec statut « enrolled ». Une seule inscription par formation par utilisateur est autorisée (erreur 409 si doublon). La réponse retourne l'inscription créée.
-  & 1 \\
-  & Intégrer l'action d'inscription dans la carte de formation
-  & Un bouton « S'inscrire » est visible sur les cartes du catalogue. Il est désactivé si déjà inscrit (label « Inscrit »). Un toast confirme l'inscription réussie.
-  & 1 \\
+% ── US-43 ──
+En tant que Talent Manager, je veux créer et gérer des programmes de formation liés à des compétences.
+& Implémenter les endpoints CRUD du catalogue de formations (avec type, catégorie)
+& Les endpoints acceptent titre, description, type (enum~: INTERNAL, EXTERNAL), URL optionnelle et category\_id. La liste est paginée avec recherche textuelle et filtres combinables (catégorie, type).
+& 2 \\
+\cline{2-4}
+& Développer le tableau du catalogue avec formulaire de création/édition
+& Le tableau affiche les formations avec colonnes triables (titre, type, catégorie). Le formulaire modal valide les champs obligatoires et propose un sélecteur de type et de catégorie. L'édition pré-remplit les valeurs existantes.
+& 3 \\
+\hline
 
-  % ── US-47 ──
-  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux soumettre une preuve de complétion de formation.}
-  & Implémenter l'endpoint de soumission avec pièce jointe
-  & L'endpoint accepte des pièces jointes (fichier ou lien) et met à jour le statut de l'inscription à « pending\_verification ». Les pièces sont stockées avec référence dans l'inscription. Les inscriptions au statut « enrolled », « pending\_verification » ou « rejected » peuvent soumettre (re-soumission autorisée).
-  & 2 \\
-  & Développer le dialogue de soumission avec upload de pièce jointe
-  & Le dialogue affiche un champ d'upload avec drag-and-drop et sélection de fichier. Les formats acceptés (PDF, PNG, JPG) sont indiqués. Un aperçu du fichier est affiché avant soumission. Le bouton soumettre est désactivé sans fichier.
-  & 3 \\
+% ── US-44 ──
+En tant que Talent Manager, je veux gérer les demandes de vérification d'inscriptions.
+& Implémenter les endpoints de listing et de revue des vérifications en attente
+& L'endpoint retourne les inscriptions au statut « pending\_verification » avec le fichier de preuve associé. L'approbation passe le statut à « approved ». Le rejet passe le statut à « rejected » avec motif obligatoire.
+& 3 \\
+\cline{2-4}
+& Développer l'interface de vérification avec dialogue de revue et visualiseur de pièces jointes
+& L'interface liste les demandes en attente avec nom du collaborateur et formation. Le dialogue de revue affiche la pièce jointe (PDF/image) dans un visualiseur intégré. Les boutons Approuver/Rejeter sont accessibles directement.
+& 5 \\
+\hline
 
-  % ── US-48 ──
-  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux annuler mon inscription à une formation.}
-  & Implémenter l'endpoint d'annulation d'inscription
-  & L'endpoint supprime l'inscription si le statut est « enrolled », « pending\_verification » ou « rejected ». Seules les inscriptions approuvées ne peuvent pas être annulées.
-  & 1 \\
-  & Intégrer l'action d'annulation dans le tableau des inscriptions
-  & Un bouton « Annuler » est visible sur les inscriptions non approuvées. Un dialogue de confirmation précède la suppression. L'inscription disparaît de la liste après annulation.
-  & 1 \\
+% ── US-45 ──
+En tant que collaborateur, je veux parcourir le catalogue de formations filtré par catégorie et type.
+& Implémenter l'endpoint de navigation du catalogue (filtres~: catégorie, recherche, type, disponibilité)
+& L'endpoint retourne les formations filtrées par catégorie, type et recherche textuelle. Le toggle « ouvert maintenant » exclut les formations auxquelles l'utilisateur est déjà inscrit.
+& 1 \\
+\cline{2-4}
+& Développer la grille du catalogue avec cartes de formation et filtres
+& La grille affiche des cartes de formation avec titre, type (badge), catégorie et compétences associées. La barre latérale permet le filtrage par catégorie. Un toggle « ouvert maintenant » et un champ de recherche sont disponibles en haut.
+& 2 \\
+\hline
 
-  % ── US-49 ──
-  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant qu'utilisateur, je veux recevoir des notifications en temps réel pour les événements de la plateforme.}
-  & Implémenter les endpoints REST des notifications et le canal WebSocket
-  & Les endpoints REST gèrent le listing paginé et le marquage. Le canal WebSocket pousse les notifications en temps réel (candidature, compétence, formation, affectation). La reconnexion automatique est gérée côté client (backoff exponentiel).
-  & 5 \\
-  & Développer le composant de notifications (dropdown, badge, connexion WebSocket)
-  & L'icône cloche affiche un badge avec le compteur de non lues. Le dropdown liste les notifications récentes groupées par date. La connexion WebSocket met à jour le compteur et affiche un toast pour les nouvelles notifications.
-  & 3 \\
+% ── US-46 ──
+En tant que collaborateur, je veux m'inscrire à un programme de formation.
+& Implémenter l'endpoint d'inscription à une formation
+& L'endpoint crée une inscription avec statut « enrolled ». Une seule inscription par formation par utilisateur est autorisée (erreur 409 si doublon). La réponse retourne l'inscription créée.
+& 1 \\
+\cline{2-4}
+& Intégrer l'action d'inscription dans la carte de formation
+& Un bouton « S'inscrire » est visible sur les cartes du catalogue. Il est désactivé si déjà inscrit (label « Inscrit »). Un toast confirme l'inscription réussie.
+& 1 \\
+\hline
 
-  % ── US-50 ──
-  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant qu'utilisateur, je veux marquer les notifications comme lues.}
-  & Implémenter les endpoints de marquage individuel et en masse
-  & L'endpoint individuel accepte un notification\_id. L'endpoint en masse marque toutes les notifications non lues de l'utilisateur. Le compteur est recalculé après chaque opération.
-  & 1 \\
-  & Intégrer les actions de lecture dans l'interface de notifications
-  & Un clic sur une notification la marque comme lue (changement visuel immédiat). Un bouton « Tout marquer comme lu » est disponible en haut du dropdown. Le badge du compteur se met à jour en temps réel.
-  & 1 \\
+% ── US-47 ──
+En tant que collaborateur, je veux soumettre une preuve de complétion de formation.
+& Implémenter l'endpoint de soumission avec pièce jointe
+& L'endpoint accepte des pièces jointes (fichier ou lien) et met à jour le statut de l'inscription à « pending\_verification ». Les inscriptions au statut « enrolled », « pending\_verification » ou « rejected » peuvent soumettre (re-soumission autorisée).
+& 2 \\
+\cline{2-4}
+& Développer le dialogue de soumission avec upload de pièce jointe
+& Le dialogue affiche un champ d'upload avec drag-and-drop et sélection de fichier. Les formats acceptés (PDF, PNG, JPG) sont indiqués. Un aperçu du fichier est affiché avant soumission. Le bouton soumettre est désactivé sans fichier.
+& 3 \\
+\hline
 
-  % ── US-51 ──
-  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux des recommandations de compétences générées par IA.}
-  & Implémenter l'endpoint de recommandations IA (avec validation trigram anti-hallucination)
-  & L'endpoint analyse le profil (poste, formations, expériences, certifications) et retourne 5 à 12 compétences recommandées. Chaque recommandation inclut une justification. La validation trigram garantit que seules les compétences du référentiel sont proposées. Si le profil a moins de 2 sections renseignées, l'endpoint retourne une liste vide avec l'indicateur profile\_sufficient à false.
-  & 5 \\
-  & Développer l'onglet des recommandations dans l'interface des compétences
-  & L'onglet affiche les recommandations IA en cartes avec nom de compétence, justification et bouton « Ajouter au profil ». Un message invite à compléter le profil si les données sont insuffisantes. Un bouton « Régénérer » relance l'analyse.
-  & 3 \\
+% ── US-48 ──
+En tant que collaborateur, je veux annuler mon inscription à une formation.
+& Implémenter l'endpoint d'annulation d'inscription
+& L'endpoint supprime l'inscription si le statut est « enrolled », « pending\_verification » ou « rejected ». Seules les inscriptions approuvées ne peuvent pas être annulées.
+& 1 \\
+\cline{2-4}
+& Intégrer l'action d'annulation dans le tableau des inscriptions
+& Un bouton « Annuler » est visible sur les inscriptions non approuvées. Un dialogue de confirmation précède la suppression. L'inscription disparaît de la liste après annulation.
+& 1 \\
+\hline
 
-  % ── US-52 ──
-  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux des recommandations de formations lors de la consultation d'un rôle.}
-  & Implémenter l'endpoint de recommandations de formations par écart de compétences
-  & L'endpoint accepte un role\_id et retourne jusqu'à 3 formations correspondant aux compétences manquantes du collaborateur pour ce rôle. Les formations sont triées par pertinence (nombre de compétences couvertes).
-  & 3 \\
-  & Intégrer l'affichage des recommandations dans la page de détail du projet
-  & Une section « Formations recommandées » apparaît sous chaque rôle si des gaps existent. Les cartes de formation affichent le titre, le type et les compétences couvertes. Un lien « S'inscrire » redirige vers le catalogue.
-  & 2 \\
+% ── US-49 ──
+En tant qu'utilisateur, je veux recevoir des notifications en temps réel pour les événements de la plateforme.
+& Implémenter les endpoints REST des notifications et le canal WebSocket
+& Les endpoints REST gèrent le listing paginé et le marquage. Le canal WebSocket pousse les notifications en temps réel. La reconnexion automatique est gérée côté client (backoff exponentiel).
+& 5 \\
+\cline{2-4}
+& Développer le composant de notifications (dropdown, badge, connexion WebSocket)
+& L'icône cloche affiche un badge avec le compteur de non lues. Le dropdown liste les notifications récentes groupées par date. La connexion WebSocket met à jour le compteur et affiche un toast pour les nouvelles notifications.
+& 3 \\
+\hline
 
-  % ── US-53 ──
-  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux parcourir et gérer le vivier de talents.}
-  & Implémenter l'endpoint du vivier de talents avec filtres et tri avancés
-  & L'endpoint retourne les collaborateurs avec filtres (département, poste, recherche textuelle). Le tri est disponible par nom, e-mail et date de création. La pagination est obligatoire.
-  & 2 \\
-  & Développer l'interface du vivier de talents avec tableau filtrable et accès au profil
-  & Le tableau affiche les collaborateurs avec colonnes~: collaborateur (avatar + nom + e-mail), poste, département, mobilité, nombre de compétences, statut d'intégration (is\_onboarded). Les filtres sont en en-tête (dropdowns + recherche). Les actions incluent « Voir profil » et « Vérifier compétences ».
-  & 3 \\
+% ── US-50 ──
+En tant qu'utilisateur, je veux marquer les notifications comme lues.
+& Implémenter les endpoints de marquage individuel et en masse
+& L'endpoint individuel accepte un notification\_id. L'endpoint en masse marque toutes les notifications non lues de l'utilisateur. Le compteur est recalculé après chaque opération.
+& 1 \\
+\cline{2-4}
+& Intégrer les actions de lecture dans l'interface de notifications
+& Un clic sur une notification la marque comme lue (changement visuel immédiat). Un bouton « Tout marquer comme lu » est disponible en haut du dropdown. Le badge du compteur se met à jour en temps réel.
+& 1 \\
+\hline
 
-\end{longtblr}
+% ── US-51 ──
+En tant que collaborateur, je veux des recommandations de compétences générées par IA.
+& Implémenter l'endpoint de recommandations IA (avec validation trigram anti-hallucination)
+& L'endpoint analyse le profil (poste, formations, expériences, certifications) et retourne 5 à 12 compétences recommandées. Chaque recommandation inclut une justification. La validation trigram garantit que seules les compétences du référentiel sont proposées.
+& 5 \\
+\cline{2-4}
+& Développer l'onglet des recommandations dans l'interface des compétences
+& L'onglet affiche les recommandations IA en cartes avec nom de compétence, justification et bouton « Ajouter au profil ». Un message invite à compléter le profil si les données sont insuffisantes. Un bouton « Régénérer » relance l'analyse.
+& 3 \\
+\hline
+
+% ── US-52 ──
+En tant que collaborateur, je veux des recommandations de formations lors de la consultation d'un rôle.
+& Implémenter l'endpoint de recommandations de formations par écart de compétences
+& L'endpoint accepte un role\_id et retourne jusqu'à 3 formations correspondant aux compétences manquantes du collaborateur pour ce rôle. Les formations sont triées par pertinence (nombre de compétences couvertes).
+& 3 \\
+\cline{2-4}
+& Intégrer l'affichage des recommandations dans la page de détail du projet
+& Une section « Formations recommandées » apparaît sous chaque rôle si des gaps existent. Les cartes de formation affichent le titre, le type et les compétences couvertes. Un lien « S'inscrire » redirige vers le catalogue.
+& 2 \\
+\hline
+
+% ── US-53 ──
+En tant que Talent Manager, je veux parcourir et gérer le vivier de talents.
+& Implémenter l'endpoint du vivier de talents avec filtres et tri avancés
+& L'endpoint retourne les collaborateurs avec filtres (département, poste, recherche textuelle). Le tri est disponible par nom, e-mail et date de création. La pagination est obligatoire.
+& 2 \\
+\cline{2-4}
+& Développer l'interface du vivier de talents avec tableau filtrable et accès au profil
+& Le tableau affiche les collaborateurs avec colonnes~: collaborateur (avatar + nom + e-mail), poste, département, mobilité, nombre de compétences, statut d'intégration (is\_onboarded). Les filtres sont en en-tête (dropdowns + recherche). Les actions incluent « Voir profil » et « Vérifier compétences ».
+& 3 \\
+
+\end{longtable}
 
 % ────────────────────────────────────────────────────────────
 \section{Conception}
@@ -489,14 +523,16 @@ scénario nominal (succès) et un scénario d'erreur (rejet).
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{figures/captures-sprint5/test-sprint5-ai-recommendations.png}
+  {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
+  \fbox{\includegraphics[width=0.98\textwidth]{figures/captures-sprint5/test-sprint5-ai-recommendations.png}}}
   \caption{Test API — Recommandations IA de compétences réussies (200 OK, 20.6s)}
   \label{fig:test-s5-success}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{figures/captures-sprint5/test-sprint5-enrollment-duplicate.png}
+  {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
+  \fbox{\includegraphics[width=0.98\textwidth]{figures/captures-sprint5/test-sprint5-enrollment-duplicate.png}}}
   \caption{Test API — Inscription formation en doublon rejetée (409 Conflict)}
   \label{fig:test-s5-error}
 \end{figure}

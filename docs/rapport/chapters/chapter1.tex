@@ -477,7 +477,7 @@ Les données des collaborateurs et des projets doivent être protégées par des
 mécanismes robustes~:
 \begin{itemize}
   \item Authentification par OTP (passwordless) sécurisée par token JWT.
-  \item Hachage des OTP (Argon2) et signature des tokens JWT (HS256).
+  \item OTP à usage unique avec expiration courte et signature des tokens JWT (HS256).
   \item Chiffrement des données sensibles en transit (TLS).
   \item Gestion fine des rôles et permissions (RBAC).
   \item Audit logging de toutes les actions critiques.

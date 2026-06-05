@@ -74,20 +74,52 @@
 
 % ── Commande : page de titre de chapitre isolée ──────────────
 % Usage : \chaptertitlepage{Titre du chapitre}
-% Crée une page dédiée avec numéro, titre professionnel et mini-TOC locale.
+% Page d'ouverture de chapitre — style corporate premium.
 \newcommand{\chaptertitlepage}[1]{%
   \chapter{#1}%
   \thispagestyle{plain}%
-  \vspace*{\fill}%
-  \begin{center}%
-    {\color{orangeColor}\rule{0.6\linewidth}{1pt}}\\[18pt]%
-    {\fontsize{14}{17}\selectfont\color{darkGray}\textsc{Chapitre \thechapter}}\\[12pt]%
-    {\fontsize{18}{22}\selectfont\bfseries #1\par}%
-    \vspace{8pt}%
-    {\color{orangeColor}\rule{0.6\linewidth}{1pt}}%
-  \end{center}%
-  \vspace{24pt}%
-  \minitoc%
+  \vspace*{0.4cm}%
+  %
+  % ── Bandeau haut : barre orange verticale + numéro + titre ──
+  \noindent
+  \begin{tikzpicture}[remember picture, overlay=false]
+    % Barre verticale orange épaisse (accent gauche)
+    \fill[orangeColor] (0,0) rectangle (4pt,-3.2cm);
+    % Numéro du chapitre — massif, légèrement transparent
+    \node[
+      anchor=north west,
+      font=\fontsize{72}{72}\selectfont\bfseries,
+      text=orangeColor!20,
+      inner sep=0pt,
+    ] (bignum) at (0.5cm, 0cm) {\thechapter};
+    % Label "CHAPITRE N" superposé en petit
+    \node[
+      anchor=west,
+      font=\fontsize{10}{12}\selectfont\scshape,
+      text=darkGray,
+      inner sep=0pt,
+    ] at (0.5cm, -0.5cm) {Chapitre \thechapter};
+  \end{tikzpicture}%
+  %
+  % ── Titre du chapitre ──
+  \vspace{-0.8cm}%
+  \par\noindent\hspace{0.5cm}%
+  {\fontsize{18}{23}\selectfont\bfseries\color{darkGray}\raggedright #1\par}%
+  %
+  % ── Ligne décorative orange dégradée ──
+  \vspace{16pt}%
+  \noindent%
+  \begin{tikzpicture}
+    \shade[left color=orangeColor, right color=orangeColor!5]
+      (0,0) rectangle (\linewidth, 1.5pt);
+  \end{tikzpicture}%
+  %
+  % ── Sommaire local ──
+  \vspace{20pt}%
+  \noindent{\scshape\small\color{orangeColor}Sommaire du chapitre}%
+  \vspace{6pt}%
+  \par\noindent\color{darkGray}%
+  \localminitoc%
   \vspace*{\fill}%
   \clearpage%
 }
@@ -96,6 +128,10 @@
 \usepackage{tabularray}
 \UseTblrLibrary{booktabs}
 \usepackage{ragged2e}
+
+% ── Tableaux classiques (longtable + multirow) ───────────────
+\usepackage{array,longtable,multirow}
+\usepackage{needspace}
 
 % ── Tabularray : textes de continuation en français ──────────
 \DefTblrTemplate{contfoot-text}{default}{\textit{Suite page suivante}}
@@ -107,18 +143,21 @@
 \setlist[enumerate]{noitemsep, topsep=4pt}
 
 % ── Liens hypertextes ────────────────────────────────────────
-\usepackage[hidelinks, colorlinks=false]{hyperref}
+\usepackage[colorlinks=true, linkcolor=darkGray, urlcolor=orangeColor, citecolor=darkGray]{hyperref}
 
 % ── Table des matières ───────────────────────────────────────
-\usepackage{tocloft}
-\renewcommand{\cftchapfont}{\bfseries}
-\renewcommand{\cftsecfont}{}
+% (Style géré par etoc ci-dessous)
 
 % ── Mini tables des matières par chapitre ────────────────────
-\usepackage{minitoc}
-\setcounter{minitocdepth}{2}
-\mtcsetfont{minitoc}{section}{\small\rmfamily}
-\mtcsetfont{minitoc}{subsection}{\footnotesize\rmfamily}
+\usepackage{etoc}
+\etocsetlevel{section}{1}
+\etocsetlevel{subsection}{2}
+% Style local pour la minitoc des chapitres
+\newcommand{\localminitoc}{%
+  \etocsettocstyle{}{}%
+  \etocsettocdepth{1}% sections uniquement
+  \localtableofcontents%
+}
 
 % ── Code source ──────────────────────────────────────────────
 \usepackage{listings}
@@ -134,6 +173,31 @@
 % ── Diagrammes TikZ ─────────────────────────────────────────
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, positioning, shapes, calc, fit, backgrounds, shadows}
+
+% ── Bannière Sprint (commande réutilisable) ─────────────────
+\newcommand{\sprintbanner}[3]{%
+  % #1 = durée, #2 = story points, #3 = user stories
+  \begin{center}
+  \begin{tikzpicture}
+    \node[
+      rounded corners=6pt,
+      fill=sprintbg,
+      draw=orangeColor,
+      line width=0.8pt,
+      inner sep=12pt,
+      drop shadow={shadow xshift=0.5pt, shadow yshift=-0.5pt, opacity=0.15},
+    ] {%
+      \begin{tabular}{@{}c@{\hspace{20pt}}c@{\hspace{20pt}}c@{}}
+        {\small\textcolor{orangeColor}{$\vartriangleright$}}~\textbf{#1}
+        &
+        {\small\textcolor{orangeColor}{$\blacklozenge$}}~\textbf{#2 story points}
+        &
+        {\small\textcolor{orangeColor}{$\equiv$}}~\textbf{#3}
+      \end{tabular}%
+    };
+  \end{tikzpicture}
+  \end{center}
+}
 
 % ── Mathématiques ────────────────────────────────────────────
 \usepackage{amsmath}
@@ -203,9 +267,12 @@
 \addcontentsline{toc}{chapter}{Remerciements}
 ~
 
-\dominitoc
 \tableofcontents
+
+\clearpage
 \listoffigures
+
+\clearpage
 \listoftables
 
 % ── Corps du rapport ─────────────────────────────────────────
@@ -263,6 +330,42 @@ plusieurs domaines~: la conception d'architectures distribuées, l'intégration
 de modèles de langage dans des pipelines de production, la gestion d'état
 complexe côté client, et l'application rigoureuse de la méthodologie Scrum
 dans un contexte professionnel réel.
+
+\section*{Difficultés rencontrées}
+
+La réalisation de ce projet n'a pas été exempte de défis techniques~:
+
+\begin{itemize}
+  \item \textbf{Fiabilité du pipeline IA~:} l'extraction de CV par LLM s'est
+        avérée non déterministe~; les réponses du modèle variaient selon la
+        structure du document source. La mise en place d'une stratégie de
+        segmentation en chunks avec fusion et validation trigram a permis
+        de stabiliser la qualité des résultats.
+  \item \textbf{Gestion des cellules fusionnées en \LaTeX{}~:} les tableaux
+        de sprint backlog avec \texttt{multirow} et \texttt{longtable}
+        présentaient des débordements aux sauts de page, nécessitant une
+        refonte complète de la stratégie de mise en page.
+  \item \textbf{Synchronisation temps réel~:} l'implémentation du canal
+        WebSocket a exigé une gestion rigoureuse de la reconnexion
+        automatique et de l'authentification par première trame, avec un
+        mécanisme de backoff exponentiel pour éviter la surcharge serveur.
+  \item \textbf{Performance des requêtes complexes~:} certaines agrégations
+        du tableau de bord Talent Manager nécessitaient des jointures sur
+        cinq tables simultanées~; l'optimisation via \texttt{selectinload}
+        et la dénormalisation ciblée ont ramené les temps de réponse sous
+        les 200~ms.
+\end{itemize}
+
+\section*{Contribution personnelle}
+
+Ce projet a été réalisé en autonomie complète, de la conception
+architecturale à la mise en production. La contribution personnelle couvre~:
+la définition de l'architecture DDD du backend, le développement intégral
+du pipeline d'intelligence artificielle (extraction CV, recommandations,
+classement des candidatures), la conception du système de notifications
+temps réel par WebSocket, l'implémentation du frontend React avec gestion
+d'état Zustand et routage type-safe, ainsi que la rédaction de
+l'intégralité de la documentation technique et du présent rapport.
 
 \section*{Perspectives}
 
@@ -416,26 +519,14 @@ interne data-driven au sein du Groupe Orange.
 \addcontentsline{toc}{chapter}{Webographie}
 
 \begin{enumerate}[label={[W\arabic*]}]
-  \item Documentation officielle React — \url{https://react.dev}
-  \item Documentation officielle FastAPI — \url{https://fastapi.tiangolo.com}
-  \item Documentation officielle PostgreSQL — \url{https://www.postgresql.org/docs/}
-  \item Documentation officielle SQLAlchemy — \url{https://docs.sqlalchemy.org}
-  \item Documentation officielle Pydantic — \url{https://docs.pydantic.dev}
-  \item Documentation officielle TanStack — \url{https://tanstack.com}
-  \item Documentation officielle Tailwind CSS — \url{https://tailwindcss.com/docs}
-  \item Documentation officielle Vite — \url{https://vitejs.dev}
-  \item Documentation officielle TypeScript — \url{https://www.typescriptlang.org/docs/}
-  \item Documentation OpenRouter — \url{https://openrouter.ai/docs}
-  \item Documentation Docker — \url{https://docs.docker.com}
-  \item Documentation Bun — \url{https://bun.sh/docs}
-  \item Documentation Zustand — \url{https://zustand-demo.pmnd.rs/}
-  \item Documentation Zod — \url{https://zod.dev}
-  \item Documentation Pydantic AI — \url{https://ai.pydantic.dev}
-  \item Shadcn UI — \url{https://ui.shadcn.com}
-  \item Documentation Alembic (migrations) — \url{https://alembic.sqlalchemy.org}
-  \item Documentation Ruff (linter Python) — \url{https://docs.astral.sh/ruff/}
-  \item The Scrum Guide — \url{https://scrumguides.org}
-  \item GitHub — Plateforme de versionnement — \url{https://github.com}
+  \item Shadcn UI — Composants React accessibles — \url{https://ui.shadcn.com}
+  \item Documentation Alembic (migrations de schéma) — \url{https://alembic.sqlalchemy.org}
+  \item Documentation Ruff (linter \& formatter Python) — \url{https://docs.astral.sh/ruff/}
+  \item The Scrum Guide (version officielle en ligne) — \url{https://scrumguides.org}
+  \item GitHub — Plateforme de versionnement collaboratif — \url{https://github.com}
+  \item Stack Overflow — Résolution de problèmes techniques — \url{https://stackoverflow.com}
+  \item MDN Web Docs — Référence HTML/CSS/JS — \url{https://developer.mozilla.org}
+  \item Postman — Outil de test d'API REST — \url{https://www.postman.com}
 \end{enumerate}
 
 \end{document}

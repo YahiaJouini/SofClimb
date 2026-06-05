@@ -11,130 +11,143 @@ la gestion de la taxonomie hiérarchique (catégories/compétences) par le Talen
 Manager, le portefeuille de compétences du collaborateur, le système de demande
 et validation de compétences, et le tableau de bord d'aperçu collaborateur.
 
-\begin{table}[H]
-  \centering
-  \begin{tblr}{
-    colspec = {l X[l]},
-    hlines,
-    vlines,
-    rows = {m},
-    rowsep = 4pt,
-  }
-    \textbf{Durée} & 3 semaines \\
-    \textbf{Points de story} & 47 \\
-    \textbf{User Stories} & US-18 à US-27 \\
-  \end{tblr}
-\end{table}
+\sprintbanner{3 semaines}{47}{US-18 \`a US-27}
 
 % ────────────────────────────────────────────────────────────
 \section{Backlog du Sprint}
 % ────────────────────────────────────────────────────────────
 
-\begin{longtblr}[
-  caption = {Backlog détaillé du Sprint 3},
-  label = {tab:backlog-sprint3},
-]{
-  colspec = {Q[3.8cm,l,m] Q[3.8cm,l,m] X[l,m] Q[0.6cm,c,m]},
-  width = \textwidth,
-  rowhead = 1,
-  row{1} = {bg=headerbg, font=\bfseries},
-  hlines,
-  vlines,
-  rowsep = 3pt,
-}
-  User Story & Tâche & Critères d'acceptation & SP \\
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{4.5cm}|>{\raggedright\arraybackslash}p{7cm}|>{\centering\arraybackslash}p{0.8cm}|}
+\caption{Backlog détaillé du Sprint 3} \label{tab:backlog-sprint3} \\
+\hline
+\rowcolor{headerbg}
+\textbf{User Story} & \textbf{Tâche} & \textbf{Critères d'acceptation} & \textbf{SP} \\
+\hline
+\endfirsthead
 
-  % ── US-18 ──
-  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux créer et gérer les catégories de compétences selon une structure hiérarchique.}
-  & Implémenter les endpoints CRUD des catégories avec support parent-enfant
-  & Les endpoints permettent la création de catégories racines et de sous-catégories (parent\_id). L'arbre est retourné paginé avec recherche textuelle. La suppression en cascade supprime les enfants associés.
-  & 2 \\
-  & Développer l'interface de gestion des catégories avec affichage en grille
-  & L'interface affiche les catégories en grille avec indicateur de profondeur hiérarchique. Un formulaire permet la création/édition avec sélection du parent. La suppression affiche un dialogue de confirmation mentionnant les sous-catégories impactées.
-  & 3 \\
+\hline
+\rowcolor{headerbg}
+\textbf{User Story} & \textbf{Tâche} & \textbf{Critères d'acceptation} & \textbf{SP} \\
+\hline
+\endhead
 
-  % ── US-19 ──
-  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux créer, modifier et supprimer des compétences dans les catégories.}
-  & Implémenter les endpoints CRUD des compétences avec suppression en masse
-  & Les endpoints acceptent nom et category\_id. La liste est paginée avec filtres par catégorie et recherche textuelle. L'endpoint de suppression en masse accepte un tableau d'IDs.
-  & 2 \\
-  & Développer le tableau de compétences avec formulaire et sélection multiple
-  & Le tableau affiche les compétences avec pagination et recherche. La sélection multiple via checkboxes permet la suppression en masse. Le formulaire d'ajout/édition valide l'unicité du nom dans la catégorie.
-  & 3 \\
+\hline
+\multicolumn{4}{r}{\textit{Suite page suivante}} \\
+\endfoot
 
-  % ── US-20 ──
-  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux générer par IA un lot de compétences pour une catégorie donnée.}
-  & Implémenter l'endpoint de génération IA qui propose des compétences à partir du contexte de la catégorie
-  & L'endpoint accepte un category\_id et retourne une liste de suggestions IA. Les compétences déjà existantes dans la catégorie sont exclues des suggestions. Le timeout de l'appel IA est de 60 secondes.
-  & 3 \\
-  & Développer le dialogue de génération IA avec tableau de staging pour révision
-  & Le dialogue affiche un tableau intermédiaire des suggestions. Le Talent Manager peut modifier le nom, supprimer des lignes, ou tout valider. La confirmation déclenche l'ajout en masse des compétences retenues.
-  & 5 \\
+\hline
+\endlastfoot
 
-  % ── US-21 ──
-  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux parcourir le catalogue de compétences filtré par catégorie.}
-  & Implémenter l'endpoint de navigation des compétences avec filtre catégorie en cascade
-  & L'endpoint retourne les compétences filtrées par catégorie (incluant les sous-catégories). Les compétences déjà présentes dans le profil de l'utilisateur sont marquées ou exclues via un paramètre query.
-  & 1 \\
-  & Développer la grille de navigation avec barre latérale de catégories
-  & La barre latérale affiche les catégories en drill-down (navigation par pile avec bouton retour). La sélection d'une catégorie met à jour la grille de compétences. Les compétences déjà dans le profil sont visuellement distinguées.
-  & 2 \\
+% ── US-18 ──
+\multirow{2}{3.5cm}{En tant que Talent Manager, je veux créer et gérer les catégories de compétences selon une structure hiérarchique.}
+& Implémenter les endpoints CRUD des catégories avec support parent-enfant
+& Les endpoints permettent la création de catégories racines et de sous-catégories (parent\_id). L'arbre est retourné paginé avec recherche textuelle. La suppression en cascade supprime les enfants associés.
+& 2 \\
+\cline{2-4}
+& Développer l'interface de gestion des catégories avec affichage en grille
+& L'interface affiche les catégories en grille avec indicateur de profondeur hiérarchique. Un formulaire permet la création/édition avec sélection du parent. La suppression affiche un dialogue de confirmation mentionnant les sous-catégories impactées.
+& 3 \\
+\hline
 
-  % ── US-22 ──
-  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux ajouter des compétences à mon profil et définir mes niveaux de maîtrise.}
-  & Implémenter les endpoints d'ajout en lot et de mise à jour du niveau de maîtrise (échelle 1-5)
-  & L'endpoint d'ajout accepte un tableau de skill\_ids et les associe au profil. L'endpoint de mise à jour du niveau accepte une valeur entre 1 et 5. Les valeurs hors plage retournent une erreur 422.
-  & 2 \\
-  & Développer les composants de sélection de compétences et le tiroir de niveau de maîtrise
-  & La sélection multiple permet d'ajouter plusieurs compétences en une action. Un tiroir latéral permet de définir le niveau via une liste de boutons avec icônes distinctes (1-5). La modification du niveau est sauvegardée immédiatement.
-  & 3 \\
+% ── US-19 ──
+\multirow{2}{3.5cm}{En tant que Talent Manager, je veux créer, modifier et supprimer des compétences dans les catégories.}
+& Implémenter les endpoints CRUD des compétences avec suppression en masse
+& Les endpoints acceptent nom et category\_id. La liste est paginée avec filtres par catégorie et recherche textuelle. L'endpoint de suppression en masse accepte un tableau d'IDs.
+& 2 \\
+\cline{2-4}
+& Développer le tableau de compétences avec formulaire et sélection multiple
+& Le tableau affiche les compétences avec pagination et recherche. La sélection multiple via checkboxes permet la suppression en masse. Le formulaire d'ajout/édition valide l'unicité du nom dans la catégorie.
+& 3 \\
+\hline
 
-  % ── US-23 ──
-  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux retirer des compétences de mon profil.}
-  & Implémenter l'endpoint de suppression de compétences en lot
-  & L'endpoint accepte un tableau de skill\_ids à dissocier du profil. Si aucune des compétences spécifiées n'est trouvée dans le profil, une erreur 404 est retournée.
-  & 1 \\
-  & Intégrer la suppression dans l'interface existante
-  & Un bouton de suppression est accessible depuis chaque compétence du profil. La sélection multiple active un bouton « Retirer la sélection ». Un dialogue de confirmation affiche le nombre de compétences sélectionnées.
-  & 1 \\
+% ── US-20 ──
+\multirow{2}{3.5cm}{En tant que Talent Manager, je veux générer par IA un lot de compétences pour une catégorie donnée.}
+& Implémenter l'endpoint de génération IA qui propose des compétences à partir du contexte de la catégorie
+& L'endpoint accepte un category\_id et retourne une liste de suggestions IA. Les compétences déjà existantes dans la catégorie sont exclues des suggestions. Le timeout de l'appel IA est de 60 secondes.
+& 3 \\
+\cline{2-4}
+& Développer le dialogue de génération IA avec tableau de staging pour révision
+& Le dialogue affiche un tableau intermédiaire des suggestions. Le Talent Manager peut modifier le nom, supprimer des lignes, ou tout valider. La confirmation déclenche l'ajout en masse des compétences retenues.
+& 5 \\
+\hline
 
-  % ── US-24 ──
-  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux soumettre une demande d'ajout d'une compétence au référentiel.}
-  & Implémenter les endpoints de soumission et d'annulation de demande
-  & L'endpoint de soumission accepte uniquement un nom de compétence (skill\_name). L'annulation n'est possible que si le statut est « en attente ». Les doublons (même nom) sont rejetés avec erreur 400.
-  & 1 \\
-  & Développer l'onglet des demandes de compétences avec formulaire de soumission
-  & L'onglet « Mes demandes » affiche la liste avec statut (badge coloré). Le formulaire de soumission valide que le nom n'existe pas déjà dans le référentiel. Un bouton annuler est visible uniquement pour les demandes en attente.
-  & 2 \\
+% ── US-21 ──
+\multirow{2}{3.5cm}{En tant que collaborateur, je veux parcourir le catalogue de compétences filtré par catégorie.}
+& Implémenter l'endpoint de navigation des compétences avec filtre catégorie en cascade
+& L'endpoint retourne les compétences filtrées par catégorie (incluant les sous-catégories). Les compétences déjà présentes dans le profil de l'utilisateur sont marquées ou exclues via un paramètre query.
+& 1 \\
+\cline{2-4}
+& Développer la grille de navigation avec barre latérale de catégories
+& La barre latérale affiche les catégories en drill-down (navigation par pile avec bouton retour). La sélection d'une catégorie met à jour la grille de compétences. Les compétences déjà dans le profil sont visuellement distinguées.
+& 2 \\
+\hline
 
-  % ── US-25 ──
-  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux approuver ou rejeter les demandes de compétences des collaborateurs.}
-  & Implémenter les endpoints d'approbation individuelle et de refus en masse
-  & L'approbation est individuelle (le TM assigne une catégorie et confirme le nom) et crée la compétence dans le référentiel. Le refus en masse accepte un tableau d'IDs. L'approbation vérifie l'absence de doublon avant création.
-  & 2 \\
-  & Développer l'interface de file de demandes avec dialogue d'approbation
-  & La file affiche les demandes en attente avec nom du demandeur et date. La sélection multiple permet le refus en masse. L'approbation individuelle ouvre un dialogue de confirmation.
-  & 1 \\
+% ── US-22 ──
+\multirow{2}{3.5cm}{En tant que collaborateur, je veux ajouter des compétences à mon profil et définir mes niveaux de maîtrise.}
+& Implémenter les endpoints d'ajout en lot et de mise à jour du niveau de maîtrise (échelle 1-5)
+& L'endpoint d'ajout accepte un tableau de skill\_ids et les associe au profil. L'endpoint de mise à jour du niveau accepte une valeur entre 1 et 5. Les valeurs hors plage retournent une erreur 422.
+& 2 \\
+\cline{2-4}
+& Développer les composants de sélection de compétences et le tiroir de niveau de maîtrise
+& La sélection multiple permet d'ajouter plusieurs compétences en une action. Un tiroir latéral permet de définir le niveau via une liste de boutons avec icônes distinctes (1-5). La modification du niveau est sauvegardée immédiatement.
+& 3 \\
+\hline
 
-  % ── US-26 ──
-  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que Talent Manager, je veux vérifier ou invalider une compétence d'un collaborateur.}
-  & Implémenter l'endpoint de basculement de l'état de vérification d'une compétence
-  & L'endpoint bascule le champ is\_verified (simple toggle booléen). Seul le Talent Manager peut appeler cet endpoint (vérification du rôle).
-  & 2 \\
-  & Développer le dialogue de vérification des compétences dans la liste des collaborateurs
-  & Le dialogue affiche les compétences du collaborateur avec un toggle vérification pour chacune. Un badge « Vérifié » apparaît sur les compétences validées. Le changement est reflété en temps réel.
-  & 3 \\
+% ── US-23 ──
+\multirow{2}{3.5cm}{En tant que collaborateur, je veux retirer des compétences de mon profil.}
+& Implémenter l'endpoint de suppression de compétences en lot
+& L'endpoint accepte un tableau de skill\_ids à dissocier du profil. Si aucune des compétences spécifiées n'est trouvée dans le profil, une erreur 404 est retournée.
+& 1 \\
+\cline{2-4}
+& Intégrer la suppression dans l'interface existante
+& Un bouton de suppression est accessible depuis chaque compétence du profil. La sélection multiple active un bouton « Retirer la sélection ». Un dialogue de confirmation affiche le nombre de compétences sélectionnées.
+& 1 \\
+\hline
 
-  % ── US-27 ──
-  \SetCell[r=2]{m} \parbox[c]{3.5cm}{\raggedright En tant que collaborateur, je veux un tableau de bord affichant mon résumé de compétences, la complétion de mon profil et mes candidatures.}
-  & Implémenter l'endpoint d'overview collaborateur (agrégation des statistiques)
-  & L'endpoint retourne~: pourcentage de complétion du profil, compétences regroupées par niveau de maîtrise, statut des candidatures actives, projet affecté, et nombre de formations recommandées.
-  & 3 \\
-  & Développer les composants du tableau de bord (complétion, résumé compétences, candidatures, affectation)
-  & Le tableau de bord affiche une jauge de complétion du profil, un résumé des compétences par niveau de maîtrise, un résumé des candidatures avec statuts, et la carte du projet actif.
-  & 5 \\
+% ── US-24 ──
+\multirow{2}{3.5cm}{En tant que collaborateur, je veux soumettre une demande d'ajout d'une compétence au référentiel.}
+& Implémenter les endpoints de soumission et d'annulation de demande
+& L'endpoint de soumission accepte uniquement un nom de compétence (skill\_name). L'annulation n'est possible que si le statut est « en attente ». Les doublons (même nom) sont rejetés avec erreur 400.
+& 1 \\
+\cline{2-4}
+& Développer l'onglet des demandes de compétences avec formulaire de soumission
+& L'onglet « Mes demandes » affiche la liste avec statut (badge coloré). Le formulaire de soumission valide que le nom n'existe pas déjà dans le référentiel. Un bouton annuler est visible uniquement pour les demandes en attente.
+& 2 \\
+\hline
 
-\end{longtblr}
+% ── US-25 ──
+\multirow{2}{3.5cm}{En tant que Talent Manager, je veux approuver ou rejeter les demandes de compétences des collaborateurs.}
+& Implémenter les endpoints d'approbation individuelle et de refus en masse
+& L'approbation est individuelle (le TM assigne une catégorie et confirme le nom) et crée la compétence dans le référentiel. Le refus en masse accepte un tableau d'IDs. L'approbation vérifie l'absence de doublon avant création.
+& 2 \\
+\cline{2-4}
+& Développer l'interface de file de demandes avec dialogue d'approbation
+& La file affiche les demandes en attente avec nom du demandeur et date. La sélection multiple permet le refus en masse. L'approbation individuelle ouvre un dialogue de confirmation.
+& 1 \\
+\hline
+
+% ── US-26 ──
+En tant que Talent Manager, je veux vérifier ou invalider une compétence d'un collaborateur.
+& Implémenter l'endpoint de basculement de l'état de vérification d'une compétence
+& L'endpoint bascule le champ is\_verified (simple toggle booléen). Seul le Talent Manager peut appeler cet endpoint (vérification du rôle).
+& 2 \\
+\cline{2-4}
+& Développer le dialogue de vérification des compétences dans la liste des collaborateurs
+& Le dialogue affiche les compétences du collaborateur avec un toggle vérification pour chacune. Un badge « Vérifié » apparaît sur les compétences validées. Le changement est reflété en temps réel.
+& 3 \\
+\hline
+
+% ── US-27 ──
+En tant que collaborateur, je veux un tableau de bord affichant mon résumé de compétences, la complétion de mon profil et mes candidatures.
+& Implémenter l'endpoint d'overview collaborateur (agrégation des statistiques)
+& L'endpoint retourne~: pourcentage de complétion du profil, compétences regroupées par niveau de maîtrise, statut des candidatures actives, projet affecté, et nombre de formations recommandées.
+& 3 \\
+\cline{2-4}
+& Développer les composants du tableau de bord (complétion, résumé compétences, candidatures, affectation)
+& Le tableau de bord affiche une jauge de complétion du profil, un résumé des compétences par niveau de maîtrise, un résumé des candidatures avec statuts, et la carte du projet actif.
+& 5 \\
+
+\end{longtable}
 
 % ────────────────────────────────────────────────────────────
 \section{Conception}
@@ -357,14 +370,16 @@ scénario nominal (succès) et un scénario d'erreur (rejet).
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{figures/captures-sprint3/test-sprint3-ai-generate.png}
+  {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
+  \fbox{\includegraphics[width=0.98\textwidth]{figures/captures-sprint3/test-sprint3-ai-generate.png}}}
   \caption{Test API — Génération IA de compétences réussie (200 OK, 17.9s)}
   \label{fig:test-s3-success}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{figures/captures-sprint3/test-sprint3-skill-duplicate.png}
+  {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
+  \fbox{\includegraphics[width=0.98\textwidth]{figures/captures-sprint3/test-sprint3-skill-duplicate.png}}}
   \caption{Test API — Ajout de compétence en doublon rejeté (400 Bad Request)}
   \label{fig:test-s3-error}
 \end{figure}
