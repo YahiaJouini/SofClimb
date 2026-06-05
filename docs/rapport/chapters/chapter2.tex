@@ -246,13 +246,17 @@ analysées selon les critères fonctionnels requis par Sofrecom Tunisie.
   \caption{Comparaison des solutions existantes avec les besoins identifiés}
   \label{tab:comparatif-solutions}
   \small
-  \begin{tabularx}{\textwidth}{X c c c c c}
-    \toprule
-    \rowcolor{headerbg}
-    \textbf{Critère} & \rotatebox{60}{\textbf{LinkedIn}} &
+  \begin{tblr}{
+    colspec = {X[l] c c c c c},
+    row{1} = {bg=headerbg, font=\bfseries},
+    hlines,
+    vlines,
+    rows = {m},
+    rowsep = 4pt,
+  }
+    Critère & \rotatebox{60}{\textbf{LinkedIn}} &
     \rotatebox{60}{\textbf{Workday}} & \rotatebox{60}{\textbf{SAP SF}} &
     \rotatebox{60}{\textbf{Greenhouse}} & \rotatebox{60}{\textbf{SofClimb}} \\
-    \midrule
     Référentiel de compétences personnalisable & $\times$ &
     $\sim$ & $\sim$ & $\times$ & $\checkmark$ \\
     Extraction de CV par IA & $\times$ &
@@ -271,8 +275,7 @@ analysées selon les critères fonctionnels requis par Sofrecom Tunisie.
     $\times$ & $\times$ & $\sim$ & $\checkmark$ \\
     Déploiement rapide ($<$ 4 mois) & $\checkmark$ &
     $\times$ & $\times$ & $\checkmark$ & $\checkmark$ \\
-    \bottomrule
-  \end{tabularx}
+  \end{tblr}
   \\[4pt]
   \small $\checkmark$~: supporté \quad
   $\sim$~: partiellement supporté \quad
@@ -460,27 +463,28 @@ stricte des responsabilités~:
   \centering
   \caption{Rôles et responsabilités dans SofClimb}
   \label{tab:roles}
-  \begin{tabularx}{\textwidth}{l l X}
-    \toprule
-    \rowcolor{headerbg}
-    \textbf{Rôle} & \textbf{Intitulé} & \textbf{Responsabilités principales} \\
-    \midrule
+  \begin{tblr}{
+    colspec = {l l X[l]},
+    row{1} = {bg=headerbg, font=\bfseries},
+    hlines,
+    vlines,
+    rows = {m},
+    rowsep = 6pt,
+  }
+    Rôle & Intitulé & Responsabilités principales \\
     \texttt{COLLABORATOR} & Collaborateur &
       Gère son profil et ses compétences~; consulte le marketplace~;
       postule aux rôles projets~; s'inscrit aux formations~;
       reçoit les recommandations IA \\
-    \addlinespace
     \texttt{TALENT\_MANAGER} & Talent Manager &
       Administre le référentiel de compétences (catégories, skills)~;
       crée et gère les projets~; pilote le cycle de staffing~;
       valide les formations~; utilise l'IA pour le scoring \\
-    \addlinespace
     \texttt{ADMIN} & Administrateur &
       Provisionne les utilisateurs (manuel ou CSV)~; gère les
       départements et les postes~; attribue les rôles~;
       maintient l'intégrité du système \\
-    \bottomrule
-  \end{tabularx}
+  \end{tblr}
 \end{table}
 
 \textbf{Contrainte métier fondamentale~:} un collaborateur est strictement lié

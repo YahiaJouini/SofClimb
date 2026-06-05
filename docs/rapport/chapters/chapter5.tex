@@ -15,140 +15,119 @@ profil assistée par IA via un nouveau CV.
 
 \begin{table}[H]
   \centering
-  \begin{tabular}{ll}
-    \toprule
+  \begin{tblr}{
+    colspec = {l X[l]},
+    hlines,
+    vlines,
+    rows = {m},
+    rowsep = 4pt,
+  }
     \textbf{Durée} & 3 semaines \\
     \textbf{Points de story} & 37 \\
     \textbf{User Stories} & US-09 à US-17 \\
-    \bottomrule
-  \end{tabular}
+  \end{tblr}
 \end{table}
 
 % ────────────────────────────────────────────────────────────
 \section{Backlog du Sprint}
 % ────────────────────────────────────────────────────────────
 
-\setlength{\arrayrulewidth}{1pt}
-\begin{xltabular}{\textwidth}{|m{4cm}|m{4.2cm}|X|m{0.6cm}|}
-  \caption{Backlog détaillé du Sprint 2} \label{tab:backlog-sprint2} \\
-  \hline
-  \rowcolor{headerbg}
-  \textbf{User Story} & \textbf{Tâche} & \textbf{Critères d'acceptation} & \textbf{SP} \\
-  \hline
-  \endfirsthead
-  \hline
-  \rowcolor{headerbg}
-  \textbf{User Story} & \textbf{Tâche} & \textbf{Critères d'acceptation} & \textbf{SP} \\
-  \hline
-  \endhead
-  \hline
-  \multicolumn{4}{|r|}{\textit{Suite page suivante}} \\
-  \hline
-  \endfoot
-  \hline
-  \endlastfoot
+\begin{longtblr}[
+  caption = {Backlog détaillé du Sprint 2},
+  label = {tab:backlog-sprint2},
+]{
+  colspec = {Q[3.8cm,l,m] Q[3.8cm,l,m] X[l,m] Q[0.6cm,c,m]},
+  width = \textwidth,
+  rowhead = 1,
+  row{1} = {bg=headerbg, font=\bfseries},
+  hlines,
+  vlines,
+  rowsep = 3pt,
+}
+  User Story & Tâche & Critères d'acceptation & SP \\
 
   % ── US-09 ──
-  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux modifier ma biographie et mon statut de mobilité.}}
+  \SetCell[r=2]{} En tant que collaborateur, je veux modifier ma biographie et mon statut de mobilité.
   & Implémenter l'endpoint de mise à jour du profil (bio, statut de mobilité)
   & L'endpoint PATCH accepte les champs bio (texte libre) et mobility\_status (enum). Les champs non fournis ne sont pas modifiés. La réponse retourne le profil mis à jour.
   & 1 \\
-  \cline{2-4}
   & Développer le dialogue d'édition « À propos »
   & Le dialogue affiche un champ texte pour la biographie et un sélecteur pour le statut de mobilité. Les modifications sont sauvegardées et reflétées immédiatement dans la carte du profil.
   & 2 \\
-  \hline
 
   % ── US-10 ──
-  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux gérer mes informations de contact.}}
+  \SetCell[r=2]{} En tant que collaborateur, je veux gérer mes informations de contact.
   & Implémenter l'endpoint de mise à jour des contacts (téléphone, LinkedIn, GitHub)
   & L'endpoint accepte les champs téléphone, LinkedIn et GitHub en texte libre (\texttt{str | None}). Les champs non fournis ne sont pas modifiés. Aucune validation de format spécifique n'est appliquée côté serveur.
   & 1 \\
-  \cline{2-4}
   & Développer le dialogue d'édition des contacts
   & Le dialogue affiche les trois champs avec validation en temps réel. Les URLs sont vérifiées côté client avant soumission. Un retour visuel confirme la sauvegarde.
   & 1 \\
-  \hline
 
   % ── US-11 ──
-  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux ajouter, modifier et supprimer mes entrées de formation académique.}}
+  \SetCell[r=2]{} En tant que collaborateur, je veux ajouter, modifier et supprimer mes entrées de formation académique.
   & Implémenter les endpoints CRUD pour les formations académiques
   & Les endpoints permettent la création (diplôme, établissement, dates), la modification et la suppression. Les entrées sont retournées triées par date de fin décroissante.
   & 1 \\
-  \cline{2-4}
   & Développer le composant de liste et le dialogue de formulaire des formations
   & La liste affiche les formations triées par date. Chaque entrée dispose de boutons modifier/supprimer. Le dialogue de formulaire valide les champs obligatoires et la cohérence des dates.
   & 2 \\
-  \hline
 
   % ── US-12 ──
-  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux ajouter, modifier et supprimer mes expériences professionnelles.}}
+  \SetCell[r=2]{} En tant que collaborateur, je veux ajouter, modifier et supprimer mes expériences professionnelles.
   & Implémenter les endpoints CRUD pour les expériences professionnelles
   & Les endpoints acceptent poste, entreprise, description et dates. La date de fin est optionnelle (expérience en cours). La validation rejette une date de fin antérieure à la date de début.
   & 1 \\
-  \cline{2-4}
   & Développer le composant de liste et le dialogue de formulaire des expériences
   & La liste affiche les expériences avec un badge « En cours » si pas de date de fin. Le dialogue permet de cocher « Poste actuel » pour masquer la date de fin.
   & 2 \\
-  \hline
 
   % ── US-13 ──
-  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux ajouter, modifier et supprimer mes certifications.}}
+  \SetCell[r=2]{} En tant que collaborateur, je veux ajouter, modifier et supprimer mes certifications.
   & Implémenter les endpoints CRUD pour les certifications
   & Les endpoints acceptent titre, organisme émetteur, date d'obtention et date d'expiration optionnelle. La validation vérifie la cohérence des dates.
   & 1 \\
-  \cline{2-4}
   & Développer le composant de liste et le dialogue de formulaire des certifications
   & La liste affiche les certifications avec indicateur visuel d'expiration. Le dialogue valide les champs obligatoires et affiche un avertissement si la certification est expirée.
   & 2 \\
-  \hline
 
   % ── US-14 ──
-  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux ajouter, modifier et supprimer mon historique de formations suivies.}}
+  \SetCell[r=2]{} En tant que collaborateur, je veux ajouter, modifier et supprimer mon historique de formations suivies.
   & Implémenter les endpoints CRUD pour les formations personnelles
   & Les endpoints acceptent titre, organisme et dates. Les entrées sont retournées triées par date décroissante. La suppression est immédiate sans cascade.
   & 1 \\
-  \cline{2-4}
   & Développer le composant de liste et le dialogue de formulaire des formations personnelles
   & La liste affiche les formations personnelles avec actions modifier/supprimer. Le dialogue de formulaire valide les champs obligatoires (titre, organisme, date).
   & 2 \\
-  \hline
 
   % ── US-15 ──
-  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux télécharger et supprimer mon document CV.}}
+  \SetCell[r=2]{} En tant que collaborateur, je veux télécharger et supprimer mon document CV.
   & Implémenter les endpoints de téléchargement et suppression du CV (PDF uniquement)
   & L'endpoint d'upload accepte uniquement les fichiers PDF (validation MIME type). Le fichier précédent est automatiquement remplacé. L'endpoint de suppression retire le fichier et met à jour le champ cv\_url à null.
   & 1 \\
-  \cline{2-4}
   & Développer la carte CV avec téléchargement et suppression
   & La carte affiche le nom du fichier CV actuel avec un lien de téléchargement. Un bouton permet de remplacer le CV (sélection fichier). Un bouton supprimer avec confirmation retire le document.
   & 1 \\
-  \hline
 
   % ── US-16 ──
-  \multirow{2}{*}{\parbox{4cm}{En tant que collaborateur, je veux mettre à jour mon profil via un nouveau CV avec sélection de sections et révision IA.}}
+  \SetCell[r=2]{} En tant que collaborateur, je veux mettre à jour mon profil via un nouveau CV avec sélection de sections et révision IA.
   & Implémenter le parsing CV avec paramètre de sections sélectives
   & L'endpoint accepte un PDF et un paramètre de sections à extraire. Le pipeline IA n'extrait que les sections demandées. Les compétences sont mappées au référentiel canonique. Les données existantes ne sont pas écrasées sans appel explicite de mise à jour.
   & 5 \\
-  \cline{2-4}
   & Développer l'assistant de mise à jour multi-étapes (sélection de sections, upload, informations de base, révision, cartographie des compétences, finalisation)
   & L'assistant affiche six étapes~: sélection des sections à mettre à jour, upload du PDF, révision des informations de base, révision des données extraites, cartographie des compétences vers le référentiel, et finalisation avec récapitulatif. L'utilisateur peut revenir en arrière à chaque étape.
   & 8 \\
-  \hline
 
   % ── US-17 ──
-  \multirow{2}{*}{\parbox{4cm}{En tant que Talent Manager ou collaborateur, je veux consulter la page de profil public d'un collaborateur.}}
+  \SetCell[r=2]{} En tant que Talent Manager ou collaborateur, je veux consulter la page de profil public d'un collaborateur.
   & Implémenter les endpoints de récupération du profil public (complet et allégé)
   & L'endpoint complet retourne toutes les sections (infos, compétences, formations, expériences, certifications). L'endpoint allégé (tiny) retourne uniquement nom, poste, département et avatar pour les aperçus en liste.
   & 2 \\
-  \cline{2-4}
   & Développer la page de profil public et le dialogue d'aperçu rapide
   & La page affiche le profil complet avec toutes les sections organisées en cartes. Le dialogue d'aperçu rapide affiche un résumé compact (photo, nom, poste, nombre de compétences) depuis les listes.
   & 3 \\
-  \hline
 
-\end{xltabular}
-\setlength{\arrayrulewidth}{0.5pt}
+\end{longtblr}
 
 % ────────────────────────────────────────────────────────────
 \section{Conception}
@@ -332,11 +311,15 @@ référentiel technique canonique.
   \caption{Scénarios de test — Sprint 2}
   \label{tab:tests-sprint2}
   \small
-  \begin{tabularx}{\textwidth}{c X X c}
-    \toprule
-    \rowcolor{headerbg}
-    \textbf{\#} & \textbf{Scénario} & \textbf{Résultat attendu} & \textbf{Statut} \\
-    \midrule
+  \begin{tblr}{
+    colspec = {c X[l] X[l] c},
+    row{1} = {bg=headerbg, font=\bfseries},
+    hlines,
+    vlines,
+    rows = {m},
+    rowsep = 4pt,
+  }
+    \# & Scénario & Résultat attendu & Statut \\
     T1 & Modification de la biographie & Bio mise à jour, réponse 200 &
          $\checkmark$ \\
     T2 & Ajout d'une expérience professionnelle & Entrée créée avec tous les champs &
@@ -357,8 +340,7 @@ référentiel technique canonique.
          $\checkmark$ \\
     T10 & Profil public inexistant & Erreur 404 &
          $\checkmark$ \\
-    \bottomrule
-  \end{tabularx}
+  \end{tblr}
 \end{table}
 
 \subsection{Validation API (Postman)}
@@ -388,29 +370,30 @@ scénario nominal (succès) et un scénario d'erreur (rejet).
   \centering
   \caption{Rétrospective — Sprint 2}
   \label{tab:retro-sprint2}
-  \begin{tabularx}{\textwidth}{l X}
-    \toprule
-    \rowcolor{headerbg}
-    \textbf{Catégorie} & \textbf{Observations} \\
-    \midrule
+  \begin{tblr}{
+    colspec = {l X[l]},
+    row{1} = {bg=headerbg, font=\bfseries},
+    hlines,
+    vlines,
+    rows = {m},
+    rowsep = 6pt,
+  }
+    Catégorie & Observations \\
     \textbf{Ce qui a bien fonctionné} &
       L'architecture modulaire du profil (sections isolées) a permis un
       développement parallèle efficace~; le pipeline IA produit des résultats
       exploitables dès la première itération~; la stratégie d'extraction
       duale (pdfplumber + PyMuPDF) couvre la majorité des formats de CV. \\
-    \addlinespace
     \textbf{Difficultés rencontrées} &
       L'ingénierie des prompts LLM a nécessité de nombreuses itérations pour
       obtenir des réponses JSON cohérentes~; la gestion de la concurrence
       (sémaphore) a dû être ajustée pour éviter les rate limits de l'API OpenRouter~;
       la déduplication des compétences extraites est un problème non trivial. \\
-    \addlinespace
     \textbf{Améliorations} &
       Ajouter un filtre de pollution plus exhaustif pour les soft skills~;
       implémenter un cache des mappings de compétences fréquents~;
       optimiser le chunking pour les CV de grande taille. \\
-    \bottomrule
-  \end{tabularx}
+  \end{tblr}
 \end{table}
 
 % ────────────────────────────────────────────────────────────

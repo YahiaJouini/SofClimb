@@ -14,133 +14,113 @@ utilisateurs, départements et postes.
 
 \begin{table}[H]
   \centering
-  \begin{tabular}{ll}
-    \toprule
+  \begin{tblr}{
+    colspec = {l X[l]},
+    hlines,
+    vlines,
+    rows = {m},
+    rowsep = 4pt,
+  }
     \textbf{Durée} & 3 semaines \\
     \textbf{Points de story} & 38 \\
     \textbf{User Stories} & US-01 à US-08 \\
-    \bottomrule
-  \end{tabular}
+  \end{tblr}
 \end{table}
 
 % ────────────────────────────────────────────────────────────
 \section{Backlog du Sprint}
 % ────────────────────────────────────────────────────────────
 
-\setlength{\arrayrulewidth}{1pt}
-\begin{xltabular}{\textwidth}{|m{4cm}|m{4.2cm}|X|m{0.6cm}|}
-  \caption{Backlog détaillé du Sprint 1} \label{tab:backlog-sprint1} \\
-  \hline
-  \rowcolor{headerbg}
-  \textbf{User Story} & \textbf{Tâche} & \textbf{Critères d'acceptation} & \textbf{SP} \\
-  \hline
-  \endfirsthead
-  \hline
-  \rowcolor{headerbg}
-  \textbf{User Story} & \textbf{Tâche} & \textbf{Critères d'acceptation} & \textbf{SP} \\
-  \hline
-  \endhead
-  \hline
-  \multicolumn{4}{|r|}{\textit{Suite page suivante}} \\
-  \hline
-  \endfoot
-  \hline
-  \endlastfoot
+\begin{longtblr}[
+  caption = {Backlog détaillé du Sprint 1},
+  label = {tab:backlog-sprint1},
+]{
+  colspec = {Q[3.8cm,l,m] Q[3.8cm,l,m] X[l,m] Q[0.6cm,c,m]},
+  width = \textwidth,
+  rowhead = 1,
+  row{1} = {bg=headerbg, font=\bfseries},
+  hlines,
+  vlines,
+  rowsep = 3pt,
+}
+  User Story & Tâche & Critères d'acceptation & SP \\
 
   % ── US-01 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant qu'utilisateur, je veux recevoir un code OTP par e-mail pour me connecter de manière sécurisée.}}
+  \SetCell[r=2]{} En tant qu'utilisateur, je veux recevoir un code OTP par e-mail pour me connecter de manière sécurisée.
   & Implémenter l'endpoint de demande d'OTP avec envoi d'e-mail
   & L'endpoint génère un code OTP à 6 chiffres, le persiste avec une durée d'expiration définie, et déclenche l'envoi d'un e-mail. Si l'adresse n'existe pas dans le système, une erreur 404 est retournée.
   & 2 \\
-  \cline{2-4}
   & Développer le formulaire de connexion (saisie e-mail)
   & Le formulaire valide le format de l'adresse e-mail côté client. Un message de confirmation générique s'affiche après soumission sans révéler si l'adresse existe dans le système.
   & 1 \\
-  \hline
 
   % ── US-02 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant qu'utilisateur, je veux vérifier mon OTP et recevoir un token d'accès pour utiliser la plateforme.}}
+  \SetCell[r=2]{} En tant qu'utilisateur, je veux vérifier mon OTP et recevoir un token d'accès pour utiliser la plateforme.
   & Implémenter l'endpoint de vérification OTP avec génération JWT
   & Si le code est valide et non expiré, un access token JWT et un refresh token (cookie httpOnly) sont délivrés. Si le code est invalide ou expiré, une erreur 401 est retournée avec un message explicite.
   & 2 \\
-  \cline{2-4}
   & Développer l'interface de vérification du code OTP
   & L'interface affiche un champ de saisie à 6 chiffres. En cas de succès, l'utilisateur est redirigé vers le tableau de bord. En cas d'erreur, le message s'affiche sous le champ sans recharger la page.
   & 1 \\
-  \hline
 
   % ── US-03 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant qu'utilisateur, je veux que ma session soit rafraîchie automatiquement pour ne pas être déconnecté.}}
+  \SetCell[r=2]{} En tant qu'utilisateur, je veux que ma session soit rafraîchie automatiquement pour ne pas être déconnecté.
   & Implémenter l'endpoint de rafraîchissement du token via cookie httpOnly
   & L'endpoint lit le refresh token depuis le cookie httpOnly, vérifie sa validité et retourne un nouvel access token. Si le refresh token est expiré ou invalide, une erreur 401 est retournée.
   & 1 \\
-  \cline{2-4}
   & Configurer l'intercepteur frontend pour le renouvellement automatique
   & L'intercepteur Axios détecte les réponses 401, appelle automatiquement l'endpoint de rafraîchissement et rejoue la requête initiale. Si le rafraîchissement échoue, l'utilisateur est redirigé vers la page de connexion.
   & 1 \\
-  \hline
 
   % ── US-04 ──
   En tant qu'utilisateur, je veux me déconnecter pour mettre fin à ma session.
   & Implémenter l'endpoint de déconnexion avec suppression du cookie
   & Le bouton de déconnexion dans le menu utilisateur appelle l'endpoint qui supprime le cookie httpOnly contenant le refresh token. L'utilisateur est redirigé vers la page de connexion.
   & 1 \\
-  \hline
 
   % ── US-05 ──
-  \multirow{3}{*}{\parbox{4.5cm}{En tant que nouveau collaborateur, je veux compléter un assistant d'onboarding pour initialiser mon profil.}}
+  \SetCell[r=3]{} En tant que nouveau collaborateur, je veux compléter un assistant d'onboarding pour initialiser mon profil.
   & Implémenter l'endpoint d'onboarding atomique (profil complet en une requête)
   & L'endpoint reçoit l'ensemble des données du profil (infos de base, compétences, formations, expériences) et crée le profil complet en une seule transaction. En cas d'erreur de validation, aucune donnée n'est persistée.
   & 3 \\
-  \cline{2-4}
   & Développer l'assistant multi-étapes (SetupChoiceStep, CvUploadStep, BasicInfoStep, SkillMappingStep, ProfileReviewStep, FinalizationStep)
   & L'assistant affiche six étapes séquentielles (choix du mode, téléchargement CV, informations de base, cartographie des compétences, révision, finalisation). L'utilisateur peut naviguer librement entre les étapes complétées. Les données sont conservées entre les étapes via un store Zustand. La soumission finale n'est possible qu'après validation de toutes les étapes.
   & 3 \\
-  \cline{2-4}
   & Créer le composant de barre latérale de progression de l'onboarding
   & La barre latérale affiche les étapes avec indicateur visuel de l'étape active et des étapes complétées. Le clic sur une étape complétée permet d'y revenir.
   & 2 \\
-  \hline
 
   % ── US-06 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant que nouveau collaborateur, je veux télécharger mon CV pendant l'onboarding pour que mon profil soit auto-complété par l'IA.}}
+  \SetCell[r=2]{} En tant que nouveau collaborateur, je veux télécharger mon CV pendant l'onboarding pour que mon profil soit auto-complété par l'IA.
   & Implémenter le pipeline IA d'extraction de CV (PDF vers données structurées)
   & Le pipeline accepte un fichier PDF, extrait le texte, le segmente en chunks, appelle le LLM en parallèle, fusionne les résultats et mappe les compétences extraites au référentiel canonique. Les compétences non reconnues sont signalées séparément.
   & 8 \\
-  \cline{2-4}
   & Développer le composant de téléchargement CV et l'étape de révision des résultats IA
   & Le composant accepte un fichier PDF par drag-and-drop ou sélection. Après extraction, les données sont présentées dans un formulaire de révision éditable. L'utilisateur peut corriger ou supprimer chaque élément extrait avant de valider.
   & 5 \\
-  \hline
 
   % ── US-07 ──
-  \multirow{3}{*}{\parbox{4.5cm}{En tant qu'administrateur, je veux créer, modifier, supprimer et importer des utilisateurs en masse via CSV.}}
+  \SetCell[r=3]{} En tant qu'administrateur, je veux créer, modifier, supprimer et importer des utilisateurs en masse via CSV.
   & Implémenter les endpoints CRUD utilisateurs et l'import CSV en lot
   & Les endpoints permettent la création (e-mail, rôle, département, poste), la modification, la suppression et l'import CSV en lot. L'import effectue une validation atomique~: si une seule ligne est invalide, l'intégralité du lot est rejetée avec la liste des erreurs.
   & 2 \\
-  \cline{2-4}
   & Développer le tableau des utilisateurs avec filtres et pagination
   & Le tableau affiche la liste des utilisateurs avec pagination côté serveur. Les filtres par rôle et département sont fonctionnels. La recherche textuelle filtre par nom ou e-mail en temps réel.
   & 2 \\
-  \cline{2-4}
   & Développer le formulaire de création/édition et le dialogue d'import CSV
   & Le formulaire de création valide les champs obligatoires (e-mail, rôle, département, poste). Le dialogue d'import CSV accepte un fichier, affiche un aperçu des données et lance l'import avec barre de progression.
   & 1 \\
-  \hline
 
   % ── US-08 ──
-  \multirow{2}{*}{\parbox{4.5cm}{En tant qu'administrateur, je veux gérer les départements et les postes de travail.}}
+  \SetCell[r=2]{} En tant qu'administrateur, je veux gérer les départements et les postes de travail.
   & Implémenter les endpoints CRUD pour départements et postes
   & Les endpoints permettent la création, la modification et la suppression. La suppression applique un \texttt{SET NULL} en cascade~: les utilisateurs rattachés voient leur référence mise à \texttt{NULL} sans blocage.
   & 1 \\
-  \cline{2-4}
   & Développer les interfaces de gestion des départements et des postes
   & Les listes sont consultables avec recherche textuelle. Les dialogues de création et d'édition valident les champs. La suppression affiche un dialogue de confirmation.
   & 2 \\
-  \hline
 
-\end{xltabular}
-\setlength{\arrayrulewidth}{0.5pt}
+\end{longtblr}
 
 % ────────────────────────────────────────────────────────────
 \section{Conception}
@@ -361,11 +341,15 @@ Un tableau de bord offre une vue synthétique de l'état du système~:
   \caption{Scénarios de test — Sprint 1}
   \label{tab:tests-sprint1}
   \small
-  \begin{tabularx}{\textwidth}{c X X c}
-    \toprule
-    \rowcolor{headerbg}
-    \textbf{\#} & \textbf{Scénario} & \textbf{Résultat attendu} & \textbf{Statut} \\
-    \midrule
+  \begin{tblr}{
+    colspec = {c X[l] X[l] c},
+    row{1} = {bg=headerbg, font=\bfseries},
+    hlines,
+    vlines,
+    rows = {m},
+    rowsep = 4pt,
+  }
+    \# & Scénario & Résultat attendu & Statut \\
     T1 & Demande OTP avec e-mail valide & OTP reçu par e-mail en $<$ 10s &
          $\checkmark$ \\
     T2 & Demande OTP avec e-mail inexistant & Erreur 404 « utilisateur non
@@ -386,8 +370,7 @@ Un tableau de bord offre une vue synthétique de l'état du système~:
          $\checkmark$ \\
     T10 & Suppression utilisateur & Compte supprimé, refresh token invalidé &
          $\checkmark$ \\
-    \bottomrule
-  \end{tabularx}
+  \end{tblr}
 \end{table}
 
 \subsection{Validation API (Postman)}
@@ -417,27 +400,28 @@ scénario nominal (succès) et un scénario d'erreur (rejet).
   \centering
   \caption{Rétrospective — Sprint 1}
   \label{tab:retro-sprint1}
-  \begin{tabularx}{\textwidth}{l X}
-    \toprule
-    \rowcolor{headerbg}
-    \textbf{Catégorie} & \textbf{Observations} \\
-    \midrule
+  \begin{tblr}{
+    colspec = {l X[l]},
+    row{1} = {bg=headerbg, font=\bfseries},
+    hlines,
+    vlines,
+    rows = {m},
+    rowsep = 6pt,
+  }
+    Catégorie & Observations \\
     \textbf{Ce qui a bien fonctionné} &
       L'architecture backend (FastAPI + SQLAlchemy async) s'est mise en place
       rapidement~; le mécanisme OTP est robuste et simple d'utilisation~;
       la structure de l'onboarding (étapes séquentielles) offre une bonne UX. \\
-    \addlinespace
     \textbf{Difficultés rencontrées} &
       La configuration initiale de l'envoi d'e-mails SMTP a nécessité plusieurs
       itérations (problèmes de délivrabilité)~; la gestion des tokens JWT
       (rotation, invalidation) a demandé une conception rigoureuse. \\
-    \addlinespace
     \textbf{Améliorations pour le prochain sprint} &
       Enrichir le ResponseSchema unifié avec des codes d'erreur métier~;
       documenter les conventions de nommage des endpoints~;
       préparer la structure des modules profil pour le Sprint~2. \\
-    \bottomrule
-  \end{tabularx}
+  \end{tblr}
 \end{table}
 
 % ────────────────────────────────────────────────────────────
