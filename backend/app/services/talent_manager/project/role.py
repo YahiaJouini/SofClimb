@@ -220,7 +220,7 @@ class TMProjectRoleService(TMProjectBaseService):
             applied_at=now,
             reviewed_at=now,
             reviewed_by_id=requester.user_id,
-            internal_notes="Direct assignment by HR (no application submitted)",
+            internal_notes="Direct assignment by Talent Manager (no application submitted)",
         )
         self.db.add(implicit_app)
 
@@ -237,9 +237,9 @@ class TMProjectRoleService(TMProjectBaseService):
         await NotificationService.notify(
             self.db,
             user_id=collaborator.id,
-            title="Direct assignment by HR",
+            title="Direct assignment by Talent Manager",
             message=(
-                f"You were assigned by HR to “{role.title}” on project “{project_name}”."
+                f"You were assigned by Talent Manager to \u201c{role.title}\u201d on project \u201c{project_name}\u201d."
             ),
             notif_type=NotificationType.SUCCESS,
             reference_url=NotificationPaths.MY_PROJECTS,
