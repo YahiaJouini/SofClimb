@@ -149,7 +149,9 @@ En tant que Talent Manager ou collaborateur, je veux consulter la page de profil
         est nullable (non renseigné par défaut).
   \item \textbf{Upload de CV~:} taille maximale de \textbf{5~Mo}, formats
         acceptés~: PDF, JPEG, PNG, DOC, DOCX. Le fichier est stocké sous
-        \texttt{uploads/\{user\_id\}/cv/\{uuid\}.ext}.
+        \texttt{uploads/\{user\_id\}/\{catégorie\}/\{uuid\}.ext} où la
+        catégorie est déterminée par le type MIME (\texttt{documents/},
+        \texttt{images/}).
   \item \textbf{Parsing IA stateless~:} l'endpoint \texttt{POST /cv/parse}
         retourne les données extraites sans rien persister. C'est le frontend
         qui décide quelles suggestions appliquer.
