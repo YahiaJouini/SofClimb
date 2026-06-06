@@ -47,9 +47,10 @@ caractéristiques intrinsèques du projet~:
   \item \textbf{Composant IA non-déterministe~:} le pipeline d'extraction de CV
         nécessite des itérations d'ajustement des prompts, de la stratégie de
         segmentation et du post-traitement. Un cadre itératif absorbe ces aléas.
-  \item \textbf{Développement solo avec supervision périodique~:} le cadre
-        PFE implique un développeur autonome avec des points de synchronisation
-        réguliers, correspondant naturellement à la cadence des sprints.
+  \item \textbf{Équipe réduite avec supervision périodique~:} le cadre
+        PFE implique un binôme de développeurs avec des points de
+        synchronisation réguliers, correspondant naturellement à la cadence
+        des sprints.
   \item \textbf{Besoin de validation continue~:} la livraison incrémentale
         permet au Product Owner de valider chaque fonctionnalité avant le
         développement de la suivante.
@@ -250,13 +251,13 @@ Les trois piliers empiriques de Scrum sont~:
     rowsep = 4pt,
   }
     Rôle Scrum & Personne & Responsabilité \\
-    Product Owner & Encadrant entreprise (Sofrecom) &
+    Product Owner & M. Ammar Missaoui (Sofrecom) &
       Définit et priorise le Product Backlog~; valide les incréments~;
       arbitre les choix fonctionnels \\
-    Scrum Master & Encadrant académique &
+    Scrum Master & M. Riadh Ghlala (Encadrant académique) &
       Veille au respect de la méthodologie~; facilite la levée des
       obstacles~; garantit la qualité académique \\
-    Équipe de développement & Étudiant stagiaire &
+    Équipe de développement & M. Kamel Anas Farrah \& M. Yahya Jouini &
       Conception, développement full-stack, pipeline IA,
       tests, documentation \\
   \end{tblr}
@@ -278,8 +279,8 @@ Les trois piliers empiriques de Scrum sont~:
 \begin{itemize}
   \item \textbf{Sprint Planning} (2h)~: sélection des items, estimation de
         l'effort, définition de l'objectif du sprint.
-  \item \textbf{Daily Standup} (15 min)~: synchronisation quotidienne (adapté en
-        journal de bord dans le contexte solo).
+  \item \textbf{Daily Standup} (15 min)~: synchronisation quotidienne entre
+        les deux développeurs et point d'avancement.
   \item \textbf{Sprint Review} (1h)~: démonstration du logiciel fonctionnel au
         Product Owner.
   \item \textbf{Sprint Rétrospective} (45 min)~: bilan du processus,
@@ -287,6 +288,162 @@ Les trois piliers empiriques de Scrum sont~:
   \item \textbf{Backlog Refinement} (1h)~: affinage et ré-estimation des items
         à venir.
 \end{itemize}
+
+% ────────────────────────────────────────────────────────────
+\subsection{Approche méthodologique pour le composant IA}
+% ────────────────────────────────────────────────────────────
+
+Si Scrum structure la gestion du projet dans sa globalité, le développement du
+composant d'intelligence artificielle de SofClimb (extraction de CV,
+recommandations, scoring) requiert une approche complémentaire adaptée à la
+nature non-déterministe des systèmes fondés sur les modèles de langage (LLM).
+
+L'approche adoptée combine un \textbf{pipeline ETL structuré} (Extract –
+Transform – Load) avec une stratégie de \textbf{Prompt Engineering itératif}
+et un mécanisme de \textbf{validation par ancrage} (\textit{grounding}) sur
+le référentiel canonique~:
+
+\begin{enumerate}
+  \item \textbf{Extraction~:} le document PDF est traité par une stratégie
+        duale (\textit{pdfplumber} + \textit{PyMuPDF}) avec scoring de
+        qualité automatique pour sélectionner le meilleur résultat.
+  \item \textbf{Segmentation~:} le texte brut est découpé en fragments
+        respectant les frontières naturelles (paragraphes, phrases), avec
+        une taille cible de 16\,000 caractères et un chevauchement de 200
+        caractères pour préserver le contexte inter-fragments.
+  \item \textbf{Analyse LLM concurrente~:} chaque fragment est soumis au
+        modèle DeepSeek V4 Flash via un agent PydanticAI avec prompt strict
+        imposant une sortie structurée (schéma Pydantic typé). La température
+        est fixée à 0.0 pour un comportement déterministe reproductible.
+  \item \textbf{Validation par ancrage (Grounding)~:} les compétences
+        extraites sont cartographiées sur le référentiel canonique via une
+        stratégie en deux passes~: similarité trigram (\texttt{pg\_trgm}) en
+        base PostgreSQL, puis matching sémantique LLM pour les cas non
+        résolus. Ce mécanisme constitue une \textbf{politique de zéro
+        tolérance aux hallucinations}~: aucune compétence n'est acceptée si
+        elle ne correspond pas à une entrée validée du référentiel.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    every node/.style={font=\sffamily},
+    pstep/.style={
+      rectangle, rounded corners=6pt, minimum width=3.0cm,
+      minimum height=1.2cm, draw=purple!70!black, line width=0.9pt,
+      fill=purple!6, align=center, font=\sffamily\scriptsize\bfseries
+    },
+    substep/.style={
+      font=\sffamily\tiny\itshape, text=black!70, align=center
+    },
+    arr/.style={-stealth, line width=1pt, draw=purple!60!black},
+    check/.style={
+      rectangle, rounded corners=6pt, minimum width=3.0cm,
+      minimum height=1.2cm, draw=green!60!black, line width=0.9pt,
+      fill=green!6, align=center, font=\sffamily\scriptsize\bfseries
+    }
+  ]
+
+    % ── Étapes du pipeline ──
+    \node[pstep] (extract) at (0, 0)
+      {Extraction\\PDF};
+    \node[substep] at (0, -0.9) {pdfplumber + PyMuPDF};
+
+    \node[pstep] (segment) at (3.5, 0)
+      {Segmentation\\en chunks};
+    \node[substep] at (3.5, -0.9) {16K chars / overlap 200};
+
+    \node[pstep] (llm) at (7, 0)
+      {Analyse LLM\\concurrente};
+    \node[substep] at (7, -0.9) {DeepSeek V4 Flash\\temp=0.0};
+
+    \node[pstep] (fusion) at (10.5, 0)
+      {Fusion \&\\Déduplication};
+    \node[substep] at (10.5, -0.9) {merge multi-chunks};
+
+    \node[check] (ground) at (14, 0)
+      {Validation\\(Grounding)};
+    \node[substep] at (14, -0.9) {pg\_trgm + LLM\\fallback};
+
+    % ── Flèches ──
+    \draw[arr] (extract) -- (segment);
+    \draw[arr] (segment) -- (llm);
+    \draw[arr] (llm) -- (fusion);
+    \draw[arr] (fusion) -- (ground);
+
+    % ── Input / Output ──
+    \node[font=\sffamily\tiny\bfseries, text=orange!70!black]
+      at (0, 1.0) {CV (PDF)};
+    \draw[-stealth, line width=0.7pt, draw=orange!60!black]
+      (0, 0.8) -- (extract.north);
+
+    \node[font=\sffamily\tiny\bfseries, text=green!50!black]
+      at (14, 1.0) {Compétences validées};
+    \draw[-stealth, line width=0.7pt, draw=green!50!black]
+      (ground.north) -- (14, 0.8);
+
+  \end{tikzpicture}
+  \caption{Pipeline méthodologique de traitement IA — De l'extraction à la validation}
+  \label{fig:pipeline-ia-methodo}
+\end{figure}
+
+Cette approche permet d'intégrer un composant IA au sein d'un cadre Scrum sans
+compromettre la prévisibilité du sprint~: les tâches IA sont découpées en user
+stories estimables (prompt engineering, validation, intégration), tandis que le
+pipeline structuré garantit la reproductibilité et la qualité des résultats
+indépendamment de la variabilité inhérente aux modèles génératifs.
+
+\subsubsection{Agents IA de SofClimb}
+
+Au-delà de l'extraction de CV, le composant IA de SofClimb se décline en
+\textbf{six agents spécialisés}, chacun exploitant le même socle méthodologique
+(prompt structuré, sortie typée Pydantic, validation par ancrage)~:
+
+\begin{table}[H]
+  \centering
+  \caption{Agents IA et leur rôle dans SofClimb}
+  \label{tab:agents-ia}
+  \begin{tblr}{
+    width = \textwidth,
+    colspec = {X[2,l,m] X[5,l,m] X[3,l,m]},
+    row{1} = {bg=headerbg, font=\bfseries},
+    hlines,
+    vlines,
+    rows = {m},
+    rowsep = 4pt,
+  }
+    Agent & Fonction & Validation \\
+    Extraction de CV &
+      Extrait compétences, formations, expériences et certifications
+      depuis un PDF &
+      Trigram + LLM fallback \\
+    Mapping de compétences &
+      Cartographie les compétences extraites sur le référentiel canonique
+      (résolution de synonymes et abréviations) &
+      Similarité trigram (pg\_trgm) \\
+    Génération de compétences &
+      Propose de nouvelles compétences pour une catégorie donnée à la
+      demande du Talent Manager &
+      Vérification d'unicité en BDD \\
+    Recommandations de compétences &
+      Analyse le profil holistique du collaborateur et suggère 5 à 12
+      compétences à acquérir avec justification &
+      Trigram anti-hallucination \\
+    Recommandations de formations &
+      Identifie les formations du catalogue couvrant les compétences
+      manquantes pour un rôle cible &
+      Correspondance directe skill gap \\
+    Classement des candidatures &
+      Calcule un score de correspondance entre le profil d'un candidat
+      et les exigences d'un rôle projet &
+      Score normalisé sur critères objectifs \\
+  \end{tblr}
+\end{table}
+
+Tous ces agents partagent les mêmes principes méthodologiques~: température
+à~0.0 pour la reproductibilité, schémas de sortie Pydantic stricts pour
+éliminer les réponses malformées, et validation systématique contre le
+référentiel canonique pour garantir la cohérence des données produites.
 
 % ────────────────────────────────────────────────────────────
 \subsection{Product Backlog}
@@ -317,7 +474,7 @@ réparties sur 5 sprints, pour un total de \textbf{251 points de story}
   ID & User Story & Pts \\
 
   % ══════ SPRINT 1 ══════
-  \SetCell[c=3]{c, font=\bfseries\small} SPRINT 1 — Fondations, Authentification \& Infrastructure Admin (38 pts) & & \\
+  \SetCell[c=3]{c, font=\bfseries\small} SPRINT 1 — Authentification et Administration (38 pts) & & \\
   US-01 & En tant qu'utilisateur, je veux recevoir un OTP par e-mail afin de me connecter de manière sécurisée & 3 \\
   US-02 & En tant qu'utilisateur, je veux vérifier mon OTP et recevoir un token JWT afin d'accéder à la plateforme & 3 \\
   US-03 & En tant qu'utilisateur, je veux que ma session soit rafraîchie automatiquement afin de ne pas être déconnecté inopinément & 2 \\
@@ -408,7 +565,7 @@ Le projet a été organisé en \textbf{cinq sprints} sur une durée totale de
     rowsep = 4pt,
   }
     Sprint & Objectif & Durée & Points \\
-    1 & Fondations, Authentification \& Infrastructure Admin & 3 sem. & 38 \\
+    1 & Authentification et Administration & 3 sem. & 38 \\
     2 & Construction du Profil Collaborateur & 3 sem. & 37 \\
     3 & Écosystème des Compétences \& Tableau de Bord Collaborateur & 3 sem. & 47 \\
     4 & Marketplace de Projets \& Staffing & 4 sem. & 76 \\
@@ -423,7 +580,7 @@ fonctionnalités complexes.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{figures/gantt-sprints.png}
+  \makebox[\textwidth]{\includegraphics[width=1.15\textwidth]{figures/gantt-sprints.png}}
   \caption{Planification temporelle des sprints}
   \label{fig:gantt-sprints}
 \end{figure}
@@ -451,7 +608,9 @@ validation. La Définition de Terminé (DoD) du projet impose~:
 
 Pour chaque sprint, les scénarios de test sont documentés sous forme de
 tableaux incluant~: le cas de test, les données d'entrée, le résultat attendu
-et le résultat obtenu.
+et le résultat obtenu. La validation des endpoints API est réalisée via
+\textbf{Postman}, avec capture d'écran des résultats (succès et erreurs)
+intégrée dans chaque chapitre de sprint.
 
 % ────────────────────────────────────────────────────────────
 \section{Environnement de travail}
@@ -594,7 +753,7 @@ découplée}~:
     \node[block=orange!70!black] at (4.8, 4.5) {WebSocket\\(natif)};
 
     % Sous-label
-    \node[font=\sffamily\tiny\itshape, text=gray!60]
+    \node[font=\sffamily\tiny\itshape, text=black!70]
       at (0, 3.85) {Vite + Bun + TypeScript strict + Tailwind CSS v4 + shadcn/ui};
 
     % ══════════════════════════════════════════════════════════
@@ -622,7 +781,7 @@ découplée}~:
       (-6.0, 2.0) rectangle (6.0, 1.5);
     \draw[gray!40, line width=0.5pt, rounded corners=3pt]
       (-6.0, 2.0) rectangle (6.0, 1.5);
-    \node[font=\sffamily\tiny, text=gray!60]
+    \node[font=\sffamily\tiny, text=black!70]
       at (0, 1.75) {CORS \textbullet{} Security Headers \textbullet{}
       JWT Auth (access + refresh HTTP-only) \textbullet{} Exception Handlers};
 
@@ -682,10 +841,10 @@ découplée}~:
       node[connlabel, text=red!50!black] {STARTTLS:587} (mail.north);
 
     % ── File Storage (petit bloc) ──
-    \node[block=gray!60, minimum width=2.4cm] (fs) at (-4.0, -4.6)
+    \node[block=black!60, minimum width=2.4cm] (fs) at (-4.0, -4.6)
       {Fichiers locaux\\(\texttt{/uploads/})};
-    \draw[-stealth, line width=0.5pt, draw=gray!50, dashed]
-      (pg.south) -- node[connlabel, text=gray!50] {\tiny refs} (fs.north);
+    \draw[-stealth, line width=0.5pt, draw=black!50, dashed]
+      (pg.south) -- node[connlabel, text=black!70] {\tiny refs} (fs.north);
 
     % ── Labels de catégories ──
     \node[font=\sffamily\tiny\bfseries, text=green!50!black]

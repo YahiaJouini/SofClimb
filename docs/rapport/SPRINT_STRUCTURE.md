@@ -59,7 +59,7 @@ Une User Story est considérée comme **Terminée** lorsque toutes les condition
 
 | Sprint | Objectif | Durée | Points |
 |--------|----------|-------|--------|
-| Sprint 1 | Fondations, Authentification et Infrastructure Admin | 3 semaines | 38 |
+| Sprint 1 | Authentification et Administration | 3 semaines | 38 |
 | Sprint 2 | Construction du Profil Collaborateur | 3 semaines | 37 |
 | Sprint 3 | Écosystème des Compétences et Tableau de Bord Collaborateur | 3 semaines | 47 |
 | Sprint 4 | Marketplace de Projets et Staffing | 4 semaines | 76 |
@@ -74,7 +74,7 @@ Une User Story est considérée comme **Terminée** lorsque toutes les condition
 
 ---
 
-### Sprint 1 — Fondations, Authentification et Infrastructure Admin
+### Sprint 1 — Authentification et Administration
 
 > **Objectif :** « Un utilisateur peut se connecter via OTP, compléter l’onboarding, et un administrateur peut gérer les utilisateurs, les départements et les postes. »
 >

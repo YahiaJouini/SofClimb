@@ -145,8 +145,9 @@ internationales.
 \subsection{Contexte du stage et rôle dans le projet}
 
 Le stage s'est déroulé au sein de l'équipe ingénierie logicielle de Sofrecom
-Tunisie sur une durée de \textbf{dix-sept semaines} (quatre mois). Le stagiaire
-a assumé le rôle de développeur full-stack principal, prenant en charge~:
+Tunisie sur une durée de \textbf{dix-sept semaines} (quatre mois). Le binôme de
+stagiaires a assumé le rôle d'équipe de développement full-stack, prenant en
+charge~:
 
 \begin{itemize}
   \item La conception de l'architecture système (backend, frontend, pipeline IA)
@@ -436,15 +437,13 @@ SofClimb est conçu pour trois catégories principales d'utilisateurs~:
 
 \begin{itemize}
   \item \textbf{Dashboard collaborateur~:} score de complétion du profil,
-        distribution des compétences par catégorie et niveau, activité
-        récente, statistiques clés (nombre de certifications, années
-        d'expérience, projets).
-  \item \textbf{Dashboard Talent Manager~:} nombre de projets actifs/publiés,
-        taux global de staffing, compétences les plus demandées, candidatures
-        en attente, graphiques de tendance.
-  \item \textbf{Talent pool~:} recherche et filtrage des collaborateurs par
-        compétence, disponibilité, statut de mobilité, et indicateurs de
-        polyvalence.
+        distribution des compétences par niveau de maîtrise, candidatures
+        récentes, affectation en cours et recommandations de formation.
+  \item \textbf{Dashboard Talent Manager~:} nombre de projets par statut,
+        taux d'utilisation des ressources, compétences les plus demandées
+        (skill demand gap), funnel des candidatures et actions en attente.
+  \item \textbf{Talent pool~:} recherche textuelle des collaborateurs et
+        filtrage par département et poste occupé.
 \end{itemize}
 
 \subsubsection{Administration système}
@@ -455,7 +454,7 @@ SofClimb est conçu pour trois catégories principales d'utilisateurs~:
   \item Import en masse de collaborateurs via fichier CSV.
   \item Gestion de la structure organisationnelle~: création et édition des
         départements et postes.
-  \item Configuration des rôles et permissions.
+  \item Attribution des rôles système (Collaborateur, Talent Manager, Admin).
 \end{itemize}
 
 % ────────────────────────────────────────────────────────────
@@ -466,8 +465,11 @@ SofClimb est conçu pour trois catégories principales d'utilisateurs~:
 
 Le système doit être capable de gérer un grand nombre de collaborateurs
 (quelques milliers), de projets en cours, et de candidatures simultanées sans
-affecter la réactivité de l'application. Les requêtes critiques (recherche de
-compétences, calcul du matching IA) doivent répondre en moins de 2 secondes.
+affecter la réactivité de l'application. Les requêtes classiques (recherche,
+filtrage, navigation) doivent répondre en moins de 200~ms. Les traitements
+impliquant l'intelligence artificielle (classement des candidatures, recommandations
+de compétences) sont asynchrones et peuvent atteindre 20 à 30~secondes selon la
+complexité du profil, sans bloquer l'interface utilisateur.
 L'indexation des bases de données et l'optimisation des requêtes SQL seront
 prioritaires.
 
@@ -479,11 +481,11 @@ mécanismes robustes~:
   \item Authentification par OTP (passwordless) sécurisée par token JWT.
   \item OTP à usage unique avec expiration courte et signature des tokens JWT (HS256).
   \item Chiffrement des données sensibles en transit (TLS).
-  \item Gestion fine des rôles et permissions (RBAC).
-  \item Audit logging de toutes les actions critiques.
+  \item Contrôle d'accès basé sur les rôles (trois niveaux hiérarchiques).
+  \item Traçabilité des transitions de candidature (historique des statuts).
 \end{itemize}
 
-\subsection{Usabilité}
+\subsection{Ergonomie}
 
 L'interface utilisateur doit être simple, intuitive et accessible sans
 formation approfondie. Les trois rôles doivent disposer de flux clairs et

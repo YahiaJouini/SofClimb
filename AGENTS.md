@@ -15,7 +15,7 @@ To eliminate token waste and prevent context hallucination, you MUST prioritize 
 - **Core Logic:** System architecture revolves around calculating the **"delta" (gap)** between current Profiles and target Job Positions/Project Needs. AI pipelines must optimize around this gap analysis for training recommendations, staffing matches, and promotion viability.
 
 ## 2. Platform Roles & Business Context
-- **Role 1: Collaborator:** The talent supply. Strictly bound to **one official job position** and a **maximum of one active project** at a time (no fractional/multiple assignments). They manage their state via manual selection or AI CV parsing. They act on AI recommendations to apply for projects that fit their skill delta. 
+- **Role 1: Collaborator:** The talent supply. Strictly bound to **one official job position** and can be assigned to **multiple projects simultaneously** within their weekly capacity (40h default). They manage their state via manual selection or AI CV parsing. They act on AI recommendations to apply for projects that fit their skill delta. 
 - **Role 2: Talent Manager:** The business and taxonomy authority. Consolidates staffing and resource management. They govern the canonical data (Categories/Skills), define Project Needs (required skills/headcount/duration), and use AI to evaluate matches. They are the gatekeepers for approving/rejecting project applications and integrating new AI-suggested skills into the master list.
 - **Role 3: System Admin:** The infrastructure owner. Strictly focused on system maintenance, AI configuration, and governance. Responsible for batch user provisioning (CSV imports) or manual creation (assigning base role, department, and job position). Manages data privacy boundaries and audit logging.
 
