@@ -140,6 +140,41 @@ En tant que Talent Manager ou collaborateur, je veux consulter la page de profil
 \end{longtable}
 
 % ────────────────────────────────────────────────────────────
+\section{Règles métier}
+% ────────────────────────────────────────────────────────────
+
+\begin{enumerate}
+  \item \textbf{Statut de mobilité~:} trois valeurs possibles —
+        \texttt{NO\_STATUS}, \texttt{NOT\_OPEN} et \texttt{OPEN}. Le champ
+        est nullable (non renseigné par défaut).
+  \item \textbf{Upload de CV~:} taille maximale de \textbf{5~Mo}, formats
+        acceptés~: PDF, JPEG, PNG, DOC, DOCX. Le fichier est stocké sous
+        \texttt{uploads/\{user\_id\}/cv/\{uuid\}.ext}.
+  \item \textbf{Parsing IA stateless~:} l'endpoint \texttt{POST /cv/parse}
+        retourne les données extraites sans rien persister. C'est le frontend
+        qui décide quelles suggestions appliquer.
+  \item \textbf{Extraction sélective~:} le parsing accepte un paramètre
+        \texttt{sections} pour n'extraire que certaines rubriques
+        (\texttt{basic-info}, \texttt{education}, \texttt{experience},
+        \texttt{certifications}, \texttt{trainings}, \texttt{skills}).
+  \item \textbf{Compétences déjà possédées~:} les compétences extraites sont
+        annotées \texttt{already\_owned} si le collaborateur les possède déjà,
+        évitant les doublons côté interface.
+  \item \textbf{Score de complétion~:} calculé sur \textbf{6 sections}
+        (Infos de base, Bio, Contact, Formation, Expérience, Compétences).
+        Chaque section est binaire (présente ou absente).\linebreak
+        Formule~: $\text{pourcentage} = \frac{\text{sections complétées}}{6}
+        \times 100$.
+  \item \textbf{Dates cohérentes~:} pour les formations et expériences,
+        la contrainte \texttt{start\_date $\leq$ end\_date} est appliquée au
+        niveau de la base de données. Si \texttt{is\_current = true}, alors
+        \texttt{end\_date} doit être \texttt{NULL}.
+  \item \textbf{Contact unique~:} la relation \texttt{ContactInformation}
+        est en 1:1 avec le collaborateur (contrainte d'unicité sur la clé
+        étrangère).
+\end{enumerate}
+
+% ────────────────────────────────────────────────────────────
 \section{Conception}
 % ────────────────────────────────────────────────────────────
 

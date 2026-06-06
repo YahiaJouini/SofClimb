@@ -208,6 +208,53 @@ En tant que Talent Manager, je veux définir des rôles au sein d'un projet avec
 \end{longtable}
 
 % ────────────────────────────────────────────────────────────
+\section{Règles métier}
+% ────────────────────────────────────────────────────────────
+
+\begin{enumerate}
+  \item \textbf{Cycle de vie du projet~:} trois statuts —
+        \texttt{ACTIVE} (défaut), \texttt{COMPLETED}, \texttt{ARCHIVED}.
+        L'archivage clôture automatiquement les affectations actives,
+        annule les rôles ouverts et rejette les candidatures en attente
+        (motif \texttt{PROJECT\_ARCHIVED}).
+  \item \textbf{Publication par rôle~:} la visibilité sur la marketplace
+        est contrôlée par le champ \texttt{is\_published} de chaque rôle,
+        pas du projet. Un rôle \texttt{FULFILLED} ne peut pas être republié.
+  \item \textbf{Effectif par rôle~:} le \texttt{headcount} est compris
+        entre 1 et 5. Chaque rôle requiert au moins une compétence
+        (\texttt{min\_length=1}).
+  \item \textbf{Machine à états des candidatures~:}\linebreak
+        \texttt{PENDING $\to$ UNDER\_REVIEW $\to$ APPROVED $\to$ ASSIGNED}
+        (terminal) ou \texttt{REJECTED} (terminal).\linebreak
+        \texttt{WITHDRAWN} peut survenir depuis tout état non terminal.
+        L'approbation crée immédiatement l'affectation (\texttt{APPROVED}
+        n'est jamais un état stable).
+  \item \textbf{Anti-doublon de candidature~:} un collaborateur ne peut
+        avoir qu'une seule candidature \texttt{PENDING} par rôle. Il peut
+        néanmoins recandidater après un retrait ou un rejet.
+  \item \textbf{Le responsable projet ne peut pas postuler} à un rôle de
+        son propre projet.
+  \item \textbf{Capacité hebdomadaire~:} chaque collaborateur dispose d'un
+        plafond d'heures (par défaut 40~h). Avant chaque candidature ou
+        affectation, le système vérifie~:
+        $\text{heures allouées} + \text{heures du rôle} \leq \text{capacité}$.
+        Seuils de statut~: $<40\,\%$ = sous-utilisé, $>100\,\%$ = sur-alloué.
+  \item \textbf{Scoring IA~:} le classement se fait en deux étapes — (1)
+        score mathématique basé sur l'intersection des compétences vérifiées,
+        puis (2) justification LLM pour les 5 meilleurs candidats
+        (température~0.0). En cas d'échec du LLM, le score mathématique
+        est retourné sans justification.
+  \item \textbf{Affectation directe~:} le TM peut affecter un collaborateur
+        sans candidature préalable. Une candidature implicite est créée pour
+        la traçabilité (statut \texttt{ASSIGNED}, note interne
+        \textit{``Direct assignment by HR''}).
+  \item \textbf{Désaffectation~:} la date de fin est positionnée au jour
+        courant, la capacité est libérée, et la candidature associée passe
+        à \texttt{WITHDRAWN}. Si le rôle était \texttt{FULFILLED}, il
+        repasse à \texttt{OPEN} et est automatiquement republié.
+\end{enumerate}
+
+% ────────────────────────────────────────────────────────────
 \section{Conception}
 % ────────────────────────────────────────────────────────────
 

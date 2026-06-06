@@ -133,6 +133,46 @@ En tant qu'utilisateur, je veux me déconnecter pour mettre fin à ma session.
 \end{longtable}
 
 % ────────────────────────────────────────────────────────────
+\section{Règles métier}
+% ────────────────────────────────────────────────────────────
+
+Les règles métier suivantes encadrent le comportement du système pour ce
+sprint. Chaque règle est implémentée et vérifiée dans le code source.
+
+\begin{enumerate}
+  \item \textbf{Domaine e-mail restreint~:} seuls les domaines
+        \texttt{sofrecom.tn}, \texttt{sofrecom.com}, \texttt{orange.com} et
+        \texttt{gmail.com} sont autorisés à demander un OTP.
+  \item \textbf{OTP à usage unique~:} le code est composé de 6 chiffres et
+        expire après \textbf{5 minutes} (configurable). Toute tentative avec un
+        code expiré ou invalide est rejetée.
+  \item \textbf{Double jeton JWT~:} un \textit{access token} (durée~: 15 min)
+        et un \textit{refresh token} (durée~: 30 jours) stocké en cookie
+        HTTP-only (\texttt{Secure}, \texttt{SameSite=Strict}).
+  \item \textbf{Onboarding obligatoire~:} le champ \texttt{is\_onboarded}
+        est initialisé à \texttt{false}. Un utilisateur non onboardé est
+        exclu du vivier de talents et du staffing.
+  \item \textbf{Onboarding atomique~:} toutes les données (identité, contact,
+        formations, expériences, certifications, compétences) sont persistées
+        en une seule transaction.
+  \item \textbf{CV pour l'IA~: PDF uniquement}, taille maximale de
+        \textbf{10~Mo}. Tout autre format retourne une erreur 415.
+  \item \textbf{Dégradation gracieuse de l'IA~:} si le fournisseur est
+        indisponible (503) ou dépasse le délai (504), l'utilisateur peut
+        finaliser l'onboarding manuellement.
+  \item \textbf{Rôle unique par utilisateur~:} chaque compte possède
+        exactement un rôle système (\texttt{COLLABORATOR},
+        \texttt{TALENT\_MANAGER} ou \texttt{ADMIN}). L'attribution crée
+        automatiquement l'enregistrement spécialisé correspondant.
+  \item \textbf{Import CSV atomique~:} l'import en masse valide le
+        département, le poste, l'unicité des e-mails dans le lot et dans la
+        base. Toute erreur rejette l'intégralité du lot.
+  \item \textbf{Suppression d'utilisateur en cascade~:} la suppression
+        entraîne la suppression des notifications, puis du compte utilisateur
+        et de ses enregistrements liés (cascade ORM).
+\end{enumerate}
+
+% ────────────────────────────────────────────────────────────
 \section{Conception}
 % ────────────────────────────────────────────────────────────
 

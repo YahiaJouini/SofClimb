@@ -150,6 +150,47 @@ En tant que collaborateur, je veux un tableau de bord affichant mon résumé de 
 \end{longtable}
 
 % ────────────────────────────────────────────────────────────
+\section{Règles métier}
+% ────────────────────────────────────────────────────────────
+
+\begin{enumerate}
+  \item \textbf{Catégories hiérarchiques~:} les catégories supportent un
+        arbre à N niveaux via une clé étrangère auto-référentielle. Le nom et
+        le slug sont globalement uniques.
+  \item \textbf{Suppression en cascade~:} la suppression d'une catégorie
+        entraîne la suppression récursive de toutes ses sous-catégories et
+        de leurs compétences (\texttt{ON DELETE CASCADE}).
+  \item \textbf{Compétences globalement uniques~:} le nom et le slug d'une
+        compétence sont uniques dans toute la base, pas seulement au sein
+        d'une catégorie.
+  \item \textbf{Zéro texte libre~:} un collaborateur ne peut ajouter que
+        des compétences existantes dans le référentiel (par \texttt{skill\_id}).
+        Toute compétence inexistante déclenche une exception.
+  \item \textbf{Demande de compétence~:} pour une compétence absente du
+        référentiel, le collaborateur soumet une demande (statuts~:
+        \texttt{PENDING} $\to$ \texttt{APPROVED} $|$ \texttt{REJECTED}).
+        À l'approbation, le TM choisit la catégorie et le nom confirmé.
+        La compétence est créée et auto-assignée au collaborateur
+        (niveau~1, origine \texttt{REQUESTED}).
+  \item \textbf{Niveaux de maîtrise~:} échelle entière de 1 à 5, appliquée
+        par une contrainte \texttt{CHECK} en base de données.
+  \item \textbf{Pas de doublon~:} un collaborateur ne peut pas posséder la
+        même compétence deux fois (vérification applicative avant insertion).
+  \item \textbf{Vérification par le TM~:} le champ
+        \texttt{is\_verified} (booléen, défaut \texttt{false}) est géré par
+        le Talent Manager de manière idempotente. Seules les compétences
+        vérifiées sont prises en compte dans le scoring de staffing.
+  \item \textbf{Génération IA~:} le LLM génère entre 1 et 50 compétences
+        par appel (température~0.3) avec un sur-échantillonnage de
+        $n+4$ pour compenser les doublons. Triple déduplication~: prompt,
+        intra-lot et base de données.
+  \item \textbf{Tableau de bord collaborateur~:} agrège le score de
+        complétion, la répartition des compétences par niveau, les 5 dernières
+        additions, le décompte des candidatures par statut et l'affectation
+        en cours.
+\end{enumerate}
+
+% ────────────────────────────────────────────────────────────
 \section{Conception}
 % ────────────────────────────────────────────────────────────
 

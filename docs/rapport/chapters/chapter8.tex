@@ -183,6 +183,62 @@ En tant que Talent Manager, je veux parcourir et gérer le vivier de talents.
 \end{longtable}
 
 % ────────────────────────────────────────────────────────────
+\section{Règles métier}
+% ────────────────────────────────────────────────────────────
+
+\begin{enumerate}
+  \item \textbf{Programme de formation~:} chaque programme est lié à une
+        catégorie et à une ou plusieurs compétences via une table de jonction.
+        Chaque compétence liée porte un \texttt{proficiency\_granted} (1–5)
+        indiquant le niveau octroyé à la validation.
+  \item \textbf{Publication~:} contrôlée par le booléen
+        \texttt{is\_published}. Seules les formations publiées apparaissent
+        dans le catalogue collaborateur.
+  \item \textbf{Cycle de vie de l'inscription~:}\linebreak
+        \texttt{ENROLLED $\to$ PENDING\_VERIFICATION $\to$ APPROVED $|$
+        REJECTED}.\linebreak
+        La re-soumission est autorisée depuis \texttt{ENROLLED},
+        \texttt{PENDING\_VERIFICATION} ou \texttt{REJECTED}.
+  \item \textbf{Preuve de complétion~:} attachée sous forme de fichiers
+        (PDF, images, DOC/DOCX, max 5~Mo). La soumission fait passer le
+        statut à \texttt{PENDING\_VERIFICATION} et réinitialise les données
+        de revue précédentes.
+  \item \textbf{Règle du maximum (approbation)~:} à la validation par le
+        TM, les compétences liées sont auto-assignées au collaborateur avec
+        \texttt{is\_verified = true} et origine
+        \texttt{TRAINING\_COMPLETION}. Si le collaborateur possède déjà la
+        compétence, le niveau n'est mis à jour que s'il est strictement
+        supérieur.
+  \item \textbf{Révocation~:} si le TM rejette une inscription
+        précédemment approuvée, les compétences octroyées par cette formation
+        sont retirées du profil (rollback).
+  \item \textbf{Rejet motivé~:} le champ \texttt{rejection\_reason} est
+        obligatoire lors d'un rejet.
+  \item \textbf{Annulation~:} autorisée depuis \texttt{ENROLLED},
+        \texttt{PENDING\_VERIFICATION} ou \texttt{REJECTED}. Interdite si
+        le statut est \texttt{APPROVED}. L'annulation supprime
+        définitivement l'inscription et ses pièces jointes.
+  \item \textbf{Notifications temps réel~:} chaque événement clé
+        (inscription, soumission, approbation, rejet, annulation) génère une
+        notification persistée en base et diffusée via WebSocket.
+        L'authentification WebSocket se fait par envoi du JWT dans la première
+        trame (\textit{first-frame auth}).
+  \item \textbf{Recommandations IA de compétences~:} basées sur le profil
+        global du collaborateur (poste, bio, formations, expériences). Un
+        minimum de 2 sections remplies est requis. Chaque compétence suggérée
+        est validée contre la base via \texttt{pg\_trgm} (seuil~$\geq 0{,}5$)
+        pour éliminer les hallucinations.
+  \item \textbf{Recommandations IA de formations~:} déclenchées par rôle
+        de projet. Le système identifie l'écart de compétences, recherche les
+        formations couvrant les compétences manquantes (top~3 par nombre de
+        chevauchements), puis génère une justification LLM.
+  \item \textbf{Vivier de talents~:} accessible au TM, paginé, avec
+        recherche textuelle (nom, e-mail), filtres par département et poste,
+        tri configurable. Affiche le nombre de compétences totales et non
+        vérifiées par collaborateur.
+\end{enumerate}
+
+% ────────────────────────────────────────────────────────────
 \section{Conception}
 % ────────────────────────────────────────────────────────────
 
