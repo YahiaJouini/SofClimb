@@ -241,6 +241,65 @@ dépendances stéréotypées.
   \label{fig:class-sprint1}
 \end{figure}
 
+\subsection{Dictionnaire de données (synthèse)}
+
+Le tableau suivant présente les attributs structurants du modèle logique
+du Sprint~1. Nature~: PK (clé primaire), FK (clé étrangère), NN (NOT NULL),
+UQ (UNIQUE).
+
+\begin{table}[H]
+      \centering
+      \small
+      \makebox[\textwidth][c]{%
+      \begin{tblr}{
+            width=1.06\textwidth,
+            colspec={Q[l,wd=0.20\textwidth] Q[l,wd=0.16\textwidth] Q[l,wd=0.10\textwidth] Q[l,wd=0.17\textwidth] X[l]},
+            row{1}={font=\bfseries, bg=headerbg},
+            row{even}={bg=lightGray},
+            rows={valign=t},
+            vlines,
+            hlines,
+      }
+            Entité & Attribut & Type & Nature & Description \\
+            user & id & UUID & PK, NN & Identifiant technique du compte utilisateur \\
+            user & email & String & UQ, NN & Adresse e-mail professionnelle de connexion \\
+            collaborator & id & UUID & PK, FK -> users.id & Extension profil du collaborateur \\
+            collaborator & mobility\_status & Enum & NULL autorisé & Statut de mobilité interne (OPEN, NOT\_OPEN, ...) \\
+            skill & id & Integer & PK, NN & Identifiant de la compétence du référentiel \\
+            collaborator\_skill & collaborator\_id & UUID & FK -> collaborators.id, NN & Lien collaborateur-compétence \\
+            collaborator\_skill & proficiency\_level & Integer & NN & Niveau de maîtrise (1 à 5) \\
+            otps & code & String(6) & NN & Code OTP à 6 chiffres pour authentification \\
+      \end{tblr}%
+      }
+      \caption{Dictionnaire de données synthétique — Sprint 1}
+      \label{tab:dict-sprint1}
+\end{table}
+
+\subsection{MLD — Relations principales}
+
+\begin{itemize}
+      \item \path|users(id PK, email UQ, system_role, ...)|
+      \item \path|collaborators(id PK/FK -> users.id, mobility_status, weekly_capacity_hours, ...)|
+      \item \path|talent_managers(id PK/FK -> users.id)|
+      \item \path|departments(id PK) <- users.department_id (FK)|
+      \item \path|positions(id PK) <- users.job_position_id (FK)|
+      \item \path|contact_information(id PK, collaborator_id FK -> collaborators.id)|
+      \item \path|educations(id PK, collaborator_id FK -> collaborators.id)|
+      \item \path|work_experiences(id PK, collaborator_id FK -> collaborators.id)|
+      \item \path|certifications(id PK, collaborator_id FK -> collaborators.id)|
+      \item \path|trainings(id PK, collaborator_id FK -> collaborators.id)|
+      \item \path|categories(id PK, parent_id FK -> categories.id)|
+      \item \path|skills(id PK, category_id FK -> categories.id, created_by_id FK -> users.id)|
+      \item \path|collaborator_skills(id PK, collaborator_id FK -> collaborators.id, skill_id FK -> skills.id)|
+      \item \path|collaborator_positions(id PK, collaborator_id FK -> collaborators.id, position_id FK -> positions.id)|
+      \item \path|otps(id PK, email, code, created_at)|
+\end{itemize}
+
+Dans le schéma relationnel actuel, \path|otps| n'est pas lié par clé
+étrangère à \path|users|~; l'association UML \texttt{User -> OTP} est portée
+par une correspondance logique sur l'e-mail au moment du flux
+d'authentification.
+
 % ────────────────────────────────────────────────────────────
 \section{Réalisation}
 % ────────────────────────────────────────────────────────────

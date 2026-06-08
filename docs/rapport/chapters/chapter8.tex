@@ -266,8 +266,8 @@ les recommandations de compétences et de formations via des relations
 
 Le diagramme de séquence détaille le flux d'inscription d'un collaborateur
 à un programme de formation. Après le clic sur le bouton
-\og{}S'inscrire\fg{}, la requête \texttt{POST
-/collaborator/training-catalog/\{catalog\_id\}/enroll} déclenche deux
+\og{}S'inscrire\fg{}, la requête
+\path|POST /collaborator/training-catalog/{catalog_id}/enroll| déclenche deux
 vérifications imbriquées~: (1)~la formation doit exister et être publiée
 (sinon~404), et (2)~le collaborateur ne doit pas être déjà inscrit
 (sinon~409). En cas de succès, l'inscription est persistée en statut
@@ -400,6 +400,53 @@ justifient les inscriptions via une contrainte \texttt{\{xor\}}.
   \caption{Diagramme de classes — Formations \& Notifications}
   \label{fig:class-sprint5}
 \end{figure}
+
+\subsection{Dictionnaire de données (synthèse)}
+
+Le dictionnaire du Sprint~5 couvre le catalogue de formations, les cycles
+d'inscription, les notifications et les pièces justificatives.
+
+\begin{table}[H]
+  \centering
+  \small
+  \makebox[\textwidth][c]{%
+  \begin{tblr}{
+    width=1.06\textwidth,
+    colspec={Q[l,wd=0.20\textwidth] Q[l,wd=0.16\textwidth] Q[l,wd=0.10\textwidth] Q[l,wd=0.17\textwidth] X[l]},
+    row{1}={font=\bfseries, bg=headerbg},
+    row{even}={bg=lightGray},
+    rows={valign=t},
+    vlines,
+    hlines,
+  }
+    Entité & Attribut & Type & Nature & Description \\
+    training\_catalog & id & UUID & PK, NN & Identifiant de formation catalogue \\
+    training\_catalog & training\_type & Enum & NN & Type de formation (INTERNAL/EXTERNAL) \\
+    \shortstack[l]{training\_catalog\\\_skills} & \shortstack[l]{training\_catalog\\\_id} & UUID & FK -> training\_catalog.id, NN & Compétence visée par la formation \\
+    training\_enrollment & id & UUID & PK, NN & Inscription d'un collaborateur \\
+    training\_enrollment & status & Enum & NN & État (ENROLLED, PENDING\_VERIFICATION, ...) \\
+    training\_enrollment & collaborator\_id & UUID & FK -> collaborators.id, NN & Collaborateur inscrit \\
+    notification & type & Enum & NN & Sévérité fonctionnelle de la notification \\
+    attachment & \shortstack[l]{training\\\_enrollment\\\_id} & UUID & \shortstack[l]{FK-> training\\\_enrollments.id,\\NULL} & Justificatif de complétion \\
+  \end{tblr}%
+  }
+  \caption{Dictionnaire de données synthétique — Sprint 5}
+  \label{tab:dict-sprint5}
+\end{table}
+
+\subsection{MLD — Relations principales}
+
+\begin{itemize}
+  \item \path|training_catalog(id PK, category_id FK -> categories.id, created_by_id FK -> users.id, training_type, is_published)|
+  \item \path|training_catalog_skills(id PK, training_catalog_id FK -> training_catalog.id, skill_id FK -> skills.id, proficiency_granted)|
+  \item \path|training_enrollments(id PK, training_catalog_id FK -> training_catalog.id, collaborator_id FK -> collaborators.id, reviewed_by_id FK -> users.id, status)|
+  \item \path|attachments(id PK, training_enrollment_id FK -> training_enrollments.id, type, url)|
+  \item \path|notifications(id PK, user_id FK -> users.id, type, is_read, reference_url)|
+\end{itemize}
+
+La contrainte \texttt{\{xor\}} sur \texttt{attachment} reste applicable au
+niveau du modèle global~: une pièce jointe ne peut être rattachée qu'à une
+seule entité parente dans le système.
 
 % ────────────────────────────────────────────────────────────
 \section{Réalisation}

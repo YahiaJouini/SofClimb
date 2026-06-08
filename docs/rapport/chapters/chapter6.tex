@@ -252,6 +252,48 @@ avec traçabilité du réviseur et motif de rejet.
   \label{fig:class-sprint3}
 \end{figure}
 
+\subsection{Dictionnaire de données (synthèse)}
+
+Le dictionnaire du Sprint~3 formalise les attributs de la gouvernance de
+taxonomie et du cycle des demandes de compétences.
+
+\begin{table}[H]
+  \centering
+  \small
+  \makebox[\textwidth][c]{%
+  \begin{tblr}{
+    width=1.06\textwidth,
+    colspec={Q[l,wd=0.20\textwidth] Q[l,wd=0.16\textwidth] Q[l,wd=0.10\textwidth] Q[l,wd=0.17\textwidth] X[l]},
+    row{1}={font=\bfseries, bg=headerbg},
+    row{even}={bg=lightGray},
+    rows={valign=t},
+    vlines,
+    hlines,
+  }
+    Entité & Attribut & Type & Nature & Description \\
+    category & id & Integer & PK, NN & Identifiant de catégorie \\
+    category & parent\_id & Integer & FK -> categories.id, NULL & Auto-référence pour hiérarchie \\
+    skill & slug & String & UQ, NN & Clé stable de la compétence \\
+    skill & category\_id & Integer & FK -> categories.id, NN & Catégorie d'appartenance \\
+    collaborator\_skill & skill\_id & Integer & FK -> skills.id, NN & Compétence portée par le collaborateur \\
+    collaborator\_skill & origin & Enum & NN & Origine (MANUAL, CV\_EXTRACTION, ...) \\
+    skill\_request & skill\_name & String & NN & Nom demandé pour ajout au référentiel \\
+    skill\_request & status & Enum & NN & État (PENDING, APPROVED, REJECTED) \\
+  \end{tblr}%
+  }
+  \caption{Dictionnaire de données synthétique — Sprint 3}
+  \label{tab:dict-sprint3}
+\end{table}
+
+\subsection{MLD — Relations principales}
+
+\begin{itemize}
+  \item \path|categories(id PK, parent_id FK -> categories.id)|
+  \item \path|skills(id PK, slug UQ, category_id FK -> categories.id, created_by_id FK -> users.id)|
+  \item \path|collaborator_skills(id PK, collaborator_id FK -> collaborators.id, skill_id FK -> skills.id, origin, proficiency_level)|
+  \item \path|skill_requests(id PK, collaborator_id FK -> collaborators.id, reviewed_by_id FK -> users.id, status, rejection_reason)|
+\end{itemize}
+
 % ────────────────────────────────────────────────────────────
 \section{Réalisation}
 % ────────────────────────────────────────────────────────────

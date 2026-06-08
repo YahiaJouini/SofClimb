@@ -237,6 +237,58 @@ talents.
   \label{fig:class-sprint2}
 \end{figure}
 
+\subsection{Dictionnaire de données (synthèse)}
+
+Le dictionnaire ci-dessous explicite les attributs pivots des tables de profil
+du Sprint~2. Nature~: PK (clé primaire), FK (clé étrangère), NN (NOT NULL),
+UQ (UNIQUE).
+
+\begin{table}[H]
+  \centering
+  \small
+  \makebox[\textwidth][c]{%
+  \begin{tblr}{
+    width=1.06\textwidth,
+    colspec={Q[l,wd=0.20\textwidth] Q[l,wd=0.16\textwidth] Q[l,wd=0.10\textwidth] Q[l,wd=0.17\textwidth] X[l]},
+    row{1}={font=\bfseries, bg=headerbg},
+    row{even}={bg=lightGray},
+    rows={valign=t},
+    vlines,
+    hlines,
+  }
+    Entité & Attribut & Type & Nature & Description \\
+    collaborator & id & UUID & PK, FK -> users.id & Identifiant du profil collaborateur \\
+    contact\_information & collaborator\_id & UUID & FK, NN & Contact principal rattaché au collaborateur \\
+    education & institution & String & NN & Établissement de la formation académique \\
+    work\_experience & company & String & NN & Société de l'expérience professionnelle \\
+    certification & issuer & String & NN & Organisme certificateur \\
+    training & title & String & NN & Intitulé de la formation suivie \\
+    attachment & type & Enum & NN & Type de pièce jointe (FILE/LINK) \\
+    attachment & url & String & NN & Lien d'accès ou chemin du fichier \\
+  \end{tblr}%
+  }
+  \caption{Dictionnaire de données synthétique — Sprint 2}
+  \label{tab:dict-sprint2}
+\end{table}
+
+\subsection{MLD — Relations principales}
+
+\begin{itemize}
+  \item \path|users(id PK, email UQ, ...)|
+  \item \path|collaborators(id PK/FK -> users.id, bio, mobility_status, ...)|
+  \item \path|contact_information(id PK, collaborator_id FK -> collaborators.id)|
+  \item \path|educations(id PK, collaborator_id FK -> collaborators.id)|
+  \item \path|work_experiences(id PK, collaborator_id FK -> collaborators.id)|
+  \item \path|certifications(id PK, collaborator_id FK -> collaborators.id)|
+  \item \path|trainings(id PK, collaborator_id FK -> collaborators.id)|
+  \item \path!attachments(id PK, education_id FK? / experience_id FK? / certification_id FK? / training_enrollment_id FK?)!
+\end{itemize}
+
+La contrainte \texttt{\{xor\}} impose qu'une pièce jointe soit rattachée à
+exactement une seule entité parente. Dans le périmètre Sprint~2, cela couvre
+\texttt{education}, \texttt{work\_experience} ou \texttt{certification}; le
+schéma global ajoute \texttt{training\_enrollment} pour le Sprint~5.
+
 % ────────────────────────────────────────────────────────────
 \section{Réalisation}
 % ────────────────────────────────────────────────────────────
@@ -249,7 +301,8 @@ organisée en deux colonnes~:
 \begin{itemize}
   \item \textbf{Colonne gauche~:} carte de profil éditable (avatar, nom, rôle),
         carte « À propos » éditable (biographie, années d'expérience, statut de
-        mobilité), carte de contact éditable (email, téléphone, localisation,
+      mobilité), carte de contact éditable (email du compte utilisateur,
+      téléphone, localisation,
         LinkedIn, GitHub), carte CV (téléchargement/suppression).
   \item \textbf{Colonne droite~:} sections éditables avec actions CRUD
         (expériences professionnelles, formations académiques, certifications,

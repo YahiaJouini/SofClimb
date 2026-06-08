@@ -322,6 +322,50 @@ transitions d'état de l'ensemble du flux.
   \label{fig:class-sprint4}
 \end{figure}
 
+\subsection{Dictionnaire de données (synthèse)}
+
+Le Sprint~4 introduit les objets transactionnels du staffing~: rôles de
+projet, candidatures, historique de statut et affectations.
+
+\begin{table}[H]
+      \centering
+      \small
+      \makebox[\textwidth][c]{%
+      \begin{tblr}{
+            width=1.06\textwidth,
+            colspec={Q[l,wd=0.20\textwidth] Q[l,wd=0.16\textwidth] Q[l,wd=0.10\textwidth] Q[l,wd=0.17\textwidth] X[l]},
+            row{1}={font=\bfseries, bg=headerbg},
+            row{even}={bg=lightGray},
+            rows={valign=t},
+            vlines,
+            hlines,
+      }
+            Entité & Attribut & Type & Nature & Description \\
+            project & id & UUID & PK, NN & Identifiant du projet \\
+            project\_role & project\_id & UUID & FK -> projects.id, NN & Rôle rattaché à un projet \\
+            project\_role & status & Enum & NN & État du besoin (DRAFT, OPEN, FULFILLED, ...) \\
+            project\_need\_skill & project\_role\_id & Integer & FK -> project\_roles.id, NN & Compétence requise par le rôle \\
+            project\_application & collaborator\_id & UUID & FK -> collaborators.id, NN & Candidat ayant postulé \\
+            project\_application & status & Enum & NN & Statut de candidature \\
+            \shortstack[l]{project\_application\\history} & application\_id & Integer & FK -> project\_applications.id, NN & Historique de transition \\
+            project\_assignment & project\_role\_id & Integer & FK -> project\_roles.id, NN & Affectation validée sur un rôle \\
+      \end{tblr}%
+      }
+      \caption{Dictionnaire de données synthétique — Sprint 4}
+      \label{tab:dict-sprint4}
+\end{table}
+
+\subsection{MLD — Relations principales}
+
+\begin{itemize}
+      \item \path|projects(id PK, lead_id FK -> collaborators.id, created_by_id FK -> users.id)|
+      \item \path|project_roles(id PK, project_id FK -> projects.id, status, is_published, hours_per_week)|
+      \item \path|project_need_skills(id PK, project_role_id FK -> project_roles.id, skill_id FK -> skills.id)|
+      \item \path|project_applications(id PK, project_role_id FK -> project_roles.id, collaborator_id FK -> collaborators.id, reviewed_by_id FK -> users.id, status)|
+      \item \path|project_application_history(id PK, application_id FK -> project_applications.id, changed_by_id FK -> users.id, old_status, new_status)|
+      \item \path|project_assignments(id PK, project_role_id FK -> project_roles.id, collaborator_id FK -> collaborators.id, assigned_by_id FK -> users.id)|
+\end{itemize}
+
 \subsection{Algorithme de ranking IA}
 
 L'algorithme de classement des candidatures utilise une approche hybride en

@@ -218,6 +218,9 @@
   pdfsubject={Plateforme de mobilité interne et staffing automatisé},
 }
 
+% ── Bibliographie (titre unique) ─────────────────────────────
+\renewcommand{\bibname}{Références}
+
 % ============================================================
 \begin{document}
 
@@ -361,62 +364,33 @@ WS      & WebSocket \\
 Ce projet de fin d'études a permis de concevoir, développer et déployer
 \textbf{SofClimb}, une plateforme web complète de mobilité interne et de
 staffing automatisé au sein de Sofrecom Tunisie, filiale du Groupe Orange.
-Le système réalise la mission centrale d'aligner les compétences des
-collaborateurs avec les besoins opérationnels des projets internes, en
-s'appuyant sur une analyse rigoureuse des écarts de compétences assistée
-par intelligence artificielle.
+Le système répond à l'objectif principal du projet~: mieux connecter les
+aspirations des collaborateurs avec les besoins réels des équipes projets,
+dans un cadre clair, traçable et équitable.
 
-Sur le plan technique, la plateforme repose sur une architecture
-client-serveur découplée~: un backend RESTful en FastAPI (Python) adossé à
-PostgreSQL, et un frontend réactif en React\,19 (TypeScript strict) avec
-TanStack Router. Le pipeline d'intelligence artificielle, exploitant le
-modèle de langage DeepSeek V4 Flash via OpenRouter, assure l'extraction
-automatisée des données de CV en quatre étapes séquentielles (extraction,
-segmentation, analyse concurrente, fusion), tandis que le système de
-notifications en temps réel, basé sur WebSocket avec authentification par
-première trame et backoff exponentiel, garantit une réactivité immédiate des
-interactions entre rôles. Les cinq sprints ont permis de livrer l'ensemble
-des fonctionnalités prévues au Product Backlog~: l'authentification sécurisée
-par OTP, la gestion complète des profils collaborateurs, l'écosystème de
-compétences avec taxonomie hiérarchique, le marketplace interne de staffing
-avec classement IA des candidatures, et le catalogue de formations lié aux
-écarts de compétences~; le tout couvrant les trois rôles définis
-(Collaborateur, Talent Manager, Administrateur) avec une séparation stricte
-des responsabilités.
+Au fil des cinq sprints, la solution a couvert les besoins essentiels de la
+mobilité interne~: authentification sécurisée, gestion du profil,
+structuration des compétences, candidature aux opportunités internes,
+validation des demandes et accompagnement par la formation. L'apport de
+l'intelligence artificielle a été pensé comme une aide à la décision~: elle
+accélère certaines tâches, propose des recommandations pertinentes et améliore
+la réactivité, tout en laissant la décision finale aux acteurs métier.
 
-La réalisation de ce projet n'a pas été exempte de défis~: la nature non
-déterministe de l'extraction de CV par LLM a exigé une stratégie de
-segmentation en chunks avec fusion et validation trigram pour stabiliser les
-résultats, certaines agrégations du tableau de bord nécessitaient des
-jointures sur cinq tables simultanées optimisées via \texttt{selectinload}
-et dénormalisation ciblée, et la synchronisation temps réel a imposé une
-gestion rigoureuse de la reconnexion automatique. Ces contraintes ont
-constitué autant d'opportunités d'apprentissage dans la conception
-d'architectures distribuées, l'intégration de modèles de langage en
-production, la gestion d'état complexe côté client et l'application de la
-méthodologie Scrum dans un contexte professionnel réel. Le projet a été
-réalisé en autonomie complète, de la conception architecturale DDD à la mise
-en production, incluant le développement intégral du pipeline IA, du système
-WebSocket, du frontend React avec Zustand et routage type-safe, ainsi que la
-rédaction de l'intégralité de la documentation technique.
+Ce travail a aussi confirmé qu'un projet réussi ne repose pas uniquement sur
+la technique~: il dépend de la compréhension des usages, de la qualité des
+règles métier, et de la cohérence entre les rôles impliqués. La conduite du
+projet en mode Scrum a permis d'avancer de manière itérative, d'intégrer les
+retours régulièrement et de garder le produit aligné avec les priorités de
+l'entreprise.
 
-Plusieurs axes d'évolution sont envisageables pour enrichir SofClimb~: un
-moteur de recommandation multi-critères pondéré pour affiner le matching
-collaborateur-rôle, des analytics prédictifs exploitant les données
-historiques de staffing pour anticiper les besoins en compétences, une
-intégration SIRH avec SAP SuccessFactors pour synchroniser les données
-collaborateurs, une application mobile (React Native) pour la gestion du
-profil en mobilité, et un système de gamification par badges pour encourager
-la montée en compétences. En définitive, SofClimb démontre qu'il est
-possible de transformer un processus RH traditionnellement manuel et
-fragmenté en un système intelligent, traçable et centré sur les données,
-constituant une base solide pour l'industrialisation d'une politique de
-mobilité interne data-driven au sein du Groupe Orange.
+À moyen terme, SofClimb peut être enrichi par une personnalisation plus fine
+des recommandations, des indicateurs de pilotage plus avancés et une
+intégration plus large avec l'écosystème RH. En conclusion, ce projet pose une
+base solide pour faire de la mobilité interne un levier concret de
+développement des talents et de performance collective au sein de Sofrecom.
 
 % ── Références ───────────────────────────────────────────────
-\chapter*{Références}
 \addcontentsline{toc}{chapter}{Références}
-
 \begin{thebibliography}{99}
 
 % ── Méthodologie ──
@@ -579,7 +553,7 @@ mobilité interne data-driven au sein du Groupe Orange.
 
 \end{thebibliography}
 
-% ── Résumé / Abstract ───────────────────────────────────────
+% ── Résumé ──────────────────────────────────────────────────
 \clearpage
 \thispagestyle{empty}
 
@@ -589,45 +563,27 @@ mobilité interne data-driven au sein du Groupe Orange.
 
 \noindent
 Ce rapport présente la conception et le développement de \textbf{SofClimb},
-une plateforme web de mobilité interne et de staffing automatisé réalisée
-dans le cadre d'un projet de fin d'études au sein de Sofrecom Tunisie
-(Groupe Orange). Le système aligne les compétences des collaborateurs avec
-les besoins des projets internes grâce à une analyse des écarts assistée par
-intelligence artificielle. L'architecture repose sur un backend FastAPI
-(Python, PostgreSQL) et un frontend React~19 (TypeScript, TanStack). Le
-pipeline IA exploite le modèle DeepSeek V4 Flash pour l'extraction de CV,
-le classement des candidatures et les recommandations de formations. La
-plateforme couvre trois rôles (Collaborateur, Talent Manager, Administrateur)
-et a été livrée en cinq sprints Scrum totalisant 251 points de story.
+une plateforme dédiée à la mobilité interne et à l'affectation des talents,
+réalisée dans le cadre d'un projet de fin d'études au sein de Sofrecom
+Tunisie (Groupe Orange). L'objectif est de rapprocher les compétences des
+collaborateurs des besoins des projets, tout en rendant le processus plus
+fluide, plus transparent et mieux structuré.
+
+La solution couvre les fonctions clés~: gestion des profils, référentiel de
+compétences, demandes et validations, candidatures aux rôles projets,
+recommandations de formations et notifications en temps réel. L'intelligence
+artificielle est utilisée pour soutenir l'analyse des profils, proposer des
+pistes d'évolution et faciliter la prise de décision, sans remplacer
+l'expertise humaine.
+
+Déployée progressivement en cinq sprints, SofClimb offre une base concrète
+pour améliorer la visibilité des talents, accompagner la montée en
+compétences et renforcer l'efficacité de la mobilité interne.
 
 \vspace{1cm}
 
 \noindent\textbf{Mots-clés~:} mobilité interne, staffing automatisé,
-intelligence artificielle, analyse d'écarts de compétences, FastAPI,
-React, WebSocket, Scrum.
-
-\vspace{2cm}
-
-\begin{center}
-  \textbf{\Large Abstract}
-\end{center}
-
-\noindent
-This report presents the design and development of \textbf{SofClimb}, a web
-platform for internal mobility and automated staffing, carried out as a
-graduation project at Sofrecom Tunisia (Orange Group). The system aligns
-employee competencies with internal project needs through AI-assisted skill
-gap analysis. The architecture relies on a FastAPI backend (Python,
-PostgreSQL) and a React~19 frontend (TypeScript, TanStack). The AI pipeline
-leverages the DeepSeek V4 Flash model for CV extraction, application ranking,
-and training recommendations. The platform serves three roles (Collaborator,
-Talent Manager, Administrator) and was delivered across five Scrum sprints
-totaling 251 story points.
-
-\vspace{1cm}
-
-\noindent\textbf{Keywords:} internal mobility, automated staffing,
-artificial intelligence, skill gap analysis, FastAPI, React, WebSocket,
-Scrum.
+intelligence artificielle, gestion des compétences, affectation des talents,
+formation, collaboration RH.
 
 \end{document}
