@@ -244,6 +244,17 @@ En tant que Talent Manager, je veux parcourir et gérer le vivier de talents.
 
 \subsection{Diagramme de cas d'utilisation}
 
+Le diagramme de cas d'utilisation du Sprint~5 complète la plateforme avec
+trois piliers fonctionnels~: le catalogue de formations (création et gestion
+par le TM, inscription, soumission de preuve et annulation par le
+collaborateur, validation des inscriptions par le TM), le système de
+notifications temps réel (réception et marquage comme lues, commun aux deux
+acteurs), et les recommandations IA (compétences et formations). Le
+\textit{Talent Manager} accède également au vivier de talents pour identifier
+les profils les plus adaptés. Le \textit{Système~IA} intervient pour générer
+les recommandations de compétences et de formations via des relations
+\texttt{<<include>>}.
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/uc-diagram-sprint5.png}
@@ -251,7 +262,19 @@ En tant que Talent Manager, je veux parcourir et gérer le vivier de talents.
   \label{fig:uc-sprint5}
 \end{figure}
 
-\subsection{Diagramme de séquence~: Cycle d'inscription et validation}
+\subsection{Diagramme de séquence~: Inscription à une formation}
+
+Le diagramme de séquence détaille le flux d'inscription d'un collaborateur
+à un programme de formation. Après le clic sur le bouton
+\og{}S'inscrire\fg{}, la requête \texttt{POST
+/collaborator/training-catalog/\{catalog\_id\}/enroll} déclenche deux
+vérifications imbriquées~: (1)~la formation doit exister et être publiée
+(sinon~404), et (2)~le collaborateur ne doit pas être déjà inscrit
+(sinon~409). En cas de succès, l'inscription est persistée en statut
+\texttt{ENROLLED}, une notification \texttt{SUCCESS} est créée, et un
+événement WebSocket est poussé en temps réel vers le client connecté.
+La réponse~201 contient l'identifiant d'inscription et les métadonnées
+de la formation.
 
 \begin{figure}[H]
   \centering
@@ -357,6 +380,19 @@ au manager de la pousser en temps réel vers le client concerné.
 \end{itemize}
 
 \subsection{Diagramme de classes~: Formations \& Notifications}
+
+Le diagramme de classes du Sprint~5 introduit le catalogue de formations et
+le système de notifications. La classe \texttt{TrainingCatalog} (type
+INTERNAL/EXTERNAL) compose les \texttt{TrainingCatalogSkill} définissant le
+niveau de maîtrise accordé par la formation, et les
+\texttt{TrainingEnrollment} modélisant le cycle d'inscription (ENROLLED
+$\rightarrow$ PENDING\_VERIFICATION $\rightarrow$ APPROVED/REJECTED). La
+relation de composition entre \texttt{TrainingCatalog} et
+\texttt{TrainingEnrollment} garantit la suppression en cascade. La classe
+\texttt{Notification} (typée INFO, SUCCESS, WARNING, ERROR,
+ACTION\_REQUIRED) est liée par composition à \texttt{User}, assurant la
+traçabilité de l'ensemble des événements métier. Les \texttt{Attachment}
+justifient les inscriptions via une contrainte \texttt{\{xor\}}.
 
 \begin{figure}[H]
   \centering

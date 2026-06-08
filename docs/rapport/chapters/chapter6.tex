@@ -196,6 +196,18 @@ En tant que collaborateur, je veux un tableau de bord affichant mon résumé de 
 
 \subsection{Diagramme de cas d'utilisation}
 
+Le diagramme de cas d'utilisation du Sprint~3 s'articule autour de deux
+acteurs principaux~: le \textit{Talent Manager} (gouvernance de la taxonomie)
+et le \textit{Collaborateur} (consommation du référentiel). Treize cas sont
+organisés en cinq domaines~: la gouvernance de la taxonomie (gestion des
+catégories, des compétences et génération par IA), le portefeuille
+collaborateur (parcourir le catalogue, ajouter, mettre à jour le niveau de
+maîtrise et retirer des compétences), les demandes de compétences
+(soumission, annulation et approbation/rejet par le TM), la vérification
+des compétences, et le tableau de bord collaborateur. Le \textit{Système~IA}
+intervient via une relation \texttt{<<include>>} pour générer un lot de
+compétences à partir du nom d'une catégorie.
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/uc-diagram-sprint3.png}
@@ -203,21 +215,40 @@ En tant que collaborateur, je veux un tableau de bord affichant mon résumé de 
   \label{fig:uc-sprint3}
 \end{figure}
 
-\subsection{Diagramme de séquence}
+\subsection{Diagramme de séquence~: Soumission d'une demande de compétence}
+
+Le diagramme de séquence modélise le flux de soumission d'une demande de
+compétence par un collaborateur. Après validation locale (Zod), la requête
+\texttt{POST /collaborator/skill-requests} déclenche deux vérifications
+imbriquées~: (1)~si la compétence existe déjà dans le référentiel canonique
+(réponse~409), et (2)~si une demande en statut PENDING ou REJECTED existe
+déjà pour ce collaborateur (réponse~400). En cas de succès, la demande est
+persistée avec le statut \texttt{PENDING} et une notification de type
+\texttt{ACTION\_REQUIRED} est créée à l'intention du Talent Manager.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/seq-diagram-sprint3.png}
-  \caption{Diagramme de séquence du sprint 3}
+  \caption{Diagramme de séquence — Soumission d'une demande de compétence}
   \label{fig:seq-skill-request}
 \end{figure}
 
-\subsection{Diagramme de classes}
+\subsection{Diagramme de classes~: Taxonomie et compétences}
+
+Le diagramme de classes de ce sprint se concentre sur le modèle de données
+du référentiel de compétences. La \texttt{Category} forme une structure
+arborescente (auto-référence \texttt{sous-catégories}) et compose les
+\texttt{Skill} via une relation de composition. La classe d'association
+\texttt{CollaboratorSkill} porte le niveau de maîtrise (1--5), l'origine
+(\texttt{SkillOrigin}~: MANUAL, CV\_EXTRACTION, AI\_RECOMMENDATION, etc.) et
+un indicateur de vérification. La nouvelle entité \texttt{SkillRequest}
+modélise le cycle de demande d'ajout (PENDING $\rightarrow$ APPROVED/REJECTED)
+avec traçabilité du réviseur et motif de rejet.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.70\textwidth]{figures/class-diagram-sprint3.png}
-  \caption{Diagramme de classes du sprint 3}
+  \caption{Diagramme de classes — Taxonomie et compétences}
   \label{fig:class-sprint3}
 \end{figure}
 

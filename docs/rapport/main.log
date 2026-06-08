@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.5.8)  6 JUN 2026 18:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.5.8)  8 JUN 2026 01:12
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1358,7 +1358,10 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
  [9
 
 
-]
+] [10
+
+
+] [11]
 \openout2 = `chapters/chapter1.aux'.
 
  (./chapters/chapter1.texpdfTeX warning (ext4): destination with the same ident
@@ -1382,15 +1385,10 @@ Package microtype Info: Character `029' is missing
 Package microtype Info: Character `029' is missing
 (microtype)             in font `T1/lmr/m/sc/10.95'.
 (microtype)             Ignoring protrusion settings for this character.
-
-Overfull \hbox (51.67474pt too wide) in paragraph at lines 70--70
-[][]\T1/lmr/m/sc/10.95 (-20) Sommaire
- []
-
 [3
 
 ]
-<figures/sofrecom-carte-filiales.png, id=742, 563.10374pt x 368.1253pt>
+<figures/sofrecom-carte-filiales.png, id=761, 563.10374pt x 368.1253pt>
 File: figures/sofrecom-carte-filiales.png Graphic file (type png)
 <use figures/sofrecom-carte-filiales.png>
 Package pdftex.def Info: figures/sofrecom-carte-filiales.png  used on input lin
@@ -1401,7 +1399,7 @@ e 100.
 LaTeX Font Warning: Font shape `T1/lmr/bx/sc' undefined
 (Font)              using `T1/lmr/bx/n' instead on input line 101.
 
-<figures/sofrecom-logo.png, id=743, 250.9375pt x 200.75pt>
+<figures/sofrecom-logo.png, id=762, 250.9375pt x 200.75pt>
 File: figures/sofrecom-logo.png Graphic file (type png)
 <use figures/sofrecom-logo.png>
 Package pdftex.def Info: figures/sofrecom-logo.png  used on input line 109.
@@ -1409,7 +1407,7 @@ Package pdftex.def Info: figures/sofrecom-logo.png  used on input line 109.
 [4
 
  <./figures/sofrecom-carte-filiales.png (PNG copy)>]
-<figures/sofrecom-croissance.jpg, id=751, 698.61pt x 386.44376pt>
+<figures/sofrecom-croissance.jpg, id=771, 698.61pt x 386.44376pt>
 File: figures/sofrecom-croissance.jpg Graphic file (type jpg)
 <use figures/sofrecom-croissance.jpg>
 Package pdftex.def Info: figures/sofrecom-croissance.jpg  used on input line 12
@@ -1422,11 +1420,6 @@ Package pdftex.def Info: figures/sofrecom-croissance.jpg  used on input line 12
 
  (./chapters/chapter2.tex
 Chapitre 2.
-
-Overfull \hbox (51.67474pt too wide) in paragraph at lines 6--6
-[][]\T1/lmr/m/sc/10.95 (-20) Sommaire
- []
-
 [14
 
 
@@ -1435,20 +1428,20 @@ Overfull \hbox (51.67474pt too wide) in paragraph at lines 6--6
 ] [15
 
 ] [16]
-<figures/logo/logo-linkedin.png, id=827, 1885.30435pt x 1885.30435pt>
+<figures/logo/logo-linkedin.png, id=848, 1885.30435pt x 1885.30435pt>
 File: figures/logo/logo-linkedin.png Graphic file (type png)
 <use figures/logo/logo-linkedin.png>
 Package pdftex.def Info: figures/logo/logo-linkedin.png  used on input line 143
 .
 (pdftex.def)             Requested size: 93.89265pt x 93.868pt.
-<figures/logo/logo-workday.png, id=828, 602.25pt x 602.25pt>
+<figures/logo/logo-workday.png, id=849, 602.25pt x 602.25pt>
 File: figures/logo/logo-workday.png Graphic file (type png)
 <use figures/logo/logo-workday.png>
 Package pdftex.def Info: figures/logo/logo-workday.png  used on input line 173.
 
 (pdftex.def)             Requested size: 93.89265pt x 93.88997pt.
  [17 <./figures/logo/logo-linkedin.png>]
-<figures/logo/logo-sap-successfactors.png, id=834, 602.25pt x 602.25pt>
+<figures/logo/logo-sap-successfactors.png, id=856, 602.25pt x 602.25pt>
 File: figures/logo/logo-sap-successfactors.png Graphic file (type png)
 <use figures/logo/logo-sap-successfactors.png>
 Package pdftex.def Info: figures/logo/logo-sap-successfactors.png  used on inpu
@@ -1456,7 +1449,7 @@ t line 205.
 (pdftex.def)             Requested size: 93.89265pt x 93.88997pt.
  [18 <./figures/logo/logo-workday.png> <./figures/logo/logo-sap-successfactors.
 png>]
-<figures/logo/logo-greenhouse.png, id=841, 187.70125pt x 187.70125pt>
+<figures/logo/logo-greenhouse.png, id=864, 187.70125pt x 187.70125pt>
 File: figures/logo/logo-greenhouse.png Graphic file (type png)
 <use figures/logo/logo-greenhouse.png>
 Package pdftex.def Info: figures/logo/logo-greenhouse.png  used on input line 2
@@ -1509,11 +1502,6 @@ Package microtype Info: Loading generic protrusion settings for font family
 
 (./chapters/chapter3.tex
 Chapitre 3.
-
-Overfull \hbox (51.67474pt too wide) in paragraph at lines 6--6
-[][]\T1/lmr/m/sc/10.95 (-20) Sommaire
- []
-
 [25
 
 
@@ -1530,7 +1518,7 @@ Overfull \hbox (26.31607pt too wide) in paragraph at lines 185--186
 [26
 
 ]
-<figures/cycle-scrum.png, id=917, 918.43124pt x 434.62375pt>
+<figures/cycle-scrum.png, id=943, 918.43124pt x 434.62375pt>
 File: figures/cycle-scrum.png Graphic file (type png)
 <use figures/cycle-scrum.png>
 Package pdftex.def Info: figures/cycle-scrum.png  used on input line 233.
@@ -1616,7 +1604,7 @@ Overfull \hbox (5.96826pt too wide) in paragraph at lines 440--440
 > Step: calculate cell and line sizes.
 > Step: build the whole table.
  [34]
-<figures/gantt-sprints.png, id=962, 6424.0pt x 1104.125pt>
+<figures/gantt-sprints.png, id=992, 6424.0pt x 1104.125pt>
 File: figures/gantt-sprints.png Graphic file (type png)
 <use figures/gantt-sprints.png>
 Package pdftex.def Info: figures/gantt-sprints.png  used on input line 583.
@@ -1629,7 +1617,7 @@ Package pdftex.def Info: figures/gantt-sprints.png  used on input line 583.
 > Step: parse table inner spec.
 > Step: execute table commands.
 > Step: calculate cell and line sizes.
-<figures/technologies/react.png, id=974, 160.6pt x 160.6pt>
+<figures/technologies/react.png, id=1006, 160.6pt x 160.6pt>
 File: figures/technologies/react.png Graphic file (type png)
 <use figures/technologies/react.png>
 Package pdftex.def Info: figures/technologies/react.png  used on input line 683
@@ -1645,7 +1633,7 @@ File: figures/technologies/react.png Graphic file (type png)
 Package pdftex.def Info: figures/technologies/react.png  used on input line 683
 .
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/typescript.png, id=978, 160.6pt x 160.6pt>
+<figures/technologies/typescript.png, id=1010, 160.6pt x 160.6pt>
 File: figures/technologies/typescript.png Graphic file (type png)
 <use figures/technologies/typescript.png>
 Package pdftex.def Info: figures/technologies/typescript.png  used on input lin
@@ -1661,7 +1649,7 @@ File: figures/technologies/typescript.png Graphic file (type png)
 Package pdftex.def Info: figures/technologies/typescript.png  used on input lin
 e 683.
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/vitejs.png, id=979, 160.6pt x 160.6pt>
+<figures/technologies/vitejs.png, id=1011, 160.6pt x 160.6pt>
 File: figures/technologies/vitejs.png Graphic file (type png)
 <use figures/technologies/vitejs.png>
 Package pdftex.def Info: figures/technologies/vitejs.png  used on input line 68
@@ -1677,7 +1665,7 @@ File: figures/technologies/vitejs.png Graphic file (type png)
 Package pdftex.def Info: figures/technologies/vitejs.png  used on input line 68
 3.
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/tanstack.png, id=980, 160.6pt x 160.6pt>
+<figures/technologies/tanstack.png, id=1012, 160.6pt x 160.6pt>
 File: figures/technologies/tanstack.png Graphic file (type png)
 <use figures/technologies/tanstack.png>
 Package pdftex.def Info: figures/technologies/tanstack.png  used on input line 
@@ -1693,7 +1681,7 @@ File: figures/technologies/tanstack.png Graphic file (type png)
 Package pdftex.def Info: figures/technologies/tanstack.png  used on input line 
 683.
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/tailwindcss.png, id=981, 160.6pt x 160.6pt>
+<figures/technologies/tailwindcss.png, id=1013, 160.6pt x 160.6pt>
 File: figures/technologies/tailwindcss.png Graphic file (type png)
 <use figures/technologies/tailwindcss.png>
 Package pdftex.def Info: figures/technologies/tailwindcss.png  used on input li
@@ -1709,7 +1697,7 @@ File: figures/technologies/tailwindcss.png Graphic file (type png)
 Package pdftex.def Info: figures/technologies/tailwindcss.png  used on input li
 ne 683.
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/shadcn.png, id=982, 160.6pt x 160.6pt>
+<figures/technologies/shadcn.png, id=1014, 160.6pt x 160.6pt>
 File: figures/technologies/shadcn.png Graphic file (type png)
 <use figures/technologies/shadcn.png>
 Package pdftex.def Info: figures/technologies/shadcn.png  used on input line 68
@@ -1725,7 +1713,7 @@ File: figures/technologies/shadcn.png Graphic file (type png)
 Package pdftex.def Info: figures/technologies/shadcn.png  used on input line 68
 3.
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/zustand.png, id=983, 256.96pt x 256.96pt>
+<figures/technologies/zustand.png, id=1015, 256.96pt x 256.96pt>
 File: figures/technologies/zustand.png Graphic file (type png)
 <use figures/technologies/zustand.png>
 Package pdftex.def Info: figures/technologies/zustand.png  used on input line 6
@@ -1741,7 +1729,7 @@ File: figures/technologies/zustand.png Graphic file (type png)
 Package pdftex.def Info: figures/technologies/zustand.png  used on input line 6
 83.
 (pdftex.def)             Requested size: 56.9055pt x 56.90385pt.
-<figures/technologies/zod.png, id=984, 96.36pt x 96.36pt>
+<figures/technologies/zod.png, id=1016, 96.36pt x 96.36pt>
 File: figures/technologies/zod.png Graphic file (type png)
 <use figures/technologies/zod.png>
 Package pdftex.def Info: figures/technologies/zod.png  used on input line 683.
@@ -1754,7 +1742,7 @@ File: figures/technologies/zod.png Graphic file (type png)
 <use figures/technologies/zod.png>
 Package pdftex.def Info: figures/technologies/zod.png  used on input line 683.
 (pdftex.def)             Requested size: 56.9055pt x 56.90482pt.
-<figures/technologies/python.png, id=985, 160.6pt x 160.6pt>
+<figures/technologies/python.png, id=1017, 160.6pt x 160.6pt>
 File: figures/technologies/python.png Graphic file (type png)
 <use figures/technologies/python.png>
 Package pdftex.def Info: figures/technologies/python.png  used on input line 68
@@ -1770,7 +1758,7 @@ File: figures/technologies/python.png Graphic file (type png)
 Package pdftex.def Info: figures/technologies/python.png  used on input line 68
 3.
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/fastapi.png, id=986, 160.6pt x 160.6pt>
+<figures/technologies/fastapi.png, id=1018, 160.6pt x 160.6pt>
 File: figures/technologies/fastapi.png Graphic file (type png)
 <use figures/technologies/fastapi.png>
 Package pdftex.def Info: figures/technologies/fastapi.png  used on input line 6
@@ -1786,7 +1774,7 @@ File: figures/technologies/fastapi.png Graphic file (type png)
 Package pdftex.def Info: figures/technologies/fastapi.png  used on input line 6
 83.
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/sqlalchemy.png, id=990, 301.125pt x 63.23625pt>
+<figures/technologies/sqlalchemy.png, id=1022, 301.125pt x 63.23625pt>
 File: figures/technologies/sqlalchemy.png Graphic file (type png)
 <use figures/technologies/sqlalchemy.png>
 Package pdftex.def Info: figures/technologies/sqlalchemy.png  used on input lin
@@ -1802,7 +1790,7 @@ File: figures/technologies/sqlalchemy.png Graphic file (type png)
 Package pdftex.def Info: figures/technologies/sqlalchemy.png  used on input lin
 e 683.
 (pdftex.def)             Requested size: 56.9055pt x 11.94939pt.
-<figures/technologies/pydantic.png, id=994, 160.6pt x 160.6pt>
+<figures/technologies/pydantic.png, id=1026, 160.6pt x 160.6pt>
 File: figures/technologies/pydantic.png Graphic file (type png)
 <use figures/technologies/pydantic.png>
 Package pdftex.def Info: figures/technologies/pydantic.png  used on input line 
@@ -1818,23 +1806,23 @@ File: figures/technologies/pydantic.png Graphic file (type png)
 Package pdftex.def Info: figures/technologies/pydantic.png  used on input line 
 683.
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/pydantic_ai.png, id=995, 160.6pt x 160.6pt>
+<figures/technologies/pydantic_ai.png, id=1027, 642.4pt x 642.4pt>
 File: figures/technologies/pydantic_ai.png Graphic file (type png)
 <use figures/technologies/pydantic_ai.png>
 Package pdftex.def Info: figures/technologies/pydantic_ai.png  used on input li
 ne 683.
-(pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
+(pdftex.def)             Requested size: 56.9055pt x 56.90189pt.
 File: figures/technologies/pydantic_ai.png Graphic file (type png)
 <use figures/technologies/pydantic_ai.png>
 Package pdftex.def Info: figures/technologies/pydantic_ai.png  used on input li
 ne 683.
-(pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
+(pdftex.def)             Requested size: 56.9055pt x 56.90189pt.
 File: figures/technologies/pydantic_ai.png Graphic file (type png)
 <use figures/technologies/pydantic_ai.png>
 Package pdftex.def Info: figures/technologies/pydantic_ai.png  used on input li
 ne 683.
-(pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/openrouter.png, id=996, 642.4pt x 642.4pt>
+(pdftex.def)             Requested size: 56.9055pt x 56.90189pt.
+<figures/technologies/openrouter.png, id=1028, 642.4pt x 642.4pt>
 File: figures/technologies/openrouter.png Graphic file (type png)
 <use figures/technologies/openrouter.png>
 Package pdftex.def Info: figures/technologies/openrouter.png  used on input lin
@@ -1850,7 +1838,7 @@ File: figures/technologies/openrouter.png Graphic file (type png)
 Package pdftex.def Info: figures/technologies/openrouter.png  used on input lin
 e 683.
 (pdftex.def)             Requested size: 56.9055pt x 56.90189pt.
-<figures/technologies/postgresql.png, id=997, 160.6pt x 160.6pt>
+<figures/technologies/postgresql.png, id=1029, 160.6pt x 160.6pt>
 File: figures/technologies/postgresql.png Graphic file (type png)
 <use figures/technologies/postgresql.png>
 Package pdftex.def Info: figures/technologies/postgresql.png  used on input lin
@@ -1866,7 +1854,7 @@ File: figures/technologies/postgresql.png Graphic file (type png)
 Package pdftex.def Info: figures/technologies/postgresql.png  used on input lin
 e 683.
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/docker.png, id=1001, 160.6pt x 160.6pt>
+<figures/technologies/docker.png, id=1033, 160.6pt x 160.6pt>
 File: figures/technologies/docker.png Graphic file (type png)
 <use figures/technologies/docker.png>
 Package pdftex.def Info: figures/technologies/docker.png  used on input line 68
@@ -1882,7 +1870,7 @@ File: figures/technologies/docker.png Graphic file (type png)
 Package pdftex.def Info: figures/technologies/docker.png  used on input line 68
 3.
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/bun.png, id=1005, 513.92pt x 513.92pt>
+<figures/technologies/bun.png, id=1037, 513.92pt x 513.92pt>
 File: figures/technologies/bun.png Graphic file (type png)
 <use figures/technologies/bun.png>
 Package pdftex.def Info: figures/technologies/bun.png  used on input line 683.
@@ -1895,7 +1883,7 @@ File: figures/technologies/bun.png Graphic file (type png)
 <use figures/technologies/bun.png>
 Package pdftex.def Info: figures/technologies/bun.png  used on input line 683.
 (pdftex.def)             Requested size: 56.9055pt x 56.89993pt.
-<figures/technologies/git.png, id=1006, 160.6pt x 160.6pt>
+<figures/technologies/git.png, id=1038, 160.6pt x 160.6pt>
 File: figures/technologies/git.png Graphic file (type png)
 <use figures/technologies/git.png>
 Package pdftex.def Info: figures/technologies/git.png  used on input line 683.
@@ -1908,7 +1896,7 @@ File: figures/technologies/git.png Graphic file (type png)
 <use figures/technologies/git.png>
 Package pdftex.def Info: figures/technologies/git.png  used on input line 683.
 (pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
-<figures/technologies/ruff.png, id=1007, 160.6pt x 160.6pt>
+<figures/technologies/ruff.png, id=1039, 160.6pt x 160.6pt>
 File: figures/technologies/ruff.png Graphic file (type png)
 <use figures/technologies/ruff.png>
 Package pdftex.def Info: figures/technologies/ruff.png  used on input line 683.
@@ -2046,12 +2034,12 @@ File: figures/technologies/pydantic_ai.png Graphic file (type png)
 <use figures/technologies/pydantic_ai.png>
 Package pdftex.def Info: figures/technologies/pydantic_ai.png  used on input li
 ne 683.
-(pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
+(pdftex.def)             Requested size: 56.9055pt x 56.90189pt.
 File: figures/technologies/pydantic_ai.png Graphic file (type png)
 <use figures/technologies/pydantic_ai.png>
 Package pdftex.def Info: figures/technologies/pydantic_ai.png  used on input li
 ne 683.
-(pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
+(pdftex.def)             Requested size: 56.9055pt x 56.90189pt.
 File: figures/technologies/openrouter.png Graphic file (type png)
 <use figures/technologies/openrouter.png>
 Package pdftex.def Info: figures/technologies/openrouter.png  used on input lin
@@ -2230,12 +2218,12 @@ File: figures/technologies/pydantic_ai.png Graphic file (type png)
 <use figures/technologies/pydantic_ai.png>
 Package pdftex.def Info: figures/technologies/pydantic_ai.png  used on input li
 ne 683.
-(pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
+(pdftex.def)             Requested size: 56.9055pt x 56.90189pt.
 File: figures/technologies/pydantic_ai.png Graphic file (type png)
 <use figures/technologies/pydantic_ai.png>
 Package pdftex.def Info: figures/technologies/pydantic_ai.png  used on input li
 ne 683.
-(pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
+(pdftex.def)             Requested size: 56.9055pt x 56.90189pt.
 File: figures/technologies/openrouter.png Graphic file (type png)
 <use figures/technologies/openrouter.png>
 Package pdftex.def Info: figures/technologies/openrouter.png  used on input lin
@@ -2420,12 +2408,12 @@ File: figures/technologies/pydantic_ai.png Graphic file (type png)
 <use figures/technologies/pydantic_ai.png>
 Package pdftex.def Info: figures/technologies/pydantic_ai.png  used on input li
 ne 683.
-(pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
+(pdftex.def)             Requested size: 56.9055pt x 56.90189pt.
 File: figures/technologies/pydantic_ai.png Graphic file (type png)
 <use figures/technologies/pydantic_ai.png>
 Package pdftex.def Info: figures/technologies/pydantic_ai.png  used on input li
 ne 683.
-(pdftex.def)             Requested size: 56.9055pt x 56.90434pt.
+(pdftex.def)             Requested size: 56.9055pt x 56.90189pt.
 File: figures/technologies/openrouter.png Graphic file (type png)
 <use figures/technologies/openrouter.png>
 Package pdftex.def Info: figures/technologies/openrouter.png  used on input lin
@@ -2508,11 +2496,6 @@ nput line 882.
 
 (./chapters/chapter4.tex
 Chapitre 4.
-
-Overfull \hbox (51.67474pt too wide) in paragraph at lines 6--6
-[][]\T1/lmr/m/sc/10.95 (-20) Sommaire
- []
-
 [42
 
 
@@ -2580,89 +2563,109 @@ les do-maines \T1/lmtt/m/n/12 sofrecom.tn\T1/lmr/m/n/12 (-20) , \T1/lmtt/m/n/12
  sofrecom.com\T1/lmr/m/n/12 (-20) , \T1/lmtt/m/n/12 orange.com
  []
 
-<figures/uc-diagram-sprint1.png, id=1128, 2627.8175pt x 1758.57pt>
+
+Overfull \hbox (1.38689pt too wide) in paragraph at lines 181--193
+[]\T1/lmr/m/n/12 (-20) Le dia-gramme de cas d'uti-li-sa-tion du Sprint 1 iden-t
+i-fie trois ac-teurs prin-ci-paux : l'\T1/lmr/m/it/12 (-20) Utilisateur
+ []
+
+[46]
+<figures/uc-diagram-sprint1.png, id=1175, 2630.82875pt x 1648.1575pt>
 File: figures/uc-diagram-sprint1.png Graphic file (type png)
 <use figures/uc-diagram-sprint1.png>
-Package pdftex.def Info: figures/uc-diagram-sprint1.png  used on input line 186
+Package pdftex.def Info: figures/uc-diagram-sprint1.png  used on input line 196
 .
-(pdftex.def)             Requested size: 469.4705pt x 314.16759pt.
-[46]
-<figures/seq-diagram-sprint1.png, id=1143, 4300.065pt x 8222.72pt>
+(pdftex.def)             Requested size: 469.4705pt x 294.09036pt.
+<figures/seq-diagram-sprint1.png, id=1176, 3965.81625pt x 8222.72pt>
 File: figures/seq-diagram-sprint1.png Graphic file (type png)
 <use figures/seq-diagram-sprint1.png>
-Package pdftex.def Info: figures/seq-diagram-sprint1.png  used on input line 19
-7.
-(pdftex.def)             Requested size: 399.05278pt x 762.97362pt.
+Package pdftex.def Info: figures/seq-diagram-sprint1.png  used on input line 21
+6.
+(pdftex.def)             Requested size: 399.05278pt x 827.33893pt.
  [47 <./figures/uc-diagram-sprint1.png>]
-Overfull \vbox (53.33777pt too high) has occurred while \output is active []
+Overfull \vbox (117.70308pt too high) has occurred while \output is active []
 
 
 [48 <./figures/seq-diagram-sprint1.png>]
-<figures/class-diagram-sprint1.png, id=1154, 8222.72pt x 5178.34625pt>
+Overfull \hbox (13.82881pt too wide) in paragraph at lines 223--236
+\T1/lmtt/m/n/12 disjoint} \T1/lmr/m/n/12 (-20) dis-cri-mi-née par \T1/lmtt/m/n/
+12 system_role\T1/lmr/m/n/12 (-20) ), les en-ti-tés de pro-fil com-po-sites (\T
+1/lmtt/m/n/12 ContactInformation\T1/lmr/m/n/12 (-20) ,
+ []
+
+
+Overfull \hbox (23.40611pt too wide) in paragraph at lines 223--236
+\T1/lmtt/m/n/12 Education\T1/lmr/m/n/12 (-20) , \T1/lmtt/m/n/12 WorkExperience\
+T1/lmr/m/n/12 (-20) , \T1/lmtt/m/n/12 Certification\T1/lmr/m/n/12 (-20) , \T1/l
+mtt/m/n/12 Training\T1/lmr/m/n/12 (-20) ) liées par com-po-si-tion au \T1/lmtt/
+m/n/12 Collaborator\T1/lmr/m/n/12 (-20) ,
+ []
+
+<figures/class-diagram-sprint1.png, id=1187, 8222.72pt x 5597.91376pt>
 File: figures/class-diagram-sprint1.png Graphic file (type png)
 <use figures/class-diagram-sprint1.png>
 Package pdftex.def Info: figures/class-diagram-sprint1.png  used on input line 
-209.
-(pdftex.def)             Requested size: 8222.70007pt x 5178.3337pt.
- [49 <./figures/class-diagram-sprint1.png>]
-<figures/captures-sprint1/screen-login-otp.png, id=1160, 1434.86063pt x 708.396
+239.
+(pdftex.def)             Requested size: 8222.70007pt x 5597.90019pt.
+[49] [50 <./figures/class-diagram-sprint1.png>]
+<figures/captures-sprint1/screen-login-otp.png, id=1198, 1434.86063pt x 708.396
 56pt>
 File: figures/captures-sprint1/screen-login-otp.png Graphic file (type png)
 <use figures/captures-sprint1/screen-login-otp.png>
 Package pdftex.def Info: figures/captures-sprint1/screen-login-otp.png  used on
- input line 246.
+ input line 276.
 (pdftex.def)             Requested size: 469.4705pt x 231.77187pt.
- [50 <./figures/captures-sprint1/screen-login-otp.png (PNG copy)>]
-<figures/captures-sprint1/screen-onboarding-choice.png, id=1171, 1913.1475pt x 
+ [51 <./figures/captures-sprint1/screen-login-otp.png (PNG copy)>]
+<figures/captures-sprint1/screen-onboarding-choice.png, id=1209, 1913.1475pt x 
 944.52875pt>
 File: figures/captures-sprint1/screen-onboarding-choice.png Graphic file (type 
 png)
 <use figures/captures-sprint1/screen-onboarding-choice.png>
 Package pdftex.def Info: figures/captures-sprint1/screen-onboarding-choice.png 
- used on input line 293.
+ used on input line 323.
 (pdftex.def)             Requested size: 469.4705pt x 231.77908pt.
-<figures/captures-sprint1/screen-onboarding-cv.png, id=1172, 1913.1475pt x 944.
+<figures/captures-sprint1/screen-onboarding-cv.png, id=1210, 1913.1475pt x 944.
 52875pt>
 File: figures/captures-sprint1/screen-onboarding-cv.png Graphic file (type png)
 
 <use figures/captures-sprint1/screen-onboarding-cv.png>
 Package pdftex.def Info: figures/captures-sprint1/screen-onboarding-cv.png  use
-d on input line 300.
+d on input line 330.
 (pdftex.def)             Requested size: 469.4705pt x 231.77908pt.
- [51 <./figures/captures-sprint1/screen-onboarding-choice.png>]
-<figures/captures-sprint1/screen-onboarding-skills.png, id=1191, 1913.1475pt x 
+ [52 <./figures/captures-sprint1/screen-onboarding-choice.png>]
+<figures/captures-sprint1/screen-onboarding-skills.png, id=1229, 1913.1475pt x 
 944.52875pt>
 File: figures/captures-sprint1/screen-onboarding-skills.png Graphic file (type 
 png)
 <use figures/captures-sprint1/screen-onboarding-skills.png>
 Package pdftex.def Info: figures/captures-sprint1/screen-onboarding-skills.png 
- used on input line 307.
+ used on input line 337.
 (pdftex.def)             Requested size: 469.4705pt x 231.77908pt.
- [52 <./figures/captures-sprint1/screen-onboarding-cv.png> <./figures/captures-
+ [53 <./figures/captures-sprint1/screen-onboarding-cv.png> <./figures/captures-
 sprint1/screen-onboarding-skills.png>]
-<figures/captures-sprint1/screen-admin-users.png, id=1199, 1434.86063pt x 708.3
+<figures/captures-sprint1/screen-admin-users.png, id=1238, 1434.86063pt x 708.3
 9656pt>
 File: figures/captures-sprint1/screen-admin-users.png Graphic file (type png)
 <use figures/captures-sprint1/screen-admin-users.png>
 Package pdftex.def Info: figures/captures-sprint1/screen-admin-users.png  used 
-on input line 340.
+on input line 370.
 (pdftex.def)             Requested size: 469.4705pt x 231.77187pt.
-<figures/captures-sprint1/screen-admin-csv.png, id=1200, 1434.86063pt x 708.396
+<figures/captures-sprint1/screen-admin-csv.png, id=1239, 1434.86063pt x 708.396
 56pt>
 File: figures/captures-sprint1/screen-admin-csv.png Graphic file (type png)
 <use figures/captures-sprint1/screen-admin-csv.png>
 Package pdftex.def Info: figures/captures-sprint1/screen-admin-csv.png  used on
- input line 347.
+ input line 377.
 (pdftex.def)             Requested size: 469.4705pt x 231.77187pt.
- [53 <./figures/captures-sprint1/screen-admin-users.png (PNG copy)> <./figures/
+ [54 <./figures/captures-sprint1/screen-admin-users.png (PNG copy)> <./figures/
 captures-sprint1/screen-admin-csv.png (PNG copy)>]
-<figures/captures-sprint1/screen-admin-dashboard.png, id=1206, 1927.2pt x 1125.
+<figures/captures-sprint1/screen-admin-dashboard.png, id=1247, 1927.2pt x 1125.
 20375pt>
 File: figures/captures-sprint1/screen-admin-dashboard.png Graphic file (type pn
 g)
 <use figures/captures-sprint1/screen-admin-dashboard.png>
 Package pdftex.def Info: figures/captures-sprint1/screen-admin-dashboard.png  u
-sed on input line 380.
+sed on input line 410.
 (pdftex.def)             Requested size: 469.4705pt x 274.08919pt.
 > Step: init table outer spec.
 > Step: parse table options.
@@ -2672,24 +2675,24 @@ sed on input line 380.
 > Step: execute table commands.
 > Step: calculate cell and line sizes.
 > Step: build the whole table.
- [54 <./figures/captures-sprint1/screen-admin-dashboard.png>]
-<figures/captures-sprint1/test-sprint1-otp-valid.png, id=1212, 1081.79156pt x 5
+ [55 <./figures/captures-sprint1/screen-admin-dashboard.png>]
+<figures/captures-sprint1/test-sprint1-otp-valid.png, id=1254, 1081.79156pt x 5
 17.18219pt>
 File: figures/captures-sprint1/test-sprint1-otp-valid.png Graphic file (type pn
 g)
 <use figures/captures-sprint1/test-sprint1-otp-valid.png>
 Package pdftex.def Info: figures/captures-sprint1/test-sprint1-otp-valid.png  u
-sed on input line 434.
+sed on input line 464.
 (pdftex.def)             Requested size: 460.07909pt x 219.9534pt.
-<figures/captures-sprint1/test-sprint1-otp-not-found.png, id=1213, 1083.29718pt
+<figures/captures-sprint1/test-sprint1-otp-not-found.png, id=1255, 1083.29718pt
  x 520.94624pt>
 File: figures/captures-sprint1/test-sprint1-otp-not-found.png Graphic file (typ
 e png)
 <use figures/captures-sprint1/test-sprint1-otp-not-found.png>
 Package pdftex.def Info: figures/captures-sprint1/test-sprint1-otp-not-found.pn
-g  used on input line 442.
+g  used on input line 472.
 (pdftex.def)             Requested size: 460.07909pt x 221.24422pt.
- [55 <./figures/captures-sprint1/test-sprint1-otp-valid.png>]
+ [56 <./figures/captures-sprint1/test-sprint1-otp-valid.png>]
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -2698,17 +2701,13 @@ g  used on input line 442.
 > Step: execute table commands.
 > Step: calculate cell and line sizes.
 > Step: build the whole table.
- [56 <./figures/captures-sprint1/test-sprint1-otp-not-found.png>]) [57]
+ [57 <./figures/captures-sprint1/test-sprint1-otp-not-found.png>]) [58]
 \openout2 = `chapters/chapter5.aux'.
 
- (./chapters/chapter5.tex
+
+(./chapters/chapter5.tex
 Chapitre 5.
-
-Overfull \hbox (51.67474pt too wide) in paragraph at lines 6--6
-[][]\T1/lmr/m/sc/10.95 (-20) Sommaire
- []
-
-[58
+[59
 
 
 
@@ -2738,9 +2737,9 @@ Overfull \hbox (30.08307pt too wide) in alignment at lines 41--140
  [] [] [] [] 
  []
 
-[59
+[60
 
-] [60] [61]
+] [61] [62]
 Overfull \hbox (6.80235pt too wide) in paragraph at lines 156--160
 \T1/lmr/m/n/12 (-20) cer-taines ru-briques (\T1/lmtt/m/n/12 basic-info\T1/lmr/m
 /n/12 (-20) , \T1/lmtt/m/n/12 education\T1/lmr/m/n/12 (-20) , \T1/lmtt/m/n/12 e
@@ -2754,61 +2753,62 @@ Overfull \hbox (8.0634pt too wide) in paragraph at lines 160--163
  com-pé-tences ex-traites sont an-no-tées \T1/lmtt/m/n/12 already_owned
  []
 
-[62]
-<figures/uc-diagram-sprint2.png, id=1267, 1552.80125pt x 1604.99625pt>
+[63]
+<figures/uc-diagram-sprint2.png, id=1312, 1324.95pt x 1471.4975pt>
 File: figures/uc-diagram-sprint2.png Graphic file (type png)
 <use figures/uc-diagram-sprint2.png>
-Package pdftex.def Info: figures/uc-diagram-sprint2.png  used on input line 185
+Package pdftex.def Info: figures/uc-diagram-sprint2.png  used on input line 197
 .
-(pdftex.def)             Requested size: 469.4705pt x 485.2496pt.
- [63 <./figures/uc-diagram-sprint2.png>]
-<figures/seq-diagram-sprint2.png, id=1275, 6966.025pt x 7477.9375pt>
+(pdftex.def)             Requested size: 469.4705pt x 521.38611pt.
+ [64]
+<figures/seq-diagram-sprint2.png, id=1318, 8221.71625pt x 6325.6325pt>
 File: figures/seq-diagram-sprint2.png Graphic file (type png)
 <use figures/seq-diagram-sprint2.png>
-Package pdftex.def Info: figures/seq-diagram-sprint2.png  used on input line 19
-8.
-(pdftex.def)             Requested size: 469.4705pt x 503.88322pt.
-<figures/class-diagram-sprint2.png, id=1276, 8222.72pt x 4526.9125pt>
+Package pdftex.def Info: figures/seq-diagram-sprint2.png  used on input line 21
+5.
+(pdftex.def)             Requested size: 469.4705pt x 361.18254pt.
+ [65 <./figures/uc-diagram-sprint2.png>]
+<figures/class-diagram-sprint2.png, id=1324, 8221.71625pt x 6367.79pt>
 File: figures/class-diagram-sprint2.png Graphic file (type png)
 <use figures/class-diagram-sprint2.png>
 Package pdftex.def Info: figures/class-diagram-sprint2.png  used on input line 
-207.
-(pdftex.def)             Requested size: 469.4705pt x 258.4097pt.
- [64 <./figures/seq-diagram-sprint2.png>]
-<figures/captures-sprint2/screen-profile.png, id=1282, 1913.1475pt x 1957.3125p
+235.
+(pdftex.def)             Requested size: 469.4705pt x 363.58966pt.
+ [66 <./figures/seq-diagram-sprint2.png>]
+<figures/captures-sprint2/screen-profile.png, id=1331, 1913.1475pt x 1957.3125p
 t>
 File: figures/captures-sprint2/screen-profile.png Graphic file (type png)
 <use figures/captures-sprint2/screen-profile.png>
 Package pdftex.def Info: figures/captures-sprint2/screen-profile.png  used on i
-nput line 233.
+nput line 261.
 (pdftex.def)             Requested size: 469.4705pt x 480.30736pt.
- [65 <./figures/class-diagram-sprint2.png>]
-<figures/captures-sprint2/screen-experience-dialog.png, id=1288, 1913.1475pt x 
+ [67 <./figures/class-diagram-sprint2.png>]
+<figures/captures-sprint2/screen-experience-dialog.png, id=1338, 1913.1475pt x 
 944.52875pt>
 File: figures/captures-sprint2/screen-experience-dialog.png Graphic file (type 
 png)
 <use figures/captures-sprint2/screen-experience-dialog.png>
 Package pdftex.def Info: figures/captures-sprint2/screen-experience-dialog.png 
- used on input line 255.
+ used on input line 283.
 (pdftex.def)             Requested size: 469.4705pt x 231.77908pt.
- [66 <./figures/captures-sprint2/screen-profile.png>]
-<figures/captures-sprint2/screen-cv-assistant.png, id=1298, 1434.86063pt x 708.
+ [68 <./figures/captures-sprint2/screen-profile.png>]
+<figures/captures-sprint2/screen-cv-assistant.png, id=1348, 1434.86063pt x 708.
 39656pt>
 File: figures/captures-sprint2/screen-cv-assistant.png Graphic file (type png)
 <use figures/captures-sprint2/screen-cv-assistant.png>
 Package pdftex.def Info: figures/captures-sprint2/screen-cv-assistant.png  used
- on input line 284.
+ on input line 312.
 (pdftex.def)             Requested size: 469.4705pt x 231.77187pt.
- [67 <./figures/captures-sprint2/screen-experience-dialog.png>]
-<figures/captures-sprint2/screen-public-profile.png, id=1310, 1913.1475pt x 944
+ [69 <./figures/captures-sprint2/screen-experience-dialog.png>]
+<figures/captures-sprint2/screen-public-profile.png, id=1360, 1913.1475pt x 944
 .52875pt>
 File: figures/captures-sprint2/screen-public-profile.png Graphic file (type png
 )
 <use figures/captures-sprint2/screen-public-profile.png>
 Package pdftex.def Info: figures/captures-sprint2/screen-public-profile.png  us
-ed on input line 299.
+ed on input line 327.
 (pdftex.def)             Requested size: 469.4705pt x 231.77908pt.
- [68 <./figures/captures-sprint2/screen-cv-assistant.png (PNG copy)> <./figures
+ [70 <./figures/captures-sprint2/screen-cv-assistant.png (PNG copy)> <./figures
 /captures-sprint2/screen-public-profile.png>]
 > Step: init table outer spec.
 > Step: parse table options.
@@ -2818,25 +2818,25 @@ ed on input line 299.
 > Step: execute table commands.
 > Step: calculate cell and line sizes.
 > Step: build the whole table.
- [69]
+ [71]
 <figures/captures-sprint2/test-sprint2-cv-extraction_38_seconds_3_sections.png,
- id=1325, 1083.29718pt x 666.99188pt>
+ id=1375, 1083.29718pt x 666.99188pt>
 File: figures/captures-sprint2/test-sprint2-cv-extraction_38_seconds_3_sections
 .png Graphic file (type png)
 <use figures/captures-sprint2/test-sprint2-cv-extraction_38_seconds_3_sections.
 png>
 Package pdftex.def Info: figures/captures-sprint2/test-sprint2-cv-extraction_38
-_seconds_3_sections.png  used on input line 399.
+_seconds_3_sections.png  used on input line 427.
 (pdftex.def)             Requested size: 460.07909pt x 283.26933pt.
- [70]
+ [72]
 <figures/captures-sprint2/test-sprint2-cv-format-invalid_415_unsupported_media_
-type.png, id=1330, 1083.29718pt x 340.27126pt>
+type.png, id=1381, 1083.29718pt x 340.27126pt>
 File: figures/captures-sprint2/test-sprint2-cv-format-invalid_415_unsupported_m
 edia_type.png Graphic file (type png)
 <use figures/captures-sprint2/test-sprint2-cv-format-invalid_415_unsupported_me
 dia_type.png>
 Package pdftex.def Info: figures/captures-sprint2/test-sprint2-cv-format-invali
-d_415_unsupported_media_type.png  used on input line 407.
+d_415_unsupported_media_type.png  used on input line 435.
 (pdftex.def)             Requested size: 460.07909pt x 144.51212pt.
 > Step: init table outer spec.
 > Step: parse table options.
@@ -2846,19 +2846,14 @@ d_415_unsupported_media_type.png  used on input line 407.
 > Step: execute table commands.
 > Step: calculate cell and line sizes.
 > Step: build the whole table.
- [71 <./figures/captures-sprint2/test-sprint2-cv-extraction_38_seconds_3_sectio
+ [73 <./figures/captures-sprint2/test-sprint2-cv-extraction_38_seconds_3_sectio
 ns.png> <./figures/captures-sprint2/test-sprint2-cv-format-invalid_415_unsuppor
-ted_media_type.png>]) [72]
+ted_media_type.png>]) [74]
 \openout2 = `chapters/chapter6.aux'.
 
  (./chapters/chapter6.tex
 Chapitre 6.
-
-Overfull \hbox (51.67474pt too wide) in paragraph at lines 6--6
-[][]\T1/lmr/m/sc/10.95 (-20) Sommaire
- []
-
-[73
+[75
 
 
 
@@ -2920,82 +2915,87 @@ Overfull \hbox (30.08307pt too wide) in alignment at lines 39--150
  [] [] [] [] 
  []
 
-[74
+[76
 
-] [75] [76] [77]
-<figures/uc-diagram-sprint3.png, id=1375, 1335.99126pt x 1583.9175pt>
+] [77] [78] [79]
+<figures/uc-diagram-sprint3.png, id=1429, 1331.97626pt x 1575.8875pt>
 File: figures/uc-diagram-sprint3.png Graphic file (type png)
 <use figures/uc-diagram-sprint3.png>
-Package pdftex.def Info: figures/uc-diagram-sprint3.png  used on input line 201
+Package pdftex.def Info: figures/uc-diagram-sprint3.png  used on input line 213
 .
-(pdftex.def)             Requested size: 469.4705pt x 556.57878pt.
- [78]
-<figures/seq-diagram-sprint3.png, id=1386, 7697.75874pt x 8222.72pt>
+(pdftex.def)             Requested size: 469.4705pt x 555.4403pt.
+ [80]
+Overfull \hbox (41.27649pt too wide) in paragraph at lines 220--228
+\T1/lmr/m/n/12 (-20) par un col-la-bo-ra-teur. Après va-li-da-tion lo-cale (Zod
+), la re-quête \T1/lmtt/m/n/12 POST /collaborator/skill-requests
+ []
+
+[81 <./figures/uc-diagram-sprint3.png>]
+<figures/seq-diagram-sprint3.png, id=1445, 8222.72pt x 7777.055pt>
 File: figures/seq-diagram-sprint3.png Graphic file (type png)
 <use figures/seq-diagram-sprint3.png>
-Package pdftex.def Info: figures/seq-diagram-sprint3.png  used on input line 21
-0.
-(pdftex.def)             Requested size: 469.4705pt x 501.3719pt.
- [79 <./figures/uc-diagram-sprint3.png>]
-<figures/class-diagram-sprint3.png, id=1392, 4385.38374pt x 8222.72pt>
+Package pdftex.def Info: figures/seq-diagram-sprint3.png  used on input line 23
+1.
+(pdftex.def)             Requested size: 469.4705pt x 443.93756pt.
+<figures/class-diagram-sprint3.png, id=1446, 5783.6075pt x 6920.85625pt>
 File: figures/class-diagram-sprint3.png Graphic file (type png)
 <use figures/class-diagram-sprint3.png>
 Package pdftex.def Info: figures/class-diagram-sprint3.png  used on input line 
-219.
-(pdftex.def)             Requested size: 328.62791pt x 616.17554pt.
- [80 <./figures/seq-diagram-sprint3.png>] [81 <./figures/class-diagram-sprint3.
-png>]
-<figures/captures-sprint3/screen-categories.png, id=1404, 1434.86063pt x 708.39
+250.
+(pdftex.def)             Requested size: 328.62791pt x 393.16231pt.
+ [82 <./figures/seq-diagram-sprint3.png>]
+<figures/captures-sprint3/screen-categories.png, id=1453, 1434.86063pt x 708.39
 656pt>
 File: figures/captures-sprint3/screen-categories.png Graphic file (type png)
 <use figures/captures-sprint3/screen-categories.png>
 Package pdftex.def Info: figures/captures-sprint3/screen-categories.png  used o
-n input line 247.
+n input line 278.
 (pdftex.def)             Requested size: 469.4705pt x 231.77187pt.
- [82 <./figures/captures-sprint3/screen-categories.png (PNG copy)>]
-<figures/captures-sprint3/screen-skills-category.png, id=1411, 1434.86063pt x 8
+ [83 <./figures/class-diagram-sprint3.png>]
+<figures/captures-sprint3/screen-skills-category.png, id=1460, 1434.86063pt x 8
 19.8128pt>
 File: figures/captures-sprint3/screen-skills-category.png Graphic file (type pn
 g)
 <use figures/captures-sprint3/screen-skills-category.png>
 Package pdftex.def Info: figures/captures-sprint3/screen-skills-category.png  u
-sed on input line 270.
+sed on input line 301.
 (pdftex.def)             Requested size: 469.4705pt x 268.22482pt.
-<figures/captures-sprint3/screen-skills-ai-gen.png, id=1412, 1913.1475pt x 944.
+ [84 <./figures/captures-sprint3/screen-categories.png (PNG copy)>]
+<figures/captures-sprint3/screen-skills-ai-gen.png, id=1466, 1913.1475pt x 944.
 52875pt>
 File: figures/captures-sprint3/screen-skills-ai-gen.png Graphic file (type png)
 
 <use figures/captures-sprint3/screen-skills-ai-gen.png>
 Package pdftex.def Info: figures/captures-sprint3/screen-skills-ai-gen.png  use
-d on input line 277.
+d on input line 308.
 (pdftex.def)             Requested size: 469.4705pt x 231.77908pt.
- [83 <./figures/captures-sprint3/screen-skills-category.png (PNG copy)> <./figu
+ [85 <./figures/captures-sprint3/screen-skills-category.png (PNG copy)> <./figu
 res/captures-sprint3/screen-skills-ai-gen.png>]
-<figures/captures-sprint3/screen-portfolio.png, id=1418, 1434.86063pt x 726.464
+<figures/captures-sprint3/screen-portfolio.png, id=1474, 1434.86063pt x 726.464
 07pt>
 File: figures/captures-sprint3/screen-portfolio.png Graphic file (type png)
 <use figures/captures-sprint3/screen-portfolio.png>
 Package pdftex.def Info: figures/captures-sprint3/screen-portfolio.png  used on
- input line 311.
+ input line 342.
 (pdftex.def)             Requested size: 469.4705pt x 237.68317pt.
-<figures/captures-sprint3/screen-skill-requests.png, id=1419, 1434.86063pt x 80
+<figures/captures-sprint3/screen-skill-requests.png, id=1475, 1434.86063pt x 80
 1.74532pt>
 File: figures/captures-sprint3/screen-skill-requests.png Graphic file (type png
 )
 <use figures/captures-sprint3/screen-skill-requests.png>
 Package pdftex.def Info: figures/captures-sprint3/screen-skill-requests.png  us
-ed on input line 336.
+ed on input line 367.
 (pdftex.def)             Requested size: 469.4705pt x 262.31355pt.
- [84 <./figures/captures-sprint3/screen-portfolio.png (PNG copy)>]
-<figures/captures-sprint3/screen-dashboard-collab.png, id=1428, 1913.1475pt x 1
+[86 <./figures/captures-sprint3/screen-portfolio.png (PNG copy)>]
+<figures/captures-sprint3/screen-dashboard-collab.png, id=1484, 1913.1475pt x 1
 039.885pt>
 File: figures/captures-sprint3/screen-dashboard-collab.png Graphic file (type p
 ng)
 <use figures/captures-sprint3/screen-dashboard-collab.png>
 Package pdftex.def Info: figures/captures-sprint3/screen-dashboard-collab.png  
-used on input line 361.
+used on input line 392.
 (pdftex.def)             Requested size: 469.4705pt x 255.17867pt.
- [85 <./figures/captures-sprint3/screen-skill-requests.png (PNG copy)>]
+ [87 <./figures/captures-sprint3/screen-skill-requests.png (PNG copy)>]
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -3004,22 +3004,22 @@ used on input line 361.
 > Step: execute table commands.
 > Step: calculate cell and line sizes.
 > Step: build the whole table.
-<figures/captures-sprint3/test-sprint3-ai-generate.png, id=1433, 1083.29718pt x
+<figures/captures-sprint3/test-sprint3-ai-generate.png, id=1490, 1083.29718pt x
  663.22781pt>
 File: figures/captures-sprint3/test-sprint3-ai-generate.png Graphic file (type 
 png)
 <use figures/captures-sprint3/test-sprint3-ai-generate.png>
 Package pdftex.def Info: figures/captures-sprint3/test-sprint3-ai-generate.png 
- used on input line 415.
+ used on input line 446.
 (pdftex.def)             Requested size: 460.07909pt x 281.67075pt.
- [86 <./figures/captures-sprint3/screen-dashboard-collab.png>]
-<figures/captures-sprint3/test-sprint3-skill-duplicate.png, id=1439, 1083.29718
+ [88 <./figures/captures-sprint3/screen-dashboard-collab.png>]
+<figures/captures-sprint3/test-sprint3-skill-duplicate.png, id=1497, 1083.29718
 pt x 431.36156pt>
 File: figures/captures-sprint3/test-sprint3-skill-duplicate.png Graphic file (t
 ype png)
 <use figures/captures-sprint3/test-sprint3-skill-duplicate.png>
 Package pdftex.def Info: figures/captures-sprint3/test-sprint3-skill-duplicate.
-png  used on input line 423.
+png  used on input line 454.
 (pdftex.def)             Requested size: 460.07909pt x 183.19788pt.
 > Step: init table outer spec.
 > Step: parse table options.
@@ -3029,24 +3029,19 @@ png  used on input line 423.
 > Step: execute table commands.
 > Step: calculate cell and line sizes.
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 4
-59.
+90.
 
 (/usr/share/texmf/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
 > Step: build the whole table.
- [87 <./figures/captures-sprint3/test-sprint3-ai-generate.png> <./figures/captu
-res-sprint3/test-sprint3-skill-duplicate.png>]) [88]
+ [89 <./figures/captures-sprint3/test-sprint3-ai-generate.png> <./figures/captu
+res-sprint3/test-sprint3-skill-duplicate.png>]) [90]
 \openout2 = `chapters/chapter7.aux'.
 
  (./chapters/chapter7.tex
 Chapitre 7.
-
-Overfull \hbox (51.67474pt too wide) in paragraph at lines 6--6
-[][]\T1/lmr/m/sc/10.95 (-20) Sommaire
- []
-
-[89
+[91
 
 
 
@@ -3132,9 +3127,9 @@ Overfull \hbox (30.08307pt too wide) in alignment at lines 42--208
  [] [] [] [] 
  []
 
-[90
+[92
 
-] [91] [92] [93] [94]
+] [93] [94] [95] [96]
 Underfull \hbox (badness 10000) in paragraph at lines 226--232
 []\T1/lmr/bx/n/12 (+20) Machine à états des can-di-da-tures :
  []
@@ -3144,79 +3139,79 @@ Underfull \hbox (badness 10000) in paragraph at lines 226--232
 \T1/lmr/m/n/12 (+20) mi-nal).
  []
 
-[95]
-<figures/uc-diagram-sprint4.png, id=1497, 1356.06625pt x 1984.41376pt>
+[97]
+<figures/uc-diagram-sprint4.png, id=1556, 1343.0175pt x 1854.93pt>
 File: figures/uc-diagram-sprint4.png Graphic file (type png)
 <use figures/uc-diagram-sprint4.png>
-Package pdftex.def Info: figures/uc-diagram-sprint4.png  used on input line 265
+Package pdftex.def Info: figures/uc-diagram-sprint4.png  used on input line 278
 .
-(pdftex.def)             Requested size: 409.76126pt x 599.62845pt.
- [96]
-<figures/seq-diagram-sprint4.png, id=1504, 7153.72626pt x 8222.72pt>
+(pdftex.def)             Requested size: 434.13934pt x 599.61847pt.
+ [98] [99 <./figures/uc-diagram-sprint4.png>]
+<figures/seq-diagram-sprint4.png, id=1568, 6215.22pt x 8222.72pt>
 File: figures/seq-diagram-sprint4.png Graphic file (type png)
 <use figures/seq-diagram-sprint4.png>
-Package pdftex.def Info: figures/seq-diagram-sprint4.png  used on input line 27
-4.
-(pdftex.def)             Requested size: 469.4705pt x 539.51431pt.
- [97 <./figures/uc-diagram-sprint4.png>]
-<figures/class-diagram-sprint4.png, id=1510, 8222.72pt x 8104.2775pt>
+Package pdftex.def Info: figures/seq-diagram-sprint4.png  used on input line 29
+8.
+(pdftex.def)             Requested size: 469.4705pt x 621.0688pt.
+ [100] [101 <./figures/seq-diagram-sprint4.png>]
+<figures/class-diagram-sprint4.png, id=1579, 7688.725pt x 7553.21875pt>
 File: figures/class-diagram-sprint4.png Graphic file (type png)
 <use figures/class-diagram-sprint4.png>
 Package pdftex.def Info: figures/class-diagram-sprint4.png  used on input line 
-283.
-(pdftex.def)             Requested size: 399.05278pt x 393.24248pt.
- [98 <./figures/seq-diagram-sprint4.png>] [99 <./figures/class-diagram-sprint4.
-png>]
-<figures/captures-sprint4/screen-create-project.png, id=1523, 1434.86063pt x 70
+320.
+(pdftex.def)             Requested size: 399.05278pt x 391.9744pt.
+ [102 <./figures/class-diagram-sprint4.png>]
+<figures/captures-sprint4/screen-create-project.png, id=1586, 1434.86063pt x 70
 8.39656pt>
 File: figures/captures-sprint4/screen-create-project.png Graphic file (type png
 )
 <use figures/captures-sprint4/screen-create-project.png>
 Package pdftex.def Info: figures/captures-sprint4/screen-create-project.png  us
-ed on input line 350.
+ed on input line 387.
 (pdftex.def)             Requested size: 469.4705pt x 231.77187pt.
- [100 <./figures/captures-sprint4/screen-create-project.png (PNG copy)>]
-<figures/captures-sprint4/screen-marketplace.png, id=1532, 1434.86063pt x 746.7
+ [103]
+<figures/captures-sprint4/screen-marketplace.png, id=1596, 1434.86063pt x 746.7
 9pt>
 File: figures/captures-sprint4/screen-marketplace.png Graphic file (type png)
 <use figures/captures-sprint4/screen-marketplace.png>
 Package pdftex.def Info: figures/captures-sprint4/screen-marketplace.png  used 
-on input line 373.
+on input line 410.
 (pdftex.def)             Requested size: 469.4705pt x 244.33336pt.
-<figures/captures-sprint4/screen-project-detail.png, id=1533, 1913.1475pt x 138
+ [104 <./figures/captures-sprint4/screen-create-project.png (PNG copy)>]
+<figures/captures-sprint4/screen-project-detail.png, id=1601, 1913.1475pt x 138
 3.1675pt>
 File: figures/captures-sprint4/screen-project-detail.png Graphic file (type png
 )
 <use figures/captures-sprint4/screen-project-detail.png>
 Package pdftex.def Info: figures/captures-sprint4/screen-project-detail.png  us
-ed on input line 380.
+ed on input line 417.
 (pdftex.def)             Requested size: 469.4705pt x 339.41719pt.
- [101 <./figures/captures-sprint4/screen-marketplace.png (PNG copy)>]
-<figures/captures-sprint4/screen-applications-ranking.png, id=1538, 1445.4pt x 
+ [105 <./figures/captures-sprint4/screen-marketplace.png (PNG copy)> <./figures
+/captures-sprint4/screen-project-detail.png>]
+<figures/captures-sprint4/screen-applications-ranking.png, id=1609, 1445.4pt x 
 714.41907pt>
 File: figures/captures-sprint4/screen-applications-ranking.png Graphic file (ty
 pe png)
 <use figures/captures-sprint4/screen-applications-ranking.png>
 Package pdftex.def Info: figures/captures-sprint4/screen-applications-ranking.p
-ng  used on input line 411.
+ng  used on input line 448.
 (pdftex.def)             Requested size: 469.4705pt x 232.04173pt.
- [102 <./figures/captures-sprint4/screen-project-detail.png>]
-<figures/captures-sprint4/screen-funnel.png, id=1546, 1434.86063pt x 708.39656p
+ [106 <./figures/captures-sprint4/screen-applications-ranking.png (PNG copy)>]
+<figures/captures-sprint4/screen-funnel.png, id=1617, 1434.86063pt x 708.39656p
 t>
 File: figures/captures-sprint4/screen-funnel.png Graphic file (type png)
 <use figures/captures-sprint4/screen-funnel.png>
 Package pdftex.def Info: figures/captures-sprint4/screen-funnel.png  used on in
-put line 432.
+put line 469.
 (pdftex.def)             Requested size: 469.4705pt x 231.77187pt.
- [103 <./figures/captures-sprint4/screen-applications-ranking.png (PNG copy)> <
-./figures/captures-sprint4/screen-funnel.png (PNG copy)>]
-<figures/captures-sprint4/screen-tm-dashboard.png, id=1551, 1913.1475pt x 1511.
+<figures/captures-sprint4/screen-tm-dashboard.png, id=1618, 1913.1475pt x 1511.
 6475pt>
 File: figures/captures-sprint4/screen-tm-dashboard.png Graphic file (type png)
 <use figures/captures-sprint4/screen-tm-dashboard.png>
 Package pdftex.def Info: figures/captures-sprint4/screen-tm-dashboard.png  used
- on input line 461.
+ on input line 498.
 (pdftex.def)             Requested size: 469.4705pt x 370.94507pt.
+ [107 <./figures/captures-sprint4/screen-funnel.png (PNG copy)>]
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -3225,24 +3220,23 @@ Package pdftex.def Info: figures/captures-sprint4/screen-tm-dashboard.png  used
 > Step: execute table commands.
 > Step: calculate cell and line sizes.
 > Step: build the whole table.
-
-[104 <./figures/captures-sprint4/screen-tm-dashboard.png>]
-<figures/captures-sprint4/test-sprint4-ai-ranking.png, id=1557, 1083.29718pt x 
+ [108 <./figures/captures-sprint4/screen-tm-dashboard.png>]
+<figures/captures-sprint4/test-sprint4-ai-ranking.png, id=1629, 1083.29718pt x 
 666.99188pt>
 File: figures/captures-sprint4/test-sprint4-ai-ranking.png Graphic file (type p
 ng)
 <use figures/captures-sprint4/test-sprint4-ai-ranking.png>
 Package pdftex.def Info: figures/captures-sprint4/test-sprint4-ai-ranking.png  
-used on input line 519.
+used on input line 556.
 (pdftex.def)             Requested size: 460.07909pt x 283.26933pt.
- [105]
-<figures/captures-sprint4/test-sprint4-application-duplicate.png, id=1565, 1083
+ [109]
+<figures/captures-sprint4/test-sprint4-application-duplicate.png, id=1637, 1083
 .29718pt x 331.2375pt>
 File: figures/captures-sprint4/test-sprint4-application-duplicate.png Graphic f
 ile (type png)
 <use figures/captures-sprint4/test-sprint4-application-duplicate.png>
 Package pdftex.def Info: figures/captures-sprint4/test-sprint4-application-dupl
-icate.png  used on input line 527.
+icate.png  used on input line 564.
 (pdftex.def)             Requested size: 460.07909pt x 140.6755pt.
 > Step: init table outer spec.
 > Step: parse table options.
@@ -3252,18 +3246,15 @@ icate.png  used on input line 527.
 > Step: execute table commands.
 > Step: calculate cell and line sizes.
 > Step: build the whole table.
- [106 <./figures/captures-sprint4/test-sprint4-ai-ranking.png> <./figures/captu
-res-sprint4/test-sprint4-application-duplicate.png>]) [107]
+
+[110 <./figures/captures-sprint4/test-sprint4-ai-ranking.png> <./figures/captur
+es-sprint4/test-sprint4-application-duplicate.png>]) [111]
 \openout2 = `chapters/chapter8.aux'.
 
- (./chapters/chapter8.tex
+
+(./chapters/chapter8.tex
 Chapitre 8.
-
-Overfull \hbox (51.67474pt too wide) in paragraph at lines 6--6
-[][]\T1/lmr/m/sc/10.95 (-20) Sommaire
- []
-
-[108
+[112
 
 
 
@@ -3293,9 +3284,9 @@ Overfull \hbox (30.08307pt too wide) in alignment at lines 61--183
  [] [] [] [] 
  []
 
-[109
+[113
 
-] [110] [111] [112]
+] [114] [115] [116]
 Underfull \hbox (badness 10000) in paragraph at lines 197--202
 []\T1/lmr/bx/n/12 (+20) Cycle de vie de l'ins-crip-tion :
  []
@@ -3307,75 +3298,81 @@ ION $\OMS/lmsy/m/n/12 !$ \T1/lmtt/m/n/12 APPROVED $\OMS/lmsy/m/n/12 j$ \T1/lmtt
 /m/n/12 REJECTED\T1/lmr/m/n/12 (+20) .
  []
 
-[113]
-<figures/uc-diagram-sprint5.png, id=1618, 1359.0775pt x 1486.55376pt>
+[117]
+<figures/uc-diagram-sprint5.png, id=1692, 1372.12625pt x 1491.5725pt>
 File: figures/uc-diagram-sprint5.png Graphic file (type png)
 <use figures/uc-diagram-sprint5.png>
-Package pdftex.def Info: figures/uc-diagram-sprint5.png  used on input line 249
+Package pdftex.def Info: figures/uc-diagram-sprint5.png  used on input line 260
 .
-(pdftex.def)             Requested size: 469.4705pt x 513.49673pt.
- [114]
-<figures/seq-diagram-sprint5.png, id=1625, 8222.72pt x 8001.895pt>
+(pdftex.def)             Requested size: 469.4705pt x 510.33704pt.
+ [118]
+Overfull \hbox (187.93393pt too wide) in paragraph at lines 267--278
+\T1/lmr/m/n/12 (-20) de for-ma-tion. Après le clic sur le bou-ton ^^S S'ins-cri
+re ^^T, la re-quête \T1/lmtt/m/n/12 POST /collaborator/training-catalog/{catalo
+g_id}/enroll
+ []
+
+<figures/seq-diagram-sprint5.png, id=1699, 8222.72pt x 7758.9875pt>
 File: figures/seq-diagram-sprint5.png Graphic file (type png)
 <use figures/seq-diagram-sprint5.png>
-Package pdftex.def Info: figures/seq-diagram-sprint5.png  used on input line 25
-8.
-(pdftex.def)             Requested size: 469.4705pt x 456.7721pt.
- [115 <./figures/uc-diagram-sprint5.png>]
+Package pdftex.def Info: figures/seq-diagram-sprint5.png  used on input line 28
+1.
+(pdftex.def)             Requested size: 469.4705pt x 442.9062pt.
+[119 <./figures/uc-diagram-sprint5.png>]
 LaTeX Font Info:    Font shape `TS1/lmss/m/it' in size <6> not available
-(Font)              Font shape `TS1/lmss/m/sl' tried instead on input line 328.
+(Font)              Font shape `TS1/lmss/m/sl' tried instead on input line 351.
 
- [116 <./figures/seq-diagram-sprint5.png>]
-<figures/class-diagram-sprint5.png, id=1636, 5980.3425pt x 8222.72pt>
+ [120 <./figures/seq-diagram-sprint5.png>] [121]
+<figures/class-diagram-sprint5.png, id=1717, 8222.72pt x 6000.4175pt>
 File: figures/class-diagram-sprint5.png Graphic file (type png)
 <use figures/class-diagram-sprint5.png>
 Package pdftex.def Info: figures/class-diagram-sprint5.png  used on input line 
-363.
-(pdftex.def)             Requested size: 399.05278pt x 548.67351pt.
- [117] [118 <./figures/class-diagram-sprint5.png>]
-<figures/captures-sprint5/screen-training-catalog.png, id=1648, 1434.86063pt x 
+399.
+(pdftex.def)             Requested size: 399.05278pt x 291.15724pt.
+<figures/captures-sprint5/screen-training-catalog.png, id=1718, 1434.86063pt x 
 708.39656pt>
 File: figures/captures-sprint5/screen-training-catalog.png Graphic file (type p
 ng)
 <use figures/captures-sprint5/screen-training-catalog.png>
 Package pdftex.def Info: figures/captures-sprint5/screen-training-catalog.png  
-used on input line 388.
+used on input line 424.
 (pdftex.def)             Requested size: 469.4705pt x 231.77187pt.
-<figures/captures-sprint5/screen-enrollment-validation.png, id=1649, 1434.86063
+ [122 <./figures/class-diagram-sprint5.png>]
+<figures/captures-sprint5/screen-enrollment-validation.png, id=1725, 1434.86063
 pt x 812.28468pt>
 File: figures/captures-sprint5/screen-enrollment-validation.png Graphic file (t
 ype png)
 <use figures/captures-sprint5/screen-enrollment-validation.png>
 Package pdftex.def Info: figures/captures-sprint5/screen-enrollment-validation.
-png  used on input line 410.
+png  used on input line 446.
 (pdftex.def)             Requested size: 469.4705pt x 265.7618pt.
- [119 <./figures/captures-sprint5/screen-training-catalog.png (PNG copy)>] [120
+ [123 <./figures/captures-sprint5/screen-training-catalog.png (PNG copy)>] [124
  <./figures/captures-sprint5/screen-enrollment-validation.png (PNG copy)>]
-<figures/captures-sprint5/screen-notifications.png, id=1664, 1434.86063pt x 735
+<figures/captures-sprint5/screen-notifications.png, id=1740, 1434.86063pt x 735
 .49782pt>
 File: figures/captures-sprint5/screen-notifications.png Graphic file (type png)
 
 <use figures/captures-sprint5/screen-notifications.png>
 Package pdftex.def Info: figures/captures-sprint5/screen-notifications.png  use
-d on input line 453.
+d on input line 489.
 (pdftex.def)             Requested size: 469.4705pt x 240.63881pt.
- [121 <./figures/captures-sprint5/screen-notifications.png (PNG copy)>]
-<figures/captures-sprint5/screen-recommendations.png, id=1674, 1913.1475pt x 94
+ [125 <./figures/captures-sprint5/screen-notifications.png (PNG copy)>]
+<figures/captures-sprint5/screen-recommendations.png, id=1750, 1913.1475pt x 94
 4.52875pt>
 File: figures/captures-sprint5/screen-recommendations.png Graphic file (type pn
 g)
 <use figures/captures-sprint5/screen-recommendations.png>
 Package pdftex.def Info: figures/captures-sprint5/screen-recommendations.png  u
-sed on input line 504.
+sed on input line 540.
 (pdftex.def)             Requested size: 469.4705pt x 231.77908pt.
-<figures/captures-sprint5/screen-talent-pool.png, id=1675, 1445.4pt x 714.41907
+<figures/captures-sprint5/screen-talent-pool.png, id=1751, 1445.4pt x 714.41907
 pt>
 File: figures/captures-sprint5/screen-talent-pool.png Graphic file (type png)
 <use figures/captures-sprint5/screen-talent-pool.png>
 Package pdftex.def Info: figures/captures-sprint5/screen-talent-pool.png  used 
-on input line 525.
+on input line 561.
 (pdftex.def)             Requested size: 469.4705pt x 232.04173pt.
- [122 <./figures/captures-sprint5/screen-recommendations.png>]
+ [126 <./figures/captures-sprint5/screen-recommendations.png>]
 > Step: init table outer spec.
 > Step: parse table options.
 > Step: split table.
@@ -3384,22 +3381,22 @@ on input line 525.
 > Step: execute table commands.
 > Step: calculate cell and line sizes.
 > Step: build the whole table.
-<figures/captures-sprint5/test-sprint5-ai-recommendations.png, id=1682, 1083.29
+<figures/captures-sprint5/test-sprint5-ai-recommendations.png, id=1759, 1083.29
 718pt x 667.74469pt>
 File: figures/captures-sprint5/test-sprint5-ai-recommendations.png Graphic file
  (type png)
 <use figures/captures-sprint5/test-sprint5-ai-recommendations.png>
 Package pdftex.def Info: figures/captures-sprint5/test-sprint5-ai-recommendatio
-ns.png  used on input line 583.
+ns.png  used on input line 619.
 (pdftex.def)             Requested size: 460.07909pt x 283.58905pt.
- [123 <./figures/captures-sprint5/screen-talent-pool.png (PNG copy)>]
-<figures/captures-sprint5/test-sprint5-enrollment-duplicate.png, id=1688, 1083.
+ [127 <./figures/captures-sprint5/screen-talent-pool.png (PNG copy)>]
+<figures/captures-sprint5/test-sprint5-enrollment-duplicate.png, id=1767, 1083.
 29718pt x 334.24875pt>
 File: figures/captures-sprint5/test-sprint5-enrollment-duplicate.png Graphic fi
 le (type png)
 <use figures/captures-sprint5/test-sprint5-enrollment-duplicate.png>
 Package pdftex.def Info: figures/captures-sprint5/test-sprint5-enrollment-dupli
-cate.png  used on input line 591.
+cate.png  used on input line 627.
 (pdftex.def)             Requested size: 460.07909pt x 141.95438pt.
 > Step: init table outer spec.
 > Step: parse table options.
@@ -3409,23 +3406,24 @@ cate.png  used on input line 591.
 > Step: execute table commands.
 > Step: calculate cell and line sizes.
 > Step: build the whole table.
- [124 <./figures/captures-sprint5/test-sprint5-ai-recommendations.png> <./figur
-es/captures-sprint5/test-sprint5-enrollment-duplicate.png>]) [125] [126
+ [128 <./figures/captures-sprint5/test-sprint5-ai-recommendations.png> <./figur
+es/captures-sprint5/test-sprint5-enrollment-duplicate.png>])
+[129] [130
 
 
 
-] [127] [128] [129
+] [131] [132
 
 ]
-Underfull \hbox (badness 3428) in paragraph at lines 448--451
+Underfull \hbox (badness 3428) in paragraph at lines 476--479
 []\T1/lmr/m/n/12 (+20) Microsoft, \T1/lmr/m/it/12 (+20) Ty-peS-cript Do-cu-men-
 ta-tion\T1/lmr/m/n/12 (+20) , [][]$\T1/lmtt/m/n/12 https : / / www . typescript
 lang . org / docs/$[][]\T1/lmr/m/n/12 (+20) ,
  []
 
-[130
+[133
 
-] [131] [132
+] [134] [135
 
 ] (./main.aux (./chapters/chapter1.aux)
 (./chapters/chapter2.aux) (./chapters/chapter3.aux) (./chapters/chapter4.aux)
@@ -3434,40 +3432,193 @@ lang . org / docs/$[][]\T1/lmr/m/n/12 (+20) ,
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
-Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 72F569372F89C7713D764A59CA7DCEF5;9437.
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `main.out':
+(rerunfilecheck)             Before: 8B31F1ED5B000503DE14A6101D3188B7;9688
+(rerunfilecheck)             After:  E2F19D0548E2878C9A355E6A7B0273D4;9688.
  ) 
 Here is how much of TeX's memory you used:
- 37647 strings out of 480145
- 752544 string characters out of 5893301
- 1453366 words of memory out of 5000000
- 53875 multiletter control sequences out of 15000+600000
- 659520 words of font info for 348 fonts, out of 8000000 for 9000
+ 37726 strings out of 480145
+ 753685 string characters out of 5893301
+ 1454312 words of memory out of 5000000
+ 53892 multiletter control sequences out of 15000+600000
+ 657115 words of font info for 351 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  88i,15n,114p,1001b,1146s stack positions out of 5000i,500n,10000p,200000b,80000s
-{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}{/usr/share/texmf/fonts/enc/dv
-ips/lm/lm-ts1.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/shar
-e/texmf/fonts/enc/dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ma
-thsy.enc}</usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/f
-onts/type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx8.p
-fb></usr/share/texmf/fonts/type1/public/lm/lmcsc10.pfb></usr/share/texmf/fonts/
-type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi12.pfb><
-/usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf/fonts/type1/
-public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/sha
-re/texmf/fonts/type1/public/lm/lmr17.pfb></usr/share/texmf/fonts/type1/public/l
-m/lmr5.pfb></usr/share/texmf/fonts/type1/public/lm/lmr6.pfb></usr/share/texmf/f
-onts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb>
-</usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type
-1/public/lm/lmri12.pfb></usr/share/texmf/fonts/type1/public/lm/lmss8.pfb></usr/
-share/texmf/fonts/type1/public/lm/lmssbx10.pfb></usr/share/texmf/fonts/type1/pu
-blic/lm/lmsso8.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/sha
-re/texmf/fonts/type1/public/lm/lmtk10.pfb></usr/share/texmf/fonts/type1/public/
-lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt12.pfb></usr/share/te
-xlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on main.pdf (142 pages, 18732770 bytes).
+pdfTeX warning (dest): name{table.caption.128} has been referenced but does n
+ot exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{table.caption.125} has been referenced but does not
+ exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{table.caption.111} has been referenced but does not
+ exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{table.caption.108} has been referenced but does not
+ exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{table.caption.95} has been referenced but does not 
+exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{table.caption.92} has been referenced but does not 
+exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{table.caption.80} has been referenced but does not 
+exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{table.caption.77} has been referenced but does not 
+exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{table.caption.65} has been referenced but does not 
+exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{table.caption.62} has been referenced but does not 
+exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{table.caption.45} has been referenced but does not 
+exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{table.caption.44} has been referenced but does not 
+exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{table.caption.40} has been referenced but does not 
+exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{table.caption.36} has been referenced but does not 
+exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{table.caption.29} has been referenced but does not 
+exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.127} has been referenced but does no
+t exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.126} has been referenced but does no
+t exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.123} has been referenced but does no
+t exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.120} has been referenced but does no
+t exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.117} has been referenced but does no
+t exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.116} has been referenced but does no
+t exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.109} has been referenced but does no
+t exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.106} has been referenced but does no
+t exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.102} has been referenced but does no
+t exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.101} has been referenced but does no
+t exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.97} has been referenced but does not
+ exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.93} has been referenced but does not
+ exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.90} has been referenced but does not
+ exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.82} has been referenced but does not
+ exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.78} has been referenced but does not
+ exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.72} has been referenced but does not
+ exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.71} has been referenced but does not
+ exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.63} has been referenced but does not
+ exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.60} has been referenced but does not
+ exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.56} has been referenced but does not
+ exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.55} has been referenced but does not
+ exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.51} has been referenced but does not
+ exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.50} has been referenced but does not
+ exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.42} has been referenced but does not
+ exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.38} has been referenced but does not
+ exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.37} has been referenced but does not
+ exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.30} has been referenced but does not
+ exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.27} has been referenced but does not
+ exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.12} has been referenced but does not
+ exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{figure.caption.11} has been referenced but does not
+ exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{chapter*.130} has been referenced but does not exis
+t, replaced by a fixed one
+
+pdfTeX warning (dest): name{chapter*.9} has been referenced but does not exist,
+ replaced by a fixed one
+
+pdfTeX warning (dest): name{chapter*.8} has been referenced but does not exist,
+ replaced by a fixed one
+
+{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}{/usr/share/texmf/fonts/enc/dvi
+ps/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}{/usr/share/
+texmf/fonts/enc/dvips/lm/lm-ec.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-math
+sy.enc}</usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fon
+ts/type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmcsc10.p
+fb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/t
+ype1/public/lm/lmmi12.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb></u
+sr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/pu
+blic/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr17.pfb></usr/share
+/texmf/fonts/type1/public/lm/lmr5.pfb></usr/share/texmf/fonts/type1/public/lm/l
+mr6.pfb></usr/share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/font
+s/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb><
+/usr/share/texmf/fonts/type1/public/lm/lmri12.pfb></usr/share/texmf/fonts/type1
+/public/lm/lmss8.pfb></usr/share/texmf/fonts/type1/public/lm/lmssbx10.pfb></usr
+/share/texmf/fonts/type1/public/lm/lmsso8.pfb></usr/share/texmf/fonts/type1/pub
+lic/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtk10.pfb></usr/shar
+e/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/l
+m/lmtt12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols
+/msam10.pfb>
+Output written on main.pdf (147 pages, 21141195 bytes).
 PDF statistics:
- 2027 PDF objects out of 2073 (max. 8388607)
- 1613 compressed objects within 17 object streams
- 586 named destinations out of 1000 (max. 500000)
- 104920 words of extra memory for PDF output out of 106986 (max. 10000000)
+ 2116 PDF objects out of 2487 (max. 8388607)
+ 1699 compressed objects within 17 object streams
+ 641 named destinations out of 1000 (max. 500000)
+ 102888 words of extra memory for PDF output out of 106986 (max. 10000000)
 

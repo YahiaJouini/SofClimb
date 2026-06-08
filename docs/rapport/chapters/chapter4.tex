@@ -178,8 +178,18 @@ sprint. Chaque règle est implémentée et vérifiée dans le code source.
 
 \subsection{Diagramme de cas d'utilisation}
 
-Le diagramme de cas d'utilisation du Sprint 1 identifie trois acteurs
-principaux et leurs interactions avec le système~:
+Le diagramme de cas d'utilisation du Sprint~1 identifie trois acteurs
+principaux~: l'\textit{Utilisateur} (non authentifié), le \textit{Collaborateur}
+et l'\textit{Administrateur}. Il couvre dix-neuf cas répartis en quatre
+domaines fonctionnels~: l'authentification par OTP (quatre cas couvrant la
+demande, la vérification, le rafraîchissement et la déconnexion), l'onboarding
+(six cas allant du choix de mode jusqu'à la finalisation), l'administration
+des utilisateurs (sept cas incluant la gestion individuelle, l'import batch
+CSV, ainsi que la gestion des départements et postes), et le traitement
+intelligent (deux cas d'extraction et de mapping des compétences). Le
+\textit{Système~IA} intervient comme acteur secondaire, invoqué par
+inclusion depuis le flux d'onboarding pour l'extraction des données du CV
+et le mapping automatique vers le référentiel canonique.
 
 \begin{figure}[H]
   \centering
@@ -190,7 +200,16 @@ principaux et leurs interactions avec le système~:
 
 \subsection{Diagramme de séquence~: Authentification OTP}
 
-Le processus d'authentification s'effectue en quatre étapes~:
+Le diagramme de séquence modélise le flux complet d'authentification
+sans mot de passe, structuré en quatre sections~: (1)~la demande d'OTP
+avec vérification du domaine corporate et de l'existence de l'utilisateur
+(403 si le domaine est invalide, 404 si l'utilisateur n'existe pas),
+(2)~la vérification du code OTP et l'émission des tokens JWT,
+(3)~le rafraîchissement silencieux du token, et (4)~la déconnexion avec
+révocation côté serveur. Le \textit{Service~E-mail}, représenté comme
+système externe, est sollicité uniquement lors de l'envoi de l'OTP. Les
+fragments \texttt{alt/else} imbriqués matérialisent les différents scénarios
+d'échec conformément à la norme UML~2.5.
 
 \begin{figure}[H]
   \centering
@@ -201,8 +220,19 @@ Le processus d'authentification s'effectue en quatre étapes~:
 
 \subsection{Diagramme de classes}
 
-Le diagramme de classes du Sprint 1 couvre les entités fondamentales du
-système~:
+Le diagramme de classes du Sprint~1 établit le socle du modèle de domaine.
+Il structure la hiérarchie d'héritage \texttt{User} $\rightarrow$
+\texttt{Collaborator} / \texttt{TalentManager} (contrainte \texttt{\{complete,
+disjoint\}} discriminée par \texttt{system\_role}), les entités de profil
+composites (\texttt{ContactInformation}, \texttt{Education},
+\texttt{WorkExperience}, \texttt{Certification}, \texttt{Training}) liées
+par composition au \texttt{Collaborator}, ainsi que le référentiel de
+compétences (\texttt{Category} $\rightarrow$ \texttt{Skill} $\rightarrow$
+\texttt{CollaboratorSkill}). La classe d'association
+\texttt{CollaboratorPosition} historise les affectations de postes
+avec dates de début et de fin. Les énumérations \texttt{SystemRole},
+\texttt{MobilityStatus} et \texttt{SkillOrigin} sont représentées par des
+dépendances stéréotypées.
 
 \begin{figure}[H]
   \centering

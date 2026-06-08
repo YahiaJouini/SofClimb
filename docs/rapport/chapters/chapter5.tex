@@ -149,9 +149,7 @@ En tant que Talent Manager ou collaborateur, je veux consulter la page de profil
         est nullable (non renseigné par défaut).
   \item \textbf{Upload de CV~:} taille maximale de \textbf{5~Mo}, formats
         acceptés~: PDF, JPEG, PNG, DOC, DOCX. Le fichier est stocké sous
-        \texttt{uploads/\{user\_id\}/\{catégorie\}/\{uuid\}.ext} où la
-        catégorie est déterminée par le type MIME (\texttt{documents/},
-        \texttt{images/}).
+        \texttt{uploads/\{user\_id\}/cv/\{uuid\}.ext}.
   \item \textbf{Parsing IA stateless~:} l'endpoint \texttt{POST /cv/parse}
         retourne les données extraites sans rien persister. C'est le frontend
         qui décide quelles suggestions appliquer.
@@ -182,6 +180,18 @@ En tant que Talent Manager ou collaborateur, je veux consulter la page de profil
 
 \subsection{Diagramme de cas d'utilisation}
 
+Le diagramme de cas d'utilisation du Sprint~2 fait intervenir deux acteurs
+principaux~: le \textit{Collaborateur} et le \textit{Talent Manager},
+accompagnés du \textit{Système~IA} en acteur secondaire. Seize cas sont
+organisés en quatre domaines~: la gestion du profil de base (biographie,
+mobilité, téléchargement et suppression du CV), les sections de carrière
+(formations académiques, expériences professionnelles, certifications et
+formations suivies — étendues optionnellement par la gestion des pièces
+jointes via \texttt{<<extend>>}), la mise à jour assistée par IA
+(téléchargement d'un nouveau CV incluant la sélection des sections, la
+révision et la finalisation via \texttt{<<include>>}), et la consultation
+de profils publics accessible aux deux rôles.
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/uc-diagram-sprint2.png}
@@ -192,8 +202,13 @@ En tant que Talent Manager ou collaborateur, je veux consulter la page de profil
 \subsection{Diagramme de séquence~: Modification du profil}
 
 Ce diagramme illustre le flux complet de modification de la biographie et du
-statut de mobilité par le collaborateur, depuis la saisie dans l'interface
-React jusqu'à la persistance en base de données et l'invalidation du cache~:
+statut de mobilité par le collaborateur. Le processus se déroule en trois
+phases~: (1)~la saisie avec validation locale Zod, (2)~l'envoi au backend
+via \texttt{PATCH /collaborator/profile/me} suivi de la mise à jour en base
+et de la création d'une notification de succès, et (3)~la requête de
+recharge du profil complet avec invalidation du cache TanStack Query.
+Les barres d'activation matérialisent la durée de vie de chaque
+traitement sur les participants.
 
 \begin{figure}[H]
   \centering
@@ -203,6 +218,17 @@ React jusqu'à la persistance en base de données et l'invalidation du cache~:
 \end{figure}
 
 \subsection{Diagramme de classes~: Profil Collaborateur}
+
+Le diagramme de classes de ce sprint détaille l'architecture complète du
+profil collaborateur. On retrouve la hiérarchie \texttt{User} $\rightarrow$
+\texttt{Collaborator} avec ses cinq entités composites~:
+\texttt{ContactInformation}, \texttt{Education}, \texttt{WorkExperience},
+\texttt{Certification} et \texttt{Training}. Ce sprint introduit
+la classe \texttt{Attachment} (type \texttt{FILE} ou \texttt{LINK})
+associée par contrainte \texttt{\{xor\}} à une seule entité parente parmi
+les sections de carrière. L'énumération \texttt{MobilityStatus} (NO\_STATUS,
+NOT\_OPEN, OPEN) pilote la visibilité du collaborateur dans le vivier de
+talents.
 
 \begin{figure}[H]
   \centering

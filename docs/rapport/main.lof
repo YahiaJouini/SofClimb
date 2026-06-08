@@ -1,76 +1,76 @@
 \babel@toc {french}{}\relax 
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {1.1}{\ignorespaces Carte des filiales et clients de Sofrecom\relax }}{4}{figure.caption.7}%
-\contentsline {figure}{\numberline {1.2}{\ignorespaces Logo de Sofrecom\relax }}{5}{figure.caption.8}%
-\contentsline {figure}{\numberline {1.3}{\ignorespaces Croissance de Sofrecom Tunisie\relax }}{5}{figure.caption.9}%
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Carte des filiales et clients de Sofrecom\relax }}{4}{figure.caption.8}%
+\contentsline {figure}{\numberline {1.2}{\ignorespaces Logo de Sofrecom\relax }}{5}{figure.caption.9}%
+\contentsline {figure}{\numberline {1.3}{\ignorespaces Croissance de Sofrecom Tunisie\relax }}{5}{figure.caption.10}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {2.1}{\ignorespaces Logo de LinkedIn Talent Insights\relax }}{17}{figure.caption.22}%
-\contentsline {figure}{\numberline {2.2}{\ignorespaces Logo de Workday HCM\relax }}{18}{figure.caption.23}%
-\contentsline {figure}{\numberline {2.3}{\ignorespaces Logo de SAP SuccessFactors\relax }}{18}{figure.caption.24}%
-\contentsline {figure}{\numberline {2.4}{\ignorespaces Logo de Greenhouse\relax }}{19}{figure.caption.25}%
-\contentsline {figure}{\numberline {2.5}{\ignorespaces Architecture fonctionnelle en boucle fermée de SofClimb\relax }}{21}{figure.caption.27}%
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Logo de LinkedIn Talent Insights\relax }}{17}{figure.caption.23}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Logo de Workday HCM\relax }}{18}{figure.caption.24}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Logo de SAP SuccessFactors\relax }}{18}{figure.caption.25}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces Logo de Greenhouse\relax }}{19}{figure.caption.26}%
+\contentsline {figure}{\numberline {2.5}{\ignorespaces Architecture fonctionnelle en boucle fermée de SofClimb\relax }}{21}{figure.caption.28}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Comparaison entre l'approche prédictive et l'approche agile\relax }}{27}{figure.caption.34}%
-\contentsline {figure}{\numberline {3.2}{\ignorespaces Le cycle Scrum\relax }}{28}{figure.caption.35}%
-\contentsline {figure}{\numberline {3.3}{\ignorespaces Pipeline méthodologique de traitement IA — De l'extraction à la validation\relax }}{29}{figure.caption.39}%
-\contentsline {figure}{\numberline {3.4}{\ignorespaces Planification temporelle des sprints\relax }}{35}{figure.caption.43}%
-\contentsline {figure}{\numberline {3.5}{\ignorespaces Architecture globale de SofClimb\relax }}{40}{figure.caption.44}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Comparaison entre l'approche prédictive et l'approche agile\relax }}{27}{figure.caption.35}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Le cycle Scrum\relax }}{28}{figure.caption.36}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Pipeline méthodologique de traitement IA — De l'extraction à la validation\relax }}{29}{figure.caption.40}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Planification temporelle des sprints\relax }}{35}{figure.caption.44}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Architecture globale de SofClimb\relax }}{40}{figure.caption.45}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Diagramme de cas d'utilisation — Sprint 1\relax }}{47}{figure.caption.45}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Diagramme de séquence — Flux d'authentification OTP\relax }}{48}{figure.caption.46}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces Diagramme de classes — Sprint 1 (entités fondamentales)\relax }}{49}{figure.caption.47}%
-\contentsline {figure}{\numberline {4.4}{\ignorespaces Flux d'authentification — Saisie de l'e-mail et vérification OTP\relax }}{50}{figure.caption.48}%
-\contentsline {figure}{\numberline {4.5}{\ignorespaces Onboarding — Choix du mode de configuration\relax }}{51}{figure.caption.51}%
-\contentsline {figure}{\numberline {4.6}{\ignorespaces Onboarding — Téléchargement du CV\relax }}{52}{figure.caption.52}%
-\contentsline {figure}{\numberline {4.7}{\ignorespaces Onboarding — Cartographie des compétences extraites\relax }}{52}{figure.caption.53}%
-\contentsline {figure}{\numberline {4.8}{\ignorespaces Administration — Gestion des utilisateurs\relax }}{53}{figure.caption.56}%
-\contentsline {figure}{\numberline {4.9}{\ignorespaces Administration — Import CSV d'utilisateurs\relax }}{53}{figure.caption.57}%
-\contentsline {figure}{\numberline {4.10}{\ignorespaces Tableau de bord de l'administrateur\relax }}{54}{figure.caption.58}%
-\contentsline {figure}{\numberline {4.11}{\ignorespaces Test API — Demande OTP avec e-mail valide (200 OK)\relax }}{55}{figure.caption.60}%
-\contentsline {figure}{\numberline {4.12}{\ignorespaces Test API — Demande OTP avec e-mail inexistant (404 Not Found)\relax }}{56}{figure.caption.61}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Diagramme de cas d'utilisation — Sprint 1\relax }}{47}{figure.caption.46}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Diagramme de séquence — Flux d'authentification OTP\relax }}{48}{figure.caption.47}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Diagramme de classes — Sprint 1 (entités fondamentales)\relax }}{50}{figure.caption.48}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Flux d'authentification — Saisie de l'e-mail et vérification OTP\relax }}{51}{figure.caption.49}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Onboarding — Choix du mode de configuration\relax }}{52}{figure.caption.52}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Onboarding — Téléchargement du CV\relax }}{53}{figure.caption.53}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Onboarding — Cartographie des compétences extraites\relax }}{53}{figure.caption.54}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Administration — Gestion des utilisateurs\relax }}{54}{figure.caption.57}%
+\contentsline {figure}{\numberline {4.9}{\ignorespaces Administration — Import CSV d'utilisateurs\relax }}{54}{figure.caption.58}%
+\contentsline {figure}{\numberline {4.10}{\ignorespaces Tableau de bord de l'administrateur\relax }}{55}{figure.caption.59}%
+\contentsline {figure}{\numberline {4.11}{\ignorespaces Test API — Demande OTP avec e-mail valide (200 OK)\relax }}{56}{figure.caption.61}%
+\contentsline {figure}{\numberline {4.12}{\ignorespaces Test API — Demande OTP avec e-mail inexistant (404 Not Found)\relax }}{57}{figure.caption.62}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Diagramme de cas d'utilisation — Sprint 2\relax }}{63}{figure.caption.63}%
-\contentsline {figure}{\numberline {5.2}{\ignorespaces Diagramme de séquence — Modification de la biographie et du statut de mobilité\relax }}{64}{figure.caption.64}%
-\contentsline {figure}{\numberline {5.3}{\ignorespaces Diagramme de classes — Profil Collaborateur\relax }}{65}{figure.caption.65}%
-\contentsline {figure}{\numberline {5.4}{\ignorespaces Page de profil du collaborateur\relax }}{66}{figure.caption.66}%
-\contentsline {figure}{\numberline {5.5}{\ignorespaces Section expériences — Ajout d'une entrée\relax }}{67}{figure.caption.67}%
-\contentsline {figure}{\numberline {5.6}{\ignorespaces Assistant CV — Sélection des sections et cartographie des compétences\relax }}{68}{figure.caption.68}%
-\contentsline {figure}{\numberline {5.7}{\ignorespaces Profil public d'un collaborateur\relax }}{68}{figure.caption.69}%
-\contentsline {figure}{\numberline {5.8}{\ignorespaces Test API — Extraction IA de CV réussie (200 OK, 38s, 3 sections)\relax }}{71}{figure.caption.75}%
-\contentsline {figure}{\numberline {5.9}{\ignorespaces Test API — Fichier non-PDF rejeté (415 Unsupported Media Type)\relax }}{71}{figure.caption.76}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Diagramme de cas d'utilisation — Sprint 2\relax }}{65}{figure.caption.64}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Diagramme de séquence — Modification de la biographie et du statut de mobilité\relax }}{66}{figure.caption.65}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Diagramme de classes — Profil Collaborateur\relax }}{67}{figure.caption.66}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Page de profil du collaborateur\relax }}{68}{figure.caption.67}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Section expériences — Ajout d'une entrée\relax }}{69}{figure.caption.68}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces Assistant CV — Sélection des sections et cartographie des compétences\relax }}{70}{figure.caption.69}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces Profil public d'un collaborateur\relax }}{70}{figure.caption.70}%
+\contentsline {figure}{\numberline {5.8}{\ignorespaces Test API — Extraction IA de CV réussie (200 OK, 38s, 3 sections)\relax }}{73}{figure.caption.76}%
+\contentsline {figure}{\numberline {5.9}{\ignorespaces Test API — Fichier non-PDF rejeté (415 Unsupported Media Type)\relax }}{73}{figure.caption.77}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {6.1}{\ignorespaces Diagramme de cas d'utilisation du sprint 3\relax }}{79}{figure.caption.78}%
-\contentsline {figure}{\numberline {6.2}{\ignorespaces Diagramme de séquence du sprint 3\relax }}{80}{figure.caption.79}%
-\contentsline {figure}{\numberline {6.3}{\ignorespaces Diagramme de classes du sprint 3\relax }}{81}{figure.caption.80}%
-\contentsline {figure}{\numberline {6.4}{\ignorespaces Talent Manager — Gestion des catégories\relax }}{82}{figure.caption.82}%
-\contentsline {figure}{\numberline {6.5}{\ignorespaces Talent Manager — Compétences d'une catégorie\relax }}{83}{figure.caption.84}%
-\contentsline {figure}{\numberline {6.6}{\ignorespaces Génération de compétences par IA — Propositions\relax }}{83}{figure.caption.85}%
-\contentsline {figure}{\numberline {6.7}{\ignorespaces Portefeuille de compétences du collaborateur\relax }}{84}{figure.caption.86}%
-\contentsline {figure}{\numberline {6.8}{\ignorespaces Talent Manager — Gestion des demandes de compétences\relax }}{85}{figure.caption.87}%
-\contentsline {figure}{\numberline {6.9}{\ignorespaces Tableau de bord d'aperçu du collaborateur\relax }}{86}{figure.caption.88}%
-\contentsline {figure}{\numberline {6.10}{\ignorespaces Test API — Génération IA de compétences réussie (200 OK, 17.9s)\relax }}{87}{figure.caption.90}%
-\contentsline {figure}{\numberline {6.11}{\ignorespaces Test API — Ajout de compétence en doublon rejeté (400 Bad Request)\relax }}{87}{figure.caption.91}%
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Diagramme de cas d'utilisation du sprint 3\relax }}{81}{figure.caption.79}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces Diagramme de séquence — Soumission d'une demande de compétence\relax }}{82}{figure.caption.80}%
+\contentsline {figure}{\numberline {6.3}{\ignorespaces Diagramme de classes — Taxonomie et compétences\relax }}{83}{figure.caption.81}%
+\contentsline {figure}{\numberline {6.4}{\ignorespaces Talent Manager — Gestion des catégories\relax }}{84}{figure.caption.83}%
+\contentsline {figure}{\numberline {6.5}{\ignorespaces Talent Manager — Compétences d'une catégorie\relax }}{85}{figure.caption.85}%
+\contentsline {figure}{\numberline {6.6}{\ignorespaces Génération de compétences par IA — Propositions\relax }}{85}{figure.caption.86}%
+\contentsline {figure}{\numberline {6.7}{\ignorespaces Portefeuille de compétences du collaborateur\relax }}{86}{figure.caption.87}%
+\contentsline {figure}{\numberline {6.8}{\ignorespaces Talent Manager — Gestion des demandes de compétences\relax }}{87}{figure.caption.88}%
+\contentsline {figure}{\numberline {6.9}{\ignorespaces Tableau de bord d'aperçu du collaborateur\relax }}{88}{figure.caption.89}%
+\contentsline {figure}{\numberline {6.10}{\ignorespaces Test API — Génération IA de compétences réussie (200 OK, 17.9s)\relax }}{89}{figure.caption.91}%
+\contentsline {figure}{\numberline {6.11}{\ignorespaces Test API — Ajout de compétence en doublon rejeté (400 Bad Request)\relax }}{89}{figure.caption.92}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {7.1}{\ignorespaces Diagramme de cas d'utilisation du sprint 4\relax }}{97}{figure.caption.93}%
-\contentsline {figure}{\numberline {7.2}{\ignorespaces Diagramme de séquence du sprint 4\relax }}{98}{figure.caption.94}%
-\contentsline {figure}{\numberline {7.3}{\ignorespaces Diagramme de classes du sprint 4\relax }}{99}{figure.caption.95}%
-\contentsline {figure}{\numberline {7.4}{\ignorespaces Talent Manager — Création d'un projet\relax }}{100}{figure.caption.97}%
-\contentsline {figure}{\numberline {7.5}{\ignorespaces Marketplace — Exploration des projets\relax }}{101}{figure.caption.98}%
-\contentsline {figure}{\numberline {7.6}{\ignorespaces Marketplace — Détail d'un projet\relax }}{102}{figure.caption.99}%
-\contentsline {figure}{\numberline {7.7}{\ignorespaces Talent Manager — Candidatures avec classement IA\relax }}{103}{figure.caption.102}%
-\contentsline {figure}{\numberline {7.8}{\ignorespaces Funnel de staffing — Progression du recrutement\relax }}{103}{figure.caption.103}%
-\contentsline {figure}{\numberline {7.9}{\ignorespaces Dashboard du Talent Manager\relax }}{104}{figure.caption.104}%
-\contentsline {figure}{\numberline {7.10}{\ignorespaces Test API — Classement IA des candidatures réussi (200 OK, 9s)\relax }}{106}{figure.caption.106}%
-\contentsline {figure}{\numberline {7.11}{\ignorespaces Test API — Candidature en doublon rejetée (409 Conflict)\relax }}{106}{figure.caption.107}%
+\contentsline {figure}{\numberline {7.1}{\ignorespaces Diagramme de cas d'utilisation du sprint 4\relax }}{99}{figure.caption.94}%
+\contentsline {figure}{\numberline {7.2}{\ignorespaces Diagramme de séquence — Candidature à un rôle de projet\relax }}{101}{figure.caption.95}%
+\contentsline {figure}{\numberline {7.3}{\ignorespaces Diagramme de classes — Projets et staffing\relax }}{102}{figure.caption.96}%
+\contentsline {figure}{\numberline {7.4}{\ignorespaces Talent Manager — Création d'un projet\relax }}{104}{figure.caption.98}%
+\contentsline {figure}{\numberline {7.5}{\ignorespaces Marketplace — Exploration des projets\relax }}{105}{figure.caption.99}%
+\contentsline {figure}{\numberline {7.6}{\ignorespaces Marketplace — Détail d'un projet\relax }}{105}{figure.caption.100}%
+\contentsline {figure}{\numberline {7.7}{\ignorespaces Talent Manager — Candidatures avec classement IA\relax }}{106}{figure.caption.103}%
+\contentsline {figure}{\numberline {7.8}{\ignorespaces Funnel de staffing — Progression du recrutement\relax }}{107}{figure.caption.104}%
+\contentsline {figure}{\numberline {7.9}{\ignorespaces Dashboard du Talent Manager\relax }}{108}{figure.caption.105}%
+\contentsline {figure}{\numberline {7.10}{\ignorespaces Test API — Classement IA des candidatures réussi (200 OK, 9s)\relax }}{110}{figure.caption.107}%
+\contentsline {figure}{\numberline {7.11}{\ignorespaces Test API — Candidature en doublon rejetée (409 Conflict)\relax }}{110}{figure.caption.108}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {8.1}{\ignorespaces Diagramme de cas d'utilisation — Sprint 5\relax }}{115}{figure.caption.109}%
-\contentsline {figure}{\numberline {8.2}{\ignorespaces Diagramme de séquence — Cycle d'inscription à une formation\relax }}{116}{figure.caption.110}%
-\contentsline {figure}{\numberline {8.3}{\ignorespaces Architecture du système de notifications WebSocket\relax }}{117}{figure.caption.111}%
-\contentsline {figure}{\numberline {8.4}{\ignorespaces Diagramme de classes — Formations \& Notifications\relax }}{118}{figure.caption.112}%
-\contentsline {figure}{\numberline {8.5}{\ignorespaces Catalogue de formations — Vue collaborateur\relax }}{119}{figure.caption.113}%
-\contentsline {figure}{\numberline {8.6}{\ignorespaces Talent Manager — Validation des preuves de formation\relax }}{120}{figure.caption.114}%
-\contentsline {figure}{\numberline {8.7}{\ignorespaces Panel de notifications temps réel\relax }}{121}{figure.caption.117}%
-\contentsline {figure}{\numberline {8.8}{\ignorespaces Recommandations IA — Compétences et formations\relax }}{122}{figure.caption.120}%
-\contentsline {figure}{\numberline {8.9}{\ignorespaces Talent Manager — Talent pool\relax }}{123}{figure.caption.121}%
-\contentsline {figure}{\numberline {8.10}{\ignorespaces Test API — Recommandations IA de compétences réussies (200 OK, 20.6s)\relax }}{124}{figure.caption.123}%
-\contentsline {figure}{\numberline {8.11}{\ignorespaces Test API — Inscription formation en doublon rejetée (409 Conflict)\relax }}{124}{figure.caption.124}%
+\contentsline {figure}{\numberline {8.1}{\ignorespaces Diagramme de cas d'utilisation — Sprint 5\relax }}{119}{figure.caption.110}%
+\contentsline {figure}{\numberline {8.2}{\ignorespaces Diagramme de séquence — Cycle d'inscription à une formation\relax }}{120}{figure.caption.111}%
+\contentsline {figure}{\numberline {8.3}{\ignorespaces Architecture du système de notifications WebSocket\relax }}{121}{figure.caption.112}%
+\contentsline {figure}{\numberline {8.4}{\ignorespaces Diagramme de classes — Formations \& Notifications\relax }}{122}{figure.caption.113}%
+\contentsline {figure}{\numberline {8.5}{\ignorespaces Catalogue de formations — Vue collaborateur\relax }}{123}{figure.caption.114}%
+\contentsline {figure}{\numberline {8.6}{\ignorespaces Talent Manager — Validation des preuves de formation\relax }}{124}{figure.caption.115}%
+\contentsline {figure}{\numberline {8.7}{\ignorespaces Panel de notifications temps réel\relax }}{125}{figure.caption.118}%
+\contentsline {figure}{\numberline {8.8}{\ignorespaces Recommandations IA — Compétences et formations\relax }}{126}{figure.caption.121}%
+\contentsline {figure}{\numberline {8.9}{\ignorespaces Talent Manager — Talent pool\relax }}{127}{figure.caption.122}%
+\contentsline {figure}{\numberline {8.10}{\ignorespaces Test API — Recommandations IA de compétences réussies (200 OK, 20.6s)\relax }}{128}{figure.caption.124}%
+\contentsline {figure}{\numberline {8.11}{\ignorespaces Test API — Inscription formation en doublon rejetée (409 Conflict)\relax }}{128}{figure.caption.125}%

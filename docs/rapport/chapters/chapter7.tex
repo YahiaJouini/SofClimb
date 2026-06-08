@@ -247,7 +247,7 @@ En tant que Talent Manager, je veux définir des rôles au sein d'un projet avec
   \item \textbf{Affectation directe~:} le TM peut affecter un collaborateur
         sans candidature préalable. Une candidature implicite est créée pour
         la traçabilité (statut \texttt{ASSIGNED}, note interne
-        \textit{``Direct assignment by Talent Manager (no application submitted)''}).
+        \textit{``Direct assignment by HR''}).
   \item \textbf{Désaffectation~:} la date de fin est positionnée au jour
         courant, la capacité est libérée, et la candidature associée passe
         à \texttt{WITHDRAWN}. Si le rôle était \texttt{FULFILLED}, il
@@ -260,6 +260,19 @@ En tant que Talent Manager, je veux définir des rôles au sein d'un projet avec
 
 \subsection{Diagramme de cas d'utilisation}
 
+Le diagramme de cas d'utilisation du Sprint~4 couvre le domaine de la
+mobilité interne et du staffing de projets. Deux acteurs principaux
+interagissent~: le \textit{Collaborateur} (côté candidat) et le
+\textit{Talent Manager} (côté gestionnaire). Quinze cas sont répartis en
+six domaines~: la gestion des projets et rôles par le TM (création,
+définition des rôles avec compétences requises, publication), la
+marketplace collaborateur (parcourir, consulter un projet, postuler,
+retirer une candidature), le suivi personnel (candidatures et affectations),
+la revue des candidatures avec classement IA, la gestion des affectations,
+et les tableaux de bord (entonnoir de staffing, indicateurs). Le
+\textit{Système~IA} intervient via \texttt{<<include>>} pour le calcul
+automatique du score de correspondance lors du classement.
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/uc-diagram-sprint4.png}
@@ -267,21 +280,45 @@ En tant que Talent Manager, je veux définir des rôles au sein d'un projet avec
   \label{fig:uc-sprint4}
 \end{figure}
 
-\subsection{Diagramme de séquence}
+\subsection{Diagramme de séquence~: Candidature à un rôle de projet}
+
+Le diagramme de séquence modélise le processus de candidature d'un
+collaborateur à un rôle de projet. Il est structuré en quatre phases~:
+(1)~l'interaction utilisateur avec vérification de la capacité côté client
+(bouton désactivé si capacité insuffisante), (2)~les vérifications
+serveur imbriquées sur cinq niveaux via fragments \texttt{alt/else}~: rôle
+non ouvert (409), collaborateur est le chef du projet (409), candidature
+déjà existante (409), déjà affecté au rôle (409), et capacité hebdomadaire
+insuffisante (409), (3)~la persistance de la candidature en statut
+\texttt{PENDING} et la création d'une notification \texttt{ACTION\_REQUIRED},
+et (4)~la réponse au client avec invalidation du cache.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/seq-diagram-sprint4.png}
-  \caption{Diagramme de séquence du sprint 4}
+  \caption{Diagramme de séquence — Candidature à un rôle de projet}
   \label{fig:seq-application}
 \end{figure}
 
-\subsection{Diagramme de classes}
+\subsection{Diagramme de classes~: Projets et staffing}
+
+Le diagramme de classes de ce sprint introduit le modèle complet de
+staffing. La classe \texttt{Project} (statuts~: ACTIVE, COMPLETED, ARCHIVED)
+compose plusieurs \texttt{ProjectRole} définissant les besoins en ressources
+(heures/semaine, headcount, compétences requises via
+\texttt{ProjectNeedSkill}). Le cycle de vie des candidatures est porté par
+\texttt{ProjectApplication} (PENDING $\rightarrow$ UNDER\_REVIEW
+$\rightarrow$ APPROVED/REJECTED/WITHDRAWN) avec historisation complète via
+\texttt{ProjectApplicationHistory}. La classe \texttt{ProjectAssignment}
+matérialise l'affectation effective avec contrôle de la capacité
+hebdomadaire. Les énumérations \texttt{ProjectStatus},
+\texttt{ProjectNeedStatus} et \texttt{ApplicationStatus} pilotent les
+transitions d'état de l'ensemble du flux.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.85\textwidth]{figures/class-diagram-sprint4.png}
-  \caption{Diagramme de classes du sprint 4}
+  \caption{Diagramme de classes — Projets et staffing}
   \label{fig:class-sprint4}
 \end{figure}
 
