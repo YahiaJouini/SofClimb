@@ -342,13 +342,13 @@ projet, candidatures, historique de statut et affectations.
       }
             Entité & Attribut & Type & Nature & Description \\
             project & id & UUID & PK, NN & Identifiant du projet \\
-            project\_role & project\_id & UUID & FK -> projects.id, NN & Rôle rattaché à un projet \\
+            project\_role & project\_id & UUID & FK -> project.id, NN & Rôle rattaché à un projet \\
             project\_role & status & Enum & NN & État du besoin (DRAFT, OPEN, FULFILLED, ...) \\
-            project\_need\_skill & project\_role\_id & Integer & FK -> project\_roles.id, NN & Compétence requise par le rôle \\
-            project\_application & collaborator\_id & UUID & FK -> collaborators.id, NN & Candidat ayant postulé \\
+            project\_need\_skill & project\_role\_id & Integer & FK -> project\_role.id, NN & Compétence requise par le rôle \\
+            project\_application & collaborator\_id & UUID & FK -> collaborator.id, NN & Candidat ayant postulé \\
             project\_application & status & Enum & NN & Statut de candidature \\
-            \shortstack[l]{project\_application\\history} & application\_id & Integer & FK -> project\_applications.id, NN & Historique de transition \\
-            project\_assignment & project\_role\_id & Integer & FK -> project\_roles.id, NN & Affectation validée sur un rôle \\
+            \shortstack[l]{project\_application\\history} & application\_id & Integer & FK -> project\_application.id, NN & Historique de transition \\
+            project\_assignment & project\_role\_id & Integer & FK -> project\_role.id, NN & Affectation validée sur un rôle \\
       \end{tblr}%
       }
       \caption{Dictionnaire de données synthétique — Sprint 4}

@@ -272,10 +272,10 @@ taxonomie et du cycle des demandes de compétences.
   }
     Entité & Attribut & Type & Nature & Description \\
     category & id & Integer & PK, NN & Identifiant de catégorie \\
-    category & parent\_id & Integer & FK -> categories.id, NULL & Auto-référence pour hiérarchie \\
+    category & parent\_id & Integer & FK -> category.id, NULL & Auto-référence pour hiérarchie \\
     skill & slug & String & UQ, NN & Clé stable de la compétence \\
-    skill & category\_id & Integer & FK -> categories.id, NN & Catégorie d'appartenance \\
-    collaborator\_skill & skill\_id & Integer & FK -> skills.id, NN & Compétence portée par le collaborateur \\
+    skill & category\_id & Integer & FK -> category.id, NN & Catégorie d'appartenance \\
+    collaborator\_skill & skill\_id & Integer & FK -> skill.id, NN & Compétence portée par le collaborateur \\
     collaborator\_skill & origin & Enum & NN & Origine (MANUAL, CV\_EXTRACTION, ...) \\
     skill\_request & skill\_name & String & NN & Nom demandé pour ajout au référentiel \\
     skill\_request & status & Enum & NN & État (PENDING, APPROVED, REJECTED) \\
