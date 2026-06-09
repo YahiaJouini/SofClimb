@@ -91,16 +91,16 @@
 \contentsline {subsection}{\numberline {4.3.1}Diagramme de cas d'utilisation}{46}{subsection.4.3.1}%
 \contentsline {subsection}{\numberline {4.3.2}Diagramme de séquence~: Authentification OTP}{47}{subsection.4.3.2}%
 \contentsline {subsection}{\numberline {4.3.3}Diagramme de classes}{49}{subsection.4.3.3}%
-\contentsline {subsection}{\numberline {4.3.4}Dictionnaire de données (synthèse)}{50}{subsection.4.3.4}%
+\contentsline {subsection}{\numberline {4.3.4}Dictionnaire de données (synthèse)}{51}{subsection.4.3.4}%
 \contentsline {subsection}{\numberline {4.3.5}MLD — Relations principales}{51}{subsection.4.3.5}%
 \contentsline {section}{\numberline {4.4}Réalisation}{52}{section.4.4}%
 \contentsline {subsection}{\numberline {4.4.1}Authentification par OTP}{52}{subsection.4.4.1}%
 \contentsline {subsection}{\numberline {4.4.2}Assistant d'onboarding}{53}{subsection.4.4.2}%
-\contentsline {subsubsection}{Parcours manuel}{53}{subsubsection*.51}%
-\contentsline {subsubsection}{Parcours assisté par IA (CV Upload)}{53}{subsubsection*.52}%
+\contentsline {subsubsection}{Parcours manuel}{53}{subsubsection*.52}%
+\contentsline {subsubsection}{Parcours assisté par IA (CV Upload)}{53}{subsubsection*.53}%
 \contentsline {subsection}{\numberline {4.4.3}Administration des utilisateurs}{55}{subsection.4.4.3}%
-\contentsline {subsubsection}{CRUD utilisateurs}{55}{subsubsection*.56}%
-\contentsline {subsubsection}{Import en masse par CSV}{55}{subsubsection*.57}%
+\contentsline {subsubsection}{CRUD utilisateurs}{55}{subsubsection*.57}%
+\contentsline {subsubsection}{Import en masse par CSV}{55}{subsubsection*.58}%
 \contentsline {subsection}{\numberline {4.4.4}Gestion des départements et postes}{56}{subsection.4.4.4}%
 \contentsline {subsection}{\numberline {4.4.5}Tableau de bord administrateur}{57}{subsection.4.4.5}%
 \contentsline {section}{\numberline {4.5}Tests}{58}{section.4.5}%
@@ -122,10 +122,10 @@
 \contentsline {subsection}{\numberline {5.4.3}Mise à jour du profil par CV (Assistant IA)}{72}{subsection.5.4.3}%
 \contentsline {subsection}{\numberline {5.4.4}Profil public}{73}{subsection.5.4.4}%
 \contentsline {subsection}{\numberline {5.4.5}Détail technique du pipeline d'extraction}{73}{subsection.5.4.5}%
-\contentsline {subsubsection}{Extraction duale du texte}{74}{subsubsection*.73}%
-\contentsline {subsubsection}{Segmentation intelligente}{74}{subsubsection*.74}%
-\contentsline {subsubsection}{Analyse LLM concurrente}{74}{subsubsection*.75}%
-\contentsline {subsubsection}{Filtre de pollution}{74}{subsubsection*.76}%
+\contentsline {subsubsection}{Extraction duale du texte}{74}{subsubsection*.74}%
+\contentsline {subsubsection}{Segmentation intelligente}{74}{subsubsection*.75}%
+\contentsline {subsubsection}{Analyse LLM concurrente}{74}{subsubsection*.76}%
+\contentsline {subsubsection}{Filtre de pollution}{74}{subsubsection*.77}%
 \contentsline {section}{\numberline {5.5}Tests}{75}{section.5.5}%
 \contentsline {subsection}{\numberline {5.5.1}Validation API (Postman)}{75}{subsection.5.5.1}%
 \contentsline {section}{\numberline {5.6}Rétrospective}{77}{section.5.6}%
@@ -141,8 +141,8 @@
 \contentsline {subsection}{\numberline {6.3.5}MLD — Relations principales}{87}{subsection.6.3.5}%
 \contentsline {section}{\numberline {6.4}Réalisation}{87}{section.6.4}%
 \contentsline {subsection}{\numberline {6.4.1}Gestion de la taxonomie par le Talent Manager}{87}{subsection.6.4.1}%
-\contentsline {subsubsection}{Interface de gestion des catégories}{87}{subsubsection*.85}%
-\contentsline {subsubsection}{Gestion des compétences}{88}{subsubsection*.87}%
+\contentsline {subsubsection}{Interface de gestion des catégories}{87}{subsubsection*.86}%
+\contentsline {subsubsection}{Gestion des compétences}{88}{subsubsection*.88}%
 \contentsline {subsection}{\numberline {6.4.2}Portefeuille de compétences du collaborateur}{89}{subsection.6.4.2}%
 \contentsline {subsection}{\numberline {6.4.3}Système de demande de compétences}{90}{subsection.6.4.3}%
 \contentsline {subsection}{\numberline {6.4.4}Tableau de bord collaborateur}{91}{subsection.6.4.4}%
@@ -162,11 +162,11 @@
 \contentsline {subsection}{\numberline {7.3.6}Algorithme de ranking IA}{107}{subsection.7.3.6}%
 \contentsline {section}{\numberline {7.4}Réalisation}{108}{section.7.4}%
 \contentsline {subsection}{\numberline {7.4.1}Gestion des projets par le Talent Manager}{108}{subsection.7.4.1}%
-\contentsline {subsubsection}{Création et configuration}{108}{subsubsection*.101}%
+\contentsline {subsubsection}{Création et configuration}{108}{subsubsection*.102}%
 \contentsline {subsection}{\numberline {7.4.2}Marketplace (vue collaborateur)}{109}{subsection.7.4.2}%
 \contentsline {subsection}{\numberline {7.4.3}Gestion des candidatures et staffing}{111}{subsection.7.4.3}%
-\contentsline {subsubsection}{Vue des candidatures (TM)}{111}{subsubsection*.105}%
-\contentsline {subsubsection}{Assignment direct}{111}{subsubsection*.106}%
+\contentsline {subsubsection}{Vue des candidatures (TM)}{111}{subsubsection*.106}%
+\contentsline {subsubsection}{Assignment direct}{111}{subsubsection*.107}%
 \contentsline {subsection}{\numberline {7.4.4}Funnel de staffing}{111}{subsection.7.4.4}%
 \contentsline {subsection}{\numberline {7.4.5}Dashboard Talent Manager}{112}{subsection.7.4.5}%
 \contentsline {section}{\numberline {7.5}Tests}{114}{section.7.5}%
@@ -187,14 +187,14 @@
 \contentsline {subsection}{\numberline {8.4.1}Catalogue de formations}{129}{subsection.8.4.1}%
 \contentsline {subsection}{\numberline {8.4.2}Cycle d'inscription}{129}{subsection.8.4.2}%
 \contentsline {subsection}{\numberline {8.4.3}Notifications temps réel}{130}{subsection.8.4.3}%
-\contentsline {subsubsection}{Backend (FastAPI)}{130}{subsubsection*.121}%
-\contentsline {subsubsection}{Frontend (React)}{130}{subsubsection*.122}%
+\contentsline {subsubsection}{Backend (FastAPI)}{130}{subsubsection*.122}%
+\contentsline {subsubsection}{Frontend (React)}{130}{subsubsection*.123}%
 \contentsline {subsection}{\numberline {8.4.4}Recommandations IA}{131}{subsection.8.4.4}%
-\contentsline {subsubsection}{Recommandations de compétences}{131}{subsubsection*.124}%
-\contentsline {subsubsection}{Recommandations de formations}{132}{subsubsection*.125}%
+\contentsline {subsubsection}{Recommandations de compétences}{131}{subsubsection*.125}%
+\contentsline {subsubsection}{Recommandations de formations}{132}{subsubsection*.126}%
 \contentsline {subsection}{\numberline {8.4.5}Talent pool}{132}{subsection.8.4.5}%
 \contentsline {section}{\numberline {8.5}Tests}{133}{section.8.5}%
 \contentsline {subsection}{\numberline {8.5.1}Validation API (Postman)}{134}{subsection.8.5.1}%
 \contentsline {section}{\numberline {8.6}Rétrospective}{135}{section.8.6}%
-\contentsline {chapter}{Conclusion Générale}{136}{chapter*.132}%
-\contentsline {chapter}{Références}{136}{chapter*.132}%
+\contentsline {chapter}{Conclusion Générale}{136}{chapter*.133}%
+\contentsline {chapter}{Références}{136}{chapter*.133}%

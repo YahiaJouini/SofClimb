@@ -193,7 +193,7 @@ et le mapping automatique vers le référentiel canonique.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{figures/uc-diagram-sprint1.png}
+      \makebox[\textwidth][c]{\includegraphics[width=1.14\textwidth]{figures/uc-diagram-sprint1.png}}
   \caption{Diagramme de cas d'utilisation — Sprint 1}
   \label{fig:uc-sprint1}
 \end{figure}
@@ -212,10 +212,19 @@ fragments \texttt{alt/else} imbriqués matérialisent les différents scénarios
 d'échec conformément à la norme UML~2.5.
 
 \begin{figure}[H]
-  \centering
-  \includegraphics[width=0.85\textwidth]{figures/seq-diagram-sprint1.png}
-  \caption{Diagramme de séquence — Flux d'authentification OTP}
-  \label{fig:seq-auth}
+      \centering
+      \includegraphics[width=0.92\textwidth]{figures/seq-diagram-sprint1 haut.png}
+      \caption{Diagramme de séquence — Flux d'authentification OTP (partie haute)}
+      \label{fig:seq-auth-top}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=0.92\textwidth]{figures/seq-diagram-sprint1 - bas.png}
+      \caption{Diagramme de séquence — Flux d'authentification OTP (partie basse)}
+      \label{fig:seq-auth-bottom}
 \end{figure}
 
 \subsection{Diagramme de classes}
@@ -236,7 +245,7 @@ dépendances stéréotypées.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[angle=90, height=0.85\textheight]{figures/class-diagram-sprint1.png}
+      \includegraphics[angle=90, height=0.95\textheight]{figures/class-diagram-sprint1.png}
   \caption{Diagramme de classes — Sprint 1 (entités fondamentales)}
   \label{fig:class-sprint1}
 \end{figure}
@@ -263,12 +272,12 @@ UQ (UNIQUE).
             Entité & Attribut & Type & Nature & Description \\
             user & id & UUID & PK, NN & Identifiant technique du compte utilisateur \\
             user & email & String & UQ, NN & Adresse e-mail professionnelle de connexion \\
-            collaborator & id & UUID & PK, FK -> users.id & Extension profil du collaborateur \\
+            collaborator & id & UUID & PK, FK -> user.id & Extension profil du collaborateur \\
             collaborator & mobility\_status & Enum & NULL autorisé & Statut de mobilité interne (OPEN, NOT\_OPEN, ...) \\
             skill & id & Integer & PK, NN & Identifiant de la compétence du référentiel \\
-            collaborator\_skill & collaborator\_id & UUID & FK -> collaborators.id, NN & Lien collaborateur-compétence \\
+            collaborator\_skill & collaborator\_id & UUID & FK -> collaborator.id, NN & Lien collaborateur-compétence \\
             collaborator\_skill & proficiency\_level & Integer & NN & Niveau de maîtrise (1 à 5) \\
-            otps & code & String(6) & NN & Code OTP à 6 chiffres pour authentification \\
+            otp & code & String(6) & NN & Code OTP à 6 chiffres pour authentification \\
       \end{tblr}%
       }
       \caption{Dictionnaire de données synthétique — Sprint 1}

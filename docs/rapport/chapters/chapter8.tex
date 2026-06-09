@@ -422,12 +422,12 @@ d'inscription, les notifications et les pièces justificatives.
     Entité & Attribut & Type & Nature & Description \\
     training\_catalog & id & UUID & PK, NN & Identifiant de formation catalogue \\
     training\_catalog & training\_type & Enum & NN & Type de formation (INTERNAL/EXTERNAL) \\
-    \shortstack[l]{training\_catalog\\\_skills} & \shortstack[l]{training\_catalog\\\_id} & UUID & FK -> training\_catalog.id, NN & Compétence visée par la formation \\
+    \shortstack[l]{training\_catalog\\\_skill} & \shortstack[l]{training\_catalog\\\_id} & UUID & FK -> training\_catalog.id, NN & Compétence visée par la formation \\
     training\_enrollment & id & UUID & PK, NN & Inscription d'un collaborateur \\
     training\_enrollment & status & Enum & NN & État (ENROLLED, PENDING\_VERIFICATION, ...) \\
-    training\_enrollment & collaborator\_id & UUID & FK -> collaborators.id, NN & Collaborateur inscrit \\
+    training\_enrollment & collaborator\_id & UUID & FK -> collaborator.id, NN & Collaborateur inscrit \\
     notification & type & Enum & NN & Sévérité fonctionnelle de la notification \\
-    attachment & \shortstack[l]{training\\\_enrollment\\\_id} & UUID & \shortstack[l]{FK-> training\\\_enrollments.id,\\NULL} & Justificatif de complétion \\
+    attachment & \shortstack[l]{training\\\_enrollment\\\_id} & UUID & \shortstack[l]{FK-> training\\\_enrollment.id,\\NULL} & Justificatif de complétion \\
   \end{tblr}%
   }
   \caption{Dictionnaire de données synthétique — Sprint 5}
