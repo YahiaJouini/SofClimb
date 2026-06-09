@@ -1,4 +1,5 @@
 // routes/__root.tsx
+import { useEffect } from "react"
 import { Logo } from "@/components/global/Logo"
 import { Toaster } from "react-hot-toast"
 import { TooltipProvider } from "@/components/ui/tooltip"
@@ -6,7 +7,19 @@ import { initAuth } from "@/lib/initAuth"
 import QueryProvider from "@/lib/queryClient"
 import { useAuthStore } from "@/store/auth"
 import { ThemeProvider } from "@/components/theme-provider"
-import { createRootRoute, Outlet } from "@tanstack/react-router"
+import { createRootRoute, Outlet, useMatches } from "@tanstack/react-router"
+
+function DocumentTitle() {
+  const matches = useMatches()
+  const currentMatch = matches[matches.length - 1]
+  const title = (currentMatch?.staticData as { title?: string })?.title
+
+  useEffect(() => {
+    document.title = title ? `${title} — Sofclimb` : "Sofclimb"
+  }, [title])
+
+  return null
+}
 
 export const Route = createRootRoute({
   beforeLoad: async () => {
@@ -29,6 +42,7 @@ export const Route = createRootRoute({
     >
       <QueryProvider>
         <TooltipProvider>
+          <DocumentTitle />
           <div className="bg-background min-h-screen w-full">
             <Outlet />
           </div>

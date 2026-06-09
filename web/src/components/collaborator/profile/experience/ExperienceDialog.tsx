@@ -2,7 +2,13 @@ import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "react-hot-toast"
-import { Briefcase, Building, Global, Location, InfoCircle } from "iconsax-react"
+import {
+  Briefcase,
+  Building,
+  Global,
+  Location,
+  InfoCircle,
+} from "iconsax-react"
 
 import { Form, FormField } from "@/components/ui/form"
 import { Label } from "@/components/ui/label"
@@ -28,7 +34,6 @@ import type {
 } from "@/types/collaborator"
 import type { ActionDialogProps } from "@/types/dialog"
 
-
 const FORM_ID = "experience-form"
 
 export function ExperienceDialog(
@@ -37,7 +42,9 @@ export function ExperienceDialog(
   const { open, onOpenChange, mode, defaultValues } = props
   const isUpdate = mode === "update"
 
-  const [pendingAttachments, setPendingAttachments] = useState<PendingAttachment[]>([])
+  const [pendingAttachments, setPendingAttachments] = useState<
+    PendingAttachment[]
+  >([])
   const { processAttachments } = useAttachmentsUpload()
 
   const form = useForm<ExperienceType>({
@@ -64,7 +71,10 @@ export function ExperienceDialog(
       form.reset(isUpdate ? defaultValues : INITIAL_VALUES)
       if (isUpdate && defaultValues.attachments) {
         setPendingAttachments(
-          defaultValues.attachments.map((att) => ({ state: "EXISTING", data: att }))
+          defaultValues.attachments.map((att) => ({
+            state: "EXISTING",
+            data: att,
+          })),
         )
       } else {
         setPendingAttachments([])
@@ -76,14 +86,16 @@ export function ExperienceDialog(
     if (isCurrent) form.setValue("end_date", "")
   }, [isCurrent, form])
 
-
   const handleSubmit = async (values: ExperienceType) => {
     const toastId = toast.loading(
       isUpdate ? "Updating experience…" : "Adding experience…",
     )
     try {
       const uploadedAttachments = await processAttachments(pendingAttachments)
-      const payload = { ...cleanEmptyStrings(values), attachments: uploadedAttachments }
+      const payload = {
+        ...cleanEmptyStrings(values),
+        attachments: uploadedAttachments,
+      }
 
       if (props.mode === "update") {
         await props.onUpdate(payload)
@@ -140,7 +152,8 @@ export function ExperienceDialog(
                   icon={
                     <Briefcase
                       size="18"
-                      variant="Outline" color="currentColor"
+                      variant="Outline"
+                      color="currentColor"
                     />
                   }
                   hasError={!!fieldState.error}
@@ -158,7 +171,8 @@ export function ExperienceDialog(
                   icon={
                     <Building
                       size="18"
-                      variant="Outline" color="currentColor"
+                      variant="Outline"
+                      color="currentColor"
                     />
                   }
                   hasError={!!fieldState.error}
@@ -193,7 +207,7 @@ export function ExperienceDialog(
                     onBlur={field.onBlur}
                     label="End Date"
                     hasError={!!fieldState.error}
-                    disabled={isCurrent}
+                    disabled={!!isCurrent}
                     disabledDates={(date) => {
                       const start = form.getValues("start_date")
                       return start ? date < new Date(start) : false
@@ -254,7 +268,8 @@ export function ExperienceDialog(
                   icon={
                     <Location
                       size="18"
-                      variant="Outline" color="currentColor"
+                      variant="Outline"
+                      color="currentColor"
                     />
                   }
                   hasError={!!fieldState.error}
@@ -281,11 +296,18 @@ export function ExperienceDialog(
           </div>
 
           {/* Media & Links section */}
-          <div className="flex flex-col gap-4 mt-2">
-            <div className="bg-blue-50/50 text-blue-800 flex items-start gap-3 rounded-lg border border-blue-100 p-3 text-xs leading-relaxed dark:bg-blue-950/20 dark:text-blue-300 dark:border-blue-900/50">
-              <InfoCircle size="16" variant="Bold" color="currentColor" className="shrink-0 mt-0.5" />
+          <div className="mt-2 flex flex-col gap-4">
+            <div className="flex items-start gap-3 rounded-lg border border-blue-100 bg-blue-50/50 p-3 text-xs leading-relaxed text-blue-800 dark:border-blue-900/50 dark:bg-blue-950/20 dark:text-blue-300">
+              <InfoCircle
+                size="16"
+                variant="Bold"
+                color="currentColor"
+                className="mt-0.5 shrink-0"
+              />
               <p>
-                It is strictly forbidden to upload confidential documents/videos in order to display them on the space dedicated to uploading media.
+                It is strictly forbidden to upload confidential documents/videos
+                in order to display them on the space dedicated to uploading
+                media.
               </p>
             </div>
 

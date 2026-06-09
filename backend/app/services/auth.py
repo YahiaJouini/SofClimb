@@ -11,6 +11,7 @@ from app.core.config import settings
 from app.database.models.user import User
 from app.database.models.otp import OTP
 from app.schemas.auth import TokenPair
+from app.services.email import EmailService
 
 
 class AuthService:
@@ -49,7 +50,7 @@ class AuthService:
         await self.db.commit()
 
         # TODO! uncomment Send Email
-        # EmailService.send_otp_email(email, code)
+        EmailService.send_otp_email(email, code)
 
     async def verify_otp(self, email: str, code: str) -> tuple[TokenPair, User]:
         email_clean = email.lower()

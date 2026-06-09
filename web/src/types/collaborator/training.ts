@@ -6,9 +6,9 @@ type TrainingRequired = {
 }
 
 type TrainingOptional = {
-  location?: string
-  end_date?: ISODateString
-  description?: string
+  location?: string | null
+  end_date?: ISODateString | null
+  description?: string | null
 }
 
 type TrainingFields = TrainingRequired & TrainingOptional

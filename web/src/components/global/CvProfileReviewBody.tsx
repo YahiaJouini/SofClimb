@@ -157,13 +157,15 @@ function ItemCard({
             {validation.valid ? (
               <TickCircle
                 size={13}
-                variant="Bold" color="currentColor"
+                variant="Bold"
+                color="currentColor"
                 className="shrink-0 text-green-500"
               />
             ) : (
               <Warning2
                 size={13}
-                variant="Bold" color="currentColor"
+                variant="Bold"
+                color="currentColor"
                 className="text-destructive shrink-0"
               />
             )}
@@ -179,10 +181,7 @@ function ItemCard({
           {/* Secondary info with icon */}
           {secondary && (
             <div className="text-muted-foreground ml-5 flex items-center gap-1.5 text-xs font-medium">
-              <Building
-                size={13}
-                variant="Outline" color="currentColor"
-              />
+              <Building size={13} variant="Outline" color="currentColor" />
               <span className="text-foreground/90 truncate">{secondary}</span>
             </div>
           )}
@@ -190,10 +189,7 @@ function ItemCard({
           {/* Date meta with icon */}
           {meta && (
             <div className="text-muted-foreground ml-5 flex items-center gap-1.5 text-xs">
-              <Calendar
-                size={13}
-                variant="Outline" color="currentColor"
-              />
+              <Calendar size={13} variant="Outline" color="currentColor" />
               <span className="font-mono text-[11px] tracking-tight">
                 {meta}
               </span>
@@ -202,7 +198,7 @@ function ItemCard({
 
           {/* Validation errors */}
           {!validation.valid && (
-            <div className="ml-5 mt-1 flex flex-wrap gap-1">
+            <div className="mt-1 ml-5 flex flex-wrap gap-1">
               {validation.errors.map((err) => (
                 <span
                   key={err}
@@ -291,12 +287,7 @@ export function CvProfileReviewBody({
         certifications,
         trainings,
       ),
-    [
-      educations,
-      experiences,
-      certifications,
-      trainings,
-    ],
+    [educations, experiences, certifications, trainings],
   )
 
   const totalInvalid = useMemo(() => {
@@ -321,14 +312,12 @@ export function CvProfileReviewBody({
     index: -1,
     values: null,
   })
-  const [certDialog, setCertDialog] = useState<DialogState<CertificationType>>(
-    {
-      open: false,
-      mode: "create",
-      index: -1,
-      values: null,
-    },
-  )
+  const [certDialog, setCertDialog] = useState<DialogState<CertificationType>>({
+    open: false,
+    mode: "create",
+    index: -1,
+    values: null,
+  })
   const [trnDialog, setTrnDialog] = useState<DialogState<TrainingType>>({
     open: false,
     mode: "create",
@@ -336,7 +325,7 @@ export function CvProfileReviewBody({
     values: null,
   })
 
-  const formatDateRange = (start?: string, end?: string) => {
+  const formatDateRange = (start?: string | null, end?: string | null) => {
     if (!start) return ""
     return end ? `${start} — ${end}` : `${start} — Present`
   }
@@ -499,7 +488,7 @@ export function CvProfileReviewBody({
                 key={`trn-${i}`}
                 icon={Book}
                 primary={t.title}
-                secondary={t.location}
+                secondary={t.location ?? undefined}
                 meta={formatDateRange(t.start_date, t.end_date)}
                 validation={trnValidations[i]}
                 onEdit={() =>
@@ -519,8 +508,13 @@ export function CvProfileReviewBody({
 
       {/* Validation warning */}
       {!canContinue && totalInvalid > 0 && (
-        <div className="bg-destructive/5 text-destructive flex items-center gap-2 rounded-lg border border-destructive/20 px-3 py-2 text-xs">
-          <Warning2 size={14} variant="Bold" className="shrink-0" color="currentColor" />
+        <div className="bg-destructive/5 text-destructive border-destructive/20 flex items-center gap-2 rounded-lg border px-3 py-2 text-xs">
+          <Warning2
+            size={14}
+            variant="Bold"
+            className="shrink-0"
+            color="currentColor"
+          />
           <span>
             <strong>
               {totalInvalid} item{totalInvalid > 1 ? "s" : ""}
