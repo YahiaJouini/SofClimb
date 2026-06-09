@@ -8,7 +8,7 @@
 % ── Encodage & langue ────────────────────────────────────────
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[french]{babel}
+\usepackage[english,french]{babel}
 
 % ── Mise en page ─────────────────────────────────────────────
 % Derived from content analysis: widest longtable needs ~16cm textwidth.
@@ -19,11 +19,13 @@
 
 % ── Typographie ──────────────────────────────────────────────
 \usepackage{lmodern}
-\usepackage{microtype}
+% microtype désactivé (incompatible avec encodage LAE pour l'arabe)
 \usepackage{textcomp}   % couvre le tiret cadratin Unicode (U+2014)
 
 % ── Graphiques & couleurs ────────────────────────────────────
 \usepackage{graphicx}
+\PassOptionsToPackage{table,xcdraw}{xcolor}
+\usepackage{pdfpages}
 \usepackage[table,xcdraw]{xcolor}
 \definecolor{orangeColor}{RGB}{255, 102, 0}
 \definecolor{darkGray}{RGB}{50, 50, 50}
@@ -78,48 +80,48 @@
 \newcommand{\chaptertitlepage}[1]{%
   \chapter{#1}%
   \thispagestyle{plain}%
-  \vspace*{0.4cm}%
+  \vspace*{0.8cm}%
   %
   % ── Bandeau haut : barre orange verticale + numéro + titre ──
   \noindent
   \begin{tikzpicture}[remember picture, overlay=false]
     % Barre verticale orange épaisse (accent gauche)
-    \fill[orangeColor] (0,0) rectangle (4pt,-3.2cm);
+    \fill[orangeColor] (0,0) rectangle (5pt,-4cm);
     % Numéro du chapitre — massif, légèrement transparent
     \node[
       anchor=north west,
-      font=\fontsize{72}{72}\selectfont\bfseries,
+      font=\fontsize{90}{90}\selectfont\bfseries,
       text=orangeColor!20,
       inner sep=0pt,
-    ] (bignum) at (0.5cm, 0cm) {\thechapter};
-    % Label "CHAPITRE N" superposé en petit
+    ] (bignum) at (0.6cm, 0cm) {\thechapter};
+    % Label "CHAPITRE N" superposé
     \node[
       anchor=west,
-      font=\fontsize{10}{12}\selectfont\scshape,
+      font=\fontsize{13}{15}\selectfont\scshape,
       text=darkGray,
       inner sep=0pt,
-    ] at (0.5cm, -0.5cm) {Chapitre \thechapter};
+    ] at (0.6cm, -0.6cm) {Chapitre \thechapter};
   \end{tikzpicture}%
   %
   % ── Titre du chapitre ──
-  \vspace{-0.8cm}%
-  \par\noindent\hspace{0.5cm}%
-  {\fontsize{18}{23}\selectfont\bfseries\color{darkGray}\raggedright #1\par}%
+  \vspace{-0.6cm}%
+  \par\noindent\hspace{0.6cm}%
+  {\fontsize{28}{35}\selectfont\bfseries\color{darkGray}\raggedright #1\par}%
   %
   % ── Ligne décorative orange dégradée ──
-  \vspace{16pt}%
+  \vspace{20pt}%
   \noindent%
   \begin{tikzpicture}
     \shade[left color=orangeColor, right color=orangeColor!5]
-      (0,0) rectangle (\linewidth, 1.5pt);
+      (0,0) rectangle (\linewidth, 2pt);
   \end{tikzpicture}%
   %
   % ── Sommaire local ──
-  \par\vspace{20pt}%
-  \noindent{\scshape\small\color{orangeColor}Sommaire du chapitre}%
-  \par\vspace{6pt}%
-  \noindent\color{darkGray}%
-  \localminitoc%
+  \par\vspace{24pt}%
+  \noindent{\fontsize{12}{14}\selectfont\scshape\color{orangeColor}Sommaire du chapitre}%
+  \par\vspace{8pt}%
+  \noindent\color{darkGray}{\large%
+  \localminitoc}%
   \vspace*{\fill}%
   \clearpage%
 }
@@ -218,57 +220,163 @@
   pdfsubject={Plateforme de mobilité interne et staffing automatisé},
 }
 
-% ── Bibliographie (titre unique) ─────────────────────────────
+% ── Références (titre unique, override babel french) ─────────
+\addto\captionsfrench{\renewcommand{\bibname}{Références}}
 \renewcommand{\bibname}{Références}
 
 % ============================================================
 \begin{document}
 
-% ── Page de garde ────────────────────────────────────────────
-\begin{titlepage}
-  \centering
-  \vspace*{1cm}
-
-  {\Large\textbf{Université de Carthage}\par}
-  \vspace{0.3cm}
-  {\large École Supérieure Privée d'Ingénierie et de Technologies\par}
-
-  \vspace{2cm}
-  \rule{\linewidth}{0.5mm}\\[0.4cm]
-  {\huge\bfseries SofClimb\par}
-  \vspace{0.2cm}
-  {\Large Plateforme de mobilité interne et de staffing\\automatisé par intelligence artificielle\par}
-  \rule{\linewidth}{0.5mm}
-
-  \vspace{1.5cm}
-  {\large Rapport de Projet de Fin d'Études\par}
-  \vspace{0.5cm}
-  {\large Réalisé à \textbf{Sofrecom Tunisie} — Groupe Orange\par}
-
-  \vspace{2cm}
-  \begin{tabular}{ll}
-    \textbf{Étudiant~:}     & ~ \\[4pt]
-    \textbf{Encadrant entreprise~:} & ~ \\[4pt]
-    \textbf{Encadrant académique~:} & ~ \\[4pt]
-    \textbf{Année universitaire~:}  & 2024--2025 \\
-  \end{tabular}
-
-  \vfill
-  {\large Année universitaire 2024--2025\par}
-\end{titlepage}
+% ── Page de garde (PDF externe) ───────────────────────────────
+\includepdf[pages=1]{Page de garde_DSI.pdf}
 
 % ── Pages liminaires ─────────────────────────────────────────
 \pagenumbering{roman}
 
+% ── Dédicace — Kamel Anas Farrah ─────────────────────────────
 \chapter*{Dédicace}
 \addcontentsline{toc}{chapter}{Dédicace}
+\thispagestyle{empty}
+
+\vspace*{1cm}
+
 \begin{center}
-  ~
+\itshape
+
+À la mémoire de ma très chère \textbf{mère},\\[0.15cm]
+Aucun mot ne saurait exprimer à sa juste valeur le profond amour\\
+et l'immense respect que je te porte.\\
+Tu as toujours été ma source de force, de tendresse et de courage.\\
+Même si tu n'es plus parmi nous, ton âme veille sur chacun de mes pas.\\
+Que Dieu t'accueille dans son vaste paradis.\\[0.5cm]
+
+À mon très cher \textbf{père},\\[0.15cm]
+Tu as été et tu seras toujours un exemple pour moi\\
+par tes qualités humaines, ta persévérance et ta sagesse.\\
+Tes sacrifices, tes encouragements et ton soutien constant\\
+m'ont permis de surmonter tous les obstacles.\\
+Que ce travail soit le fruit de tes efforts et de ta confiance.\\[0.5cm]
+
+À mon petit \textbf{frère},\\[0.15cm]
+Pour ta présence, ton énergie et ta joie de vivre\\
+qui illuminent mon quotidien.\\
+Je te souhaite un avenir plein de réussite et de bonheur.\\[0.5cm]
+
+À toute ma \textbf{famille},\\[0.15cm]
+Oncles, tantes, cousins et cousines,\\
+pour votre affection, vos prières et vos encouragements\\
+qui m'ont accompagné tout au long de ce parcours.\\[0.5cm]
+
+À tous mes \textbf{amis},\\[0.15cm]
+Pour les moments de joie, de solidarité et de complicité.\\
+Vous avez rendu ces années inoubliables.\\[0.8cm]
+
+\normalfont\normalsize
+\textbf{Kamel Anas Farrah}
+
 \end{center}
 
+% ── Dédicace — Yahia Jouini ──────────────────────────────────
+\clearpage
+\chapter*{Dédicace}
+\thispagestyle{empty}
+
+\vspace*{1.5cm}
+
+\begin{center}
+\large\itshape
+
+À ma très chère \textbf{mère},\\[0.2cm]
+Source intarissable de tendresse, de patience et d'amour.\\
+Tes prières et ta bénédiction m'ont été d'un grand secours\\
+tout au long de mes études.\\
+Aucune dédicace ne saurait exprimer ce que tu représentes pour moi.\\[0.8cm]
+
+À mon très cher \textbf{père},\\[0.2cm]
+Tu m'as appris le sens de la responsabilité et du travail.\\
+Par ton soutien moral et financier, tu m'as permis\\
+de réaliser mes ambitions.\\
+Que ce modeste travail soit l'expression de ma gratitude.\\[0.8cm]
+
+À toute ma \textbf{famille},\\[0.2cm]
+Pour leur soutien inconditionnel, leurs encouragements\\
+et leur présence dans les moments de joie comme de difficulté.\\
+Vous êtes ma force et mon repère.\\[0.8cm]
+
+À tous mes \textbf{amis},\\[0.2cm]
+Pour les souvenirs partagés, la fidélité et l'entraide.\\
+Merci d'avoir été là à chaque étape de ce parcours.\\[1.2cm]
+
+\normalfont\normalsize
+\textbf{Yahia Jouini}
+
+\end{center}
+
+% ── Remerciements ────────────────────────────────────────────
+\clearpage
 \chapter*{Remerciements}
 \addcontentsline{toc}{chapter}{Remerciements}
-~
+
+\vspace{0.5cm}
+
+\noindent
+Nous tenons à exprimer notre profonde gratitude à toutes les personnes qui
+ont contribué, de près ou de loin, à la réalisation de ce projet de fin
+d'études. Ce travail est le fruit d'un encadrement rigoureux, d'un
+enseignement de qualité et d'un soutien humain inestimable.
+
+\vspace{0.4cm}
+
+\noindent
+Nous remercions en premier lieu notre \textbf{encadrant professionnel},
+Monsieur \textbf{Ammar Missaoui}, ingénieur chez Sofrecom Tunisie, pour
+sa disponibilité exemplaire, son expertise technique pointue et ses
+orientations précieuses qui ont guidé chaque étape de ce projet. Sa
+rigueur et sa vision stratégique ont été déterminantes dans la qualité
+du livrable final.
+
+\vspace{0.4cm}
+
+\noindent
+Nous adressons nos sincères remerciements à notre \textbf{encadrant
+académique}, Monsieur \textbf{Riadh Ghlala}, enseignant à l'ISET Radès,
+pour son suivi régulier, ses conseils méthodologiques avisés et son
+accompagnement bienveillant. Sa pédagogie et ses remarques constructives
+nous ont permis de structurer notre démarche et d'améliorer
+continuellement la qualité de notre rapport.
+
+\vspace{0.4cm}
+
+\noindent
+Nous exprimons notre reconnaissance aux membres du \textbf{jury} qui nous
+font l'honneur d'évaluer ce travail. Nous les remercions pour le temps
+qu'ils consacrent à la lecture de ce mémoire et pour les remarques et
+suggestions qui contribueront à enrichir notre réflexion.
+
+\vspace{0.4cm}
+
+\noindent
+Nous tenons également à remercier l'ensemble du \textbf{corps enseignant}
+de l'Institut Supérieur des Études Technologiques de Radès, et en
+particulier les professeurs du département \textbf{Technologies de
+l'Informatique}, pour la formation solide et complète qu'ils nous ont
+dispensée durant ces trois années de licence. Leur dévouement et leur
+professionnalisme ont forgé nos compétences techniques et humaines.
+
+\vspace{0.4cm}
+
+\noindent
+Nous remercions chaleureusement l'équipe de \textbf{Sofrecom Tunisie}
+pour leur accueil, leur confiance et l'environnement de travail stimulant
+qu'ils nous ont offert durant toute la période de stage.
+
+\vspace{0.4cm}
+
+\noindent
+Enfin, nous adressons nos remerciements les plus sincères à nos
+\textbf{familles} et à nos \textbf{amis}, pour leur patience, leur
+soutien moral inconditionnel et leurs encouragements constants qui nous
+ont donné la force d'aller jusqu'au bout de ce projet.
 
 \tableofcontents
 
@@ -553,37 +661,101 @@ développement des talents et de performance collective au sein de Sofrecom.
 
 \end{thebibliography}
 
-% ── Résumé ──────────────────────────────────────────────────
+% ── Résumé bilingue (4ème de couverture) ──────────────────────
 \clearpage
 \thispagestyle{empty}
+\newgeometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
 
+\vspace*{0.5cm}
+
+% ── Résumé (Français) ────────────────────────────────────────
 \begin{center}
-  \textbf{\Large Résumé}
+  \begin{tikzpicture}
+    \node[rectangle, rounded corners=10pt, fill=orange!8, draw=orangeColor, line width=1.2pt,
+      inner xsep=20pt, inner ysep=10pt] {%
+      \textcolor{orangeColor}{\Large\bfseries\sffamily Résumé}%
+    };
+  \end{tikzpicture}
 \end{center}
+
+\vspace{0.6cm}
 
 \noindent
 Ce rapport présente la conception et le développement de \textbf{SofClimb},
-une plateforme dédiée à la mobilité interne et à l'affectation des talents,
-réalisée dans le cadre d'un projet de fin d'études au sein de Sofrecom
-Tunisie (Groupe Orange). L'objectif est de rapprocher les compétences des
-collaborateurs des besoins des projets, tout en rendant le processus plus
-fluide, plus transparent et mieux structuré.
+une plateforme de mobilité interne et d'affectation des talents, réalisée
+lors d'un projet de fin d'études chez Sofrecom Tunisie (Groupe Orange).
+Elle rapproche les compétences des collaborateurs des besoins projet via
+une gestion de profils, un référentiel de compétences, des candidatures
+automatisées et des recommandations de formations assistées par IA.
+Déployée en cinq sprints, la solution offre une base concrète pour
+améliorer la visibilité des talents et renforcer l'efficacité de la
+mobilité interne.
 
-La solution couvre les fonctions clés~: gestion des profils, référentiel de
-compétences, demandes et validations, candidatures aux rôles projets,
-recommandations de formations et notifications en temps réel. L'intelligence
-artificielle est utilisée pour soutenir l'analyse des profils, proposer des
-pistes d'évolution et faciliter la prise de décision, sans remplacer
-l'expertise humaine.
+\vspace{0.4cm}
 
-Déployée progressivement en cinq sprints, SofClimb offre une base concrète
-pour améliorer la visibilité des talents, accompagner la montée en
-compétences et renforcer l'efficacité de la mobilité interne.
+\noindent
+\begin{tikzpicture}
+  \fill[orangeColor!10, rounded corners=6pt] (0,0) rectangle (\textwidth, -1.6);
+  \draw[orangeColor, line width=0.7pt, rounded corners=6pt] (0,0) rectangle (\textwidth, -1.6);
+  \node[anchor=north west, text width=\textwidth-1.2cm] at (0.6, -0.35) {%
+    \small\sffamily\bfseries\textcolor{orangeColor}{Mots-clés~:}
+    \small\sffamily\normalfont
+    mobilité interne \textbullet{}
+    staffing automatisé \textbullet{}
+    intelligence artificielle \textbullet{}
+    gestion des compétences \textbullet{}
+    formation
+  };
+\end{tikzpicture}
 
-\vspace{1cm}
+\vspace{1.2cm}
 
-\noindent\textbf{Mots-clés~:} mobilité interne, staffing automatisé,
-intelligence artificielle, gestion des compétences, affectation des talents,
-formation, collaboration RH.
+\noindent\rule{\textwidth}{0.4pt}
 
+\vspace{1.2cm}
+
+% ── Abstract (English) ───────────────────────────────────────
+\begin{center}
+  \begin{tikzpicture}
+    \node[rectangle, rounded corners=10pt, fill=orange!8, draw=orangeColor, line width=1.2pt,
+      inner xsep=20pt, inner ysep=10pt] {%
+      \textcolor{orangeColor}{\Large\bfseries\sffamily Abstract}%
+    };
+  \end{tikzpicture}
+\end{center}
+
+\vspace{0.6cm}
+
+\begin{otherlanguage}{english}
+\noindent
+This report presents the design and development of \textbf{SofClimb}, an
+internal mobility and talent staffing platform, built as a final-year
+project at Sofrecom Tunisia (Orange Group). It bridges collaborator skills
+with project needs through profile management, a canonical skill registry,
+automated applications, and AI-powered training recommendations.
+Deployed across five sprints, the solution provides a concrete foundation
+for improving talent visibility and strengthening internal mobility
+efficiency.
+\end{otherlanguage}
+
+\vspace{0.4cm}
+
+\noindent
+\begin{tikzpicture}
+  \fill[orangeColor!10, rounded corners=6pt] (0,0) rectangle (\textwidth, -1.6);
+  \draw[orangeColor, line width=0.7pt, rounded corners=6pt] (0,0) rectangle (\textwidth, -1.6);
+  \node[anchor=north west, text width=\textwidth-1.2cm] at (0.6, -0.35) {%
+    \small\sffamily\bfseries\textcolor{orangeColor}{Keywords:}
+    \small\sffamily\normalfont
+    internal mobility \textbullet{}
+    automated staffing \textbullet{}
+    artificial intelligence \textbullet{}
+    skill management \textbullet{}
+    training
+  };
+\end{tikzpicture}
+
+\vfill
+
+\restoregeometry
 \end{document}

@@ -257,7 +257,7 @@ Les trois piliers empiriques de Scrum sont~:
     Scrum Master & M. Riadh Ghlala (Encadrant académique) &
       Veille au respect de la méthodologie~; facilite la levée des
       obstacles~; garantit la qualité académique \\
-    Équipe de développement & M. Kamel Anas Farrah \& M. Yahya Jouini &
+    Équipe de développement & M. Kamel Anas Farrah \& M. Yahia Jouini &
       Conception, développement full-stack, pipeline IA,
       tests, documentation \\
   \end{tblr}
@@ -298,10 +298,10 @@ composant d'intelligence artificielle de SofClimb (extraction de CV,
 recommandations, scoring) requiert une approche complémentaire adaptée à la
 nature non-déterministe des systèmes fondés sur les modèles de langage (LLM).
 
-L'approche adoptée combine un \textbf{pipeline ETL structuré} (Extract –
-Transform – Load) avec une stratégie de \textbf{Prompt Engineering itératif}
-et un mécanisme de \textbf{validation par ancrage} (\textit{grounding}) sur
-le référentiel canonique~:
+L'approche adoptée combine un \textbf{pipeline de traitement séquentiel}
+structuré en quatre étapes avec une stratégie de \textbf{Prompt Engineering
+itératif} et un mécanisme de \textbf{validation par ancrage}
+(\textit{grounding}) sur le référentiel canonique~:
 
 \begin{enumerate}
   \item \textbf{Extraction~:} le document PDF est traité par une stratégie
@@ -798,7 +798,7 @@ découplée}~:
     \draw[blue!40, line width=0.6pt, rounded corners=4pt]
       (-6.0, 0.1) rectangle (6.0, -0.5);
     \node[font=\sffamily\scriptsize\bfseries, text=blue!50!black]
-      at (0, -0.2) {Services Layer — Logique métier par domaine (DDD)};
+      at (0, -0.2) {Services Layer — Logique métier organisée par domaine};
 
     % CV Pipeline
     \fill[purple!5, rounded corners=4pt]
@@ -874,10 +874,11 @@ découplée}~:
         push avec authentification par token.
 \end{itemize}
 
-\subsection{Organisation du backend (Domain-Driven Design)}
+\subsection{Organisation du backend (inspirée du Domain-Driven Design)}
 
-Le backend est organisé selon les principes du \textit{Domain-Driven Design}
-(DDD)~: chaque domaine fonctionnel dispose de sa propre structure isolée~:
+Le backend est organisé selon le principe d'isolation par domaine, inspiré du
+\textit{Domain-Driven Design} (DDD)~: chaque domaine fonctionnel dispose de sa
+propre structure isolée~:
 
 \begin{lstlisting}[language={}, caption={Organisation des modules backend}, label={lst:backend-structure}]
 app/
@@ -913,7 +914,7 @@ a été détaillé, ainsi que la planification en cinq sprints sur dix-sept sema
 L'environnement de travail couvre un stack technologique moderne et cohérent~:
 FastAPI et PostgreSQL côté serveur, React 19 et TypeScript côté client, DeepSeek
 V4 Flash via OpenRouter pour l'intelligence artificielle, le tout conteneurisé avec Docker.
-L'architecture REST découplée et l'organisation DDD du backend constituent les
+L'architecture REST découplée et l'organisation modulaire par domaine du backend constituent les
 fondations techniques sur lesquelles repose la réalisation détaillée dans les
 chapitres suivants.
 

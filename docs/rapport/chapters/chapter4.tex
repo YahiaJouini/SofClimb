@@ -141,8 +141,8 @@ sprint. Chaque règle est implémentée et vérifiée dans le code source.
 
 \begin{enumerate}
   \item \textbf{Domaine e-mail restreint~:} seuls les domaines
-        \texttt{sofrecom.tn}, \texttt{sofrecom.com}, \texttt{orange.com} et
-        \texttt{gmail.com} sont autorisés à demander un OTP.
+        \texttt{sofrecom.tn}, \texttt{sofrecom.com} et
+        \texttt{orange.com} sont autorisés à demander un OTP.
   \item \textbf{OTP à usage unique~:} le code est composé de 6 chiffres et
         expire après \textbf{5 minutes} (configurable). Toute tentative avec un
         code expiré ou invalide est rejetée.
@@ -213,7 +213,7 @@ d'échec conformément à la norme UML~2.5.
 
 \begin{figure}[H]
       \centering
-      \includegraphics[width=0.92\textwidth]{figures/seq-diagram-sprint1 haut.png}
+      \makebox[\textwidth][c]{\includegraphics[width=1.13\textwidth]{figures/seq-diagram-sprint1 haut.png}}
       \caption{Diagramme de séquence — Flux d'authentification OTP (partie haute)}
       \label{fig:seq-auth-top}
 \end{figure}
@@ -222,7 +222,7 @@ d'échec conformément à la norme UML~2.5.
 
 \begin{figure}[H]
       \centering
-      \includegraphics[width=0.92\textwidth]{figures/seq-diagram-sprint1 - bas.png}
+      \makebox[\textwidth][c]{\includegraphics[width=1.08\textwidth]{figures/seq-diagram-sprint1 - bas.png}}
       \caption{Diagramme de séquence — Flux d'authentification OTP (partie basse)}
       \label{fig:seq-auth-bottom}
 \end{figure}
