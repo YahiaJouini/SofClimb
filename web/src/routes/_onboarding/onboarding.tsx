@@ -28,6 +28,7 @@ export const Route = createFileRoute("/_onboarding/onboarding")({
       })
     }
   },
+  staticData: { title: "Onboarding" },
   component: Onboarding,
 })
 
@@ -52,7 +53,7 @@ function Onboarding() {
     <div className="flex min-h-full flex-col">
       {/* Step counter label */}
       {visibleSteps.length > 1 && (
-        <p className="text-primary mb-3 text-[11px] font-bold uppercase tracking-widest">
+        <p className="text-primary mb-3 text-[11px] font-bold tracking-widest uppercase">
           {currentIndex === visibleSteps.length - 1
             ? "Last Step"
             : `Step ${currentIndex + 1} of ${visibleSteps.length}`}
@@ -66,4 +67,3 @@ function Onboarding() {
     </div>
   )
 }
-
