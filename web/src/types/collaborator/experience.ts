@@ -8,11 +8,11 @@ type ExperienceRequired = {
 }
 
 type ExperienceOptional = {
-  end_date?: ISODateString
-  is_current?: boolean
-  description?: string
-  company_address?: string
-  company_website?: string
+  end_date?: ISODateString | null
+  is_current?: boolean | null
+  description?: string | null
+  company_address?: string | null
+  company_website?: string | null
   attachments?: AttachmentOut[]
 }
 
@@ -23,5 +23,6 @@ export type Experience = ExperienceFields & {
   collaborator_id: UUID
 }
 
-export type CreateExperience = ExperienceRequired & Omit<ExperienceOptional, "attachments"> & { attachments?: AttachmentCreate[] }
+export type CreateExperience = ExperienceRequired &
+  Omit<ExperienceOptional, "attachments"> & { attachments?: AttachmentCreate[] }
 export type UpdateExperience = Partial<CreateExperience>

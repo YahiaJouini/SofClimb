@@ -190,7 +190,10 @@ export function NotificationsDropdown() {
               variant="ghost"
               className="h-8 w-full justify-center text-xs"
               onClick={() => {
-                navigate({ to: "/notifications" })
+                navigate({
+                  to: "/notifications",
+                  search: { page: 1, size: 10, tab: "all" },
+                })
                 close()
               }}
             >

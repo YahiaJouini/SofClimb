@@ -8,9 +8,9 @@ type EducationRequired = {
 }
 
 type EducationOptional = {
-  end_date?: ISODateString
-  is_current?: boolean
-  description?: string
+  end_date?: ISODateString | null
+  is_current?: boolean | null
+  description?: string | null
   attachments?: AttachmentOut[]
 }
 
@@ -21,5 +21,6 @@ export type Education = EducationFields & {
   collaborator_id: UUID
 }
 
-export type CreateEducation = EducationRequired & Omit<EducationOptional, "attachments"> & { attachments?: AttachmentCreate[] }
+export type CreateEducation = EducationRequired &
+  Omit<EducationOptional, "attachments"> & { attachments?: AttachmentCreate[] }
 export type UpdateEducation = Partial<CreateEducation>

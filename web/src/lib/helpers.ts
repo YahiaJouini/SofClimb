@@ -10,13 +10,13 @@ export function formatDate(iso: string) {
 }
 
 export function cleanEmptyStrings<T extends Record<string, any>>(obj: T): T {
-  const result = { ...obj }
+  const result: Record<string, any> = { ...obj }
   Object.keys(result).forEach((key) => {
     if (result[key] === "") {
-      delete result[key]
+      result[key] = null
     }
   })
-  return result
+  return result as T
 }
 
 export function generateSlug(input: string): string {
