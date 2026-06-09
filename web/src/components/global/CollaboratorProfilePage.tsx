@@ -385,7 +385,7 @@ export function CollaboratorProfilePage({
                   <iframe
                     src={`${getFileUrl(profile.cv_url)}#toolbar=0&view=FitH`}
                     title="CV Preview"
-                    className="h-100 w-full border-0 bg-white"
+                    className="h-[70vh] w-full border-0 bg-white"
                   />
                 </div>
                 <a
