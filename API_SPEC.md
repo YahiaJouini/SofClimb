@@ -194,6 +194,7 @@
 
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
+| is_read | query | any | False |
 | page | query | integer | False |
 | size | query | integer | False |
 | Authorization | header | any | False |

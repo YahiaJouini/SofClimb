@@ -189,8 +189,8 @@
 | start_date | DATE | False | False |  |
 | end_date | DATE | True | False |  |
 | status | Enum(ProjectStatus) | False | False |  |
-| lead_id | UUID | False | False | collaborators.id |
-| created_by_id | UUID | False | False | users.id |
+| lead_id | UUID | True | False | collaborators.id |
+| created_by_id | UUID | True | False | users.id |
 | created_at | TIMESTAMP | False | False |  |
 
 ## skill_requests
@@ -211,7 +211,7 @@
 | id | INTEGER | False | True |  |
 | slug | VARCHAR(255) | False | False |  |
 | name | VARCHAR(255) | False | False |  |
-| created_by_id | UUID | False | False | users.id |
+| created_by_id | UUID | True | False | users.id |
 | updated_by_id | UUID | True | False | users.id |
 | created_at | TIMESTAMP | False | False |  |
 | updated_at | TIMESTAMP | False | False |  |
@@ -232,7 +232,7 @@
 | training_type | Enum(TrainingType) | False | False |  |
 | category_id | INTEGER | False | False | categories.id |
 | is_published | BOOLEAN | False | False |  |
-| created_by_id | UUID | False | False | users.id |
+| created_by_id | UUID | True | False | users.id |
 | created_at | TIMESTAMP | False | False |  |
 | updated_at | TIMESTAMP | False | False |  |
 
