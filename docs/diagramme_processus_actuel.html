@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Processus Actuel</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      padding: 40px;
+    }
+
+    .diagram {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 560px;
+    }
+
+    .box {
+      flex: 1;
+      background: #fff8f3;
+      border: 2px solid #FF6600;
+      border-radius: 12px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .box .icon {
+      font-size: 26px;
+      min-width: 36px;
+      text-align: center;
+    }
+
+    .box .text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .box .title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .box .sub {
+      font-size: 12px;
+      color: #888;
+      font-style: italic;
+    }
+
+    .badge {
+      background: #FF6600;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .arrow {
+      width: 2px;
+      height: 36px;
+      background: #FF6600;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .arrow::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 10px solid #FF6600;
+    }
+
+    .problem {
+      background: #fff3f3;
+      border: 2px solid #e53935;
+    }
+
+    .problem .badge {
+      background: #e53935;
+    }
+  </style>
+</head>
+<body>
+  <div class="diagram">
+
+    <!-- Étape 1 -->
+    <div class="step">
+      <div class="box">
+        <div class="icon">📋</div>
+        <div class="text">
+          <div class="title">Entretien annuel d'évaluation</div>
+          <div class="sub">Manager & collaborateur</div>
+        </div>
+        <span class="badge">Subjectif</span>
+      </div>
+    </div>
+
+    <div class="arrow"></div>
+
+    <!-- Étape 2 -->
+    <div class="step">
+      <div class="box">
+        <div class="icon">🗣️</div>
+        <div class="text">
+          <div class="title">Expression informelle des aspirations</div>
+          <div class="sub">Verbale, non structurée</div>
+        </div>
+        <span class="badge">Non tracé</span>
+      </div>
+    </div>
+
+    <div class="arrow"></div>
+
+    <!-- Étape 3 -->
+    <div class="step">
+      <div class="box problem">
+        <div class="icon">📊</div>
+        <div class="text">
+          <div class="title">Analyse manuelle des compétences</div>
+          <div class="sub">Fichiers Excel & e-mails dispersés</div>
+        </div>
+        <span class="badge">Lent</span>
+      </div>
+    </div>
+
+    <div class="arrow"></div>
+
+    <!-- Étape 4 -->
+    <div class="step">
+      <div class="box problem">
+        <div class="icon">🤝</div>
+        <div class="text">
+          <div class="title">Négociations entre managers</div>
+          <div class="sub">Plusieurs semaines d'échanges informels</div>
+        </div>
+        <span class="badge">Semaines</span>
+      </div>
+    </div>
+
+    <div class="arrow"></div>
+
+    <!-- Étape 5 -->
+    <div class="step">
+      <div class="box problem">
+        <div class="icon">👤</div>
+        <div class="text">
+          <div class="title">Affectation projet</div>
+          <div class="sub">Basée sur la visibilité, pas les compétences</div>
+        </div>
+        <span class="badge">Inéquitable</span>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
