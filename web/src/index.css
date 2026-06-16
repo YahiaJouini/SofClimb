@@ -9,6 +9,11 @@
     --radius: 0.75rem;
     --topbar-height: 4rem;
     --main-padding: 2rem;
+
+    @media (max-width: 767px) {
+        --main-padding: 1rem;
+    }
+
     --background: 220 16% 98%;
     --foreground: 220 40% 10%;
     --sidebar: 220 16% 94%;
@@ -270,7 +275,7 @@
 
     /* --- Card & Sidebar Surfaces --- */
     .main-card {
-        @apply bg-card border border-border shadow-premium rounded-lg p-6;
+        @apply bg-card border border-border shadow-premium rounded-lg p-4 md:p-6;
     }
 
     .sidebar-link-active {

@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 
 export function LeftSectionSkeleton() {
   return (
-    <div className="animate-in fade-in flex w-[30%] flex-col gap-5 border-r pr-6 duration-500">
+    <div className="animate-in fade-in flex w-full flex-col gap-5 duration-500 md:w-[30%] md:border-r md:pr-6">
       {/* Profile Card Skeleton */}
       <div className="bg-card flex flex-col items-center gap-4 rounded-xl border p-6 shadow-sm">
         <Skeleton className="h-24 w-24 rounded-full" />

@@ -1,4 +1,9 @@
-import { createFileRoute, Outlet, redirect, useNavigate } from "@tanstack/react-router"
+import {
+  createFileRoute,
+  Outlet,
+  redirect,
+  useNavigate,
+} from "@tanstack/react-router"
 import { useAuthStore } from "@/store/auth"
 import { Logo } from "@/components/global/Logo"
 import { ThemeToggle } from "@/components/global/ThemeToggle"
@@ -39,15 +44,15 @@ function OnboardingLayout() {
   return (
     <div className="bg-background flex h-screen w-full flex-col overflow-hidden">
       {/* Top bar — full-width, flush, white surface */}
-      <header className="bg-sidebar border-border/50 flex h-[64px] shrink-0 items-center justify-between border-b px-8 z-10">
+      <header className="bg-sidebar border-border/50 z-10 flex h-[64px] shrink-0 items-center justify-between border-b px-4 md:px-8">
         <Logo />
         <div className="flex items-center gap-2">
           {user?.email && (
-            <span className="text-muted-foreground text-xs">
+            <span className="text-muted-foreground hidden text-xs sm:inline">
               Login as {user.email}
             </span>
           )}
-          <div className="bg-border/60 mx-1 h-4 w-px" />
+          <div className="bg-border/60 mx-1 hidden h-4 w-px sm:block" />
           <ThemeToggle />
           <Button
             variant="ghost"
@@ -61,15 +66,15 @@ function OnboardingLayout() {
       </header>
 
       {/* Two-panel body — padded on all sides */}
-      <div className="flex flex-1 gap-5 overflow-hidden p-8">
+      <div className="flex flex-1 flex-col gap-5 overflow-hidden p-4 md:flex-row md:p-8">
         {/* Sidebar — rounded floating panel with distinct tint */}
-        <aside className="w-[25%] min-w-[350px] shrink-0 rounded-2xl bg-sidebar border border-sidebar-border overflow-y-auto flex flex-col">
+        <aside className="bg-sidebar border-sidebar-border hidden w-[25%] min-w-[350px] shrink-0 flex-col overflow-y-auto rounded-2xl border md:flex">
           <OnboardingSidebar />
         </aside>
 
         {/* Content — full width, scroll via absolute inset fill */}
         <main className="relative flex-1">
-          <div className="absolute inset-0 overflow-y-auto px-10 py-8">
+          <div className="absolute inset-0 overflow-y-auto px-4 py-4 md:px-10 md:py-8">
             <div className="flex min-h-full flex-col">
               <Outlet />
             </div>
@@ -79,5 +84,3 @@ function OnboardingLayout() {
     </div>
   )
 }
-
-

@@ -26,7 +26,7 @@ export function PageHeader({
   const navigate = useNavigate()
 
   return (
-    <div className="flex flex-col gap-1 pb-8">
+    <div className="flex flex-col gap-1 pb-6 md:pb-8">
       {showBack && (
         <div className="mb-2">
           <Button
@@ -39,7 +39,7 @@ export function PageHeader({
           </Button>
         </div>
       )}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           {Icon && (
             <div className="bg-primary/10 text-primary flex h-10 w-10 items-center justify-center rounded-xl">
@@ -47,9 +47,13 @@ export function PageHeader({
             </div>
           )}
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
+            <h1 className="text-xl font-bold tracking-tight md:text-2xl">
+              {title}
+            </h1>
             {description && (
-              <p className="text-muted-foreground text-sm">{description}</p>
+              <p className="text-muted-foreground text-xs md:text-sm">
+                {description}
+              </p>
             )}
           </div>
         </div>

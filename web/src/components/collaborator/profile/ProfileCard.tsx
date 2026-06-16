@@ -16,7 +16,7 @@ export function ProfileCard({ collaborator }: ProfileCardProps) {
   const updateUser = useUpdateUser()
 
   return (
-    <ProfileSectionCard className="group relative flex flex-col items-center gap-4 p-6">
+    <ProfileSectionCard className="group relative flex flex-row items-center gap-4 p-6 md:flex-col">
       <Button
         variant="ghost"
         size="icon"
@@ -26,7 +26,7 @@ export function ProfileCard({ collaborator }: ProfileCardProps) {
         <Edit2 size="18" variant="Outline" color="currentColor" />
       </Button>
 
-      <div className="h-28 w-28 text-3xl">
+      <div className="h-20 w-20 shrink-0 text-2xl md:h-28 md:w-28 md:text-3xl">
         <UserAvatar
           imageUrl={collaborator.image_url}
           firstName={collaborator.first_name}
@@ -34,11 +34,11 @@ export function ProfileCard({ collaborator }: ProfileCardProps) {
         />
       </div>
 
-      <div className="space-y-3 text-center">
-        <h3 className="text-xl font-bold tracking-tight">
+      <div className="space-y-2 md:space-y-3 md:text-center">
+        <h3 className="text-lg font-bold tracking-tight md:text-xl">
           {collaborator.first_name} {collaborator.last_name}
         </h3>
-        <div className="text-muted-foreground flex flex-col items-center gap-2 text-sm">
+        <div className="text-muted-foreground flex flex-col gap-2 text-sm md:items-center">
           {collaborator.job_position_title && (
             <span className="flex items-center gap-2">
               <Briefcase

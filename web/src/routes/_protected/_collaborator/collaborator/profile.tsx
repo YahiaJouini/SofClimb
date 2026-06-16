@@ -14,7 +14,7 @@ export const Route = createFileRoute(
 
 function RouteComponent() {
   return (
-    <div className="flex w-full flex-row gap-6">
+    <div className="flex w-full flex-col gap-6 md:flex-row">
       <LeftSection />
 
       <div className="flex flex-1 flex-col gap-6">

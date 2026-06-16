@@ -116,7 +116,7 @@ export function CvUploadStep() {
       />
 
       {/* What gets extracted */}
-      <div className="grid grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
           { icon: Teacher, label: "Education", desc: "Degrees & institutions" },
           { icon: Briefcase, label: "Experience", desc: "Roles & companies" },

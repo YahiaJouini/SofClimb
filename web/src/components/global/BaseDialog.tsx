@@ -34,7 +34,7 @@ export function BaseDialog({
       <DialogContent
         onInteractOutside={onInteractOutside}
         className={cn(
-          "border-border flex max-h-[90vh] max-w-[60%] flex-col gap-0 overflow-hidden border p-0 lg:max-w-200",
+          "border-border flex max-h-[90vh] max-w-[calc(100%-2rem)] flex-col gap-0 overflow-hidden border p-0 sm:max-w-[85%] lg:max-w-200",
           className,
         )}
       >

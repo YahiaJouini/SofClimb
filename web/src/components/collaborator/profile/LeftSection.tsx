@@ -12,13 +12,13 @@ export function LeftSection() {
 
   if (isError || !collaborator)
     return (
-      <div className="flex w-[30%] flex-col gap-4 border-r pr-6 text-sm font-medium text-destructive">
+      <div className="text-destructive flex w-full flex-col gap-4 text-sm font-medium md:w-[30%] md:border-r md:pr-6">
         Failed to load profile.
       </div>
     )
 
   return (
-    <div className="flex w-[30%] flex-col gap-5 border-r pr-6">
+    <div className="flex w-full flex-col gap-5 md:w-[30%] md:border-r md:pr-6">
       <ProfileCard collaborator={collaborator} />
       <AboutCard collaborator={collaborator} />
       <ContactCard collaborator={collaborator} />

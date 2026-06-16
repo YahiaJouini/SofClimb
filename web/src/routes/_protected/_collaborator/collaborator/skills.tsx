@@ -64,11 +64,11 @@ function CollaboratorSkillsPage() {
       }
       topbar={
         <div className="flex w-full items-center justify-between">
-          <div className="flex items-center gap-2">
+          <div className="no-scrollbar flex items-center gap-2 overflow-x-auto">
             <Button
               variant={search.tab === "my-skills" ? "default" : "ghost"}
               onClick={() => handleTabChange("my-skills")}
-              className="gap-2"
+              className="shrink-0 gap-2"
             >
               <Layer size="18" variant="Outline" color="currentColor" />
               My Skills
@@ -76,7 +76,7 @@ function CollaboratorSkillsPage() {
             <Button
               variant={search.tab === "browse" ? "default" : "ghost"}
               onClick={() => handleTabChange("browse")}
-              className="gap-2"
+              className="shrink-0 gap-2"
             >
               <Discover size="18" variant="Outline" color="currentColor" />
               Browse Library
@@ -84,7 +84,7 @@ function CollaboratorSkillsPage() {
             <Button
               variant={isRecommendationsTab ? "default" : "ghost"}
               onClick={() => handleTabChange("recommendations")}
-              className="gap-2"
+              className="shrink-0 gap-2"
             >
               <Magicpen size="18" variant="Outline" color="currentColor" />
               AI Recommendations
@@ -92,9 +92,13 @@ function CollaboratorSkillsPage() {
             <Button
               variant={isRequestedTab ? "default" : "ghost"}
               onClick={() => handleTabChange("requested")}
-              className="gap-2"
+              className="shrink-0 gap-2"
             >
-              <MessageQuestion size="18" variant="Outline" color="currentColor" />
+              <MessageQuestion
+                size="18"
+                variant="Outline"
+                color="currentColor"
+              />
               Requested Skills
             </Button>
           </div>

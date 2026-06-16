@@ -22,7 +22,8 @@ export const Route = createFileRoute("/_protected")({
   component: () => {
     const matches = useMatches()
     const currentMatch = matches[matches.length - 1]
-    const title = (currentMatch?.staticData as { title?: string })?.title || "Dashboard"
+    const title =
+      (currentMatch?.staticData as { title?: string })?.title || "Dashboard"
 
     return (
       <NotificationProvider>
@@ -34,15 +35,15 @@ export const Route = createFileRoute("/_protected")({
             {/* Content area */}
             <div className="flex min-w-0 flex-1 flex-col">
               {/* Header */}
-              <header className="h-topbar bg-sidebar sticky top-0 z-40 flex items-center justify-between border-b px-4 backdrop-blur-md">
-                <div className="flex items-center gap-4">
+              <header className="h-topbar bg-sidebar sticky top-0 z-40 flex items-center justify-between border-b px-3 backdrop-blur-md md:px-4">
+                <div className="flex items-center gap-2 md:gap-4">
                   <SidebarTrigger className="text-muted-foreground hover:bg-primary/10 hover:text-primary" />
-                  <h1 className="text-lg font-semibold tracking-tight">
+                  <h1 className="truncate text-base font-semibold tracking-tight md:text-lg">
                     {title}
                   </h1>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1 md:gap-2">
                   <ThemeToggle />
                   <NotificationsDropdown />
                   <UserMenu />
