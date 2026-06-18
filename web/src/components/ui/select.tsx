@@ -24,9 +24,16 @@ function SelectGroup({
 }
 
 function SelectValue({
+  className,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Value>) {
-  return <SelectPrimitive.Value data-slot="select-value" {...props} />
+  return (
+    <SelectPrimitive.Value
+      data-slot="select-value"
+      className={cn("truncate", className)}
+      {...props}
+    />
+  )
 }
 
 function SelectTrigger({
@@ -42,13 +49,13 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "form-control border-border ring-offset-background placeholder:text-muted-foreground focus:ring-primary/30 flex items-center justify-between gap-2 rounded-md border bg-transparent px-3 py-2 text-sm whitespace-nowrap shadow-sm focus:ring-2 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+        "form-control border-border ring-offset-background placeholder:text-muted-foreground focus:ring-primary/30 flex items-center justify-between gap-2 rounded-md border bg-transparent px-3 py-2 text-sm whitespace-nowrap shadow-sm focus:ring-2 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 overflow-hidden",
         size === "sm" && "h-8 px-2 text-xs",
         className,
       )}
       {...props}
     >
-      {children}
+      <span className="truncate">{children}</span>
       <SelectPrimitive.Icon asChild>
         <ArrowDown2
           variant="Outline" color="currentColor"
